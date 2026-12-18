@@ -66,7 +66,7 @@
   }
 
   // ----- Megaminx: twelve five-sided faces, 11 stickers each. Scrambles only use R++ R-- D++ D-- U U'.
-  function megaminx() {
+  function megaminx(std) { // std: the letters speedsolvers use for last-layer algorithms (U R L F BR BL DR, turns of the whole puzzle)
     const f = (1 + Math.sqrt(5)) / 2, al = Math.atan(1 / f), ca = Math.cos(al), sa = Math.sin(al);
     const tilt = (p) => [p[0], p[1] * ca - p[2] * sa, p[1] * sa + p[2] * ca]; // puts one face on top and one in front
     const verts = [], normals = [];
@@ -99,7 +99,17 @@
       }
     });
     const depth = st.map((s) => dot(mid(s.p), N[iU])).sort((a, b) => b - a), cut = (depth[25] + depth[26]) / 2; // a face layer is 26 stickers
+    const near = (a, b, not) => N.findIndex((n, i) => i !== iU && i !== iF && i !== iR && i !== iL && dot(n, N[a]) > 0.4 && dot(n, N[b]) > 0.4 && (not === undefined || dot(n, N[not]) < 0.4));
+    const STD = { U: iU, F: iF, R: iR, L: iL, BR: near(iU, iR), BL: near(iU, iL), DR: iDR, DL: near(iF, iL, iU), D: iDR };
+    const readStd = (t) => {
+      const m = /^(BR|BL|DR|DL|U|F|R|L|D|y|x)(2?)('?)$/.exec(t);
+      if (!m) return null;
+      const k = m[2] ? 2 : 1, ang = (m[3] ? 72 : -72) * k * DEG;
+      if (m[1] === 'y' || m[1] === 'x') return { text: t, axis: N[m[1] === 'y' ? iU : iR], ang, sel: () => true, q: k };
+      return { text: t, axis: N[STD[m[1]]], ang, sel: (d) => d > cut, q: k };
+    };
     const read = (t) => {
+      if (std) return readStd(t);
       let m = /^([RD])(\+\+|--)$/.exec(t);
       if (m) return { text: t, axis: N[m[1] === 'R' ? iL : iU], ang: (m[2] === '++' ? 144 : -144) * DEG, sel: (d) => d < cut, q: 2 }; // everything except the left (or top) layer
       // single faces, as tutorials write them: F R U L and D, where D is the face at the lower right (it touches F and R).
@@ -372,7 +382,7 @@
     }
   }
 
-  const MODEL = { Skewb: skewb, 'Skewb-S': () => skewb(true), Pyraminx: pyraminx, Megaminx: megaminx };
+  const MODEL = { Skewb: skewb, 'Skewb-S': () => skewb(true), Pyraminx: pyraminx, Megaminx: megaminx, 'Megaminx-S': () => megaminx(true) };
   window.Puzzles = {
     has: (name) => !!MODEL[name] || name === 'Square-1' || name === 'Clock',
     parse, start, applyMove, invert, solved, solver,
