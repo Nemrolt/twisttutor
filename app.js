@@ -12,8 +12,12 @@
     { n: 'Middle left, white front', a: [{ m: "D' L D" }] },
     { n: 'In place but flipped', a: [{ m: "F D' L D" }] },
   ] }] });
+  const BEGIN = window.LEARN_SET; // beginner course: steps with explanations and playable examples
+  const VIDEOS = window.VIDEOS || {};
+  let learned = new Set();
+  try { learned = new Set(JSON.parse(localStorage.getItem('tt-learn')) || []); } catch (e) { /* ignore */ }
   const ORIGIN = new Map(); // case -> the set and group it belongs to
-  for (const set of SETS) for (const g of set.g) for (const k of g.c) ORIGIN.set(k, { set, group: g.n });
+  for (const set of [BEGIN, ...SETS]) for (const g of set.g) for (const k of g.c) ORIGIN.set(k, { set, group: g.n });
   const favKey = (k) => ORIGIN.get(k).set.id + '|' + k.n;
   const TOUCH = window.matchMedia('(pointer: coarse)').matches;
   let favs = new Set();
@@ -45,7 +49,7 @@
   const D = { on: false, running: true, timer: 0, wait: 2, count: 0, text: '',
     groups: { basic: true, wide: true, slice: true, rot: true } };
   const MASK = { 'Cross': 'cross', 'F2L': 'f2l', 'Winter-Variation': 'oll', '2-Look-OLL': 'oll', 'OLL': 'oll' };
-  const ISO_THUMB = { 'Cross': true, 'F2L': true, 'Winter-Variation': true };
+  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
 
   const S = {
@@ -55,7 +59,7 @@
     yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch,
     full: false, scheme: 'yellow',
   };
-  const mask = (k) => (S.full || (!k && D.on) ? 'full' : !k && P.on ? 'cross' : !(k || S.kase) ? 'full' : MASK[ORIGIN.get(k || S.kase).set.id] || 'full');
+  const mask = (k) => (S.full || (!k && D.on) ? 'full' : !k && P.on ? 'cross' : !(k || S.kase) ? 'full' : (k || S.kase).mask || MASK[ORIGIN.get(k || S.kase).set.id] || 'full');
 
   // ---------- main canvas ----------
   const canvas = $('cube'), ctx = canvas.getContext('2d');
@@ -659,6 +663,7 @@
     if (card) card.classList.add('on');
     $('title').textContent = kase.n;
     $('group').textContent = origin.set.n + ' · ' + origin.group;
+    $('tip').textContent = kase.h || '';
     const box = $('algs');
     box.textContent = '';
     kase.a.forEach((a, i) => {
@@ -820,6 +825,111 @@
     }
   }
 
+  // ---------- video tutorials (played from YouTube, need internet) ----------
+  const ytSearch = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  function closeVideo() {
+    const m = $('video');
+    if (m) m.remove();
+    document.body.classList.remove('video');
+  }
+  function videoModal(title) {
+    closeVideo();
+    if (S.playing) setPlaying(false);
+    if (D.on && D.running) drillToggle();
+    const m = document.createElement('div'), box = document.createElement('div'), head = document.createElement('div');
+    m.id = 'video';
+    box.className = 'vbox';
+    head.className = 'vhead';
+    const name = document.createElement('b'), x = document.createElement('button');
+    name.textContent = title;
+    x.className = 'btn';
+    x.textContent = '✕ Close';
+    x.onclick = closeVideo;
+    head.append(name, x);
+    box.appendChild(head);
+    m.appendChild(box);
+    m.onclick = (e) => { if (e.target === m) closeVideo(); };
+    document.body.appendChild(m);
+    document.body.classList.add('video');
+    return box;
+  }
+  function playVideo(v, back) {
+    const url = 'https://www.youtube.com/watch?v=' + v.id;
+    // YouTube refuses to play inside a page that was opened from a file on disk: open it on YouTube instead
+    if (location.protocol === 'file:') { window.open(url, '_blank', 'noopener'); return; }
+    const box = videoModal(v.t);
+    const frame = document.createElement('div');
+    frame.className = 'vframe';
+    if (navigator.onLine === false) {
+      frame.textContent = 'Videos need an internet connection. Everything else in TwistTutor works offline.';
+    } else {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1';
+      f.title = v.t;
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      frame.appendChild(f);
+    }
+    const foot = document.createElement('div');
+    foot.className = 'vfoot';
+    const by = document.createElement('span'), a = document.createElement('a');
+    by.textContent = 'Video by ' + v.by + ' on YouTube';
+    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open on YouTube ↗';
+    foot.append(by, a);
+    if (back) {
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.textContent = '← All videos';
+      b.onclick = back;
+      foot.prepend(b);
+    }
+    box.append(frame, foot);
+  }
+  function videoButtons(box, list, back) {
+    for (const v of list) {
+      const b = document.createElement('button'), i = document.createElement('i'), t = document.createElement('span'), by = document.createElement('small');
+      b.className = 'vid';
+      i.textContent = '▶';
+      t.textContent = v.t;
+      by.textContent = v.by;
+      t.appendChild(by);
+      b.append(i, t);
+      b.onclick = () => playVideo(v, back);
+      box.appendChild(b);
+    }
+  }
+  // the "Videos" button next to the title: tutorials for this section + a YouTube search for the current case
+  function openVideos() {
+    const set = S.set === FAV && S.kase ? ORIGIN.get(S.kase).set : S.set;
+    const key = set === SOLVER ? 'Cross' : set.id;
+    const list = set === BEGIN ? BEGIN.v : VIDEOS[key] || [];
+    const box = videoModal('Video tutorials · ' + (set === SOLVER ? 'Cross' : set.n));
+    const body = document.createElement('div');
+    body.className = 'vlist';
+    if (list.length) videoButtons(body, list, openVideos);
+    else { const p = document.createElement('p'); p.textContent = 'No hand-picked video for this section yet. Search YouTube instead:'; body.appendChild(p); }
+    const link = (label, q) => {
+      const a = document.createElement('a');
+      a.className = 'vid';
+      a.href = ytSearch(q); a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<i>🔎</i>';
+      const t = document.createElement('span');
+      t.textContent = label;
+      a.appendChild(t);
+      body.appendChild(a);
+    };
+    const k = S.kase, isCase = k && !P.on && !D.on && ORIGIN.get(k).set === set;
+    if (isCase && set === BEGIN) link('Search YouTube: ' + ORIGIN.get(k).group.replace(/^Step \d+ · /, ''), 'rubiks cube beginner ' + ORIGIN.get(k).group.replace(/^Step \d+ · /, ''));
+    else if (isCase && set.id !== 'Cross') link('Search YouTube: ' + (k.n.startsWith(set.n) ? k.n : set.n + ' ' + k.n), 'rubiks cube ' + (k.n.startsWith(set.n) ? k.n : set.n + ' ' + k.n) + ' tutorial');
+    link('Search YouTube: ' + (set === BEGIN ? 'beginner method' : set === DRILL ? 'cube notation' : set === SOLVER || set.id === 'Cross' ? 'white cross' : set.n) + ' tutorials',
+      'rubiks cube ' + (set === BEGIN ? 'beginner method' : set === DRILL ? 'notation' : set === SOLVER || set.id === 'Cross' ? 'white cross' : set.n) + ' tutorial');
+    const note = document.createElement('small');
+    note.textContent = 'Videos play from YouTube and need internet. They belong to their creators.';
+    body.appendChild(note);
+    box.appendChild(body);
+  }
+
   // ---------- case list with thumbnails ----------
   let observer = null;
   function drawThumb(cv) {
@@ -829,7 +939,7 @@
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     const state = C.startState(C.parseAlg(kase.a[0].m));
     const opts = { yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: mask(kase), zoom: 1.05 };
-    if (ISO_THUMB[ORIGIN.get(kase).set.id]) C.draw3D(c, size, size, state, opts); else C.drawTop(c, size, size, state, opts);
+    if (ISO_THUMB[ORIGIN.get(kase).set.id] && !kase.top) C.draw3D(c, size, size, state, opts); else C.drawTop(c, size, size, state, opts);
   }
   function buildList() {
     if (observer) observer.disconnect();
@@ -842,13 +952,38 @@
     if (S.set === SOLVER) { buildSolverPanel(box); return; }
     if (S.set === DRILL) { buildDrillPanel(box); return; }
     if (S.set === TIMER) { buildTimerPanel(box); return; }
+    const course = S.set === BEGIN;
+    if (course) {
+      const wrap = document.createElement('div');
+      wrap.className = 'lesson';
+      for (const t of BEGIN.intro) { const p = document.createElement('p'); p.textContent = t; wrap.appendChild(p); }
+      const done = BEGIN.g.filter((g) => learned.has(g.n)).length;
+      const bar = document.createElement('div');
+      bar.className = 'progress';
+      bar.innerHTML = '<i style="width:' + Math.round(100 * done / BEGIN.g.length) + '%"></i>';
+      const count = document.createElement('small');
+      count.textContent = done + ' of ' + BEGIN.g.length + ' steps done';
+      wrap.append(bar, count);
+      const h = document.createElement('h2');
+      h.textContent = 'Watch first';
+      wrap.appendChild(h);
+      videoButtons(wrap, BEGIN.v);
+      const note = document.createElement('small');
+      note.textContent = BEGIN.vnote;
+      wrap.appendChild(note);
+      box.appendChild(wrap);
+    }
     for (const g of S.set.g) {
       const cases = g.c.filter((k) => !q || k.n.toLowerCase().includes(q) || g.n.toLowerCase().includes(q));
       if (!cases.length) continue;
       const h = document.createElement('h2');
-      h.textContent = g.n;
+      h.textContent = (course && learned.has(g.n) ? '✔ ' : '') + g.n;
+      if (course && learned.has(g.n)) h.className = 'done';
       const grid = document.createElement('div');
       grid.className = 'grid';
+      const text = document.createElement('div');
+      text.className = 'lesson';
+      for (const t of g.t || []) { const p = document.createElement('p'); p.textContent = t; text.appendChild(p); }
       for (const k of cases) {
         const card = document.createElement('div');
         card.className = 'card' + (k === S.kase ? ' on' : '');
@@ -866,7 +1001,29 @@
         grid.appendChild(card);
         observer.observe(cv);
       }
-      box.append(h, grid);
+      box.append(h, text, grid);
+      if (!course) continue;
+      const foot = document.createElement('div');
+      foot.className = 'lesson foot';
+      for (const [target, label] of g.go || []) {
+        const b = document.createElement('button');
+        b.className = 'btn';
+        b.textContent = label;
+        b.onclick = () => selectSet({ DRILL, SOLVER, TIMER, Cross: SETS[0] }[target]);
+        foot.appendChild(b);
+      }
+      const ok = document.createElement('button');
+      ok.className = 'btn ok' + (learned.has(g.n) ? ' on' : '');
+      ok.textContent = learned.has(g.n) ? '✔ I can do this step' : 'Mark this step as learned';
+      ok.onclick = () => {
+        if (learned.has(g.n)) learned.delete(g.n); else learned.add(g.n);
+        try { localStorage.setItem('tt-learn', JSON.stringify([...learned])); } catch (e) { /* ignore */ }
+        const top = $('list').scrollTop;
+        buildList();
+        $('list').scrollTop = top;
+      };
+      foot.appendChild(ok);
+      box.appendChild(foot);
     }
     if (S.set === FAV && !FAV.g.length) {
       const empty = document.createElement('div');
@@ -888,7 +1045,9 @@
     stopTimer();
     document.body.classList.toggle('timer', T.on);
     $('fav').style.visibility = P.on || D.on || T.on ? 'hidden' : '';
-    $('search').style.display = P.on || D.on || T.on ? 'none' : '';
+    $('search').style.display = P.on || D.on || T.on || set === BEGIN ? 'none' : '';
+    $('vids').style.display = T.on ? 'none' : '';
+    if (P.on || D.on || T.on) $('tip').textContent = '';
     if (T.on) { startTimerTab(); return; }
     if (D.on) { startDrill(); return; }
     if (P.on) { refreshSolver(); return; }
@@ -903,9 +1062,10 @@
 
   // ---------- wiring ----------
   const NAV = [
+    { label: 'Beginner course', short: 'Learn', set: BEGIN },
     { label: 'Move practice', short: 'Moves', set: DRILL },
     { label: 'Cross', items: [SETS[0], SOLVER] },
-    { label: 'Algorithms', items: SETS.slice(1) },
+    { label: 'Algorithms', short: 'Algs', items: SETS.slice(1) },
     { label: 'Timer', set: TIMER },
     { label: '★ Favorites', short: '★ Favs', set: FAV },
   ];
@@ -944,6 +1104,7 @@
   document.addEventListener('click', closeMenus);
   document.addEventListener('keydown', (e) => { if (e.code === 'Escape') closeMenus(); });
   $('search').oninput = buildList;
+  $('vids').onclick = openVideos;
   $('fav').onclick = () => { if (S.kase && !P.on) toggleFav(S.kase); };
   $('play').onclick = () => (D.on ? drillToggle() : setPlaying(!S.playing));
   $('next').onclick = () => { if (D.on) return nextRound(); setPlaying(false); startMove(1); };
@@ -956,6 +1117,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
     if (e.target.id === 'search') return;
+    if ($('video')) { if (e.code === 'Escape') closeVideo(); return; }
     if (T.on) {
       if (e.target.tagName === 'SELECT') return;
       if (e.code === 'Escape' && T.state !== 'idle') { stopTimer(); paintTimer(); return; } // cancel without saving
@@ -1021,7 +1183,7 @@
 
   let last = null;
   try { last = JSON.parse(localStorage.getItem('tt-last')); } catch (e) { /* ignore */ }
-  const startSet = (last && SETS.find((s) => s.id === last[0])) || SETS[0];
+  const startSet = (last && [BEGIN, ...SETS].find((s) => s.id === last[0])) || BEGIN; // first visit: the beginner course
   selectSet(startSet, last && last[1]);
 
   window.__tt = { S, P, D, T, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console

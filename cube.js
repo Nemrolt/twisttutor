@@ -92,6 +92,8 @@
       const zeros = (c.home[0] === 0) + (c.home[1] === 0) + (c.home[2] === 0);
       return zeros === 2 || (zeros === 1 && c.home[1] === -1);
     }
+    if (mask === 'layer1') // centres + the whole bottom layer
+      return c.home[1] === -1 || (c.home[0] === 0) + (c.home[1] === 0) + (c.home[2] === 0) === 2;
     if (mask === 'full' || c.home[1] !== 1) return true;
     if (mask === 'f2l') return c.home[0] === 0 && c.home[2] === 0;
     return hd === 2;
