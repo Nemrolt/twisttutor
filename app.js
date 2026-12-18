@@ -48,6 +48,16 @@
   const DRILL = { id: 'DRILL', n: 'Move practice', g: [] };
   const D = { on: false, running: true, timer: 0, wait: 2, count: 0, text: '',
     groups: { basic: true, wide: true, slice: true, rot: true } };
+  // Learning status per case ('learning' | 'learned') and the trainer's schedule (level + next review time).
+  let stat = {}, srs = {};
+  try { stat = JSON.parse(localStorage.getItem('tt-status')) || {}; srs = JSON.parse(localStorage.getItem('tt-srs')) || {}; } catch (e) { /* ignore */ }
+  const saveStat = () => {
+    try { localStorage.setItem('tt-status', JSON.stringify(stat)); localStorage.setItem('tt-srs', JSON.stringify(srs)); } catch (e) { /* ignore */ }
+  };
+  const TRAIN = { id: 'TRAIN', n: 'Trainer', g: [] };
+  const Q = { on: false, mode: 'recall', src: 'learning', group: '', kase: null, shown: false, right: 0, total: 0, free: false,
+    missed: [], asked: 0, missedAt: -9, options: [] };
+  try { Object.assign(Q, JSON.parse(localStorage.getItem('tt-train')) || {}); } catch (e) { /* ignore */ }
   const MASK = { 'Cross': 'cross', 'F2L': 'f2l', 'Winter-Variation': 'oll', '2-Look-OLL': 'oll', 'OLL': 'oll' };
   const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
@@ -659,6 +669,7 @@
     S.kase = kase; S.group = group;
     const origin = ORIGIN.get(kase);
     showFavButton();
+    showStatButton();
     document.querySelectorAll('.card.on').forEach((el) => el.classList.remove('on'));
     if (card) card.classList.add('on');
     $('title').textContent = kase.n;
@@ -675,7 +686,7 @@
       box.appendChild(row);
     });
     selectAlg(0);
-    try { localStorage.setItem('tt-last', JSON.stringify([origin.set.id, kase.n])); } catch (e) { /* ignore */ }
+    if (!Q.on) try { localStorage.setItem('tt-last', JSON.stringify([origin.set.id, kase.n])); } catch (e) { /* ignore */ }
   }
 
   // ---------- favorites ----------
@@ -901,7 +912,7 @@
   }
   // the "Videos" button next to the title: tutorials for this section + a YouTube search for the current case
   function openVideos() {
-    const set = S.set === FAV && S.kase ? ORIGIN.get(S.kase).set : S.set;
+    const set = (S.set === FAV || S.set === TRAIN) && S.kase ? ORIGIN.get(S.kase).set : S.set;
     const key = set === SOLVER ? 'Cross' : set.id;
     const list = set === BEGIN ? BEGIN.v : VIDEOS[key] || [];
     const box = videoModal('Video tutorials · ' + (set === SOLVER ? 'Cross' : set.n));
@@ -930,6 +941,217 @@
     box.appendChild(body);
   }
 
+  // ---------- learning status ----------
+  function showStatButton() {
+    const s = S.kase ? stat[favKey(S.kase)] : null;
+    $('stat').textContent = s === 'learned' ? '✔ Learned' : s === 'learning' ? '◐ Learning' : '＋ Learn';
+    $('stat').className = 'btn ' + (s || '');
+    $('stat').title = s === 'learned' ? 'You know this one. Click to clear the mark.' : s === 'learning' ? 'You are learning this one. Click to mark it as learned.' : 'Add to the cases you are learning';
+  }
+  function cycleStat() {
+    if (!S.kase) return;
+    const key = favKey(S.kase), s = stat[key];
+    if (!s) stat[key] = 'learning'; else if (s === 'learning') stat[key] = 'learned'; else delete stat[key];
+    saveStat();
+    showStatButton();
+    const top = $('list').scrollTop;
+    buildList();
+    $('list').scrollTop = top;
+  }
+
+  // ---------- trainer (spaced repetition) and recognition quiz ----------
+  const STEPS = [60e3, 10 * 60e3, 864e5, 3 * 864e5, 7 * 864e5, 21 * 864e5]; // waiting time per level
+  const span = (ms) => (ms < 36e5 ? Math.max(1, Math.round(ms / 6e4)) + ' min' : ms < 864e5 ? Math.round(ms / 36e5) + ' h'
+    : Math.round(ms / 864e5) + (Math.round(ms / 864e5) === 1 ? ' day' : ' days'));
+  function trainPool() {
+    if (Q.src === 'learning') return [...ORIGIN.keys()].filter((k) => stat[favKey(k)] === 'learning');
+    if (Q.src === 'FAV') return FAV.g[0] ? FAV.g[0].c.slice() : [];
+    const set = SETS.find((s) => s.id === Q.src) || SETS[1], all = [];
+    for (const g of set.g) if (!Q.group || g.n === Q.group) all.push(...g.c);
+    return all;
+  }
+  function trainBox() { const box = $('train'); box.textContent = ''; return box; }
+  function trainButton(box, label, cls, fn) {
+    const b = document.createElement('button');
+    b.className = 'btn ' + cls;
+    b.textContent = label;
+    b.onclick = fn;
+    box.appendChild(b);
+    return b;
+  }
+  function trainIdle(title, text, button) {
+    setPlaying(false);
+    Q.kase = null; Q.shown = false;
+    S.kase = null; S.moves = []; S.cubies = C.solved(); S.idx = 0; S.anim = null; dirty = true;
+    document.body.classList.add('asking');
+    $('title').textContent = title;
+    $('group').textContent = text;
+    $('tip').textContent = '';
+    const box = trainBox();
+    if (button) trainButton(box, 'Practise anyway', 'go', () => { Q.free = true; trainNext(); });
+  }
+  function trainNext() {
+    const pool = trainPool(), now = Date.now(), last = Q.kase;
+    if (!pool.length) {
+      return trainIdle('Nothing to train yet', Q.src === 'learning' ? 'Open a case and press "＋ Learn" to add it here — or choose a whole set in the panel.'
+        : Q.src === 'FAV' ? 'You have no favorites yet. Choose another source in the panel.' : 'This selection is empty.');
+    }
+    const others = pool.length > 1 ? pool.filter((k) => k !== last) : pool;
+    let pick;
+    if (Q.mode === 'quiz') {
+      Q.missed = Q.missed.filter((k) => others.includes(k));
+      pick = Q.missed.length && Q.asked - Q.missedAt >= 3 ? Q.missed.shift() : others[Math.floor(Math.random() * others.length)];
+      Q.asked++;
+    } else {
+      const due = others.filter((k) => srs[favKey(k)] && srs[favKey(k)].due <= now).sort((a, b) => srs[favKey(a)].due - srs[favKey(b)].due);
+      pick = due[0] || others.find((k) => !srs[favKey(k)]) || (Q.free ? others[Math.floor(Math.random() * others.length)] : null);
+      if (!pick) {
+        const next = Math.min(...pool.map((k) => (srs[favKey(k)] ? srs[favKey(k)].due : Infinity)));
+        return trainIdle('All caught up ✔', 'Nothing is due right now. Next review in ' + span(next - now) + '.', true);
+      }
+    }
+    setPlaying(false);
+    Q.kase = pick; Q.shown = false;
+    S.kase = pick; S.group = ORIGIN.get(pick).group;
+    S.moves = C.parseAlg(pick.a[0].m);
+    jumpTo(0);
+    document.body.classList.add('asking');
+    $('title').textContent = Q.mode === 'quiz' ? 'Which case is this?' : 'How do you solve this?';
+    $('group').textContent = ORIGIN.get(pick).set.n + ' · drag the cube to look around';
+    $('tip').textContent = '';
+    const box = trainBox();
+    if (Q.mode === 'recall') { trainButton(box, 'Show answer', 'go', trainReveal); return; }
+    // quiz: the right case plus up to three others, from the same group where possible
+    const o = ORIGIN.get(pick), sameGroup = o.set.g.find((g) => g.n === o.group).c, all = [].concat(...o.set.g.map((g) => g.c));
+    const options = [pick];
+    for (const list of [sameGroup, all]) {
+      const rest = list.filter((k) => !options.includes(k) && !options.some((x) => x.a[0].m === k.a[0].m));
+      while (options.length < 4 && rest.length) options.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
+    }
+    options.sort(() => Math.random() - 0.5);
+    Q.options = options.map((k) => {
+      const b = trainButton(box, '', 'opt', () => quizAnswer(k));
+      const name = document.createElement('b'), alg = document.createElement('small');
+      name.textContent = k.n;
+      alg.textContent = k.a[0].m;
+      b.append(name, alg);
+      return { k, b };
+    });
+  }
+  function trainShowCase() {
+    const k = Q.kase;
+    Q.shown = true;
+    document.body.classList.remove('asking');
+    selectCase(k, ORIGIN.get(k).group, null);
+  }
+  function trainReveal() {
+    if (!Q.kase || Q.shown) return;
+    trainShowCase();
+    setPlaying(true);
+    const e = srs[favKey(Q.kase)] || { box: 0 }, box = trainBox();
+    trainButton(box, '✗ Didn\'t know · ' + span(STEPS[0]), 'rate0', () => trainRate(0));
+    trainButton(box, '~ Hard · ' + span(STEPS[e.box]), 'rate1', () => trainRate(1));
+    trainButton(box, '✓ Knew it · ' + span(STEPS[Math.min(5, e.box + 1)]), 'rate2', () => trainRate(2));
+  }
+  function trainRate(r) {
+    if (!Q.kase || !Q.shown) return;
+    const key = favKey(Q.kase), e = srs[key] || { box: 0 };
+    e.box = r === 0 ? 0 : r === 1 ? e.box : Math.min(5, e.box + 1);
+    e.due = Date.now() + STEPS[e.box];
+    srs[key] = e;
+    // the trainer keeps the status marks up to date: level 5 of 6 counts as learned
+    if (e.box >= 4) stat[key] = 'learned'; else if (!stat[key] || r === 0) stat[key] = 'learning';
+    saveStat();
+    Q.total++;
+    if (r === 2) Q.right++;
+    buildList();
+    trainNext();
+  }
+  function quizAnswer(k) {
+    if (Q.shown) return;
+    const ok = k === Q.kase;
+    Q.total++;
+    if (ok) Q.right++; else { Q.missed.push(Q.kase); Q.missedAt = Q.asked; }
+    const chosen = Q.options.find((o) => o.k === k).b, right = Q.options.find((o) => o.k === Q.kase).b;
+    trainShowCase();
+    const box = trainBox();
+    for (const o of Q.options) { o.b.disabled = true; o.b.onclick = null; if (o.b === chosen || o.b === right) box.appendChild(o.b); }
+    right.classList.add('right');
+    if (!ok) chosen.classList.add('wrong');
+    trainButton(box, ok ? '✓ Right — next' : '✗ Not quite — next', 'go', trainNext);
+    buildList();
+  }
+  function startTrain() {
+    Q.right = Q.total = 0; Q.free = false; Q.missed = []; Q.asked = 0; Q.missedAt = -9; Q.kase = null;
+    $('algs').textContent = ''; $('moves').textContent = '';
+    buildList();
+    trainNext();
+  }
+  function buildTrainPanel(box) {
+    const wrap = document.createElement('div');
+    wrap.className = 'solver';
+    const save = () => {
+      try { localStorage.setItem('tt-train', JSON.stringify({ mode: Q.mode, src: Q.src, group: Q.group })); } catch (e) { /* ignore */ }
+      startTrain();
+    };
+    const seg = document.createElement('div');
+    seg.className = 'seg';
+    for (const [mode, label] of [['recall', 'Trainer'], ['quiz', 'Recognition quiz']]) {
+      const b = trainButton(seg, label, Q.mode === mode ? 'on' : '', () => { Q.mode = mode; save(); });
+      b.title = mode === 'recall' ? 'Recall the algorithm yourself, then rate how it went' : 'Pick the right algorithm for the picture';
+    }
+    wrap.appendChild(seg);
+    const p = document.createElement('p');
+    p.textContent = Q.mode === 'recall'
+      ? 'You see a start position. Solve it on your own cube (or in your head), then show the answer and say how it went. Cases you miss come back within minutes; cases you know wait days, then weeks.'
+      : 'You see a start position and four algorithms. Pick the one that solves it. Missed cases come back a few questions later.';
+    wrap.appendChild(p);
+    const pool = trainPool(), learning = [...ORIGIN.keys()].filter((k) => stat[favKey(k)] === 'learning').length;
+    const l = document.createElement('label'), sel = document.createElement('select');
+    const opt = (s, value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; s.appendChild(o); };
+    opt(sel, 'learning', 'Cases I am learning (' + learning + ')');
+    opt(sel, 'FAV', '★ Favorites (' + (FAV.g[0] ? FAV.g[0].c.length : 0) + ')');
+    for (const set of SETS.slice(1)) opt(sel, set.id, set.n + ' (' + set.g.reduce((n, g) => n + g.c.length, 0) + ')');
+    sel.value = Q.src;
+    sel.onchange = () => { Q.src = sel.value; Q.group = ''; save(); };
+    l.append('Train', sel);
+    wrap.appendChild(l);
+    const set = SETS.find((s) => s.id === Q.src);
+    if (set && set.g.length > 1) {
+      const l2 = document.createElement('label'), sel2 = document.createElement('select');
+      opt(sel2, '', 'All groups');
+      for (const g of set.g) opt(sel2, g.n, g.n + ' (' + g.c.length + ')');
+      sel2.value = Q.group;
+      sel2.onchange = () => { Q.group = sel2.value; save(); };
+      sel2.style.maxWidth = '230px';
+      l2.append('Group', sel2);
+      wrap.appendChild(l2);
+    }
+    const now = Date.now(), tiles = document.createElement('div');
+    tiles.className = 'tiles';
+    const tile = (label, value) => {
+      const d = document.createElement('div'), b = document.createElement('b');
+      d.className = 'stat';
+      b.textContent = value;
+      d.append(label, b);
+      tiles.appendChild(d);
+    };
+    tile('Cases', pool.length);
+    tile('Learned', pool.filter((k) => stat[favKey(k)] === 'learned').length);
+    if (Q.mode === 'recall') {
+      tile('Due now', pool.filter((k) => srs[favKey(k)] && srs[favKey(k)].due <= now).length);
+      tile('Not seen yet', pool.filter((k) => !srs[favKey(k)]).length);
+    }
+    tile('This session', Q.total ? Q.right + ' / ' + Q.total : '–');
+    wrap.appendChild(tiles);
+    const note = document.createElement('p');
+    note.textContent = Q.mode === 'recall'
+      ? 'The trainer also sets the marks for you: a case you rate becomes "Learning", and after about two weeks of knowing it, "Learned". ' + (TOUCH ? '' : 'Keys: Space shows the answer, 1 / 2 / 3 rate it.')
+      : (TOUCH ? '' : 'Keys: 1–4 pick an answer, Enter goes on.');
+    wrap.appendChild(note);
+    box.appendChild(wrap);
+  }
+
   // ---------- case list with thumbnails ----------
   let observer = null;
   function drawThumb(cv) {
@@ -952,6 +1174,17 @@
     if (S.set === SOLVER) { buildSolverPanel(box); return; }
     if (S.set === DRILL) { buildDrillPanel(box); return; }
     if (S.set === TIMER) { buildTimerPanel(box); return; }
+    if (S.set === TRAIN) { buildTrainPanel(box); return; }
+    if (SETS.includes(S.set) && !q) { // how much of this set is learned
+      const all = [].concat(...S.set.g.map((g) => g.c)), n = (v) => all.filter((k) => stat[favKey(k)] === v).length;
+      const wrap = document.createElement('div'), bar = document.createElement('div'), txt = document.createElement('small');
+      wrap.className = 'lesson';
+      bar.className = 'progress';
+      bar.innerHTML = '<i style="width:' + (100 * n('learned') / all.length) + '%"></i><i class="l" style="width:' + (100 * n('learning') / all.length) + '%"></i>';
+      txt.textContent = n('learned') + ' of ' + all.length + ' learned' + (n('learning') ? ' · ' + n('learning') + ' learning' : '');
+      wrap.append(bar, txt);
+      box.appendChild(wrap);
+    }
     const course = S.set === BEGIN;
     if (course) {
       const wrap = document.createElement('div');
@@ -996,6 +1229,7 @@
         star.title = isFav ? 'Remove from favorites' : 'Add to favorites';
         star.onclick = (e) => { e.stopPropagation(); toggleFav(k); };
         card.append(cv, k.n, star);
+        if (stat[favKey(k)]) { const dot = document.createElement('span'); dot.className = 'dot ' + stat[favKey(k)]; dot.title = stat[favKey(k)] === 'learned' ? 'Learned' : 'Learning'; card.appendChild(dot); }
         card.onclick = () => { selectCase(k, g.n, card); collapseSheet(); };
         if (S.set === FAV) makeDraggable(card, k);
         grid.appendChild(card);
@@ -1042,11 +1276,17 @@
     $('title').classList.toggle('big', D.on);
     $('back').style.visibility = $('reset').style.visibility = D.on ? 'hidden' : '';
     T.on = set === TIMER;
+    Q.on = set === TRAIN;
+    document.body.classList.toggle('train', Q.on);
+    document.body.classList.remove('asking');
+    $('train').textContent = '';
     stopTimer();
     document.body.classList.toggle('timer', T.on);
     $('fav').style.visibility = P.on || D.on || T.on ? 'hidden' : '';
-    $('search').style.display = P.on || D.on || T.on || set === BEGIN ? 'none' : '';
+    $('search').style.display = P.on || D.on || T.on || Q.on || set === BEGIN ? 'none' : '';
     $('vids').style.display = T.on ? 'none' : '';
+    $('stat').style.display = P.on || D.on || T.on ? 'none' : '';
+    if (Q.on) { startTrain(); return; }
     if (P.on || D.on || T.on) $('tip').textContent = '';
     if (T.on) { startTimerTab(); return; }
     if (D.on) { startDrill(); return; }
@@ -1066,8 +1306,9 @@
     { label: 'Move practice', short: 'Moves', set: DRILL },
     { label: 'Cross', items: [SETS[0], SOLVER] },
     { label: 'Algorithms', short: 'Algs', items: SETS.slice(1) },
+    { label: 'Trainer', short: 'Train', set: TRAIN },
     { label: 'Timer', set: TIMER },
-    { label: '★ Favorites', short: '★ Favs', set: FAV },
+    { label: '★ Favorites', short: '★', set: FAV },
   ];
   const itemLabel = (set) => (set === SETS[0] ? 'Basic cases' : set === SOLVER ? 'Solver' : set.n);
   const closeMenus = () => NAV.forEach((n) => n.wrap.classList.remove('open'));
@@ -1105,6 +1346,7 @@
   document.addEventListener('keydown', (e) => { if (e.code === 'Escape') closeMenus(); });
   $('search').oninput = buildList;
   $('vids').onclick = openVideos;
+  $('stat').onclick = cycleStat;
   $('fav').onclick = () => { if (S.kase && !P.on) toggleFav(S.kase); };
   $('play').onclick = () => (D.on ? drillToggle() : setPlaying(!S.playing));
   $('next').onclick = () => { if (D.on) return nextRound(); setPlaying(false); startMove(1); };
@@ -1124,6 +1366,16 @@
       if (T.state === 'run') { e.preventDefault(); if (!e.repeat) timerPress(); return; }   // any key stops the clock
       if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) timerPress(); }
       return;
+    }
+    if (Q.on) {
+      const digit = /^(Digit|Numpad)([1-4])$/.exec(e.code), n = digit ? +digit[2] : 0;
+      if (!Q.shown) {
+        if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (Q.mode === 'recall') trainReveal(); }
+        else if (Q.mode === 'quiz' && n && Q.kase && Q.options[n - 1]) quizAnswer(Q.options[n - 1].k);
+        return;
+      }
+      if (Q.mode === 'recall' && n && n < 4) { trainRate(n - 1); return; }
+      if (Q.mode === 'quiz' && e.code === 'Enter') { trainNext(); return; }
     }
     if (D.on) {
       if (e.code === 'Space') { e.preventDefault(); drillToggle(); } else if (e.code === 'ArrowRight') nextRound();
