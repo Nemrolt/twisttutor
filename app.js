@@ -72,6 +72,16 @@
   let own = load('tt-own', {}), days = load('tt-days', []), today = load('tt-today', { d: '', n: 0 });
   const tally = load('tt-count', { rev: 0, quiz: 0, run: 0 }), daily = load('tt-daily', {});
   let earned = load('tt-badges', null);
+
+  // Look and level: theme (auto / light / dark), letters on the stickers, what the user said about themselves, hints already shown.
+  const raw = (key) => { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } };
+  const keep = (key, value) => { try { if (value) localStorage.setItem(key, value); else localStorage.removeItem(key); } catch (e) { /* ignore */ } };
+  let theme = raw('tt-theme') || 'auto', cb = !!raw('tt-cb'), level = raw('tt-level');
+  const seen = load('tt-hints', []);
+  if (!level && raw('tt-last')) level = raw('tt-status').length > 2 ? 'fast' : 'new'; // people who used the app before the welcome screen existed
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; });
+  const standalone = () => window.matchMedia('(display-mode: standalone)').matches || !!navigator.standalone;
   const algsOf = (k) => (own[favKey(k)] || []).map((m) => ({ m, l: 'my algorithm', own: true })).concat(k.a);
   const any = (list) => list[Math.floor(Math.random() * list.length)];
   let rnd = Math.random; // swapped for a date-seeded generator when making the daily scramble
@@ -84,7 +94,7 @@
     moves: [], cubies: C.solved(), idx: 0,
     anim: null, playing: false, speed: 1,
     yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch,
-    full: false, scheme: 'yellow',
+    full: false, scheme: 'yellow', page: null,
   };
   const mask = (k) => (S.full || (!k && D.on) ? 'full' : !k && P.on ? 'cross' : !(k || S.kase) ? 'full' : (k || S.kase).mask || MASK[ORIGIN.get(k || S.kase).set.id] || 'full');
 
@@ -128,10 +138,10 @@
       ctx.clearRect(0, 0, cw, ch);
       const picking = P.on && P.solution === null, painting = X.on && !X.result;
       hits = picking || painting ? [] : null;
-      if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE, { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor });
+      if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE, { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb });
       else
       C.draw3D(ctx, cw, ch, picking ? C.crossPickState(P.placements) : S.cubies,
-        { yaw: S.yaw, pitch: S.pitch, scheme: S.scheme, mask: mask(), anim, hits });
+        { yaw: S.yaw, pitch: S.pitch, scheme: S.scheme, mask: mask(), anim, hits, letters: cb });
     }
     requestAnimationFrame(frame);
   }
@@ -306,7 +316,7 @@
     const state = C.solved();
     C.applyMoves(state, C.parseAlg(T.scramble));
     C.draw3D(c, size, size, state, { yaw: DEFAULT_VIEW.yaw + (T.flip ? Math.PI : 0), pitch: T.flip ? -DEFAULT_VIEW.pitch : DEFAULT_VIEW.pitch,
-      scheme: S.scheme, mask: 'full', zoom: 1.05 });
+      scheme: S.scheme, mask: 'full', zoom: 1.05, letters: cb });
   }
 
   // ----- the stopwatch: idle -> hold -> ready -> (inspection) -> run -----
@@ -435,7 +445,7 @@
     pts.forEach((t, i) => (i ? c.lineTo(x(i), y(t)) : c.moveTo(x(i), y(t))));
     c.stroke();
     pts.forEach((t, i) => {
-      c.fillStyle = t === lo ? '#ffc83d' : '#b9b1ff';
+      c.fillStyle = t === lo ? '#e0a100' : '#7c6cff';
       c.beginPath(); c.arc(x(i), y(t), t === lo ? 4 : 2.5, 0, 7); c.fill();
     });
     c.fillStyle = '#98a0c0'; c.font = '11px sans-serif';
@@ -843,6 +853,7 @@
     if (card) card.classList.add('on');
     $('title').textContent = kase.n;
     $('group').textContent = origin.set.n + ' · ' + origin.group;
+    $('what').style.display = WORD_OF[origin.set.id] ? '' : 'none';
     $('tip').textContent = kase.h || '';
     const box = $('algs');
     box.textContent = '';
@@ -951,6 +962,8 @@
   const sheetStops = () => [150, Math.round(window.innerHeight * 0.5), Math.round(window.innerHeight * 0.86)];
   const setSheet = (h) => $('list').style.setProperty('--sheet', h + 'px');
   function collapseSheet() { if (isPhone()) { setSheet(sheetStops()[0]); $('list').scrollTop = 0; } }
+  const isList = (set) => COURSES.includes(set) || SETS.includes(set) || set === FAV;
+  function showDetail() { if (isPhone() && document.body.classList.contains('lists')) document.body.classList.add('detail'); else collapseSheet(); }
   (function () {
     const list = $('list'), grip = $('grip');
     let d = null;
@@ -998,26 +1011,299 @@
   }
 
   // full label for wide screens, short one for phones (CSS shows one of the two)
-  function setNavLabel(n) {
-    n.button.textContent = '';
-    const full = document.createElement('span'), short = document.createElement('span');
-    full.className = 'full'; full.textContent = n.label;
-    short.className = 'short'; short.textContent = n.short || n.label;
-    n.button.append(full, short);
-  }
-  // highlight the current place in the top menu
+  // highlight the current place and build its row of tabs
   function showNav(set) {
-    for (const n of NAV) {
-      const active = n.set === set || (!!n.items && n.items.includes(set));
-      n.button.classList.toggle('on', active);
-      if (!n.items) continue;
-      setNavLabel(n);
-      if (active) { const b = document.createElement('b'); b.textContent = ' · ' + itemLabel(set); n.button.appendChild(b); }
-      const arrow = document.createElement('i');
-      arrow.textContent = '▼';
-      n.button.appendChild(arrow);
-      n.itemEls.forEach((el, i) => el.classList.toggle('on', n.items[i] === set));
+    const sec = S.page ? SECTIONS.find((s) => s.id === S.page) : sectionOf(set);
+    for (const s of SECTIONS) {
+      s.button.classList.toggle('on', s === sec);
+      if (s === sec) s.button.setAttribute('aria-current', 'page'); else s.button.removeAttribute('aria-current');
     }
+    const row = $('subnav'), pick = $('setpick');
+    row.textContent = '';
+    pick.textContent = '';
+    if (!sec || !sec.tabs) return;
+    if (ALGSETS.includes(set)) algSet = set;
+    for (const t of sec.tabs) {
+      const b = document.createElement('button');
+      b.className = 'pill' + (tabSet(t) === set ? ' on' : '');
+      b.textContent = tabLabel(t);
+      b.onclick = () => selectSet(tabSet(t));
+      if (tabSet(t) === set) sec.last = t;
+      row.appendChild(b);
+    }
+    if (!ALGSETS.includes(set)) return;
+    for (const a of ALGSETS) { // which algorithm set
+      const b = document.createElement('button');
+      b.className = 'pill notr' + (a === set ? ' on' : '');
+      b.textContent = a.n;
+      b.onclick = () => selectSet(a);
+      pick.appendChild(b);
+    }
+    const info = WORDS.find((w) => w[0] === WORD_OF[set.id]);
+    if (info) { const sm = document.createElement('small'); sm.textContent = info[1]; pick.appendChild(sm); }
+  }
+
+  // ---------- pages: Home and Me ----------
+  function showPage(name) {
+    closeVideo();
+    setPlaying(false);
+    if (T.on) stopTimer();
+    if (D.on && D.running) drillToggle();
+    S.page = name;
+    document.body.classList.add('page');
+    showNav(S.set);
+    const box = $('page');
+    box.textContent = '';
+    (name === 'home' ? buildHome : buildMe)(box);
+    box.scrollTop = 0;
+  }
+  function applyTheme() {
+    const t = theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
+    document.documentElement.dataset.theme = t;
+    const meta = document.querySelector('meta[name=theme-color]');
+    if (meta) meta.content = t === 'light' ? '#ffffff' : '#181c2e';
+  }
+  function langSelect() {
+    const sel = document.createElement('select');
+    sel.className = 'notr';
+    for (const [code, name] of Object.entries(window.i18n.LANGS)) sel.add(new Option(name, code, false, code === window.i18n.lang));
+    sel.onchange = () => window.i18n.set(sel.value);
+    return sel;
+  }
+  const dueCount = () => { const now = Date.now(); return [...ORIGIN.keys()].filter((k) => stat[favKey(k)] === 'learning' && (!srs[favKey(k)] || srs[favKey(k)].due <= now)).length; };
+  function gotoStep(set, g) { // open a course at one step
+    selectSet(set);
+    const h = [...document.querySelectorAll('#cases h2')].find((el) => el._g === g);
+    if (h) h.scrollIntoView({ block: 'start' });
+  }
+  function heroSpin(cv) { // the slowly turning cube on the home screen
+    const size = 170, dpr = Math.min(2, window.devicePixelRatio || 1), c = cv.getContext('2d');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, cube = C.solved();
+    cv.width = cv.height = size * dpr;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let t0 = null;
+    const draw = (now) => {
+      if (!cv.isConnected) return;
+      if (t0 === null) t0 = now;
+      c.clearRect(0, 0, size, size);
+      C.draw3D(c, size, size, cube, { yaw: DEFAULT_VIEW.yaw + (still ? 0 : (now - t0) / 4000), pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: 'full', letters: cb });
+      if (!still) requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+  function buildHome(box) {
+    const wrap = document.createElement('div');
+    wrap.className = 'home';
+    const add = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (parent || wrap).appendChild(e); return e; };
+    const choice = (parent, primary, title, sub, go) => {
+      const b = add('button', 'choice' + (primary ? ' primary' : ''), '', parent), s = add('span', '', '', b);
+      add('b', '', title, s);
+      add('small', '', sub, s);
+      add('i', '', '›', b);
+      b.onclick = go;
+      return b;
+    };
+    heroSpin(add('canvas'));
+    wrap.firstChild.id = 'hero';
+    if (!level) { // first visit: say what this is and ask one question
+      add('h2', '', "Learn to solve a Rubik's cube");
+      add('p', '', 'Free. No account. No ads. Works offline.');
+      const ch = add('div', 'choices');
+      const pick = (lv, set) => () => { level = lv; keep('tt-level', lv); selectSet(set); };
+      choice(ch, true, "I'm new", 'Teach me step by step', pick('new', BEGIN));
+      choice(ch, false, 'I can solve it', 'I want to get faster', pick('fast', ALGSETS[0]));
+      choice(ch, false, 'Solve my cube now', 'Enter the colours, get the moves', pick('new', FULL));
+      if (window.i18n) { const row = add('label', 'setrow'); add('span', '', '🌐', row).style.flex = 'none'; add('span', '', 'Language', row); row.appendChild(langSelect()); }
+      add('p', 'foot', 'Your progress is saved on this device only.');
+    } else {
+      const n = streakNow();
+      add('h2', '', 'Welcome back');
+      add('p', '', n > 1 ? n + '-day streak' : 'Free. No account. No ads. Works offline.');
+      const ch = add('div', 'choices');
+      const next = level === 'new' ? BEGIN.g.find((g) => !learned.has(stepKey(BEGIN, g))) : null;
+      let last = null;
+      try { last = JSON.parse(localStorage.getItem('tt-last')); } catch (e) { /* ignore */ }
+      const lastSet = last && [...COURSES, ...SETS].find((s) => s.id === last[0]);
+      if (next) {
+        choice(ch, true, learned.size ? 'Continue the course' : 'Start the course', next.n, () => gotoStep(BEGIN, next));
+        const done = BEGIN.g.filter((g) => learned.has(stepKey(BEGIN, g))).length;
+        add('div', 'progress').innerHTML = '<i style="width:' + Math.round(100 * done / BEGIN.g.length) + '%"></i>';
+        add('small', '', done + ' of ' + BEGIN.g.length + ' steps done').style.color = 'var(--dim)';
+      } else if (lastSet) choice(ch, true, 'Continue where you left off', lastSet.n + ' · ' + last[1], () => { selectSet(lastSet, last[1]); showDetail(); });
+      else choice(ch, true, 'Browse algorithms', 'F2L, OLL, PLL', () => selectSet(ALGSETS[0]));
+      const grid = add('div', 'tilegrid');
+      const tile = (big, label, go) => { const b = add('button', 'tile', '', grid); add('b', 'notr', big, b); add('small', '', label, b); b.onclick = go; };
+      const due = dueCount(), mine = daily[dayKey()];
+      tile(due ? String(due) : '✔', due ? 'Reviews due' : 'Nothing to review', () => selectSet(TRAIN));
+      tile(mine ? fmtTime(mine) : '🎲', "Today's scramble", startDaily);
+      tile('🧩', 'Solve my cube', () => selectSet(FULL));
+      if (level === 'new') tile('↻', 'Move practice', () => selectSet(DRILL)); else tile('⏱', 'Timer', () => selectSet(TIMER));
+      if (days.length) {
+        const done = today.d === dayKey() ? today.n : 0;
+        add('small', '', "Today's goal").style.color = 'var(--dim)';
+        add('div', 'progress').innerHTML = '<i style="width:' + Math.min(100, 100 * done / GOAL) + '%"></i>';
+        add('small', '', Math.min(done, GOAL) + ' of ' + GOAL + ' done' + (done >= GOAL ? ' ✔' : '')).style.color = 'var(--dim)';
+      }
+      const foot = add('p', 'foot');
+      add('button', 'link', level === 'new' ? 'I can already solve the cube' : 'Show me the beginner course', foot).onclick = () => {
+        level = level === 'new' ? 'fast' : 'new';
+        keep('tt-level', level);
+        showPage('home');
+      };
+    }
+    box.appendChild(wrap);
+  }
+
+  // ---------- cube words in plain language ----------
+  const WORDS = [
+    ['Algorithm', 'A fixed series of turns that does one job, for example flipping one piece. You repeat it from memory.'],
+    ['Notation', "Letters that stand for turns: R = right face, L = left, U = top, D = bottom, F = front, B = back. A letter alone is a quarter turn clockwise, with ' it goes the other way, with 2 it is a half turn."],
+    ['Scramble', 'A random series of turns that mixes up the cube before a solve.'],
+    ['Cross', 'The first step: four edge pieces of one colour around their centre, each one also matching the centre on its side.'],
+    ['F2L', 'First two layers. A corner and its edge are paired up and put in together, so the bottom two layers are finished in one go.'],
+    ['OLL', 'One algorithm turns the whole top face yellow. There are 57 cases.'],
+    ['PLL', 'One algorithm moves the top pieces to their places. After it the cube is solved. There are 21 cases.'],
+    ['2-Look OLL', 'Turn the top face yellow in two easier steps. Only 10 algorithms instead of 57.'],
+    ['2-Look PLL', 'Move the top pieces to their places in two easier steps. Only 6 algorithms instead of 21.'],
+    ['CFOP', 'The most used speed method: Cross, F2L, OLL, PLL.'],
+    ['Winter Variation', 'Turns the top corners yellow while you put in the last F2L pair. For advanced solvers.'],
+    ['COLL', 'Solves the top corners completely when the yellow cross is already there. For advanced solvers.'],
+    ['OLLCP', 'Like OLL, but also puts the top corners in place. For experts.'],
+    ['ZBLL', 'Solves the whole top layer with one algorithm when the yellow cross is already there. Hundreds of cases, for experts.'],
+    ['Trigger', "A short group of turns that shows up in many algorithms, like R U R' U'."],
+    ['Parity', 'A situation on 4x4 and bigger cubes that cannot happen on a 3x3. It needs a special algorithm.'],
+    ['Inspection', 'Up to 15 seconds to look at the cube before the clock starts.'],
+    ['ao5', 'Average of 5: your last five times, with the best and the worst left out.'],
+    ['ao12', 'Average of 12: your last twelve times, with the best and the worst left out.'],
+    ['DNF', 'Did not finish. The solve does not count.'],
+  ];
+  const WORD_OF = { 'Cross': 'Cross', 'F2L': 'F2L', '2-Look-OLL': '2-Look OLL', 'OLL': 'OLL', '2-Look-PLL': '2-Look PLL', 'PLL': 'PLL', 'Winter-Variation': 'Winter Variation', 'COLL': 'COLL', 'OLLCP': 'OLLCP', 'ZBLL': 'ZBLL' };
+  function showWord(word) {
+    const w = WORDS.find((x) => x[0] === word);
+    if (!w) return;
+    const box = videoModal(w[0]), body = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button');
+    body.className = 'vlist';
+    p.textContent = w[1];
+    p.style.color = 'var(--text)';
+    p.style.fontSize = '16px';
+    b.className = 'btn';
+    b.textContent = 'All cube words';
+    b.onclick = () => { showPage('me'); const h = $('words'); if (h) h.scrollIntoView({ block: 'start' }); };
+    body.append(p, b);
+    box.appendChild(body);
+  }
+
+  // One short hint the first time a tool is opened. It never comes back once closed.
+  const HINT = {
+    Beginner: 'Read a step, watch it on the cube, then try it on your own cube. Tick the step when it works.',
+    ALGS: 'Tap a case to watch it. Press ＋ Learn on the ones you want to remember. The Trainer will then quiz you on them.',
+    TRAIN: 'The Trainer shows a case. Solve it from memory, then rate yourself. Hard cases come back sooner.',
+    TIMER: 'Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.',
+    DRILL: 'A move appears. Turn your own cube, then the animation shows the answer.',
+  };
+  function addHint(box) {
+    const id = ALGSETS.includes(S.set) ? 'ALGS' : S.set.id, text = HINT[id];
+    if (!text || seen.includes(id)) return;
+    const done = () => { seen.push(id); store('tt-hints', seen); };
+    if (isPhone() && !document.body.classList.contains('lists')) { done(); toast(text, 9000); return; } // the panel is too small for a card
+    const card = document.createElement('div'), t = document.createElement('span'), x = document.createElement('button');
+    card.className = 'hintcard';
+    t.textContent = text;
+    x.textContent = '✕';
+    x.title = 'Got it';
+    x.onclick = () => { done(); card.remove(); };
+    card.append(t, x);
+    box.prepend(card);
+  }
+
+  // ---------- search across lessons, algorithms and tools ----------
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  function near(a, b) { // the same word with one typo (two in long words)
+    const max = a.length >= 8 ? 2 : 1;
+    if (Math.abs(a.length - b.length) > max) return false;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length] <= max;
+  }
+  let INDEX = null;
+  function searchIndex() {
+    if (INDEX) return INDEX;
+    const out = [];
+    const add = (label, ctx, go, extra, tool) => {
+      const key = norm([label, tr(label), ctx, tr(ctx), extra || ''].join(' '));
+      out.push({ label, ctx, go, key, words: key.split(' '), tool: !!tool });
+    };
+    add('3x3 beginner course', 'Learn', () => selectSet(BEGIN), 'start tutorial lesson how to solve beginner', true);
+    add('Whole-cube solver', 'Solve', () => selectSet(FULL), 'solve my cube enter colours', true);
+    add('Trainer', 'Practice', () => selectSet(TRAIN), 'quiz review', true);
+    add('Timer', 'Practice', () => selectSet(TIMER), 'stopwatch times scramble', true);
+    add('Move practice', 'Learn', () => selectSet(DRILL), 'notation letters', true);
+    add('Cross solver', 'Solve', () => selectSet(SOLVER), '', true);
+    add('★ Favorites', 'Practice', () => selectSet(FAV), 'favourites', true);
+    add('Your progress', 'Me', () => showPage('me'), 'streak badges backup settings language theme dark light install', true);
+    add("Today's scramble", 'Practice', startDaily, 'daily', true);
+    for (const set of MORE) add(itemLabel(set), 'Learn', () => selectSet(set));
+    for (const set of ALGSETS) add(set.n, 'Algorithms', () => selectSet(set));
+    for (const set of COURSES) for (const g of set.g) add(g.n, itemLabel(set), () => gotoStep(set, g));
+    for (const set of [...COURSES, ...SETS]) for (const g of set.g) for (const k of g.c) add(k.n, set.n + ' · ' + g.n, () => { selectSet(set, k.n); showDetail(); });
+    for (const [w, d] of WORDS) add(w, 'Cube words explained', () => showWord(w), d + ' ' + tr(d));
+    INDEX = out;
+    return out;
+  }
+  function openSearch() {
+    const box = videoModal('Search'), body = document.createElement('div'), inp = document.createElement('input'), res = document.createElement('div');
+    body.className = 'vlist';
+    inp.id = 'q';
+    inp.type = 'search';
+    inp.autocomplete = 'off';
+    inp.placeholder = 'Lesson, algorithm or tool…';
+    res.className = 'results';
+    const recent = load('tt-recent', []);
+    const row = (it) => {
+      const b = document.createElement('button'), sm = document.createElement('small');
+      b.className = 'res';
+      b.append(it.label);
+      sm.textContent = it.ctx;
+      b.appendChild(sm);
+      b.onclick = () => {
+        store('tt-recent', [[it.label, it.ctx]].concat(recent.filter((r) => r[0] !== it.label || r[1] !== it.ctx)).slice(0, 6));
+        closeVideo();
+        it.go();
+      };
+      res.appendChild(b);
+    };
+    const title = (text) => { const h = document.createElement('h3'); h.textContent = text; res.appendChild(h); };
+    const show = () => {
+      res.textContent = '';
+      const q = norm(inp.value), idx = searchIndex();
+      if (!q) {
+        const old = recent.map((r) => idx.find((it) => it.label === r[0] && it.ctx === r[1])).filter(Boolean);
+        if (old.length) { title('Recently opened'); old.forEach(row); }
+        title('Tools');
+        idx.filter((it) => it.tool).forEach(row);
+        return;
+      }
+      const toks = q.split(' '), hits = [];
+      for (const it of idx) {
+        let score = 0;
+        if (toks.every((t) => it.key.includes(t))) score = norm(it.label).startsWith(q) || norm(tr(it.label)).startsWith(q) ? 3 : 2;
+        else if (toks.every((t) => it.key.includes(t) || (t.length >= 4 && it.words.some((w) => near(t, w) || near(t, w.slice(0, t.length)))))) score = 1;
+        if (score) hits.push([score + (it.tool ? 0.5 : 0), it]);
+      }
+      hits.sort((a, b) => b[0] - a[0]);
+      hits.slice(0, 40).forEach((h) => row(h[1]));
+      if (!hits.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Nothing found. Try another word.'; res.appendChild(p); }
+    };
+    inp.oninput = show;
+    inp.onkeydown = (e) => { if (e.code === 'Enter' && res.querySelector('.res')) res.querySelector('.res').click(); };
+    body.append(inp, res);
+    box.appendChild(body);
+    show();
+    inp.focus();
   }
 
   // ---------- video tutorials (played from YouTube, need internet) ----------
@@ -1228,12 +1514,13 @@
     ['🔥', '7 days', 'Practise 7 days in a row', () => streakBest() >= 7],
     ['🔥', '30 days', 'Practise 30 days in a row', () => streakBest() >= 30],
   ];
-  function toast(text) {
+  function toast(text, ms) {
     const t = document.createElement('div');
-    t.className = 'toast';
+    t.className = 'toast' + (ms ? ' hint' : '');
     t.textContent = text;
     document.body.appendChild(t);
-    setTimeout(() => t.remove(), 4200);
+    t.onclick = () => t.remove();
+    setTimeout(() => t.remove(), ms || 4200);
   }
   function checkBadges(quiet) {
     const have = BADGES.filter((b) => b[3]()).map((b) => b[1] + '|' + b[2]);
@@ -1243,6 +1530,7 @@
   function paintStreak() {
     const n = streakNow(), done = today.d === dayKey() ? today.n : 0;
     $('streak').textContent = '🔥 ' + n;
+    $('streak').style.display = days.length ? '' : 'none';
     $('streak').classList.toggle('lit', days[days.length - 1] === dayKey());
     $('streak').title = n + '-day streak · today ' + Math.min(done, GOAL) + ' / ' + GOAL;
   }
@@ -1337,13 +1625,12 @@
     };
     reader.readAsText(file);
   }
-  function openProgress() {
-    const box = videoModal('Your progress');
+  function buildMe(box) {
     const body = document.createElement('div');
     body.className = 'vlist prog';
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; body.appendChild(e); return e; };
     const done = today.d === dayKey() ? today.n : 0, n = streakNow();
-    el('div', 'big', '🔥 ' + n + (n === 1 ? ' day' : ' days'));
+    el('div', 'big', n ? '🔥 ' + n + (n === 1 ? ' day' : ' days') : 'Your progress');
     el('small', '', 'Days in a row with practice. Longest so far: ' + streakBest() + '. A trainer rating, a quiz answer, a timed solve or a finished course step counts.');
     el('h3', '', "Today's goal");
     el('div', 'progress').innerHTML = '<i style="width:' + Math.min(100, 100 * done / GOAL) + '%"></i>';
@@ -1365,6 +1652,35 @@
       b.append(i, t, s);
       grid.appendChild(b);
     }
+    el('h3', '', 'Settings');
+    const setrow = (label, control) => { const r = el('div', 'setrow'), sp = document.createElement('span'); sp.textContent = label; r.append(sp, control); return r; };
+    if (window.i18n) setrow('Language', langSelect());
+    const look = document.createElement('div');
+    look.className = 'seg';
+    for (const [v, name] of [['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']]) {
+      const b = document.createElement('button');
+      b.className = 'btn' + (theme === v ? ' on' : '');
+      b.textContent = name;
+      b.onclick = () => { theme = v; keep('tt-theme', v); applyTheme(); dirty = true; look.querySelectorAll('.btn').forEach((x) => x.classList.toggle('on', x === b)); };
+      look.appendChild(b);
+    }
+    setrow('Look', look);
+    const letters = document.createElement('input');
+    letters.type = 'checkbox';
+    letters.checked = cb;
+    letters.onchange = () => { cb = letters.checked; keep('tt-cb', cb ? '1' : ''); dirty = true; };
+    setrow('Letters on the stickers (helps if colours are hard to tell apart)', letters);
+    if (!standalone()) {
+      el('h3', '', 'Install as an app');
+      el('small', '', 'Put TwistTutor on your home screen. It then opens like an app, works without internet and keeps your progress safe.');
+      if (installEvt) {
+        el('button', 'btn', 'Install').onclick = () => { installEvt.prompt(); installEvt = null; };
+      } else if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        el('small', '', 'On iPhone or iPad: open this page in Safari, tap the Share button, then “Add to Home Screen”.');
+      } else el('small', '', 'In your browser menu, choose “Install app” or “Add to Home Screen”.');
+    }
+    el('h3', '', 'Cube words explained').id = 'words';
+    for (const [w, d] of WORDS) { const r = el('div', 'word'), b = document.createElement('b'), sp = document.createElement('span'); b.textContent = w; sp.textContent = d; r.append(b, sp); }
     el('h3', '', 'Backup and transfer');
     el('small', '', 'Everything is stored on this device only. Save a backup file, send it to your other device (mail, cloud, cable) and load it there. Loading replaces what is on that device.');
     const row = el('div', 'seg');
@@ -1378,6 +1694,13 @@
     loadB.onclick = () => inp.click();
     inp.onchange = () => { if (inp.files[0]) backupLoad(inp.files[0], msg); };
     row.append(save, loadB, inp);
+    el('h3', '', 'About');
+    el('small', '', 'Free. No account. No ads. Works offline.');
+    el('small', '', 'Your progress is saved on this device only.');
+    const credit = $('credit2').cloneNode(true);
+    credit.removeAttribute('id');
+    credit.className = 'credit';
+    body.appendChild(credit);
     box.appendChild(body);
   }
 
@@ -1637,7 +1960,8 @@
     const opts = { yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: mask(kase), zoom: 1.05 };
     if ((ISO_THUMB[ORIGIN.get(kase).set.id] && !kase.top) || sizeOf(kase) !== 3) C.draw3D(c, size, size, state, opts); else C.drawTop(c, size, size, state, opts);
   }
-  function buildList() {
+  function buildList() { buildCases(); addHint($('cases')); }
+  function buildCases() {
     if (observer) observer.disconnect();
     observer = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { drawThumb(e.target); observer.unobserve(e.target); }
@@ -1688,6 +2012,7 @@
       if (!cases.length && !(course && !g.c.length)) continue;
       const h = document.createElement('h2');
       const sk = course ? stepKey(CS, g) : '';
+      h._g = g;
       h.textContent = (course && learned.has(sk) ? '✔ ' : '') + g.n;
       if (course && learned.has(sk)) h.className = 'done';
       const grid = document.createElement('div');
@@ -1708,7 +2033,7 @@
         star.onclick = (e) => { e.stopPropagation(); toggleFav(k); };
         card.append(cv, k.n, star);
         if (stat[favKey(k)]) { const dot = document.createElement('span'); dot.className = 'dot ' + stat[favKey(k)]; dot.title = stat[favKey(k)] === 'learned' ? 'Learned' : 'Learning'; card.appendChild(dot); }
-        card.onclick = () => { selectCase(k, g.n, card); collapseSheet(); };
+        card.onclick = () => { selectCase(k, g.n, card); showDetail(); };
         if (S.set === FAV) makeDraggable(card, k);
         grid.appendChild(card);
         observer.observe(cv);
@@ -1728,24 +2053,38 @@
       ok.className = 'btn ok' + (learned.has(sk) ? ' on' : '');
       ok.textContent = learned.has(sk) ? '✔ I can do this step' : 'Mark this step as learned';
       ok.onclick = () => {
-        if (learned.has(sk)) learned.delete(sk); else { learned.add(sk); active(); }
+        const fresh = !learned.has(sk);
+        if (fresh) { learned.add(sk); active(); } else learned.delete(sk);
         try { localStorage.setItem('tt-learn', JSON.stringify([...learned])); } catch (e) { /* ignore */ }
         const top = $('list').scrollTop;
         buildList();
         $('list').scrollTop = top;
+        if (!fresh) return;
+        const next = CS.g[CS.g.indexOf(g) + 1], heads = [...document.querySelectorAll('#cases h2')]; // on to the next step
+        if (!next) toast('🎉 You finished this course!');
+        else { const h = heads.find((x) => x._g === next); if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
       };
       foot.appendChild(ok);
       box.appendChild(foot);
     }
     if (S.set === FAV && !FAV.g.length) {
-      const empty = document.createElement('div');
-      empty.id = 'empty';
-      empty.textContent = 'No favorites yet. Click the ☆ on any case to add it here.';
+      const empty = document.createElement('div'), go = document.createElement('button');
+      empty.className = 'empty';
+      empty.textContent = 'No favorites yet. Tap the ☆ on any case to save it here.';
+      go.className = 'btn';
+      go.textContent = 'Browse algorithms';
+      go.onclick = () => selectSet(algSet);
+      empty.appendChild(go);
       box.appendChild(empty);
     }
   }
   function selectSet(set, caseName) {
     S.set = set;
+    S.page = null;
+    document.body.classList.remove('page', 'detail');
+    document.body.classList.toggle('lists', isList(set));
+    $('what').style.display = 'none';
+    document.querySelectorAll('.toast.hint').forEach((t) => t.remove());
     showNav(set);
     $('search').value = '';
     P.on = set === SOLVER;
@@ -1782,53 +2121,62 @@
   }
 
   // ---------- wiring ----------
-  const NAV = [
-    { label: 'Courses', short: 'Learn', items: COURSES },
-    { label: 'Move practice', short: 'Moves', set: DRILL },
-    { label: 'Solvers', short: 'Solve', items: [FULL, SOLVER, SETS[0]] },
-    { label: 'Algorithms', short: 'Algs', items: SETS.slice(1) },
-    { label: 'Trainer', short: 'Train', set: TRAIN },
-    { label: 'Timer', set: TIMER },
-    { label: '★ Favorites', short: '★', set: FAV },
+  // The five places. Each one (except Home and Me) has a row of tabs under the header.
+  const ALGSETS = SETS.slice(1);
+  let algSet = ALGSETS[0];
+  const ICON = {
+    home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    learn: '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13"/>',
+    solve: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+    practice: '<circle cx="12" cy="14" r="8"/><path d="M12 14V9M9 2h6M12 2v4"/>',
+    me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  };
+  const SECTIONS = [
+    { id: 'home', label: 'Home' },
+    { id: 'learn', label: 'Learn', tabs: [...COURSES, DRILL] },
+    { id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, SETS[0]] },
+    { id: 'practice', label: 'Practice', tabs: ['ALGS', TRAIN, TIMER, FAV] },
+    { id: 'me', label: 'Me' },
   ];
   const itemLabel = (set) => (set === SETS[0] ? 'Cross cases' : set === SOLVER ? 'Cross solver' : set === FULL ? 'Whole cube' : set === BEGIN ? '3x3 beginner course' : set.n);
-  const closeMenus = () => NAV.forEach((n) => n.wrap.classList.remove('open'));
-  for (const n of NAV) {
-    n.wrap = document.createElement('div');
-    n.wrap.className = 'nav';
-    n.button = document.createElement('button');
-    n.wrap.appendChild(n.button);
-    if (n.set) {
-      setNavLabel(n);
-      n.button.onclick = () => { closeMenus(); selectSet(n.set); };
-    } else {
-      const menu = document.createElement('div');
-      menu.className = 'menu';
-      n.itemEls = n.items.map((set) => {
-        const b = document.createElement('button');
-        b.append(itemLabel(set));
-        const count = set.g.reduce((sum, g) => sum + g.c.length, 0);
-        if (count) { const s = document.createElement('small'); s.textContent = count; b.appendChild(s); }
-        b.onclick = () => { closeMenus(); selectSet(set); };
-        menu.appendChild(b);
-        return b;
-      });
-      n.wrap.appendChild(menu);
-      n.button.onclick = (e) => {
-        e.stopPropagation();
-        const open = n.wrap.classList.contains('open');
-        closeMenus();
-        n.wrap.classList.toggle('open', !open);
-      };
-    }
-    $('sets').appendChild(n.wrap);
+  const tabSet = (t) => (t === 'ALGS' ? algSet : t);
+  const tabLabel = (t) => (t === 'ALGS' ? 'Algorithms' : itemLabel(t));
+  const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) : t === set)));
+  for (const s of SECTIONS) {
+    s.button = document.createElement('button');
+    s.button.className = 'tab';
+    s.button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[s.id] + '</svg>';
+    const label = document.createElement('span');
+    label.textContent = s.label;
+    s.button.appendChild(label);
+    s.button.onclick = () => (s.tabs ? selectSet(tabSet(s.last || s.tabs[0])) : showPage(s.id));
+    $('sets').appendChild(s.button);
   }
-  document.addEventListener('click', closeMenus);
-  document.addEventListener('keydown', (e) => { if (e.code === 'Escape') closeMenus(); });
+  $('logo').onclick = () => showPage('home');
+  $('find').onclick = openSearch;
+  $('what').onclick = () => { if (S.kase) showWord(WORD_OF[ORIGIN.get(S.kase).set.id]); };
+  $('tolist').onclick = () => {
+    setPlaying(false);
+    document.body.classList.remove('detail');
+    const on = document.querySelector('.card.on');
+    if (on) on.scrollIntoView({ block: 'center' });
+  };
+  $('nextcase').onclick = () => {
+    const cards = [...document.querySelectorAll('#cases .card')], i = cards.findIndex((c) => c.classList.contains('on'));
+    if (cards.length) (cards[i + 1] || cards[0]).click();
+  };
+  $('grip').addEventListener('keydown', (e) => { // the panel also opens without dragging
+    if (e.code !== 'Enter' && e.code !== 'Space') return;
+    e.preventDefault();
+    const stops = sheetStops();
+    setSheet($('list').getBoundingClientRect().height <= stops[0] + 20 ? stops[2] : stops[0]);
+  });
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { applyTheme(); dirty = true; });
+  applyTheme();
   $('search').oninput = buildList;
   $('vids').onclick = openVideos;
   $('stat').onclick = cycleStat;
-  $('streak').onclick = openProgress;
+  $('streak').onclick = () => showPage('me');
   paintStreak();
   checkBadges(true);
   $('fav').onclick = () => { if (S.kase && !P.on) toggleFav(S.kase); };
@@ -1846,8 +2194,10 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
-    if (e.target.id === 'search') return;
+    if (e.target.id === 'search' || e.target.id === 'q') { if (e.code === 'Escape') closeVideo(); return; }
     if ($('video')) { if (e.code === 'Escape') closeVideo(); return; }
+    if (e.key === '/') { e.preventDefault(); openSearch(); return; }
+    if (S.page) return;
     if (T.on) {
       if (e.target.tagName === 'SELECT') return;
       if (e.code === 'Escape' && T.state !== 'idle') { stopTimer(); paintTimer(); return; } // cancel without saving
@@ -1876,7 +2226,7 @@
     else if (e.code === 'Home') { setPlaying(false); jumpTo(0); }
   });
 
-  document.addEventListener('keyup', (e) => { if (T.on && e.code === 'Space') timerRelease(); });
+  document.addEventListener('keyup', (e) => { if (T.on && !S.page && e.code === 'Space') timerRelease(); });
   $('clock').addEventListener('pointerdown', (e) => {
     if (e.target.closest('button')) return;
     e.preventDefault();
@@ -1931,8 +2281,8 @@
     history.replaceState(null, '', location.pathname);
     startDuel(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
   };
-  openDuel();
+  if (/^#duel=/.test(location.hash)) openDuel(); else showPage('home');
   window.addEventListener('hashchange', openDuel);
 
-  window.__tt = { S, P, D, T, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
+  window.__tt = { S, P, D, T, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
 })();

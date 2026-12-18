@@ -1,7 +1,7 @@
 {
   "name": "TwistTutor",
   "short_name": "TwistTutor",
-  "description": "3x3 cube algorithm player",
+  "description": "Learn to solve the cube: courses, solver, algorithms, trainer and timer",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

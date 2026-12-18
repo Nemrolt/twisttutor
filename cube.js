@@ -182,6 +182,7 @@
     white: { U: '#f4f4f4', D: '#ffd500', F: '#1faa4b', B: '#1565d8', R: '#d92b2b', L: '#ff8a1c' },
   };
   const GREY = '#5d6470';
+  const LETTER = { '#ffd500': 'Y', '#f4f4f4': 'W', '#1565d8': 'B', '#1faa4b': 'G', '#d92b2b': 'R', '#ff8a1c': 'O' }; // for people who cannot tell the colours apart
   const BODY = '#14161a';
 
   const FACE_CORNERS = DIRS.map((d) => {
@@ -278,6 +279,13 @@
         ctx.lineWidth = Math.max(1, focal / dist * 0.09);
         ctx.fill();
         ctx.stroke();
+        if (opts.letters && LETTER[col]) {
+          ctx.font = '700 ' + Math.round(focal / dist * 0.42 * sc) + 'px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = col === '#1565d8' || col === '#d92b2b' ? '#fff' : '#000';
+          ctx.fillText(LETTER[col], (pts[0][0] + pts[1][0] + pts[2][0] + pts[3][0]) / 4, (pts[0][1] + pts[1][1] + pts[2][1] + pts[3][1]) / 4);
+        }
       }
     }
   }
