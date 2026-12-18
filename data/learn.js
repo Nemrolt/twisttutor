@@ -8,7 +8,7 @@ window.LEARN_SET = {
   ],
   v: [
     { id: '7Ron6MN45LY', t: 'Learn How to Solve a Rubik\'s Cube in 10 Minutes (Beginner Tutorial)', by: 'J Perm' },
-    { id: '24eHm4ri8WM', t: 'How to Read Algorithms (Full Notation Guide)', by: 'J Perm' },
+    { id: '24eHm4ri8WM', t: "Rubik's Cube: How to Read Algorithms (Full Notation Guide)", by: 'J Perm' },
   ],
   vnote: 'The video teaches the same layer-by-layer idea. Some last-layer steps are done a little differently there — both ways work, pick one.',
   g: [
@@ -104,27 +104,27 @@ window.LEARN_SET = {
 // Video tutorials per section (set id -> list). All checked to exist; they play from YouTube and need internet.
 window.VIDEOS = {
   DRILL: [
-    { id: '24eHm4ri8WM', t: 'How to Read Algorithms (Full Notation Guide)', by: 'J Perm' },
-    { id: 'wLuVF9Dk3AQ', t: 'Finger Tricks Tutorial (Beginner to Advanced)', by: 'J Perm' },
+    { id: '24eHm4ri8WM', t: "Rubik's Cube: How to Read Algorithms (Full Notation Guide)", by: 'J Perm' },
+    { id: 'wLuVF9Dk3AQ', t: "Rubik's Cube: Finger Tricks Tutorial (Beginner to Advanced)", by: 'J Perm' },
   ],
   Cross: [
-    { id: 'IWXpkfwimo0', t: '7 Tips For An Efficient Cross Every Solve', by: 'J Perm' },
-    { id: 'F4ju-U9OhdA', t: '8-move Cross Example/Walkthrough Solves', by: 'J Perm' },
-    { id: 'x93VB_v5ATM', t: 'Advanced Cross Tutorial', by: 'J Perm' },
+    { id: 'IWXpkfwimo0', t: "Rubik's Cube: 7 Tips For An Efficient Cross Every Solve (CFOP)", by: 'J Perm' },
+    { id: 'F4ju-U9OhdA', t: "Rubik's Cube 8-move Cross Example/Walkthrough Solves", by: 'J Perm' },
+    { id: 'x93VB_v5ATM', t: "Rubik's Cube: Advanced Cross Tutorial", by: 'J Perm' },
   ],
   F2L: [
     { id: 'Ar_Zit1VLG0', t: 'Learn F2L in 6 minutes (Full Intuitive F2L Tutorial)', by: 'J Perm' },
-    { id: 'bHvoKuN-0c4', t: '5 Tips To Immediately Improve Your F2L Look Ahead', by: 'J Perm' },
-    { id: '3B_oB2YrLvk', t: 'Advanced F2L Tutorial', by: 'J Perm' },
+    { id: 'bHvoKuN-0c4', t: "Rubik's Cube: 5 Tips To Immediately Improve Your F2L Look Ahead", by: 'J Perm' },
+    { id: '3B_oB2YrLvk', t: "Advanced F2L Tutorial (CFOP)", by: 'J Perm' },
   ],
-  '2-Look-OLL': [{ id: 'GhmYBgLoQQg', t: 'Easy 2-Look OLL Tutorial (Beginner CFOP)', by: 'J Perm' }],
+  '2-Look-OLL': [{ id: 'GhmYBgLoQQg', t: "Rubik's Cube: Easy 2-Look OLL Tutorial (Beginner CFOP)", by: 'J Perm' }],
   OLL: [
-    { id: '47JfJxU7EjM', t: 'All 57 OLL Algorithms & Finger Tricks', by: 'J Perm' },
-    { id: 'EI_ZVEphfuo', t: '7 Last Layer Tips', by: 'J Perm' },
+    { id: '47JfJxU7EjM', t: "Rubik's Cube: All 57 OLL Algorithms & Finger Tricks", by: 'J Perm' },
+    { id: 'EI_ZVEphfuo', t: "Rubik's Cube: 7 Last Layer Tips (CFOP)", by: 'J Perm' },
   ],
-  '2-Look-PLL': [{ id: 'f_Yor-ydZjs', t: 'Easy 2-Look PLL Tutorial (Beginner CFOP)', by: 'J Perm' }],
+  '2-Look-PLL': [{ id: 'f_Yor-ydZjs', t: "Rubik's Cube: Easy 2-Look PLL Tutorial (Beginner CFOP)", by: 'J Perm' }],
   PLL: [
     { id: 'JvqGU0UZPcE', t: 'Fast PLL Algorithms & Finger Tricks', by: 'J Perm' },
-    { id: 'EI_ZVEphfuo', t: '7 Last Layer Tips', by: 'J Perm' },
+    { id: 'EI_ZVEphfuo', t: "Rubik's Cube: 7 Last Layer Tips (CFOP)", by: 'J Perm' },
   ],
 };
