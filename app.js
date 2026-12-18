@@ -306,15 +306,15 @@
     const text = $('scrtext'), cv = $('scrprev');
     text.textContent = T.scramble || 'Scramble this puzzle by hand.';
     text.className = T.scramble.length > 150 ? 'long' : '';
-    const is3 = T.puzzle.startsWith('3x3') && T.scramble;
-    cv.style.display = is3 ? '' : 'none';
-    if (!is3) return;
+    const n = T.scramble ? parseInt(T.puzzle, 10) || 0 : 0; // every cube from 2x2 to 7x7 gets a picture of the scrambled state
+    cv.style.display = n ? '' : 'none';
+    if (!n) return;
     const size = cv.clientWidth || 110, dpr = window.devicePixelRatio || 1;
     cv.width = cv.height = size * dpr;
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const state = C.solved();
-    C.applyMoves(state, C.parseAlg(T.scramble));
+    const state = C.solved(n);
+    C.applyMoves(state, C.parseAlg(T.scramble, n));
     C.draw3D(c, size, size, state, { yaw: DEFAULT_VIEW.yaw + (T.flip ? Math.PI : 0), pitch: T.flip ? -DEFAULT_VIEW.pitch : DEFAULT_VIEW.pitch,
       scheme: S.scheme, mask: 'full', zoom: 1.05, letters: cb });
   }

@@ -43,13 +43,15 @@
     for (let v = -e; v <= e; v++) all.push(v);
     const tokens = str.replace(/[()\[\],]/g, ' ').replace(/[’`]/g, "'").split(/\s+/).filter(Boolean);
     for (const t of tokens) {
-      const m = /^(2?)([RLUDFBrludfbxyz])(w?)(\d?)('?)$/.exec(t);
+      const m = /^([2-9]?)([RLUDFBrludfbxyz])(w?)(\d?)('?)$/.exec(t);
       if (!m) throw new Error('Unknown move: ' + t);
       const count = (m[4] ? parseInt(m[4], 10) : 1) * (m[5] ? -1 : 1);
       if ('xyz'.includes(m[2])) { out.push({ text: t, axis: 'xyz'.indexOf(m[2]), layers: all, q: -count }); continue; }
       const wide = !!m[3] || m[2] !== m[2].toUpperCase(), f = FACES[m[2].toUpperCase()];
       if ((wide || m[1]) && n < 4) throw new Error('Unknown move: ' + t);
-      const layers = m[1] ? [f[1] * (e - 1)] : wide ? [f[1] * e, f[1] * (e - 1)] : [f[1] * e];
+      const k = m[1] ? parseInt(m[1], 10) : 0; // 3Rw = the three outer layers, 2R = only the second layer
+      if (k > n - 1) throw new Error('Unknown move: ' + t);
+      const layers = wide ? Array.from({ length: k || 2 }, (_, i) => f[1] * (e - i)) : k ? [f[1] * (e - k + 1)] : [f[1] * e];
       out.push({ text: t, axis: f[0], layers, q: f[2] * count });
     }
     return out;
@@ -276,7 +278,7 @@
         path(pts);
         ctx.fillStyle = col;
         ctx.strokeStyle = col;
-        ctx.lineWidth = Math.max(1, focal / dist * 0.09);
+        ctx.lineWidth = Math.max(0.5, focal / dist * 0.09 * sc);
         ctx.fill();
         ctx.stroke();
         if (opts.letters && LETTER[col]) {

@@ -178,7 +178,7 @@
   body.timer #scr { display: flex; gap: 14px; align-items: center; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
   #scrtext { flex: 1; font: 600 clamp(17px, 2.1vw, 24px)/1.55 Consolas, monospace; white-space: pre-wrap; word-spacing: .25em; }
   #scrtext.long { font-size: 13px; line-height: 1.4; }
-  #scrside { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  #scrside { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 84px; min-height: 96px; } /* same box for every puzzle, with or without a picture */
   #scrprev { width: 110px; height: 110px; cursor: pointer; }
   #scrnew { font-size: 12px; padding: 4px 10px; }
   body.timer #clock { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
