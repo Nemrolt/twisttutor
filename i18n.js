@@ -2,7 +2,7 @@
 // lang/<code>.js holds one table per language: English text -> translation. Text that is not in the table stays English.
 (function () {
   'use strict';
-  const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', vi: 'Tiếng Việt', hi: 'हिन्दी', zh: '中文', ja: '日本語' };
+  const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', pt: 'Português', vi: 'Tiếng Việt', hi: 'हिन्दी', zh: '中文', ja: '日本語' };
   // Texts with changing parts: {1} is copied as it is, {t1} is translated too. Checked in order, after exact matches.
   const PATTERNS = [
     [/^Move (\d+) \/ (\d+)$/, 'Move {1} / {2}'],
