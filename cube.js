@@ -1,0 +1,384 @@
+// Cube engine + canvas renderer. No dependencies; also loadable from Node for tests.
+(function (root) {
+  'use strict';
+
+  // Coordinates: +x = Right, +y = Up, +z = Front (towards the viewer).
+  const FACE_OF_DIR = ['R', 'L', 'U', 'D', 'F', 'B']; // index = axis*2 + (negative ? 1 : 0)
+  const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+
+  // Quarter turn of +90 degrees (right-hand rule) about each axis, row-major 3x3.
+  const QPOS = [
+    [1, 0, 0, 0, 0, -1, 0, 1, 0],
+    [0, 0, 1, 0, 1, 0, -1, 0, 0],
+    [0, -1, 0, 1, 0, 0, 0, 0, 1],
+  ];
+  const transpose = (m) => [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]];
+  const QNEG = QPOS.map(transpose);
+  const mulMV = (m, v) => [
+    m[0] * v[0] + m[1] * v[1] + m[2] * v[2],
+    m[3] * v[0] + m[4] * v[1] + m[5] * v[2],
+    m[6] * v[0] + m[7] * v[1] + m[8] * v[2],
+  ];
+  const mulMM = (a, b) => {
+    const r = new Array(9);
+    for (let i = 0; i < 3; i++)
+      for (let j = 0; j < 3; j++)
+        r[i * 3 + j] = a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j];
+    return r;
+  };
+
+  // face letter -> axis, affected layers, direction of a plain (clockwise) turn
+  const ALL = [-1, 0, 1];
+  const MOVES = {
+    R: [0, [1], -1], L: [0, [-1], 1], M: [0, [0], 1], r: [0, [1, 0], -1], l: [0, [-1, 0], 1], x: [0, ALL, -1],
+    U: [1, [1], -1], D: [1, [-1], 1], E: [1, [0], 1], u: [1, [1, 0], -1], d: [1, [-1, 0], 1], y: [1, ALL, -1],
+    F: [2, [1], -1], B: [2, [-1], 1], S: [2, [0], -1], f: [2, [1, 0], -1], b: [2, [-1, 0], 1], z: [2, ALL, -1],
+  };
+
+  // "R U2' (r' F)" -> [{text, axis, layers, q}]  where q = signed quarter turns (right-hand rule)
+  function parseAlg(str) {
+    const out = [];
+    const tokens = str.replace(/[()\[\],]/g, ' ').replace(/[’`]/g, "'").split(/\s+/).filter(Boolean);
+    for (const t of tokens) {
+      const m = /^([RLUDFBMESrludfbxyz])(w?)(\d?)('?)$/.exec(t);
+      if (!m) throw new Error('Unknown move: ' + t);
+      let face = m[1];
+      if (m[2]) face = face.toLowerCase();
+      const def = MOVES[face];
+      const count = m[3] ? parseInt(m[3], 10) : 1;
+      const q = def[2] * count * (m[4] ? -1 : 1);
+      out.push({ text: t, axis: def[0], layers: def[1], q });
+    }
+    return out;
+  }
+  const invertMove = (mv) => ({ text: mv.text, axis: mv.axis, layers: mv.layers, q: -mv.q });
+  const invertMoves = (moves) => moves.slice().reverse().map(invertMove);
+
+  function solved() {
+    const cubies = [];
+    for (const x of ALL) for (const y of ALL) for (const z of ALL) {
+      if (!x && !y && !z) continue;
+      cubies.push({ home: [x, y, z], pos: [x, y, z], rot: [1, 0, 0, 0, 1, 0, 0, 0, 1] });
+    }
+    return cubies;
+  }
+  const clone = (cubies) => cubies.map((c) => ({ home: c.home, pos: c.pos.slice(), rot: c.rot.slice() }));
+
+  function applyMove(cubies, mv) {
+    const n = ((mv.q % 4) + 4) % 4;
+    if (!n) return;
+    for (const c of cubies) {
+      if (mv.layers.indexOf(c.pos[mv.axis]) < 0) continue;
+      for (let i = 0; i < n; i++) {
+        c.pos = mulMV(QPOS[mv.axis], c.pos);
+        c.rot = mulMM(QPOS[mv.axis], c.rot);
+      }
+    }
+  }
+  const applyMoves = (cubies, moves) => { for (const m of moves) applyMove(cubies, m); };
+
+  // Which sticker of cubie c faces world direction index d? Returns home direction index, or -1 (inner face).
+  function homeDirIndex(c, d) {
+    const h = mulMV(transpose(c.rot), DIRS[d]);
+    const axis = h[0] ? 0 : h[1] ? 1 : 2;
+    if (c.home[axis] !== h[axis]) return -1;
+    return axis * 2 + (h[axis] < 0 ? 1 : 0);
+  }
+
+  // mask: 'cross' (only centres + bottom edges) | 'full' | 'f2l' (last-layer pieces grey) | 'oll' (last-layer pieces show only their top colour)
+  function stickerShown(c, hd, mask) {
+    if (c.hidden) return false;
+    if (mask === 'cross') {
+      const zeros = (c.home[0] === 0) + (c.home[1] === 0) + (c.home[2] === 0);
+      return zeros === 2 || (zeros === 1 && c.home[1] === -1);
+    }
+    if (mask === 'full' || c.home[1] !== 1) return true;
+    if (mask === 'f2l') return c.home[0] === 0 && c.home[2] === 0;
+    return hd === 2;
+  }
+
+  // Colour letter at a position/direction: face letter, '-' for masked grey, null for inner.
+  function facelet(cubies, pos, d, mask) {
+    for (const c of cubies) {
+      if (c.pos[0] !== pos[0] || c.pos[1] !== pos[1] || c.pos[2] !== pos[2]) continue;
+      const hd = homeDirIndex(c, d);
+      if (hd < 0) return null;
+      return stickerShown(c, hd, mask || 'full') ? FACE_OF_DIR[hd] : '-';
+    }
+    return null;
+  }
+
+  // every piece in its home place (centre twist is invisible, so it is ignored)
+  const isSolvedOriented = (cubies) => cubies.every((c) => c.pos.every((v, i) => v === c.home[i]) &&
+    ((Math.abs(c.home[0]) + Math.abs(c.home[1]) + Math.abs(c.home[2]) === 1) || c.rot.every((v, i) => v === (i % 4 === 0 ? 1 : 0))));
+
+  // Turn the whole cube until the centres are back home (undoes x/y/z rotations hidden in an algorithm).
+  function normalize(cubies) {
+    const centresHome = () => cubies.every((c) =>
+      (Math.abs(c.home[0]) + Math.abs(c.home[1]) + Math.abs(c.home[2]) !== 1) ||
+      (c.pos[0] === c.home[0] && c.pos[1] === c.home[1] && c.pos[2] === c.home[2]));
+    const X = parseAlg('x')[0], Y = parseAlg('y')[0], Z = parseAlg('z')[0];
+    const seqs = [[], [X], [X, X], [X, X, X], [Z], [Z, Z, Z]];
+    for (const s of seqs) {
+      for (let k = 0; k < 4; k++) {
+        const trial = clone(cubies);
+        applyMoves(trial, s);
+        for (let i = 0; i < k; i++) applyMove(trial, Y);
+        const save = cubies.slice();
+        cubies.splice(0, cubies.length, ...trial);
+        if (centresHome()) return cubies;
+        cubies.splice(0, cubies.length, ...save);
+      }
+    }
+    return cubies;
+  }
+
+  // The position an algorithm solves: undo it from a solved cube, held in the normal orientation.
+  function startState(moves) {
+    const c = solved();
+    applyMoves(c, invertMoves(moves));
+    return normalize(c);
+  }
+
+  // ---------- rendering ----------
+  const SCHEMES = {
+    yellow: { U: '#ffd500', D: '#f4f4f4', F: '#1565d8', B: '#1faa4b', R: '#d92b2b', L: '#ff8a1c' },
+    white: { U: '#f4f4f4', D: '#ffd500', F: '#1faa4b', B: '#1565d8', R: '#d92b2b', L: '#ff8a1c' },
+  };
+  const GREY = '#5d6470';
+  const BODY = '#14161a';
+
+  const FACE_CORNERS = DIRS.map((d) => {
+    // two in-plane unit vectors u, v with u x v = d
+    const axis = d[0] ? 0 : d[1] ? 1 : 2;
+    const s = d[axis];
+    const u = [0, 0, 0], v = [0, 0, 0];
+    u[(axis + 1) % 3] = 1;
+    v[(axis + 2) % 3] = s;
+    return { d, u, v };
+  });
+
+  /**
+   * Draw the cube.
+   * opts: { yaw, pitch, scheme, mask, anim: {axis, layers, angle} | null, zoom }
+   */
+  function draw3D(ctx, w, h, cubies, opts) {
+    const yaw = opts.yaw, pitch = opts.pitch;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const dist = 11;
+    const focal = Math.min(w, h) * 1.75 * (opts.zoom || 1);
+    const colors = SCHEMES[opts.scheme || 'yellow'];
+    const mask = opts.mask || 'full';
+    const anim = opts.anim;
+
+    const view = (p) => {
+      const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy;
+      const y2 = p[1] * cp - z1 * sp, z2 = p[1] * sp + z1 * cp;
+      return [x1, y2, z2];
+    };
+    const project = (p) => {
+      const k = focal / (dist - p[2]);
+      return [w / 2 + p[0] * k, h / 2 - p[1] * k];
+    };
+    // camera position in world space (inverse of view rotation applied to (0,0,dist))
+    const cam = [-dist * cp * sy, dist * sp, dist * cp * cy];
+
+    let ca = 1, sa = 0, ax = 0;
+    if (anim) { ca = Math.cos(anim.angle); sa = Math.sin(anim.angle); ax = anim.axis; }
+    const a1 = (ax + 1) % 3, a2 = (ax + 2) % 3;
+    const spin = (p) => {
+      const r = p.slice();
+      r[a1] = p[a1] * ca - p[a2] * sa;
+      r[a2] = p[a1] * sa + p[a2] * ca;
+      return r;
+    };
+
+    const items = cubies.map((c) => {
+      const moving = !!anim && anim.layers.indexOf(c.pos[ax]) >= 0;
+      const centre = moving ? spin(c.pos) : c.pos;
+      const dx = centre[0] - cam[0], dy = centre[1] - cam[1], dz = centre[2] - cam[2];
+      return { c, moving, slab: Math.abs(c.pos[ax] - cam[ax]), depth: dx * dx + dy * dy + dz * dz };
+    });
+    items.sort((p, q) => (q.slab - p.slab) || (q.depth - p.depth));
+
+    ctx.lineJoin = 'round';
+    for (const it of items) {
+      const c = it.c;
+      for (let d = 0; d < 6; d++) {
+        const f = FACE_CORNERS[d];
+        let n = f.d, u = f.u, v = f.v, centre = c.pos;
+        if (it.moving) { n = spin(n); u = spin(u); v = spin(v); centre = spin(centre); }
+        const fc = [centre[0] + n[0] * 0.5, centre[1] + n[1] * 0.5, centre[2] + n[2] * 0.5];
+        const facing = n[0] * (cam[0] - fc[0]) + n[1] * (cam[1] - fc[1]) + n[2] * (cam[2] - fc[2]);
+        if (facing <= 0) continue;
+        const quad = (half) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) =>
+          project(view([
+            fc[0] + (u[0] * a + v[0] * b) * half,
+            fc[1] + (u[1] * a + v[1] * b) * half,
+            fc[2] + (u[2] * a + v[2] * b) * half,
+          ])));
+        const path = (pts) => {
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < 4; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.closePath();
+        };
+        path(quad(0.5));
+        ctx.fillStyle = BODY;
+        ctx.strokeStyle = BODY;
+        ctx.lineWidth = 1;
+        ctx.fill();
+        ctx.stroke();
+        const hd = homeDirIndex(c, d);
+        if (hd < 0) continue;
+        if (opts.hits && !anim) opts.hits.push({ pts: quad(0.5), pos: c.pos.slice(), d });
+        const col = stickerShown(c, hd, mask) ? colors[FACE_OF_DIR[hd]] : GREY;
+        const pts = quad(0.4);
+        path(pts);
+        ctx.fillStyle = col;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = Math.max(1, focal / dist * 0.09);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Top-down diagram of the last layer: the U face plus the side stickers around it.
+  function drawTop(ctx, w, h, cubies, opts) {
+    const colors = SCHEMES[opts.scheme || 'yellow'];
+    const mask = opts.mask || 'full';
+    const pad = w * 0.06, strip = w * 0.1, gap = w * 0.025;
+    const cell = (w - 2 * pad - 2 * strip - 4 * gap) / 3;
+    const x0 = pad + strip + gap, y0 = x0;
+    const fill = (letter) => (letter === '-' || !letter ? GREY : colors[letter]);
+    const rect = (x, y, rw, rh, col) => {
+      const r = Math.min(rw, rh) * 0.18;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, rw, rh, r); else ctx.rect(x, y, rw, rh);
+      ctx.fillStyle = col;
+      ctx.fill();
+    };
+    for (let i = 0; i < 3; i++) {
+      const p = i - 1, off = i * (cell + gap);
+      for (let j = 0; j < 3; j++)
+        rect(x0 + off, y0 + j * (cell + gap), cell, cell, fill(facelet(cubies, [p, 1, j - 1], 2, mask)));
+      rect(x0 + off, pad, cell, strip, fill(facelet(cubies, [p, 1, -1], 5, mask)));                       // back
+      rect(x0 + off, y0 + 3 * (cell + gap), cell, strip, fill(facelet(cubies, [p, 1, 1], 4, mask)));     // front
+      rect(pad, y0 + off, strip, cell, fill(facelet(cubies, [-1, 1, p], 1, mask)));                      // left
+      rect(x0 + 3 * (cell + gap), y0 + off, strip, cell, fill(facelet(cubies, [1, 1, p], 0, mask)));     // right
+    }
+  }
+
+  // ---------- cross solver ----------
+  const eq = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+  const zeros = (h) => (h[0] === 0) + (h[1] === 0) + (h[2] === 0);
+  const CROSS_HOMES = [[0, -1, 1], [1, -1, 0], [0, -1, -1], [-1, -1, 0]]; // front, right, back, left edge
+  const ROTS = (() => { // the 24 ways to hold a cube
+    const list = [[1, 0, 0, 0, 1, 0, 0, 0, 1]], seen = new Set([list[0].join()]);
+    for (let i = 0; i < list.length; i++) for (const q of QPOS) {
+      const m = mulMM(q, list[i]).map((v) => v + 0);
+      if (!seen.has(m.join())) { seen.add(m.join()); list.push(m); }
+    }
+    return list;
+  })();
+
+  // placements: 4 entries (front, right, back, left cross edge), each null or
+  // { pos: [x,y,z] of the edge, d: direction index the cross-colour sticker faces }.
+  // Returns a cube showing just those edges (for the picking screen).
+  function crossPickState(placements) {
+    const edges = solved().filter((c) => zeros(c.home) === 1);
+    const all = solved().filter((c) => zeros(c.home) !== 1);
+    const used = new Set();
+    const rest = [];
+    for (const c of edges) {
+      const i = CROSS_HOMES.findIndex((h) => eq(h, c.home));
+      const pl = i >= 0 ? placements[i] : null;
+      if (pl) {
+        c.pos = pl.pos.slice();
+        c.rot = ROTS.find((r) => eq(mulMV(r, c.home), pl.pos) && eq(mulMV(r, [0, -1, 0]), DIRS[pl.d]));
+        used.add(pl.pos.join());
+      } else {
+        c.hidden = i >= 0;
+        rest.push(c);
+      }
+    }
+    const free = edges.map((c) => c.home).filter((h) => !used.has(h.join()));
+    for (const c of rest) {
+      const p = free.shift();
+      c.pos = p.slice();
+      c.rot = ROTS.find((r) => eq(mulMV(r, c.home), p));
+    }
+    return all.concat(edges);
+  }
+
+  // Read the four cross-edge placements out of a cube state.
+  function crossPlacements(cubies) {
+    return CROSS_HOMES.map((h) => {
+      const c = cubies.find((k) => eq(k.home, h));
+      const n = mulMV(c.rot, [0, -1, 0]);
+      return { pos: c.pos.map((v) => v + 0), d: DIRS.findIndex((v) => eq(v, n)) };
+    });
+  }
+
+  // Shortest way (fewest face turns) to solve the cross from the given placements. Returns e.g. "F R' D2".
+  let crossTable = null;
+  function solveCross(placements) {
+    if (!crossTable) {
+      const ids = new Map(), list = [];
+      for (const x of ALL) for (const y of ALL) for (const z of ALL) {
+        const p = [x, y, z];
+        if (zeros(p) !== 1) continue;
+        DIRS.forEach((n, d) => {
+          if (n[0] * x + n[1] * y + n[2] * z === 1) { ids.set(p.join() + '|' + d, list.length); list.push({ p, d }); }
+        });
+      }
+      const faces = ['F', 'R', 'U', 'L', 'D', 'B'];
+      const turn = faces.map((f) => {
+        const [axis, layers, dir] = MOVES[f];
+        const Q = dir > 0 ? QPOS[axis] : QNEG[axis];
+        return list.map(({ p, d }, id) => {
+          if (p[axis] !== layers[0]) return id;
+          const p2 = mulMV(Q, p).map((v) => v + 0), n2 = mulMV(Q, DIRS[d]);
+          return ids.get(p2.join() + '|' + DIRS.findIndex((v) => eq(v, n2)));
+        });
+      });
+      crossTable = { ids, faces, turn };
+    }
+    const { ids, faces, turn } = crossTable;
+    const code = (s) => s[0] + 24 * (s[1] + 24 * (s[2] + 24 * s[3]));
+    const decode = (k) => [k % 24, Math.floor(k / 24) % 24, Math.floor(k / 576) % 24, Math.floor(k / 13824)];
+    const start = code(placements.map((pl) => ids.get(pl.pos.join() + '|' + pl.d)));
+    const goal = code(CROSS_HOMES.map((h) => ids.get(h.join() + '|3')));
+    const parent = new Int32Array(24 * 24 * 24 * 24).fill(-1), via = new Uint8Array(parent.length);
+    parent[start] = start;
+    let queue = [start];
+    while (parent[goal] < 0 && queue.length) {
+      const next = [];
+      for (const k of queue) {
+        const s = decode(k);
+        for (let f = 0; f < 6; f++) {
+          let t = s;
+          for (let n = 0; n < 3; n++) {
+            t = t.map((id) => turn[f][id]);
+            const kk = code(t);
+            if (parent[kk] < 0) { parent[kk] = k; via[kk] = f * 3 + n; next.push(kk); }
+          }
+        }
+      }
+      queue = next;
+    }
+    if (parent[goal] < 0) return null;
+    const out = [];
+    for (let k = goal; k !== start; k = parent[k]) out.push(faces[Math.floor(via[k] / 3)] + ['', '2', "'"][via[k] % 3]);
+    return out.reverse().join(' ');
+  }
+
+  const api = {
+    crossPickState, crossPlacements, solveCross,
+    parseAlg, invertMove, invertMoves, solved, clone, applyMove, applyMoves, facelet,
+    isSolvedOriented, normalize, startState, draw3D, drawTop, SCHEMES,
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.Cube = api;
+})(typeof window !== 'undefined' ? window : globalThis);

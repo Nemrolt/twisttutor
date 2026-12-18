@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#181c2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistTutor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>TwistTutor – 3x3 algorithm player</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #101320; --panel: #181c2e; --panel2: #20253b; --line: #2e3552;
+    --text: #e9ecf8; --dim: #98a0c0; --accent: #7c6cff; --accent2: #35d0a5;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.4 "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 28px; padding: 8px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  #credit { margin-left: auto; color: var(--dim); font-size: 12px; }
+  #credit a { color: inherit; }
+  h1 { font-size: 18px; margin: 0; letter-spacing: .5px; }
+  h1 span { color: var(--accent); }
+  #sets { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav { position: relative; }
+  .nav > button { background: none; border: 0; border-radius: 8px; padding: 8px 14px; color: var(--dim); font: inherit; cursor: pointer; }
+  .nav > button:hover, .nav.open > button { background: var(--panel2); color: var(--text); }
+  .nav > button.on { color: var(--text); background: var(--panel2); box-shadow: inset 0 -2px 0 var(--accent); }
+  .nav > button b { font-weight: 600; color: var(--accent2); }
+  .nav > button i { font-style: normal; font-size: 11px; margin-left: 6px; opacity: .7; }
+  .menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; min-width: 220px; padding: 6px;
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
+  .nav.open .menu { display: block; }
+  .menu button { display: flex; justify-content: space-between; gap: 16px; width: 100%; background: none; border: 0; border-radius: 8px;
+    padding: 8px 12px; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .menu button:hover { background: #2c3454; }
+  .menu button.on { color: var(--accent2); font-weight: 600; }
+  .menu button small { color: var(--dim); font-weight: 400; }
+  .btn { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  .btn:hover { border-color: var(--accent); }
+  main { flex: 1; display: flex; min-height: 0; }
+  #list { width: 360px; border-right: 1px solid var(--line); overflow-y: auto; padding: 12px; background: var(--panel); }
+  #search { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  #list h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--dim); margin: 16px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .card { background: var(--panel2); border: 2px solid transparent; border-radius: 10px; padding: 6px 4px 8px; cursor: pointer; text-align: center; font-size: 12px; color: var(--dim); }
+  .card:hover { border-color: var(--line); color: var(--text); }
+  .card.on { border-color: var(--accent2); color: var(--text); }
+  .card canvas { width: 80px; height: 80px; display: block; margin: 0 auto 2px; }
+  #stage { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 14px 18px; gap: 10px; }
+  #title { font-size: 22px; font-weight: 600; }
+  #titlerow { display: flex; align-items: center; gap: 10px; }
+  #fav { background: none; border: 0; font-size: 26px; line-height: 1; cursor: pointer; color: var(--dim); padding: 0 4px; }
+  #fav.on, .star.on { color: #ffc83d; }
+  #fav:hover, .star:hover { color: #ffe08a; }
+  .card { position: relative; }
+  .card.drop { border-color: var(--accent); }
+  .card[draggable=true] { cursor: grab; }
+  .star { position: absolute; top: 1px; right: 5px; font-size: 17px; color: #586089; }
+  #empty { color: var(--dim); padding: 24px 8px; text-align: center; }
+  #title.big { font: 700 72px/1.1 Consolas, monospace; color: var(--accent2); }
+  .solver label { margin: 8px 2px; color: var(--text); }
+  .solver h2 { margin-top: 18px; }
+  .solver table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  .solver td { padding: 4px 6px; border-top: 1px solid var(--line); color: var(--dim); }
+  .solver td:first-child { font: 600 14px Consolas, monospace; color: var(--text); white-space: nowrap; }
+  .solver p { color: var(--dim); font-size: 13px; margin: 12px 2px; }
+  .edge { display: flex; align-items: center; gap: 8px; width: 100%; margin: 6px 0; padding: 9px 10px; text-align: left; }
+  .edge.on { border-color: var(--accent2); background: #23304a; }
+  .edge i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+  .edge small { margin-left: auto; color: var(--dim); }
+  .edge small.ok { color: var(--accent2); }
+  #group { color: var(--dim); font-size: 13px; }
+  #view { flex: 1; min-height: 220px; position: relative; }
+  #cube { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  #cube:active { cursor: grabbing; }
+  #hint { position: absolute; right: 4px; bottom: 0; color: var(--dim); font-size: 12px; pointer-events: none; }
+  #algs { display: flex; flex-direction: column; gap: 4px; max-height: 132px; overflow-y: auto; }
+  .alg { display: flex; gap: 10px; align-items: baseline; padding: 5px 10px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; font-family: Consolas, monospace; }
+  .alg:hover { background: var(--panel); }
+  .alg.on { background: var(--panel2); border-color: var(--accent); }
+  .alg small { color: var(--dim); font-family: "Segoe UI", system-ui, sans-serif; }
+  #moves { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; }
+  .mv { min-width: 38px; text-align: center; padding: 6px 8px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); font: 600 16px Consolas, monospace; cursor: pointer; color: var(--dim); }
+  .mv.done { color: var(--text); background: #26304a; }
+  .mv.now { background: var(--accent2); border-color: var(--accent2); color: #06281f; }
+  #controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #play { background: var(--accent); border-color: var(--accent); min-width: 88px; font-weight: 600; }
+  label { color: var(--dim); display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  #status { margin-left: auto; color: var(--dim); font-size: 13px; }
+  body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  @media (max-width: 800px) {
+    header { gap: 8px; padding: 6px 8px; flex-wrap: wrap; }
+    .nav > button { padding: 7px 9px; }
+    #stage { padding: 8px 10px; gap: 6px; }
+    #title { font-size: 18px; } #title.big { font-size: 54px; }
+    #hint { display: none; }
+    #algs { max-height: 76px; }
+    .mv { min-width: 32px; padding: 4px 6px; font-size: 14px; }
+    #status { margin-left: 0; }
+    main { flex-direction: column-reverse; }
+    #list { width: auto; border-right: 0; border-top: 1px solid var(--line); max-height: 40vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Twist<span>Tutor</span></h1>
+  <div id="sets"></div>
+  <small id="credit">Algorithm lists from <a href="https://cubingapp.com/algorithms/F2L" target="_blank" rel="noopener">cubingapp.com</a></small>
+</header>
+<main>
+  <aside id="list">
+    <input id="search" placeholder="Search cases…" autocomplete="off">
+    <div id="cases"></div>
+  </aside>
+  <section id="stage">
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="fav" title="Add to favorites (F)">☆</button></div>
+      <div id="group"></div>
+    </div>
+    <div id="view"><canvas id="cube"></canvas><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="algs"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label><input type="checkbox" id="full"> all colours</label>
+      <label><input type="checkbox" id="white"> white on top</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<script src="data/algs.js"></script>
+<script src="cube.js"></script>
+<script src="app.js"></script>
+<script>
+  // Offline copy (only possible when the page comes from a web address, not from a file on disk).
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
