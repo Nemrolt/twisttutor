@@ -139,6 +139,8 @@
   .seg input[type=text] { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 15px Consolas, monospace; }
   #langrow { display: flex; align-items: center; gap: 8px; margin: 14px 4px 0; font-size: 13px; color: var(--muted); }
   #langrow select { flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  .prog > .btn { margin: 6px 6px 0 0; }
+  .toast + .toast { bottom: 76px; }
   .solver p.warn { color: #ff8585; }
   body.full #moves { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
   body.full #moves .mv { flex: none; }
@@ -306,6 +308,7 @@
 <script src="i18n.js"></script>
 <script src="data/algs.js"></script>
 <script src="data/learn.js"></script>
+<script src="data/more.js"></script>
 <script src="cube.js"></script>
 <script src="solver.js"></script>
 <script src="app.js"></script>

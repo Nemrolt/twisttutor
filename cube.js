@@ -36,7 +36,26 @@
   };
 
   // "R U2' (r' F)" -> [{text, axis, layers, q}]  where q = signed quarter turns (right-hand rule)
-  function parseAlg(str) {
+  // Other cube sizes (2x2, 4x4): layers sit at half steps, e.g. -1.5, -0.5, 0.5, 1.5 on a 4x4.
+  const FACES = { R: [0, 1, -1], L: [0, -1, 1], U: [1, 1, -1], D: [1, -1, 1], F: [2, 1, -1], B: [2, -1, 1] };
+  function parseAlgN(str, n) {
+    const out = [], e = (n - 1) / 2, all = [];
+    for (let v = -e; v <= e; v++) all.push(v);
+    const tokens = str.replace(/[()\[\],]/g, ' ').replace(/[’`]/g, "'").split(/\s+/).filter(Boolean);
+    for (const t of tokens) {
+      const m = /^(2?)([RLUDFBrludfbxyz])(w?)(\d?)('?)$/.exec(t);
+      if (!m) throw new Error('Unknown move: ' + t);
+      const count = (m[4] ? parseInt(m[4], 10) : 1) * (m[5] ? -1 : 1);
+      if ('xyz'.includes(m[2])) { out.push({ text: t, axis: 'xyz'.indexOf(m[2]), layers: all, q: -count }); continue; }
+      const wide = !!m[3] || m[2] !== m[2].toUpperCase(), f = FACES[m[2].toUpperCase()];
+      if ((wide || m[1]) && n < 4) throw new Error('Unknown move: ' + t);
+      const layers = m[1] ? [f[1] * (e - 1)] : wide ? [f[1] * e, f[1] * (e - 1)] : [f[1] * e];
+      out.push({ text: t, axis: f[0], layers, q: f[2] * count });
+    }
+    return out;
+  }
+  function parseAlg(str, size) {
+    if (size && size !== 3) return parseAlgN(str, size);
     const out = [];
     const tokens = str.replace(/[()\[\],]/g, ' ').replace(/[’`]/g, "'").split(/\s+/).filter(Boolean);
     for (const t of tokens) {
@@ -54,15 +73,17 @@
   const invertMove = (mv) => ({ text: mv.text, axis: mv.axis, layers: mv.layers, q: -mv.q });
   const invertMoves = (moves) => moves.slice().reverse().map(invertMove);
 
-  function solved() {
-    const cubies = [];
-    for (const x of ALL) for (const y of ALL) for (const z of ALL) {
-      if (!x && !y && !z) continue;
-      cubies.push({ home: [x, y, z], pos: [x, y, z], rot: [1, 0, 0, 0, 1, 0, 0, 0, 1] });
+  function solved(size) {
+    const cubies = [], n = size || 3, e = (n - 1) / 2, all = [];
+    for (let v = -e; v <= e; v++) all.push(v);
+    for (const x of all) for (const y of all) for (const z of all) {
+      if (Math.abs(x) < e && Math.abs(y) < e && Math.abs(z) < e) continue; // inside the cube
+      cubies.push({ home: [x, y, z], pos: [x, y, z], rot: [1, 0, 0, 0, 1, 0, 0, 0, 1], e });
     }
     return cubies;
   }
-  const clone = (cubies) => cubies.map((c) => ({ home: c.home, pos: c.pos.slice(), rot: c.rot.slice() }));
+  const clone = (cubies) => cubies.map((c) => ({ home: c.home, pos: c.pos.slice(), rot: c.rot.slice(), e: c.e }));
+  const inner = (c) => (Math.abs(c.home[0]) < c.e) + (Math.abs(c.home[1]) < c.e) + (Math.abs(c.home[2]) < c.e); // 2 = centre, 1 = edge, 0 = corner
 
   function applyMove(cubies, mv) {
     const n = ((mv.q % 4) + 4) % 4;
@@ -81,7 +102,7 @@
   function homeDirIndex(c, d) {
     const h = mulMV(transpose(c.rot), DIRS[d]);
     const axis = h[0] ? 0 : h[1] ? 1 : 2;
-    if (c.home[axis] !== h[axis]) return -1;
+    if (c.home[axis] !== h[axis] * c.e) return -1;
     return axis * 2 + (h[axis] < 0 ? 1 : 0);
   }
 
@@ -92,9 +113,10 @@
       const zeros = (c.home[0] === 0) + (c.home[1] === 0) + (c.home[2] === 0);
       return zeros === 2 || (zeros === 1 && c.home[1] === -1);
     }
-    if (mask === 'layer1') // centres + the whole bottom layer
-      return c.home[1] === -1 || (c.home[0] === 0) + (c.home[1] === 0) + (c.home[2] === 0) === 2;
-    if (mask === 'full' || c.home[1] !== 1) return true;
+    if (mask === 'layer1') return c.home[1] === -c.e || inner(c) === 2; // centres + the whole bottom layer
+    if (mask === 'centres') return inner(c) === 2;
+    if (mask === 'reduced') return inner(c) >= 1; // centres and edges, corners grey
+    if (mask === 'full' || c.home[1] !== c.e) return true;
     if (mask === 'f2l') return c.home[0] === 0 && c.home[2] === 0;
     return hd === 2;
   }
@@ -114,12 +136,24 @@
   const isSolvedOriented = (cubies) => cubies.every((c) => c.pos.every((v, i) => v === c.home[i]) &&
     ((Math.abs(c.home[0]) + Math.abs(c.home[1]) + Math.abs(c.home[2]) === 1) || c.rot.every((v, i) => v === (i % 4 === 0 ? 1 : 0))));
 
+  // every face shows one colour (works for any size; the cube may be held any way round)
+  function looksSolved(cubies) {
+    const seen = {};
+    for (const c of cubies) for (let d = 0; d < 6; d++) {
+      const hd = homeDirIndex(c, d);
+      if (hd < 0) continue;
+      if (seen[d] === undefined) seen[d] = hd; else if (seen[d] !== hd) return false;
+    }
+    return true;
+  }
+
   // Turn the whole cube until the centres are back home (undoes x/y/z rotations hidden in an algorithm).
   function normalize(cubies) {
-    const centresHome = () => cubies.every((c) =>
-      (Math.abs(c.home[0]) + Math.abs(c.home[1]) + Math.abs(c.home[2]) !== 1) ||
-      (c.pos[0] === c.home[0] && c.pos[1] === c.home[1] && c.pos[2] === c.home[2]));
-    const X = parseAlg('x')[0], Y = parseAlg('y')[0], Z = parseAlg('z')[0];
+    const e = cubies[0].e, n = 2 * e + 1;
+    const centresHome = e === 0.5
+      ? () => cubies.some((c) => c.home.every((v) => v === -e) && c.pos.every((v) => v === -e) && c.rot.every((v, i) => v === (i % 4 === 0 ? 1 : 0))) // 2x2: no centres, one corner is the anchor
+      : () => cubies.every((c) => inner(c) !== 2 || c.home.every((v, i) => Math.abs(v) < e || c.pos[i] === v));
+    const X = parseAlg('x', n)[0], Y = parseAlg('y', n)[0], Z = parseAlg('z', n)[0];
     const seqs = [[], [X], [X, X], [X, X, X], [Z], [Z, Z, Z]];
     for (const s of seqs) {
       for (let k = 0; k < 4; k++) {
@@ -136,8 +170,8 @@
   }
 
   // The position an algorithm solves: undo it from a solved cube, held in the normal orientation.
-  function startState(moves) {
-    const c = solved();
+  function startState(moves, size) {
+    const c = solved(size);
     applyMoves(c, invertMoves(moves));
     return normalize(c);
   }
@@ -172,8 +206,10 @@
     const colors = SCHEMES[opts.scheme || 'yellow'];
     const mask = opts.mask || 'full';
     const anim = opts.anim;
+    const sc = 3 / (2 * cubies[0].e + 1); // every size is drawn as big as a 3x3
 
-    const view = (p) => {
+    const view = (q) => {
+      const p = [q[0] * sc, q[1] * sc, q[2] * sc];
       const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy;
       const y2 = p[1] * cp - z1 * sp, z2 = p[1] * sp + z1 * cp;
       return [x1, y2, z2];
@@ -183,7 +219,7 @@
       return [w / 2 + p[0] * k, h / 2 - p[1] * k];
     };
     // camera position in world space (inverse of view rotation applied to (0,0,dist))
-    const cam = [-dist * cp * sy, dist * sp, dist * cp * cy];
+    const cam = [-dist * cp * sy / sc, dist * sp / sc, dist * cp * cy / sc];
 
     let ca = 1, sa = 0, ax = 0;
     if (anim) { ca = Math.cos(anim.angle); sa = Math.sin(anim.angle); ax = anim.axis; }
@@ -379,7 +415,7 @@
   const api = {
     crossPickState, crossPlacements, solveCross,
     parseAlg, invertMove, invertMoves, solved, clone, applyMove, applyMoves, facelet,
-    isSolvedOriented, normalize, startState, draw3D, drawTop, SCHEMES,
+    isSolvedOriented, looksSolved, normalize, startState, draw3D, drawTop, SCHEMES,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Cube = api;

@@ -18,7 +18,11 @@
   let learned = new Set();
   try { learned = new Set(JSON.parse(localStorage.getItem('tt-learn')) || []); } catch (e) { /* ignore */ }
   const ORIGIN = new Map(); // case -> the set and group it belongs to
-  for (const set of [BEGIN, ...SETS]) for (const g of set.g) for (const k of g.c) ORIGIN.set(k, { set, group: g.n });
+  const MORE = window.MORE_SETS || []; // courses for other cube sizes
+  const COURSES = [BEGIN, ...MORE];
+  for (const set of [BEGIN, ...MORE, ...SETS]) for (const g of set.g) for (const k of g.c) ORIGIN.set(k, { set, group: g.n });
+  const sizeOf = (k) => (k && ORIGIN.get(k).set.size) || 3;
+  const stepKey = (set, g) => (set === BEGIN ? g.n : set.id + '|' + g.n);
   const favKey = (k) => ORIGIN.get(k).set.id + '|' + k.n;
   const TOUCH = window.matchMedia('(pointer: coarse)').matches;
   let favs = new Set();
@@ -153,7 +157,7 @@
   }
   function jumpTo(n) {
     S.anim = null;
-    S.cubies = C.startState(S.moves);
+    S.cubies = C.startState(S.moves, sizeOf(S.kase));
     C.applyMoves(S.cubies, S.moves.slice(0, n));
     S.idx = n;
     dirty = true;
@@ -183,7 +187,7 @@
   function selectAlg(i) {
     S.algIdx = i;
     setPlaying(false);
-    S.moves = C.parseAlg(variant(S.algs[i].m));
+    S.moves = C.parseAlg(variant(S.algs[i].m), sizeOf(S.kase));
     [...$('algs').children].forEach((el, k) => el.classList.toggle('on', k === i));
     buildChips();
     jumpTo(0);
@@ -275,6 +279,7 @@
   }
   function newScramble() {
     T.daily = '';
+    T.duel = null;
     const p = T.puzzle, n = { '2x2': [2, 9], '3x3': [3, 20], '3x3 one-handed': [3, 20], '4x4': [4, 40], '5x5': [5, 60], '6x6': [6, 80], '7x7': [7, 100] }[p];
     if (n) T.scramble = cubeScramble(n[0], n[1]);
     else if (p === 'Skewb') T.scramble = simpleScramble('RLUB', 9).join(' ');
@@ -393,6 +398,7 @@
     T.pb = eff(solve) !== Infinity && before !== null && eff(solve) < before;
     if (T.daily === dayKey() && eff(solve) !== Infinity && !(daily[T.daily] < eff(solve))) { daily[T.daily] = eff(solve); store('tt-daily', { [T.daily]: daily[T.daily] }); }
     saveTimes();
+    if (T.duel && eff(solve) !== Infinity) duelDone(eff(solve));
     active();
     newScramble();
     paintTimer();
@@ -1130,23 +1136,24 @@
       return f + m[2] + m[3] + (keep ? m[4] : m[4] ? '' : "'");
     }).join(' ');
   }
-  const variant = (m) => (Q.on && Q.pre ? Q.pre + ' ' : '') + (Q.on && Q.mir ? mirrorAlg(m) : m);
+  const variant = (m) => (sizeOf(S.kase) !== 3 ? m : (Q.on && Q.pre ? Q.pre + ' ' : '') + (Q.on && Q.mir ? mirrorAlg(m) : m));
   // '' when the moves solve the case (a final turn of the top is allowed), otherwise a message for the user
   function checkOwn(k, text) {
     let moves;
-    try { moves = C.parseAlg(text); } catch (e) { return 'I cannot read that. Use letters like R U R\' U2, separated by spaces.'; }
+    const sz = sizeOf(k), lim = (sz - 1) / 2;
+    try { moves = C.parseAlg(text, sz); } catch (e) { return 'I cannot read that. Use letters like R U R\' U2, separated by spaces.'; }
     if (!moves.length) return 'Type the moves first.';
-    const st = C.startState(C.parseAlg(k.a[0].m)), ref = C.solved(), m = k.mask || MASK[ORIGIN.get(k).set.id] || 'full';
+    const st = C.startState(C.parseAlg(k.a[0].m, sz), sz), ref = C.solved(sz), m = k.mask || MASK[ORIGIN.get(k).set.id] || 'full';
     C.applyMoves(st, moves);
     C.normalize(st);
     const same = () => {
-      for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) for (let d = 0; d < 6; d++) {
+      for (let x = -lim; x <= lim; x++) for (let y = -lim; y <= lim; y++) for (let z = -lim; z <= lim; z++) for (let d = 0; d < 6; d++) {
         const f = C.facelet(st, [x, y, z], d, m);
         if (f && f !== '-' && f !== C.facelet(ref, [x, y, z], d, 'full')) return false;
       }
       return true;
     };
-    for (let i = 0; i < 4; i++) { if (same()) return ''; C.applyMoves(st, C.parseAlg('U')); }
+    for (let i = 0; i < 4; i++) { if (same()) return ''; C.applyMoves(st, C.parseAlg('U', sz)); }
     return 'These moves do not solve this case.';
   }
   function addOwnRow(box, kase) {
@@ -1266,6 +1273,40 @@
     showScramble();
     $('group').textContent = "3x3 · today's scramble — the same for everyone";
   }
+  // ---------- challenge a friend ----------
+  // No account and no server: the scramble (as a seed) and the time to beat travel inside a link.
+  function startDuel(seed, rival) {
+    closeVideo();
+    T.puzzle = '3x3';
+    selectSet(TIMER);
+    rnd = seeded(seed);
+    T.scramble = cubeScramble(3, 20);
+    rnd = Math.random;
+    T.duel = { seed, rival: rival || 0 };
+    showScramble();
+    $('group').textContent = '3x3 · ' + (rival ? 'challenge — time to beat: ' + fmtTime(rival) : 'challenge — solve it, then send the link to a friend');
+  }
+  function duelDone(ms) {
+    const d = T.duel;
+    T.duel = null;
+    const box = videoModal('Challenge'), body = document.createElement('div');
+    body.className = 'vlist prog';
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; body.appendChild(e); return e; };
+    if (d.rival) el('div', 'big', ms < d.rival ? 'You win! 🎉' : ms > d.rival ? 'Your friend wins this time.' : 'A tie!');
+    el('h3', '', 'You: ' + fmtTime(ms));
+    if (d.rival) el('h3', '', 'Friend: ' + fmtTime(d.rival));
+    el('small', '', d.rival ? 'Send your time back, or start a rematch with a new scramble.' : 'Send the link — your friend gets the same scramble and your time to beat.');
+    const link = location.origin + location.pathname + '#duel=' + d.seed + '-' + Math.round(ms);
+    const send = el('button', 'btn', d.rival ? 'Send your result back' : 'Send the challenge');
+    send.onclick = () => {
+      const text = tr('Can you beat my time on this scramble?');
+      if (navigator.share) navigator.share({ title: 'TwistTutor', text, url: link }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link).then(() => toast('Link copied — paste it into a message'), () => window.prompt('', link));
+      else window.prompt('', link);
+    };
+    el('button', 'btn', 'Rematch with a new scramble').onclick = () => startDuel(1 + Math.floor(Math.random() * 1e9));
+    box.appendChild(body);
+  }
   // ---------- backup ----------
   function backupSave() {
     const data = {};
@@ -1312,6 +1353,9 @@
     el('small', '', mine ? 'Your time today: ' + fmtTime(mine) + '. A new scramble comes tomorrow.' : 'One 3x3 scramble per day, the same for everyone who uses TwistTutor.');
     const go = el('button', 'btn', mine ? 'Try it again' : "Solve today's scramble");
     go.onclick = startDaily;
+    el('h3', '', 'Challenge a friend');
+    el('small', '', 'Solve a scramble, then send the link. Your friend gets the same scramble and sees your time to beat. No account needed.');
+    el('button', 'btn', '⚔ Start a challenge').onclick = () => startDuel(1 + Math.floor(Math.random() * 1e9));
     el('h3', '', 'Badges · ' + BADGES.filter((b) => b[3]()).length + ' of ' + BADGES.length);
     const grid = el('div', 'badges');
     for (const [icon, name, how, test] of BADGES) {
@@ -1414,7 +1458,7 @@
     Q.pre = !Q.turn || sid === 'Cross' || sid === 'Beginner' ? '' : sid === 'F2L' ? any(['', 'y', "y'", 'y2']) : any(['', 'U', "U'", 'U2']);
     Q.mir = !!Q.flip && Q.mode === 'recall' && sid !== 'Beginner' && Math.random() < 0.5;
     Q.t0 = performance.now();
-    S.moves = C.parseAlg(variant(algsOf(pick)[0].m));
+    S.moves = C.parseAlg(variant(algsOf(pick)[0].m), sizeOf(pick));
     jumpTo(0);
     document.body.classList.add('asking');
     $('title').textContent = Q.mode === 'quiz' ? 'Which case is this?' : 'How do you solve this?';
@@ -1589,9 +1633,9 @@
     cv.width = cv.height = size * dpr;
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const state = C.startState(C.parseAlg(kase.a[0].m));
+    const state = C.startState(C.parseAlg(kase.a[0].m, sizeOf(kase)), sizeOf(kase));
     const opts = { yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: mask(kase), zoom: 1.05 };
-    if (ISO_THUMB[ORIGIN.get(kase).set.id] && !kase.top) C.draw3D(c, size, size, state, opts); else C.drawTop(c, size, size, state, opts);
+    if ((ISO_THUMB[ORIGIN.get(kase).set.id] && !kase.top) || sizeOf(kase) !== 3) C.draw3D(c, size, size, state, opts); else C.drawTop(c, size, size, state, opts);
   }
   function buildList() {
     if (observer) observer.disconnect();
@@ -1616,33 +1660,36 @@
       wrap.append(bar, txt);
       box.appendChild(wrap);
     }
-    const course = S.set === BEGIN;
+    const course = COURSES.includes(S.set), CS = S.set;
     if (course) {
       const wrap = document.createElement('div');
       wrap.className = 'lesson';
-      for (const t of BEGIN.intro) { const p = document.createElement('p'); p.textContent = t; wrap.appendChild(p); }
-      const done = BEGIN.g.filter((g) => learned.has(g.n)).length;
+      for (const t of CS.intro) { const p = document.createElement('p'); p.textContent = t; wrap.appendChild(p); }
+      const done = CS.g.filter((g) => learned.has(stepKey(CS, g))).length;
       const bar = document.createElement('div');
       bar.className = 'progress';
-      bar.innerHTML = '<i style="width:' + Math.round(100 * done / BEGIN.g.length) + '%"></i>';
+      bar.innerHTML = '<i style="width:' + Math.round(100 * done / CS.g.length) + '%"></i>';
       const count = document.createElement('small');
-      count.textContent = done + ' of ' + BEGIN.g.length + ' steps done';
+      count.textContent = done + ' of ' + CS.g.length + ' steps done';
       wrap.append(bar, count);
-      const h = document.createElement('h2');
-      h.textContent = 'Watch first';
-      wrap.appendChild(h);
-      videoButtons(wrap, BEGIN.v);
-      const note = document.createElement('small');
-      note.textContent = BEGIN.vnote;
-      wrap.appendChild(note);
+      if (CS.v) {
+        const h = document.createElement('h2');
+        h.textContent = 'Watch first';
+        wrap.appendChild(h);
+        videoButtons(wrap, CS.v);
+        const note = document.createElement('small');
+        note.textContent = CS.vnote;
+        wrap.appendChild(note);
+      }
       box.appendChild(wrap);
     }
     for (const g of S.set.g) {
       const cases = g.c.filter((k) => !q || k.n.toLowerCase().includes(q) || g.n.toLowerCase().includes(q));
-      if (!cases.length) continue;
+      if (!cases.length && !(course && !g.c.length)) continue;
       const h = document.createElement('h2');
-      h.textContent = (course && learned.has(g.n) ? '✔ ' : '') + g.n;
-      if (course && learned.has(g.n)) h.className = 'done';
+      const sk = course ? stepKey(CS, g) : '';
+      h.textContent = (course && learned.has(sk) ? '✔ ' : '') + g.n;
+      if (course && learned.has(sk)) h.className = 'done';
       const grid = document.createElement('div');
       grid.className = 'grid';
       const text = document.createElement('div');
@@ -1674,14 +1721,14 @@
         const b = document.createElement('button');
         b.className = 'btn';
         b.textContent = label;
-        b.onclick = () => selectSet({ DRILL, SOLVER, TIMER, FULL, Cross: SETS[0] }[target]);
+        b.onclick = () => selectSet({ DRILL, SOLVER, TIMER, FULL, Cross: SETS[0], Beginner: BEGIN }[target]);
         foot.appendChild(b);
       }
       const ok = document.createElement('button');
-      ok.className = 'btn ok' + (learned.has(g.n) ? ' on' : '');
-      ok.textContent = learned.has(g.n) ? '✔ I can do this step' : 'Mark this step as learned';
+      ok.className = 'btn ok' + (learned.has(sk) ? ' on' : '');
+      ok.textContent = learned.has(sk) ? '✔ I can do this step' : 'Mark this step as learned';
       ok.onclick = () => {
-        if (learned.has(g.n)) learned.delete(g.n); else { learned.add(g.n); active(); }
+        if (learned.has(sk)) learned.delete(sk); else { learned.add(sk); active(); }
         try { localStorage.setItem('tt-learn', JSON.stringify([...learned])); } catch (e) { /* ignore */ }
         const top = $('list').scrollTop;
         buildList();
@@ -1716,7 +1763,7 @@
     stopTimer();
     document.body.classList.toggle('timer', T.on);
     $('fav').style.visibility = P.on || D.on || T.on || X.on ? 'hidden' : '';
-    $('search').style.display = P.on || D.on || T.on || Q.on || X.on || set === BEGIN ? 'none' : '';
+    $('search').style.display = P.on || D.on || T.on || Q.on || X.on || COURSES.includes(set) ? 'none' : '';
     $('vids').style.display = T.on ? 'none' : '';
     $('stat').style.display = P.on || D.on || T.on || X.on ? 'none' : '';
     if (X.on) { startFull(); return; }
@@ -1736,7 +1783,7 @@
 
   // ---------- wiring ----------
   const NAV = [
-    { label: 'Beginner course', short: 'Learn', set: BEGIN },
+    { label: 'Courses', short: 'Learn', items: COURSES },
     { label: 'Move practice', short: 'Moves', set: DRILL },
     { label: 'Solvers', short: 'Solve', items: [FULL, SOLVER, SETS[0]] },
     { label: 'Algorithms', short: 'Algs', items: SETS.slice(1) },
@@ -1744,7 +1791,7 @@
     { label: 'Timer', set: TIMER },
     { label: '★ Favorites', short: '★', set: FAV },
   ];
-  const itemLabel = (set) => (set === SETS[0] ? 'Cross cases' : set === SOLVER ? 'Cross solver' : set === FULL ? 'Whole cube' : set.n);
+  const itemLabel = (set) => (set === SETS[0] ? 'Cross cases' : set === SOLVER ? 'Cross solver' : set === FULL ? 'Whole cube' : set === BEGIN ? '3x3 beginner course' : set.n);
   const closeMenus = () => NAV.forEach((n) => n.wrap.classList.remove('open'));
   for (const n of NAV) {
     n.wrap = document.createElement('div');
@@ -1876,8 +1923,16 @@
 
   let last = null;
   try { last = JSON.parse(localStorage.getItem('tt-last')); } catch (e) { /* ignore */ }
-  const startSet = (last && [BEGIN, ...SETS].find((s) => s.id === last[0])) || BEGIN; // first visit: the beginner course
+  const startSet = (last && [BEGIN, ...MORE, ...SETS].find((s) => s.id === last[0])) || BEGIN; // first visit: the beginner course
   selectSet(startSet, last && last[1]);
+  const openDuel = () => { // a challenge link from a friend: #duel=<scramble seed>-<their time in ms>
+    const m = /^#duel=(\d{1,10})(?:-(\d{1,8}))?$/.exec(location.hash);
+    if (!m) return;
+    history.replaceState(null, '', location.pathname);
+    startDuel(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
+  };
+  openDuel();
+  window.addEventListener('hashchange', openDuel);
 
   window.__tt = { S, P, D, T, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
 })();
