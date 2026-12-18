@@ -138,6 +138,14 @@
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   function frame(now) {
     let anim = null;
+    if (S.cam) {
+      const k = S.cam;
+      if (k.start === null) k.start = now;
+      const t = Math.min(1, (now - k.start) / k.dur), e = ease(t);
+      S.yaw = k.y0 + (k.y1 - k.y0) * e; S.pitch = k.p0 + (k.p1 - k.p0) * e;
+      dirty = true;
+      if (t >= 1) { S.cam = null; k.then(); }
+    }
     if (S.anim) {
       const a = S.anim;
       if (a.start === null) a.start = now;
@@ -173,8 +181,23 @@
   requestAnimationFrame(frame);
 
   // ---------- playback ----------
+  function viewFor(axis) { // null if the side is in view; else the view that shows it
+    const yr = S.yaw - DEFAULT_VIEW.yaw - 0.45, pr = S.pitch - DEFAULT_VIEW.pitch + 0.45;
+    const z = -axis[0] * Math.sin(yr) + axis[2] * Math.cos(yr);
+    if (axis[1] * Math.sin(pr) + z * Math.cos(pr) > 0.2) return null;
+    const flat = Math.hypot(axis[0], axis[2]) > 0.2;
+    let yaw = (flat ? Math.atan2(-axis[0], axis[2]) + 0.4 : yr) + DEFAULT_VIEW.yaw + 0.45;
+    while (yaw - S.yaw > Math.PI) yaw -= 2 * Math.PI;
+    while (S.yaw - yaw > Math.PI) yaw += 2 * Math.PI;
+    const tilt = axis[1] > 0.7 ? 0.6 : axis[1] < -0.7 ? -0.8 : axis[1] > 0 ? 0.35 : -0.35;
+    return { yaw, pitch: tilt + DEFAULT_VIEW.pitch - 0.45 };
+  }
   function startMove(step) {
-    if (S.anim) return;
+    if (S.anim || S.cam) return;
+    if (S.model && S.moves.paint && S.moves.puz === 'Megaminx') {
+      const next = step > 0 ? S.moves[S.idx] : S.moves[S.idx - 1], to = next && viewFor(next.axis);
+      if (to) { S.cam = { y0: S.yaw, p0: S.pitch, y1: to.yaw, p1: to.pitch, start: null, dur: 500 / S.speed, then: () => startMove(step) }; dirty = true; return; }
+    }
     if (step > 0 && S.idx >= S.moves.length) return;
     if (step < 0 && S.idx <= 0) return;
     const mv = step > 0 ? S.moves[S.idx] : S.model ? Z.invert(S.moves[S.idx - 1]) : C.invertMove(S.moves[S.idx - 1]);
@@ -191,7 +214,7 @@
     }
   }
   function jumpTo(n) {
-    S.anim = null;
+    S.anim = null; S.cam = null;
     S.model = null;
     document.body.classList.toggle('puz', !!S.moves.puz); // the colour options only make sense on a cube
     if (S.moves.puz) { S.model = modelFor(S.moves); Z.applyMoves(S.model, S.moves.slice(0, n)); }
@@ -789,6 +812,7 @@
     return (DEDUCE[n] = out);
   }
   function autoFill() {
+    if (X.puz === 'Megaminx') { X.pst = window.MegaSolver.deduce(X.pst, X.pman); return; } // pieces are worked out as on the cubes, once the centres are coloured
     if (X.puz) { // other puzzles: only the simple rule — one colour left, so it goes everywhere that is still grey
       const z = Z.solver(X.puz);
       X.pst = X.pst.map((v, i) => (X.pman[i] ? v : null));
@@ -855,6 +879,21 @@
       'The colours are possible, but two pieces are swapped — this cube cannot be solved by turning. Check the stickers again. If they are right, the cube was put together wrongly.'][r.error];
   }
   function fullSolve() {
+    if (X.puz === 'Megaminx') {
+      const r = Z.solver(X.puz).solve(X.pst), e = r.error && r.error.type, names = () => r.error.colours.map((c) => COLOR_NAMES[c]).join(' / ');
+      X.msg = !e ? (r.steps.length ? '' : 'This puzzle is already solved.')
+        : e === 'centres' ? 'The twelve centres must have twelve different colours. Check the centres.'
+        : e === 'count' ? 'Every colour must appear exactly 11 times. Check the stickers.'
+        : e === 'piece' ? 'There is a piece with the colours ' + names() + '. No such piece exists — check those stickers.'
+        : e === 'twice' ? 'The piece ' + names() + ' appears twice. Check those stickers.'
+        : e === 'flip' ? 'The colours are possible, but one edge is flipped — this puzzle cannot be solved by turning. Check the stickers again. If they are right, an edge piece was put in the wrong way round: pop it out and flip it.'
+        : e === 'twist' ? 'The colours are possible, but one corner is twisted — this puzzle cannot be solved by turning. Check the stickers again. If they are right, twist that corner in place by hand.'
+        : e === 'swap' ? 'The colours are possible, but two pieces are swapped — this puzzle cannot be solved by turning. Check the stickers again. If they are right, the puzzle was put together wrongly.'
+        : 'This puzzle cannot be solved as entered. Please check the colours.';
+      if (!X.msg) X.result = r.steps;
+      showFull();
+      return;
+    }
     if (X.puz) {
       const r = Z.solver(X.puz).solve(X.pst);
       X.msg = r.error === 'count' ? 'Every colour must appear exactly ' + Z.solver(X.puz).per + ' times. Check the stickers.'
@@ -919,7 +958,7 @@
         b.onclick = () => { X.puz = null; X.size = n; X.st = blankCube(); markManual(); X.msg = ''; X.color = 'U'; S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; showFull(); };
         $('train').appendChild(b);
       }
-      for (const name of ['Pyraminx', 'Skewb']) {
+      for (const name of ['Pyraminx', 'Skewb', 'Megaminx']) {
         const b = document.createElement('button');
         b.className = 'btn notr' + (X.puz === name ? ' on' : '');
         b.textContent = name;
@@ -936,7 +975,7 @@
     S.moves = readMoves(all);
     if (X.puz) { S.moves.puz = X.puz; S.moves.paint = X.pst.slice(); }
     $('title').textContent = 'Solution · ' + S.moves.length + ' moves';
-    $('group').textContent = X.puz || X.size === 2 ? 'The fewest moves possible.' : X.size === 4 ? 'The way the 4x4 course teaches it. Tap a step to jump to it.' : 'The beginner method, step by step. Tap a step to jump to it.';
+    $('group').textContent = X.puz === 'Megaminx' ? 'The way the Megaminx course teaches it. Tap a step to jump to it.' : X.puz || X.size === 2 ? 'The fewest moves possible.' : X.size === 4 ? 'The way the 4x4 course teaches it. Tap a step to jump to it.' : 'The beginner method, step by step. Tap a step to jump to it.';
     X.from = [];
     let n = 0;
     for (const s of X.result) {
@@ -962,6 +1001,24 @@
     const wrap = document.createElement('div');
     wrap.className = 'solver';
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; wrap.appendChild(e); return e; };
+    if (X.result && X.puz === 'Megaminx') {
+      el('p', '', 'Your Megaminx, solved the way the Megaminx course teaches it: the bottom face first, then upwards ring by ring, the top face last. Press Play, or go move by move with Next and copy each turn.');
+      X.result.forEach((s, i) => {
+        const b = el('button', 'btn edge'), t = document.createElement('span'), m = document.createElement('small');
+        t.textContent = s.name;
+        m.textContent = Z.parse('Megaminx', s.moves).length + ' moves';
+        b.append(t, m);
+        b.title = s.how;
+        b.onclick = () => { setPlaying(false); jumpTo(X.from[i]); collapseSheet(); };
+      });
+      el('p', '', 'The letters: U is the top, F the front, R the upper right, L the upper left, BR and BL the two upper faces at the back. D is the lower right, DL the lower left, DBR, DBL and DB the lower faces at the back, Bo the bottom. A 2 after a letter means: turn twice.');
+      el('p', '', 'When a turn is on a side you cannot see, the picture turns to show it. Look at the colours of the centres to find that side on your puzzle.');
+      el('p', '', 'This is not the shortest solution — it is the one you can learn. The last four steps use the algorithms from the Megaminx course.');
+      el('button', 'btn', '← Enter another puzzle').onclick = () => { X.result = null; resetPaint(); showFull(); };
+      el('button', 'btn', 'Change the colours').onclick = () => { X.result = null; showFull(); };
+      box.appendChild(wrap);
+      return;
+    }
     if (X.result && X.puz) {
       el('p', '', 'The shortest way to solve your puzzle. Press Play, or go move by move with Next and copy each turn. Hold the puzzle exactly as you entered it and do not turn the whole puzzle while you follow.');
       el('button', 'btn', '← Enter another puzzle').onclick = () => { X.result = null; resetPaint(); showFull(); };
@@ -1014,7 +1071,8 @@
       row.append(go, clear);
       if (X.msg) el('p', 'warn', X.msg);
       el('p', '', 'Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.');
-      if (X.puz === 'Pyraminx') el('p', '', 'The small tips count too: colour all three sides of each tip.');
+      if (X.puz === 'Megaminx') { el('p', '', 'Start with the twelve centres. After that, stickers that can only be one colour fill themselves in.'); el('p', '', 'The face on top is solved last, as in the Megaminx course.'); }
+      else if (X.puz === 'Pyraminx') el('p', '', 'The small tips count too: colour all three sides of each tip.');
       else el('p', '', 'The solution uses the official letters, the same ones as the scrambles in the timer.');
       box.appendChild(wrap);
       return;
@@ -1066,7 +1124,7 @@
   }
 
   // ---------- cross solver ----------
-  const COLOR_NAMES = { '#ffd500': 'yellow', '#f4f4f4': 'white', '#1565d8': 'blue', '#1faa4b': 'green', '#d92b2b': 'red', '#ff8a1c': 'orange' };
+  const COLOR_NAMES = { '#8e44c9': 'purple', '#9aa0ac': 'grey', '#8fd16a': 'light green', '#f48fb1': 'pink', '#fff3b0': 'cream', '#7ec8ff': 'light blue', '#ffd500': 'yellow', '#f4f4f4': 'white', '#1565d8': 'blue', '#1faa4b': 'green', '#d92b2b': 'red', '#ff8a1c': 'orange' };
   const SIDE = ['F', 'R', 'B', 'L'];
   function buildSolverPanel(box) {
     const col = C.SCHEMES[S.scheme], name = (f) => COLOR_NAMES[col[f]];

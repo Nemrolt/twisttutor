@@ -101,6 +101,7 @@
     const depth = st.map((s) => dot(mid(s.p), N[iU])).sort((a, b) => b - a), cut = (depth[25] + depth[26]) / 2; // a face layer is 26 stickers
     const near = (a, b, not) => N.findIndex((n, i) => i !== iU && i !== iF && i !== iR && i !== iL && dot(n, N[a]) > 0.4 && dot(n, N[b]) > 0.4 && (not === undefined || dot(n, N[not]) < 0.4));
     const STD = { U: iU, F: iF, R: iR, L: iL, BR: near(iU, iR), BL: near(iU, iL), DR: iDR, DL: near(iF, iL, iU), D: iDR };
+    const ALL = { U: iU, F: iF, R: iR, L: iL, D: iDR, DL: STD.DL, BR: STD.BR, BL: STD.BL, DBR: near(iR, STD.BR, iU), DBL: near(iL, STD.BL, iU), DB: near(STD.BR, STD.BL, iU), Bo: N.findIndex((n) => dot(n, N[iU]) < -0.99) };
     const readStd = (t) => {
       const m = /^(BR|BL|DR|DL|U|F|R|L|D|y|x)(2?)('?)$/.exec(t);
       if (!m) return null;
@@ -114,17 +115,18 @@
       if (m) return { text: t, axis: N[m[1] === 'R' ? iL : iU], ang: (m[2] === '++' ? 144 : -144) * DEG, sel: (d) => d < cut, q: 2 }; // everything except the left (or top) layer
       // single faces, as tutorials write them: F R U L and D, where D is the face at the lower right (it touches F and R).
       // A number after the letter repeats the turn: F2, F'2, U3.
-      m = /^([UFRLD])('?)([2-4]?)$/.exec(t);
+      // The other seven faces (used by "Solve my puzzle"): BR BL at the back of the top ring, DL lower left, DBR DBL DB lower back, Bo the bottom.
+      m = /^(DBR|DBL|DB|DL|BR|BL|Bo|[UFRLD])('?)([2-4]?)$/.exec(t);
       if (!m) return null;
       const k = +(m[3] || 1);
-      return { text: t, axis: N[{ U: iU, F: iF, R: iR, L: iL, D: iDR }[m[1]]], ang: (m[2] ? 72 : -72) * k * DEG, sel: (d) => d > cut, q: k };
+      return { text: t, axis: N[ALL[m[1]]], ang: (m[2] ? 72 : -72) * k * DEG, sel: (d) => d > cut, q: k };
     };
     const flip = () => { // the same puzzle turned over: the last face on top, white underneath
       const edge = P.map((p, i) => P.slice(i + 1).map((q) => mid([p, q]))).flat().find((c) => Math.abs(dot(c, N[iU])) < 1e-6 && Math.abs(dot(c, c) - 2.618) < 0.2 && Math.abs(c[0]) > 1e-6);
       const ax = unit(edge), was = st.map((x) => ({ c: x.c, m: mid(x.p) }));
       for (const x of st) { const to = rot(mid(x.p), ax, Math.PI); x.c = was.find((w) => Math.abs(w.m[0] - to[0]) + Math.abs(w.m[1] - to[1]) + Math.abs(w.m[2] - to[2]) < 1e-6).c; }
     };
-    return { st, faces, r: 1.9, read, flip };
+    return { st, faces, r: 1.9, read, flip, names: ALL, normals: N };
   }
 
   // One model per puzzle: read an algorithm, apply moves, draw (also in the middle of a turn).
@@ -188,6 +190,7 @@
   // Positions are compared by colour pattern, not by colour, so the puzzle may be held any way and have any colour scheme.
   const SOLVERS = {};
   function solver(name) {
+    if (name === 'Megaminx') return window.MegaSolver; // its own file: megasolver.js
     if (SOLVERS[name]) return SOLVERS[name];
     const base = MODEL[name](), home = base.st.map((s) => mid(s.p)), n = home.length, face = base.st.map((s) => s.c);
     const slot = (c) => home.findIndex((h) => Math.abs(h[0] - c[0]) + Math.abs(h[1] - c[1]) + Math.abs(h[2] - c[2]) < 1e-6);
