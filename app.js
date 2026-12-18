@@ -20,17 +20,19 @@
   const ORIGIN = new Map(); // case -> the set and group it belongs to
   const MORE = window.MORE_SETS || []; // courses for other cube sizes
   const COURSES = [BEGIN, ...MORE];
-  for (const m of MORE) SETS.push({ id: m.id + '-algs', n: 'Course cases', size: m.size, puzzle: m.puzzle, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
+  for (const m of MORE) SETS.push({ id: m.id + '-algs', n: 'Course cases', size: m.size, puzzle: m.puzzle, model: m.model, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
   for (const set of [BEGIN, ...MORE, ...SETS]) for (const g of set.g) for (const k of g.c) ORIGIN.set(k, { set, group: g.n });
   const sizeOf = (k) => (k && ORIGIN.get(k).set.size) || 3;
   const Z = window.Puzzles;
   const famOf = (a) => a.puzzle || (a.size && a.size !== 3 ? a.size + 'x' + a.size : '3x3'); // which puzzle a set belongs to
   const puzOf = (k) => (k && ORIGIN.has(k) && ORIGIN.get(k).set.puzzle) || null; // Pyraminx, Skewb: not a cube
+  const modelName = (k) => ORIGIN.get(k).set.model || puzOf(k); // a set may use its own letters for a puzzle
   function parseFor(k, text) { // the moves of an algorithm, for whatever puzzle the case belongs to
     const pz = puzOf(k);
     if (!pz) return C.parseAlg(text, sizeOf(k));
-    const mv = Z.parse(pz, text);
-    mv.puz = pz; mv.end = k.end || ''; mv.alt = !!ORIGIN.get(k).set.alt;
+    const name = modelName(k), mv = Z.parse(name, text);
+    const alg = k.a.find((x) => x.m === text); // an alternative may leave the puzzle held another way
+    mv.puz = name; mv.end = (alg && alg.end) || k.end || ''; mv.alt = !!ORIGIN.get(k).set.alt;
     return mv;
   }
   const modelFor = (mv) => Z.start(mv.puz, mv, mv.end, mv.alt);
@@ -1554,7 +1556,7 @@
     let moves;
     if (puzOf(k)) {
       let own;
-      try { own = Z.parse(puzOf(k), text); } catch (e) { return 'I cannot read that. Use the letters of this puzzle, separated by spaces.'; }
+      try { own = Z.parse(modelName(k), text); } catch (e) { return 'I cannot read that. Use the letters of this puzzle, separated by spaces.'; }
       if (!own.length) return 'Type the moves first.';
       const model = modelFor(parseFor(k, k.a[0].m));
       Z.applyMoves(model, own);

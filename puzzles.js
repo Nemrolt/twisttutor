@@ -20,7 +20,7 @@
   const W = '#f4f4f4', Y = '#ffd500', G = '#1faa4b', B = '#1565d8', R = '#d92b2b', O = '#ff8a1c';
 
   // ----- Skewb: a cube; each face has a centre diamond and four corner triangles; the four moves turn a corner with half the cube
-  function skewb() {
+  function skewb(sarah) {
     const st = [], faces = [];
     for (const [n, c] of [[[0, 1, 0], W], [[0, -1, 0], Y], [[0, 0, 1], G], [[0, 0, -1], B], [[1, 0, 0], R], [[-1, 0, 0], O]]) {
       const u = [n[1], n[2], n[0]], v = cross(n, u);
@@ -31,11 +31,14 @@
     }
     const AX = { R: [1, -1, -1], U: [-1, 1, -1], L: [-1, -1, 1], B: [-1, -1, -1] };
     const TURN = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }; // turning the whole puzzle
+    // Sarah Strong's letters (sarah.cubing.net): you look at an edge of the cube; F, L and R are the top corners in front, on the left and on the right.
+    // Her x, y, z treat the face on the front right as the front face.
+    const SAX = { F: [1, 1, 1], L: [-1, 1, 1], R: [1, 1, -1] }, STURN = { x: [0, 0, -1], y: [0, 1, 0], z: [1, 0, 0] };
     const read = (t) => {
       const w = /^([xyz])(2|')?$/.exec(t);
-      if (w) return { text: t, axis: TURN[w[1]], ang: (w[2] === '2' ? 180 : w[2] ? 90 : -90) * DEG, sel: () => true, q: w[2] === '2' ? 2 : 1 };
-      const m = /^([RULB])('?)$/.exec(t);
-      return m && { text: t, axis: unit(AX[m[1]]), ang: (m[2] ? 120 : -120) * DEG, sel: (d) => d > 0, q: 1 };
+      if (w) return { text: t, axis: (sarah ? STURN : TURN)[w[1]], ang: (w[2] === '2' ? 180 : w[2] ? 90 : -90) * DEG, sel: () => true, q: w[2] === '2' ? 2 : 1 };
+      const m = (sarah ? /^([FLR])('?)$/ : /^([RULB])('?)$/).exec(t);
+      return m && { text: t, axis: unit((sarah ? SAX : AX)[m[1]]), ang: (m[2] ? 120 : -120) * DEG, sel: (d) => d > 0, q: 1 };
     };
     return { st, faces, r: 1.75, read };
   }
@@ -286,7 +289,7 @@
     }
   }
 
-  const MODEL = { Skewb: skewb, Pyraminx: pyraminx, Megaminx: megaminx };
+  const MODEL = { Skewb: skewb, 'Skewb-S': () => skewb(true), Pyraminx: pyraminx, Megaminx: megaminx };
   window.Puzzles = {
     has: (name) => !!MODEL[name] || name === 'Square-1' || name === 'Clock',
     parse, start, applyMove, invert, solved,
