@@ -1,0 +1,137 @@
+// Languages. The app is written in English; this file swaps the text on the page for the chosen language.
+// lang/<code>.js holds one table per language: English text -> translation. Text that is not in the table stays English.
+(function () {
+  'use strict';
+  const LANGS = { en: 'English', de: 'Deutsch', es: 'Español', vi: 'Tiếng Việt', hi: 'हिन्दी' };
+  // Texts with changing parts: {1} is copied as it is, {t1} is translated too. Checked in order, after exact matches.
+  const PATTERNS = [
+    [/^Move (\d+) \/ (\d+)$/, 'Move {1} / {2}'],
+    [/^Move #(\d+)$/, 'Move #{1}'],
+    [/^(\d+) \/ 4 edges marked$/, '{1} / 4 edges marked'],
+    [/^(\d+) moves – the fewest possible$/, '{1} moves – the fewest possible'],
+    [/^(\d+) moves$/, '{1} moves'],
+    [/^(\d+) stickers to go$/, '{1} stickers to go'],
+    [/^(\d+) of (\d+) learned$/, '{1} of {2} learned'],
+    [/^(\d+) learning$/, '{1} learning'],
+    [/^(\d+) of (\d+) steps done$/, '{1} of {2} steps done'],
+    [/^(\d+) of (\d+) done( ✔)?$/, '{1} of {2} done{3}'],
+    [/^(\d+) of (\d+)$/, '{1} of {2}'],
+    [/^last (\d+) solves$/, 'last {1} solves'],
+    [/^Clear all (.+) times$/, 'Clear all {1} times'],
+    [/^Delete every saved (.+) time, including the best\? This cannot be undone\.$/, 'Delete every saved {1} time, including the best? This cannot be undone.'],
+    [/^Replace everything on this device \(favorites, progress, times\) with the backup from (.+)\?$/, 'Replace everything on this device (favorites, progress, times) with the backup from {1}?'],
+    [/^best (.+)$/, 'best {1}'],
+    [/^slowest (.+)$/, 'slowest {1}'],
+    [/^fastest (.+)$/, 'fastest {1}'],
+    [/^★ New best!\s+(.*)$/, '★ New best!   {1}'],
+    [/^The answer plays after (.+) s$/, 'The answer plays after {1} s'],
+    [/^The (right|left|top|bottom|front|back) face, (.+)\.$/, 'The {t1} face, {t2}.'],
+    [/^Wide turn: the (right|left|top|bottom|front|back) face and the middle layer next to it, (.+)\.$/, 'Wide turn: the {t1} face and the middle layer next to it, {t2}.'],
+    [/^The middle layer between left and right, (.+) as seen from the left \(like L\)\.$/, 'The middle layer between left and right, {t1} as seen from the left (like L).'],
+    [/^The middle layer between top and bottom, (.+) as seen from below \(like D\)\.$/, 'The middle layer between top and bottom, {t1} as seen from below (like D).'],
+    [/^The middle layer between front and back, (.+) as seen from the front \(like F\)\.$/, 'The middle layer between front and back, {t1} as seen from the front (like F).'],
+    [/^The whole cube, (.+) in the direction of ([RUF])\.$/, 'The whole cube, {t1} in the direction of {2}.'],
+    [/^There is a piece with the colours (.+)\. No such piece exists — check those stickers\.$/, 'There is a piece with the colours {t1}. No such piece exists — check those stickers.'],
+    [/^The piece (.+) appears twice\. Check those stickers\.$/, 'The piece {t1} appears twice. Check those stickers.'],
+    [/^Your cube, solved the way the beginner course teaches it\. Press Play, or go move by move with Next and copy each turn on your cube\. Hold it as shown: (\w+) centre on top, (\w+) centre facing you — and do not turn the whole cube while you follow\.$/,
+      'Your cube, solved the way the beginner course teaches it. Press Play, or go move by move with Next and copy each turn on your cube. Hold it as shown: {t1} centre on top, {t2} centre facing you — and do not turn the whole cube while you follow.'],
+    [/^Hold your cube like the picture: (\w+) centre on top, (\w+) centre facing you\. Pick a colour, then tap every sticker of that colour\. Drag the cube to see the other sides\. Tap a sticker again to clear it\.$/,
+      'Hold your cube like the picture: {t1} centre on top, {t2} centre facing you. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.'],
+    [/^Hold your cube with the (\w+) centre on top and the (\w+) centre facing you\. Pick an edge below, then click the spot on the big cube where that edge's (\w+) sticker is\. Drag the cube to reach the back and the bottom\.$/,
+      "Hold your cube with the {t1} centre on top and the {t2} centre facing you. Pick an edge below, then click the spot on the big cube where that edge's {t3} sticker is. Drag the cube to reach the back and the bottom."],
+    [/^(\w+)–(\w+)$/, '{t1}–{t2}'],
+    [/^Video by (.+) on YouTube$/, 'Video by {1} on YouTube'],
+    [/^Search YouTube: (.+)$/, 'Search YouTube: {t1}'],
+    [/^(.+) tutorials$/, '{t1} tutorials'],
+    [/^🏅 New badge: (.+)$/, '🏅 New badge: {t1}'],
+    [/^✔ Daily goal reached: (\d+) today$/, '✔ Daily goal reached: {1} today'],
+    [/^(\d+)-day streak$/, '{1}-day streak'],
+    [/^today (\d+) \/ (\d+)$/, 'today {1} / {2}'],
+    [/^🔥 (\d+) days$/, '🔥 {1} days'],
+    [/^🔥 1 day$/, '🔥 1 day'],
+    [/^Days in a row with practice\. Longest so far: (\d+)\. A trainer rating, a quiz answer, a timed solve or a finished course step counts\.$/,
+      'Days in a row with practice. Longest so far: {1}. A trainer rating, a quiz answer, a timed solve or a finished course step counts.'],
+    [/^Your time today: (.+)\. A new scramble comes tomorrow\.$/, 'Your time today: {1}. A new scramble comes tomorrow.'],
+    [/^Nothing is due right now\. Next review in (.+)\.$/, 'Nothing is due right now. Next review in {t1}.'],
+    [/^(\d+) min$/, '{1} min'],
+    [/^(\d+) h$/, '{1} h'],
+    [/^1 day$/, '1 day'],
+    [/^(\d+) days$/, '{1} days'],
+    [/^Your time: (.+) s$/, 'Your time: {1} s'],
+    [/^your average for this case: (.+) s$/, 'your average for this case: {1} s'],
+    [/^(.+) \(mirrored\)$/, '{1} (mirrored)'],
+    [/^Cases I am learning \((\d+)\)$/, 'Cases I am learning ({1})'],
+    [/^★ Favorites \((\d+)\)$/, '★ Favorites ({1})'],
+  ];
+  // Combinations: "A · B", "✔ A", "A (12)", "A / B" — each part is translated on its own.
+  const JOINS = [
+    [/^✔ (.+)$/, (m, t) => '✔ ' + t(m[1])],
+    [/^· (.+)$/, (m, t) => '· ' + t(m[1])],
+    [/^(.+?)(\s+·\s+)(.+)$/, (m, t) => t(m[1]) + m[2] + t(m[3])],
+    [/^(.+) \((\d+)\)$/, (m, t) => t(m[1]) + ' (' + m[2] + ')'],
+    [/^(.+?) \/ (.+)$/, (m, t) => t(m[1]) + ' / ' + t(m[2])],
+  ];
+  let lang = 'en', dict = null;
+  try { lang = localStorage.getItem('tt-lang') || ''; } catch (e) { /* ignore */ }
+  if (!lang) lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  if (!LANGS[lang]) lang = 'en';
+
+  function find(text) { // translation or null
+    if (Object.prototype.hasOwnProperty.call(dict, text)) return dict[text];
+    for (const [re, key] of PATTERNS) {
+      const m = re.exec(text);
+      if (m && dict[key]) return dict[key].replace(/\{(t?)(\d)\}/g, (_, sub, i) => (m[i] ? find(m[i]) || m[i] : ''));
+    }
+    for (const [re, build] of JOINS) {
+      const m = re.exec(text);
+      if (!m) continue;
+      let hit = false;
+      const out = build(m, (part) => { const r = find(part); if (r !== null) hit = true; return r === null ? part : r; });
+      if (hit) return out;
+    }
+    return null;
+  }
+  const t = (text) => (dict ? find(String(text)) || text : text);
+
+  const done = new WeakMap(); // text node -> the text we put there
+  function node(n) {
+    if (n.nodeType === 3) {
+      const raw = n.nodeValue;
+      if (done.get(n) === raw) return;
+      const core = raw.trim();
+      if (core.length < 2 || !/[A-Za-z]/.test(core)) return;
+      const out = find(core);
+      if (out === null || out === core) return;
+      const next = raw.replace(core, () => out);
+      done.set(n, next);
+      n.nodeValue = next;
+    } else if (n.nodeType === 1) {
+      if (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.tagName === 'CANVAS' || n.classList.contains('mv') || n.classList.contains('notr')) return;
+      for (const a of ['title', 'placeholder']) {
+        const v = n.getAttribute(a);
+        if (v && n['_tt' + a] !== v) { const out = find(v); if (out !== null && out !== v) { n['_tt' + a] = out; n.setAttribute(a, out); } }
+      }
+      for (const c of n.childNodes) node(c);
+    }
+  }
+  function start() {
+    document.documentElement.lang = lang;
+    node(document.body);
+    new MutationObserver((list) => {
+      for (const m of list) {
+        if (m.type === 'childList') m.addedNodes.forEach(node);
+        else node(m.target);
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder'] });
+  }
+  window.i18n = {
+    LANGS, t,
+    get lang() { return lang; },
+    set(code) { try { localStorage.setItem('tt-lang', code); } catch (e) { /* ignore */ } location.reload(); },
+  };
+  if (lang !== 'en') {
+    // the table arrives as a script so it also works when the page is opened from a file
+    document.write('<script src="lang/' + lang + '.js"><\/script>');
+    window.addEventListener('DOMContentLoaded', () => { dict = window.TT_LANG || null; if (dict) start(); });
+  }
+})();

@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const SETS = window.ALG_SETS, C = window.Cube, V = window.Solver;
+  const tr = (text) => (window.i18n ? window.i18n.t(text) : text); // for text the page cannot swap by itself (canvas, dialogs)
   const $ = (id) => document.getElementById(id);
   // The cross is normally solved by feel, so this is a small home-made set: one white edge into the front-bottom spot.
   SETS.unshift({ id: 'Cross', n: 'Cross', g: [{ n: 'One edge to the front-bottom spot', c: [
@@ -432,8 +433,8 @@
       c.beginPath(); c.arc(x(i), y(t), t === lo ? 4 : 2.5, 0, 7); c.fill();
     });
     c.fillStyle = '#98a0c0'; c.font = '11px sans-serif';
-    c.fillText('slowest ' + fmtTime(hi), 6, 11);
-    c.fillText('fastest ' + fmtTime(lo), 6, h - 3);
+    c.fillText(tr('slowest ' + fmtTime(hi)), 6, 11);
+    c.fillText(tr('fastest ' + fmtTime(lo)), 6, h - 3);
   }
   function buildTimerPanel(box) {
     const r = record(), st = timerStats(r);
@@ -500,7 +501,7 @@
       clear.style.marginTop = '14px';
       clear.textContent = 'Clear all ' + T.puzzle + ' times';
       clear.onclick = () => {
-        if (!window.confirm('Delete every saved ' + T.puzzle + ' time, including the best? This cannot be undone.')) return;
+        if (!window.confirm(tr('Delete every saved ' + T.puzzle + ' time, including the best? This cannot be undone.'))) return;
         T.data[T.puzzle] = { solves: [], old: null };
         T.shown = false; T.pb = false;
         saveTimes(); paintTimer(); buildList();
@@ -1288,7 +1289,7 @@
       try { b = JSON.parse(reader.result); } catch (e) { /* handled below */ }
       if (!b || b.app !== 'TwistTutor' || !b.data || typeof b.data !== 'object') { msg.textContent = 'That is not a TwistTutor backup file.'; return; }
       const keys = Object.keys(b.data).filter((k) => k.startsWith('tt-') && typeof b.data[k] === 'string');
-      if (!window.confirm('Replace everything on this device (favorites, progress, times) with the backup from ' + String(b.saved).slice(0, 10) + '?')) return;
+      if (!window.confirm(tr('Replace everything on this device (favorites, progress, times) with the backup from ' + String(b.saved).slice(0, 10) + '?'))) return;
       for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k.startsWith('tt-')) localStorage.removeItem(k); }
       for (const k of keys) localStorage.setItem(k, b.data[k]);
       location.reload();
@@ -1790,6 +1791,10 @@
   $('reset').onclick = () => { setPlaying(false); jumpTo(0); };
   $('speed').oninput = (e) => { S.speed = parseFloat(e.target.value); };
   $('full').onchange = (e) => { S.full = e.target.checked; dirty = true; buildList(); };
+  if (window.i18n) {
+    for (const [code, name] of Object.entries(window.i18n.LANGS)) $('lang').add(new Option(name, code, false, code === window.i18n.lang));
+    $('lang').onchange = (e) => window.i18n.set(e.target.value);
+  } else $('langrow').style.display = 'none';
   $('white').onchange = (e) => { S.scheme = e.target.checked ? 'white' : 'yellow'; dirty = true; buildList(); };
 
   document.addEventListener('keydown', (e) => {

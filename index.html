@@ -137,6 +137,8 @@
   .seg .go { background: var(--accent); border-color: var(--accent); font-weight: 600; }
   .seg .go:disabled { opacity: .45; cursor: default; }
   .seg input[type=text] { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 15px Consolas, monospace; }
+  #langrow { display: flex; align-items: center; gap: 8px; margin: 14px 4px 0; font-size: 13px; color: var(--muted); }
+  #langrow select { flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
   .solver p.warn { color: #ff8585; }
   body.full #moves { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
   body.full #moves .mv { flex: none; }
@@ -276,6 +278,7 @@
     <div id="grip" title="Drag up or down"><span></span></div>
     <input id="search" placeholder="Search cases…" autocomplete="off">
     <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
     <small id="credit2">Algorithm lists from <a href="https://cubingapp.com/algorithms/F2L" target="_blank" rel="noopener">cubingapp.com</a></small>
   </aside>
   <section id="stage">
@@ -300,6 +303,7 @@
     </div>
   </section>
 </main>
+<script src="i18n.js"></script>
 <script src="data/algs.js"></script>
 <script src="data/learn.js"></script>
 <script src="cube.js"></script>
