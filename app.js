@@ -33,10 +33,12 @@
   // Timer: stopwatch with the last 10 times and the all-time best per puzzle.
   const TIMER = { id: 'TIMER', n: 'Timer', g: [] };
   const PUZZLES = ['3x3', '2x2', '4x4', '5x5', '6x6', '7x7', '3x3 one-handed', 'Pyraminx', 'Megaminx', 'Skewb', 'Square-1', 'Clock'];
-  const T = { on: false, running: false, start: 0, tick: 0, puzzle: '3x3', data: {}, scramble: '' };
+  const T = { on: false, state: 'idle', start: 0, tick: 0, holdTimer: 0, block: 0, puzzle: '3x3', data: {}, scramble: '',
+    inspOn: false, inInsp: false, armInsp: false, inspStart: 0, pen: 0, shown: false, pb: false, flip: false };
   try {
     T.data = JSON.parse(localStorage.getItem('tt-times')) || {};
     T.puzzle = localStorage.getItem('tt-puzzle') || '3x3';
+    T.inspOn = !!localStorage.getItem('tt-insp');
   } catch (e) { /* ignore */ }
   // Move practice: show one move, wait, animate it, repeat.
   const DRILL = { id: 'DRILL', n: 'Move practice', g: [] };
@@ -162,104 +164,308 @@
 
   // ---------- timer ----------
   const fmtTime = (ms) => {
+    if (ms === null || ms === undefined) return '—';
+    if (ms === Infinity) return 'DNF';
     const cs = Math.floor(ms / 10), m = Math.floor(cs / 6000), s = Math.floor(cs / 100) % 60, c = cs % 100;
     const two = (n) => String(n).padStart(2, '0');
     return (m ? m + ':' + two(s) : s) + '.' + two(c);
   };
-  const record = () => (T.data[T.puzzle] = T.data[T.puzzle] || { last: [], best: null });
-  const saveTimes = () => {
-    try { localStorage.setItem('tt-times', JSON.stringify(T.data)); localStorage.setItem('tt-puzzle', T.puzzle); } catch (e) { /* ignore */ }
-  };
-  function newScramble() {
-    const faces = T.puzzle.startsWith('3x3') ? 'URFDLB' : T.puzzle === '2x2' ? 'URF' : '';
-    const out = [];
-    let last = -1, before = -1;
-    for (let n = faces ? (faces.length === 3 ? 9 : 20) : 0; n > 0; n--) {
-      let f;
-      do { f = Math.floor(Math.random() * faces.length); }
-      while (f === last || (f % 3 === last % 3 && f % 3 === before % 3)); // no repeats, no three turns on one axis
-      before = last; last = f;
-      out.push(faces[f] + ['', "'", '2'][Math.floor(Math.random() * 3)]);
+  // One record per puzzle: { solves: [{ ms, p: 0 | 2 | 'dnf', d: timestamp }, ...newest first], old: best time from before full history }
+  function record() {
+    let r = T.data[T.puzzle];
+    if (!r) r = T.data[T.puzzle] = { solves: [], old: null };
+    if (r.last) { // data saved by the first version of the timer
+      r.solves = r.last.map((ms) => ({ ms, p: 0, d: 0 }));
+      r.old = r.best !== null && !r.last.includes(r.best) ? r.best : null;
+      delete r.last; delete r.best;
     }
-    T.scramble = out.join(' ');
+    return r;
   }
-  function showTimer() {
-    $('title').textContent = 'Timer';
-    $('group').textContent = T.puzzle + (TOUCH ? ' · tap the time to start, tap again to stop'
-      : ' · press Space or tap the time to start, again to stop');
-    if (!T.running) drillRow(T.scramble || '—', T.scramble ? 'scramble' : 'scramble your puzzle by hand');
-    buildList();
+  const eff = (s) => (s.p === 'dnf' ? Infinity : s.ms + (s.p === 2 ? 2000 : 0));
+  const solveText = (s) => (s.p === 'dnf' ? 'DNF' : fmtTime(eff(s)) + (s.p === 2 ? '+' : ''));
+  // Cubing average: drop the best and the worst time, average the rest. More than one DNF makes it a DNF.
+  function avgOf(list) {
+    const v = list.map(eff).sort((a, b) => a - b).slice(1, -1);
+    return v.includes(Infinity) ? Infinity : v.reduce((a, b) => a + b, 0) / v.length;
   }
-  function timerToggle() {
-    const clock = $('clock');
-    if (!T.running) {
-      T.running = true;
-      T.start = performance.now();
-      clock.classList.add('running');
-      T.tick = setInterval(() => { clock.textContent = fmtTime(performance.now() - T.start); }, 31);
+  function timerStats(r) {
+    const s = r.solves, ok = s.map(eff).filter((t) => t !== Infinity);
+    let best = ok.length ? Math.min(...ok) : null;
+    if (r.old !== null && r.old !== undefined && (best === null || r.old < best)) best = r.old;
+    const cur = (n) => (s.length >= n ? avgOf(s.slice(0, n)) : null);
+    let bestAo5 = null;
+    for (let i = 0; i + 5 <= s.length; i++) {
+      const a = avgOf(s.slice(i, i + 5));
+      if (a !== Infinity && (bestAo5 === null || a < bestAo5)) bestAo5 = a;
+    }
+    return { best, ao5: cur(5), ao12: cur(12), bestAo5, mean: ok.length ? ok.reduce((a, b) => a + b, 0) / ok.length : null, count: s.length };
+  }
+  const saveTimes = () => {
+    try {
+      localStorage.setItem('tt-times', JSON.stringify(T.data));
+      localStorage.setItem('tt-puzzle', T.puzzle);
+      localStorage.setItem('tt-insp', T.inspOn ? '1' : '');
+    } catch (e) { /* ignore */ }
+  };
+
+  // ----- scrambles -----
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  function cubeScramble(n, len) {
+    const faces = n === 2 ? 'URF' : 'URFDLB', out = [];
+    const widths = n <= 3 ? [''] : n <= 5 ? ['', 'w'] : ['', 'w', '3w'];
+    let last = -1, before = -1;
+    while (out.length < len) {
+      const f = Math.floor(Math.random() * faces.length);
+      if (f === last || (f % 3 === last % 3 && f % 3 === before % 3)) continue; // no repeats, no three turns on one axis
+      before = last; last = f;
+      const w = pick(widths);
+      out.push((w === '3w' ? '3' + faces[f] + 'w' : faces[f] + w) + pick(['', "'", '2']));
+    }
+    return out.join(' ');
+  }
+  function simpleScramble(faces, len) {
+    const out = [];
+    let last = '';
+    while (out.length < len) {
+      const f = pick(faces.split(''));
+      if (f === last) continue;
+      last = f;
+      out.push(f + pick(['', "'"]));
+    }
+    return out;
+  }
+  function newScramble() {
+    const p = T.puzzle, n = { '2x2': [2, 9], '3x3': [3, 20], '3x3 one-handed': [3, 20], '4x4': [4, 40], '5x5': [5, 60], '6x6': [6, 80], '7x7': [7, 100] }[p];
+    if (n) T.scramble = cubeScramble(n[0], n[1]);
+    else if (p === 'Skewb') T.scramble = simpleScramble('RLUB', 9).join(' ');
+    else if (p === 'Pyraminx') {
+      const tips = 'ulrb'.split('').map((t) => pick([null, t, t + "'"])).filter(Boolean);
+      T.scramble = simpleScramble('ULRB', 9).concat(tips).join(' ');
+    } else if (p === 'Megaminx') {
+      T.scramble = Array.from({ length: 7 }, () =>
+        Array.from({ length: 10 }, (_, i) => (i % 2 ? 'D' : 'R') + pick(['++', '--'])).join(' ') + ' U' + pick(['', "'"])).join('\n');
+    } else T.scramble = '';
+    showScramble();
+  }
+  function showScramble() {
+    const text = $('scrtext'), cv = $('scrprev');
+    text.textContent = T.scramble || 'Scramble this puzzle by hand.';
+    text.className = T.scramble.length > 150 ? 'long' : '';
+    const is3 = T.puzzle.startsWith('3x3') && T.scramble;
+    cv.style.display = is3 ? '' : 'none';
+    if (!is3) return;
+    const size = cv.clientWidth || 110, dpr = window.devicePixelRatio || 1;
+    cv.width = cv.height = size * dpr;
+    const c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const state = C.solved();
+    C.applyMoves(state, C.parseAlg(T.scramble));
+    C.draw3D(c, size, size, state, { yaw: DEFAULT_VIEW.yaw + (T.flip ? Math.PI : 0), pitch: T.flip ? -DEFAULT_VIEW.pitch : DEFAULT_VIEW.pitch,
+      scheme: S.scheme, mask: 'full', zoom: 1.05 });
+  }
+
+  // ----- the stopwatch: idle -> hold -> ready -> (inspection) -> run -----
+  let wakeLock = null;
+  function keepAwake(on) {
+    try {
+      if (on && navigator.wakeLock) navigator.wakeLock.request('screen').then((w) => { wakeLock = w; }).catch(() => {});
+      else if (!on && wakeLock) { wakeLock.release(); wakeLock = null; }
+    } catch (e) { /* not supported */ }
+  }
+  function timerTick() {
+    const now = performance.now();
+    if (T.state === 'run') $('clocktime').textContent = fmtTime(now - T.start);
+    else if (T.inInsp) {
+      const e = (now - T.inspStart) / 1000;
+      $('clocktime').textContent = e < 15 ? String(Math.ceil(15 - e)) : e < 17 ? '+2' : 'DNF';
+    }
+  }
+  function paintTimer() {
+    const r = record(), st = timerStats(r), last = r.solves[0], idle = T.state === 'idle';
+    $('clock').className = T.state + (T.inInsp && T.state !== 'run' ? ' insp' : '') + (idle && T.pb ? ' pb' : '');
+    document.body.classList.toggle('solving', !idle);
+    const btns = $('clockbtns');
+    btns.textContent = '';
+    if (!idle) {
+      if (!T.inInsp && T.state !== 'run') $('clocktime').textContent = '0.00';
+      $('clocksub').textContent = '';
+      $('clockhint').textContent = T.state === 'hold' ? 'Keep holding…' : T.state === 'ready' ? 'Release to start'
+        : T.state === 'insp' ? 'Inspection · hold, then release to start' : '';
+      timerTick();
       return;
     }
-    const ms = Math.round(performance.now() - T.start);
+    $('clocktime').textContent = last && T.shown ? solveText(last) : '0.00';
+    $('clocksub').textContent = (T.pb ? '★ New best!   ' : '') + 'best ' + fmtTime(st.best) + '  ·  ao5 ' + fmtTime(st.ao5) + '  ·  ao12 ' + fmtTime(st.ao12);
+    $('clockhint').textContent = T.inspOn ? (TOUCH ? 'Tap to start the 15 s inspection' : 'Press Space to start the 15 s inspection')
+      : (TOUCH ? 'Hold here, release to start' : 'Hold Space (or hold the mouse here), release to start');
+    if (last && T.shown) {
+      const add = (label, on, fn) => {
+        const b = document.createElement('button');
+        b.className = 'btn pen' + (on ? ' on' : '');
+        b.textContent = label;
+        b.onclick = () => { fn(); T.pb = false; saveTimes(); paintTimer(); buildList(); };
+        btns.appendChild(b);
+      };
+      add('+2', last.p === 2, () => { last.p = last.p === 2 ? 0 : 2; });
+      add('DNF', last.p === 'dnf', () => { last.p = last.p === 'dnf' ? 0 : 'dnf'; });
+      add('Delete', false, () => { r.solves.shift(); T.shown = false; });
+    }
+  }
+  function timerPress() {
+    if (performance.now() < T.block) return;
+    if (T.state === 'run') return timerFinish();
+    if (T.state === 'idle' && T.inspOn) { T.armInsp = true; return; } // inspection starts on release
+    if (T.state !== 'idle' && T.state !== 'insp') return;
+    T.prev = T.state;
+    T.state = 'hold';
+    clearTimeout(T.holdTimer);
+    T.holdTimer = setTimeout(() => { if (T.state === 'hold') { T.state = 'ready'; paintTimer(); } }, 300);
+    paintTimer();
+  }
+  function timerRelease() {
+    if (T.armInsp) {
+      T.armInsp = false;
+      T.state = 'insp'; T.inInsp = true; T.inspStart = performance.now(); T.pb = false;
+      keepAwake(true);
+      clearInterval(T.tick); T.tick = setInterval(timerTick, 31);
+      return paintTimer();
+    }
+    if (T.state === 'hold') { clearTimeout(T.holdTimer); T.state = T.prev; return paintTimer(); } // let go too early
+    if (T.state !== 'ready') return;
+    const waited = T.inInsp ? (performance.now() - T.inspStart) / 1000 : 0;
+    T.pen = waited >= 17 ? 'dnf' : waited >= 15 ? 2 : 0; // inspection ran over
+    T.inInsp = false;
+    T.state = 'run';
+    T.start = performance.now();
+    T.pb = false;
+    keepAwake(true);
+    clearInterval(T.tick); T.tick = setInterval(timerTick, 31);
+    paintTimer();
+  }
+  function timerFinish() {
+    const ms = Math.round(performance.now() - T.start), r = record(), before = timerStats(r).best;
     stopTimer();
-    clock.textContent = fmtTime(ms);
-    const r = record();
-    r.last.unshift(ms);
-    r.last.length = Math.min(r.last.length, 10);
-    if (r.best === null || ms < r.best) r.best = ms;
+    T.block = performance.now() + 400; // ignore the bounce of the tap that stopped the clock
+    const solve = { ms, p: T.pen || 0, d: Date.now() };
+    r.solves.unshift(solve);
+    r.solves.length = Math.min(r.solves.length, 5000);
+    T.shown = true;
+    T.pb = eff(solve) !== Infinity && before !== null && eff(solve) < before;
     saveTimes();
     newScramble();
-    showTimer();
+    paintTimer();
+    buildList();
   }
+  // back to idle without recording anything
   function stopTimer() {
-    T.running = false;
     clearInterval(T.tick);
-    $('clock').classList.remove('running');
+    clearTimeout(T.holdTimer);
+    T.state = 'idle'; T.inInsp = false; T.armInsp = false;
+    keepAwake(false);
+    document.body.classList.remove('solving');
   }
   function startTimerTab() {
     setPlaying(false);
     S.anim = null;
-    $('clock').textContent = '0.00';
+    T.shown = false; T.pb = false;
+    $('title').textContent = 'Timer';
+    $('group').textContent = T.puzzle;
     newScramble();
-    showTimer();
+    paintTimer();
+    buildList();
+  }
+  function drawTimeChart(cv, solves) {
+    const pts = solves.slice(0, 50).reverse().map(eff).filter((t) => t !== Infinity);
+    const w = 320, h = 96, dpr = window.devicePixelRatio || 1;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const lo = Math.min(...pts), hi = Math.max(...pts), span = hi - lo || 1;
+    const x = (i) => 8 + i * (w - 16) / (pts.length - 1), y = (t) => 16 + (hi - t) / span * (h - 32);
+    c.strokeStyle = '#7c6cff'; c.lineWidth = 2; c.lineJoin = 'round';
+    c.beginPath();
+    pts.forEach((t, i) => (i ? c.lineTo(x(i), y(t)) : c.moveTo(x(i), y(t))));
+    c.stroke();
+    pts.forEach((t, i) => {
+      c.fillStyle = t === lo ? '#ffc83d' : '#b9b1ff';
+      c.beginPath(); c.arc(x(i), y(t), t === lo ? 4 : 2.5, 0, 7); c.fill();
+    });
+    c.fillStyle = '#98a0c0'; c.font = '11px sans-serif';
+    c.fillText('slowest ' + fmtTime(hi), 6, 11);
+    c.fillText('fastest ' + fmtTime(lo), 6, h - 3);
   }
   function buildTimerPanel(box) {
-    const r = record();
+    const r = record(), st = timerStats(r);
     const wrap = document.createElement('div');
     wrap.className = 'solver';
     const l = document.createElement('label'), sel = document.createElement('select');
     for (const p of PUZZLES) sel.add(new Option(p, p, false, p === T.puzzle));
     sel.onchange = () => { T.puzzle = sel.value; sel.blur(); stopTimer(); saveTimes(); startTimerTab(); };
     l.append('Puzzle', sel);
-    wrap.appendChild(l);
+    const l2 = document.createElement('label'), insp = document.createElement('input');
+    insp.type = 'checkbox';
+    insp.checked = T.inspOn;
+    insp.onchange = () => { T.inspOn = insp.checked; saveTimes(); paintTimer(); };
+    l2.append(insp, '15 s inspection before each solve');
+    const tiles = document.createElement('div');
+    tiles.className = 'tiles';
     const stat = (label, value, cls) => {
       const d = document.createElement('div'), b = document.createElement('b');
       d.className = 'stat ' + (cls || '');
       b.textContent = value;
       d.append(label, b);
-      wrap.appendChild(d);
+      tiles.appendChild(d);
     };
-    stat('★ Best of all time', r.best === null ? '—' : fmtTime(r.best), 'best');
-    stat('Average of last ' + (r.last.length || 10), r.last.length ? fmtTime(r.last.reduce((a, b) => a + b, 0) / r.last.length) : '—');
-    const h = document.createElement('h2');
-    h.textContent = 'Last 10 times';
+    stat('★ Best', fmtTime(st.best), 'best');
+    stat('Best ao5', fmtTime(st.bestAo5));
+    stat('Ao5 now', fmtTime(st.ao5));
+    stat('Ao12 now', fmtTime(st.ao12));
+    stat('Mean', fmtTime(st.mean));
+    stat('Solves', String(st.count));
+    wrap.append(l, l2, tiles);
+    if (r.solves.filter((s) => eff(s) !== Infinity).length >= 2) {
+      const h = document.createElement('h2'), cv = document.createElement('canvas');
+      h.textContent = 'Progress · last ' + Math.min(50, r.solves.length) + ' solves';
+      cv.className = 'chart';
+      drawTimeChart(cv, r.solves);
+      wrap.append(h, cv);
+    }
+    const h2 = document.createElement('h2');
+    h2.textContent = 'Last 10 times';
     const table = document.createElement('table');
     table.className = 'times';
-    r.last.forEach((ms, i) => {
-      const tr = table.insertRow(), del = document.createElement('button');
-      tr.insertCell().textContent = (i === 0 ? 'latest' : '#' + (i + 1));
-      tr.insertCell().textContent = fmtTime(ms) + (ms === r.best ? '  ★' : '');
-      del.textContent = '✕';
-      del.title = 'Delete this time';
-      del.onclick = () => {
-        r.last.splice(i, 1);
-        if (ms === r.best) r.best = r.last.length ? Math.min(...r.last) : null; // a deleted best falls back to the best time still listed
-        saveTimes();
-        buildList();
+    r.solves.slice(0, 10).forEach((s, i) => {
+      const tr = table.insertRow(), cell = () => tr.insertCell();
+      cell().textContent = i === 0 ? 'latest' : '#' + (i + 1);
+      cell().textContent = solveText(s) + (eff(s) === st.best ? '  ★' : '');
+      const act = cell();
+      const btn = (label, on, title, fn) => {
+        const b = document.createElement('button');
+        b.textContent = label;
+        b.title = title;
+        b.className = on ? 'on' : '';
+        b.onclick = () => { fn(); T.pb = false; saveTimes(); paintTimer(); buildList(); };
+        act.appendChild(b);
       };
-      tr.insertCell().appendChild(del);
+      btn('+2', s.p === 2, 'Add or remove a 2 second penalty', () => { s.p = s.p === 2 ? 0 : 2; });
+      btn('DNF', s.p === 'dnf', 'Mark as did not finish', () => { s.p = s.p === 'dnf' ? 0 : 'dnf'; });
+      btn('✕', false, 'Delete this time', () => { r.solves.splice(i, 1); if (i === 0) T.shown = false; });
     });
-    if (!r.last.length) { const tr = table.insertRow(); tr.insertCell().textContent = 'No times yet'; }
-    wrap.append(h, table);
+    if (!r.solves.length) table.insertRow().insertCell().textContent = 'No times yet';
+    wrap.append(h2, table);
+    if (r.solves.length || r.old !== null) {
+      const clear = document.createElement('button');
+      clear.className = 'btn';
+      clear.style.marginTop = '14px';
+      clear.textContent = 'Clear all ' + T.puzzle + ' times';
+      clear.onclick = () => {
+        if (!window.confirm('Delete every saved ' + T.puzzle + ' time, including the best? This cannot be undone.')) return;
+        T.data[T.puzzle] = { solves: [], old: null };
+        T.shown = false; T.pb = false;
+        saveTimes(); paintTimer(); buildList();
+      };
+      wrap.appendChild(clear);
+    }
     box.appendChild(wrap);
   }
 
@@ -751,8 +957,10 @@
     if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
     if (e.target.id === 'search') return;
     if (T.on) {
-      if (e.repeat) return e.preventDefault();
-      if (e.code === 'Space' || T.running) { e.preventDefault(); timerToggle(); }
+      if (e.target.tagName === 'SELECT') return;
+      if (e.code === 'Escape' && T.state !== 'idle') { stopTimer(); paintTimer(); return; } // cancel without saving
+      if (T.state === 'run') { e.preventDefault(); if (!e.repeat) timerPress(); return; }   // any key stops the clock
+      if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) timerPress(); }
       return;
     }
     if (D.on) {
@@ -766,7 +974,18 @@
     else if (e.code === 'Home') { setPlaying(false); jumpTo(0); }
   });
 
-  $('clock').addEventListener('pointerdown', (e) => { e.preventDefault(); timerToggle(); });
+  document.addEventListener('keyup', (e) => { if (T.on && e.code === 'Space') timerRelease(); });
+  $('clock').addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    e.preventDefault();
+    $('clock').setPointerCapture(e.pointerId);
+    timerPress();
+  });
+  $('clock').addEventListener('pointerup', (e) => { if (!e.target.closest('button')) timerRelease(); });
+  $('clock').addEventListener('pointercancel', () => { if (T.state === 'hold' || T.state === 'ready') { T.state = 'hold'; timerRelease(); } T.armInsp = false; });
+  $('clock').addEventListener('contextmenu', (e) => e.preventDefault());
+  $('scrnew').onclick = newScramble;
+  $('scrprev').onclick = () => { T.flip = !T.flip; showScramble(); };
 
   let drag = null;
   canvas.addEventListener('pointerdown', (e) => {
@@ -805,5 +1024,5 @@
   const startSet = (last && SETS.find((s) => s.id === last[0])) || SETS[0];
   selectSet(startSet, last && last[1]);
 
-  window.__tt = { S, P, D, T, jumpTo, startMove, setPlaying }; // handy for debugging in the console
+  window.__tt = { S, P, D, T, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
 })();

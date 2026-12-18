@@ -72,11 +72,32 @@
   .solver table { border-collapse: collapse; font-size: 13px; width: 100%; }
   .solver td { padding: 4px 6px; border-top: 1px solid var(--line); color: var(--dim); }
   .solver td:first-child { font: 600 14px Consolas, monospace; color: var(--text); white-space: nowrap; }
-  #clock { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; cursor: pointer;
-    font: 700 clamp(56px, 13vw, 150px) Consolas, monospace; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-  #clock.running { color: var(--accent2); }
-  body.timer #clock { display: flex; }
-  body.timer #cube, body.timer #hint, body.timer #moves, body.timer #controls { display: none; }
+  #clock, #scr { display: none; }
+  body.timer #view { display: flex; flex-direction: column; }
+  body.timer #scr { display: flex; gap: 14px; align-items: center; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  #scrtext { flex: 1; font: 600 clamp(17px, 2.1vw, 24px)/1.55 Consolas, monospace; white-space: pre-wrap; word-spacing: .25em; }
+  #scrtext.long { font-size: 13px; line-height: 1.4; }
+  #scrside { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  #scrprev { width: 110px; height: 110px; cursor: pointer; }
+  #scrnew { font-size: 12px; padding: 4px 10px; }
+  body.timer #clock { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; text-align: center; }
+  #clocktime { font: 700 clamp(64px, 14vw, 170px)/1 Consolas, monospace; }
+  #clocksub { color: var(--dim); font: 15px Consolas, monospace; white-space: pre-wrap; min-height: 20px; }
+  #clockhint { color: var(--dim); font-size: 13px; min-height: 18px; }
+  #clockbtns { display: flex; gap: 8px; min-height: 34px; }
+  .pen.on, .times button.on { color: #ffc83d; border-color: #ffc83d; }
+  #clock.hold #clocktime { color: #ff6b6b; }
+  #clock.ready #clocktime { color: var(--accent2); }
+  #clock.insp:not(.hold):not(.ready) #clocktime { color: #ffc83d; }
+  #clock.pb #clocktime, #clock.pb #clocksub { color: #ffc83d; }
+  /* while holding, inspecting or solving, the clock covers the whole screen: tap anywhere to stop */
+  body.solving #clock { position: fixed; inset: 0; z-index: 60; background: var(--bg); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; }
+  .tiles .stat { margin: 0; flex-direction: column; gap: 2px; font-size: 12px; }
+  .chart { width: 100%; max-width: 360px; height: auto; background: var(--panel2); border-radius: 8px; }
+  .times button { border: 1px solid transparent; border-radius: 6px; padding: 2px 6px; font-size: 12px; }
+  body.timer #cube, body.timer #hint, body.timer #moves, body.timer #controls, body.timer #algs { display: none; }
   .solver select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
   .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 10px; margin: 6px 0; background: var(--panel2); border-radius: 8px; color: var(--dim); }
   .stat b { font: 600 18px Consolas, monospace; color: var(--text); }
@@ -132,6 +153,8 @@
     #controls label { grid-column: span 2; order: 2; }
     #controls label:first-of-type { grid-column: span 3; order: 0; }
     #controls label:first-of-type input { flex: 1; min-width: 0; }
+    #scrprev { width: 84px; height: 84px; }
+    body.timer #scr { padding: 8px 10px; gap: 8px; }
     #status { order: 1; margin-left: 0; text-align: right; font-size: 12px; }
     /* cross solver: the four edge buttons come first, two per row, so they show in the closed panel */
     .solver { display: flex; flex-direction: column; }
@@ -169,7 +192,7 @@
       <div id="titlerow"><div id="title"></div><button id="fav" title="Add to favorites (F)">☆</button></div>
       <div id="group"></div>
     </div>
-    <div id="view"><canvas id="cube"></canvas><div id="clock">0.00</div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="view"><canvas id="cube"></canvas><div id="scr"><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="hint">drag to rotate · double-click to reset view</div></div>
     <div id="algs"></div>
     <div id="moves"></div>
     <div id="controls">
