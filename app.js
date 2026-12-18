@@ -20,9 +20,19 @@
   const ORIGIN = new Map(); // case -> the set and group it belongs to
   const MORE = window.MORE_SETS || []; // courses for other cube sizes
   const COURSES = [BEGIN, ...MORE];
-  for (const m of MORE) SETS.push({ id: m.id + '-algs', n: m.id, size: m.size, g: m.g.filter((g) => g.c.length).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
+  for (const m of MORE) SETS.push({ id: m.id + '-algs', n: m.id, size: m.size, puzzle: m.puzzle, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
   for (const set of [BEGIN, ...MORE, ...SETS]) for (const g of set.g) for (const k of g.c) ORIGIN.set(k, { set, group: g.n });
   const sizeOf = (k) => (k && ORIGIN.get(k).set.size) || 3;
+  const Z = window.Puzzles;
+  const puzOf = (k) => (k && ORIGIN.has(k) && ORIGIN.get(k).set.puzzle) || null; // Pyraminx, Skewb: not a cube
+  function parseFor(k, text) { // the moves of an algorithm, for whatever puzzle the case belongs to
+    const pz = puzOf(k);
+    if (!pz) return C.parseAlg(text, sizeOf(k));
+    const mv = Z.parse(pz, text);
+    mv.puz = pz; mv.end = k.end || ''; mv.alt = !!ORIGIN.get(k).set.alt;
+    return mv;
+  }
+  const modelFor = (mv) => Z.start(mv.puz, mv, mv.end, mv.alt);
   const stepKey = (set, g) => (set === BEGIN ? g.n : set.id + '|' + g.n);
   const favKey = (k) => ORIGIN.get(k).set.id + '|' + k.n;
   const TOUCH = window.matchMedia('(pointer: coarse)').matches;
@@ -122,7 +132,7 @@
       const t = Math.min(1, (now - a.start) / a.dur);
       if (t >= 1) {
         S.anim = null;
-        C.applyMove(S.cubies, a.mv);
+        if (S.model) Z.applyMove(S.model, a.mv); else C.applyMove(S.cubies, a.mv);
         S.idx += a.step;
         updateMoves();
         if (a.onDone) a.onDone();
@@ -130,7 +140,7 @@
           if (S.idx < S.moves.length) startMove(1); else setPlaying(false);
         }
       } else {
-        anim = { axis: a.mv.axis, layers: a.mv.layers, angle: a.mv.q * Math.PI / 2 * ease(t) };
+        anim = S.model ? { mv: a.mv, f: ease(t) } : { axis: a.mv.axis, layers: a.mv.layers, angle: a.mv.q * Math.PI / 2 * ease(t) };
       }
       dirty = true;
     }
@@ -139,7 +149,8 @@
       ctx.clearRect(0, 0, cw, ch);
       const picking = P.on && P.solution === null, painting = X.on && !X.result;
       hits = picking || painting ? [] : null;
-      if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb });
+      if (S.model && !picking && !painting) Z.render(ctx, cw, ch, S.model, { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, anim, zoom: 0.92 });
+      else if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb });
       else
       C.draw3D(ctx, cw, ch, picking ? C.crossPickState(P.placements) : S.cubies,
         { yaw: S.yaw, pitch: S.pitch, scheme: S.scheme, mask: mask(), anim, hits, letters: cb });
@@ -153,7 +164,7 @@
     if (S.anim) return;
     if (step > 0 && S.idx >= S.moves.length) return;
     if (step < 0 && S.idx <= 0) return;
-    const mv = step > 0 ? S.moves[S.idx] : C.invertMove(S.moves[S.idx - 1]);
+    const mv = step > 0 ? S.moves[S.idx] : S.model ? Z.invert(S.moves[S.idx - 1]) : C.invertMove(S.moves[S.idx - 1]);
     const dur = (Math.abs(mv.q) > 1 ? 620 : 440) / S.speed;
     S.anim = { mv, step, start: null, dur };
     updateMoves();
@@ -168,8 +179,13 @@
   }
   function jumpTo(n) {
     S.anim = null;
-    S.cubies = C.startState(S.moves, X.on ? X.size : sizeOf(S.kase));
-    C.applyMoves(S.cubies, S.moves.slice(0, n));
+    S.model = null;
+    document.body.classList.toggle('puz', !!S.moves.puz && !X.on); // the colour options only make sense on a cube
+    if (S.moves.puz && !X.on) { S.model = modelFor(S.moves); Z.applyMoves(S.model, S.moves.slice(0, n)); }
+    else {
+      S.cubies = C.startState(S.moves, X.on ? X.size : sizeOf(S.kase));
+      C.applyMoves(S.cubies, S.moves.slice(0, n));
+    }
     S.idx = n;
     dirty = true;
     updateMoves();
@@ -198,7 +214,7 @@
   function selectAlg(i) {
     S.algIdx = i;
     setPlaying(false);
-    S.moves = C.parseAlg(variant(S.algs[i].m), sizeOf(S.kase));
+    S.moves = parseFor(S.kase, variant(S.algs[i].m));
     [...$('algs').children].forEach((el, k) => el.classList.toggle('on', k === i));
     buildChips();
     jumpTo(0);
@@ -572,7 +588,7 @@
   function nextRound() {
     clearTimeout(D.timer);
     S.anim = null;
-    S.cubies = C.solved();
+    S.cubies = C.solved(); S.model = null;
     dirty = true;
     let pool = DRILL_GROUPS.filter((g) => D.groups[g[0]]).map((g) => g[2]).join('');
     if (!pool) pool = 'RLUDFB';
@@ -957,7 +973,7 @@
     S.algs.forEach((a, i) => {
       const row = document.createElement('div');
       row.className = 'alg';
-      row.append(Q.on && Q.mir ? mirrorAlg(a.m) : a.m);
+      row.append(Q.on && Q.mir && sizeOf(kase) === 3 && !puzOf(kase) ? mirrorAlg(a.m) : a.m);
       if (a.l) { const s = document.createElement('small'); s.textContent = a.l; row.appendChild(s); }
       if (a.own) {
         const x = document.createElement('button');
@@ -1130,7 +1146,19 @@
     const on = row.querySelector('.on'); // keep the current tab in view when the row scrolls
     if (on) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
     if (!ALGSETS.includes(set)) return;
-    for (const a of ALGSETS) { // which algorithm set
+    const famOf = (a) => a.puzzle || (a.size && a.size !== 3 ? a.size + 'x' + a.size : '3x3');
+    const fams = [...new Set(ALGSETS.map(famOf))], mine = ALGSETS.filter((a) => famOf(a) === famOf(set));
+    const top = document.createElement('div'); // first the puzzle, then its algorithm sets
+    top.className = 'fams';
+    for (const f of fams) {
+      const b = document.createElement('button');
+      b.className = 'pill notr' + (f === famOf(set) ? ' on' : '');
+      b.textContent = f;
+      b.onclick = () => selectSet(ALGSETS.find((a) => famOf(a) === f));
+      top.appendChild(b);
+    }
+    pick.appendChild(top);
+    for (const a of mine.length > 1 ? mine : []) { // which algorithm set
       const b = document.createElement('button');
       b.className = 'pill notr' + (a === set ? ' on' : '');
       b.textContent = a.n;
@@ -1520,10 +1548,18 @@
       return f + m[2] + m[3] + (keep ? m[4] : m[4] ? '' : "'");
     }).join(' ');
   }
-  const variant = (m) => (sizeOf(S.kase) !== 3 ? m : (Q.on && Q.pre ? Q.pre + ' ' : '') + (Q.on && Q.mir ? mirrorAlg(m) : m));
+  const variant = (m) => (sizeOf(S.kase) !== 3 || puzOf(S.kase) ? m : (Q.on && Q.pre ? Q.pre + ' ' : '') + (Q.on && Q.mir ? mirrorAlg(m) : m));
   // '' when the moves solve the case (a final turn of the top is allowed), otherwise a message for the user
   function checkOwn(k, text) {
     let moves;
+    if (puzOf(k)) {
+      let own;
+      try { own = Z.parse(puzOf(k), text); } catch (e) { return 'I cannot read that. Use the letters of this puzzle, separated by spaces.'; }
+      if (!own.length) return 'Type the moves first.';
+      const model = modelFor(parseFor(k, k.a[0].m));
+      Z.applyMoves(model, own);
+      return Z.solved(model) ? '' : 'These moves do not solve this case.';
+    }
     const sz = sizeOf(k), lim = (sz - 1) / 2;
     try { moves = C.parseAlg(text, sz); } catch (e) { return 'I cannot read that. Use letters like R U R\' U2, separated by spaces.'; }
     if (!moves.length) return 'Type the moves first.';
@@ -1844,7 +1880,7 @@
   function trainIdle(title, text, button) {
     setPlaying(false);
     Q.kase = null; Q.shown = false;
-    S.kase = null; S.moves = []; S.cubies = C.solved(); S.idx = 0; S.anim = null; dirty = true;
+    S.kase = null; S.moves = []; S.cubies = C.solved(); S.model = null; S.idx = 0; S.anim = null; dirty = true;
     document.body.classList.add('asking');
     $('title').textContent = title;
     $('group').textContent = text;
@@ -1879,7 +1915,7 @@
     Q.pre = !Q.turn || sid === 'Cross' || sid === 'Beginner' ? '' : sid === 'F2L' ? any(['', 'y', "y'", 'y2']) : any(['', 'U', "U'", 'U2']);
     Q.mir = !!Q.flip && Q.mode === 'recall' && sid !== 'Beginner' && Math.random() < 0.5;
     Q.t0 = performance.now();
-    S.moves = C.parseAlg(variant(algsOf(pick)[0].m), sizeOf(pick));
+    S.moves = parseFor(pick, variant(algsOf(pick)[0].m));
     jumpTo(0);
     document.body.classList.add('asking');
     $('title').textContent = Q.mode === 'quiz' ? 'Which case is this?' : 'How do you solve this?';
@@ -2054,6 +2090,7 @@
     cv.width = cv.height = size * dpr;
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (puzOf(kase)) { Z.render(c, size, size, modelFor(parseFor(kase, kase.a[0].m)), { zoom: 0.95 }); return; }
     const state = C.startState(C.parseAlg(kase.a[0].m, sizeOf(kase)), sizeOf(kase));
     const opts = { yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: mask(kase), zoom: 1.05 };
     if ((ISO_THUMB[ORIGIN.get(kase).set.id] && !kase.top) || sizeOf(kase) !== 3) C.draw3D(c, size, size, state, opts); else C.drawTop(c, size, size, state, opts);
