@@ -15,6 +15,7 @@
   const ORIGIN = new Map(); // case -> the set and group it belongs to
   for (const set of SETS) for (const g of set.g) for (const k of g.c) ORIGIN.set(k, { set, group: g.n });
   const favKey = (k) => ORIGIN.get(k).set.id + '|' + k.n;
+  const TOUCH = window.matchMedia('(pointer: coarse)').matches;
   let favs = new Set();
   try { favs = new Set(JSON.parse(localStorage.getItem('tt-favs')) || []); } catch (e) { /* ignore */ }
   const FAV = { id: 'FAV', n: '★ Favorites', g: [] };
@@ -22,7 +23,7 @@
     // one flat list, in the order the user arranged them
     const byKey = new Map([...ORIGIN.keys()].map((k) => [favKey(k), k]));
     const list = [...favs].map((key) => byKey.get(key)).filter(Boolean);
-    FAV.g = list.length ? [{ n: 'Drag cards to reorder', c: list }] : [];
+    FAV.g = list.length ? [{ n: TOUCH ? 'Hold a card, then drag to reorder' : 'Drag cards to reorder', c: list }] : [];
   }
   refreshFav();
   // Cross solver: the user marks where each cross edge is, we find the shortest solution.
@@ -479,9 +480,96 @@
     showFavButton();
   }
 
+  function moveFav(fromKey, toKey) {
+    const order = [...favs], from = order.indexOf(fromKey), to = order.indexOf(toKey);
+    if (from < 0 || to < 0 || from === to) return;
+    order.splice(from, 1);
+    order.splice(to, 0, fromKey); // lands after the target when moving forward, before it when moving back
+    favs = new Set(order);
+    try { localStorage.setItem('tt-favs', JSON.stringify(order)); } catch (err) { /* ignore */ }
+    refreshFav();
+    const top = $('list').scrollTop;
+    buildList();
+    $('list').scrollTop = top;
+  }
+
+  // Touch screens: press and hold a card, then drag it onto another one.
+  let touchDrag = null;
+  function makeTouchSortable(card, key) {
+    card.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1 || e.target.classList.contains('star')) return;
+      const t = e.touches[0];
+      const d = touchDrag = { card, x: t.clientX, y: t.clientY, active: false, target: null, timer: 0 };
+      d.timer = setTimeout(() => { if (touchDrag === d) { d.active = true; card.classList.add('lifting'); } }, 300);
+    }, { passive: true });
+    card.addEventListener('touchmove', (e) => {
+      const d = touchDrag;
+      if (!d || d.card !== card) return;
+      const t = e.touches[0];
+      if (!d.active) { // moved before the hold time was up: it is a scroll, not a drag
+        if (Math.hypot(t.clientX - d.x, t.clientY - d.y) > 8) { clearTimeout(d.timer); touchDrag = null; }
+        return;
+      }
+      e.preventDefault();
+      card.style.transform = 'translate(' + (t.clientX - d.x) + 'px,' + (t.clientY - d.y) + 'px) scale(1.06)';
+      card.style.pointerEvents = 'none';
+      const box = $('list').getBoundingClientRect();
+      if (t.clientY < box.top + 50) $('list').scrollTop -= 10; else if (t.clientY > box.bottom - 50) $('list').scrollTop += 10;
+      const el = document.elementFromPoint(t.clientX, t.clientY), over = el && el.closest('.card');
+      if (d.target && d.target !== over) d.target.classList.remove('drop');
+      d.target = over && over !== card ? over : null;
+      if (d.target) d.target.classList.add('drop');
+    }, { passive: false });
+    const end = (e) => {
+      const d = touchDrag;
+      if (!d || d.card !== card) return;
+      clearTimeout(d.timer);
+      touchDrag = null;
+      card.classList.remove('lifting');
+      card.style.transform = card.style.pointerEvents = '';
+      if (!d.active) return;
+      if (e.cancelable) e.preventDefault(); // a finished drag is not a tap
+      if (d.target) { d.target.classList.remove('drop'); moveFav(key, d.target._favKey); }
+    };
+    card.addEventListener('touchend', end);
+    card.addEventListener('touchcancel', end);
+  }
+
+  // Phone layout: the side panel is a sheet that is pulled up from the bottom.
+  const isPhone = () => window.matchMedia('(max-width: 800px)').matches;
+  const sheetStops = () => [150, Math.round(window.innerHeight * 0.5), Math.round(window.innerHeight * 0.86)];
+  const setSheet = (h) => $('list').style.setProperty('--sheet', h + 'px');
+  function collapseSheet() { if (isPhone()) { setSheet(sheetStops()[0]); $('list').scrollTop = 0; } }
+  (function () {
+    const list = $('list'), grip = $('grip');
+    let d = null;
+    grip.addEventListener('pointerdown', (e) => {
+      d = { y: e.clientY, h: list.getBoundingClientRect().height, moved: false };
+      grip.setPointerCapture(e.pointerId);
+      list.classList.add('dragging');
+    });
+    grip.addEventListener('pointermove', (e) => {
+      if (!d) return;
+      if (Math.abs(e.clientY - d.y) > 6) d.moved = true;
+      setSheet(Math.max(90, Math.min(window.innerHeight * 0.9, d.h + d.y - e.clientY)));
+    });
+    const up = () => {
+      if (!d) return;
+      const stops = sheetStops(), h = list.getBoundingClientRect().height;
+      list.classList.remove('dragging');
+      if (!d.moved) setSheet(h <= stops[0] + 20 ? stops[2] : stops[0]); // a tap toggles open / closed
+      else setSheet(stops.reduce((a, b) => (Math.abs(b - h) < Math.abs(a - h) ? b : a)));
+      d = null;
+    };
+    grip.addEventListener('pointerup', up);
+    grip.addEventListener('pointercancel', up);
+  })();
+
   let dragKey = null;
   function makeDraggable(card, k) {
     const key = favKey(k);
+    card._favKey = key;
+    if (TOUCH) { makeTouchSortable(card, key); return; }
     card.draggable = true;
     card.ondragstart = (e) => {
       dragKey = key;
@@ -494,16 +582,7 @@
     card.ondragleave = () => card.classList.remove('drop');
     card.ondrop = (e) => {
       e.preventDefault();
-      const order = [...favs], from = order.indexOf(dragKey), to = order.indexOf(key);
-      if (from < 0 || to < 0 || from === to) return;
-      order.splice(from, 1);
-      order.splice(to, 0, dragKey); // lands after the target when moving forward, before it when moving back
-      favs = new Set(order);
-      try { localStorage.setItem('tt-favs', JSON.stringify(order)); } catch (err) { /* ignore */ }
-      refreshFav();
-      const top = $('list').scrollTop;
-      buildList();
-      $('list').scrollTop = top;
+      moveFav(dragKey, key);
     };
   }
 
@@ -563,7 +642,7 @@
         star.title = isFav ? 'Remove from favorites' : 'Add to favorites';
         star.onclick = (e) => { e.stopPropagation(); toggleFav(k); };
         card.append(cv, k.n, star);
-        card.onclick = () => selectCase(k, g.n, card);
+        card.onclick = () => { selectCase(k, g.n, card); collapseSheet(); };
         if (S.set === FAV) makeDraggable(card, k);
         grid.appendChild(card);
         observer.observe(cv);
