@@ -43,6 +43,11 @@
     for (let v = -e; v <= e; v++) all.push(v);
     const tokens = str.replace(/[()\[\],]/g, ' ').replace(/[’`]/g, "'").split(/\s+/).filter(Boolean);
     for (const t of tokens) {
+      const mid = /^([MES])(\d?)('?)$/.exec(t);
+      if (mid) { // the inner layers: M turns like L, E like D, S like F. On a 4x4 that is both inner layers, on an odd cube the middle one.
+        const f = FACES[{ M: 'L', E: 'D', S: 'F' }[mid[1]]], lay = n % 2 ? [0] : [-0.5, 0.5];
+        out.push({ text: t, axis: f[0], layers: lay, q: f[2] * (mid[2] ? parseInt(mid[2], 10) : 1) * (mid[3] ? -1 : 1) }); continue;
+      }
       const m = /^([2-9]?)([RLUDFBrludfbxyz])(w?)(\d?)('?)$/.exec(t);
       if (!m) throw new Error('Unknown move: ' + t);
       const count = (m[4] ? parseInt(m[4], 10) : 1) * (m[5] ? -1 : 1);
@@ -172,9 +177,23 @@
   }
 
   // The position an algorithm solves: undo it from a solved cube, held in the normal orientation.
+  // An algorithm may turn the whole cube on the way (x y z, or wide moves). Then the cube must start the normal way round and
+  // END turned, so we look for the way of holding the solved cube from which undoing the algorithm lands in the normal orientation.
   function startState(moves, size) {
-    const c = solved(size);
-    applyMoves(c, invertMoves(moves));
+    const n = size || 3, e = (n - 1) / 2, back = invertMoves(moves);
+    const home = (cubies) => (e === 0.5
+      ? cubies.some((c) => c.home.every((v) => v === -e) && c.pos.every((v) => v === -e) && c.rot.every((v, i) => v === (i % 4 === 0 ? 1 : 0)))
+      : cubies.every((c) => inner(c) !== 2 || c.home.every((v, i) => Math.abs(v) < e || c.pos[i] === v)));
+    const X = parseAlg('x', n)[0], Y = parseAlg('y', n)[0], Z = parseAlg('z', n)[0];
+    for (const s of [[], [X], [X, X], [X, X, X], [Z], [Z, Z, Z]]) for (let k = 0; k < 4; k++) {
+      const c = solved(n);
+      applyMoves(c, s);
+      for (let i = 0; i < k; i++) applyMove(c, Y);
+      applyMoves(c, back);
+      if (home(c)) return c;
+    }
+    const c = solved(n);
+    applyMoves(c, back);
     return normalize(c);
   }
 
