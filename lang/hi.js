@@ -758,5 +758,19 @@ window.TT_LANG = {
  "Three centres go round": "तीन सेंटर गोल घूमते हैं",
  "Top and front right swapped": "ऊपर और सामने दाईं ओर वाले बदले",
  "Top and bottom swapped": "ऊपर और नीचे वाले बदले",
- "Skewb method by": "Skewb विधि, रचनाकार"
+ "Skewb method by": "Skewb विधि, रचनाकार",
+ "Enter your puzzle": "अपनी पहेली भरें",
+ "drag the puzzle to turn it": "घुमाने के लिए पहेली को खींचें",
+ "Every colour must appear exactly 9 times. Check the stickers.": "हर रंग ठीक 9 बार आना चाहिए। स्टिकर जाँच लें।",
+ "Every colour must appear exactly 5 times. Check the stickers.": "हर रंग ठीक 5 बार आना चाहिए। स्टिकर जाँच लें।",
+ "One of the small tips has colours that do not fit its corner. Check the tips.": "किसी छोटे टिप के रंग उसके कोने से मेल नहीं खाते। टिप जाँच लें।",
+ "This puzzle cannot be solved as entered. Please check the colours.": "यह पहेली इस तरह हल नहीं हो सकती। कृपया रंग जाँच लें।",
+ "This puzzle is already solved.": "यह पहेली पहले से हल है।",
+ "The tips": "टिप",
+ "The shortest way to solve your puzzle. Press Play, or go move by move with Next and copy each turn. Hold the puzzle exactly as you entered it and do not turn the whole puzzle while you follow.": "आपकी पहेली को हल करने का सबसे छोटा तरीका। चलाएँ दबाएँ, या आगे से एक-एक चाल चलें और हर घुमाव दोहराएँ। पहेली को ठीक वैसे ही पकड़ें जैसे आपने भरी थी, और साथ चलते समय पूरी पहेली न घुमाएँ।",
+ "← Enter another puzzle": "← दूसरी पहेली भरें",
+ "Change the colours": "रंग बदलें",
+ "Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.": "अपनी पहेली को जैसे चाहें पकड़ें और वैसे ही रखें। एक रंग चुनें, फिर उस रंग के हर स्टिकर पर टैप करें। दूसरी तरफ़ें देखने के लिए पहेली को खींचें। मिटाने के लिए स्टिकर पर फिर से टैप करें।",
+ "The small tips count too: colour all three sides of each tip.": "छोटे टिप भी गिने जाते हैं: हर टिप की तीनों तरफ़ें रंग दें।",
+ "The solution uses the official letters, the same ones as the scrambles in the timer.": "हल में आधिकारिक अक्षर इस्तेमाल होते हैं, वही जो टाइमर के स्क्रैम्बल में होते हैं।"
 };

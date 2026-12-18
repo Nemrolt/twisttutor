@@ -758,5 +758,19 @@
  "Three centres go round",
  "Top and front right swapped",
  "Top and bottom swapped",
- "Skewb method by"
+ "Skewb method by",
+ "Enter your puzzle",
+ "drag the puzzle to turn it",
+ "Every colour must appear exactly 9 times. Check the stickers.",
+ "Every colour must appear exactly 5 times. Check the stickers.",
+ "One of the small tips has colours that do not fit its corner. Check the tips.",
+ "This puzzle cannot be solved as entered. Please check the colours.",
+ "This puzzle is already solved.",
+ "The tips",
+ "The shortest way to solve your puzzle. Press Play, or go move by move with Next and copy each turn. Hold the puzzle exactly as you entered it and do not turn the whole puzzle while you follow.",
+ "← Enter another puzzle",
+ "Change the colours",
+ "Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.",
+ "The small tips count too: colour all three sides of each tip.",
+ "The solution uses the official letters, the same ones as the scrambles in the timer."
 ]

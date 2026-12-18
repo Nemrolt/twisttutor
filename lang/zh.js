@@ -758,5 +758,19 @@ window.TT_LANG = {
  "Three centres go round": "三个中心块轮流换位",
  "Top and front right swapped": "顶面和右前面互换",
  "Top and bottom swapped": "顶面和底面互换",
- "Skewb method by": "斜转魔方方法作者"
+ "Skewb method by": "斜转魔方方法作者",
+ "Enter your puzzle": "输入你的魔方",
+ "drag the puzzle to turn it": "拖动魔方来转动它",
+ "Every colour must appear exactly 9 times. Check the stickers.": "每种颜色必须刚好出现 9 次。请检查贴纸。",
+ "Every colour must appear exactly 5 times. Check the stickers.": "每种颜色必须刚好出现 5 次。请检查贴纸。",
+ "One of the small tips has colours that do not fit its corner. Check the tips.": "有一个小尖角的颜色和它所在的角对不上。请检查尖角。",
+ "This puzzle cannot be solved as entered. Please check the colours.": "按现在输入的样子，这个魔方无法还原。请检查颜色。",
+ "This puzzle is already solved.": "这个魔方已经还原了。",
+ "The tips": "尖角",
+ "The shortest way to solve your puzzle. Press Play, or go move by move with Next and copy each turn. Hold the puzzle exactly as you entered it and do not turn the whole puzzle while you follow.": "还原你的魔方的最短方法。点“播放”，或者用“下一步”一步一步来，并照着转。请按你输入时的样子拿好魔方，跟着做的时候不要转动整个魔方。",
+ "← Enter another puzzle": "← 输入另一个魔方",
+ "Change the colours": "改变颜色",
+ "Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.": "你可以随意拿着魔方，但之后要保持这个拿法。先选一种颜色，再点每一块这种颜色的贴纸。拖动魔方可以看到其他面。再点一次贴纸就能清除它。",
+ "The small tips count too: colour all three sides of each tip.": "小尖角也要算：把每个尖角的三个面都涂上颜色。",
+ "The solution uses the official letters, the same ones as the scrambles in the timer.": "解法使用官方字母，和计时器里打乱公式用的字母一样。"
 };

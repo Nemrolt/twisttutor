@@ -35,7 +35,9 @@
     mv.puz = name; mv.end = (alg && alg.end) || k.end || ''; mv.alt = !!ORIGIN.get(k).set.alt;
     return mv;
   }
-  const modelFor = (mv) => Z.start(mv.puz, mv, mv.end, mv.alt);
+  const GREY = '#a3a8b3';
+  function paintedModel(name, paint) { const m = Z.start(name, [], '', false); m.st.forEach((s, i) => { s.c = paint[i] || GREY; }); return m; }
+  const modelFor = (mv) => (mv.paint ? paintedModel(mv.puz, mv.paint) : Z.start(mv.puz, mv, mv.end, mv.alt)); // the solver starts from what the user painted
   const stepKey = (set, g) => (set === BEGIN ? g.n : set.id + '|' + g.n);
   const favKey = (k) => ORIGIN.get(k).set.id + '|' + k.n;
   const TOUCH = window.matchMedia('(pointer: coarse)').matches;
@@ -76,7 +78,7 @@
   const TRAIN = { id: 'TRAIN', n: 'Trainer', g: [] };
   // Whole-cube solver: the user paints the stickers, we answer with the beginner-method solution.
   const FULL = { id: 'FULL', n: 'Whole-cube solver', g: [] };
-  const X = { on: false, st: null, color: 'U', result: null, from: [], msg: '', size: 3 };
+  const X = { on: false, st: null, color: 'U', result: null, from: [], msg: '', size: 3, puz: null, pst: null, pcolor: null }; // puz: Pyraminx or Skewb, painted in pst
   const Q = { on: false, mode: 'recall', src: 'learning', group: '', kase: null, shown: false, right: 0, total: 0, free: false,
     missed: [], asked: 0, missedAt: -9, options: [] };
   try { Object.assign(Q, JSON.parse(localStorage.getItem('tt-train')) || {}); } catch (e) { /* ignore */ }
@@ -153,6 +155,7 @@
       const picking = P.on && P.solution === null, painting = X.on && !X.result;
       hits = picking || painting ? [] : null;
       if (S.model && !picking && !painting) Z.render(ctx, cw, ch, S.model, { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, anim, zoom: 0.92 });
+      else if (painting && X.puz) Z.render(ctx, cw, ch, paintedModel(X.puz, X.pst), { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, zoom: 0.92, hits });
       else if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb });
       else
       C.draw3D(ctx, cw, ch, picking ? C.crossPickState(P.placements) : S.cubies,
@@ -183,8 +186,8 @@
   function jumpTo(n) {
     S.anim = null;
     S.model = null;
-    document.body.classList.toggle('puz', !!S.moves.puz && !X.on); // the colour options only make sense on a cube
-    if (S.moves.puz && !X.on) { S.model = modelFor(S.moves); Z.applyMoves(S.model, S.moves.slice(0, n)); }
+    document.body.classList.toggle('puz', !!S.moves.puz); // the colour options only make sense on a cube
+    if (S.moves.puz) { S.model = modelFor(S.moves); Z.applyMoves(S.model, S.moves.slice(0, n)); }
     else {
       S.cubies = C.startState(S.moves, X.on ? X.size : sizeOf(S.kase));
       C.applyMoves(S.cubies, S.moves.slice(0, n));
@@ -730,7 +733,17 @@
   const xLoc = (pos, d) => (X.size === 2 ? M2.loc(pos, d) : V.loc(pos, d));
   const blankCube = () => (X.size === 2 ? M2.blank() : V.SOLVED.map((f, i) => (V.LOCS[i].p.filter((v) => v === 0).length === 2 ? f : null))); // only the centres (2x2: one corner) are known
   const paintColor = (pos, d) => { const f = X.st[xLoc(pos, d)]; return f ? C.SCHEMES[S.scheme][f] : null; };
+  const resetPaint = () => { if (X.puz) { const z = Z.solver(X.puz); X.pst = new Array(z.size).fill(null); X.pcolor = z.colours[0]; } else X.st = blankCube(); };
   function paintAt(hit) {
+    if (X.puz) {
+      const z = Z.solver(X.puz), used = (c) => X.pst.filter((v) => v === c).length;
+      X.pst[hit.i] = X.pst[hit.i] === X.pcolor ? null : X.pcolor;
+      X.msg = '';
+      if (used(X.pcolor) >= z.per) X.pcolor = z.colours.find((c) => used(c) < z.per) || X.pcolor;
+      dirty = true;
+      showFull();
+      return;
+    }
     if (X.size === 2 ? M2.fixed(hit.pos) : hit.pos.filter((v) => v === 0).length === 2) return; // centres (2x2: the starting corner) are fixed
     const i = xLoc(hit.pos, hit.d), full = X.size === 2 ? 4 : 9;
     X.st[i] = X.st[i] === X.color ? null : X.color;
@@ -754,6 +767,20 @@
       'The colours are possible, but two pieces are swapped — this cube cannot be solved by turning. Check the stickers again. If they are right, the cube was put together wrongly.'][r.error];
   }
   function fullSolve() {
+    if (X.puz) {
+      const r = Z.solver(X.puz).solve(X.pst);
+      X.msg = r.error === 'count' ? 'Every colour must appear exactly ' + Z.solver(X.puz).per + ' times. Check the stickers.'
+        : r.error === 'tip' ? 'One of the small tips has colours that do not fit its corner. Check the tips.'
+        : r.error ? 'This puzzle cannot be solved as entered. Please check the colours.'
+        : !r.moves.length && !r.tips.length ? 'This puzzle is already solved.' : '';
+      if (!X.msg) {
+        X.result = [];
+        if (r.tips.length) X.result.push({ name: 'The tips', moves: r.tips.join(' '), how: '' });
+        if (r.moves.length) X.result.push({ name: 'Shortest solution', moves: r.moves.join(' '), how: '' });
+      }
+      showFull();
+      return;
+    }
     if (X.size === 2) {
       const r2 = M2.solve(X.st);
       X.msg = r2.error === 'count' ? 'Every colour must appear exactly 4 times. Check the stickers.'
@@ -783,14 +810,22 @@
       document.body.classList.add('asking');
       S.moves = []; S.idx = 0; S.anim = null;
       $('moves').textContent = '';
-      $('title').textContent = 'Enter your cube';
-      const left = X.st.filter((v) => !v).length;
-      $('group').textContent = left ? left + ' stickers to go · drag the cube to turn it' : 'All stickers set — press Solve';
+      document.body.classList.toggle('puz', !!X.puz);
+      $('title').textContent = X.puz ? 'Enter your puzzle' : 'Enter your cube';
+      const left = (X.puz ? X.pst : X.st).filter((v) => !v).length;
+      $('group').textContent = left ? left + (X.puz ? ' stickers to go · drag the puzzle to turn it' : ' stickers to go · drag the cube to turn it') : 'All stickers set — press Solve';
       for (const n of [3, 2]) { // which cube: the choice sits right under the picture
         const b = document.createElement('button');
-        b.className = 'btn notr' + (X.size === n ? ' on' : '');
+        b.className = 'btn notr' + (!X.puz && X.size === n ? ' on' : '');
         b.textContent = n + 'x' + n;
-        b.onclick = () => { X.size = n; X.st = blankCube(); X.msg = ''; X.color = 'U'; S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; showFull(); };
+        b.onclick = () => { X.puz = null; X.size = n; X.st = blankCube(); X.msg = ''; X.color = 'U'; S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; showFull(); };
+        $('train').appendChild(b);
+      }
+      for (const name of ['Pyraminx', 'Skewb']) {
+        const b = document.createElement('button');
+        b.className = 'btn notr' + (X.puz === name ? ' on' : '');
+        b.textContent = name;
+        b.onclick = () => { X.puz = name; resetPaint(); X.msg = ''; S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; showFull(); };
         $('train').appendChild(b);
       }
       dirty = true;
@@ -799,9 +834,11 @@
     }
     document.body.classList.remove('asking');
     const all = X.result.map((s) => s.moves).join(' ');
-    S.moves = C.parseAlg(all, X.size);
+    const readMoves = (text) => (X.puz ? Z.parse(X.puz, text) : C.parseAlg(text, X.size));
+    S.moves = readMoves(all);
+    if (X.puz) { S.moves.puz = X.puz; S.moves.paint = X.pst.slice(); }
     $('title').textContent = 'Solution · ' + S.moves.length + ' moves';
-    $('group').textContent = X.size === 2 ? 'The fewest moves possible.' : 'The beginner method, step by step. Tap a step to jump to it.';
+    $('group').textContent = X.puz || X.size === 2 ? 'The fewest moves possible.' : 'The beginner method, step by step. Tap a step to jump to it.';
     X.from = [];
     let n = 0;
     for (const s of X.result) {
@@ -812,7 +849,7 @@
       row.onclick = () => { setPlaying(false); jumpTo(start); };
       box.appendChild(row);
       X.from.push(n);
-      n += C.parseAlg(s.moves, X.size).length;
+      n += readMoves(s.moves).length;
     }
     buildChips();
     jumpTo(0);
@@ -826,6 +863,13 @@
     const wrap = document.createElement('div');
     wrap.className = 'solver';
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; wrap.appendChild(e); return e; };
+    if (X.result && X.puz) {
+      el('p', '', 'The shortest way to solve your puzzle. Press Play, or go move by move with Next and copy each turn. Hold the puzzle exactly as you entered it and do not turn the whole puzzle while you follow.');
+      el('button', 'btn', '← Enter another puzzle').onclick = () => { X.result = null; resetPaint(); showFull(); };
+      el('button', 'btn', 'Change the colours').onclick = () => { X.result = null; showFull(); };
+      box.appendChild(wrap);
+      return;
+    }
     if (X.result && X.size === 2) {
       el('p', '', 'The shortest way to solve your 2x2. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.');
       el('button', 'btn', '← Enter another cube').onclick = () => { X.result = null; X.st = blankCube(); showFull(); };
@@ -850,6 +894,31 @@
       return;
     }
     const pal = el('div', 'palette');
+    if (X.puz) {
+      const z = Z.solver(X.puz);
+      for (const c of z.colours) {
+        const b = document.createElement('button'), i = document.createElement('i'), n = document.createElement('small');
+        b.className = 'btn edge' + (X.pcolor === c ? ' on' : '');
+        i.style.background = c;
+        n.textContent = X.pst.filter((v) => v === c).length + ' / ' + z.per;
+        b.append(i, COLOR_NAMES[c], n);
+        b.onclick = () => { X.pcolor = c; buildList(); };
+        pal.appendChild(b);
+      }
+      const row = el('div', 'seg'), go = document.createElement('button'), clear = document.createElement('button');
+      go.className = 'btn go'; go.textContent = 'Solve';
+      go.disabled = X.pst.some((v) => !v);
+      go.onclick = fullSolve;
+      clear.className = 'btn'; clear.textContent = 'Clear';
+      clear.onclick = () => { resetPaint(); X.msg = ''; showFull(); };
+      row.append(go, clear);
+      if (X.msg) el('p', 'warn', X.msg);
+      el('p', '', 'Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.');
+      if (X.puz === 'Pyraminx') el('p', '', 'The small tips count too: colour all three sides of each tip.');
+      else el('p', '', 'The solution uses the official letters, the same ones as the scrambles in the timer.');
+      box.appendChild(wrap);
+      return;
+    }
     for (const f of 'UFRBLD') {
       const b = document.createElement('button'), i = document.createElement('i'), n = document.createElement('small');
       b.className = 'btn edge' + (X.color === f ? ' on' : '');
@@ -2391,8 +2460,8 @@
     const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     const inside = (pts) => {
       let sign = 0;
-      for (let i = 0; i < 4; i++) {
-        const a = pts[i], b = pts[(i + 1) % 4];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
         const s = Math.sign((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]));
         if (s && sign && s !== sign) return false;
         if (s) sign = s;

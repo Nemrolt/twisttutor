@@ -758,5 +758,19 @@ window.TT_LANG = {
  "Three centres go round": "3つのセンターがぐるっと回る",
  "Top and front right swapped": "上と右手前が入れかわる",
  "Top and bottom swapped": "上と下が入れかわる",
- "Skewb method by": "スキューブの方法："
+ "Skewb method by": "スキューブの方法：",
+ "Enter your puzzle": "パズルを入力する",
+ "drag the puzzle to turn it": "ドラッグでパズルを回す",
+ "Every colour must appear exactly 9 times. Check the stickers.": "それぞれの色は、ちょうど9回ずつ出てくるはずです。シールを見直してね。",
+ "Every colour must appear exactly 5 times. Check the stickers.": "それぞれの色は、ちょうど5回ずつ出てくるはずです。シールを見直してね。",
+ "One of the small tips has colours that do not fit its corner. Check the tips.": "小さなとんがりの1つが、そのかどに合わない色になっています。とんがりを見直してください。",
+ "This puzzle cannot be solved as entered. Please check the colours.": "このパズルは、今の入力ではそろえられません。色を見直してください。",
+ "This puzzle is already solved.": "このパズルはもうそろっています。",
+ "The tips": "とんがり",
+ "The shortest way to solve your puzzle. Press Play, or go move by move with Next and copy each turn. Hold the puzzle exactly as you entered it and do not turn the whole puzzle while you follow.": "パズルをいちばん短くそろえる方法です。「再生」を押すか、「次へ」で1手ずつ進めて、同じようにまわしましょう。入力したときと同じ向きで持ち、見ているあいだはパズル全体をまわさないでください。",
+ "← Enter another puzzle": "← 別のパズルを入力する",
+ "Change the colours": "色を変える",
+ "Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.": "パズルは好きな向きで持って、そのままにしてください。色を選んで、その色のシールをぜんぶタップします。パズルをドラッグすると、ほかの面が見えます。もう一度タップすると、色が消えます。",
+ "The small tips count too: colour all three sides of each tip.": "小さなとんがりも数えます。とんがり1つにつき、3つの面ぜんぶに色をぬりましょう。",
+ "The solution uses the official letters, the same ones as the scrambles in the timer.": "解き方には、タイマーのスクランブルと同じ、公式の記号を使います。"
 };

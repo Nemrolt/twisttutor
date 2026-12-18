@@ -151,14 +151,87 @@
       ctx.fill();
     };
     const a = o.anim, list = [];
-    for (const s of model.st) {
+    for (let i = 0; i < model.st.length; i++) {
+      const s = model.st[i];
       const moving = a && a.mv.sel(dot(mid(s.p), a.mv.axis));
       const q = (moving ? s.p.map((p) => rot(p, a.mv.axis, a.mv.ang * a.f)) : s.p).map(view), c = mid(q);
-      if (dot(cross(sub(q[1], q[0]), sub(q[2], q[0])), sub([0, 0, dist], c)) > 0) list.push({ q, c: s.c, z: c[2] }); // only what faces us
+      if (dot(cross(sub(q[1], q[0]), sub(q[2], q[0])), sub([0, 0, dist], c)) > 0) list.push({ q, c: s.c, z: c[2], i }); // only what faces us
     }
     list.sort((x, y) => x.z - y.z);
     for (const s of list) paint(s.q, '#14161a', 1.02);
     for (const s of list) paint(s.q, s.c, 0.86);
+    if (o.hits) for (const s of list) o.hits.push({ pts: s.q.map(flat), i: s.i }); // back to front: the last hit is the one on top
+  }
+
+  // ----- Shortest solution for a painted Pyraminx or Skewb.
+  // A table of every position up to 6 moves from solved meets a search of up to 5 moves from the painted position (no position needs more than 11).
+  // Positions are compared by colour pattern, not by colour, so the puzzle may be held any way and have any colour scheme.
+  const SOLVERS = {};
+  function solver(name) {
+    if (SOLVERS[name]) return SOLVERS[name];
+    const base = MODEL[name](), home = base.st.map((s) => mid(s.p)), n = home.length, face = base.st.map((s) => s.c);
+    const slot = (c) => home.findIndex((h) => Math.abs(h[0] - c[0]) + Math.abs(h[1] - c[1]) + Math.abs(h[2] - c[2]) < 1e-6);
+    const permOf = (t) => { const m = MODEL[name](); applyMove(m, m.read(t)); return m.st.map((s) => slot(mid(s.p))); }; // the sticker at i goes to perm[i]
+    const moves = [];
+    for (const b of name === 'Pyraminx' ? 'ULRB' : 'RULB') for (const s of ['', "'"]) moves.push({ t: b + s, p: permOf(b + s), ax: b });
+    const tips = name === 'Pyraminx' ? ['u', 'l', 'r', 'b'].map((t) => ({ t, opts: [[t, permOf(t)], [t + "'", permOf(t + "'")]] })) : [];
+    const tipSlot = new Set();
+    for (const tip of tips) { tip.at = tip.opts[0][1].map((to, i) => (to !== i ? i : -1)).filter((i) => i >= 0); tip.at.forEach((i) => tipSlot.add(i)); }
+    const keep = home.map((_, i) => i).filter((i) => !tipSlot.has(i));
+    const apply = (st, p) => { const o = new Array(n); for (let i = 0; i < n; i++) o[p[i]] = st[i]; return o; };
+    const key = (st) => { const seen = new Map(); let s = ''; for (const i of keep) { let c = seen.get(st[i]); if (c === undefined) { c = seen.size; seen.set(st[i], c); } s += c; } return s; };
+    let table = null;
+    function build() {
+      table = new Map();
+      let level = [{ st: face, last: '' }];
+      table.set(key(face), 0);
+      for (let d = 1; d <= 6; d++) {
+        const next = [];
+        for (const x of level) for (const m of moves) {
+          if (m.ax === x.last) continue;
+          const st = apply(x.st, m.p), k = key(st);
+          if (!table.has(k)) { table.set(k, d); next.push({ st, last: m.ax }); }
+        }
+        level = next;
+      }
+    }
+    const colours = [...new Set(face)], per = n / colours.length;
+    function solve(paint) {
+      if (paint.some((c) => !c)) return { error: 'empty' };
+      if (colours.some((c) => paint.filter((x) => x === c).length !== per)) return { error: 'count' };
+      if (!table) build();
+      let level = [{ st: paint, path: [], last: '' }], found = null;
+      const seen = new Set([key(paint)]);
+      for (let d = 0; d <= 5 && !found; d++) {
+        for (const x of level) { const m = table.get(key(x.st)); if (m !== undefined && (!found || m < found.m)) found = { x, m }; }
+        if (found || d === 5) break;
+        const next = [];
+        for (const x of level) for (const m of moves) {
+          if (m.ax === x.last) continue;
+          const st = apply(x.st, m.p), k = key(st);
+          if (!seen.has(k)) { seen.add(k); next.push({ st, path: x.path.concat(m.t), last: m.ax }); }
+        }
+        level = next;
+      }
+      if (!found) return { error: 'impossible' };
+      let st = found.x.st; const out = found.x.path.slice();
+      for (let left = found.m; left > 0; left--) {
+        const m = moves.find((mv) => table.get(key(apply(st, mv.p))) === left - 1);
+        st = apply(st, m.p); out.push(m.t);
+      }
+      const col = {}; // the colour each side ended up with
+      for (const i of keep) { if (col[face[i]] === undefined) col[face[i]] = st[i]; else if (col[face[i]] !== st[i]) return { error: 'impossible' }; }
+      const tipMoves = [];
+      for (const tip of tips) {
+        const fits = (s) => tip.at.every((i) => s[i] === col[face[i]]);
+        if (fits(st)) continue;
+        const o = tip.opts.find(([, p]) => fits(apply(st, p)));
+        if (!o) return { error: 'tip' };
+        tipMoves.push(o[0]);
+      }
+      return { moves: out, tips: tipMoves };
+    }
+    return (SOLVERS[name] = { size: n, colours, per, solve });
   }
 
   // ----- Square-1: two layers of 12 slots (30° each); an edge fills one slot, a corner two. "/" turns the right half upside down.
@@ -292,7 +365,7 @@
   const MODEL = { Skewb: skewb, 'Skewb-S': () => skewb(true), Pyraminx: pyraminx, Megaminx: megaminx };
   window.Puzzles = {
     has: (name) => !!MODEL[name] || name === 'Square-1' || name === 'Clock',
-    parse, start, applyMove, invert, solved,
+    parse, start, applyMove, invert, solved, solver,
     applyMoves: (model, moves) => moves.forEach((mv) => applyMove(model, mv)),
     render: (ctx, w, h, model, o) => draw3D(ctx, Math.min(w, h) * ((o && o.zoom) || 1), model, false, Object.assign({ w, h }, o)),
     draw(ctx, size, name, scramble, flip) {

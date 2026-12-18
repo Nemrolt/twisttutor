@@ -758,5 +758,19 @@ window.TT_LANG = {
  "Three centres go round": "Tres centros dan la vuelta",
  "Top and front right swapped": "Arriba y delante a la derecha intercambiados",
  "Top and bottom swapped": "Arriba y abajo intercambiados",
- "Skewb method by": "Método de Skewb de"
+ "Skewb method by": "Método de Skewb de",
+ "Enter your puzzle": "Introduce tu puzzle",
+ "drag the puzzle to turn it": "arrastra el puzzle para girarlo",
+ "Every colour must appear exactly 9 times. Check the stickers.": "Cada color debe aparecer exactamente 9 veces. Revisa las pegatinas.",
+ "Every colour must appear exactly 5 times. Check the stickers.": "Cada color debe aparecer exactamente 5 veces. Revisa las pegatinas.",
+ "One of the small tips has colours that do not fit its corner. Check the tips.": "Una de las puntas pequeñas tiene colores que no encajan con su esquina. Revisa las puntas.",
+ "This puzzle cannot be solved as entered. Please check the colours.": "Este puzzle no se puede resolver tal como está. Revisa los colores, por favor.",
+ "This puzzle is already solved.": "Este puzzle ya está resuelto.",
+ "The tips": "Las puntas",
+ "The shortest way to solve your puzzle. Press Play, or go move by move with Next and copy each turn. Hold the puzzle exactly as you entered it and do not turn the whole puzzle while you follow.": "La forma más corta de resolver tu puzzle. Pulsa Reproducir, o ve giro a giro con Siguiente y copia cada giro. Sujeta el puzzle exactamente como lo introdujiste y no gires todo el puzzle mientras sigues.",
+ "← Enter another puzzle": "← Introduce otro puzzle",
+ "Change the colours": "Cambia los colores",
+ "Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.": "Sujeta tu puzzle como quieras y mantenlo así. Elige un color y toca cada pegatina de ese color. Arrastra el puzzle para ver los otros lados. Toca una pegatina otra vez para borrarla.",
+ "The small tips count too: colour all three sides of each tip.": "Las puntas pequeñas también cuentan: colorea los tres lados de cada punta.",
+ "The solution uses the official letters, the same ones as the scrambles in the timer.": "La solución usa las letras oficiales, las mismas que en las mezclas del cronómetro."
 };

@@ -758,5 +758,19 @@ window.TT_LANG = {
  "Three centres go round": "Drei Mitten wandern im Kreis",
  "Top and front right swapped": "Oben und vorn rechts getauscht",
  "Top and bottom swapped": "Oben und unten getauscht",
- "Skewb method by": "Skewb-Methode von"
+ "Skewb method by": "Skewb-Methode von",
+ "Enter your puzzle": "Gib dein Puzzle ein",
+ "drag the puzzle to turn it": "zieh am Puzzle, um es zu drehen",
+ "Every colour must appear exactly 9 times. Check the stickers.": "Jede Farbe muss genau 9-mal vorkommen. Prüfe die Felder.",
+ "Every colour must appear exactly 5 times. Check the stickers.": "Jede Farbe muss genau 5-mal vorkommen. Prüfe die Felder.",
+ "One of the small tips has colours that do not fit its corner. Check the tips.": "Eine der kleinen Spitzen hat Farben, die nicht zu ihrer Ecke passen. Prüfe die Spitzen.",
+ "This puzzle cannot be solved as entered. Please check the colours.": "Dieses Puzzle kann so nicht gelöst werden. Bitte prüfe die Farben.",
+ "This puzzle is already solved.": "Dieses Puzzle ist schon gelöst.",
+ "The tips": "Die Spitzen",
+ "The shortest way to solve your puzzle. Press Play, or go move by move with Next and copy each turn. Hold the puzzle exactly as you entered it and do not turn the whole puzzle while you follow.": "Der kürzeste Weg, dein Puzzle zu lösen. Drück Play oder geh Zug für Zug mit Weiter und mach jede Drehung nach. Halte das Puzzle genau so, wie du es eingegeben hast, und dreh nicht das ganze Puzzle, während du folgst.",
+ "← Enter another puzzle": "← Gib ein anderes Puzzle ein",
+ "Change the colours": "Ändere die Farben",
+ "Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.": "Halte dein Puzzle, wie du magst, und behalte diese Haltung bei. Wähle eine Farbe und tippe dann auf jedes Feld in dieser Farbe. Zieh am Puzzle, um die anderen Seiten zu sehen. Tippe noch einmal auf ein Feld, um es zu löschen.",
+ "The small tips count too: colour all three sides of each tip.": "Die kleinen Spitzen zählen auch: Male alle drei Seiten jeder Spitze an.",
+ "The solution uses the official letters, the same ones as the scrambles in the timer.": "Die Lösung benutzt die offiziellen Buchstaben, dieselben wie bei den Mischungen im Timer."
 };

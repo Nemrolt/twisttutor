@@ -758,5 +758,19 @@ window.TT_LANG = {
  "Three centres go round": "Três centros giram em roda",
  "Top and front right swapped": "Cima e frente à direita trocados",
  "Top and bottom swapped": "Cima e baixo trocados",
- "Skewb method by": "Método de Skewb de"
+ "Skewb method by": "Método de Skewb de",
+ "Enter your puzzle": "Digite seu puzzle",
+ "drag the puzzle to turn it": "arraste o puzzle para girá-lo",
+ "Every colour must appear exactly 9 times. Check the stickers.": "Cada cor deve aparecer exatamente 9 vezes. Confira os adesivos.",
+ "Every colour must appear exactly 5 times. Check the stickers.": "Cada cor deve aparecer exatamente 5 vezes. Confira os adesivos.",
+ "One of the small tips has colours that do not fit its corner. Check the tips.": "Uma das pontas pequenas tem cores que não combinam com o seu canto. Confira as pontas.",
+ "This puzzle cannot be solved as entered. Please check the colours.": "Este puzzle não pode ser resolvido do jeito que foi digitado. Confira as cores, por favor.",
+ "This puzzle is already solved.": "Este puzzle já está resolvido.",
+ "The tips": "As pontas",
+ "The shortest way to solve your puzzle. Press Play, or go move by move with Next and copy each turn. Hold the puzzle exactly as you entered it and do not turn the whole puzzle while you follow.": "O caminho mais curto para resolver o seu puzzle. Toque em Play, ou vá giro a giro com Próximo e copie cada giro. Segure o puzzle exatamente como você o digitou e não gire o puzzle inteiro enquanto acompanha.",
+ "← Enter another puzzle": "← Digitar outro puzzle",
+ "Change the colours": "Mude as cores",
+ "Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.": "Segure seu puzzle do jeito que quiser e mantenha assim. Escolha uma cor e toque em cada adesivo dessa cor. Arraste o puzzle para ver os outros lados. Toque de novo em um adesivo para apagá-lo.",
+ "The small tips count too: colour all three sides of each tip.": "As pontas pequenas também contam: pinte os três lados de cada ponta.",
+ "The solution uses the official letters, the same ones as the scrambles in the timer.": "A solução usa as letras oficiais, as mesmas das misturas do cronômetro."
 };

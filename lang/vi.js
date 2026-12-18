@@ -758,5 +758,19 @@ window.TT_LANG = {
  "Three centres go round": "Ba tâm đổi vòng tròn",
  "Top and front right swapped": "Tâm trên và tâm trước bên phải đổi chỗ",
  "Top and bottom swapped": "Tâm trên và tâm dưới đổi chỗ",
- "Skewb method by": "Phương pháp Skewb của"
+ "Skewb method by": "Phương pháp Skewb của",
+ "Enter your puzzle": "Nhập khối của bạn",
+ "drag the puzzle to turn it": "kéo khối để xoay",
+ "Every colour must appear exactly 9 times. Check the stickers.": "Mỗi màu phải xuất hiện đúng 9 lần. Hãy kiểm tra các miếng dán.",
+ "Every colour must appear exactly 5 times. Check the stickers.": "Mỗi màu phải xuất hiện đúng 5 lần. Hãy kiểm tra các miếng dán.",
+ "One of the small tips has colours that do not fit its corner. Check the tips.": "Một trong các đỉnh nhỏ có màu không khớp với góc của nó. Hãy kiểm tra các đỉnh.",
+ "This puzzle cannot be solved as entered. Please check the colours.": "Khối này không thể giải với các màu đã nhập. Bạn hãy kiểm tra lại màu nhé.",
+ "This puzzle is already solved.": "Khối này đã được giải rồi.",
+ "The tips": "Các đỉnh nhỏ",
+ "The shortest way to solve your puzzle. Press Play, or go move by move with Next and copy each turn. Hold the puzzle exactly as you entered it and do not turn the whole puzzle while you follow.": "Cách ngắn nhất để giải khối của bạn. Bấm Chạy, hoặc đi từng nước với Tiếp và làm theo mỗi lần xoay. Hãy cầm khối đúng như lúc bạn nhập và đừng xoay cả khối khi đang làm theo.",
+ "← Enter another puzzle": "← Nhập khối khác",
+ "Change the colours": "Đổi màu",
+ "Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.": "Bạn cầm khối theo cách nào cũng được, rồi giữ nguyên như vậy. Chọn một màu, rồi chạm vào từng miếng dán có màu đó. Kéo khối để xem các mặt khác. Chạm lại vào miếng dán để xóa màu.",
+ "The small tips count too: colour all three sides of each tip.": "Các đỉnh nhỏ cũng tính nhé: hãy tô màu cả ba mặt của mỗi đỉnh.",
+ "The solution uses the official letters, the same ones as the scrambles in the timer.": "Lời giải dùng các chữ cái chính thức, giống như trong các bước xáo trộn ở đồng hồ bấm giờ."
 };
