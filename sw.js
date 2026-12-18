@@ -13,7 +13,7 @@ self.addEventListener('activate', (e) => {
 // Online: fetch the newest version and refresh the saved copy. Offline: use the saved copy.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request)
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }) // always ask the server whether a file changed
     .then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy));

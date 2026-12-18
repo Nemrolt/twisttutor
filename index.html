@@ -67,6 +67,18 @@
   .solver table { border-collapse: collapse; font-size: 13px; width: 100%; }
   .solver td { padding: 4px 6px; border-top: 1px solid var(--line); color: var(--dim); }
   .solver td:first-child { font: 600 14px Consolas, monospace; color: var(--text); white-space: nowrap; }
+  #clock { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; cursor: pointer;
+    font: 700 clamp(56px, 13vw, 150px) Consolas, monospace; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  #clock.running { color: var(--accent2); }
+  body.timer #clock { display: flex; }
+  body.timer #cube, body.timer #hint, body.timer #moves, body.timer #controls { display: none; }
+  .solver select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 10px; margin: 6px 0; background: var(--panel2); border-radius: 8px; color: var(--dim); }
+  .stat b { font: 600 18px Consolas, monospace; color: var(--text); }
+  .stat.best b { color: #ffc83d; }
+  .times td:last-child { text-align: right; }
+  .times button { background: none; border: 0; color: var(--dim); cursor: pointer; font-size: 14px; }
+  .times button:hover { color: #ff7a7a; }
   .solver p { color: var(--dim); font-size: 13px; margin: 12px 2px; }
   .edge { display: flex; align-items: center; gap: 8px; width: 100%; margin: 6px 0; padding: 9px 10px; text-align: left; }
   .edge.on { border-color: var(--accent2); background: #23304a; }
@@ -122,7 +134,7 @@
       <div id="titlerow"><div id="title"></div><button id="fav" title="Add to favorites (F)">☆</button></div>
       <div id="group"></div>
     </div>
-    <div id="view"><canvas id="cube"></canvas><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="view"><canvas id="cube"></canvas><div id="clock">0.00</div><div id="hint">drag to rotate · double-click to reset view</div></div>
     <div id="algs"></div>
     <div id="moves"></div>
     <div id="controls">

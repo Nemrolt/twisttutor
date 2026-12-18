@@ -29,6 +29,14 @@
   const SOLVER = { id: 'SOLVER', n: 'Cross solver', g: [] };
   const P = { on: false, placements: [null, null, null, null], active: 0, solution: null };
   let hits = null; // clickable stickers of the last picking frame
+  // Timer: stopwatch with the last 10 times and the all-time best per puzzle.
+  const TIMER = { id: 'TIMER', n: 'Timer', g: [] };
+  const PUZZLES = ['3x3', '2x2', '4x4', '5x5', '6x6', '7x7', '3x3 one-handed', 'Pyraminx', 'Megaminx', 'Skewb', 'Square-1', 'Clock'];
+  const T = { on: false, running: false, start: 0, tick: 0, puzzle: '3x3', data: {}, scramble: '' };
+  try {
+    T.data = JSON.parse(localStorage.getItem('tt-times')) || {};
+    T.puzzle = localStorage.getItem('tt-puzzle') || '3x3';
+  } catch (e) { /* ignore */ }
   // Move practice: show one move, wait, animate it, repeat.
   const DRILL = { id: 'DRILL', n: 'Move practice', g: [] };
   const D = { on: false, running: true, timer: 0, wait: 2, count: 0, text: '',
@@ -149,6 +157,108 @@
       b.onclick = () => { setPlaying(false); jumpTo(k + 1); };
       box.appendChild(b);
     });
+  }
+
+  // ---------- timer ----------
+  const fmtTime = (ms) => {
+    const cs = Math.floor(ms / 10), m = Math.floor(cs / 6000), s = Math.floor(cs / 100) % 60, c = cs % 100;
+    const two = (n) => String(n).padStart(2, '0');
+    return (m ? m + ':' + two(s) : s) + '.' + two(c);
+  };
+  const record = () => (T.data[T.puzzle] = T.data[T.puzzle] || { last: [], best: null });
+  const saveTimes = () => {
+    try { localStorage.setItem('tt-times', JSON.stringify(T.data)); localStorage.setItem('tt-puzzle', T.puzzle); } catch (e) { /* ignore */ }
+  };
+  function newScramble() {
+    const faces = T.puzzle.startsWith('3x3') ? 'URFDLB' : T.puzzle === '2x2' ? 'URF' : '';
+    const out = [];
+    let last = -1, before = -1;
+    for (let n = faces ? (faces.length === 3 ? 9 : 20) : 0; n > 0; n--) {
+      let f;
+      do { f = Math.floor(Math.random() * faces.length); }
+      while (f === last || (f % 3 === last % 3 && f % 3 === before % 3)); // no repeats, no three turns on one axis
+      before = last; last = f;
+      out.push(faces[f] + ['', "'", '2'][Math.floor(Math.random() * 3)]);
+    }
+    T.scramble = out.join(' ');
+  }
+  function showTimer() {
+    $('title').textContent = 'Timer';
+    $('group').textContent = T.puzzle + ' · press Space or tap the time to start, again to stop';
+    if (!T.running) drillRow(T.scramble || '—', T.scramble ? 'scramble' : 'scramble your puzzle by hand');
+    buildList();
+  }
+  function timerToggle() {
+    const clock = $('clock');
+    if (!T.running) {
+      T.running = true;
+      T.start = performance.now();
+      clock.classList.add('running');
+      T.tick = setInterval(() => { clock.textContent = fmtTime(performance.now() - T.start); }, 31);
+      return;
+    }
+    const ms = Math.round(performance.now() - T.start);
+    stopTimer();
+    clock.textContent = fmtTime(ms);
+    const r = record();
+    r.last.unshift(ms);
+    r.last.length = Math.min(r.last.length, 10);
+    if (r.best === null || ms < r.best) r.best = ms;
+    saveTimes();
+    newScramble();
+    showTimer();
+  }
+  function stopTimer() {
+    T.running = false;
+    clearInterval(T.tick);
+    $('clock').classList.remove('running');
+  }
+  function startTimerTab() {
+    setPlaying(false);
+    S.anim = null;
+    $('clock').textContent = '0.00';
+    newScramble();
+    showTimer();
+  }
+  function buildTimerPanel(box) {
+    const r = record();
+    const wrap = document.createElement('div');
+    wrap.className = 'solver';
+    const l = document.createElement('label'), sel = document.createElement('select');
+    for (const p of PUZZLES) sel.add(new Option(p, p, false, p === T.puzzle));
+    sel.onchange = () => { T.puzzle = sel.value; sel.blur(); stopTimer(); saveTimes(); startTimerTab(); };
+    l.append('Puzzle', sel);
+    wrap.appendChild(l);
+    const stat = (label, value, cls) => {
+      const d = document.createElement('div'), b = document.createElement('b');
+      d.className = 'stat ' + (cls || '');
+      b.textContent = value;
+      d.append(label, b);
+      wrap.appendChild(d);
+    };
+    stat('★ Best of all time', r.best === null ? '—' : fmtTime(r.best), 'best');
+    stat('Average of last ' + (r.last.length || 10), r.last.length ? fmtTime(r.last.reduce((a, b) => a + b, 0) / r.last.length) : '—');
+    const h = document.createElement('h2');
+    h.textContent = 'Last 10 times';
+    const table = document.createElement('table');
+    table.className = 'times';
+    r.last.forEach((ms, i) => {
+      const tr = table.insertRow(), del = document.createElement('button');
+      tr.insertCell().textContent = (i === 0 ? 'latest' : '#' + (i + 1));
+      tr.insertCell().textContent = fmtTime(ms) + (ms === r.best ? '  ★' : '');
+      del.textContent = '✕';
+      del.title = 'Delete this time';
+      del.onclick = () => {
+        r.last.splice(i, 1);
+        if (ms === r.best) r.best = r.last.length ? Math.min(...r.last) : null; // a deleted best falls back to the best time still listed
+        saveTimes();
+        buildList();
+      };
+      tr.insertCell().appendChild(del);
+    });
+    if (!r.last.length) { const tr = table.insertRow(); tr.insertCell().textContent = 'No times yet'; }
+    wrap.append(h, table);
+    box.appendChild(wrap);
   }
 
   // ---------- move practice ----------
@@ -433,6 +543,7 @@
     box.textContent = '';
     if (S.set === SOLVER) { buildSolverPanel(box); return; }
     if (S.set === DRILL) { buildDrillPanel(box); return; }
+    if (S.set === TIMER) { buildTimerPanel(box); return; }
     for (const g of S.set.g) {
       const cases = g.c.filter((k) => !q || k.n.toLowerCase().includes(q) || g.n.toLowerCase().includes(q));
       if (!cases.length) continue;
@@ -475,7 +586,11 @@
     clearTimeout(D.timer);
     $('title').classList.toggle('big', D.on);
     $('back').style.visibility = $('reset').style.visibility = D.on ? 'hidden' : '';
-    $('fav').style.visibility = $('search').style.visibility = P.on || D.on ? 'hidden' : '';
+    T.on = set === TIMER;
+    stopTimer();
+    document.body.classList.toggle('timer', T.on);
+    $('fav').style.visibility = $('search').style.visibility = P.on || D.on || T.on ? 'hidden' : '';
+    if (T.on) { startTimerTab(); return; }
     if (D.on) { startDrill(); return; }
     if (P.on) { refreshSolver(); return; }
     let pick = null;
@@ -492,6 +607,7 @@
     { label: 'Move practice', set: DRILL },
     { label: 'Cross', items: [SETS[0], SOLVER] },
     { label: 'Algorithms', items: SETS.slice(1) },
+    { label: 'Timer', set: TIMER },
     { label: '★ Favorites', set: FAV },
   ];
   const itemLabel = (set) => (set === SETS[0] ? 'Basic cases' : set === SOLVER ? 'Solver' : set.n);
@@ -541,6 +657,11 @@
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
     if (e.target.id === 'search') return;
+    if (T.on) {
+      if (e.repeat) return e.preventDefault();
+      if (e.code === 'Space' || T.running) { e.preventDefault(); timerToggle(); }
+      return;
+    }
     if (D.on) {
       if (e.code === 'Space') { e.preventDefault(); drillToggle(); } else if (e.code === 'ArrowRight') nextRound();
       return;
@@ -551,6 +672,8 @@
     else if (e.code === 'KeyF' && S.kase && !P.on) toggleFav(S.kase);
     else if (e.code === 'Home') { setPlaying(false); jumpTo(0); }
   });
+
+  $('clock').addEventListener('pointerdown', (e) => { e.preventDefault(); timerToggle(); });
 
   let drag = null;
   canvas.addEventListener('pointerdown', (e) => {
@@ -589,5 +712,5 @@
   const startSet = (last && SETS.find((s) => s.id === last[0])) || SETS[0];
   selectSet(startSet, last && last[1]);
 
-  window.__tt = { S, P, D, jumpTo, startMove, setPlaying }; // handy for debugging in the console
+  window.__tt = { S, P, D, T, jumpTo, startMove, setPlaying }; // handy for debugging in the console
 })();
