@@ -234,7 +234,7 @@
         const hd = homeDirIndex(c, d);
         if (hd < 0) continue;
         if (opts.hits && !anim) opts.hits.push({ pts: quad(0.5), pos: c.pos.slice(), d });
-        const col = stickerShown(c, hd, mask) ? colors[FACE_OF_DIR[hd]] : GREY;
+        const col = opts.paint ? opts.paint(c.pos, d) || GREY : stickerShown(c, hd, mask) ? colors[FACE_OF_DIR[hd]] : GREY;
         const pts = quad(0.4);
         path(pts);
         ctx.fillStyle = col;

@@ -131,6 +131,16 @@
   #group { color: var(--dim); font-size: 13px; }
   #tip { color: var(--text); font-size: 14px; margin-top: 4px; max-width: 720px; }
   #tip:empty { display: none; }
+  .palette { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+  .palette .edge { margin: 0; padding: 8px 6px; gap: 6px; font-size: 13px; }
+  .palette .edge i { flex: none; width: 18px; height: 18px; border: 1px solid #0008; }
+  .seg .go { background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .seg .go:disabled { opacity: .45; cursor: default; }
+  .seg input[type=text] { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 15px Consolas, monospace; }
+  .solver p.warn { color: #ff8585; }
+  body.full #moves { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  body.full #moves .mv { flex: none; }
+  .solver .btn { margin-top: 6px; }
   #stat { font-size: 13px; padding: 5px 10px; white-space: nowrap; color: var(--dim); }
   #stat.learning, .rate1 { color: #ffc83d; border-color: #ffc83d; }
   #stat.learned { color: var(--accent2); border-color: var(--accent2); }
@@ -293,6 +303,7 @@
 <script src="data/algs.js"></script>
 <script src="data/learn.js"></script>
 <script src="cube.js"></script>
+<script src="solver.js"></script>
 <script src="app.js"></script>
 <script>
   // Offline copy (only possible when the page comes from a web address, not from a file on disk).

@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const SETS = window.ALG_SETS, C = window.Cube;
+  const SETS = window.ALG_SETS, C = window.Cube, V = window.Solver;
   const $ = (id) => document.getElementById(id);
   // The cross is normally solved by feel, so this is a small home-made set: one white edge into the front-bottom spot.
   SETS.unshift({ id: 'Cross', n: 'Cross', g: [{ n: 'One edge to the front-bottom spot', c: [
@@ -55,6 +55,9 @@
     try { localStorage.setItem('tt-status', JSON.stringify(stat)); localStorage.setItem('tt-srs', JSON.stringify(srs)); } catch (e) { /* ignore */ }
   };
   const TRAIN = { id: 'TRAIN', n: 'Trainer', g: [] };
+  // Whole-cube solver: the user paints the stickers, we answer with the beginner-method solution.
+  const FULL = { id: 'FULL', n: 'Whole-cube solver', g: [] };
+  const X = { on: false, st: null, color: 'U', result: null, from: [], msg: '' };
   const Q = { on: false, mode: 'recall', src: 'learning', group: '', kase: null, shown: false, right: 0, total: 0, free: false,
     missed: [], asked: 0, missedAt: -9, options: [] };
   try { Object.assign(Q, JSON.parse(localStorage.getItem('tt-train')) || {}); } catch (e) { /* ignore */ }
@@ -93,6 +96,7 @@
   }
   new ResizeObserver(resize).observe(canvas);
 
+  const PAINT_CUBE = C.solved();
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   function frame(now) {
     let anim = null;
@@ -117,8 +121,10 @@
     if (dirty && cw > 0) {
       dirty = false;
       ctx.clearRect(0, 0, cw, ch);
-      const picking = P.on && P.solution === null;
-      hits = picking ? [] : null;
+      const picking = P.on && P.solution === null, painting = X.on && !X.result;
+      hits = picking || painting ? [] : null;
+      if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE, { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor });
+      else
       C.draw3D(ctx, cw, ch, picking ? C.crossPickState(P.placements) : S.cubies,
         { yaw: S.yaw, pitch: S.pitch, scheme: S.scheme, mask: mask(), anim, hits });
     }
@@ -158,6 +164,15 @@
     const current = S.anim ? (S.anim.step > 0 ? S.idx : S.idx - 1) : -1;
     for (let i = 0; i < kids.length; i++)
       kids[i].className = 'mv' + (i === current ? ' now' : i < S.idx ? ' done' : '');
+    if (X.on && X.result) {
+      [...$('algs').children].forEach((row, i) => {
+        const on = S.idx >= X.from[i] && (i + 1 === X.from.length || S.idx < X.from[i + 1]);
+        if (on && !row.classList.contains('on')) $('algs').scrollTop = row.offsetTop - $('algs').offsetTop;
+        row.classList.toggle('on', on);
+      });
+      const chip = kids[Math.min(kids.length - 1, Math.max(0, S.idx))];
+      if (chip) $('moves').scrollLeft = chip.offsetLeft - $('moves').offsetLeft - $('moves').clientWidth / 2;
+    }
     $('status').textContent = D.on ? 'Move #' + D.count : P.on && P.solution === null
       ? P.placements.filter(Boolean).length + ' / 4 edges marked'
       : S.idx >= S.moves.length ? 'Solved ✔' : 'Move ' + S.idx + ' / ' + S.moves.length;
@@ -607,6 +622,141 @@
     box.appendChild(wrap);
   }
 
+  // ---------- whole-cube solver ----------
+  const colorName = (f) => COLOR_NAMES[C.SCHEMES[S.scheme][f]];
+  const blankCube = () => V.SOLVED.map((f, i) => (V.LOCS[i].p.filter((v) => v === 0).length === 2 ? f : null)); // only the centres are known
+  const paintColor = (pos, d) => { const f = X.st[V.loc(pos, d)]; return f ? C.SCHEMES[S.scheme][f] : null; };
+  function paintAt(hit) {
+    if (hit.pos.filter((v) => v === 0).length === 2) return; // centres are fixed
+    const i = V.loc(hit.pos, hit.d);
+    X.st[i] = X.st[i] === X.color ? null : X.color;
+    X.msg = '';
+    const used = (f) => X.st.filter((v) => v === f).length;
+    if (used(X.color) >= 9) X.color = 'UFRBLD'.split('').find((f) => used(f) < 9) || X.color; // colour finished: go on to the next
+    dirty = true;
+    showFull();
+  }
+  function fullError(r) {
+    const pair = (faces) => faces.split('').map(colorName).join(' / ');
+    if (r.type === 'empty') return 'Some stickers are still grey.';
+    if (r.type === 'piece') return 'There is a piece with the colours ' + pair(r.faces) + '. No such piece exists — check those stickers.';
+    if (r.type === 'twice') return 'The piece ' + pair(r.faces) + ' appears twice. Check those stickers.';
+    return ['This cube cannot be solved as entered. Please check the colours.',
+      'A corner has its three colours in an order that does not exist on a real cube. Check the corner stickers.',
+      'This cube cannot be solved as entered. Please check the colours of the edges.',
+      'The colours are possible, but one edge is flipped — this cube cannot be solved by turning. Check the stickers again. If they are right, an edge piece was put in the wrong way round: pop it out and flip it.',
+      'The colours are possible, but one corner is twisted — this cube cannot be solved by turning. Check the stickers again. If they are right, twist that corner in place by hand.',
+      'The colours are possible, but two pieces are swapped — this cube cannot be solved by turning. Check the stickers again. If they are right, the cube was put together wrongly.',
+      'The colours are possible, but two pieces are swapped — this cube cannot be solved by turning. Check the stickers again. If they are right, the cube was put together wrongly.'][r.error];
+  }
+  function fullSolve() {
+    const bad = V.check(X.st);
+    if (bad) { X.msg = fullError(bad); showFull(); return; }
+    const r = V.solve(X.st);
+    if (r.error !== undefined) { X.msg = fullError(r); showFull(); return; }
+    if (!r.steps.length) { X.msg = 'This cube is already solved.'; showFull(); return; }
+    X.msg = '';
+    X.result = r.steps;
+    showFull();
+  }
+  function showFull() {
+    setPlaying(false);
+    S.kase = null;
+    $('tip').textContent = '';
+    $('train').textContent = '';
+    const box = $('algs');
+    box.textContent = '';
+    if (!X.result) {
+      document.body.classList.add('asking');
+      S.moves = []; S.idx = 0; S.anim = null;
+      $('moves').textContent = '';
+      $('title').textContent = 'Enter your cube';
+      const left = X.st.filter((v) => !v).length;
+      $('group').textContent = left ? left + ' stickers to go · drag the cube to turn it' : 'All stickers set — press Solve';
+      dirty = true;
+      buildList();
+      return;
+    }
+    document.body.classList.remove('asking');
+    const all = X.result.map((s) => s.moves).join(' ');
+    S.moves = C.parseAlg(all);
+    $('title').textContent = 'Solution · ' + S.moves.length + ' moves';
+    $('group').textContent = 'The beginner method, step by step. Tap a step to jump to it.';
+    X.from = [];
+    let n = 0;
+    for (const s of X.result) {
+      const row = document.createElement('div'), small = document.createElement('small'), start = n;
+      row.className = 'alg';
+      small.textContent = s.name;
+      row.append(s.moves, small);
+      row.onclick = () => { setPlaying(false); jumpTo(start); };
+      box.appendChild(row);
+      X.from.push(n);
+      n += C.parseAlg(s.moves).length;
+    }
+    buildChips();
+    jumpTo(0);
+    buildList();
+  }
+  function startFull() {
+    if (!X.st) X.st = blankCube();
+    showFull();
+  }
+  function buildFullPanel(box) {
+    const wrap = document.createElement('div');
+    wrap.className = 'solver';
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; wrap.appendChild(e); return e; };
+    if (X.result) {
+      el('p', '', 'Your cube, solved the way the beginner course teaches it. Press Play, or go move by move with Next and copy each turn on your cube. Hold it as shown: ' + colorName('U') + ' centre on top, ' + colorName('F') + ' centre facing you — and do not turn the whole cube while you follow.');
+      X.result.forEach((s, i) => {
+        const b = el('button', 'btn edge'), t = document.createElement('span'), m = document.createElement('small');
+        t.textContent = s.name;
+        m.textContent = C.parseAlg(s.moves).length + ' moves';
+        b.append(t, m);
+        b.title = s.how;
+        b.onclick = () => { setPlaying(false); jumpTo(X.from[i]); collapseSheet(); };
+      });
+      el('p', '', 'This is not the shortest solution — it is the one you can learn. Each step is explained in the Beginner course.');
+      el('button', 'btn', '← Enter another cube').onclick = () => { X.result = null; X.st = blankCube(); showFull(); };
+      el('button', 'btn', 'Change the colours of this cube').onclick = () => { X.result = null; showFull(); };
+      box.appendChild(wrap);
+      return;
+    }
+    const pal = el('div', 'palette');
+    for (const f of 'UFRBLD') {
+      const b = document.createElement('button'), i = document.createElement('i'), n = document.createElement('small');
+      b.className = 'btn edge' + (X.color === f ? ' on' : '');
+      i.style.background = C.SCHEMES[S.scheme][f];
+      n.textContent = X.st.filter((v) => v === f).length + ' / 9';
+      b.append(i, colorName(f), n);
+      b.onclick = () => { X.color = f; buildList(); };
+      pal.appendChild(b);
+    }
+    const row = el('div', 'seg');
+    const go = document.createElement('button'), clear = document.createElement('button');
+    go.className = 'btn go'; go.textContent = 'Solve';
+    go.disabled = X.st.some((v) => !v);
+    go.onclick = fullSolve;
+    clear.className = 'btn'; clear.textContent = 'Clear';
+    clear.onclick = () => { X.st = blankCube(); X.msg = ''; showFull(); };
+    row.append(go, clear);
+    if (X.msg) el('p', 'warn', X.msg);
+    el('p', '', 'Hold your cube like the picture: ' + colorName('U') + ' centre on top, ' + colorName('F') + ' centre facing you. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.');
+    el('h2', '', 'Or type a scramble');
+    const line = el('div', 'seg'), inp = document.createElement('input'), use = document.createElement('button');
+    inp.type = 'text'; inp.placeholder = "e.g. R U F' L2 D B"; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false;
+    use.className = 'btn'; use.textContent = 'Use';
+    const fill = () => {
+      try { X.st = V.fromMoves(inp.value.replace(/[’`]/g, "'")); X.msg = ''; } catch (e) { X.msg = 'I cannot read that scramble. Use letters like R U2 F\', separated by spaces.'; }
+      showFull();
+    };
+    use.onclick = fill;
+    inp.onkeydown = (e) => { e.stopPropagation(); if (e.code === 'Enter') fill(); };
+    line.append(inp, use);
+    el('p', '', 'A scramble is applied to a solved cube held the same way.');
+    box.appendChild(wrap);
+  }
+
   // ---------- cross solver ----------
   const COLOR_NAMES = { '#ffd500': 'yellow', '#f4f4f4': 'white', '#1565d8': 'blue', '#1faa4b': 'green', '#d92b2b': 'red', '#ff8a1c': 'orange' };
   const SIDE = ['F', 'R', 'B', 'L'];
@@ -939,7 +1089,7 @@
   }
   // the "Videos" button next to the title: tutorials for this section + a YouTube search for the current case
   function openVideos() {
-    const set = (S.set === FAV || S.set === TRAIN) && S.kase ? ORIGIN.get(S.kase).set : S.set;
+    const set = S.set === FULL ? BEGIN : (S.set === FAV || S.set === TRAIN) && S.kase ? ORIGIN.get(S.kase).set : S.set;
     const key = set === SOLVER ? 'Cross' : set.id;
     const list = set === BEGIN ? BEGIN.v : VIDEOS[key] || [];
     const box = videoModal('Video tutorials · ' + (set === SOLVER ? 'Cross' : set.n));
@@ -1454,6 +1604,7 @@
     if (S.set === DRILL) { buildDrillPanel(box); return; }
     if (S.set === TIMER) { buildTimerPanel(box); return; }
     if (S.set === TRAIN) { buildTrainPanel(box); return; }
+    if (S.set === FULL) { buildFullPanel(box); return; }
     if (SETS.includes(S.set) && !q) { // how much of this set is learned
       const all = [].concat(...S.set.g.map((g) => g.c)), n = (v) => all.filter((k) => stat[favKey(k)] === v).length;
       const wrap = document.createElement('div'), bar = document.createElement('div'), txt = document.createElement('small');
@@ -1522,7 +1673,7 @@
         const b = document.createElement('button');
         b.className = 'btn';
         b.textContent = label;
-        b.onclick = () => selectSet({ DRILL, SOLVER, TIMER, Cross: SETS[0] }[target]);
+        b.onclick = () => selectSet({ DRILL, SOLVER, TIMER, FULL, Cross: SETS[0] }[target]);
         foot.appendChild(b);
       }
       const ok = document.createElement('button');
@@ -1556,15 +1707,18 @@
     $('back').style.visibility = $('reset').style.visibility = D.on ? 'hidden' : '';
     T.on = set === TIMER;
     Q.on = set === TRAIN;
+    X.on = set === FULL;
+    document.body.classList.toggle('full', X.on);
     document.body.classList.toggle('train', Q.on);
     document.body.classList.remove('asking');
     $('train').textContent = '';
     stopTimer();
     document.body.classList.toggle('timer', T.on);
-    $('fav').style.visibility = P.on || D.on || T.on ? 'hidden' : '';
-    $('search').style.display = P.on || D.on || T.on || Q.on || set === BEGIN ? 'none' : '';
+    $('fav').style.visibility = P.on || D.on || T.on || X.on ? 'hidden' : '';
+    $('search').style.display = P.on || D.on || T.on || Q.on || X.on || set === BEGIN ? 'none' : '';
     $('vids').style.display = T.on ? 'none' : '';
-    $('stat').style.display = P.on || D.on || T.on ? 'none' : '';
+    $('stat').style.display = P.on || D.on || T.on || X.on ? 'none' : '';
+    if (X.on) { startFull(); return; }
     if (Q.on) { startTrain(); return; }
     if (P.on || D.on || T.on) $('tip').textContent = '';
     if (T.on) { startTimerTab(); return; }
@@ -1583,13 +1737,13 @@
   const NAV = [
     { label: 'Beginner course', short: 'Learn', set: BEGIN },
     { label: 'Move practice', short: 'Moves', set: DRILL },
-    { label: 'Cross', items: [SETS[0], SOLVER] },
+    { label: 'Solvers', short: 'Solve', items: [FULL, SOLVER, SETS[0]] },
     { label: 'Algorithms', short: 'Algs', items: SETS.slice(1) },
     { label: 'Trainer', short: 'Train', set: TRAIN },
     { label: 'Timer', set: TIMER },
     { label: '★ Favorites', short: '★', set: FAV },
   ];
-  const itemLabel = (set) => (set === SETS[0] ? 'Basic cases' : set === SOLVER ? 'Solver' : set.n);
+  const itemLabel = (set) => (set === SETS[0] ? 'Cross cases' : set === SOLVER ? 'Cross solver' : set === FULL ? 'Whole cube' : set.n);
   const closeMenus = () => NAV.forEach((n) => n.wrap.classList.remove('open'));
   for (const n of NAV) {
     n.wrap = document.createElement('div');
@@ -1710,7 +1864,7 @@
       }
       return true;
     };
-    for (let i = hits.length - 1; i >= 0; i--) if (inside(hits[i].pts)) { placeEdge(hits[i]); break; }
+    for (let i = hits.length - 1; i >= 0; i--) if (inside(hits[i].pts)) { if (X.on) paintAt(hits[i]); else placeEdge(hits[i]); break; }
   });
   canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('dblclick', () => { S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; dirty = true; });

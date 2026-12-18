@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the device so it works without internet.
 const CACHE = 'twisttutor-v1';
-const FILES = ['./', 'index.html', 'app.js', 'cube.js', 'data/algs.js', 'data/learn.js', 'manifest.json', 'icon.png', 'icon-180.png', 'icon-512.png'];
+const FILES = ['./', 'index.html', 'app.js', 'cube.js', 'solver.js', 'data/algs.js', 'data/learn.js', 'manifest.json', 'icon.png', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
