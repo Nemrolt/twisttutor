@@ -58,6 +58,15 @@
   const Q = { on: false, mode: 'recall', src: 'learning', group: '', kase: null, shown: false, right: 0, total: 0, free: false,
     missed: [], asked: 0, missedAt: -9, options: [] };
   try { Object.assign(Q, JSON.parse(localStorage.getItem('tt-train')) || {}); } catch (e) { /* ignore */ }
+  // Own algorithms per case, activity days (for streaks), today's counter, counters for badges.
+  const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; } };
+  const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ } };
+  let own = load('tt-own', {}), days = load('tt-days', []), today = load('tt-today', { d: '', n: 0 });
+  const tally = load('tt-count', { rev: 0, quiz: 0, run: 0 }), daily = load('tt-daily', {});
+  let earned = load('tt-badges', null);
+  const algsOf = (k) => (own[favKey(k)] || []).map((m) => ({ m, l: 'my algorithm', own: true })).concat(k.a);
+  const any = (list) => list[Math.floor(Math.random() * list.length)];
+  let rnd = Math.random; // swapped for a date-seeded generator when making the daily scramble
   const MASK = { 'Cross': 'cross', 'F2L': 'f2l', 'Winter-Variation': 'oll', '2-Look-OLL': 'oll', 'OLL': 'oll' };
   const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
@@ -158,7 +167,7 @@
   function selectAlg(i) {
     S.algIdx = i;
     setPlaying(false);
-    S.moves = C.parseAlg(S.kase.a[i].m);
+    S.moves = C.parseAlg(variant(S.algs[i].m));
     [...$('algs').children].forEach((el, k) => el.classList.toggle('on', k === i));
     buildChips();
     jumpTo(0);
@@ -223,13 +232,13 @@
   };
 
   // ----- scrambles -----
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
   function cubeScramble(n, len) {
     const faces = n === 2 ? 'URF' : 'URFDLB', out = [];
     const widths = n <= 3 ? [''] : n <= 5 ? ['', 'w'] : ['', 'w', '3w'];
     let last = -1, before = -1;
     while (out.length < len) {
-      const f = Math.floor(Math.random() * faces.length);
+      const f = Math.floor(rnd() * faces.length);
       if (f === last || (f % 3 === last % 3 && f % 3 === before % 3)) continue; // no repeats, no three turns on one axis
       before = last; last = f;
       const w = pick(widths);
@@ -249,6 +258,7 @@
     return out;
   }
   function newScramble() {
+    T.daily = '';
     const p = T.puzzle, n = { '2x2': [2, 9], '3x3': [3, 20], '3x3 one-handed': [3, 20], '4x4': [4, 40], '5x5': [5, 60], '6x6': [6, 80], '7x7': [7, 100] }[p];
     if (n) T.scramble = cubeScramble(n[0], n[1]);
     else if (p === 'Skewb') T.scramble = simpleScramble('RLUB', 9).join(' ');
@@ -365,7 +375,9 @@
     r.solves.length = Math.min(r.solves.length, 5000);
     T.shown = true;
     T.pb = eff(solve) !== Infinity && before !== null && eff(solve) < before;
+    if (T.daily === dayKey() && eff(solve) !== Infinity && !(daily[T.daily] < eff(solve))) { daily[T.daily] = eff(solve); store('tt-daily', { [T.daily]: daily[T.daily] }); }
     saveTimes();
+    active();
     newScramble();
     paintTimer();
     buildList();
@@ -677,14 +689,29 @@
     $('tip').textContent = kase.h || '';
     const box = $('algs');
     box.textContent = '';
-    kase.a.forEach((a, i) => {
+    S.algs = algsOf(kase);
+    S.algs.forEach((a, i) => {
       const row = document.createElement('div');
       row.className = 'alg';
-      row.append(a.m);
+      row.append(Q.on && Q.mir ? mirrorAlg(a.m) : a.m);
       if (a.l) { const s = document.createElement('small'); s.textContent = a.l; row.appendChild(s); }
+      if (a.own) {
+        const x = document.createElement('button');
+        x.className = 'del'; x.textContent = '✕'; x.title = 'Remove my algorithm';
+        x.onclick = (e) => {
+          e.stopPropagation();
+          const key = favKey(kase);
+          own[key] = own[key].filter((m) => m !== a.m);
+          if (!own[key].length) delete own[key];
+          store('tt-own', own);
+          selectCase(kase, group, card);
+        };
+        row.appendChild(x);
+      }
       row.onclick = () => selectAlg(i);
       box.appendChild(row);
     });
+    if (!Q.on) addOwnRow(box, kase);
     selectAlg(0);
     if (!Q.on) try { localStorage.setItem('tt-last', JSON.stringify([origin.set.id, kase.n])); } catch (e) { /* ignore */ }
   }
@@ -941,6 +968,224 @@
     box.appendChild(body);
   }
 
+  // ---------- own algorithms ----------
+  // Mirror an algorithm left-right: R and L swap, and every turn except M and x changes direction.
+  function mirrorAlg(text) {
+    return text.replace(/[()\[\],]/g, ' ').split(/\s+/).filter(Boolean).map((t) => {
+      const m = /^([A-Za-z])(w?)(\d?)('?)$/.exec(t);
+      if (!m) return t;
+      const f = { R: 'L', L: 'R', r: 'l', l: 'r' }[m[1]] || m[1];
+      const keep = m[1] === 'M' || m[1] === 'x' || m[3] === '2';
+      return f + m[2] + m[3] + (keep ? m[4] : m[4] ? '' : "'");
+    }).join(' ');
+  }
+  const variant = (m) => (Q.on && Q.pre ? Q.pre + ' ' : '') + (Q.on && Q.mir ? mirrorAlg(m) : m);
+  // '' when the moves solve the case (a final turn of the top is allowed), otherwise a message for the user
+  function checkOwn(k, text) {
+    let moves;
+    try { moves = C.parseAlg(text); } catch (e) { return 'I cannot read that. Use letters like R U R\' U2, separated by spaces.'; }
+    if (!moves.length) return 'Type the moves first.';
+    const st = C.startState(C.parseAlg(k.a[0].m)), ref = C.solved(), m = k.mask || MASK[ORIGIN.get(k).set.id] || 'full';
+    C.applyMoves(st, moves);
+    C.normalize(st);
+    const same = () => {
+      for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) for (let d = 0; d < 6; d++) {
+        const f = C.facelet(st, [x, y, z], d, m);
+        if (f && f !== '-' && f !== C.facelet(ref, [x, y, z], d, 'full')) return false;
+      }
+      return true;
+    };
+    for (let i = 0; i < 4; i++) { if (same()) return ''; C.applyMoves(st, C.parseAlg('U')); }
+    return 'These moves do not solve this case.';
+  }
+  function addOwnRow(box, kase) {
+    const row = document.createElement('div');
+    row.className = 'alg add';
+    row.textContent = '＋ Add my own algorithm';
+    row.onclick = () => {
+      if (row.querySelector('input')) return;
+      row.textContent = '';
+      const inp = document.createElement('input'), ok = document.createElement('button'), msg = document.createElement('small');
+      inp.type = 'text'; inp.placeholder = "e.g. R U R' U'"; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false;
+      ok.className = 'btn'; ok.textContent = 'Save';
+      const save = () => {
+        const text = inp.value.trim().replace(/[’`]/g, "'"), err = checkOwn(kase, text);
+        if (err) { msg.textContent = err; return; }
+        const key = favKey(kase);
+        own[key] = [text].concat((own[key] || []).filter((m) => m !== text));
+        store('tt-own', own);
+        selectCase(kase, S.group, document.querySelector('.card.on'));
+      };
+      ok.onclick = (e) => { e.stopPropagation(); save(); };
+      inp.onkeydown = (e) => { e.stopPropagation(); if (e.code === 'Enter') save(); };
+      row.append(inp, ok, msg);
+      inp.focus();
+    };
+    box.appendChild(row);
+  }
+
+  // ---------- streaks, badges, daily goal ----------
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const dayKey = (t) => { t = t || new Date(); return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate()); };
+  const GOAL = 10; // answers or solves per day
+  function streakNow() {
+    const set = new Set(days), t = new Date();
+    if (!set.has(dayKey(t))) t.setDate(t.getDate() - 1); // today not done yet: the streak still stands until midnight
+    let n = 0;
+    while (set.has(dayKey(t))) { n++; t.setDate(t.getDate() - 1); }
+    return n;
+  }
+  function streakBest() {
+    let best = 0, run = 0, prev = null;
+    for (const d of days) {
+      const t = new Date(d + 'T12:00:00');
+      run = prev && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1;
+      best = Math.max(best, run);
+      prev = t;
+    }
+    return best;
+  }
+  const nLearned = (setId) => [...ORIGIN.keys()].filter((k) => stat[favKey(k)] === 'learned' && (!setId || ORIGIN.get(k).set.id === setId)).length;
+  const setSize = (id) => SETS.find((s) => s.id === id).g.reduce((n, g) => n + g.c.length, 0);
+  const nSolves = () => Object.values(T.data).reduce((n, r) => n + (r.solves ? r.solves.length : r.last ? r.last.length : 0), 0);
+  const best3 = () => { const r = T.data['3x3']; return r && r.solves ? Math.min(Infinity, ...r.solves.map(eff)) : Infinity; };
+  const BADGES = [
+    ['🌱', 'First step', 'Mark one beginner step as learned', () => learned.size >= 1],
+    ['🎓', 'Course complete', 'Mark all 8 beginner steps as learned', () => BEGIN.g.every((g) => learned.has(g.n))],
+    ['📗', '10 cases', 'Have 10 cases marked as learned', () => nLearned() >= 10],
+    ['📘', '50 cases', 'Have 50 cases marked as learned', () => nLearned() >= 50],
+    ['📚', '100 cases', 'Have 100 cases marked as learned', () => nLearned() >= 100],
+    ['🟡', 'OLL complete', 'All 57 OLL cases learned', () => nLearned('OLL') >= setSize('OLL')],
+    ['🔀', 'PLL complete', 'All 21 PLL cases learned', () => nLearned('PLL') >= setSize('PLL')],
+    ['🧩', 'F2L complete', 'All 41 F2L cases learned', () => nLearned('F2L') >= setSize('F2L')],
+    ['🧠', '100 reviews', 'Rate 100 cases in the trainer', () => tally.rev >= 100],
+    ['🎯', 'Sharp eye', '10 quiz answers right in a row', () => tally.run >= 10],
+    ['⏱', 'First time', 'Time your first solve', () => nSolves() >= 1],
+    ['💯', '100 solves', 'Time 100 solves', () => nSolves() >= 100],
+    ['🏔', '1,000 solves', 'Time 1,000 solves', () => nSolves() >= 1000],
+    ['🥉', 'Under a minute', 'Solve the 3x3 in under 60 seconds', () => best3() < 60000],
+    ['🥈', 'Under 30', 'Solve the 3x3 in under 30 seconds', () => best3() < 30000],
+    ['🥇', 'Under 20', 'Solve the 3x3 in under 20 seconds', () => best3() < 20000],
+    ['🔥', '3 days', 'Practise 3 days in a row', () => streakBest() >= 3],
+    ['🔥', '7 days', 'Practise 7 days in a row', () => streakBest() >= 7],
+    ['🔥', '30 days', 'Practise 30 days in a row', () => streakBest() >= 30],
+  ];
+  function toast(text) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = text;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 4200);
+  }
+  function checkBadges(quiet) {
+    const have = BADGES.filter((b) => b[3]()).map((b) => b[1] + '|' + b[2]);
+    if (earned && !quiet) for (const id of have) if (!earned.includes(id)) toast('🏅 New badge: ' + id.split('|')[0]);
+    if (!earned || have.some((id) => !earned.includes(id))) { earned = [...new Set((earned || []).concat(have))]; store('tt-badges', earned); }
+  }
+  function paintStreak() {
+    const n = streakNow(), done = today.d === dayKey() ? today.n : 0;
+    $('streak').textContent = '🔥 ' + n;
+    $('streak').classList.toggle('lit', days[days.length - 1] === dayKey());
+    $('streak').title = n + '-day streak · today ' + Math.min(done, GOAL) + ' / ' + GOAL;
+  }
+  // call after anything that counts as practice
+  function active() {
+    const d = dayKey();
+    if (days[days.length - 1] !== d) { days.push(d); days = days.slice(-800); store('tt-days', days); }
+    if (today.d !== d) today = { d, n: 0 };
+    today.n++;
+    store('tt-today', today);
+    store('tt-count', tally);
+    if (today.n === GOAL) toast('✔ Daily goal reached: ' + GOAL + ' today');
+    paintStreak();
+    checkBadges();
+  }
+  function seeded(seed) { // small repeatable random generator
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function startDaily() {
+    closeVideo();
+    T.puzzle = '3x3';
+    selectSet(TIMER);
+    rnd = seeded(parseInt(dayKey().replace(/-/g, ''), 10));
+    T.scramble = cubeScramble(3, 20);
+    rnd = Math.random;
+    T.daily = dayKey();
+    showScramble();
+    $('group').textContent = "3x3 · today's scramble — the same for everyone";
+  }
+  // ---------- backup ----------
+  function backupSave() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('tt-')) data[k] = localStorage.getItem(k); }
+    const name = 'twisttutor-backup-' + dayKey() + '.json';
+    const blob = new Blob([JSON.stringify({ app: 'TwistTutor', version: 1, saved: new Date().toISOString(), data })], { type: 'application/json' });
+    const file = typeof File === 'function' ? new File([blob], name, { type: 'application/json' }) : null;
+    if (TOUCH && file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: name }).catch(() => {}); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+  function backupLoad(file, msg) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      let b = null;
+      try { b = JSON.parse(reader.result); } catch (e) { /* handled below */ }
+      if (!b || b.app !== 'TwistTutor' || !b.data || typeof b.data !== 'object') { msg.textContent = 'That is not a TwistTutor backup file.'; return; }
+      const keys = Object.keys(b.data).filter((k) => k.startsWith('tt-') && typeof b.data[k] === 'string');
+      if (!window.confirm('Replace everything on this device (favorites, progress, times) with the backup from ' + String(b.saved).slice(0, 10) + '?')) return;
+      for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k.startsWith('tt-')) localStorage.removeItem(k); }
+      for (const k of keys) localStorage.setItem(k, b.data[k]);
+      location.reload();
+    };
+    reader.readAsText(file);
+  }
+  function openProgress() {
+    const box = videoModal('Your progress');
+    const body = document.createElement('div');
+    body.className = 'vlist prog';
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; body.appendChild(e); return e; };
+    const done = today.d === dayKey() ? today.n : 0, n = streakNow();
+    el('div', 'big', '🔥 ' + n + (n === 1 ? ' day' : ' days'));
+    el('small', '', 'Days in a row with practice. Longest so far: ' + streakBest() + '. A trainer rating, a quiz answer, a timed solve or a finished course step counts.');
+    el('h3', '', "Today's goal");
+    el('div', 'progress').innerHTML = '<i style="width:' + Math.min(100, 100 * done / GOAL) + '%"></i>';
+    el('small', '', Math.min(done, GOAL) + ' of ' + GOAL + ' done' + (done >= GOAL ? ' ✔' : ''));
+    el('h3', '', "Today's scramble");
+    const mine = daily[dayKey()];
+    el('small', '', mine ? 'Your time today: ' + fmtTime(mine) + '. A new scramble comes tomorrow.' : 'One 3x3 scramble per day, the same for everyone who uses TwistTutor.');
+    const go = el('button', 'btn', mine ? 'Try it again' : "Solve today's scramble");
+    go.onclick = startDaily;
+    el('h3', '', 'Badges · ' + BADGES.filter((b) => b[3]()).length + ' of ' + BADGES.length);
+    const grid = el('div', 'badges');
+    for (const [icon, name, how, test] of BADGES) {
+      const b = document.createElement('div'), i = document.createElement('i'), t = document.createElement('b'), s = document.createElement('small');
+      b.className = 'badge' + (test() ? ' on' : '');
+      i.textContent = icon; t.textContent = name; s.textContent = how;
+      b.append(i, t, s);
+      grid.appendChild(b);
+    }
+    el('h3', '', 'Backup and transfer');
+    el('small', '', 'Everything is stored on this device only. Save a backup file, send it to your other device (mail, cloud, cable) and load it there. Loading replaces what is on that device.');
+    const row = el('div', 'seg');
+    const save = document.createElement('button'), loadB = document.createElement('button'), inp = document.createElement('input');
+    save.className = loadB.className = 'btn';
+    save.textContent = '⬇ Save backup file';
+    loadB.textContent = '⬆ Load backup file';
+    inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';
+    const msg = el('small', 'warn', '');
+    save.onclick = backupSave;
+    loadB.onclick = () => inp.click();
+    inp.onchange = () => { if (inp.files[0]) backupLoad(inp.files[0], msg); };
+    row.append(save, loadB, inp);
+    box.appendChild(body);
+  }
+
   // ---------- learning status ----------
   function showStatButton() {
     const s = S.kase ? stat[favKey(S.kase)] : null;
@@ -953,6 +1198,7 @@
     const key = favKey(S.kase), s = stat[key];
     if (!s) stat[key] = 'learning'; else if (s === 'learning') stat[key] = 'learned'; else delete stat[key];
     saveStat();
+    checkBadges();
     showStatButton();
     const top = $('list').scrollTop;
     buildList();
@@ -1013,7 +1259,11 @@
     setPlaying(false);
     Q.kase = pick; Q.shown = false;
     S.kase = pick; S.group = ORIGIN.get(pick).group;
-    S.moves = C.parseAlg(pick.a[0].m);
+    const sid = ORIGIN.get(pick).set.id;
+    Q.pre = !Q.turn || sid === 'Cross' || sid === 'Beginner' ? '' : sid === 'F2L' ? any(['', 'y', "y'", 'y2']) : any(['', 'U', "U'", 'U2']);
+    Q.mir = !!Q.flip && Q.mode === 'recall' && sid !== 'Beginner' && Math.random() < 0.5;
+    Q.t0 = performance.now();
+    S.moves = C.parseAlg(variant(algsOf(pick)[0].m));
     jumpTo(0);
     document.body.classList.add('asking');
     $('title').textContent = Q.mode === 'quiz' ? 'Which case is this?' : 'How do you solve this?';
@@ -1046,7 +1296,11 @@
   }
   function trainReveal() {
     if (!Q.kase || Q.shown) return;
+    Q.ms = Math.round(performance.now() - Q.t0);
     trainShowCase();
+    if (Q.mir) $('title').textContent += ' (mirrored)';
+    const old = (srs[favKey(Q.kase)] || {}).t || [];
+    $('tip').textContent = 'Your time: ' + fmtTime(Q.ms) + ' s' + (old.length ? ' · your average for this case: ' + fmtTime(old.reduce((a, b) => a + b, 0) / old.length) + ' s' : '');
     setPlaying(true);
     const e = srs[favKey(Q.kase)] || { box: 0 }, box = trainBox();
     trainButton(box, '✗ Didn\'t know · ' + span(STEPS[0]), 'rate0', () => trainRate(0));
@@ -1058,12 +1312,15 @@
     const key = favKey(Q.kase), e = srs[key] || { box: 0 };
     e.box = r === 0 ? 0 : r === 1 ? e.box : Math.min(5, e.box + 1);
     e.due = Date.now() + STEPS[e.box];
+    if (Q.ms < 120000) e.t = (e.t || []).concat(Q.ms).slice(-5);
     srs[key] = e;
+    tally.rev++;
     // the trainer keeps the status marks up to date: level 5 of 6 counts as learned
     if (e.box >= 4) stat[key] = 'learned'; else if (!stat[key] || r === 0) stat[key] = 'learning';
     saveStat();
     Q.total++;
     if (r === 2) Q.right++;
+    active();
     buildList();
     trainNext();
   }
@@ -1072,6 +1329,10 @@
     const ok = k === Q.kase;
     Q.total++;
     if (ok) Q.right++; else { Q.missed.push(Q.kase); Q.missedAt = Q.asked; }
+    Q.run = ok ? (Q.run || 0) + 1 : 0;
+    tally.quiz++;
+    tally.run = Math.max(tally.run, Q.run);
+    active();
     const chosen = Q.options.find((o) => o.k === k).b, right = Q.options.find((o) => o.k === Q.kase).b;
     trainShowCase();
     const box = trainBox();
@@ -1091,7 +1352,7 @@
     const wrap = document.createElement('div');
     wrap.className = 'solver';
     const save = () => {
-      try { localStorage.setItem('tt-train', JSON.stringify({ mode: Q.mode, src: Q.src, group: Q.group })); } catch (e) { /* ignore */ }
+      try { localStorage.setItem('tt-train', JSON.stringify({ mode: Q.mode, src: Q.src, group: Q.group, turn: Q.turn, flip: Q.flip })); } catch (e) { /* ignore */ }
       startTrain();
     };
     const seg = document.createElement('div');
@@ -1127,6 +1388,15 @@
       l2.append('Group', sel2);
       wrap.appendChild(l2);
     }
+    for (const [key, label, only] of [['turn', 'Turn the cube randomly, so a case is not always seen from the same side'], ['flip', 'Also show mirrored (left-hand) versions', 'recall']]) {
+      if (only && Q.mode !== only) continue;
+      const lab = document.createElement('label'), c = document.createElement('input');
+      c.type = 'checkbox';
+      c.checked = !!Q[key];
+      c.onchange = () => { Q[key] = c.checked; save(); };
+      lab.append(c, label);
+      wrap.appendChild(lab);
+    }
     const now = Date.now(), tiles = document.createElement('div');
     tiles.className = 'tiles';
     const tile = (label, value) => {
@@ -1144,6 +1414,15 @@
     }
     tile('This session', Q.total ? Q.right + ' / ' + Q.total : '–');
     wrap.appendChild(tiles);
+    const avg = (k) => { const t = (srs[favKey(k)] || {}).t; return t && t.length ? t.reduce((a, b) => a + b, 0) / t.length : 0; };
+    const slow = pool.filter(avg).sort((a, b) => avg(b) - avg(a)).slice(0, 5);
+    if (Q.mode === 'recall' && slow.length) {
+      const h = document.createElement('h2'), table = document.createElement('table');
+      h.textContent = 'Your slowest cases';
+      for (const k of slow) { const tr = table.insertRow(); tr.insertCell().textContent = k.n; tr.insertCell().textContent = fmtTime(avg(k)) + ' s'; }
+      table.className = 'times';
+      wrap.append(h, table);
+    }
     const note = document.createElement('p');
     note.textContent = Q.mode === 'recall'
       ? 'The trainer also sets the marks for you: a case you rate becomes "Learning", and after about two weeks of knowing it, "Learned". ' + (TOUCH ? '' : 'Keys: Space shows the answer, 1 / 2 / 3 rate it.')
@@ -1250,7 +1529,7 @@
       ok.className = 'btn ok' + (learned.has(g.n) ? ' on' : '');
       ok.textContent = learned.has(g.n) ? '✔ I can do this step' : 'Mark this step as learned';
       ok.onclick = () => {
-        if (learned.has(g.n)) learned.delete(g.n); else learned.add(g.n);
+        if (learned.has(g.n)) learned.delete(g.n); else { learned.add(g.n); active(); }
         try { localStorage.setItem('tt-learn', JSON.stringify([...learned])); } catch (e) { /* ignore */ }
         const top = $('list').scrollTop;
         buildList();
@@ -1347,6 +1626,9 @@
   $('search').oninput = buildList;
   $('vids').onclick = openVideos;
   $('stat').onclick = cycleStat;
+  $('streak').onclick = openProgress;
+  paintStreak();
+  checkBadges(true);
   $('fav').onclick = () => { if (S.kase && !P.on) toggleFav(S.kase); };
   $('play').onclick = () => (D.on ? drillToggle() : setPlaying(!S.playing));
   $('next').onclick = () => { if (D.on) return nextRound(); setPlaying(false); startMove(1); };
