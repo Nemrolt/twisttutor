@@ -1,6 +1,7 @@
 // Courses for the puzzles that are not cubes. Same shape as the courses in more.js, plus `puzzle` (the model in puzzles.js).
 // Pyraminx: the insert moves and the last-layer cases are published cases (names and algorithms as on speedcubedb.com, L3E / L4E).
 // Skewb: Sarah Strong's beginner method, in her own letters (sarah.cubing.net/skewb/my-method). `model` picks those letters in puzzles.js.
+// Megaminx: the beginner's method published on ruwix.com.
 // Every algorithm is replayed on the puzzle models by the project's tests.
 // `end` on a case or on one algorithm: how the solved puzzle is held after the moves (the Skewb sometimes ends lying on another side).
 window.MORE_SETS.push(
@@ -146,6 +147,94 @@ window.MORE_SETS.push(
           { n: 'Three centres go round', end: "x' y", a: [{ m: "R' F R F' y2 R' F R F'" }, { m: "F R' F' R y2 F R' F' R" }] },
           { n: 'Top and front right swapped', end: "z'", a: [{ m: "R' F R F' y2 R' F R F' y2 x' R' F R F' y2 R' F R F'" }, { m: "F R' F' R y2 F R' F' R y2 x' F R' F' R y2 F R' F' R" }] },
           { n: 'Top and bottom swapped', end: 'z y2', a: [{ m: "R' F R F' y2 R' F R F' z2 x' R' F R F' y2 R' F R F'" }, { m: "F R' F' R y2 F R' F' R z2 x' F R' F' R y2 F R' F' R" }] },
+        ],
+      },
+    ],
+  },
+  {
+    // Method and algorithms: the beginner's method published on ruwix.com (Megaminx page). Letters as there: F R U L are single faces,
+    // D is the face at the lower right; a number repeats the turn (F'2 = F' twice). `alt` turns the puzzle over: last face on top.
+    id: 'Megaminx', n: 'Megaminx course', puzzle: 'Megaminx', alt: true,
+    intro: [
+      'The Megaminx has 12 faces with five sides each. It looks scary, but if you can solve a 3x3 layer by layer you already know almost everything: it is the same idea with more pieces.',
+      'You build it from the white face upwards, ring by ring. Only the last face needs new algorithms.',
+    ],
+    g: [
+      {
+        n: 'Megaminx · Step 1 · The moves',
+        t: [
+          'Hold the Megaminx with one face towards you and one face on top. F is the face towards you, U the face on top, R the face at the upper right, L the face at the upper left. D is the face at the lower right, below R.',
+          'A letter alone turns that face clockwise by one fifth of a circle. With an apostrophe it turns the other way. A number means: do it that many times, so F2 is F twice and F\'2 is F\' twice.',
+          'Good to know: the scrambles in the timer are written differently (R++, D--). Those turn almost the whole puzzle at once and are only used for mixing.',
+        ],
+        c: [
+          { n: 'F — the face towards you', a: [{ m: 'F' }] },
+          { n: 'U — the face on top', a: [{ m: 'U' }] },
+          { n: 'R — upper right', a: [{ m: 'R' }] },
+          { n: 'L — upper left', a: [{ m: 'L' }] },
+          { n: 'D — lower right', a: [{ m: 'D' }] },
+        ],
+      },
+      {
+        n: 'Megaminx · Step 2 · The first layers',
+        t: [
+          'Start with white. Make a star: the five white edges around the white centre, each matching the centre next to it. Then put the five white corners in. This works exactly like the white cross and the white corners on a 3x3, so no algorithm is needed.',
+          'Turn the Megaminx over so white is at the bottom. Now fill the ring above it: first the edges between the side centres, then the corners above them. Use the same moves you use for the middle layer and the corners of a 3x3.',
+          'Keep going upwards, ring by ring, until only the top face and the pieces around it are left.',
+        ],
+        c: [],
+      },
+      {
+        n: 'Megaminx · Step 3 · Edges from the top',
+        t: [
+          'On the way up you often have an edge in the top layer that belongs one row lower, to the left or to the right of the face towards you. These two algorithms put it there.',
+        ],
+        c: [
+          { n: 'Edge goes down to the left', a: [{ m: "F' R' F'2 R F" }] },
+          { n: 'Edge goes down to the right', a: [{ m: "F L F2 L' F'" }] },
+        ],
+      },
+      {
+        n: 'Megaminx · Step 4 · The star on top',
+        t: [
+          'Only the last face is left. In the pictures it is grey. First turn the five top edges so that grey faces up and you see a grey star.',
+          'Each algorithm flips two of the top edges. Look at the picture to see which two. Use them, turning the top in between, until the star is complete.',
+        ],
+        c: [
+          { n: 'Star, first algorithm', a: [{ m: "F U R U' R' F'" }] },
+          { n: 'Star, second algorithm', a: [{ m: "F R U R' U' F'" }] },
+        ],
+      },
+      {
+        n: 'Megaminx · Step 5 · Top edges in place',
+        t: [
+          'Now move the star edges to their places, so that each one also matches the side centre below it. Each algorithm moves three edges round. Repeat, turning the top in between, until all five fit.',
+        ],
+        c: [
+          { n: 'Three edges go round', a: [{ m: "R U R' U R U3 R' U" }] },
+          { n: 'Three edges go round the other way', a: [{ m: "U' R U2 R' U' R U' R'" }] },
+        ],
+      },
+      {
+        n: 'Megaminx · Step 6 · Top corners in place',
+        t: [
+          'Next the corners. Do not look at how they are twisted yet, only at whether each corner sits between its three colours. Each algorithm moves three corners round.',
+        ],
+        c: [
+          { n: 'Three corners go round', a: [{ m: "L' U2 R U'2 L U2 R' U'2" }] },
+          { n: 'Three corners go round the other way', a: [{ m: "R U'2 L' U2 R' U'2 L U2" }] },
+        ],
+      },
+      {
+        n: 'Megaminx · Step 7 · Twist the last corners',
+        t: [
+          'The last step uses four moves again and again: R\' D\' R D. Hold a twisted corner at the front right of the top. Do the four moves twice, or four times, until grey is on top.',
+          'The rest of the Megaminx looks scrambled now. Do not panic and do not turn the whole puzzle! Turn only the top (U) to bring the next twisted corner to the front right, and repeat. When the last corner is done, everything else is solved again.',
+        ],
+        c: [
+          { n: 'Twist the corner one way', h: 'The four moves, twice.', a: [{ m: "R' D' R D R' D' R D" }] },
+          { n: 'Twist the corner the other way', h: 'The four moves, four times.', a: [{ m: "R' D' R D R' D' R D R' D' R D R' D' R D" }] },
+          { n: 'Two corners, start to finish', a: [{ m: "R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'" }] },
         ],
       },
     ],

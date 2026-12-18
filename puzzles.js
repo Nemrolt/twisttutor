@@ -78,6 +78,7 @@
     const P = verts.map(tilt), N = normals.map((n) => unit(tilt(n)));
     const name = (n) => N.findIndex((x) => dot(x, unit(tilt(n))) > 0.999);
     const iU = name([0, f, -1]), iF = name([0, f, 1]), iR = name([f, 1, 0]), iL = name([-f, 1, 0]), iD = name([0, -f, 1]);
+    const iDR = N.findIndex((n, i) => i !== iU && i !== iF && i !== iR && dot(n, N[iF]) > 0.4 && dot(n, N[iR]) > 0.4);
     const spare = ['#1565d8', '#ffd500', '#ff8a1c', '#8fd16a', '#f48fb1', '#fff3b0', '#7ec8ff'];
     const colour = N.map((_, i) => (i === iU ? W : i === iF ? G : i === iR ? R : i === iL ? '#8e44c9' : i === iD ? '#9aa0ac' : spare.pop()));
     const meet = (a, d1, b, d2) => { const x = cross(d1, d2); return add(a, mul(d1, dot(cross(sub(b, a), d2), x) / dot(x, x))); };
@@ -101,10 +102,19 @@
     const read = (t) => {
       let m = /^([RD])(\+\+|--)$/.exec(t);
       if (m) return { text: t, axis: N[m[1] === 'R' ? iL : iU], ang: (m[2] === '++' ? 144 : -144) * DEG, sel: (d) => d < cut, q: 2 }; // everything except the left (or top) layer
-      m = /^U('?)$/.exec(t);
-      return m && { text: t, axis: N[iU], ang: (m[1] ? 72 : -72) * DEG, sel: (d) => d > cut, q: 1 };
+      // single faces, as tutorials write them: F R U L and D, where D is the face at the lower right (it touches F and R).
+      // A number after the letter repeats the turn: F2, F'2, U3.
+      m = /^([UFRLD])('?)([2-4]?)$/.exec(t);
+      if (!m) return null;
+      const k = +(m[3] || 1);
+      return { text: t, axis: N[{ U: iU, F: iF, R: iR, L: iL, D: iDR }[m[1]]], ang: (m[2] ? 72 : -72) * k * DEG, sel: (d) => d > cut, q: k };
     };
-    return { st, faces, r: 1.9, read };
+    const flip = () => { // the same puzzle turned over: the last face on top, white underneath
+      const edge = P.map((p, i) => P.slice(i + 1).map((q) => mid([p, q]))).flat().find((c) => Math.abs(dot(c, N[iU])) < 1e-6 && Math.abs(dot(c, c) - 2.618) < 0.2 && Math.abs(c[0]) > 1e-6);
+      const ax = unit(edge), was = st.map((x) => ({ c: x.c, m: mid(x.p) }));
+      for (const x of st) { const to = rot(mid(x.p), ax, Math.PI); x.c = was.find((w) => Math.abs(w.m[0] - to[0]) + Math.abs(w.m[1] - to[1]) + Math.abs(w.m[2] - to[2]) < 1e-6).c; }
+    };
+    return { st, faces, r: 1.9, read, flip };
   }
 
   // One model per puzzle: read an algorithm, apply moves, draw (also in the middle of a turn).
@@ -121,7 +131,7 @@
   const SWAP = { [W]: Y, [Y]: W, [R]: O, [O]: R }; // the same puzzle held upside down: white at the bottom
   function start(name, moves, end, alt) { // the position from which these moves lead to solved (held as `end` says)
     const model = MODEL[name]();
-    if (alt) for (const s of model.st) s.c = SWAP[s.c] || s.c;
+    if (alt && model.flip) model.flip(); else if (alt) for (const s of model.st) s.c = SWAP[s.c] || s.c;
     if (end) parse(name, end).forEach((mv) => applyMove(model, mv));
     for (let i = (moves || []).length - 1; i >= 0; i--) applyMove(model, invert(moves[i]));
     return model;
