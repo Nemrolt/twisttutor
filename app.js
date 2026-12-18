@@ -1833,10 +1833,6 @@
     el('h3', '', 'About');
     el('small', '', 'Free. No account. No ads. Works offline.');
     el('small', '', 'Your progress is saved on this device only.');
-    const credit = $('credit2').cloneNode(true);
-    credit.removeAttribute('id');
-    credit.className = 'credit';
-    body.appendChild(credit);
     box.appendChild(body);
   }
 

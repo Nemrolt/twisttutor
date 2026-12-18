@@ -85,7 +85,7 @@ window.MORE_SETS.push(
     id: 'Skewb', n: 'Skewb course', puzzle: 'Skewb', model: 'Skewb-S', alt: true,
     intro: [
       'The Skewb looks like a cube, but it turns around its corners: every move twists half of the puzzle. It has only 8 corners and 6 centres.',
-      'This course follows the well-known beginner method by Sarah Strong: first one side, then the other corners, then the centres. Almost everything is done with one four-move trick.',
+      'We build the white layer first, then fix the top corners, then the centres.',
     ],
     g: [
       {
