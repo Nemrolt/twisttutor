@@ -582,5 +582,11 @@ window.TT_LANG = {
  "Tap a case to watch it. Press ＋ Learn on the ones you want to remember. The Trainer will then quiz you on them.": "Tippe auf einen Fall, um ihn anzusehen. Drücke ＋ Lernen bei denen, die du dir merken willst. Der Trainer fragt sie dann ab.",
  "The Trainer shows a case. Solve it from memory, then rate yourself. Hard cases come back sooner.": "Der Trainer zeigt einen Fall. Löse ihn aus dem Kopf und bewerte dich dann selbst. Schwere Fälle kommen früher wieder.",
  "Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.": "Verdrehe deinen Würfel. Halte die große Zeit (oder die Leertaste), lass los und löse. Tippe irgendwo, um zu stoppen.",
- "A move appears. Turn your own cube, then the animation shows the answer.": "Ein Zug erscheint. Dreh deinen eigenen Würfel, dann zeigt die Animation die Antwort."
+ "A move appears. Turn your own cube, then the animation shows the answer.": "Ein Zug erscheint. Dreh deinen eigenen Würfel, dann zeigt die Animation die Antwort.",
+ "Every colour must appear exactly 4 times. Check the stickers.": "Jede Farbe muss genau 4-mal vorkommen. Prüfe die Sticker.",
+ "This 2x2 cannot be solved as entered. A sticker is wrong, or one corner of your cube is twisted.": "Dieser 2x2 lässt sich so nicht lösen. Ein Sticker ist falsch, oder eine Ecke deines Würfels ist verdreht.",
+ "Shortest solution": "Kürzeste Lösung",
+ "The fewest moves possible.": "Die wenigsten Züge, die möglich sind.",
+ "The shortest way to solve your 2x2. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.": "Der kürzeste Weg, deinen 2x2 zu lösen. Drück Play oder geh Zug für Zug mit Weiter und mach jede Drehung an deinem Würfel nach. Halte ihn genau so, wie du ihn eingegeben hast, und dreh nicht den ganzen Würfel, während du folgst.",
+ "Find the corner with the colours {t1}, {t2} and {t3} on your 2x2. Hold it at the bottom back left with {t1} facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour.": "Such die Ecke mit den Farben {t1}, {t2} und {t3} an deinem 2x2. Halte sie unten hinten links, sodass {t1} nach unten zeigt, wie die farbige Ecke auf dem Bild (zieh am Würfel, um sie zu sehen). Wähle dann eine Farbe und tippe auf jeden Sticker dieser Farbe."
 };

@@ -582,5 +582,11 @@ window.TT_LANG = {
  "Tap a case to watch it. Press ＋ Learn on the ones you want to remember. The Trainer will then quiz you on them.": "Toca un caso para verlo. Pulsa ＋ Aprender en los que quieras recordar. Después el Entrenador te preguntará sobre ellos.",
  "The Trainer shows a case. Solve it from memory, then rate yourself. Hard cases come back sooner.": "El Entrenador muestra un caso. Resuélvelo de memoria y luego califícate. Los casos difíciles vuelven antes.",
  "Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.": "Mezcla tu cubo. Mantén pulsado el tiempo grande (o la barra espaciadora), suelta y resuelve. Toca en cualquier lugar para parar.",
- "A move appears. Turn your own cube, then the animation shows the answer.": "Aparece un movimiento. Gira tu propio cubo y luego la animación te muestra la respuesta."
+ "A move appears. Turn your own cube, then the animation shows the answer.": "Aparece un movimiento. Gira tu propio cubo y luego la animación te muestra la respuesta.",
+ "Every colour must appear exactly 4 times. Check the stickers.": "Cada color debe aparecer exactamente 4 veces. Revisa las pegatinas.",
+ "This 2x2 cannot be solved as entered. A sticker is wrong, or one corner of your cube is twisted.": "Este 2x2 no se puede resolver así. Hay una pegatina mal, o una esquina de tu cubo está girada.",
+ "Shortest solution": "Solución más corta",
+ "The fewest moves possible.": "Los menos giros posibles.",
+ "The shortest way to solve your 2x2. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.": "La forma más corta de resolver tu 2x2. Pulsa Reproducir, o ve giro a giro con Siguiente y copia cada giro en tu cubo. Sujétalo exactamente como lo introdujiste y no gires todo el cubo mientras sigues.",
+ "Find the corner with the colours {t1}, {t2} and {t3} on your 2x2. Hold it at the bottom back left with {t1} facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour.": "Busca en tu 2x2 la esquina con los colores {t1}, {t2} y {t3}. Sujétala abajo atrás a la izquierda con {t1} mirando hacia abajo, como la esquina de color de la imagen (arrastra el cubo para verla). Luego elige un color y toca cada pegatina de ese color."
 };

@@ -582,5 +582,11 @@ window.TT_LANG = {
  "Tap a case to watch it. Press ＋ Learn on the ones you want to remember. The Trainer will then quiz you on them.": "パターンをタップして見てみましょう。覚えたいものは ＋ 学ぶ を押します。すると練習メニューがクイズを出してくれます。",
  "The Trainer shows a case. Solve it from memory, then rate yourself. Hard cases come back sooner.": "練習メニューがパターンを出します。覚えている手順で解いて、自分で点をつけます。むずかしいパターンは早くもどってきます。",
  "Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.": "キューブをまぜます。大きなタイムを（またはスペースキーを）おさえて、はなしたら解きはじめます。画面のどこかをタップすると止まります。",
- "A move appears. Turn your own cube, then the animation shows the answer.": "1つの回し方が出ます。自分のキューブを回してみましょう。そのあと、アニメーションが答えを見せてくれます。"
+ "A move appears. Turn your own cube, then the animation shows the answer.": "1つの回し方が出ます。自分のキューブを回してみましょう。そのあと、アニメーションが答えを見せてくれます。",
+ "Every colour must appear exactly 4 times. Check the stickers.": "どの色もちょうど4回ずつ出てきます。シールをたしかめましょう。",
+ "This 2x2 cannot be solved as entered. A sticker is wrong, or one corner of your cube is twisted.": "この2x2は、入力したままでは解けません。シールがまちがっているか、キューブの角が1つねじれています。",
+ "Shortest solution": "いちばん短い解き方",
+ "The fewest moves possible.": "できるだけ少ない手数です。",
+ "The shortest way to solve your 2x2. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.": "2x2をいちばん短く解く方法です。「再生」を押すか、「次へ」で1手ずつ進めて、キューブで同じようにまわしましょう。入力したときと同じ向きで持ち、見ているあいだはキューブ全体をまわさないでください。",
+ "Find the corner with the colours {t1}, {t2} and {t3} on your 2x2. Hold it at the bottom back left with {t1} facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour.": "2x2で、{t1}、{t2}、{t3}の色の角を見つけてください。{t1}を下に向けて、下の後ろの左に持ちます。絵の色つきの角と同じです（キューブをドラッグすると見えます）。そのあと色を1つ選んで、その色のシールをすべてタップしましょう。"
 };

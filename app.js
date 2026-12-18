@@ -20,6 +20,7 @@
   const ORIGIN = new Map(); // case -> the set and group it belongs to
   const MORE = window.MORE_SETS || []; // courses for other cube sizes
   const COURSES = [BEGIN, ...MORE];
+  for (const m of MORE) SETS.push({ id: m.id + '-algs', n: m.id, size: m.size, g: m.g.filter((g) => g.c.length).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
   for (const set of [BEGIN, ...MORE, ...SETS]) for (const g of set.g) for (const k of g.c) ORIGIN.set(k, { set, group: g.n });
   const sizeOf = (k) => (k && ORIGIN.get(k).set.size) || 3;
   const stepKey = (set, g) => (set === BEGIN ? g.n : set.id + '|' + g.n);
@@ -62,7 +63,7 @@
   const TRAIN = { id: 'TRAIN', n: 'Trainer', g: [] };
   // Whole-cube solver: the user paints the stickers, we answer with the beginner-method solution.
   const FULL = { id: 'FULL', n: 'Whole-cube solver', g: [] };
-  const X = { on: false, st: null, color: 'U', result: null, from: [], msg: '' };
+  const X = { on: false, st: null, color: 'U', result: null, from: [], msg: '', size: 3 };
   const Q = { on: false, mode: 'recall', src: 'learning', group: '', kase: null, shown: false, right: 0, total: 0, free: false,
     missed: [], asked: 0, missedAt: -9, options: [] };
   try { Object.assign(Q, JSON.parse(localStorage.getItem('tt-train')) || {}); } catch (e) { /* ignore */ }
@@ -111,7 +112,7 @@
   }
   new ResizeObserver(resize).observe(canvas);
 
-  const PAINT_CUBE = C.solved();
+  const PAINT_CUBE = { 3: C.solved(), 2: C.solved(2) };
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   function frame(now) {
     let anim = null;
@@ -138,7 +139,7 @@
       ctx.clearRect(0, 0, cw, ch);
       const picking = P.on && P.solution === null, painting = X.on && !X.result;
       hits = picking || painting ? [] : null;
-      if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE, { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb });
+      if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb });
       else
       C.draw3D(ctx, cw, ch, picking ? C.crossPickState(P.placements) : S.cubies,
         { yaw: S.yaw, pitch: S.pitch, scheme: S.scheme, mask: mask(), anim, hits, letters: cb });
@@ -167,7 +168,7 @@
   }
   function jumpTo(n) {
     S.anim = null;
-    S.cubies = C.startState(S.moves, sizeOf(S.kase));
+    S.cubies = C.startState(S.moves, X.on ? X.size : sizeOf(S.kase));
     C.applyMoves(S.cubies, S.moves.slice(0, n));
     S.idx = n;
     dirty = true;
@@ -299,7 +300,7 @@
     } else if (p === 'Megaminx') {
       T.scramble = Array.from({ length: 7 }, () =>
         Array.from({ length: 10 }, (_, i) => (i % 2 ? 'D' : 'R') + pick(['++', '--'])).join(' ') + ' U' + pick(['', "'"])).join('\n');
-    } else T.scramble = '';
+    } else T.scramble = window.Puzzles ? window.Puzzles.scramble(p, rnd) : '';
     showScramble();
   }
   function showScramble() {
@@ -307,12 +308,14 @@
     text.textContent = T.scramble || 'Scramble this puzzle by hand.';
     text.className = T.scramble.length > 150 ? 'long' : '';
     const n = T.scramble ? parseInt(T.puzzle, 10) || 0 : 0; // every cube from 2x2 to 7x7 gets a picture of the scrambled state
-    cv.style.display = n ? '' : 'none';
-    if (!n) return;
+    const other = !n && T.scramble && window.Puzzles && window.Puzzles.has(T.puzzle);
+    cv.style.display = n || other ? '' : 'none';
+    if (!n && !other) return;
     const size = cv.clientWidth || 110, dpr = window.devicePixelRatio || 1;
     cv.width = cv.height = size * dpr;
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (other) { window.Puzzles.draw(c, size, T.puzzle, T.scramble, T.flip); return; }
     const state = C.solved(n);
     C.applyMoves(state, C.parseAlg(T.scramble, n));
     C.draw3D(c, size, size, state, { yaw: DEFAULT_VIEW.yaw + (T.flip ? Math.PI : 0), pitch: T.flip ? -DEFAULT_VIEW.pitch : DEFAULT_VIEW.pitch,
@@ -641,15 +644,80 @@
 
   // ---------- whole-cube solver ----------
   const colorName = (f) => COLOR_NAMES[C.SCHEMES[S.scheme][f]];
-  const blankCube = () => V.SOLVED.map((f, i) => (V.LOCS[i].p.filter((v) => v === 0).length === 2 ? f : null)); // only the centres are known
-  const paintColor = (pos, d) => { const f = X.st[V.loc(pos, d)]; return f ? C.SCHEMES[S.scheme][f] : null; };
+
+  // 2x2 for the whole-cube solver: 24 stickers. The bottom-back-left corner never moves, so only U, R and F are turned.
+  const M2 = (() => {
+    const DIR = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], FACE = 'RLUDFB', H = 0.5;
+    const locs = [], index = new Map();
+    for (const x of [-H, H]) for (const y of [-H, H]) for (const z of [-H, H]) for (let d = 0; d < 6; d++) {
+      const pos = [x, y, z], axis = d >> 1;
+      if (pos[axis] * DIR[d][axis] <= 0) continue; // only the three outside faces of a corner
+      index.set(pos.join() + '|' + d, locs.length);
+      locs.push({ pos, d });
+    }
+    const loc = (pos, d) => index.get(pos.join() + '|' + d);
+    const SOLVED = locs.map((l) => FACE[l.d]);
+    const fixed = (pos) => pos[0] < 0 && pos[1] < 0 && pos[2] < 0;
+    const SPIN = { U: [1, (v) => [-v[2], v[1], v[0]]], R: [0, (v) => [v[0], v[2], -v[1]]], F: [2, (v) => [v[1], -v[0], v[2]]] }; // clockwise quarter turns
+    const perm = {};
+    for (const f of 'URF') {
+      const [axis, spin] = SPIN[f];
+      perm[f] = locs.map((l, i) => (l.pos[axis] < 0 ? i : loc(spin(l.pos), DIR.findIndex((v) => v.join() === spin(DIR[l.d]).join()))));
+    }
+    const MOVES = [];
+    for (const f of 'URF') for (let t = 1; t <= 3; t++) MOVES.push({ f, t, text: f + ['', '2', "'"][t - 1] });
+    const apply = (st, m) => { let s = st; for (let k = 0; k < m.t; k++) { const n = new Array(24); for (let i = 0; i < 24; i++) n[perm[m.f][i]] = s[i]; s = n; } return s; };
+    const undo = (m) => MOVES.find((x) => x.f === m.f && x.t === 4 - m.t);
+    let table = null; // every position up to 6 turns away from solved -> the turn that led there
+    function build() {
+      table = new Map([[SOLVED.join(''), null]]);
+      let level = [SOLVED];
+      for (let depth = 0; depth < 6; depth++) {
+        const next = [];
+        for (const st of level) for (const m of MOVES) {
+          const n = apply(st, m), key = n.join('');
+          if (!table.has(key)) { table.set(key, m); next.push(n); }
+        }
+        level = next;
+      }
+    }
+    function finish(st) { // walk back to solved through the table
+      const out = [];
+      for (let m = table.get(st.join('')); m; m = table.get(st.join(''))) { out.push(undo(m).text); st = apply(st, undo(m)); }
+      return out;
+    }
+    function solve(st) {
+      for (const f of FACE) if (st.filter((v) => v === f).length !== 4) return { error: 'count' };
+      if (!table) build();
+      let level = [[st, []]];
+      const seen = new Set([st.join('')]);
+      for (let depth = 0; depth <= 5; depth++) {
+        const next = [];
+        for (const [s, way] of level) {
+          if (table.has(s.join(''))) return { moves: way.concat(finish(s)) };
+          if (depth === 5) continue;
+          for (const m of MOVES) {
+            if (way.length && way[way.length - 1][0] === m.f) continue;
+            const n = apply(s, m), key = n.join('');
+            if (!seen.has(key)) { seen.add(key); next.push([n, way.concat(m.text)]); }
+          }
+        }
+        level = next;
+      }
+      return { error: 'unsolvable' };
+    }
+    return { loc, SOLVED, fixed, solve, apply, MOVES, blank: () => SOLVED.map((f, i) => (fixed(locs[i].pos) ? f : null)) };
+  })();
+  const xLoc = (pos, d) => (X.size === 2 ? M2.loc(pos, d) : V.loc(pos, d));
+  const blankCube = () => (X.size === 2 ? M2.blank() : V.SOLVED.map((f, i) => (V.LOCS[i].p.filter((v) => v === 0).length === 2 ? f : null))); // only the centres (2x2: one corner) are known
+  const paintColor = (pos, d) => { const f = X.st[xLoc(pos, d)]; return f ? C.SCHEMES[S.scheme][f] : null; };
   function paintAt(hit) {
-    if (hit.pos.filter((v) => v === 0).length === 2) return; // centres are fixed
-    const i = V.loc(hit.pos, hit.d);
+    if (X.size === 2 ? M2.fixed(hit.pos) : hit.pos.filter((v) => v === 0).length === 2) return; // centres (2x2: the starting corner) are fixed
+    const i = xLoc(hit.pos, hit.d), full = X.size === 2 ? 4 : 9;
     X.st[i] = X.st[i] === X.color ? null : X.color;
     X.msg = '';
     const used = (f) => X.st.filter((v) => v === f).length;
-    if (used(X.color) >= 9) X.color = 'UFRBLD'.split('').find((f) => used(f) < 9) || X.color; // colour finished: go on to the next
+    if (used(X.color) >= full) X.color = 'UFRBLD'.split('').find((f) => used(f) < full) || X.color; // colour finished: go on to the next
     dirty = true;
     showFull();
   }
@@ -667,6 +735,15 @@
       'The colours are possible, but two pieces are swapped — this cube cannot be solved by turning. Check the stickers again. If they are right, the cube was put together wrongly.'][r.error];
   }
   function fullSolve() {
+    if (X.size === 2) {
+      const r2 = M2.solve(X.st);
+      X.msg = r2.error === 'count' ? 'Every colour must appear exactly 4 times. Check the stickers.'
+        : r2.error ? 'This 2x2 cannot be solved as entered. A sticker is wrong, or one corner of your cube is twisted.'
+        : !r2.moves.length ? 'This cube is already solved.' : '';
+      if (!X.msg) X.result = [{ name: 'Shortest solution', moves: r2.moves.join(' '), how: '' }];
+      showFull();
+      return;
+    }
     const bad = V.check(X.st);
     if (bad) { X.msg = fullError(bad); showFull(); return; }
     const r = V.solve(X.st);
@@ -690,15 +767,22 @@
       $('title').textContent = 'Enter your cube';
       const left = X.st.filter((v) => !v).length;
       $('group').textContent = left ? left + ' stickers to go · drag the cube to turn it' : 'All stickers set — press Solve';
+      for (const n of [3, 2]) { // which cube: the choice sits right under the picture
+        const b = document.createElement('button');
+        b.className = 'btn notr' + (X.size === n ? ' on' : '');
+        b.textContent = n + 'x' + n;
+        b.onclick = () => { X.size = n; X.st = blankCube(); X.msg = ''; X.color = 'U'; S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; showFull(); };
+        $('train').appendChild(b);
+      }
       dirty = true;
       buildList();
       return;
     }
     document.body.classList.remove('asking');
     const all = X.result.map((s) => s.moves).join(' ');
-    S.moves = C.parseAlg(all);
+    S.moves = C.parseAlg(all, X.size);
     $('title').textContent = 'Solution · ' + S.moves.length + ' moves';
-    $('group').textContent = 'The beginner method, step by step. Tap a step to jump to it.';
+    $('group').textContent = X.size === 2 ? 'The fewest moves possible.' : 'The beginner method, step by step. Tap a step to jump to it.';
     X.from = [];
     let n = 0;
     for (const s of X.result) {
@@ -709,7 +793,7 @@
       row.onclick = () => { setPlaying(false); jumpTo(start); };
       box.appendChild(row);
       X.from.push(n);
-      n += C.parseAlg(s.moves).length;
+      n += C.parseAlg(s.moves, X.size).length;
     }
     buildChips();
     jumpTo(0);
@@ -723,6 +807,13 @@
     const wrap = document.createElement('div');
     wrap.className = 'solver';
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; wrap.appendChild(e); return e; };
+    if (X.result && X.size === 2) {
+      el('p', '', 'The shortest way to solve your 2x2. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.');
+      el('button', 'btn', '← Enter another cube').onclick = () => { X.result = null; X.st = blankCube(); showFull(); };
+      el('button', 'btn', 'Change the colours of this cube').onclick = () => { X.result = null; showFull(); };
+      box.appendChild(wrap);
+      return;
+    }
     if (X.result) {
       el('p', '', 'Your cube, solved the way the beginner course teaches it. Press Play, or go move by move with Next and copy each turn on your cube. Hold it as shown: ' + colorName('U') + ' centre on top, ' + colorName('F') + ' centre facing you — and do not turn the whole cube while you follow.');
       X.result.forEach((s, i) => {
@@ -744,7 +835,7 @@
       const b = document.createElement('button'), i = document.createElement('i'), n = document.createElement('small');
       b.className = 'btn edge' + (X.color === f ? ' on' : '');
       i.style.background = C.SCHEMES[S.scheme][f];
-      n.textContent = X.st.filter((v) => v === f).length + ' / 9';
+      n.textContent = X.st.filter((v) => v === f).length + ' / ' + (X.size === 2 ? 4 : 9);
       b.append(i, colorName(f), n);
       b.onclick = () => { X.color = f; buildList(); };
       pal.appendChild(b);
@@ -758,6 +849,11 @@
     clear.onclick = () => { X.st = blankCube(); X.msg = ''; showFull(); };
     row.append(go, clear);
     if (X.msg) el('p', 'warn', X.msg);
+    if (X.size === 2) {
+      el('p', '', 'Find the corner with the colours ' + colorName('D') + ', ' + colorName('B') + ' and ' + colorName('L') + ' on your 2x2. Hold it at the bottom back left with ' + colorName('D') + ' facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour.');
+      box.appendChild(wrap);
+      return;
+    }
     el('p', '', 'Hold your cube like the picture: ' + colorName('U') + ' centre on top, ' + colorName('F') + ' centre facing you. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.');
     el('h2', '', 'Or type a scramble');
     const line = el('div', 'seg'), inp = document.createElement('input'), use = document.createElement('button');
@@ -960,7 +1056,7 @@
   // Phone layout: the side panel is a sheet that is pulled up from the bottom.
   const isPhone = () => window.matchMedia('(max-width: 800px)').matches;
   const sheetStops = () => [150, Math.round(window.innerHeight * 0.5), Math.round(window.innerHeight * 0.86)];
-  const setSheet = (h) => $('list').style.setProperty('--sheet', h + 'px');
+  const setSheet = (h) => document.documentElement.style.setProperty('--sheet', Math.round(h) + 'px');
   function collapseSheet() { if (isPhone()) { setSheet(sheetStops()[0]); $('list').scrollTop = 0; } }
   const isList = (set) => COURSES.includes(set) || SETS.includes(set) || set === FAV;
   function showDetail() { if (isPhone() && document.body.classList.contains('lists')) document.body.classList.add('detail'); else collapseSheet(); }
@@ -975,14 +1071,14 @@
     grip.addEventListener('pointermove', (e) => {
       if (!d) return;
       if (Math.abs(e.clientY - d.y) > 6) d.moved = true;
-      setSheet(Math.max(90, Math.min(window.innerHeight * 0.9, d.h + d.y - e.clientY)));
+      setSheet(Math.max(40, Math.min(window.innerHeight * 0.9, d.h + d.y - e.clientY)));
     });
     const up = () => {
       if (!d) return;
       const stops = sheetStops(), h = list.getBoundingClientRect().height;
       list.classList.remove('dragging');
       if (!d.moved) setSheet(h <= stops[0] + 20 ? stops[2] : stops[0]); // a tap toggles open / closed
-      else setSheet(stops.reduce((a, b) => (Math.abs(b - h) < Math.abs(a - h) ? b : a)));
+      else setSheet([44].concat(stops).reduce((a, b) => (Math.abs(b - h) < Math.abs(a - h) ? b : a))); // 44 = only the handle shows
       d = null;
     };
     grip.addEventListener('pointerup', up);
@@ -1031,6 +1127,8 @@
       if (tabSet(t) === set) sec.last = t;
       row.appendChild(b);
     }
+    const on = row.querySelector('.on'); // keep the current tab in view when the row scrolls
+    if (on) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
     if (!ALGSETS.includes(set)) return;
     for (const a of ALGSETS) { // which algorithm set
       const b = document.createElement('button');
@@ -2284,5 +2382,5 @@
   if (/^#duel=/.test(location.hash)) openDuel(); else showPage('home');
   window.addEventListener('hashchange', openDuel);
 
-  window.__tt = { S, P, D, T, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
+  window.__tt = { S, P, D, T, X, M2, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
 })();

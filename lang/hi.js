@@ -582,5 +582,11 @@ window.TT_LANG = {
  "Tap a case to watch it. Press ＋ Learn on the ones you want to remember. The Trainer will then quiz you on them.": "किसी केस को दबाकर देखें। जो याद रखना है उस पर ＋ सीखें दबाएँ। फिर ट्रेनर उन पर आपसे सवाल पूछेगा।",
  "The Trainer shows a case. Solve it from memory, then rate yourself. Hard cases come back sooner.": "ट्रेनर एक केस दिखाता है। उसे याद से हल करें, फिर खुद को नंबर दें। मुश्किल केस जल्दी वापस आते हैं।",
  "Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.": "अपना क्यूब स्क्रैम्बल करें। बड़े समय को (या स्पेस बार को) दबाए रखें, छोड़ें और हल करें। रोकने के लिए कहीं भी दबाएँ।",
- "A move appears. Turn your own cube, then the animation shows the answer.": "एक चाल दिखती है। अपना क्यूब घुमाएँ, फिर एनिमेशन जवाब दिखाएगा।"
+ "A move appears. Turn your own cube, then the animation shows the answer.": "एक चाल दिखती है। अपना क्यूब घुमाएँ, फिर एनिमेशन जवाब दिखाएगा।",
+ "Every colour must appear exactly 4 times. Check the stickers.": "हर रंग ठीक 4 बार आना चाहिए। स्टिकर जाँचें।",
+ "This 2x2 cannot be solved as entered. A sticker is wrong, or one corner of your cube is twisted.": "यह 2x2 इस तरह हल नहीं हो सकता। कोई स्टिकर गलत है, या आपके क्यूब का कोई कोना मुड़ा हुआ है।",
+ "Shortest solution": "सबसे छोटा हल",
+ "The fewest moves possible.": "कम से कम संभव चालें।",
+ "The shortest way to solve your 2x2. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.": "आपके 2x2 को हल करने का सबसे छोटा तरीका। चलाएँ दबाएँ, या आगे से एक-एक चाल चलें और हर घुमाव अपने क्यूब पर दोहराएँ। क्यूब को ठीक वैसे ही पकड़ें जैसे आपने भरा था, और साथ चलते समय पूरा क्यूब न घुमाएँ।",
+ "Find the corner with the colours {t1}, {t2} and {t3} on your 2x2. Hold it at the bottom back left with {t1} facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour.": "अपने 2x2 पर वह कोना ढूँढें जिसमें रंग {t1}, {t2} और {t3} हों। उसे नीचे, पीछे, बाईं ओर पकड़ें ताकि {t1} नीचे की ओर हो, जैसा चित्र में रंगीन कोना है (देखने के लिए क्यूब को खींचें)। फिर एक रंग चुनें और उस रंग के हर स्टिकर पर टैप करें।"
 };

@@ -42,6 +42,8 @@
       'Hold your cube like the picture: {t1} centre on top, {t2} centre facing you. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.'],
     [/^Hold your cube with the (\w+) centre on top and the (\w+) centre facing you\. Pick an edge below, then click the spot on the big cube where that edge's (\w+) sticker is\. Drag the cube to reach the back and the bottom\.$/,
       "Hold your cube with the {t1} centre on top and the {t2} centre facing you. Pick an edge below, then click the spot on the big cube where that edge's {t3} sticker is. Drag the cube to reach the back and the bottom."],
+    [/^Find the corner with the colours (\w+), (\w+) and (\w+) on your 2x2\. Hold it at the bottom back left with \w+ facing down, like the coloured corner in the picture \(drag the cube to see it\)\. Then pick a colour and tap every sticker of that colour\.$/,
+      'Find the corner with the colours {t1}, {t2} and {t3} on your 2x2. Hold it at the bottom back left with {t1} facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour.'],
     [/^(\w+)–(\w+)$/, '{t1}–{t2}'],
     [/^Video by (.+) on YouTube$/, 'Video by {1} on YouTube'],
     [/^Search YouTube: (.+)$/, 'Search YouTube: {t1}'],

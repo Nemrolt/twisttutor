@@ -582,5 +582,11 @@ window.TT_LANG = {
  "Tap a case to watch it. Press ＋ Learn on the ones you want to remember. The Trainer will then quiz you on them.": "点一个情形来观看。把想记住的按 ＋ 学习。训练器之后会考你这些。",
  "The Trainer shows a case. Solve it from memory, then rate yourself. Hard cases come back sooner.": "训练器会显示一个情形。凭记忆还原它，然后给自己打分。难的情形会更快再出现。",
  "Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.": "打乱你的魔方。按住大大的时间（或空格键），松手后开始还原。点一下任意位置就停止。",
- "A move appears. Turn your own cube, then the animation shows the answer.": "会出现一个转动。先转你自己的魔方，然后动画会显示答案。"
+ "A move appears. Turn your own cube, then the animation shows the answer.": "会出现一个转动。先转你自己的魔方，然后动画会显示答案。",
+ "Every colour must appear exactly 4 times. Check the stickers.": "每种颜色必须正好出现 4 次。请检查贴纸。",
+ "This 2x2 cannot be solved as entered. A sticker is wrong, or one corner of your cube is twisted.": "这个 2x2 按现在输入的样子无法还原。可能有一块贴纸错了，或者魔方的一个角被拧歪了。",
+ "Shortest solution": "最短解法",
+ "The fewest moves possible.": "尽可能少的转法。",
+ "The shortest way to solve your 2x2. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.": "还原你的 2x2 的最短方法。点“播放”，或者用“下一步”一步一步来，并在你的魔方上照着转。请按你输入时的样子拿好魔方，跟着做的时候不要转动整个魔方。",
+ "Find the corner with the colours {t1}, {t2} and {t3} on your 2x2. Hold it at the bottom back left with {t1} facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour.": "在你的 2x2 上找到颜色是{t1}、{t2}和{t3}的那个角。把它放在左后下方，让{t1}朝下，就像图中带颜色的角（拖动魔方可以看到）。然后选一种颜色，点一下这种颜色的每块贴纸。"
 };

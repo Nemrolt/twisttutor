@@ -241,6 +241,7 @@
   #train { display: flex; flex-wrap: wrap; gap: 8px; }
   #train:empty { display: none; }
   #train .btn { flex: 1 1 30%; padding: 12px 10px; font-size: 15px; }
+  #train .btn.on { border-color: var(--accent); background: var(--sel); font-weight: 600; }
   #train .go { background: var(--fill); border-color: var(--fill); color: #fff; font-weight: 600; flex-basis: 100%; }
   #train .rate0 { color: var(--bad); border-color: var(--bad); }
   #train .rate2 { color: var(--accent2); border-color: var(--accent2); }
@@ -349,7 +350,8 @@
     .edge small { font-size: 0; }
     .edge small.ok::before { content: '✔'; font-size: 15px; }
     main { display: block; }
-    #stage { height: 100%; padding-bottom: 158px; } /* room for the collapsed panel */
+    #stage { height: 100%; padding-bottom: calc(min(var(--sheet, 150px), 150px) + 8px); overflow-y: auto; } /* room for the collapsed panel */
+    #view { min-height: 150px; }
     #list { position: fixed; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); z-index: 15; width: auto; height: var(--sheet, 150px);
       padding: 0 12px 12px; border-right: 0; border-top: 1px solid var(--line);
       border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px var(--shadow); transition: height .22s ease; overscroll-behavior: contain; }
@@ -416,6 +418,7 @@
 <script src="data/more.js"></script>
 <script src="cube.js"></script>
 <script src="solver.js"></script>
+<script src="puzzles.js"></script>
 <script src="app.js"></script>
 <script>
   // Offline copy (only possible when the page comes from a web address, not from a file on disk).

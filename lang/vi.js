@@ -582,5 +582,11 @@ window.TT_LANG = {
  "Tap a case to watch it. Press ＋ Learn on the ones you want to remember. The Trainer will then quiz you on them.": "Chạm vào một trường hợp để xem. Nhấn ＋ Học ở những cái bạn muốn nhớ. Trình luyện tập sẽ hỏi bạn về chúng.",
  "The Trainer shows a case. Solve it from memory, then rate yourself. Hard cases come back sooner.": "Trình luyện tập hiện một trường hợp. Hãy giải nó theo trí nhớ, rồi tự chấm điểm. Trường hợp khó sẽ quay lại sớm hơn.",
  "Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.": "Xáo trộn khối của bạn. Giữ con số thời gian lớn (hoặc phím cách), thả ra rồi giải. Chạm vào bất kỳ đâu để dừng.",
- "A move appears. Turn your own cube, then the animation shows the answer.": "Một nước xoay hiện ra. Hãy xoay khối thật của bạn, rồi hoạt ảnh sẽ cho bạn thấy đáp án."
+ "A move appears. Turn your own cube, then the animation shows the answer.": "Một nước xoay hiện ra. Hãy xoay khối thật của bạn, rồi hoạt ảnh sẽ cho bạn thấy đáp án.",
+ "Every colour must appear exactly 4 times. Check the stickers.": "Mỗi màu phải xuất hiện đúng 4 lần. Hãy kiểm tra các ô màu.",
+ "This 2x2 cannot be solved as entered. A sticker is wrong, or one corner of your cube is twisted.": "Khối 2x2 này không thể giải với các màu đã nhập. Có một ô màu sai, hoặc một góc của khối bị xoay.",
+ "Shortest solution": "Lời giải ngắn nhất",
+ "The fewest moves possible.": "Số nước đi ít nhất có thể.",
+ "The shortest way to solve your 2x2. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.": "Cách ngắn nhất để giải khối 2x2 của bạn. Bấm Chạy, hoặc đi từng nước với Tiếp và làm theo mỗi lần xoay trên khối của bạn. Hãy cầm khối đúng như lúc bạn nhập và đừng xoay cả khối khi đang làm theo.",
+ "Find the corner with the colours {t1}, {t2} and {t3} on your 2x2. Hold it at the bottom back left with {t1} facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour.": "Tìm góc có các màu {t1}, {t2} và {t3} trên khối 2x2 của bạn. Cầm góc đó ở dưới, phía sau, bên trái, với màu {t1} hướng xuống dưới, giống góc có màu trong hình (kéo khối để xem). Sau đó chọn một màu và chạm vào mọi ô màu của màu đó."
 };

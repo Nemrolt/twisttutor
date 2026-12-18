@@ -582,5 +582,11 @@
  "Tap a case to watch it. Press ＋ Learn on the ones you want to remember. The Trainer will then quiz you on them.",
  "The Trainer shows a case. Solve it from memory, then rate yourself. Hard cases come back sooner.",
  "Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.",
- "A move appears. Turn your own cube, then the animation shows the answer."
+ "A move appears. Turn your own cube, then the animation shows the answer.",
+ "Every colour must appear exactly 4 times. Check the stickers.",
+ "This 2x2 cannot be solved as entered. A sticker is wrong, or one corner of your cube is twisted.",
+ "Shortest solution",
+ "The fewest moves possible.",
+ "The shortest way to solve your 2x2. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.",
+ "Find the corner with the colours {t1}, {t2} and {t3} on your 2x2. Hold it at the bottom back left with {t1} facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour."
 ]

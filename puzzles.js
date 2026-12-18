@@ -1,0 +1,262 @@
+// Pictures (and two scramble makers) for the puzzles that are not cubes: Skewb, Pyraminx, Megaminx, Square-1 and Clock.
+// Skewb, Pyraminx and Megaminx are kept as coloured stickers in 3D; a move turns every sticker on one side of a cut.
+(function () {
+  'use strict';
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const unit = (a) => mul(a, 1 / Math.sqrt(dot(a, a)));
+  const mid = (pts) => mul(pts.reduce(add), 1 / pts.length);
+  function rot(p, ax, ang) { // turn a point around an axis through the centre
+    const c = Math.cos(ang), s = Math.sin(ang);
+    return add(add(mul(p, c), mul(cross(ax, p), s)), mul(ax, dot(ax, p) * (1 - c)));
+  }
+  function outward(pts) { return dot(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0])), mid(pts)) < 0 ? pts.slice().reverse() : pts; }
+  const sticker = (pts, c) => ({ p: outward(pts), c });
+  function turn(st, axis, ang, inLayer) { for (const s of st) if (inLayer(dot(mid(s.p), axis))) s.p = s.p.map((q) => rot(q, axis, ang)); }
+  const DEG = Math.PI / 180;
+  const W = '#f4f4f4', Y = '#ffd500', G = '#1faa4b', B = '#1565d8', R = '#d92b2b', O = '#ff8a1c';
+
+  // ----- Skewb: a cube; each face has a centre diamond and four corner triangles; the four moves turn a corner with half the cube
+  function skewb(scramble) {
+    const st = [], faces = [];
+    for (const [n, c] of [[[0, 1, 0], W], [[0, -1, 0], Y], [[0, 0, 1], G], [[0, 0, -1], B], [[1, 0, 0], R], [[-1, 0, 0], O]]) {
+      const u = [n[1], n[2], n[0]], v = cross(n, u);
+      const at = (a, b) => add(n, add(mul(u, a), mul(v, b)));
+      faces.push(outward([at(1, 1), at(-1, 1), at(-1, -1), at(1, -1)]));
+      st.push(sticker([at(1, 0), at(0, 1), at(-1, 0), at(0, -1)], c));
+      for (const [a, b] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) st.push(sticker([at(a, b), at(a, 0), at(0, b)], c));
+    }
+    const AX = { R: [1, -1, -1], U: [-1, 1, -1], L: [-1, -1, 1], B: [-1, -1, -1] };
+    for (const t of scramble.split(/\s+/).filter(Boolean)) {
+      const m = /^([RULB])('?)$/.exec(t);
+      if (m) turn(st, unit(AX[m[1]]), (m[2] ? 120 : -120) * DEG, (d) => d > 0);
+    }
+    return { st, faces, r: 1.75 };
+  }
+
+  // ----- Pyraminx: four corners, each turns with two layers (capital letter) or as a tip alone (small letter)
+  function pyraminx(scramble) {
+    const k = 2 * Math.SQRT2 / 3, s = Math.sin(60 * DEG), c = Math.cos(60 * DEG);
+    const V = { U: [0, 1, 0], L: [-k * s, -1 / 3, k * c], R: [k * s, -1 / 3, k * c], B: [0, -1 / 3, -k] };
+    const st = [], faces = [];
+    for (const [a, b, d, col] of [[V.U, V.L, V.R, G], [V.U, V.R, V.B, B], [V.U, V.B, V.L, R], [V.L, V.B, V.R, Y]]) {
+      faces.push(outward([a, b, d]));
+      const at = (i, j) => add(a, add(mul(sub(b, a), i / 3), mul(sub(d, a), j / 3)));
+      for (let i = 0; i < 3; i++) for (let j = 0; i + j < 3; j++) {
+        st.push(sticker([at(i, j), at(i + 1, j), at(i, j + 1)], col));
+        if (i + j < 2) st.push(sticker([at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)], col));
+      }
+    }
+    for (const t of scramble.split(/\s+/).filter(Boolean)) {
+      const m = /^([ULRBulrb])('?)$/.exec(t);
+      if (!m) continue;
+      const tip = m[1] !== m[1].toUpperCase(), cut = tip ? 5 / 9 : 1 / 9;
+      turn(st, V[m[1].toUpperCase()], (m[2] ? 120 : -120) * DEG, (d) => d > cut);
+    }
+    return { st, faces, r: 1.05, lift: 0.18 };
+  }
+
+  // ----- Megaminx: twelve five-sided faces, 11 stickers each. Scrambles only use R++ R-- D++ D-- U U'.
+  function megaminx(scramble) {
+    const f = (1 + Math.sqrt(5)) / 2, al = Math.atan(1 / f), ca = Math.cos(al), sa = Math.sin(al);
+    const tilt = (p) => [p[0], p[1] * ca - p[2] * sa, p[1] * sa + p[2] * ca]; // puts one face on top and one in front
+    const verts = [], normals = [];
+    for (const a of [-1, 1]) for (const b of [-1, 1]) {
+      for (const d of [-1, 1]) verts.push([a, b, d]);
+      verts.push([0, a / f, b * f], [a / f, b * f, 0], [a * f, 0, b / f]);
+      normals.push([0, a * f, b], [b, 0, a * f], [a * f, b, 0]);
+    }
+    const P = verts.map(tilt), N = normals.map((n) => unit(tilt(n)));
+    const name = (n) => N.findIndex((x) => dot(x, unit(tilt(n))) > 0.999);
+    const iU = name([0, f, -1]), iF = name([0, f, 1]), iR = name([f, 1, 0]), iL = name([-f, 1, 0]), iD = name([0, -f, 1]);
+    const spare = ['#1565d8', '#ffd500', '#ff8a1c', '#8fd16a', '#f48fb1', '#fff3b0', '#7ec8ff'];
+    const colour = N.map((_, i) => (i === iU ? W : i === iF ? G : i === iR ? R : i === iL ? '#8e44c9' : i === iD ? '#9aa0ac' : spare.pop()));
+    const meet = (a, d1, b, d2) => { const x = cross(d1, d2); return add(a, mul(d1, dot(cross(sub(b, a), d2), x) / dot(x, x))); };
+    const st = [], faces = [];
+    N.forEach((n, fi) => {
+      const top = Math.max(...P.map((p) => dot(p, n)));
+      let ring = P.filter((p) => dot(p, n) > top - 1e-6);
+      const o = mid(ring), u = unit(sub(ring[0], o)), v = cross(n, u);
+      ring = ring.sort((a, b) => Math.atan2(dot(sub(a, o), v), dot(sub(a, o), u)) - Math.atan2(dot(sub(b, o), v), dot(sub(b, o), u)));
+      faces.push(outward(ring));
+      const q = ring.map((p) => add(o, mul(sub(p, o), 0.44))), at = (arr, i) => arr[(i + 5) % 5];
+      const X = ring.map((p, i) => meet(at(q, i), sub(at(q, i), at(q, i - 1)), p, sub(at(ring, i + 1), p)));   // on the edge after corner i
+      const Yp = ring.map((p, i) => meet(at(q, i), sub(at(q, i), at(q, i + 1)), p, sub(at(ring, i - 1), p))); // on the edge before corner i
+      st.push(sticker(q, colour[fi]));
+      for (let i = 0; i < 5; i++) {
+        st.push(sticker([ring[i], X[i], q[i], Yp[i]], colour[fi]));
+        st.push(sticker([X[i], at(Yp, i + 1), at(q, i + 1), q[i]], colour[fi]));
+      }
+    });
+    const depth = st.map((s) => dot(mid(s.p), N[iU])).sort((a, b) => b - a), cut = (depth[25] + depth[26]) / 2; // a face layer is 26 stickers
+    for (const t of scramble.split(/\s+/).filter(Boolean)) {
+      let m = /^([RD])(\+\+|--)$/.exec(t);
+      if (m) { turn(st, N[m[1] === 'R' ? iL : iU], (m[2] === '++' ? 144 : -144) * DEG, (d) => d < cut); continue; } // everything except the left (or top) layer
+      m = /^U('?)$/.exec(t);
+      if (m) turn(st, N[iU], (m[1] ? 72 : -72) * DEG, (d) => d > cut);
+    }
+    return { st, faces, r: 1.9 };
+  }
+
+  function draw3D(ctx, size, model, flip) {
+    const yaw = -0.45 + (flip ? Math.PI : 0), pitch = flip ? -0.45 : 0.45;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), dist = 14, k0 = size * 0.46 / model.r * dist;
+    const view = (p) => { const x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy; return [x, p[1] * cp - z * sp, p[1] * sp + z * cp]; };
+    const lift = (model.lift || 0) * size;
+    const flat = (p) => { const k = k0 / (dist - p[2]); return [size / 2 + p[0] * k, size / 2 - p[1] * k + lift]; };
+    const paint = (pts, colour, shrink) => {
+      const q = pts.map(view), c = mid(q);
+      if (dot(cross(sub(q[1], q[0]), sub(q[2], q[0])), sub([0, 0, dist], c)) <= 0) return; // faces away from us
+      ctx.beginPath();
+      q.forEach((p, i) => { const xy = flat(add(c, mul(sub(p, c), shrink))); if (i) ctx.lineTo(xy[0], xy[1]); else ctx.moveTo(xy[0], xy[1]); });
+      ctx.closePath();
+      ctx.fillStyle = colour;
+      ctx.fill();
+    };
+    for (const f of model.faces) paint(f, '#14161a', 1);
+    for (const s of model.st) paint(s.p, s.c, 0.88);
+  }
+
+  // ----- Square-1: two layers of 12 slots (30° each); an edge fills one slot, a corner two. "/" turns the right half upside down.
+  function sq1Start() {
+    const side = { b: B, r: R, f: G, l: O }, top = [], bot = [];
+    for (const [arr, face] of [[top, W], [bot, Y]]) {
+      for (const [a, b] of ['br', 'rf', 'fl', 'lb'].map((x) => x.split(''))) {
+        const corner = { face, sides: [side[a], side[b]] };
+        arr.push(corner, corner, { face, sides: [side[b]] });
+      }
+    }
+    return { top, bot };
+  }
+  const sq1Open = (s) => s.top[11] !== s.top[0] && s.top[5] !== s.top[6] && s.bot[11] !== s.bot[0] && s.bot[5] !== s.bot[6];
+  function sq1Turn(s, x, y) { // both layers are stored as seen from above: the bottom turns the other way round in that view
+    const t = s.top.slice(), b = s.bot.slice();
+    for (let i = 0; i < 12; i++) { s.top[(i + x + 24) % 12] = t[i]; s.bot[(i - y + 24) % 12] = b[i]; }
+  }
+  function sq1Slash(s) { for (let i = 0; i < 6; i++) { const t = s.top[i]; s.top[i] = s.bot[5 - i]; s.bot[5 - i] = t; } }
+  function sq1Run(scramble) {
+    const s = sq1Start(), re = /\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)|\//g;
+    let m;
+    while ((m = re.exec(scramble))) { if (m[0] === '/') sq1Slash(s); else sq1Turn(s, parseInt(m[1], 10), parseInt(m[2], 10)); }
+    return s;
+  }
+  function sq1Scramble(rnd) {
+    const s = sq1Start(), out = [];
+    for (let n = 0; n < 12; n++) {
+      for (let tries = 0; tries < 400; tries++) {
+        const x = Math.floor(rnd() * 12) - 5, y = Math.floor(rnd() * 12) - 5;
+        if (!x && !y) continue;
+        sq1Turn(s, x, y);
+        if (sq1Open(s)) { out.push('(' + x + ',' + y + ')'); break; }
+        sq1Turn(s, -x, -y);
+      }
+      sq1Slash(s);
+      out.push('/');
+    }
+    return out.join(' ');
+  }
+  function drawSq1(ctx, size, scramble, flip) {
+    const s = sq1Run(scramble), arr = flip ? s.bot : s.top, cx = size / 2, cyy = size / 2, k = size * 0.31, re = 1 / Math.cos(15 * DEG), rc = Math.SQRT2;
+    const at = (deg, r) => [cx + (flip ? -1 : 1) * r * k * Math.sin(deg * DEG), cyy - r * k * Math.cos(deg * DEG)]; // the bottom is shown as seen from below
+    const poly = (pts, colour) => {
+      ctx.beginPath();
+      pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+      ctx.closePath();
+      ctx.fillStyle = colour;
+      ctx.fill();
+      ctx.strokeStyle = '#14161a';
+      ctx.lineWidth = Math.max(1, size / 80);
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+    };
+    for (let i = 0; i < 12; i++) {
+      const p = arr[i];
+      if (p === arr[(i + 11) % 12]) continue; // second half of a corner
+      const a = 15 + 30 * i, c = [cx, cyy];
+      if (p.sides.length === 1) {
+        poly([c, at(a, re), at(a + 30, re)], p.sides[0]);
+        poly([c, at(a, re * 0.72), at(a + 30, re * 0.72)], p.face);
+      } else {
+        poly([c, at(a, re), at(a + 30, rc)], p.sides[0]);
+        poly([c, at(a + 30, rc), at(a + 60, re)], p.sides[1]);
+        poly([c, at(a, re * 0.72), at(a + 30, rc * 0.72), at(a + 60, re * 0.72)], p.face);
+      }
+    }
+  }
+
+  // ----- Clock: nine dials on the front, nine on the back; the four corner dials are the same wheels seen from both sides
+  const PINS = { UR: ['UR'], DR: ['DR'], DL: ['DL'], UL: ['UL'], U: ['UL', 'UR'], R: ['UR', 'DR'], D: ['DL', 'DR'], L: ['UL', 'DL'], ALL: ['UL', 'UR', 'DL', 'DR'] };
+  const PINPOS = { UL: [0, 0], UR: [0, 1], DL: [1, 0], DR: [1, 1] }; // row, column of the pin's top-left dial
+  function clockRun(scramble) {
+    let front = new Array(9).fill(0), back = new Array(9).fill(0);
+    for (const t of scramble.split(/\s+/).filter(Boolean)) {
+      if (t === 'y2') { const x = front; front = back; back = x; continue; }
+      const m = /^(UR|DR|DL|UL|ALL|U|R|D|L)(\d)([+-])$/.exec(t);
+      if (!m) continue;
+      const n = parseInt(m[2], 10) * (m[3] === '+' ? 1 : -1), moved = new Set();
+      for (const pin of PINS[m[1]]) {
+        const [r, c] = PINPOS[pin];
+        for (const d of [r * 3 + c, r * 3 + c + 1, r * 3 + c + 3, r * 3 + c + 4]) moved.add(d);
+        const corner = r * 6 + (1 - c) * 2; // the same corner wheel on the other side (left and right swap)
+        back[corner] = (back[corner] - n + 24) % 12;
+      }
+      for (const d of moved) front[d] = (front[d] + n + 24) % 12;
+    }
+    return { front, back };
+  }
+  function clockScramble(rnd) {
+    const amount = () => { const n = Math.floor(rnd() * 12) - 5; return Math.abs(n) + (n < 0 ? '-' : '+'); };
+    const out = ['UR', 'DR', 'DL', 'UL', 'U', 'R', 'D', 'L', 'ALL'].map((p) => p + amount());
+    out.push('y2');
+    for (const p of ['U', 'R', 'D', 'L', 'ALL']) out.push(p + amount());
+    return out.join(' ');
+  }
+  function drawClock(ctx, size, scramble, flip) {
+    const s = clockRun(scramble), dials = flip ? s.back : s.front, c = size / 2, R0 = size * 0.47, step = size * 0.29, r = size * 0.115;
+    ctx.beginPath();
+    ctx.arc(c, c, R0, 0, 2 * Math.PI);
+    ctx.fillStyle = flip ? '#8fb4e8' : '#274b8f';
+    ctx.fill();
+    for (let i = 0; i < 9; i++) {
+      const x = c + (i % 3 - 1) * step, y = c + (Math.floor(i / 3) - 1) * step, a = dials[i] * 30 * DEG;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = flip ? '#274b8f' : '#dfe9fb';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.lineTo(x, y - r * 0.72);
+      ctx.strokeStyle = '#d92b2b';
+      ctx.lineWidth = Math.max(1, size / 70);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + Math.sin(a) * r * 0.86, y - Math.cos(a) * r * 0.86);
+      ctx.strokeStyle = flip ? '#ffffff' : '#14161a';
+      ctx.lineWidth = Math.max(1.5, size / 45);
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+    for (const dx of [-0.5, 0.5]) for (const dy of [-0.5, 0.5]) {
+      ctx.beginPath();
+      ctx.arc(c + dx * step, c + dy * step, size * 0.022, 0, 2 * Math.PI);
+      ctx.fillStyle = '#ffd500';
+      ctx.fill();
+    }
+  }
+
+  const MODEL = { Skewb: skewb, Pyraminx: pyraminx, Megaminx: megaminx };
+  window.Puzzles = {
+    has: (name) => !!MODEL[name] || name === 'Square-1' || name === 'Clock',
+    draw(ctx, size, name, scramble, flip) {
+      if (MODEL[name]) draw3D(ctx, size, MODEL[name](scramble), flip);
+      else if (name === 'Square-1') drawSq1(ctx, size, scramble, flip);
+      else if (name === 'Clock') drawClock(ctx, size, scramble, flip);
+    },
+    scramble: (name, rnd) => (name === 'Square-1' ? sq1Scramble(rnd) : name === 'Clock' ? clockScramble(rnd) : ''),
+    _test: { skewb, pyraminx, megaminx, sq1Run, sq1Start, sq1Open, clockRun, mid, dot },
+  };
+})();
