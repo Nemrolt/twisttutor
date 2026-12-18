@@ -723,5 +723,12 @@ window.TT_LANG = {
  "Cycle three edge pieces (3)": "Drei Kantenteile im Kreis tauschen (3)",
  "Centre pieces": "Mittelteile",
  "Cycle three centre pieces": "Drei Mittelteile im Kreis tauschen",
- "Nothing else moves.": "Sonst bewegt sich nichts."
+ "Nothing else moves.": "Sonst bewegt sich nichts.",
+ "The three edges go round clockwise.": "Die drei Kanten drehen sich im Uhrzeigersinn weiter.",
+ "The three edges go round the other way.": "Die drei Kanten drehen sich in die andere Richtung weiter.",
+ "Two edges are in place but flipped. Hold them both on the face towards you.": "Zwei Kanten sind am richtigen Platz, aber umgedreht. Halte beide auf der Seite, die zu dir zeigt.",
+ "Pyraminx · Step 5 · The two bars": "Pyraminx · Schritt 5 · Die zwei Balken",
+ "Two more pictures can be solved in one go. They are called bars, because one edge already forms a bar with its neighbour.": "Zwei weitere Bilder kannst du auf einmal lösen. Sie heißen Balken, weil eine Kante mit ihrer Nachbarin schon einen Balken bildet.",
+ "Turn the whole Pyraminx (yellow stays down) until your picture matches. With these two and the three cases from step 4 you know the complete set that speedsolvers call L3E.": "Drehe den ganzen Pyraminx (Gelb bleibt unten), bis dein Bild passt. Mit diesen zwei und den drei Fällen aus Schritt 4 kennst du alle Fälle, die Speedsolver L3E nennen.",
+ "That is all you need: first move the edges round, then flip. These three cases have names that every Pyraminx solver knows.": "Mehr brauchst du nicht: erst die Kanten weiterdrehen, dann umdrehen. Diese drei Fälle haben Namen, die jeder Pyraminx-Löser kennt."
 };

@@ -723,5 +723,12 @@ window.TT_LANG = {
  "Cycle three edge pieces (3)": "Cicla tres aristas (3)",
  "Centre pieces": "Centros",
  "Cycle three centre pieces": "Cicla tres centros",
- "Nothing else moves.": "Nada más se mueve."
+ "Nothing else moves.": "Nada más se mueve.",
+ "The three edges go round clockwise.": "Las tres aristas giran en el sentido de las agujas del reloj.",
+ "The three edges go round the other way.": "Las tres aristas giran en el otro sentido.",
+ "Two edges are in place but flipped. Hold them both on the face towards you.": "Dos aristas están en su sitio, pero al revés. Sujétalas las dos en la cara que mira hacia ti.",
+ "Pyraminx · Step 5 · The two bars": "Pyraminx · Paso 5 · Las dos barras",
+ "Two more pictures can be solved in one go. They are called bars, because one edge already forms a bar with its neighbour.": "Otros dos dibujos se pueden resolver de una sola vez. Se llaman barras, porque una arista ya forma una barra con su vecina.",
+ "Turn the whole Pyraminx (yellow stays down) until your picture matches. With these two and the three cases from step 4 you know the complete set that speedsolvers call L3E.": "Gira todo el Pyraminx (el amarillo se queda abajo) hasta que tu dibujo coincida. Con estos dos y los tres casos del paso 4 ya conoces el conjunto completo que los speedsolvers llaman L3E.",
+ "That is all you need: first move the edges round, then flip. These three cases have names that every Pyraminx solver knows.": "Eso es todo lo que necesitas: primero mueve las aristas en círculo y luego dales la vuelta. Estos tres casos tienen nombres que todo solucionador de Pyraminx conoce."
 };

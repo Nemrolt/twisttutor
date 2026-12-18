@@ -723,5 +723,12 @@ window.TT_LANG = {
  "Cycle three edge pieces (3)": "Xoay vòng ba cạnh (3)",
  "Centre pieces": "Mảnh tâm",
  "Cycle three centre pieces": "Xoay vòng ba mảnh tâm",
- "Nothing else moves.": "Không gì khác di chuyển."
+ "Nothing else moves.": "Không gì khác di chuyển.",
+ "The three edges go round clockwise.": "Ba cạnh xoay vòng theo chiều kim đồng hồ.",
+ "The three edges go round the other way.": "Ba cạnh xoay vòng theo chiều ngược lại.",
+ "Two edges are in place but flipped. Hold them both on the face towards you.": "Hai cạnh đã đúng chỗ nhưng bị lật ngược. Hãy cầm cả hai ở mặt hướng về phía bạn.",
+ "Pyraminx · Step 5 · The two bars": "Pyraminx · Bước 5 · Hai thanh",
+ "Two more pictures can be solved in one go. They are called bars, because one edge already forms a bar with its neighbour.": "Hai hình nữa có thể giải chỉ trong một lần. Chúng được gọi là thanh, vì một cạnh đã tạo thành một thanh với cạnh bên cạnh.",
+ "Turn the whole Pyraminx (yellow stays down) until your picture matches. With these two and the three cases from step 4 you know the complete set that speedsolvers call L3E.": "Xoay cả Pyraminx (màu vàng vẫn ở dưới) cho đến khi hình giống với hình của bạn. Với hai trường hợp này và ba trường hợp ở bước 4, bạn đã biết trọn bộ mà các speedsolver gọi là L3E.",
+ "That is all you need: first move the edges round, then flip. These three cases have names that every Pyraminx solver knows.": "Bạn chỉ cần thế thôi: trước tiên xoay các cạnh vòng quanh, rồi lật chúng. Ba trường hợp này có tên mà người giải Pyraminx nào cũng biết."
 };

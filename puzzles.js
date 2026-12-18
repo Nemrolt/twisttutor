@@ -54,7 +54,7 @@
       }
     }
     const read = (t) => {
-      const m = /^([ULRBulrb])('?)$/.exec(t);
+      const m = /^([ULRBulrb])(['2]?)$/.exec(t); // a double turn is the same as a turn the other way
       if (!m) return null;
       const cut = m[1] !== m[1].toUpperCase() ? 5 / 9 : 1 / 9; // small letter = only the tip
       return { text: t, axis: V[m[1].toUpperCase()], ang: (m[2] ? 120 : -120) * DEG, sel: (d) => d > cut, q: 1 };

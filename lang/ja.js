@@ -723,5 +723,12 @@ window.TT_LANG = {
  "Cycle three edge pieces (3)": "エッジ3つを回す (3)",
  "Centre pieces": "センターピース",
  "Cycle three centre pieces": "センター3つを回す",
- "Nothing else moves.": "ほかは動かない。"
+ "Nothing else moves.": "ほかは動かない。",
+ "The three edges go round clockwise.": "3つのエッジが時計まわりにまわります。",
+ "The three edges go round the other way.": "3つのエッジが反対むきにまわります。",
+ "Two edges are in place but flipped. Hold them both on the face towards you.": "2つのエッジは場所は合っていますが、ひっくり返っています。2つとも自分のほうをむいた面でもちましょう。",
+ "Pyraminx · Step 5 · The two bars": "ピラミンクス · ステップ5 · 2つのバー",
+ "Two more pictures can be solved in one go. They are called bars, because one edge already forms a bar with its neighbour.": "さらに2つの絵は、いっぺんに解けます。1つのエッジがとなりのエッジとすでにバーになっているので、バーとよびます。",
+ "Turn the whole Pyraminx (yellow stays down) until your picture matches. With these two and the three cases from step 4 you know the complete set that speedsolvers call L3E.": "ピラミンクス全体をまわして（黄色は下のまま）、絵を合わせましょう。この2つと、ステップ4の3つのパターンで、スピードソルバーが L3E とよぶ全部のパターンがわかります。",
+ "That is all you need: first move the edges round, then flip. These three cases have names that every Pyraminx solver knows.": "必要なのはこれだけです。まずエッジをまわして、つぎにひっくり返します。この3つのパターンの名前は、ピラミンクスを解く人ならみんな知っています。"
 };

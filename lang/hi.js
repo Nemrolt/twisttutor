@@ -723,5 +723,12 @@ window.TT_LANG = {
  "Cycle three edge pieces (3)": "तीन एज टुकड़े घुमाएँ (3)",
  "Centre pieces": "सेंटर टुकड़े",
  "Cycle three centre pieces": "तीन सेंटर टुकड़े घुमाएँ",
- "Nothing else moves.": "और कुछ नहीं हिलता।"
+ "Nothing else moves.": "और कुछ नहीं हिलता।",
+ "The three edges go round clockwise.": "तीनों एज घड़ी की सुई की दिशा में घूमते हैं।",
+ "The three edges go round the other way.": "तीनों एज उल्टी दिशा में घूमते हैं।",
+ "Two edges are in place but flipped. Hold them both on the face towards you.": "दो एज अपनी जगह पर हैं, लेकिन पलटे हुए हैं। दोनों को अपनी तरफ़ वाले फ़ेस पर पकड़ो।",
+ "Pyraminx · Step 5 · The two bars": "Pyraminx · स्टेप 5 · दो बार",
+ "Two more pictures can be solved in one go. They are called bars, because one edge already forms a bar with its neighbour.": "दो और पैटर्न एक ही बार में हल हो सकते हैं। इन्हें बार कहते हैं, क्योंकि एक एज अपने पड़ोसी के साथ पहले से एक बार बना रहा होता है।",
+ "Turn the whole Pyraminx (yellow stays down) until your picture matches. With these two and the three cases from step 4 you know the complete set that speedsolvers call L3E.": "पूरे Pyraminx को घुमाओ (पीला नीचे ही रहे) जब तक तुम्हारा पैटर्न मेल न खा जाए। इन दो और स्टेप 4 के तीन केस को मिलाकर तुम वह पूरा सेट जान गए, जिसे स्पीडसॉल्वर L3E कहते हैं।",
+ "That is all you need: first move the edges round, then flip. These three cases have names that every Pyraminx solver knows.": "बस इतना ही चाहिए: पहले एज को घुमाओ, फिर पलटो। इन तीन केस के नाम हर Pyraminx सॉल्वर जानता है।"
 };

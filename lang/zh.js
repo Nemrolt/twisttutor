@@ -723,5 +723,12 @@ window.TT_LANG = {
  "Cycle three edge pieces (3)": "循环三个棱块 (3)",
  "Centre pieces": "中心块",
  "Cycle three centre pieces": "循环三个中心块",
- "Nothing else moves.": "其他都不动。"
+ "Nothing else moves.": "其他都不动。",
+ "The three edges go round clockwise.": "三个棱块按顺时针方向转一圈。",
+ "The three edges go round the other way.": "三个棱块按相反方向转一圈。",
+ "Two edges are in place but flipped. Hold them both on the face towards you.": "有两个棱块位置对了，但是翻过来了。把它们都放在朝向你的那一面。",
+ "Pyraminx · Step 5 · The two bars": "金字塔魔方 · 第 5 步 · 两种横条",
+ "Two more pictures can be solved in one go. They are called bars, because one edge already forms a bar with its neighbour.": "还有两种图案可以一次解决。它们叫横条，因为有一个棱块已经和旁边的棱块连成了一条。",
+ "Turn the whole Pyraminx (yellow stays down) until your picture matches. With these two and the three cases from step 4 you know the complete set that speedsolvers call L3E.": "转动整个金字塔魔方（黄色保持在下面），直到和你的图案一样。有了这两种，再加上第 4 步的三种情况，你就学会了速拧高手所说的 L3E 全套情况。",
+ "That is all you need: first move the edges round, then flip. These three cases have names that every Pyraminx solver knows.": "你只需要这些：先把棱块转一圈，再翻转。这三种情况的名字，每个金字塔魔方玩家都知道。"
 };
