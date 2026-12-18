@@ -17,7 +17,9 @@
     --text: #e9ecf8; --dim: #98a0c0; --accent: #7c6cff; --accent2: #35d0a5;
   }
   * { box-sizing: border-box; touch-action: manipulation; } /* manipulation = no double-tap zoom */
-  #grip { display: none; }
+  #grip, #credit2, .nav .short { display: none; }
+  #credit2 { color: var(--dim); font-size: 12px; text-align: center; padding: 18px 0 4px; }
+  #credit2 a { color: inherit; }
   .card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   .card.lifting { z-index: 5; opacity: .9; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); border-color: var(--accent2); }
   html, body { height: 100%; margin: 0; }
@@ -108,14 +110,35 @@
   #status { margin-left: auto; color: var(--dim); font-size: 13px; }
   body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   @media (max-width: 800px) {
-    header { gap: 8px; padding: 6px 8px; flex-wrap: wrap; }
-    .nav > button { padding: 7px 9px; }
+    header { gap: 0; padding: 5px 6px; }
+    h1, #credit, .nav .full, .nav > button b { display: none; }
+    .nav .short { display: inline; }
+    #credit2 { display: block; }
+    #sets { flex-wrap: nowrap; width: 100%; justify-content: space-between; }
+    .nav > button { padding: 9px 9px; font-size: 14px; white-space: nowrap; }
+    .nav:nth-last-child(-n+2) .menu { left: auto; right: 0; }
+    .menu button { padding: 11px 12px; }
     #stage { padding: 8px 10px; gap: 6px; }
     #title { font-size: 18px; } #title.big { font-size: 54px; }
     #hint { display: none; }
     #algs { max-height: 76px; }
     .mv { min-width: 32px; padding: 4px 6px; font-size: 14px; }
-    #status { margin-left: 0; }
+    body { overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+    header, #stage { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    input, select, #search { font-size: 16px; } /* smaller text makes iOS zoom in when a field is tapped */
+    /* controls: four equal buttons, then speed + progress, then the two switches */
+    #controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    #controls .btn { padding: 12px 2px; min-width: 0; white-space: nowrap; }
+    #controls label { grid-column: span 2; order: 2; }
+    #controls label:first-of-type { grid-column: span 3; order: 0; }
+    #controls label:first-of-type input { flex: 1; min-width: 0; }
+    #status { order: 1; margin-left: 0; text-align: right; font-size: 12px; }
+    /* cross solver: the four edge buttons come first, two per row, so they show in the closed panel */
+    .solver { display: flex; flex-direction: column; }
+    .solver .edges { order: -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .solver .edges .edge { margin: 0; padding: 10px 8px; }
+    .edge small { font-size: 0; }
+    .edge small.ok::before { content: '✔'; font-size: 15px; }
     main { display: block; }
     #stage { height: 100%; padding-bottom: 158px; } /* room for the collapsed panel */
     #list { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; width: auto; height: var(--sheet, 150px);
@@ -139,6 +162,7 @@
     <div id="grip" title="Drag up or down"><span></span></div>
     <input id="search" placeholder="Search cases…" autocomplete="off">
     <div id="cases"></div>
+    <small id="credit2">Algorithm lists from <a href="https://cubingapp.com/algorithms/F2L" target="_blank" rel="noopener">cubingapp.com</a></small>
   </aside>
   <section id="stage">
     <div>

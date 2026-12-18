@@ -185,7 +185,8 @@
   }
   function showTimer() {
     $('title').textContent = 'Timer';
-    $('group').textContent = T.puzzle + ' · press Space or tap the time to start, again to stop';
+    $('group').textContent = T.puzzle + (TOUCH ? ' · tap the time to start, tap again to stop'
+      : ' · press Space or tap the time to start, again to stop');
     if (!T.running) drillRow(T.scramble || '—', T.scramble ? 'scramble' : 'scramble your puzzle by hand');
     buildList();
   }
@@ -345,7 +346,8 @@
     const wrap = document.createElement('div');
     wrap.className = 'solver';
     const p = document.createElement('p');
-    p.textContent = 'A move appears in big letters. Picture what it does, then the cube shows the answer and the next move comes up. Space pauses, → skips.';
+    p.textContent = 'A move appears in big letters. Picture what it does, then the cube shows the answer and the next move comes up. ' +
+      (TOUCH ? 'Use Pause and Next to control it.' : 'Space pauses, → skips.');
     wrap.appendChild(p);
     for (const [key, label] of DRILL_GROUPS) {
       const l = document.createElement('label'), c = document.createElement('input');
@@ -385,6 +387,9 @@
       ' centre facing you. Pick an edge below, then click the spot on the big cube where that edge\'s ' + name('D') +
       ' sticker is. Drag the cube to reach the back and the bottom.';
     wrap.appendChild(p);
+    const edges = document.createElement('div');
+    edges.className = 'edges';
+    wrap.appendChild(edges);
     SIDE.forEach((f, i) => {
       const b = document.createElement('button');
       b.className = 'btn edge' + (P.solution === null && P.active === i ? ' on' : '');
@@ -392,9 +397,9 @@
       a.style.background = col.D; c.style.background = col[f];
       st.textContent = P.placements[i] ? '✔ marked' : 'not marked';
       st.className = P.placements[i] ? 'ok' : '';
-      b.append(a, c, name('D') + '–' + name(f) + ' edge', st);
+      b.append(a, c, name('D') + '–' + name(f), st);
       b.onclick = () => { P.active = i; P.solution = null; refreshSolver(); };
-      wrap.appendChild(b);
+      edges.appendChild(b);
     });
     const clear = document.createElement('button');
     clear.className = 'btn';
@@ -586,13 +591,21 @@
     };
   }
 
+  // full label for wide screens, short one for phones (CSS shows one of the two)
+  function setNavLabel(n) {
+    n.button.textContent = '';
+    const full = document.createElement('span'), short = document.createElement('span');
+    full.className = 'full'; full.textContent = n.label;
+    short.className = 'short'; short.textContent = n.short || n.label;
+    n.button.append(full, short);
+  }
   // highlight the current place in the top menu
   function showNav(set) {
     for (const n of NAV) {
       const active = n.set === set || (!!n.items && n.items.includes(set));
       n.button.classList.toggle('on', active);
       if (!n.items) continue;
-      n.button.textContent = n.label;
+      setNavLabel(n);
       if (active) { const b = document.createElement('b'); b.textContent = ' · ' + itemLabel(set); n.button.appendChild(b); }
       const arrow = document.createElement('i');
       arrow.textContent = '▼';
@@ -668,7 +681,8 @@
     T.on = set === TIMER;
     stopTimer();
     document.body.classList.toggle('timer', T.on);
-    $('fav').style.visibility = $('search').style.visibility = P.on || D.on || T.on ? 'hidden' : '';
+    $('fav').style.visibility = P.on || D.on || T.on ? 'hidden' : '';
+    $('search').style.display = P.on || D.on || T.on ? 'none' : '';
     if (T.on) { startTimerTab(); return; }
     if (D.on) { startDrill(); return; }
     if (P.on) { refreshSolver(); return; }
@@ -683,11 +697,11 @@
 
   // ---------- wiring ----------
   const NAV = [
-    { label: 'Move practice', set: DRILL },
+    { label: 'Move practice', short: 'Moves', set: DRILL },
     { label: 'Cross', items: [SETS[0], SOLVER] },
     { label: 'Algorithms', items: SETS.slice(1) },
     { label: 'Timer', set: TIMER },
-    { label: '★ Favorites', set: FAV },
+    { label: '★ Favorites', short: '★ Favs', set: FAV },
   ];
   const itemLabel = (set) => (set === SETS[0] ? 'Basic cases' : set === SOLVER ? 'Solver' : set.n);
   const closeMenus = () => NAV.forEach((n) => n.wrap.classList.remove('open'));
@@ -697,7 +711,7 @@
     n.button = document.createElement('button');
     n.wrap.appendChild(n.button);
     if (n.set) {
-      n.button.textContent = n.label;
+      setNavLabel(n);
       n.button.onclick = () => { closeMenus(); selectSet(n.set); };
     } else {
       const menu = document.createElement('div');
