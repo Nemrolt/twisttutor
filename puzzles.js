@@ -254,7 +254,65 @@
       }
       return { moves: out, tips: tipMoves };
     }
-    return (SOLVERS[name] = { size: n, colours, per, solve });
+    // ----- Stickers that can only be one colour. Nothing is assumed about how the puzzle is held or which colours sit next to each other:
+    // every way of giving the colours to the sides is tried, and a sticker is filled in only if all the ways that still fit agree on it.
+    let parts = null, ways = null;
+    function setup() {
+      const sig = home.map((_, i) => moves.concat(tips.flatMap((t) => t.opts.map(([t2, p]) => ({ t: t2, p })))).map((m) => (m.p[i] !== i ? 1 : 0)).join(''));
+      const groups = new Map();
+      sig.forEach((s, i) => { if (!groups.has(s)) groups.set(s, []); groups.get(s).push(i); }); // stickers that always move together are one piece
+      parts = [...groups.values()].map((g) => {
+        if (g.length === 3) { // clockwise as seen from outside
+          const o = add(add(home[g[0]], home[g[1]]), home[g[2]]);
+          if (dot(cross(sub(home[g[1]], home[g[0]]), sub(home[g[2]], home[g[0]])), o) > 0) g = [g[0], g[2], g[1]];
+        }
+        return { at: g, sides: g.map((i) => colours.indexOf(face[i])), fixed: name === 'Pyraminx' && g.length === 3 }; // Pyraminx corners and tips never leave their place
+      });
+      ways = [];
+      const rec = (a) => { if (a.length === colours.length) { ways.push(a.slice()); return; } for (let c = 0; c < colours.length; c++) if (!a.includes(c)) { a.push(c); rec(a); a.pop(); } };
+      rec([]);
+    }
+    function deduce(paint, manual) {
+      if (!parts) setup();
+      const st = paint.map((v, i) => (manual[i] ? colours.indexOf(v) : -1)), nc = colours.length;
+      for (let again = true; again;) {
+        again = false;
+        const left = colours.map((_, c) => per - st.filter((v) => v === c).length);
+        const can = new Array(n).fill(0); // per sticker: the colours it could still have, as bits
+        let any = false;
+        for (const way of ways) {
+          const fit = [], used = new Set();
+          let ok = true;
+          for (let l = 0; l < parts.length && ok; l++) {
+            const P = parts[l], len = P.at.length, list = [];
+            let full = true; for (const s of P.at) if (st[s] < 0) full = false;
+            for (let q = 0; q < parts.length; q++) {
+              const Q = parts[q];
+              if (Q.at.length !== len || Q.fixed !== P.fixed || (P.fixed && q !== l)) continue;
+              for (let a = 0; a < len; a++) {
+                let good = true, bits = [];
+                for (let k = 0; k < len && good; k++) { const col = way[Q.sides[(k - a + len) % len]]; if (st[P.at[k]] >= 0 ? st[P.at[k]] !== col : left[col] <= 0) good = false; bits.push(col); }
+                if (good) list.push({ q, bits });
+              }
+            }
+            if (!list.length) ok = false;
+            if (full && len > 1 && list.length && list.every((x) => x.q === list[0].q)) { if (used.has(list[0].q)) ok = false; used.add(list[0].q); }
+            fit.push({ list, full });
+          }
+          if (!ok) continue;
+          const mine = fit.map((f, l) => (f.full || parts[l].at.length === 1 ? f.list : f.list.filter((x) => !used.has(x.q))));
+          if (mine.some((x) => !x.length)) continue;
+          any = true;
+          mine.forEach((list, l) => { for (const x of list) x.bits.forEach((col, k) => { can[parts[l].at[k]] |= 1 << col; }); });
+        }
+        if (!any) break; // what was entered fits no puzzle: fill nothing
+        for (let i = 0; i < n; i++) if (st[i] < 0 && can[i] && !(can[i] & (can[i] - 1))) { st[i] = 31 - Math.clz32(can[i]); again = true; }
+      }
+      const open = colours.map((_, c) => c).filter((c) => st.filter((v) => v === c).length < per);
+      if (open.length === 1) for (let i = 0; i < n; i++) if (st[i] < 0) st[i] = open[0];
+      return st.map((v) => (v < 0 ? null : colours[v]));
+    }
+    return (SOLVERS[name] = { size: n, colours, per, solve, deduce });
   }
 
   // ----- Square-1: two layers of 12 slots (30° each); an edge fills one slot, a corner two. "/" turns the right half upside down.

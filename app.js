@@ -812,14 +812,7 @@
     return (DEDUCE[n] = out);
   }
   function autoFill() {
-    if (X.puz === 'Megaminx') { X.pst = window.MegaSolver.deduce(X.pst, X.pman); return; } // pieces are worked out as on the cubes, once the centres are coloured
-    if (X.puz) { // other puzzles: only the simple rule — one colour left, so it goes everywhere that is still grey
-      const z = Z.solver(X.puz);
-      X.pst = X.pst.map((v, i) => (X.pman[i] ? v : null));
-      const open = z.colours.filter((c) => X.pst.filter((v) => v === c).length < z.per);
-      if (open.length === 1 && X.pst.filter((v) => !v).length === z.per - X.pst.filter((v) => v === open[0]).length) X.pst = X.pst.map((v) => v || open[0]);
-      return;
-    }
+    if (X.puz) { X.pst = Z.solver(X.puz).deduce(X.pst, X.pman); return; } // each puzzle works out its own pieces
     const n = X.size, full = n * n, slots = slotsFor(n);
     X.st = X.st.map((v, i) => (X.man[i] ? v : null));
     for (let again = true; again;) {
@@ -1073,6 +1066,7 @@
       el('p', '', 'Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.');
       if (X.puz === 'Megaminx') { el('p', '', 'Start with the twelve centres. After that, stickers that can only be one colour fill themselves in.'); el('p', '', 'The face on top is solved last, as in the Megaminx course.'); }
       else if (X.puz === 'Pyraminx') el('p', '', 'The small tips count too: colour all three sides of each tip.');
+      if (X.puz !== 'Megaminx') el('p', '', 'Stickers that can only be one colour fill themselves in.');
       else el('p', '', 'The solution uses the official letters, the same ones as the scrambles in the timer.');
       box.appendChild(wrap);
       return;
