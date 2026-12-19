@@ -55,6 +55,7 @@
     [/^These edges change places: ([A-Z, ]+)\.$/, 'These edges change places: {1}.'],
     [/^(\d+) solves$/, '{1} solves'],
     [/^(\d+) cases$/, '{1} cases'],
+    [/^(\d+) algorithms$/, '{1} algorithms'],
     [/^(\d+) steps$/, '{1} steps'],
     [/^Each bar is (.+) s wide$/, 'Each bar is {1} s wide'],
     [/^★ New best!\s+(.*)$/, '★ New best!   {1}'],
@@ -166,11 +167,12 @@
       done.set(n, next);
       n.nodeValue = next;
     } else if (n.nodeType === 1) {
-      if (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.classList.contains('mv') || n.classList.contains('notr')) return;
+      if (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.classList.contains('notr')) return;
       for (const a of ['title', 'placeholder', 'aria-label']) {
         const v = n.getAttribute(a);
         if (v && n['_tt' + a] !== v) { const out = find(v); if (out !== null && out !== v) { n['_tt' + a] = out; n.setAttribute(a, out); } }
       }
+      if (n.classList.contains('mv')) return; // move chips: the tooltip is translated, the move letters are not
       if (n.tagName !== 'CANVAS') for (const c of n.childNodes) node(c);
     }
   }

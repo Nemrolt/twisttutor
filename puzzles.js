@@ -1,4 +1,4 @@
-// Pictures (and two scramble makers) for the puzzles that are not cubes: Skewb, Pyraminx, Megaminx, Square-1 and Clock.
+// Pictures (and two scramble makers) for the puzzles that are not cubes: Skewb, Pyraminx, Megaminx and Clock.
 // Skewb, Pyraminx and Megaminx are kept as coloured stickers in 3D; a move turns every sticker on one side of a cut.
 (function () {
   'use strict';
@@ -331,73 +331,6 @@
     return (SOLVERS[name] = { size: n, colours, per, solve, deduce, possible });
   }
 
-  // ----- Square-1: two layers of 12 slots (30° each); an edge fills one slot, a corner two. "/" turns the right half upside down.
-  function sq1Start() {
-    const side = { b: B, r: R, f: G, l: O }, top = [], bot = [];
-    for (const [arr, face] of [[top, W], [bot, Y]]) {
-      for (const [a, b] of ['br', 'rf', 'fl', 'lb'].map((x) => x.split(''))) {
-        const corner = { face, sides: [side[a], side[b]] };
-        arr.push(corner, corner, { face, sides: [side[b]] });
-      }
-    }
-    return { top, bot };
-  }
-  const sq1Open = (s) => s.top[11] !== s.top[0] && s.top[5] !== s.top[6] && s.bot[11] !== s.bot[0] && s.bot[5] !== s.bot[6];
-  function sq1Turn(s, x, y) { // both layers are stored as seen from above: the bottom turns the other way round in that view
-    const t = s.top.slice(), b = s.bot.slice();
-    for (let i = 0; i < 12; i++) { s.top[(i + x + 24) % 12] = t[i]; s.bot[(i - y + 24) % 12] = b[i]; }
-  }
-  function sq1Slash(s) { for (let i = 0; i < 6; i++) { const t = s.top[i]; s.top[i] = s.bot[5 - i]; s.bot[5 - i] = t; } }
-  function sq1Run(scramble) {
-    const s = sq1Start(), re = /\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)|\//g;
-    let m;
-    while ((m = re.exec(scramble))) { if (m[0] === '/') sq1Slash(s); else sq1Turn(s, parseInt(m[1], 10), parseInt(m[2], 10)); }
-    return s;
-  }
-  function sq1Scramble(rnd) {
-    const s = sq1Start(), out = [];
-    for (let n = 0; n < 12; n++) {
-      for (let tries = 0; tries < 400; tries++) {
-        const x = Math.floor(rnd() * 12) - 5, y = Math.floor(rnd() * 12) - 5;
-        if (!x && !y) continue;
-        sq1Turn(s, x, y);
-        if (sq1Open(s)) { out.push('(' + x + ',' + y + ')'); break; }
-        sq1Turn(s, -x, -y);
-      }
-      sq1Slash(s);
-      out.push('/');
-    }
-    return out.join(' ');
-  }
-  function drawSq1(ctx, size, scramble, flip) {
-    const s = sq1Run(scramble), arr = flip ? s.bot : s.top, cx = size / 2, cyy = size / 2, k = size * 0.31, re = 1 / Math.cos(15 * DEG), rc = Math.SQRT2;
-    const at = (deg, r) => [cx + (flip ? -1 : 1) * r * k * Math.sin(deg * DEG), cyy - r * k * Math.cos(deg * DEG)]; // the bottom is shown as seen from below
-    const poly = (pts, colour) => {
-      ctx.beginPath();
-      pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
-      ctx.closePath();
-      ctx.fillStyle = colour;
-      ctx.fill();
-      ctx.strokeStyle = '#14161a';
-      ctx.lineWidth = Math.max(1, size / 80);
-      ctx.lineJoin = 'round';
-      ctx.stroke();
-    };
-    for (let i = 0; i < 12; i++) {
-      const p = arr[i];
-      if (p === arr[(i + 11) % 12]) continue; // second half of a corner
-      const a = 15 + 30 * i, c = [cx, cyy];
-      if (p.sides.length === 1) {
-        poly([c, at(a, re), at(a + 30, re)], p.sides[0]);
-        poly([c, at(a, re * 0.72), at(a + 30, re * 0.72)], p.face);
-      } else {
-        poly([c, at(a, re), at(a + 30, rc)], p.sides[0]);
-        poly([c, at(a + 30, rc), at(a + 60, re)], p.sides[1]);
-        poly([c, at(a, re * 0.72), at(a + 30, rc * 0.72), at(a + 60, re * 0.72)], p.face);
-      }
-    }
-  }
-
   // ----- Clock: nine dials on the front, nine on the back; the four corner dials are the same wheels seen from both sides
   const PINS = { UR: ['UR'], DR: ['DR'], DL: ['DL'], UL: ['UL'], U: ['UL', 'UR'], R: ['UR', 'DR'], D: ['DL', 'DR'], L: ['UL', 'DL'], ALL: ['UL', 'UR', 'DL', 'DR'] };
   const PINPOS = { UL: [0, 0], UR: [0, 1], DL: [1, 0], DR: [1, 1] }; // row, column of the pin's top-left dial
@@ -461,16 +394,15 @@
 
   const MODEL = { Skewb: skewb, 'Skewb-S': () => skewb(true), Pyraminx: pyraminx, Megaminx: megaminx, 'Megaminx-S': () => megaminx(true) };
   window.Puzzles = {
-    has: (name) => !!MODEL[name] || name === 'Square-1' || name === 'Clock',
+    has: (name) => !!MODEL[name] || name === 'Clock',
     parse, start, applyMove, invert, solved, solver,
     applyMoves: (model, moves) => moves.forEach((mv) => applyMove(model, mv)),
     render: (ctx, w, h, model, o) => draw3D(ctx, Math.min(w, h) * ((o && o.zoom) || 1), model, false, Object.assign({ w, h }, o)),
     draw(ctx, size, name, scramble, flip) {
       if (MODEL[name]) { const model = MODEL[name](); parse(name, scramble, true).forEach((mv) => applyMove(model, mv)); draw3D(ctx, size, model, flip); }
-      else if (name === 'Square-1') drawSq1(ctx, size, scramble, flip);
       else if (name === 'Clock') drawClock(ctx, size, scramble, flip);
     },
-    scramble: (name, rnd) => (name === 'Square-1' ? sq1Scramble(rnd) : name === 'Clock' ? clockScramble(rnd) : ''),
-    _test: { MODEL, sq1Run, sq1Start, sq1Open, clockRun, mid, dot },
+    scramble: (name, rnd) => (name === 'Clock' ? clockScramble(rnd) : ''),
+    _test: { MODEL, clockRun, mid, dot },
   };
 })();

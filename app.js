@@ -30,6 +30,8 @@
       if (t.g.every((g) => num(g) !== null)) t.g.sort((a, b) => num(a) - num(b));
     }
   }
+  // set names that carry a person's name are shown under a neutral name (the ids stay as they are, so links and progress keep working)
+  for (const s of SETS) if (/^Sarah's (Advanced|Intermediate)\b/.test(s.n || '')) s.n = s.n.replace(/^Sarah's (Advanced|Intermediate)\b/, '$1 method');
   const BEGIN = window.LEARN_SET; // beginner course: steps with explanations and playable examples
   const VIDEOS = window.VIDEOS || {};
   let learned = new Set();
@@ -61,6 +63,7 @@
   const stepKey = (set, g) => (set === BEGIN ? g.n : set.id + '|' + g.n);
   const favKey = (k) => ORIGIN.get(k).set.id + '|' + k.n;
   const TOUCH = window.matchMedia('(pointer: coarse)').matches;
+  const tapWord = (text) => (TOUCH ? text : text.replace(/\btap\b/g, 'click').replace(/\bTap\b/g, 'Click')); // say click where there is a mouse
   let favs = new Set();
   try { favs = new Set(JSON.parse(localStorage.getItem('tt-favs')) || []); } catch (e) { /* ignore */ }
   const FAV = { id: 'FAV', n: '★ Favorites', g: [], all: [] };
@@ -466,7 +469,7 @@
   function newScramble() {
     T.daily = '';
     T.duel = null;
-    const p = T.puzzle, n = { '2x2': [2, 9], '3x3': [3, 20], '3x3 one-handed': [3, 20], '4x4': [4, 40], '5x5': [5, 60], '6x6': [6, 80], '7x7': [7, 100] }[p];
+    const p = T.puzzle, n = { '2x2': [2, 9], '3x3': [3, 20], '4x4': [4, 40] }[p];
     if (n) T.scramble = cubeScramble(n[0], n[1]);
     else if (p === 'Skewb') T.scramble = simpleScramble('RLUB', 9).join(' ');
     else if (p === 'Pyraminx') {
@@ -482,7 +485,7 @@
     const text = $('scrtext'), cv = $('scrprev');
     text.textContent = T.scramble || 'Scramble this puzzle by hand.';
     text.className = T.scramble.length > 150 ? 'long' : '';
-    const n = T.scramble ? parseInt(T.puzzle, 10) || 0 : 0; // every cube from 2x2 to 7x7 gets a picture of the scrambled state
+    const n = T.scramble ? parseInt(T.puzzle, 10) || 0 : 0; // every cube (2x2, 3x3, 4x4) gets a picture of the scrambled state
     const other = !n && T.scramble && window.Puzzles && window.Puzzles.has(T.puzzle);
     cv.style.display = n || other ? '' : 'none';
     if (!n && !other) return;
@@ -536,12 +539,12 @@
         const b = document.createElement('button');
         b.className = 'btn pen' + (on ? ' on' : '');
         b.textContent = label;
-        b.onclick = () => { fn(); T.pb = false; saveTimes(); paintTimer(); buildList(); };
+        b.onclick = () => { if (fn() === false) return; T.pb = false; saveTimes(); paintTimer(); buildList(); };
         btns.appendChild(b);
       };
       add('+2', last.p === 2, () => { last.p = last.p === 2 ? 0 : 2; });
       add('DNF', last.p === 'dnf', () => { last.p = last.p === 'dnf' ? 0 : 'dnf'; });
-      add('Delete', false, () => { r.solves.shift(); T.shown = false; });
+      add('Delete', false, () => { if (!window.confirm(tr('Delete this time?'))) return false; r.solves.shift(); T.shown = false; });
     }
   }
   function timerPress() {
@@ -597,6 +600,12 @@
     paintTimer();
     buildList();
   }
+  // leaving the Timer while the clock runs would lose the solve: ask first (true = fine to leave)
+  function leaveTimerOk() {
+    if (!T.on || T.state !== 'run') return true;
+    if (window.confirm(tr('Your solve is still running. Leave anyway? This time will not be saved.'))) return true;
+    return false;
+  }
   // back to idle without recording anything
   function stopTimer() {
     clearInterval(T.tick);
@@ -643,7 +652,7 @@
     cv.width = w * dpr; cv.height = h * dpr;
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const cDim = cssVar('--dim', '#a3abc9'), cA = cssVar('--accent', '#8b7dff'), cB = cssVar('--accent2', '#35d0a5'), cLine = cssVar('--line', '#2e3552'), cTxt = cssVar('--text', '#e9ecf8'), cGold = cssVar('--gold', '#ffc83d');
+    const cDim = cssVar('--dim', '#a3abc9'), cA = cssVar('--accent', '#9c91ff'), cB = cssVar('--accent2', '#35d0a5'), cLine = cssVar('--line', '#2e3552'), cTxt = cssVar('--text', '#e9ecf8'), cGold = cssVar('--gold', '#ffc83d');
     const n = list.length, single = list.map((s) => eff(s));
     const ao = (k) => list.map((_, i) => (i + 1 >= k ? avgOf(list.slice(i + 1 - k, i + 1)) : Infinity));
     const a5 = ao(5), a12 = ao(12), fin = (arr) => arr.filter((t) => t !== Infinity);
@@ -756,7 +765,7 @@
     sel3.onchange = () => { T.steps = +sel3.value; saveTimes(); buildList(); };
     l3.append('Step times', sel3);
     const stepNote = document.createElement('small');
-    stepNote.textContent = T.steps > 1 ? 'While the clock runs, tap (or press Space) at the end of each step. The last tap stops the clock.' : '';
+    stepNote.textContent = T.steps > 1 ? tapWord('While the clock runs, tap (or press Space) at the end of each step. The last tap stops the clock.') : '';
     const tiles = document.createElement('div');
     tiles.className = 'tiles';
     const stat = (label, value, cls) => {
@@ -845,7 +854,7 @@
     table.className = 'times';
     r.solves.slice(0, 10).forEach((s, i) => {
       const row = table.insertRow(), cell = () => row.insertCell();
-      cell().textContent = i === 0 ? 'latest' : '#' + (i + 1);
+      cell().textContent = '#' + (r.solves.length - i) + (i === 0 ? ' · latest' : ''); // solve number, counted from the first solve
       cell().textContent = solveText(s) + (eff(s) === st.best ? '  ★' : '') + (s.s ? '  (' + s.s.map((v, j) => fmtTime(v - (j ? s.s[j - 1] : 0))).concat(fmtTime(s.ms - s.s[s.s.length - 1])).join(' · ') + ')' : '');
       const act = cell();
       const btn = (label, on, title, fn) => {
@@ -853,15 +862,36 @@
         b.textContent = label;
         b.title = title;
         b.className = on ? 'on' : '';
-        b.onclick = () => { fn(); T.pb = false; saveTimes(); paintTimer(); buildList(); };
+        b.onclick = () => { if (fn() === false) return; T.pb = false; saveTimes(); paintTimer(); buildList(); };
         act.appendChild(b);
       };
       btn('+2', s.p === 2, 'Add or remove a 2 second penalty', () => { s.p = s.p === 2 ? 0 : 2; });
       btn('DNF', s.p === 'dnf', 'Mark as did not finish', () => { s.p = s.p === 'dnf' ? 0 : 'dnf'; });
-      btn('✕', false, 'Delete this time', () => { if (!window.confirm(tr('Delete this time?'))) return; r.solves.splice(i, 1); if (i === 0) T.shown = false; });
+      btn('✕', false, 'Delete this time', () => { if (!window.confirm(tr('Delete this time?'))) return false; r.solves.splice(i, 1); if (i === 0) T.shown = false; });
     });
     if (!r.solves.length) table.insertRow().insertCell().textContent = 'No times yet';
     wrap.append(h2, table);
+    if (r.solves.length) { // all times of this puzzle as a table file for a spreadsheet
+      const csv = document.createElement('button');
+      csv.className = 'btn';
+      csv.style.marginTop = '14px';
+      csv.style.marginRight = '8px';
+      csv.textContent = 'Download times (CSV)';
+      csv.onclick = () => {
+        const n = r.solves.length, rows = [['solve', 'date', 'seconds', 'penalty', 'result', 'steps']];
+        r.solves.slice().reverse().forEach((x, i) => {
+          const t = eff(x);
+          rows.push([i + 1, new Date(x.d).toISOString(), (x.ms / 1000).toFixed(2), x.p === 'dnf' ? 'DNF' : x.p === 2 ? '+2' : '', t === Infinity ? 'DNF' : (t / 1000).toFixed(2),
+            x.s ? x.s.map((v, j) => ((v - (j ? x.s[j - 1] : 0)) / 1000).toFixed(2)).concat(((x.ms - x.s[x.s.length - 1]) / 1000).toFixed(2)).join(' ') : '']);
+        });
+        const url = URL.createObjectURL(new Blob([rows.map((row) => row.join(',')).join('\r\n') + '\r\n'], { type: 'text/csv' }));
+        const a = document.createElement('a');
+        a.href = url; a.download = 'twisttutor-' + T.puzzle.replace(/\W+/g, '') + '-times-' + n + '.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      };
+      wrap.appendChild(csv);
+    }
     if (r.solves.length || r.old !== null) {
       const clear = document.createElement('button');
       clear.className = 'btn';
@@ -938,7 +968,7 @@
       n++;
       if (n < 6) { paint(); return; }
       X.st = scanClassify(faces); markManual();
-      X.msg = 'Scanned. Check every side against your cube and tap a sticker to correct it. Then press Solve.';
+      X.msg = tapWord('Scanned. Check every side against your cube and tap a sticker to correct it. Then press Solve.');
       closeVideo(); showFull();
     };
     btn('📷 Take picture', 'go', () => take(video, video.videoWidth, video.videoHeight));
@@ -1092,7 +1122,7 @@
       const st = X.puz ? X.pst : X.st;
       where.forEach((i, k) => { st[i] = got[k]; });
       markManual();
-      X.msg = 'Scanned. Check every side against your puzzle and tap a sticker to correct it. Then press Solve.';
+      X.msg = tapWord('Scanned. Check every side against your puzzle and tap a sticker to correct it. Then press Solve.');
       scanTake = null; closeVideo(); showFull();
     };
     const take = (src, w, h) => {
@@ -1148,8 +1178,12 @@
   const algLink = (text, fwd) => location.origin + location.pathname + '#alg=' + text.trim().split(/\s+/).join('_').replace(/'/g, '-') + (fwd ? '~s' : '');
   function openAlg() { // a shared link: #alg=R_U_R-_U- (a dash stands for the stroke), ~s at the end = start from a solved cube
     const m = /^#alg=([A-Za-z0-9_-]{1,500})(~s)?$/.exec(location.hash);
+    const text = m ? m[1].replace(/_/g, ' ').replace(/-/g, "'") : '';
+    const ok = !!m && unfold(text).replace(/[()]/g, ' ').trim().split(/\s+/).every((t) => TOKEN.test(t));
+    if (ok) guideOpen = true; // the algorithm plays on the cube; the guide sheet stays down on a phone
     selectSet(GUIDE);
-    if (m) playTyped(m[1].replace(/_/g, ' ').replace(/-/g, "'"), !!m[2], null);
+    if (ok) playTyped(text, !!m[2], null);
+    else toast('This algorithm link cannot be read. Type the moves under "Play any algorithm".');
     history.replaceState(null, '', location.pathname);
   }
   function printSheet() {
@@ -1687,6 +1721,8 @@
     showFull();
   }
   function showFull() {
+    const freshResult = !!X.result && !X.hadResult; X.hadResult = !!X.result;
+    if (freshResult && isPhone()) setSheet(sheetStops()[0]); // a new solution: the panel goes down so the steps and the buttons have room
     setPlaying(false);
     S.kase = null;
     $('tip').textContent = '';
@@ -1727,7 +1763,7 @@
     S.moves = readMoves(all);
     if (X.puz) { S.moves.puz = X.puz; S.moves.paint = X.pst.slice(); }
     $('title').textContent = 'Solution · ' + nMoves(S.moves.length);
-    $('group').textContent = X.puz === 'Megaminx' ? 'The way the Megaminx course teaches it. Tap a step to jump to it.' : X.puz || X.size === 2 ? 'The fewest moves possible.' : X.size === 4 ? 'The way the 4x4 course teaches it. Tap a step to jump to it.' : 'The beginner method, step by step. Tap a step to jump to it.';
+    $('group').textContent = X.puz === 'Megaminx' ? tapWord('The way the Megaminx course teaches it. Tap a step to jump to it.') : X.puz || X.size === 2 ? 'The fewest moves possible.' : X.size === 4 ? tapWord('The way the 4x4 course teaches it. Tap a step to jump to it.') : tapWord('The beginner method, step by step. Tap a step to jump to it.');
     X.from = [];
     let n = 0;
     for (const s of X.result) {
@@ -1781,7 +1817,7 @@
   function startFull() {
     if (!X.st) X.st = blankCube();
     if (!X.man || X.man.length !== X.st.length) markManual();
-    if (isPhone()) { setSheet(X.result ? sheetStops()[0] : FULL_SHEET); fullRaised = true; } // entering colours: the palette and Solve fit in the panel
+    if (isPhone()) { setSheet(X.result ? sheetStops()[0] : FULL_SHEET()); fullRaised = true; } // entering colours: the palette and Solve fit in the panel
     showFull();
   }
   function buildFullPanel(box) {
@@ -1806,7 +1842,9 @@
       use.className = 'btn'; use.textContent = 'Use';
       const fill = () => {
         const text = inp.value.replace(/[’`]/g, "'");
+        if (!text.trim()) { X.msg = 'Type or paste a scramble first.'; showFull(); return; }
         try {
+          if (!X.puz && /[RLUDFBrludfbMESxyz]w?[013-9]/.test(text)) throw new Error('turn count'); // only 2 may follow a letter: F3 is not a turn
           if (X.puz) X.pst = typedPuzzle(X.puz, text); else X.st = X.size === 2 ? typed2x2(text) : X.size === 4 ? V4.fromMoves(text) : V.fromMoves(text);
           markManual(); X.msg = '';
         } catch (e) { X.msg = X.puz || X.size !== 3 ? 'I cannot read that. Use the letters of this puzzle, separated by spaces.' : 'I cannot read that scramble. Use letters like R U2 F\', separated by spaces.'; }
@@ -1883,7 +1921,7 @@
       clear.onclick = () => { resetPaint(); X.msg = ''; showFull(); };
       row.append(go, clear);
       if (X.msg) el('p', 'warn', X.msg);
-      el('p', '', 'Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.');
+      el('p', '', tapWord('Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.'));
       if (X.puz === 'Megaminx') { el('p', '', 'Start with the twelve centres. After that, stickers that can only be one colour fill themselves in.'); el('p', '', 'The face on top is solved last, as in the Megaminx course.'); }
       else if (X.puz === 'Pyraminx') el('p', '', 'The small tips count too: colour all three sides of each tip.');
       if (X.puz !== 'Megaminx') el('p', '', 'Stickers that can only be one colour fill themselves in.');
@@ -1911,7 +1949,7 @@
     row.append(go, clear);
     if (X.msg) el('p', 'warn', X.msg);
     if (X.size === 4) {
-      el('p', '', 'Hold your 4x4 any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.');
+      el('p', '', tapWord('Hold your 4x4 any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.'));
       el('p', '', 'Stickers that can only be one colour fill themselves in.');
       typedRow();
       box.appendChild(wrap);
@@ -2058,6 +2096,7 @@
         x.className = 'del'; x.textContent = '✕'; x.title = 'Remove my algorithm';
         x.onclick = (e) => {
           e.stopPropagation();
+          if (!window.confirm(tr('Remove my algorithm?'))) return;
           const key = favKey(kase);
           own[key] = own[key].filter((m) => m !== a.m);
           if (!own[key].length) delete own[key];
@@ -2069,7 +2108,7 @@
       row.onclick = () => selectAlg(i);
       box.appendChild(row);
     });
-    if (!Q.on) addOwnRow(box, kase);
+    if (!Q.on && kase !== TYPED && !(ORIGIN.get(kase) && ORIGIN.get(kase).set.id === 'Patterns')) addOwnRow(box, kase); // a pattern or a typed algorithm has nothing to solve
     selectAlg(0);
     if (!Q.on && !bootQuiet) try { localStorage.setItem('tt-last', JSON.stringify([origin.set.id, kase.n])); } catch (e) { /* ignore */ }
   }
@@ -2149,7 +2188,7 @@
 
   // Phone layout: the side panel is a sheet that is pulled up from the bottom.
   const isPhone = () => window.matchMedia('(max-width: 800px)').matches;
-  const FULL_SHEET = 214; // phone: the panel height while colours are entered
+  const FULL_SHEET = () => (window.innerHeight < 680 ? 184 : 214); // phone: the panel height while colours are entered (smaller on short screens, with a tighter palette)
   let fullRaised = false;
   const againFull = (to) => { if (to === FULL && S.set === FULL && !S.page && X.result) X.result = null; }; // a second tap on Whole cube goes from the solution back to the colours
   const sheetStops = () => [150, Math.round(window.innerHeight * 0.5), Math.round(window.innerHeight * 0.86)];
@@ -2250,6 +2289,15 @@
   const showLink = () => { if (!booted || location.protocol === 'file:') return; const set = S.set, open = !S.page && !listView && (COURSES.includes(set) || ALGSETS.includes(set));
     try { history.replaceState(null, '', open ? '#' + itemLink(set).split('#')[1] : location.pathname); } catch (e) { /* ignore */ } };
   const openLink = () => { const set = itemOf(location.hash); if (!set) return false; askList = false; askNext = false; selectSet(set); return true; };
+  const badLink = () => { // a #set= or #course= link whose id does not exist: say so and show the list to choose from
+    const m = /^#(set|course)=/.exec(location.hash);
+    if (!m) return false;
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+    askList = true; askNext = false;
+    selectSet(m[1] === 'course' ? BEGIN : ALGSETS.find((a) => a.id === raw('tt-algpick')) || ALGSETS.find((a) => a.id === 'PLL') || ALGSETS[0]);
+    toast(m[1] === 'course' ? 'This course link does not work (any more). Here are all the courses.' : 'This set link does not work (any more). Here are all the sets.');
+    return true;
+  };
   function itemHead(pick, back, trail, name, r, fam) { // the open state: a bar back to the list, the name, what it gets you, before / after
     const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
     const bar = el('button', 'backbar');
@@ -2265,19 +2313,33 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => toast('Link copied'), () => window.prompt(tr('Copy this link'), link)); else window.prompt(tr('Copy this link'), link);
     };
     if (!r) return;
-    const box = el('div', 'setinfo');
-    setTimeout(() => { if (!box.isConnected) return; const rep = el('button', 'linkbtn', 'Found a mistake? Report it', box); rep.onclick = () => reportMistake(name); }, 0);
+    const box = el('div', 'setinfo'), course = COURSES.includes(S.set);
+    // a course keeps its first screen for learning: "Next" and the report link wait at the end of the course
+    if (!course) setTimeout(() => { if (box.isConnected) reportLink(box, name); }, 0);
     el('p', '', r.text, box);
-    for (const [label, ids] of [['Learn first:', r.first], ['Next:', r.next]]) {
-      const to = ids.map(courseLink).filter(Boolean);
-      if (!to.length) continue;
-      const line = el('div', 'links', '', box);
-      el('span', '', label, line);
-      for (const x of to) {
-        const nm = COURSES.includes(x) || !ALGSETS.includes(x) ? tr(itemLabel(x)) : tr(x.n) + (famOf(x) !== fam ? ' · ' + famOf(x) : '');
-        el('button', 'link notr', nm, line).onclick = () => selectSet(x);
-      }
+    itemLinks(box, 'Learn first:', r.first, fam);
+    if (!course) itemLinks(box, 'Next:', r.next, fam);
+  }
+  function reportLink(box, name) {
+    const rep = document.createElement('button');
+    rep.className = 'linkbtn'; rep.textContent = 'Found a mistake? Report it';
+    rep.onclick = () => reportMistake(name);
+    box.appendChild(rep);
+  }
+  function itemLinks(box, label, ids, fam) { // "Learn first:" or "Next:" with a button per course or set
+    const to = (ids || []).map(courseLink).filter(Boolean);
+    if (!to.length) return;
+    const line = document.createElement('div'), sp = document.createElement('span');
+    line.className = 'links'; sp.textContent = label;
+    line.appendChild(sp);
+    for (const x of to) {
+      const b = document.createElement('button');
+      b.className = 'link notr';
+      b.textContent = COURSES.includes(x) || !ALGSETS.includes(x) ? tr(itemLabel(x)) : tr(x.n) + (famOf(x) !== fam ? ' · ' + famOf(x) : '');
+      b.onclick = () => selectSet(x);
+      line.appendChild(b);
     }
+    box.appendChild(line);
   }
   const openFold = new Set(); // the paths whose "More sets for later" is open
   const lastIn = {}; // the last set opened per method or puzzle, to come back to it
@@ -2354,7 +2416,8 @@
       el('b', 'notr', tr(a.n), sp);
       if (r) el('small', '', r.line, sp);
       const all = [].concat(...a.g.map((g) => g.c)), got = all.filter((k) => stat[favKey(k)] === 'learned').length;
-      el('em', '', got ? got + ' of ' + all.length + ' learned' : all.length === 1 ? '1 case' : all.length + ' cases', b);
+      const nAlgs = all.reduce((n, k) => n + k.a.length, 0); // experts compare sets by how many algorithms they hold
+      el('em', '', (got ? got + ' of ' + all.length + ' learned' : all.length === 1 ? '1 case' : all.length + ' cases') + (nAlgs > all.length ? ' · ' + nAlgs + ' algorithms' : ''), b);
       b.onclick = () => selectSet(a);
     };
     const list = el('ol', 'path');
@@ -2362,6 +2425,10 @@
     if (later.length) {
       const key = fam + '|' + m, open = openFold.has(key) || later.includes(set);
       const fold = el('button', 'fold', 'More sets for later (' + later.length + ')');
+      const inside = document.createElement('small'); // the label says what is inside, so experts see their sets without opening it
+      inside.className = 'notr foldnames';
+      inside.textContent = later.slice(0, 5).map((a) => tr(a.n)).join(', ') + (later.length > 5 ? ', …' : '');
+      fold.appendChild(inside);
       const more = el('ol', 'path');
       more.id = 'morepath';
       more.start = main.length + 1;
@@ -2439,6 +2506,7 @@
 
   // ---------- pages: Home and Me ----------
   function showPage(name) {
+    if (!leaveTimerOk()) return;
     setTimeout(showLink, 0); // a page that is not a set or course has no link of its own
     closeVideo();
     setPlaying(false);
@@ -2501,6 +2569,7 @@
     };
     heroSpin(add('canvas'));
     wrap.firstChild.id = 'hero';
+    wrap.firstChild.setAttribute('role', 'img'); wrap.firstChild.setAttribute('aria-label', 'A turning cube');
     if (!level) { // first visit: say what this is and ask one question
       add('h2', '', "Learn to solve a Rubik's cube");
       add('p', '', 'Free. No account. No ads. Works offline.');
@@ -2614,17 +2683,19 @@
   // One short hint the first time a tool is opened. It never comes back once closed.
   const HINT = {
     Beginner: 'Read a step, watch it on the cube, then try it on your own cube. Tick the step when it works.',
-    ALGS: 'Tap a case to watch it. Press ＋ Add to learning on the ones you want to remember. The Trainer will then quiz you on them.',
+    ALGS: tapWord('Tap a case to watch it. Press ＋ Add to learning on the ones you want to remember. The Trainer will then quiz you on them.'),
     TRAIN: 'The Trainer shows a case. Solve it from memory, then rate yourself. Hard cases come back sooner.',
-    TIMER: 'Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.',
+    TIMER: tapWord('Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.'),
     DRILL: 'A move appears. Turn your own cube, then the animation shows the answer.',
+    Patterns: tapWord('Tap a pattern to watch it. Start with a solved cube and do the same turns to make the picture.'),
   };
   function addHint(box) {
-    const id = ALGSETS.includes(S.set) ? 'ALGS' : S.set.id, text = HINT[id];
+    const id = S.set.id === 'Patterns' ? 'Patterns' : ALGSETS.includes(S.set) ? 'ALGS' : S.set.id, text = HINT[id];
     if (!text || seen.includes(id)) return;
     const done = () => { seen.push(id); store('tt-hints', seen); };
     if (isPhone() && !document.body.classList.contains('lists')) { // the panel is too small for a card
       done();
+      if (id === 'DRILL') return; // Move practice: the panel already says the same, and a tip would cover the question
       toast(text, 9000, () => { if (Q.on && Q.kase && !Q.shown) Q.t0 = performance.now(); }); // the trainer's clock starts once the tip has gone
       return;
     }
@@ -2666,10 +2737,10 @@
     add('Move practice', 'Learn', () => selectSet(DRILL), 'notation letters', true);
     add('Cross solver', 'Solve', () => selectSet(SOLVER), '', true);
     add('★ Favorites', 'Practice', () => selectSet(FAV), 'favourites', true);
-    add('Your progress', 'Me', () => showPage('me'), 'streak badges backup settings language theme dark light install', true);
+    add('Your progress', 'Me', () => showPage('me'), 'streak badges backup settings language theme dark light install keyboard shortcuts keys', true);
     add("Today's scramble", 'Practice', startDaily, 'daily', true);
     for (const set of MORE) add(itemLabel(set), 'Learn', () => selectSet(set), famOf(set));
-    for (const set of ALGSETS) add(set.n, 'Algorithms', () => selectSet(set), famOf(set));
+    for (const set of ALGSETS) add(set.n, 'Algorithms', () => selectSet(set), famOf(set), false, 0.6); // a whole set comes before its own cases ("vls" finds the VLS set first)
     for (const set of COURSES) for (const g of set.g) add(g.n, itemLabel(set), () => gotoStep(set, g), famOf(set));
     for (const set of [...COURSES, ...SETS]) for (const g of set.g) for (const k of g.c) add(k.n, set.n + ' · ' + g.n, () => { selectSet(set, k.n); showDetail(); }, famOf(set), false, (famOf(set) === '3x3' ? 0.2 : 0) + (COURSES.includes(set) ? 0 : 0.1) + (set === BEGIN ? 0.05 : 0)); // the same name in many places: the 3x3 algorithm set first
     for (const [w, d] of WORDS) add(w, 'Cube words explained', () => showWord(w), d + ' ' + tr(d));
@@ -2887,8 +2958,9 @@
       inp.type = 'text'; inp.placeholder = "e.g. R U R' U'"; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false;
       ok.className = 'btn'; ok.textContent = 'Save';
       const save = () => {
-        const text = inp.value.trim().replace(/[’`]/g, "'"), err = checkOwn(kase, text);
+        const text = inp.value.trim().replace(/[’`]/g, "'").replace(/\s+/g, ' '), err = checkOwn(kase, text);
         if (err) { msg.textContent = err; return; }
+        if (algsOf(kase).some((a) => a.m.replace(/[()]/g, '').replace(/\s+/g, ' ').trim() === text.replace(/[()]/g, '').replace(/\s+/g, ' ').trim())) { msg.textContent = 'This algorithm is already in the list.'; return; }
         const key = favKey(kase);
         own[key] = [text].concat((own[key] || []).filter((m) => m !== text));
         store('tt-own', own);
@@ -2983,14 +3055,24 @@
     ['🔥', '7 days', 'Practise 7 days in a row', () => streakBest() >= 7],
     ['🔥', '30 days', 'Practise 30 days in a row', () => streakBest() >= 30],
   ];
+  const toastQueue = []; // short messages come one after the other, never on top of each other
+  let toastBusy = false;
   function toast(text, ms, gone) { // gone: called once the toast has left (tapped away or timed out)
+    if (!ms && toastBusy) { toastQueue.push(text); return null; }
     const t = document.createElement('div');
     t.className = 'toast' + (ms ? ' hint' : '');
+    t.setAttribute('role', 'status');
     t.textContent = text;
     document.body.appendChild(t);
-    const away = () => { if (!t.isConnected) return; t.remove(); if (gone) gone(); };
+    if (!ms) toastBusy = true;
+    const away = () => {
+      if (!t.isConnected) return;
+      t.remove();
+      if (gone) gone();
+      if (!ms) { toastBusy = false; if (toastQueue.length) setTimeout(() => toast(toastQueue.shift()), 150); }
+    };
     t.onclick = away;
-    setTimeout(away, ms || 4200);
+    setTimeout(away, ms || (toastQueue.length ? 2600 : 4200));
     return t;
   }
   function checkBadges(quiet) {
@@ -3122,7 +3204,7 @@
       try { b = JSON.parse(reader.result); } catch (e) { /* handled below */ }
       if (!b || b.app !== 'TwistTutor' || !b.data || typeof b.data !== 'object') { msg.textContent = 'That is not a TwistTutor backup file.'; return; }
       const keys = Object.keys(b.data).filter((k) => k.startsWith('tt-') && typeof b.data[k] === 'string');
-      if (!window.confirm(tr('Replace everything on this device (favorites, progress, times) with the backup from ' + String(b.saved).slice(0, 10) + '?'))) return;
+      if (!window.confirm(tr('Replace everything on this device (favorites, progress, times) with the backup from ' + backupDate(b.saved) + '?'))) return;
       for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k.startsWith('tt-')) localStorage.removeItem(k); }
       for (const k of keys) localStorage.setItem(k, b.data[k]);
       location.reload();
@@ -3130,9 +3212,26 @@
     reader.readAsText(file);
   }
   const SITE_NOTICE = []; // the owner's name, address and contact, one line each; shown on the Me page when filled in
+  function backupDate(v) { // the backup's date written the way the reader's language writes dates
+    const d = new Date(v);
+    return isNaN(d) ? String(v).slice(0, 10) : d.toLocaleDateString(document.documentElement.lang || undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  const KEYS = [
+    ['/', 'Search everything'],
+    ['Tab · Enter', 'Move between cases and buttons, and open one'],
+    ['Space', 'Play or pause the algorithm'],
+    ['← →', 'One move back or forward'],
+    ['Home', 'Back to the start of the algorithm'],
+    ['F', 'Add to favorites or remove from them'],
+    ['Space', 'Timer: hold, then let go to start. Any key stops the clock. Esc cancels the solve.'],
+    ['Space · Enter', 'Trainer: show the answer'],
+    ['1 2 3', "Trainer: rate the case (didn't know, hard, knew it)"],
+    ['1 2 3 4', 'Recognition quiz: pick an answer. Enter goes to the next question.'],
+    ['Space · →', 'Move practice: pause or go on, and the next move'],
+  ];
   function reportMistake(where) { // opens a ready-made report form; nothing is sent by the app itself
     const at = where || (S.set && !S.page && S.set.n ? S.set.n + (S.kase && S.kase.n ? ' · ' + S.kase.n : '') : '');
-    const body = 'Where (set, case or course step): ' + at + '\n\nWhat is wrong:\n\nWhat it should be (if you know):\n\n---\nLanguage: ' + ((window.i18n && window.i18n.lang) || 'en');
+    const body = 'Where (set, case or course step): ' + (at || '(please write where you saw it)') + '\n\nWhat is wrong:\n\nWhat it should be (if you know):\n\n---\nLanguage: ' + ((window.i18n && window.i18n.lang) || 'en');
     const url = 'https://github.com/Nemrolt/twisttutor/issues/new?title=' + encodeURIComponent('Mistake' + (at ? ': ' + at : '')) + '&body=' + encodeURIComponent(body);
     window.open(url, '_blank', 'noopener');
   }
@@ -3189,7 +3288,11 @@
       grid.appendChild(b);
     }
     el('h3', '', 'Settings');
-    const setrow = (label, control) => { const r = el('div', 'setrow'), sp = document.createElement('span'); sp.textContent = label; r.append(sp, control); return r; };
+    const setrow = (label, control) => { // a field gets a real <label>, so the words name it for screen readers and a tap on them works too
+      const field = /^(INPUT|SELECT)$/.test(control.tagName), r = el(field ? 'label' : 'div', 'setrow'), sp = document.createElement('span');
+      sp.textContent = label;
+      if (!field) { control.setAttribute('role', 'group'); control.setAttribute('aria-label', label); }
+      r.append(sp, control); return r; };
     if (window.i18n) setrow('Language', langSelect());
     const look = document.createElement('div');
     look.className = 'seg';
@@ -3214,6 +3317,10 @@
       } else if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
         el('small', '', 'On iPhone or iPad: open this page in Safari, tap the Share button, then “Add to Home Screen”.');
       } else el('small', '', 'In your browser menu, choose “Install app” or “Add to Home Screen”.');
+    }
+    if (!TOUCH) { // keyboard shortcuts, listed where a keyboard user can find them
+      el('h3', '', 'Keyboard shortcuts').id = 'keys';
+      for (const [k, d] of KEYS) { const r = el('div', 'word'), b = document.createElement('b'), sp = document.createElement('span'); b.textContent = k; b.className = 'notr'; sp.textContent = d; r.append(b, sp); }
     }
     el('h3', '', 'Cube words explained').id = 'words';
     for (const [w, d] of WORDS) { const r = el('div', 'word'), b = document.createElement('b'), sp = document.createElement('span'); b.textContent = w; sp.textContent = d; r.append(b, sp); }
@@ -3240,7 +3347,7 @@
     el('small', '', 'TwistTutor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.');
     el('small', '', 'The camera scan works on your device. Pictures are not saved and not sent anywhere.');
     el('small', '', 'The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.');
-    el('small', '', 'Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.');
+    el('small', '', tapWord('Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.'));
     el('small', '', 'Reporting a mistake opens GitHub, where you need a free account. What you write there is public.');
     if (SITE_NOTICE.length) { el('h3', '', 'Site notice').id = 'notice'; for (const line of SITE_NOTICE) el('small', 'notr', line); }
     box.appendChild(body);
@@ -3249,7 +3356,7 @@
   // ---------- learning status ----------
   function showStatButton() {
     const s = S.kase ? stat[favKey(S.kase)] : null;
-    $('stat').textContent = s === 'learned' ? '✔ Learned' : s === 'learning' ? '◐ Learning · tap when known' : '＋ Add to learning'; // the words say what a tap does: add, then mark as known
+    $('stat').textContent = s === 'learned' ? '✔ Learned' : s === 'learning' ? tapWord('◐ Learning · tap when known') : '＋ Add to learning'; // the words say what a tap does: add, then mark as known
     $('stat').className = 'btn ' + (s || '');
     $('stat').title = s === 'learned' ? 'You know this one. Click to clear the mark.' : s === 'learning' ? 'You are learning this one. Click to mark it as learned.' : 'Add to the cases you are learning';
   }
@@ -3312,8 +3419,20 @@
   function trainNext() {
     const pool = trainPool(), now = Date.now(), last = Q.kase;
     if (!pool.length) {
-      return trainIdle('Nothing to train yet', Q.src === 'slow' ? 'No times yet. Train some cases first — the trainer remembers how long each one takes you.' : Q.src === 'learning' ? 'Open a case and press "＋ Add to learning" to add it here — or choose a whole set in the panel.'
+      trainIdle('Nothing to train yet', Q.src === 'slow' ? 'No times yet. Train some cases first — the trainer remembers how long each one takes you.' : Q.src === 'learning' ? 'Open a case and press "＋ Add to learning" to add it here — or choose a whole set in the panel.'
         : Q.src === 'FAV' ? 'You have no favorites yet. Choose another source in the panel.' : 'This selection is empty.');
+      // the choice of what to train also sits on the main screen, so nobody has to find it in the panel
+      return setTimeout(() => {
+        const orig = $('trainsrc'), box = $('train');
+        if (!orig || !box || box.querySelector('select') || !document.body.classList.contains('asking')) return;
+        const l = document.createElement('label'), copy = orig.cloneNode(true);
+        copy.removeAttribute('id');
+        copy.value = orig.value;
+        copy.onchange = () => { orig.value = copy.value; orig.dispatchEvent(new Event('change')); };
+        l.className = 'trainpick';
+        l.append('Train', copy);
+        box.prepend(l);
+      }, 0);
     }
     const others = pool.length > 1 ? pool.filter((k) => k !== last) : pool;
     let pick;
@@ -3474,6 +3593,7 @@
       if (og.children.length) sel.appendChild(og);
     }
     sel.value = Q.src;
+    sel.id = 'trainsrc';
     sel.onchange = () => { Q.src = sel.value; Q.group = ''; save(); };
     l.append('Train', sel);
     wrap.appendChild(l);
@@ -3551,6 +3671,12 @@
       for (const e of entries) if (e.isIntersecting) { drawThumb(e.target); observer.unobserve(e.target); }
     }, { root: $('list'), rootMargin: '300px' });
     const q = $('search').value.trim().toLowerCase();
+    // the search box also finds moves: "R U R'" finds every case whose algorithm contains those turns in a row
+    const qMoves = $('search').value.trim().replace(/[’`]/g, "'").replace(/\s+/g, ' ');
+    const movesQ = qMoves && qMoves.split(' ').every((t) => /^(?:[RLUDFBrludf]w?|[MESxyz])(?:2'?|'2?)?$/.test(t)) ? ' ' + qMoves + ' ' : null;
+    const flatAlg = (m) => ' ' + m.replace(/[()[\]]/g, ' ').replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim() + ' ';
+    const found = (k, g) => !q || k.n.toLowerCase().includes(q) || tr(k.n).toLowerCase().includes(q) || g.n.toLowerCase().includes(q) || tr(g.n).toLowerCase().includes(q)
+      || (!!movesQ && algsOf(k).some((a) => flatAlg(a.m).includes(movesQ)));
     const box = $('cases');
     box.textContent = '';
     if (S.set === SOLVER) { buildSolverPanel(box); return; }
@@ -3606,7 +3732,7 @@
       box.appendChild(wrap);
     }
     for (const g of S.set.g) {
-      const cases = g.c.filter((k) => !q || k.n.toLowerCase().includes(q) || g.n.toLowerCase().includes(q));
+      const cases = g.c.filter((k) => found(k, g));
       if (!cases.length && !(course && !g.c.length)) continue;
       const h = document.createElement('h2');
       const sk = course ? stepKey(CS, g) : '';
@@ -3650,7 +3776,7 @@
       }
       const ok = document.createElement('button');
       ok.className = 'btn ok' + (learned.has(sk) ? ' on' : '');
-      ok.textContent = learned.has(sk) ? '✔ Learned (tap to undo)' : 'Mark this step as learned';
+      ok.textContent = learned.has(sk) ? tapWord('✔ Learned (tap to undo)') : 'Mark this step as learned';
       ok.onclick = () => {
         const fresh = !learned.has(sk);
         if (fresh) { learned.add(sk); active(); } else learned.delete(sk);
@@ -3667,6 +3793,13 @@
       foot.appendChild(ok);
       box.appendChild(foot);
     }
+    if (course && !q) { // the end of a course: where to go next, and the report link
+      const end = document.createElement('div'), r = CPATH_OF[CS.id || 'Beginner'];
+      end.className = 'setinfo courseend';
+      if (r) itemLinks(end, 'Next:', r.next, famOf(CS));
+      reportLink(end, tr(itemLabel(CS)));
+      box.appendChild(end);
+    }
     if (q && !box.querySelector('.card')) { // the search left no case
       const empty = document.createElement('p');
       empty.className = 'empty';
@@ -3676,7 +3809,7 @@
     if (S.set === FAV && !FAV.g.length) {
       const empty = document.createElement('div'), go = document.createElement('button');
       empty.className = 'empty';
-      empty.textContent = 'No favorites yet. Tap the ☆ on any case to save it here.';
+      empty.textContent = tapWord('No favorites yet. Tap the ☆ on any case to save it here.');
       go.className = 'btn';
       go.textContent = 'Browse algorithms';
       go.onclick = () => selectSet(algSet);
@@ -3685,6 +3818,7 @@
     }
   }
   function selectSet(set, caseName) {
+    if (set !== TIMER && !leaveTimerOk()) return;
     if (set !== GUIDE) guideOpen = false;
     S.set = set;
     S.page = null;
@@ -3816,13 +3950,32 @@
     for (const [code, name] of Object.entries(window.i18n.LANGS)) $('lang').add(new Option(name, code, false, code === window.i18n.lang));
     $('lang').onchange = (e) => window.i18n.set(e.target.value);
   } else $('langrow').style.display = 'none';
+  $('viewhelp').onclick = (e) => { e.preventDefault(); e.stopPropagation(); toast('All colours: colour every sticker. When it is off, stickers that do not matter for this case are grey. White on top: show the cube with the white side on top instead of yellow.', 9000); };
   $('white').onchange = (e) => { S.scheme = e.target.checked ? 'white' : 'yellow'; dirty = true; buildList(); };
 
+  const PRESS = '.card, .card .star, .alg, .mv, #logo, #scrprev'; // things that only had a click: they get focus and a role
+  const makePressable = (n) => {
+    if (n.nodeType !== 1) return;
+    const all = n.matches(PRESS) ? [n] : [];
+    all.push(...n.querySelectorAll(PRESS));
+    for (const x of all) if (!x.hasAttribute('tabindex')) { x.tabIndex = 0; x.setAttribute('role', 'button'); }
+  };
+  makePressable(document.body);
+  new MutationObserver((list) => { for (const m of list) m.addedNodes.forEach(makePressable); }).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', (e) => { // Enter or Space on such an element works like a click
+    if (e.code !== 'Enter' && e.code !== 'Space' && e.code !== 'NumpadEnter') return;
+    const x = e.target;
+    if (!x || x.nodeType !== 1 || x.getAttribute('role') !== 'button' || /^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(x.tagName) || x.id === 'grip') return;
+    if (T.on && T.state !== 'idle') return; // a running clock takes every key
+    e.preventDefault(); e.stopPropagation();
+    if (!e.repeat) x.click();
+  }, true);
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
     if (e.target.id === 'search' || e.target.id === 'q') { if (e.code === 'Escape') closeVideo(); return; }
     if ($('video')) { if (e.code === 'Escape') closeVideo(); return; }
     if (e.key === '/') { e.preventDefault(); openSearch(); return; }
+    if (e.key === '?' && !TOUCH && !(T.on && T.state !== 'idle')) { e.preventDefault(); showPage('me'); setTimeout(() => { const k = $('keys'); if (k) k.scrollIntoView({ block: 'start' }); }, 50); return; }
     if (S.page) return;
     if (T.on) {
       if (e.target.tagName === 'SELECT') return;
@@ -3904,14 +4057,20 @@
   askList = !!pageOf(startSet) && wasList[pageOf(startSet)]; // the start is not a choice: keep how each page was left
   bootQuiet = true; selectSet(startSet, last && last[1]); bootQuiet = false;
   const openDuel = () => { // a challenge link from a friend: #duel=<scramble seed>-<their time in ms>
+    if (!/^#duel=/.test(location.hash)) return false;
     const m = /^#duel=(\d{1,10})(?:-(\d{1,8}))?$/.exec(location.hash);
-    if (!m) return;
     history.replaceState(null, '', location.pathname);
+    if (!m) { toast('This challenge link cannot be read. Ask your friend to send it again.'); return false; }
     startDuel(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
+    return true;
   };
-  if (/^#duel=/.test(location.hash)) openDuel(); else if (/^#alg=/.test(location.hash)) openAlg(); else if (!openLink()) showPage('home');
+  if (/^#duel=/.test(location.hash)) { if (!openDuel()) showPage('home'); } else if (/^#alg=/.test(location.hash)) openAlg(); else if (!openLink() && !badLink()) showPage('home');
   booted = true; showLink();
-  window.addEventListener('hashchange', () => { openDuel(); if (!openLink()) showLink(); });
+  window.addEventListener('hashchange', () => {
+    if (/^#duel=/.test(location.hash)) openDuel();
+    else if (/^#alg=/.test(location.hash)) openAlg();
+    else if (!openLink() && !badLink()) showLink();
+  });
 
   useFreeze(); if (bonus.lv === undefined) { bonus.lv = levelOf(xpNow()); store('tt-xp', bonus); } paintStreak();
   $('scanbtn').onclick = scanStart;
