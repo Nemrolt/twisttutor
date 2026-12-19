@@ -54,6 +54,7 @@
     [/^Flipped edges at: ([A-Z, ]+)\. The left and right edge are at: ([A-Z, ]+)\. The centres of the middle strip are a quarter turn off\.$/, 'Flipped edges at: {1}. The left and right edge are at: {2}. The centres of the middle strip are a quarter turn off.'],
     [/^These edges change places: ([A-Z, ]+)\.$/, 'These edges change places: {1}.'],
     [/^(\d+) solves$/, '{1} solves'],
+    [/^(\d+) cases$/, '{1} cases'],
     [/^Each bar is (.+) s wide$/, 'Each bar is {1} s wide'],
     [/^★ New best!\s+(.*)$/, '★ New best!   {1}'],
     [/^The answer plays after (.+) s$/, 'The answer plays after {1} s'],

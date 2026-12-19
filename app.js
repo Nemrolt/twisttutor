@@ -21,6 +21,14 @@
     // two printed entries of the advanced set show a case that is already in the set under another name
     if (more && at >= 0) for (const g of SETS[at].g) g.c = g.c.filter((k) => k.n !== 'Pi + Z Perm Conjugates 2' && k.n !== 'Peanut + Wat Perm 3');
     if (inter) SETS.splice(at < 0 ? SETS.length : at, 0, inter);
+    // cases added later to a set: each such object names its set in `into`; its groups join that set, numbered groups stay in order
+    for (const add of SETS.filter((s) => s.into)) {
+      take(add.id);
+      const t = SETS.find((s) => s.id === add.into); if (!t) continue;
+      for (const g of add.g) { const old = t.g.find((x) => x.n === g.n); if (old) old.c.push(...g.c); else t.g.push(g); }
+      const num = (g) => { const m = /^(?:OLL|PLL) (\d+)$/.exec(g.n); return m ? +m[1] : null; };
+      if (t.g.every((g) => num(g) !== null)) t.g.sort((a, b) => num(a) - num(b));
+    }
   }
   const BEGIN = window.LEARN_SET; // beginner course: steps with explanations and playable examples
   const VIDEOS = window.VIDEOS || {};
@@ -122,16 +130,70 @@
   const any = (list) => list[Math.floor(Math.random() * list.length)];
   let rnd = Math.random; // swapped for a date-seeded generator when making the daily scramble
   const MASK = { 'Cross': 'cross', 'F2L': 'f2l', 'Winter-Variation': 'oll', '2-Look-OLL': 'oll', 'OLL': 'oll' };
-  // which 3x3 algorithm set belongs to which solving method
-  const METHODS = [
-    ['CFOP method: the main sets', ['F2L', '2-Look-OLL', '2-Look-PLL', 'OLL', 'PLL']],
-    ['CFOP method: extra sets for advanced solvers', ['Winter-Variation', 'VHLS', 'VLS', 'COLL', 'OLLCP', 'ZBLL']],
-    ['CFOP with one hand', ['OH-OLL', 'OH-PLL']],
-    ['Roux method: the main sets', ['CMLL', 'LSE']],
-    ['Roux method: extra set for advanced solvers', ['EOLR']],
-    ['Roux method: specialist sets', ['SBLS', 'CMLL-OH']],
-    ['Just for fun', ['Patterns']],
+  // The learning path of every algorithm set: one line per set. Adding a set later = adding one line here.
+  //   m: the method (3x3) or the puzzle (other puzzles)   p: place in the learning order   lv: 1 = main path, 2 = advanced, 3 = experts (2 and 3 sit in the fold)
+  //   first / next: ids of sets or courses to learn before / after it   line: one short line for the list   text: the explanation shown above the cases
+  // A set that is missing here still shows, at the end of its puzzle's list.
+  const PATH = [
+    { id: 'F2L', m: 'CFOP', p: 1, lv: 1, first: ['CFOP2'], next: ['2-Look-OLL'], line: 'Pair up a corner and its edge, then put both in.', text: 'F2L means "first two layers". After the cross, you bring a bottom corner and its edge together in the top layer and put the pair into its place. Four pairs, and the bottom two layers are done. Try to solve the pairs by understanding first, then compare with these cases to find shorter ways.' },
+    { id: '2-Look-OLL', m: 'CFOP', p: 2, lv: 1, first: ['F2L'], next: ['2-Look-PLL'], line: 'Turn the top yellow in two easy steps.', text: 'OLL means turning all top stickers yellow. The two-look way does it in two steps: first a yellow cross, then the yellow corners. Each case has an algorithm: a fixed series of turns you learn by heart. Far fewer to learn than full OLL.' },
+    { id: '2-Look-PLL', m: 'CFOP', p: 3, lv: 1, first: ['2-Look-OLL'], next: ['PLL'], line: 'Move the top pieces to their places in two steps.', text: 'PLL means moving the top pieces to their right places once the top is yellow. The two-look way does the corners first, then the edges. After it the cube is solved.' },
+    { id: 'PLL', m: 'CFOP', p: 4, lv: 1, first: ['2-Look-PLL'], next: ['OLL'], line: 'All top pieces to their places in one go.', text: 'The full set: 21 cases, each solved with one algorithm, so the last step needs only one look. Learn it before full OLL, two or three new cases a week.' },
+    { id: 'OLL', m: 'CFOP', p: 5, lv: 1, first: ['2-Look-OLL'], next: ['Winter-Variation', 'COLL'], line: 'The whole top yellow in one go.', text: 'The full set: 57 cases, each turning the whole top yellow with one algorithm. It is the biggest set of the main path, so take your time: two or three new cases a week, repeated every day.' },
+    { id: 'Winter-Variation', m: 'CFOP', p: 6, lv: 2, first: ['F2L', 'OLL'], next: ['VLS'], line: 'Last pair in, top corners yellow at the same time.', text: 'Used when the top already has a yellow cross and the last F2L pair is ready to go in. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. For advanced solvers.' },
+    { id: 'COLL', m: 'CFOP', p: 7, lv: 2, first: ['OLL', 'PLL'], next: ['ZBLL'], line: 'The top corners fully solved in one go.', text: 'Used when the top has a yellow cross after F2L. One algorithm turns the corners yellow and also puts them in their places. Only the edges are left, and they take one of the four edge cases of PLL. For advanced solvers.' },
+    { id: 'VHLS', m: 'CFOP', p: 8, lv: 2, first: ['F2L', '2-Look-OLL'], next: ['COLL', 'ZBLL'], line: 'Last pair in, top edges yellow at the same time.', text: 'While you put in the last F2L pair, the algorithm also turns the four top edges yellow, so the yellow cross is done for free. Then a set like COLL or ZBLL finishes the top. For advanced solvers.' },
+    { id: 'VLS', m: 'CFOP', p: 9, lv: 3, first: ['Winter-Variation'], next: [], line: 'Last pair in and the whole top yellow, even with flipped edges.', text: 'It continues where Winter Variation stops: the last pair goes in and the whole top turns yellow, also when some top edges are not yellow yet. A very large set, for experts.' },
+    { id: 'OLLCP', m: 'CFOP', p: 10, lv: 3, first: ['OLL', 'COLL'], next: [], line: 'Top yellow and corners in place in one go.', text: 'Like OLL, but the algorithm also puts the top corners in their places. Only the edges are left, with one of the four edge cases of PLL. Hundreds of cases, for experts.' },
+    { id: 'ZBLL', m: 'CFOP', p: 11, lv: 3, first: ['COLL', 'VHLS'], next: [], line: 'The whole top layer in one go after a yellow cross.', text: 'When the top has a yellow cross after F2L, one algorithm solves the whole top layer. Hundreds of cases: a long project for experts.' },
+    { id: 'OH-PLL', m: 'OH', p: 1, lv: 1, first: ['PLL'], next: ['OH-OLL'], line: 'PLL with algorithms for one hand.', text: 'The same 21 cases as PLL, with algorithms that are comfortable to turn with one hand. Learn to solve with two hands first.' },
+    { id: 'OH-OLL', m: 'OH', p: 2, lv: 1, first: ['OLL', 'OH-PLL'], next: [], line: 'OLL with algorithms for one hand.', text: 'The same 57 cases as OLL, with algorithms that are comfortable to turn with one hand.' },
+    { id: 'CMLL', m: 'Roux', p: 1, lv: 1, first: ['Roux'], next: ['LSE'], line: 'The four top corners in one go.', text: 'In Roux you first build two blocks: one on the left and one on the right side of the cube. CMLL then solves the four top corners with one algorithm; the top edges do not matter yet. The Roux course first teaches an easier way in two looks.' },
+    { id: 'LSE', m: 'Roux', p: 2, lv: 1, first: ['CMLL', 'Roux'], next: ['EOLR'], line: 'The last six edges, the fast way.', text: 'LSE means "last six edges": after CMLL only six edges are left. First turn all six the right way, then put the left and the right edge in place, then finish the middle strip. Learn it when the easy way from the Roux course feels safe.' },
+    { id: 'EOLR', m: 'Roux', p: 3, lv: 2, first: ['LSE'], next: [], line: 'The first two parts of LSE joined into one.', text: 'One algorithm turns the last six edges the right way and at the same time brings the left and the right edge to the bottom, ready to go in. For advanced Roux solvers.' },
+    { id: 'SBLS', m: 'Roux', p: 4, lv: 3, first: ['Roux'], next: ['CMLL'], line: 'The last corner and edge of the right block.', text: 'The right block is done except one corner and one edge, and one algorithm puts both in. Most solvers do this step by feel; the set is for those who want every case ready.' },
+    { id: 'CMLL-OH', m: 'Roux', p: 5, lv: 3, first: ['CMLL'], next: [], line: 'CMLL with algorithms for one hand.', text: 'The same cases as CMLL, with algorithms that are comfortable to turn with one hand. Only needed for one-handed solving.' },
+    { id: 'Patterns', m: 'Fun', p: 1, lv: 1, first: [], next: [], line: 'Pretty pictures made from a solved cube.', text: 'Start with a solved cube and do the turns to make a picture, like stripes or a checkerboard. Not part of any method, just for fun.' },
+    { id: '2x2-algs', m: '2x2', p: 1, lv: 1, first: ['2x2'], next: ['2x2-Ortega'], line: 'The cases of the 2x2 course.', text: 'The moves of the 2x2 course in one place: the white layer, the yellow face and the corners. With them you can solve the 2x2. Practise them here until they feel easy.' },
+    { id: '2x2-Ortega', m: '2x2', p: 2, lv: 1, first: ['2x2-algs'], next: ['2x2-CLL'], line: 'Top yellow, then both layers at once.', text: 'A faster way to solve the 2x2. Make the bottom face white (the side colours do not have to match yet), turn the top yellow with one algorithm, then put the corners of both layers in place with one more.' },
+    { id: '2x2-CLL', m: '2x2', p: 3, lv: 2, first: ['2x2-Ortega'], next: ['2x2-EG1'], line: 'The whole top layer in one go.', text: 'Build the complete first layer, with the side colours matching, then one algorithm solves the whole top layer. For advanced solvers.' },
+    { id: '2x2-EG1', m: '2x2', p: 4, lv: 3, first: ['2x2-CLL'], next: ['2x2-EG2'], line: 'Like CLL, when two bottom corners next to each other are swapped.', text: 'You only make the bottom face white. When two neighbouring bottom corners are swapped, one algorithm solves the rest of the cube. For experts.' },
+    { id: '2x2-EG2', m: '2x2', p: 5, lv: 3, first: ['2x2-EG1'], next: [], line: 'Like CLL, when two opposite bottom corners are swapped.', text: 'You only make the bottom face white. When two opposite bottom corners are swapped, one algorithm solves the rest of the cube. Together with CLL and EG-1 it covers every bottom face. For experts.' },
+    { id: '4x4-algs', m: '4x4', p: 1, lv: 1, first: ['4x4'], next: ['4x4-Parity'], line: 'The cases of the 4x4 course.', text: 'The moves of the 4x4 course in one place: centres, edge pairs and the two parity fixes. After the centres and edges, the 4x4 is solved like a 3x3.' },
+    { id: '4x4-Parity', m: '4x4', p: 2, lv: 1, first: ['4x4-algs'], next: ['4x4-PLL'], line: 'Fix the two problems a 3x3 never has.', text: 'Parity means a position that cannot happen on a 3x3: one edge pair flipped on top, or two edge pairs swapped at the very end. Each has its own algorithm. Every 4x4 solver needs these.' },
+    { id: '4x4-PLL', m: '4x4', p: 3, lv: 2, first: ['PLL', '4x4-Parity'], next: ['4x4-OLL'], line: 'PLL cases with the swapped edge pairs fixed at the same time.', text: 'When the last layer has two edge pairs swapped, these algorithms fix that and put the top pieces in place together, instead of one after the other. Know the 3x3 PLL first. For advanced solvers.' },
+    { id: '4x4-OLL', m: '4x4', p: 4, lv: 2, first: ['OLL', '4x4-Parity'], next: [], line: 'OLL cases with the flipped edge pair fixed at the same time.', text: 'When one edge pair on top is flipped, these algorithms fix it and turn the top yellow together. Know the 3x3 OLL first. For advanced solvers.' },
+    { id: 'Pyraminx-algs', m: 'Pyraminx', p: 1, lv: 1, first: ['Pyraminx'], next: ['Pyraminx-Keyhole'], line: 'The cases of the Pyraminx course.', text: 'The moves of the Pyraminx course in one place: the bottom edges and the last three edges. With them you can solve the Pyraminx. Practise them here until they feel easy.' },
+    { id: 'Pyraminx-Keyhole', m: 'Pyraminx', p: 2, lv: 1, first: ['Pyraminx-algs'], next: ['Pyraminx-L4E'], line: 'Fill the last gap at the bottom, then the top edges.', text: 'In the Keyhole method the bottom is solved except one edge, which leaves a gap like a keyhole. First put that last bottom edge in, then solve the last three edges. A small set and a good step after the course.' },
+    { id: 'Pyraminx-L4E', m: 'Pyraminx', p: 3, lv: 2, first: ['Pyraminx-Keyhole'], next: [], line: 'The last four edges in one go.', text: 'L4E means "last four edges". The tips, the corners and two bottom edges are solved first. Then one algorithm solves the four edges that are left. For advanced solvers.' },
+    { id: 'Skewb-algs', m: 'Skewb', p: 1, lv: 1, first: ['Skewb'], next: ['Skewb-L5C'], line: 'The cases of the Skewb course.', text: 'The moves of the Skewb course in one place: the first side, the top corners and the centres. Almost all of them are built from two short tricks, the sledgehammer and the hedgeslammer.' },
+    { id: 'Skewb-L5C', m: 'Skewb', p: 2, lv: 1, first: ['Skewb-algs'], next: ['Skewb-Intermediate'], line: 'The last five centres in one go.', text: 'L5C means "last five centres". When all corners are solved and only centres are wrong, one algorithm moves them to their places. Some cases need a set-up move first. It replaces the two centre steps of the course.' },
+    { id: 'Skewb-Intermediate', m: 'Skewb', p: 3, lv: 2, first: ['Skewb-algs'], next: ['Skewb-Sarah'], line: 'Short chains of sledgehammers and hedgeslammers.', text: 'Each case is solved with a sledgehammer or a hedgeslammer, or a short chain of them with a turn of the whole Skewb in between. A good step before the advanced set. For advanced solvers.' },
+    { id: 'Skewb-Sarah', m: 'Skewb', p: 4, lv: 3, first: ['Skewb-Intermediate', 'Skewb-L5C'], next: [], line: 'Everything after the first side in one go.', text: 'After the first side, one algorithm solves the rest of the Skewb: the top corners and the centres together. More than a hundred cases, for experts.' },
+    { id: 'Megaminx-algs', m: 'Megaminx', p: 1, lv: 1, first: ['Megaminx'], next: ['Megaminx-4LLL'], line: 'The cases of the Megaminx course.', text: 'The moves of the Megaminx course in one place: edges from the top and the steps of the last face. With them you can solve the Megaminx.' },
+    { id: 'Megaminx-4LLL', m: 'Megaminx', p: 2, lv: 1, first: ['Megaminx-algs'], next: ['Megaminx-OLL'], line: 'The last face in four steps.', text: 'The last face in four looks: turn the edges up, turn the corners up, put the edges in place, put the corners in place. A good step after the course.' },
+    { id: 'Megaminx-OLL', m: 'Megaminx', p: 3, lv: 3, first: ['Megaminx-4LLL'], next: ['Megaminx-PLL'], line: 'The first two of the four steps in one go.', text: 'One algorithm turns all pieces of the last face the right way up, instead of edges first and corners after. A very large set, for experts.' },
+    { id: 'Megaminx-PLL', m: 'Megaminx', p: 4, lv: 3, first: ['Megaminx-4LLL'], next: [], line: 'The last two of the four steps in one go.', text: 'One algorithm moves all pieces of the last face to their places, instead of edges first and corners after. A very large set, for experts.' },
   ];
+  const PATH_OF = {};
+  for (const r of PATH) PATH_OF[r.id] = r;
+  // the ways to solve the 3x3 that have their own sets; ZZ and Petrus use the CFOP sets for the last layer
+  const METHOD_INFO = [
+    { id: 'CFOP', n: 'CFOP', short: 'CFOP', text: 'The most used way to solve: a cross, then the first two layers in pairs, then the top layer. The usual choice for beginners.' },
+    { id: 'Roux', n: 'Roux', short: 'Roux', text: 'Build a block on the left and one on the right, then the top corners, then the last six edges. Fewer algorithms, more solving by feel.' },
+    { id: 'OH', n: 'One-handed', short: 'One hand', text: 'The CFOP top-layer sets with algorithms for one hand. For when you already solve with two.' },
+    { id: 'Fun', n: 'Patterns', short: 'Patterns', text: 'Pretty pictures to make on a solved cube. Just for fun.' },
+  ];
+  // the trainer's list of sources still groups the 3x3 sets like before: built from PATH
+  const METHODS = [
+    ['CFOP method: the main sets', (r) => r.m === 'CFOP' && r.lv === 1],
+    ['CFOP method: extra sets for advanced solvers', (r) => r.m === 'CFOP' && r.lv > 1],
+    ['CFOP with one hand', (r) => r.m === 'OH'],
+    ['Roux method: the main sets', (r) => r.m === 'Roux' && r.lv === 1],
+    ['Roux method: extra set for advanced solvers', (r) => r.m === 'Roux' && r.lv === 2],
+    ['Roux method: specialist sets', (r) => r.m === 'Roux' && r.lv === 3],
+    ['Just for fun', (r) => r.m === 'Fun'],
+  ].map(([label, test]) => [label, PATH.filter(test).sort((a, b) => a.p - b.p).map((r) => r.id)]);
   const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'VLS': true, 'VHLS': true, 'ZZ': true, 'Petrus': true, 'Patterns': true, 'CMLL': true, 'CMLL-OH': true, 'SBLS': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
 
@@ -2067,49 +2129,120 @@
       const b = document.createElement('button');
       b.className = 'pill' + (tabSet(t) === set ? ' on' : '');
       b.textContent = tabLabel(t);
-      b.onclick = () => selectSet(tabSet(t));
+      b.onclick = () => { askNext = true; selectSet(tabSet(t)); };
       if (tabSet(t) === set) sec.last = t;
       row.appendChild(b);
     }
     const on = row.querySelector('.on'); // keep the current tab in view when the row scrolls
     if (on) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
+    $('list').classList.remove('choosing');
     if (!ALGSETS.includes(set)) return;
-    const fams = [...new Set(ALGSETS.map(famOf))], mine = ALGSETS.filter((a) => famOf(a) === famOf(set));
-    const top = document.createElement('div'); // first the puzzle, then its algorithm sets
-    top.className = 'fams';
-    for (const f of fams) {
-      const b = document.createElement('button');
-      b.className = 'pill notr' + (f === famOf(set) ? ' on' : '');
-      b.textContent = f;
-      b.onclick = () => selectSet(ALGSETS.find((a) => famOf(a) === f));
-      top.appendChild(b);
+    buildSetPicker(set, pick);
+  }
+
+  // ---------- the algorithm sets: puzzle, method (3x3), then the sets as a learning path ----------
+  let choosing = false, askNext = false; // the 3x3 method choice shows on the first visit (askNext: opened from a menu, not from a link) or when asked for
+  const openFold = new Set(); // the paths whose "More sets for later" is open
+  const lastIn = {}; // the last set opened per method or puzzle, to come back to it
+  const methodOf = (a) => (famOf(a) !== '3x3' ? famOf(a) : PATH_OF[a.id] ? PATH_OF[a.id].m : null);
+  function pathOf(fam, m) { // [main path, the sets for later]; a set missing from PATH goes at the end
+    const mine = ALGSETS.filter((a) => famOf(a) === fam);
+    const known = mine.filter((a) => PATH_OF[a.id] && methodOf(a) === m).sort((a, b) => PATH_OF[a.id].p - PATH_OF[b.id].p);
+    return [known.filter((a) => PATH_OF[a.id].lv === 1), known.filter((a) => PATH_OF[a.id].lv > 1).concat(mine.filter((a) => !PATH_OF[a.id]))];
+  }
+  const firstOf = (fam, m) => { const [main, later] = pathOf(fam, m); return lastIn[m] || main[0] || later[0]; };
+  function startOf(fam) { // where a tap on a puzzle goes
+    if (fam !== '3x3') return firstOf(fam, fam);
+    const m = raw('tt-method');
+    return m && METHOD_INFO.some((x) => x.id === m) ? firstOf(fam, m) : firstOf(fam, 'CFOP');
+  }
+  const linkTarget = (id) => (id === 'Beginner' ? BEGIN : [...COURSES, ...ALGSETS].find((x) => x.id === id));
+  function buildSetPicker(set, pick) {
+    const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
+    const fam = famOf(set);
+    const top = el('div', 'fams'); // first the puzzle
+    for (const f of [...new Set(ALGSETS.map(famOf))]) {
+      const b = el('button', 'pill notr' + (f === fam ? ' on' : ''), f, top);
+      if (f === fam) b.setAttribute('aria-current', 'true');
+      b.onclick = () => { askNext = true; selectSet(startOf(f)); };
     }
-    pick.appendChild(top);
-    const pill = (a, to) => { // which algorithm set
-      const b = document.createElement('button');
-      b.className = 'pill notr' + (a === set ? ' on' : '');
-      b.textContent = tr(a.n);
-      b.onclick = () => selectSet(a);
-      to.appendChild(b);
-    };
-    if (famOf(set) === '3x3') { // the 3x3 has sets for more than one method: one labelled row per method
-      const note = document.createElement('small');
-      note.textContent = 'CFOP and Roux are two different ways to solve the cube. Pick one of them: you do not need both.';
-      pick.appendChild(note);
-      for (const [label, ids] of METHODS) {
-        const sets = ids.map((id) => mine.find((a) => a.id === id)).filter(Boolean);
-        if (!sets.length) continue;
-        const row = document.createElement('div'), h = document.createElement('b');
-        row.className = 'method';
-        h.textContent = label;
-        row.appendChild(h);
-        for (const a of sets) pill(a, row);
-        pick.appendChild(row);
+    let m = fam;
+    if (fam === '3x3') {
+      if (choosing) { // which method: four buttons with one sentence each
+        $('list').classList.add('choosing');
+        const box = el('div', 'chooser');
+        el('h3', '', 'Which way do you solve the 3x3?', box);
+        el('small', '', 'You need only one. You can change it any time.', box);
+        const now = raw('tt-method');
+        for (const mi of METHOD_INFO) {
+          const b = el('button', 'choice' + (mi.id === 'CFOP' ? ' primary' : '') + (mi.id === 'OH' || mi.id === 'Fun' ? ' slim' : ''), '', box);
+          const sp = el('span', '', '', b);
+          el('b', 'notr', tr(mi.n), sp);
+          el('small', '', mi.text, sp);
+          if (mi.id === now) { b.setAttribute('aria-current', 'true'); el('i', '', '✔', b); }
+          b.onclick = () => { keep('tt-method', mi.id); choosing = false; selectSet(firstOf('3x3', mi.id)); };
+        }
+        el('small', '', 'Learning ZZ or Petrus? They finish with the CFOP sets for the top layer, so pick CFOP.', box);
+        return;
       }
-      for (const a of mine) if (!METHODS.some((m) => m[1].includes(a.id))) pill(a, pick); // a set nobody sorted yet still shows
-    } else for (const a of mine.length > 1 ? mine : []) pill(a, pick);
-    const info = WORDS.find((w) => w[0] === WORD_OF[set.id]);
-    if (info) { const sm = document.createElement('small'); sm.textContent = info[1]; pick.appendChild(sm); }
+      m = methodOf(set) || raw('tt-method') || 'CFOP';
+      if (methodOf(set)) keep('tt-method', m); // a set opened from a course or the search also counts as the choice
+      const row = el('div', 'method');
+      el('b', '', 'Method', row);
+      for (const mi of METHOD_INFO) {
+        const b = el('button', 'pill notr' + (mi.id === m ? ' on' : ''), tr(mi.short), row);
+        if (mi.id === m) b.setAttribute('aria-current', 'true');
+        b.onclick = () => { keep('tt-method', mi.id); selectSet(firstOf('3x3', mi.id)); };
+      }
+      el('button', 'link', 'Which one?', row).onclick = () => { choosing = true; showNav(S.set); $('list').scrollTop = 0; };
+    }
+    lastIn[m] = set;
+    const [main, later] = pathOf(fam, m);
+    const step = (a, n, to) => { // one set of the path: number, name, what it does, cases or progress
+      const li = el('li', '', '', to), b = el('button', 'step' + (a === set ? ' on' : ''), '', li), r = PATH_OF[a.id];
+      if (a === set) b.setAttribute('aria-current', 'true');
+      el('i', 'notr', String(n), b);
+      const sp = el('span', '', '', b);
+      el('b', 'notr', tr(a.n), sp);
+      if (r) el('small', '', r.line, sp);
+      const all = [].concat(...a.g.map((g) => g.c)), got = all.filter((k) => stat[favKey(k)] === 'learned').length;
+      el('em', '', got ? got + ' of ' + all.length + ' learned' : all.length === 1 ? '1 case' : all.length + ' cases', b);
+      b.onclick = () => selectSet(a);
+    };
+    const list = el('ol', 'path');
+    main.forEach((a, i) => step(a, i + 1, list));
+    if (later.length) {
+      const key = fam + '|' + m, open = openFold.has(key) || later.includes(set);
+      const fold = el('button', 'fold', 'More sets for later (' + later.length + ')');
+      const more = el('ol', 'path');
+      more.id = 'morepath';
+      more.start = main.length + 1;
+      fold.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fold.setAttribute('aria-controls', 'morepath');
+      more.hidden = !open;
+      later.forEach((a, i) => step(a, main.length + i + 1, more));
+      fold.onclick = () => {
+        const now = more.hidden;
+        more.hidden = !now;
+        fold.setAttribute('aria-expanded', now ? 'true' : 'false');
+        if (now) openFold.add(key); else openFold.delete(key);
+      };
+    }
+    const r = PATH_OF[set.id]; // the open set: what it does, what comes before and after
+    if (!r) return;
+    const box = el('div', 'setinfo');
+    el('b', 'notr', tr(set.n), box);
+    el('p', '', r.text, box);
+    for (const [label, ids] of [['Learn first:', r.first], ['Next:', r.next]]) {
+      const to = ids.map(linkTarget).filter(Boolean);
+      if (!to.length) continue;
+      const line = el('div', 'links', '', box);
+      el('span', '', label, line);
+      for (const x of to) {
+        const name = COURSES.includes(x) ? tr(itemLabel(x)) : tr(x.n) + (famOf(x) !== fam ? ' · ' + famOf(x) : '');
+        el('button', 'link notr', name, line).onclick = () => selectSet(x);
+      }
+    }
   }
 
   // ---------- pages: Home and Me ----------
@@ -2178,7 +2311,7 @@
       add('h2', '', "Learn to solve a Rubik's cube");
       add('p', '', 'Free. No account. No ads. Works offline.');
       const ch = add('div', 'choices');
-      const pick = (lv, set) => () => { level = lv; keep('tt-level', lv); selectSet(set); };
+      const pick = (lv, set) => () => { level = lv; keep('tt-level', lv); askNext = true; selectSet(set); };
       choice(ch, true, "I'm new", 'Teach me step by step', pick('new', BEGIN));
       choice(ch, false, 'I can solve it', 'I want to get faster', pick('fast', ALGSETS[0]));
       choice(ch, false, 'Solve my cube now', 'Enter the colours, get the moves', pick('new', FULL));
@@ -2199,7 +2332,7 @@
         add('div', 'progress').innerHTML = '<i style="width:' + Math.round(100 * done / BEGIN.g.length) + '%"></i>';
         add('small', '', done + ' of ' + BEGIN.g.length + ' steps done').style.color = 'var(--dim)';
       } else if (lastSet) choice(ch, true, 'Continue where you left off', lastSet.n + ' · ' + last[1], () => { selectSet(lastSet, last[1]); showDetail(); });
-      else choice(ch, true, 'Browse algorithms', 'F2L, OLL, PLL', () => selectSet(ALGSETS[0]));
+      else choice(ch, true, 'Browse algorithms', 'F2L, OLL, PLL', () => { askNext = true; selectSet(algSet); });
       const grid = add('div', 'tilegrid');
       const tile = (big, label, go) => { const b = add('button', 'tile', '', grid); add('b', 'notr', big, b); add('small', '', label, b); b.onclick = go; };
       const due = dueCount(), mine = daily[dayKey()];
@@ -3321,6 +3454,8 @@
     document.body.classList.toggle('lists', isList(set));
     $('what').style.display = 'none';
     document.querySelectorAll('.toast.hint').forEach((t) => t.remove());
+    choosing = askNext && famOf(set) === '3x3' && ALGSETS.includes(set) && !raw('tt-method'); // first visit: ask for the method
+    askNext = false;
     showNav(set);
     $('search').value = '';
     P.on = set === SOLVER;
@@ -3386,7 +3521,7 @@
     const label = document.createElement('span');
     label.textContent = s.label;
     s.button.appendChild(label);
-    s.button.onclick = () => (s.tabs ? selectSet(tabSet(s.last || s.tabs[0])) : showPage(s.id));
+    s.button.onclick = () => { if (s.tabs) { askNext = true; selectSet(tabSet(s.last || s.tabs[0])); } else showPage(s.id); };
     $('sets').appendChild(s.button);
   }
   $('logo').onclick = () => showPage('home');

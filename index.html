@@ -82,6 +82,39 @@
   #setpick .fams .pill { font-weight: 600; }
   #setpick .pill { padding: 4px 11px; font-size: 14px; }
   #setpick small { flex-basis: 100%; color: var(--dim); font-size: 13px; margin-top: 2px; }
+  /* algorithm sets: the method choice, the learning path, the fold and the box about the open set */
+  #setpick .pill { min-height: 36px; }
+  #setpick .method .link { padding: 6px 4px; font-size: 14px; min-height: 36px; }
+  #list.choosing #search, #list.choosing #cases { display: none; }
+  .chooser { flex-basis: 100%; display: grid; gap: 8px; }
+  .chooser h3 { margin: 4px 0 0; font-size: 17px; }
+  .chooser .choice { padding: 12px 14px; }
+  .chooser .choice b { font-size: 17px; }
+  .chooser .choice.slim b { font-size: 15px; }
+  #setpick .chooser .choice small { margin: 2px 0 0; display: block; }
+  #setpick .chooser .choice.primary small { color: #fff; }
+  #setpick ol.path { flex-basis: 100%; list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+  #setpick ol.path[hidden] { display: none; }
+  .step { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--panel); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .step:hover { border-color: var(--accent); }
+  .step.on { border-color: var(--fill); background: var(--sel); }
+  .step > i { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 13px sans-serif; background: var(--bg); border: 1px solid var(--line); color: var(--dim); }
+  .step.on > i { background: var(--fill); border-color: var(--fill); color: #fff; }
+  .step > span { flex: 1; min-width: 0; }
+  .step b { display: block; font-size: 15px; overflow-wrap: anywhere; }
+  #setpick .step small { display: block; margin: 1px 0 0; line-height: 1.3; }
+  .step em { flex: none; align-self: flex-start; margin-top: 2px; font-style: normal; font-size: 12px; color: var(--dim); white-space: nowrap; }
+  .fold { flex-basis: 100%; width: 100%; min-height: 44px; margin-top: 2px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px; background: none;
+    color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .fold::before { content: '▸ '; color: var(--accent); }
+  .fold[aria-expanded=true]::before { content: '▾ '; }
+  .fold:hover { border-color: var(--accent); }
+  .setinfo { flex-basis: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--sel); font-size: 14px; }
+  .setinfo p { margin: 4px 0 4px; line-height: 1.45; }
+  .setinfo .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; }
+  .setinfo .links > span { color: var(--dim); margin-right: 2px; }
+  .setinfo .link { padding: 8px 6px; min-height: 40px; text-align: left; }
   #page { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: 24px 18px 40px; }
   body.page #page { display: block; }
   body.page main, body.page #subnav { display: none; }
@@ -348,6 +381,7 @@
     .tab.on, .tab:hover { background: none; }
     #subnav { padding: 6px 10px; }
     .pill { padding: 8px 14px; }
+    #setpick .pill, #setpick .method .link { min-height: 40px; }
     #page { padding: 14px 14px 30px; }
     .home h2 { font-size: 24px; }
     #hero { width: 140px; height: 140px; }
@@ -452,6 +486,7 @@
 <script src="data/sets5.js"></script>
 <script src="data/sets6.js"></script>
 <script src="data/sets7.js"></script>
+<script src="data/sets8.js"></script>
 <script src="data/extra.js"></script>
 <script src="data/extra2.js"></script>
 <script src="data/learn.js"></script>
