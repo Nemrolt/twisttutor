@@ -1203,5 +1203,11 @@ window.TT_LANG = {
  "Other cases with three centres: first a set-up move.": "其他有三个中心块的情况：先做一步预备转动。",
  "Four centres": "四个中心块",
  "Other cases with four centres: first a set-up move.": "其他有四个中心块的情况：先做一步预备转动。",
- "Five centres": "五个中心块"
+ "Five centres": "五个中心块",
+ "CFOP and Roux are two different ways to solve the cube. Pick one of them: you do not need both.": "CFOP 和 Roux 是两种不同的还原方法。选一种就行:不需要两种都学。",
+ "CFOP method: the main sets": "CFOP 方法:主要公式集",
+ "CFOP method: extra sets for advanced solvers": "CFOP 方法:进阶额外公式集",
+ "CFOP with one hand": "单手 CFOP",
+ "Roux method": "Roux 方法",
+ "Just for fun": "纯属好玩"
 };

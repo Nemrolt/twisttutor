@@ -113,6 +113,14 @@
   const any = (list) => list[Math.floor(Math.random() * list.length)];
   let rnd = Math.random; // swapped for a date-seeded generator when making the daily scramble
   const MASK = { 'Cross': 'cross', 'F2L': 'f2l', 'Winter-Variation': 'oll', '2-Look-OLL': 'oll', 'OLL': 'oll' };
+  // which 3x3 algorithm set belongs to which solving method
+  const METHODS = [
+    ['CFOP method: the main sets', ['F2L', '2-Look-OLL', '2-Look-PLL', 'OLL', 'PLL']],
+    ['CFOP method: extra sets for advanced solvers', ['Winter-Variation', 'COLL', 'OLLCP', 'ZBLL']],
+    ['CFOP with one hand', ['OH-OLL', 'OH-PLL']],
+    ['Roux method', ['CMLL']],
+    ['Just for fun', ['Patterns']],
+  ];
   const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'Patterns': true, 'CMLL': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
 
@@ -1902,13 +1910,29 @@
       top.appendChild(b);
     }
     pick.appendChild(top);
-    for (const a of mine.length > 1 ? mine : []) { // which algorithm set
+    const pill = (a, to) => { // which algorithm set
       const b = document.createElement('button');
       b.className = 'pill notr' + (a === set ? ' on' : '');
       b.textContent = tr(a.n);
       b.onclick = () => selectSet(a);
-      pick.appendChild(b);
-    }
+      to.appendChild(b);
+    };
+    if (famOf(set) === '3x3') { // the 3x3 has sets for more than one method: one labelled row per method
+      const note = document.createElement('small');
+      note.textContent = 'CFOP and Roux are two different ways to solve the cube. Pick one of them: you do not need both.';
+      pick.appendChild(note);
+      for (const [label, ids] of METHODS) {
+        const sets = ids.map((id) => mine.find((a) => a.id === id)).filter(Boolean);
+        if (!sets.length) continue;
+        const row = document.createElement('div'), h = document.createElement('b');
+        row.className = 'method';
+        h.textContent = label;
+        row.appendChild(h);
+        for (const a of sets) pill(a, row);
+        pick.appendChild(row);
+      }
+      for (const a of mine) if (!METHODS.some((m) => m[1].includes(a.id))) pill(a, pick); // a set nobody sorted yet still shows
+    } else for (const a of mine.length > 1 ? mine : []) pill(a, pick);
     const info = WORDS.find((w) => w[0] === WORD_OF[set.id]);
     if (info) { const sm = document.createElement('small'); sm.textContent = info[1]; pick.appendChild(sm); }
   }
@@ -2900,10 +2924,17 @@
     opt(sel, 'learning', 'Cases I am learning (' + learning + ')');
     opt(sel, 'FAV', '★ Favorites (' + FAV.all.length + ')');
     opt(sel, 'slow', 'My slowest cases (' + Math.min(10, [...ORIGIN.keys()].filter(timeOf).length) + ')');
-    for (const fam of FAMS) { // one block per puzzle, so the list stays easy to scan
+    const blocks = []; // one block per puzzle, the 3x3 split by method, so the list stays easy to scan
+    for (const fam of FAMS) {
+      const sets = SETS.slice(1).filter((x) => famOf(x) === fam && !x.fwd);
+      if (fam !== '3x3') { blocks.push([fam, sets]); continue; }
+      for (const [label, ids] of METHODS) blocks.push(['3x3 · ' + tr(label), ids.map((id) => sets.find((x) => x.id === id)).filter(Boolean)]);
+      blocks.push(['3x3', sets.filter((x) => !METHODS.some((m) => m[1].includes(x.id)))]);
+    }
+    for (const [label, sets] of blocks) {
       const og = document.createElement('optgroup');
-      og.label = fam;
-      for (const set of SETS.slice(1)) if (famOf(set) === fam && !set.fwd) opt(og, set.id, tr(set.n) + ' (' + set.g.reduce((n, g) => n + g.c.length, 0) + ')');
+      og.label = label;
+      for (const set of sets) opt(og, set.id, tr(set.n) + ' (' + set.g.reduce((n, g) => n + g.c.length, 0) + ')');
       if (og.children.length) sel.appendChild(og);
     }
     sel.value = Q.src;

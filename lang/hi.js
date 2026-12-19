@@ -1203,5 +1203,11 @@ window.TT_LANG = {
  "Other cases with three centres: first a set-up move.": "तीन सेंटर वाले दूसरे केस: पहले एक तैयारी की चाल।",
  "Four centres": "चार सेंटर",
  "Other cases with four centres: first a set-up move.": "चार सेंटर वाले दूसरे केस: पहले एक तैयारी की चाल।",
- "Five centres": "पाँच सेंटर"
+ "Five centres": "पाँच सेंटर",
+ "CFOP and Roux are two different ways to solve the cube. Pick one of them: you do not need both.": "CFOP और Roux क्यूब हल करने के दो अलग तरीके हैं। इनमें से एक चुनें: आपको दोनों की ज़रूरत नहीं है।",
+ "CFOP method: the main sets": "CFOP तरीका: मुख्य सेट",
+ "CFOP method: extra sets for advanced solvers": "CFOP तरीका: आगे बढ़ चुके लोगों के लिए अतिरिक्त सेट",
+ "CFOP with one hand": "एक हाथ से CFOP",
+ "Roux method": "Roux तरीका",
+ "Just for fun": "सिर्फ़ मज़े के लिए"
 };

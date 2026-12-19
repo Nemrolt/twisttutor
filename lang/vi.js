@@ -1203,5 +1203,11 @@ window.TT_LANG = {
  "Other cases with three centres: first a set-up move.": "Các trường hợp khác với ba tâm: làm một nước chuẩn bị trước.",
  "Four centres": "Bốn tâm",
  "Other cases with four centres: first a set-up move.": "Các trường hợp khác với bốn tâm: làm một nước chuẩn bị trước.",
- "Five centres": "Năm tâm"
+ "Five centres": "Năm tâm",
+ "CFOP and Roux are two different ways to solve the cube. Pick one of them: you do not need both.": "CFOP và Roux là hai cách giải khối rubik khác nhau. Hãy chọn một cách: bạn không cần cả hai.",
+ "CFOP method: the main sets": "Phương pháp CFOP: các bộ chính",
+ "CFOP method: extra sets for advanced solvers": "Phương pháp CFOP: các bộ thêm cho người nâng cao",
+ "CFOP with one hand": "CFOP một tay",
+ "Roux method": "Phương pháp Roux",
+ "Just for fun": "Chỉ để vui"
 };
