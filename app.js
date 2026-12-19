@@ -13,6 +13,15 @@
     { n: 'Middle left, white front', a: [{ m: "D' L D" }] },
     { n: 'In place but flipped', a: [{ m: "F D' L D" }] },
   ] }] });
+  { // late additions to the Skewb sets: the two extra advanced cases join their groups, the intermediate set goes in front of the advanced one
+    const take = (id) => { const i = SETS.findIndex((s) => s.id === id); return i < 0 ? null : SETS.splice(i, 1)[0]; };
+    const more = take('Skewb-Advanced-More'), inter = take('Skewb-Intermediate'), at = SETS.findIndex((s) => s.id === 'Skewb-Sarah');
+    take('Skewb-Advanced-More-L5C'); // the same algorithms as the L5C set
+    if (more && at >= 0) for (const g of more.g) { const t = SETS[at].g.find((x) => x.n === g.n); if (t) t.c.push(...g.c); else SETS[at].g.push(g); }
+    // two printed entries of the advanced set show a case that is already in the set under another name
+    if (more && at >= 0) for (const g of SETS[at].g) g.c = g.c.filter((k) => k.n !== 'Pi + Z Perm Conjugates 2' && k.n !== 'Peanut + Wat Perm 3');
+    if (inter) SETS.splice(at < 0 ? SETS.length : at, 0, inter);
+  }
   const BEGIN = window.LEARN_SET; // beginner course: steps with explanations and playable examples
   const VIDEOS = window.VIDEOS || {};
   let learned = new Set();
@@ -116,14 +125,14 @@
   // which 3x3 algorithm set belongs to which solving method
   const METHODS = [
     ['CFOP method: the main sets', ['F2L', '2-Look-OLL', '2-Look-PLL', 'OLL', 'PLL']],
-    ['CFOP method: extra sets for advanced solvers', ['Winter-Variation', 'COLL', 'OLLCP', 'ZBLL']],
+    ['CFOP method: extra sets for advanced solvers', ['Winter-Variation', 'VHLS', 'VLS', 'COLL', 'OLLCP', 'ZBLL']],
     ['CFOP with one hand', ['OH-OLL', 'OH-PLL']],
     ['Roux method: the main sets', ['CMLL', 'LSE']],
     ['Roux method: extra set for advanced solvers', ['EOLR']],
     ['Roux method: specialist sets', ['SBLS', 'CMLL-OH']],
     ['Just for fun', ['Patterns']],
   ];
-  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'Patterns': true, 'CMLL': true, 'CMLL-OH': true, 'SBLS': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
+  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'VLS': true, 'VHLS': true, 'ZZ': true, 'Petrus': true, 'Patterns': true, 'CMLL': true, 'CMLL-OH': true, 'SBLS': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
 
   const S = {
@@ -2227,6 +2236,10 @@
     ['2-Look PLL', 'Move the top pieces to their places in two easier steps. Only 6 algorithms instead of 21.'],
     ['CFOP', 'The most used speed method: Cross, F2L, OLL, PLL.'],
     ['Winter Variation', 'Turns the top corners yellow while you put in the last F2L pair. For advanced solvers.'],
+    ['VHLS', 'Turns the four top edges yellow while you put in the last F2L pair, so the yellow cross is done for free. 32 cases, for advanced solvers.'],
+    ['VLS', 'Turns the whole top yellow while you put in the last F2L pair, also when top edges are flipped. It continues where Winter Variation stops. A very large set, for experts.'],
+    ['ZZ', 'A speed method: first turn all edges the right way and build a line, then finish the first two layers with only R, U and L turns, then the last layer.'],
+    ['Petrus', 'A speed method: build a small block, grow it, turn the edges the right way and finish with only R and U turns, then the last layer.'],
     ['COLL', 'Solves the top corners completely when the yellow cross is already there. For advanced solvers.'],
     ['OLLCP', 'Like OLL, but also puts the top corners in place. For experts.'],
     ['ZBLL', 'Solves the whole top layer with one algorithm when the yellow cross is already there. Hundreds of cases, for experts.'],
@@ -2255,7 +2268,7 @@
     ['Cutoff', 'A time you must beat in your first solves of a round to be allowed to do the rest.'],
     ['Pattern', 'A pretty picture made from a solved cube with a short series of turns.'],
   ];
-  const WORD_OF = { 'Cross': 'Cross', 'F2L': 'F2L', '2-Look-OLL': '2-Look OLL', 'OLL': 'OLL', '2-Look-PLL': '2-Look PLL', 'PLL': 'PLL', 'Winter-Variation': 'Winter Variation', 'COLL': 'COLL', 'OLLCP': 'OLLCP', 'ZBLL': 'ZBLL', 'CMLL': 'CMLL', 'LSE': 'LSE', 'EOLR': 'EOLR', 'SBLS': 'SBLS', 'CMLL-OH': 'CMLL one-handed' };
+  const WORD_OF = { 'Cross': 'Cross', 'F2L': 'F2L', '2-Look-OLL': '2-Look OLL', 'OLL': 'OLL', '2-Look-PLL': '2-Look PLL', 'PLL': 'PLL', 'Winter-Variation': 'Winter Variation', 'VLS': 'VLS', 'VHLS': 'VHLS', 'COLL': 'COLL', 'OLLCP': 'OLLCP', 'ZBLL': 'ZBLL', 'CMLL': 'CMLL', 'LSE': 'LSE', 'EOLR': 'EOLR', 'SBLS': 'SBLS', 'CMLL-OH': 'CMLL one-handed' };
   function showWord(word) {
     const w = WORDS.find((x) => x[0] === word);
     if (!w) return;

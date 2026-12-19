@@ -41,6 +41,8 @@
     [/^Friend: (.+)$/, 'Friend: {1}'],
     [/^fastest (.+)$/, 'fastest {1}'],
     [/^mean (.+)$/, 'mean {1}'],
+    [/^((?:Pair joined|Corner above the slot)[^.]+)\. ([^.]+)\. ([^.]+)\.$/, '{t1}. {t2}. {t3}.'],
+    [/^((?:Pair joined|Corner above the slot)[^.]+)\. ([^.]+)\.$/, '{t1}. {t2}.'],
     [/^(Corner [^·]+) · (edge .+)$/, '{t1} · {t2}'],
     [/^The last corner and edge of the right block are missing\. Corner: (.+?)\. Edge: (.+?)\. The algorithm leaves the middle slice turned; that is fine, the last six edges come later\.$/, 'The last corner and edge of the right block are missing. Corner: {t1}. Edge: {t2}. The algorithm leaves the middle slice turned; that is fine, the last six edges come later.'],
     [/^The last corner and edge of the right block are missing\. Corner: (.+?)\. Edge: (.+?)\.$/, 'The last corner and edge of the right block are missing. Corner: {t1}. Edge: {t2}.'],
