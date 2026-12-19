@@ -3465,21 +3465,6 @@
     const h = [...document.querySelectorAll('#cases h2')].find((el) => el._g === g);
     if (h && set.g.indexOf(g) > 0) h.scrollIntoView({ block: 'start' }); // the first step: stay at the top, where the course starts
   }
-  function heroSpin(cv) { // the slowly turning cube on the home screen
-    const size = 170, dpr = Math.min(2, window.devicePixelRatio || 1), c = cv.getContext('2d');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, cube = C.solved();
-    cv.width = cv.height = size * dpr;
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    let t0 = null;
-    const draw = (now) => {
-      if (!cv.isConnected) return;
-      if (t0 === null) t0 = now;
-      c.clearRect(0, 0, size, size);
-      C.draw3D(c, size, size, cube, { yaw: DEFAULT_VIEW.yaw + (still ? 0 : (now - t0) / 4000), pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: 'full', letters: cb });
-      if (!still) requestAnimationFrame(draw);
-    };
-    requestAnimationFrame(draw);
-  }
   function buildHome(box) {
     const wrap = document.createElement('div');
     wrap.className = 'home';
@@ -3492,7 +3477,7 @@
       b.onclick = go;
       return b;
     };
-    heroSpin(add('canvas'));
+    window.LOGO.play(add('canvas')); // the animated logo
     wrap.firstChild.id = 'hero';
     wrap.firstChild.setAttribute('role', 'img'); wrap.firstChild.setAttribute('aria-label', 'A turning cube');
     if (!level) { // first visit: say what this is and ask one question
