@@ -1,10 +1,12 @@
 // The animated logo: a cube whose loose tiles fly in and click into place, the top layer turns home, the cube spins, and it starts again.
 // LOGO.play(canvas) draws it into a square canvas until the canvas leaves the page.
-window.LOGO = { play(cv) {
+// LOGO.play(canvas, { still: true, lift }) draws one fixed picture instead, for icons.
+window.LOGO = { play(cv, o) {
+  o = o || {};
   const ctx = cv.getContext('2d');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = !!o.still || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const LOOP = 10000, TWIST = 0.62, LIFT = 1.9, PITCH = 0.52, DIST = 11;
+  const LOOP = 10000, TWIST = 0.62, LIFT = o.lift || 1.9, PITCH = 0.52, DIST = 11;
   const BODY = '#0b0d14';
   const FACES = [
     { n: [0, 1, 0], u: [1, 0, 0], v: [0, 0, 1], c: ['#ffe95e', '#ffb300'], d: '#a86a00' },
@@ -34,6 +36,7 @@ window.LOGO = { play(cv) {
     size();
     if (!W) { requestAnimationFrame(frame); return; } // not on the page yet
     started = true;
+    if (still) now = 3000; // one fixed, well-posed picture
     const p = still ? 0.02 : (now % LOOP) / LOOP;
     // timeline: tiles fly in, the top layer turns home, a full spin, tiles pop out and the layer turns back
     const out = ease((p - 0.60) / 0.20); // the tiles leave while the cube spins
@@ -43,8 +46,8 @@ window.LOGO = { play(cv) {
     const k = raw.map((x) => snap(x) * (1 - out));
     const click = raw.map((x) => (out > 0 || x < 0.88 ? 0 : Math.max(0, 1 - (x - 0.88) / 0.45))); // 1 at the moment it snaps in, fading
     const twist = TWIST * (1 - ease((p - 0.42) / 0.10) + ease((p - 0.62) / 0.22));
-    const yaw = -1.05 + 0.5 * Math.min(1, p / 0.52) + (Math.PI * 2 - 0.5) * ease((p - 0.52) / 0.40) + 0.5 * 0; // ends one full turn later
-    const yawEnd = yaw + (p > 0.88 ? 0.5 * (p - 0.88) / 0.12 * 0 : 0);
+    const yaw = -1.05 + 0.5 * Math.min(1, p / 0.52) + (Math.PI * 2 - 0.5) * ease((p - 0.52) / 0.40); // ends one full turn later
+    const yawEnd = still ? -0.8 : yaw;
     
 
     const view = (q, top) => rotX(rotY(top ? rotY(q, twist) : q, yawEnd), PITCH);
