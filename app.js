@@ -291,6 +291,7 @@
       r.old = r.best !== null && !r.last.includes(r.best) ? r.best : null;
       delete r.last; delete r.best;
     }
+    if (!Array.isArray(r.ss)) r.ss = r.from ? [r.from] : []; // moments "Start a new session" was pressed (r.from = the latest)
     return r;
   }
   const eff = (s) => (s.p === 'dnf' ? Infinity : s.ms + (s.p === 2 ? 2000 : 0));
@@ -499,25 +500,127 @@
     paintTimer();
     buildList();
   }
-  function drawTimeChart(cv, solves) {
-    const pts = solves.slice(0, 50).reverse().map(eff).filter((t) => t !== Infinity);
-    const w = 320, h = 96, dpr = window.devicePixelRatio || 1;
+  // ----- timer statistics: progress chart, sessions, distribution -----
+  const cssVar = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d);
+  // Solves (newest first) for the range chosen above the chart, returned oldest first.
+  function rangeSolves(r) {
+    const all = r.solves.slice().reverse(), k = T.range || '50';
+    if (k === 'session') return all.filter((s) => s.d >= (r.from || 0));
+    return k === 'all' ? all : all.slice(-(+k || 50));
+  }
+  // Past sessions: the boundaries in r.ss are the moments "Start a new session" was pressed.
+  function sessionsOf(r) {
+    const bounds = (r.ss || []).slice().sort((a, b) => a - b), groups = [[]];
+    r.solves.slice().reverse().forEach((s) => {
+      let k = 0;
+      while (k < bounds.length && s.d >= bounds[k]) k++;
+      while (groups.length <= k) groups.push([]);
+      groups[k].push(s);
+    });
+    const out = groups.map((g, k) => ({ g, cur: k === bounds.length && bounds.length > 0 })).filter((x) => x.g.length);
+    return out.reverse().slice(0, 20).map((x) => {
+      const ok = x.g.map(eff).filter((t) => t !== Infinity), first = x.g[0].d;
+      return { n: x.g.length, cur: x.cur, date: first, best: ok.length ? Math.min(...ok) : null, mean: ok.length ? ok.reduce((a, b) => a + b, 0) / ok.length : null };
+    });
+  }
+  function drawTimeChart(cv, list) { // list: solves, oldest first
+    const w = 320, h = 172, dpr = window.devicePixelRatio || 1;
     cv.width = w * dpr; cv.height = h * dpr;
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const lo = Math.min(...pts), hi = Math.max(...pts), span = hi - lo || 1;
-    const x = (i) => 8 + i * (w - 16) / (pts.length - 1), y = (t) => 16 + (hi - t) / span * (h - 32);
-    c.strokeStyle = '#7c6cff'; c.lineWidth = 2; c.lineJoin = 'round';
-    c.beginPath();
-    pts.forEach((t, i) => (i ? c.lineTo(x(i), y(t)) : c.moveTo(x(i), y(t))));
-    c.stroke();
-    pts.forEach((t, i) => {
-      c.fillStyle = t === lo ? '#e0a100' : '#7c6cff';
-      c.beginPath(); c.arc(x(i), y(t), t === lo ? 4 : 2.5, 0, 7); c.fill();
+    const cDim = cssVar('--dim', '#a3abc9'), cA = cssVar('--accent', '#8b7dff'), cB = cssVar('--accent2', '#35d0a5'), cLine = cssVar('--line', '#2e3552'), cTxt = cssVar('--text', '#e9ecf8'), cGold = cssVar('--gold', '#ffc83d');
+    const n = list.length, single = list.map((s) => eff(s));
+    const ao = (k) => list.map((_, i) => (i + 1 >= k ? avgOf(list.slice(i + 1 - k, i + 1)) : Infinity));
+    const a5 = ao(5), a12 = ao(12), fin = (arr) => arr.filter((t) => t !== Infinity);
+    const vals = fin(single).concat(fin(a5), fin(a12));
+    if (!vals.length) return;
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.06 || 500;
+    lo -= pad; hi += pad;
+    const L = 42, R = 8, T0 = 26, B = h - 10, x = (i) => (n > 1 ? L + i * (w - L - R) / (n - 1) : (L + w - R) / 2), y = (t) => T0 + (hi - t) / (hi - lo) * (B - T0);
+    c.font = '11px sans-serif'; c.textBaseline = 'middle';
+    c.strokeStyle = cLine; c.lineWidth = 1; c.setLineDash([]);
+    for (const yy of [T0, B]) { c.beginPath(); c.moveTo(L, yy); c.lineTo(w - R, yy); c.stroke(); }
+    c.fillStyle = cDim; c.textAlign = 'right';
+    c.fillText(fmtTime(Math.round(hi)), L - 4, T0 + 1);
+    c.fillText(fmtTime(Math.round(lo)), L - 4, B - 1);
+    const line = (arr, color, width, dash, dots) => {
+      c.strokeStyle = color; c.fillStyle = color; c.lineWidth = width; c.setLineDash(dash); c.lineJoin = 'round'; c.lineCap = dash[0] < 3 ? 'round' : 'butt';
+      let pen = false;
+      c.beginPath();
+      arr.forEach((t, i) => {
+        if (t === Infinity) { if (!dots) pen = false; return; }
+        if (pen) c.lineTo(x(i), y(t)); else c.moveTo(x(i), y(t));
+        pen = true;
+      });
+      c.stroke();
+      if (dots) { c.setLineDash([]); arr.forEach((t, i) => { if (t !== Infinity) { c.beginPath(); c.arc(x(i), y(t), n > 60 ? 1.5 : 2.2, 0, 7); c.fill(); } }); }
+    };
+    line(single, cDim, 1.25, [], true);
+    line(a12, cB, 2.6, [2, 4], false);
+    line(a5, cA, 2.2, [8, 4], false);
+    c.setLineDash([]);
+    // marker on the best single time
+    const ok = fin(single);
+    let bestI = -1;
+    if (ok.length) { const b = Math.min(...ok); bestI = single.indexOf(b); }
+    if (bestI >= 0) {
+      const bx = x(bestI), by = y(single[bestI]);
+      c.beginPath(); c.moveTo(bx, by - 7); c.lineTo(bx + 6, by); c.lineTo(bx, by + 7); c.lineTo(bx - 6, by); c.closePath();
+      c.fillStyle = cGold; c.fill(); c.strokeStyle = cTxt; c.lineWidth = 1.5; c.stroke();
+      const lab = fmtTime(single[bestI]), tw = c.measureText(lab).width;
+      c.fillStyle = cTxt; c.textAlign = 'left';
+      c.lineWidth = 3.5; c.lineJoin = 'round'; c.strokeStyle = cssVar('--panel2', '#20253b'); c.strokeText(lab, bx > w / 2 ? bx - 10 - tw : bx + 10, by);
+      c.fillText(lab, bx > w / 2 ? bx - 10 - tw : bx + 10, by); // beside the marker, towards the middle of the chart
+    }
+    // legend
+    let lx = 6;
+    const legend = (text, draw) => {
+      draw(lx); lx += 24;
+      const t = tr(text); c.fillStyle = cTxt; c.textAlign = 'left'; c.fillText(t, lx, 10);
+      lx += c.measureText(t).width + 12;
+    };
+    const sample = (color, width, dash, dot) => (px) => {
+      c.strokeStyle = color; c.fillStyle = color; c.lineWidth = width; c.setLineDash(dash); c.lineCap = dash[0] < 3 ? 'round' : 'butt';
+      c.beginPath(); c.moveTo(px, 10); c.lineTo(px + 18, 10); c.stroke(); c.setLineDash([]);
+      if (dot) { c.beginPath(); c.arc(px + 9, 10, 2.5, 0, 7); c.fill(); }
+    };
+    legend(tr('Single'), sample(cDim, 1.25, [], true));
+    legend('Ao5', sample(cA, 2.2, [8, 4], false));
+    legend('Ao12', sample(cB, 2.6, [2, 4], false));
+    legend(tr('Best'), (px) => {
+      c.beginPath(); c.moveTo(px + 9, 3); c.lineTo(px + 15, 10); c.lineTo(px + 9, 17); c.lineTo(px + 3, 10); c.closePath();
+      c.fillStyle = cGold; c.fill(); c.strokeStyle = cTxt; c.lineWidth = 1.2; c.stroke();
     });
-    c.fillStyle = '#98a0c0'; c.font = '11px sans-serif';
-    c.fillText(tr('slowest ' + fmtTime(hi)), 6, 11);
-    c.fillText(tr('fastest ' + fmtTime(lo)), 6, h - 3);
+  }
+  // Time bands: bar width is chosen so there are at most 12 bars. Returns the bar width in seconds (null when nothing to draw).
+  function drawDistChart(cv, list) {
+    const times = list.map(eff).filter((t) => t !== Infinity);
+    if (!times.length) return null;
+    const lo = Math.min(...times), hi = Math.max(...times);
+    const step = [500, 1000, 2000, 5000, 10000, 15000, 30000, 60000, 120000, 300000].find((s) => Math.floor(hi / s) - Math.floor(lo / s) + 1 <= 12) || 600000;
+    const first = Math.floor(lo / step), nb = Math.floor(hi / step) - first + 1, bins = new Array(nb).fill(0);
+    times.forEach((t) => { bins[Math.floor(t / step) - first]++; });
+    const w = 320, h = 118, dpr = window.devicePixelRatio || 1;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cDim = cssVar('--dim', '#a3abc9'), cB = cssVar('--accent2', '#35d0a5'), cLine = cssVar('--line', '#2e3552'), cTxt = cssVar('--text', '#e9ecf8');
+    const mx = Math.max(...bins), L = 8, R = 8, top = 18, bot = h - 20, bw = (w - L - R) / nb;
+    c.font = '11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const lab = (ms) => { const s = ms / 1000; return s >= 60 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : String(s); };
+    bins.forEach((k, i) => {
+      const bx = L + i * bw, bh = k / mx * (bot - top);
+      if (k) {
+        c.fillStyle = cB; c.fillRect(bx + 2, bot - bh, bw - 4, bh);
+        c.strokeStyle = cTxt; c.lineWidth = 1; c.strokeRect(bx + 2.5, bot - bh + .5, bw - 5, bh - 1);
+        c.fillStyle = cTxt; c.fillText(String(k), bx + bw / 2, bot - bh - 8);
+      }
+      if (nb <= 8 || i % 2 === 0) { c.fillStyle = cDim; c.fillText(lab((first + i) * step), bx + bw / 2, bot + 11); }
+    });
+    c.strokeStyle = cLine; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(L, bot + .5); c.lineTo(w - R, bot + .5); c.stroke();
+    return step / 1000;
   }
   function buildTimerPanel(box) {
     const r = record(), st = timerStats(r);
@@ -566,7 +669,7 @@
       tile('Mean', fmtTime(okS.length ? okS.reduce((a, b) => a + b, 0) / okS.length : null));
       nb.className = 'btn'; nb.textContent = 'Start a new session';
       nb.title = 'Your times stay saved; only the session numbers start again';
-      nb.onclick = () => { r.from = Date.now(); saveTimes(); buildList(); };
+      nb.onclick = () => { if (ses.length) { r.from = Date.now(); r.ss.push(r.from); } saveTimes(); buildList(); };
       wrap.append(h, row, nb);
       const withSteps = r.solves.filter((s) => s.s && s.p !== 'dnf').slice(0, 12);
       if (withSteps.length) { // average time per step over the last solves that have step times
@@ -583,12 +686,43 @@
         wrap.append(h3, tb);
       }
     }
-    if (r.solves.filter((s) => eff(s) !== Infinity).length >= 2) {
-      const h = document.createElement('h2'), cv = document.createElement('canvas');
-      h.textContent = 'Progress · last ' + Math.min(50, r.solves.length) + ' solves';
-      cv.className = 'chart';
-      drawTimeChart(cv, r.solves);
-      wrap.append(h, cv);
+    if (r.solves.length) { // progress chart, with its range choice, and the distribution of times
+      const h = document.createElement('h2'), rs = document.createElement('select'), cv = document.createElement('canvas'), note = document.createElement('small');
+      const cv2 = document.createElement('canvas'), h4 = document.createElement('h2'), cap = document.createElement('small');
+      h.textContent = 'Progress';
+      for (const [v, text] of [['50', 'Last 50'], ['200', 'Last 200'], ['all', 'All solves'], ['session', 'This session']]) rs.add(new Option(text, v, false, v === (T.range || '50')));
+      rs.style.margin = '0 0 8px';
+      cv.className = 'chart'; cv2.className = 'chart';
+      h4.textContent = 'Distribution of times';
+      const paint = () => {
+        const list = rangeSolves(r), enough = list.filter((s) => eff(s) !== Infinity).length >= 2;
+        cv.style.display = enough ? '' : 'none';
+        note.textContent = enough ? '' : 'Not enough times in this range yet';
+        if (enough) drawTimeChart(cv, list);
+        const step = enough ? drawDistChart(cv2, list) : null;
+        cv2.style.display = h4.style.display = cap.style.display = step ? '' : 'none';
+        cap.textContent = step ? 'Each bar is ' + step + ' s wide' : '';
+      };
+      rs.onchange = () => { T.range = rs.value; rs.blur(); paint(); };
+      paint();
+      wrap.append(h, rs, cv, note, h4, cv2, cap);
+    }
+    const past = sessionsOf(r);
+    if (past.length) { // list of sessions, newest first
+      const h = document.createElement('h2');
+      h.textContent = 'Sessions';
+      wrap.appendChild(h);
+      for (const x of past) {
+        const row = document.createElement('div'), span = (t, b) => { const e = document.createElement(b ? 'b' : 'span'); e.textContent = t; row.appendChild(e); };
+        row.style.cssText = 'display:flex;flex-wrap:wrap;gap:2px 12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px';
+        const d = x.date ? new Date(x.date) : null;
+        span(d ? d.toLocaleDateString(document.documentElement.lang || undefined, d.getFullYear() === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }) : 'Earlier', true);
+        span(x.n === 1 ? '1 solve' : x.n + ' solves');
+        span('best ' + fmtTime(x.best));
+        span('mean ' + fmtTime(x.mean));
+        if (x.cur) span('Current');
+        wrap.appendChild(row);
+      }
     }
     const h2 = document.createElement('h2');
     h2.textContent = 'Last 10 times';
@@ -714,8 +848,14 @@
 
   // ---------- guides: what to learn next, play any algorithm, competitions, print sheet ----------
   const TOKEN = /^(?:[RLUDFBMESrludfbxyz]|[RLUDFB]w)(?:2|'|2')?$/;
+  let guideOpen = false;
+  const unfold = (text) => { // (R U)3 or [R U]3 -> R U R U R U
+    let t = text.replace(/\[/g, '(').replace(/\]/g, ')');
+    for (let i = 0; i < 6 && /\(/.test(t); i++) t = t.replace(/\(([^()]*)\)\s*(\d?)/g, (m, inner, n) => (' ' + inner + ' ').repeat(Math.min(+n || 1, 9)));
+    return t;
+  };
   function playTyped(text, fwd, msg) {
-    const clean = text.replace(/[’`]/g, "'").replace(/[()]/g, ' ').trim().split(/\s+/).filter(Boolean);
+    const clean = unfold(text.replace(/[’`]/g, "'")).replace(/[()]/g, ' ').trim().split(/\s+/).filter(Boolean);
     if (!clean.length || clean.length > 120 || !clean.every((t) => TOKEN.test(t))) { if (msg) msg.textContent = "I cannot read that. Use letters like R U2 F', separated by spaces."; return false; }
     if (msg) msg.textContent = '';
     TYPED.a[0].m = clean.join(' '); TYPED.fwd = !!fwd;
@@ -1541,7 +1681,7 @@
       $('group').textContent = 'Shortest solution for your cross';
       S.moves = C.parseAlg(P.solution);
       row.append(P.solution || '—');
-      note.textContent = S.moves.length ? S.moves.length + ' moves – the fewest possible' : 'This cross is already solved';
+      note.textContent = S.moves.length === 1 ? '1 move – the fewest possible' : S.moves.length ? S.moves.length + ' moves – the fewest possible' : 'This cross is already solved';
     }
     row.appendChild(note);
     box.appendChild(row);
@@ -2352,10 +2492,10 @@
       c.font = '700 40px system-ui, sans-serif'; c.fillText('TwistTutor', mid, 140);
       c.fillStyle = '#1b1d29'; c.font = '700 84px Georgia, serif'; c.fillText(tr('Certificate'), mid, 270);
       c.font = '30px system-ui, sans-serif'; c.fillStyle = '#555c70'; c.fillText(tr('This certifies that'), mid, 350);
-      c.fillStyle = '#1b1d29'; c.font = '700 60px Georgia, serif'; c.fillText(inp.value.trim() || '· · ·', mid, 440);
+      c.fillStyle = '#1b1d29'; { const name = inp.value.trim() || '· · ·'; let px = 60; do { c.font = '700 ' + px + 'px Georgia, serif'; px -= 2; } while (px > 20 && c.measureText(name).width > 1040); c.fillText(name, mid, 440); }
       c.font = '30px system-ui, sans-serif'; c.fillStyle = '#555c70'; c.fillText(tr('has completed every step of'), mid, 520);
       c.fillStyle = '#5b46d6'; c.font = '700 56px system-ui, sans-serif'; c.fillText(tr(course.n), mid, 610);
-      c.fillStyle = '#555c70'; c.font = '28px system-ui, sans-serif'; c.fillText(new Date().toLocaleDateString(), mid, 720);
+      c.fillStyle = '#555c70'; c.font = '28px system-ui, sans-serif'; c.fillText(new Date().toLocaleDateString(document.documentElement.lang || undefined), mid, 720);
     };
     inp.oninput = draw;
     save.className = 'btn go'; save.textContent = 'Save as picture';
@@ -2851,7 +2991,7 @@
     if (S.set === TIMER) { buildTimerPanel(box); return; }
     if (S.set === TRAIN) { buildTrainPanel(box); return; }
     if (S.set === FULL) { buildFullPanel(box); return; }
-    if (S.set === GUIDE) { buildGuidePanel(box); return; }
+    if (S.set === GUIDE) { buildGuidePanel(box); if (isPhone() && !guideOpen) { guideOpen = true; setTimeout(() => setSheet(sheetStops()[2])); } return; }
     if (SETS.includes(S.set) && !q) { // how much of this set is learned
       const all = [].concat(...S.set.g.map((g) => g.c)), n = (v) => all.filter((k) => stat[favKey(k)] === v).length;
       const wrap = document.createElement('div'), bar = document.createElement('div'), txt = document.createElement('small');
@@ -2959,6 +3099,7 @@
     }
   }
   function selectSet(set, caseName) {
+    if (set !== GUIDE) guideOpen = false;
     S.set = set;
     S.page = null;
     document.body.classList.remove('page', 'detail');
