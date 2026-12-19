@@ -844,7 +844,7 @@
     const table = document.createElement('table');
     table.className = 'times';
     r.solves.slice(0, 10).forEach((s, i) => {
-      const tr = table.insertRow(), cell = () => tr.insertCell();
+      const row = table.insertRow(), cell = () => row.insertCell();
       cell().textContent = i === 0 ? 'latest' : '#' + (i + 1);
       cell().textContent = solveText(s) + (eff(s) === st.best ? '  ★' : '') + (s.s ? '  (' + s.s.map((v, j) => fmtTime(v - (j ? s.s[j - 1] : 0))).concat(fmtTime(s.ms - s.s[s.s.length - 1])).join(' · ') + ')' : '');
       const act = cell();
