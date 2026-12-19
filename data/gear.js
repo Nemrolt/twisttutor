@@ -859,6 +859,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/dayan-guhong-pro-plus-3x3-magnetic-core-magnets-55mm",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/dayan-guhong-pro-3x3-55mm-maglev",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/dayan-guhong-pro-3x3-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=DaYan%20GuHong%20Pro%2B%203x3%20M",
+     "kind": "search",
+     "q": "DaYan GuHong Pro+ 3x3 M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=DaYan%20GuHong%20Pro%2B%203x3%20M",
+     "kind": "search",
+     "q": "DaYan GuHong Pro+ 3x3 M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=DaYan%20GuHong%20Pro%2B%203x3%20M",
+     "kind": "search",
+     "q": "DaYan GuHong Pro+ 3x3 M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/DaYan%20GuHong%20Pro%2B%203x3%20M",
+     "kind": "search",
+     "q": "DaYan GuHong Pro+ 3x3 M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/DaYan%20GuHong%20Pro%2B%203x3%20M",
+     "kind": "search",
+     "q": "DaYan GuHong Pro+ 3x3 M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=DaYan%20GuHong%20Pro%2B%203x3%20M",
+     "kind": "search",
+     "q": "DaYan GuHong Pro+ 3x3 M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=DaYan%20GuHong%20Pro%2B%203x3%20M",
+     "kind": "search",
+     "q": "DaYan GuHong Pro+ 3x3 M",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -928,6 +1058,128 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-356-rs-2-3x3",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-356-rs/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20356%20RS%202%203x3",
+     "kind": "search",
+     "q": "GAN 356 RS 2 3x3",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20356%20RS%202%203x3",
+     "kind": "search",
+     "q": "GAN 356 RS 2 3x3",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20356%20RS%202%203x3",
+     "kind": "search",
+     "q": "GAN 356 RS 2 3x3",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20356%20RS%202%203x3",
+     "kind": "search",
+     "q": "GAN 356 RS 2 3x3",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20356%20RS%202%203x3",
+     "kind": "search",
+     "q": "GAN 356 RS 2 3x3",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20356%20RS%202%203x3",
+     "kind": "search",
+     "q": "GAN 356 RS 2 3x3",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20356%20RS%202%203x3",
+     "kind": "search",
+     "q": "GAN 356 RS 2 3x3",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -988,6 +1240,25 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/gan-monstergo-352-m-3x3/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/monstergo-3x3-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-monstergo-352-m-3x3/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -1079,6 +1350,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-rs3-m-2020-3x3-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-rs3-m-2020",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-rs3m-2020/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20RS3M%202020%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M 2020 3x3",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20RS3M%202020%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M 2020 3x3",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20RS3M%202020%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M 2020 3x3",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20RS3M%202020%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M 2020 3x3",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20RS3M%202020%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M 2020 3x3",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20RS3M%202020%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M 2020 3x3",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20RS3M%202020%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M 2020 3x3",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -1196,6 +1597,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-rs3-m-3x3-v5-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://thecubicle.com/products/moyu-rs3-m-v5-3x3-ball-core-uv-robot-cube-stand",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-rs3m-v5-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20RS3M%20V5%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M V5 3x3",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20RS3M%20V5%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M V5 3x3",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20RS3M%20V5%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M V5 3x3",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20RS3M%20V5%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M V5 3x3",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20RS3M%20V5%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M V5 3x3",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20RS3M%20V5%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M V5 3x3",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20RS3M%20V5%203x3",
+     "kind": "search",
+     "q": "MoYu RS3M V5 3x3",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -1294,6 +1825,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-super-rs3-m-3x3-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-super-rs3-m-2022-3x3-ball-core-magnetic-core-maglev",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-super-rs3m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20Super%20RS3M",
+     "kind": "search",
+     "q": "MoYu Super RS3M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20Super%20RS3M",
+     "kind": "search",
+     "q": "MoYu Super RS3M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20Super%20RS3M",
+     "kind": "search",
+     "q": "MoYu Super RS3M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20Super%20RS3M",
+     "kind": "search",
+     "q": "MoYu Super RS3M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20Super%20RS3M",
+     "kind": "search",
+     "q": "MoYu Super RS3M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20Super%20RS3M",
+     "kind": "search",
+     "q": "MoYu Super RS3M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20Super%20RS3M",
+     "kind": "search",
+     "q": "MoYu Super RS3M",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -1375,6 +2036,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-warrior-m-3x3-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/qiyi-warrior-m-3x3-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-warrior-m-3x3-magnetic-speedcube/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20Warrior%20M%203x3",
+     "kind": "search",
+     "q": "QiYi Warrior M 3x3",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20Warrior%20M%203x3",
+     "kind": "search",
+     "q": "QiYi Warrior M 3x3",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20Warrior%20M%203x3",
+     "kind": "search",
+     "q": "QiYi Warrior M 3x3",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20Warrior%20M%203x3",
+     "kind": "search",
+     "q": "QiYi Warrior M 3x3",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20Warrior%20M%203x3",
+     "kind": "search",
+     "q": "QiYi Warrior M 3x3",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20Warrior%20M%203x3",
+     "kind": "search",
+     "q": "QiYi Warrior M 3x3",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20Warrior%20M%203x3",
+     "kind": "search",
+     "q": "QiYi Warrior M 3x3",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -1408,6 +2199,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/original-rubiks-cube-3x3",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/rubiks-official-3x3-next-gen",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/rubiks-cube-original/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=Rubik's%20Cube%203x3",
+     "kind": "search",
+     "q": "Rubik's Cube 3x3",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=Rubik's%20Cube%203x3",
+     "kind": "search",
+     "q": "Rubik's Cube 3x3",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=Rubik's%20Cube%203x3",
+     "kind": "search",
+     "q": "Rubik's Cube 3x3",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/Rubik's%20Cube%203x3",
+     "kind": "search",
+     "q": "Rubik's Cube 3x3",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/Rubik's%20Cube%203x3",
+     "kind": "search",
+     "q": "Rubik's Cube 3x3",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=Rubik's%20Cube%203x3",
+     "kind": "search",
+     "q": "Rubik's Cube 3x3",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=Rubik's%20Cube%203x3",
+     "kind": "search",
+     "q": "Rubik's Cube 3x3",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -1448,6 +2369,119 @@ window.GEAR = {
      "url": "https://speedcubeshop.com/products/yuxin-little-magic-3x3",
      "regions": [
       "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yuxin-little-magic-3x3",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YuXin%20Little%20Magic%203x3",
+     "kind": "search",
+     "q": "YuXin Little Magic 3x3",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YuXin%20Little%20Magic%203x3",
+     "kind": "search",
+     "q": "YuXin Little Magic 3x3",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YuXin%20Little%20Magic%203x3",
+     "kind": "search",
+     "q": "YuXin Little Magic 3x3",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YuXin%20Little%20Magic%203x3",
+     "kind": "search",
+     "q": "YuXin Little Magic 3x3",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YuXin%20Little%20Magic%203x3",
+     "kind": "search",
+     "q": "YuXin Little Magic 3x3",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YuXin%20Little%20Magic%203x3",
+     "kind": "search",
+     "q": "YuXin Little Magic 3x3",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YuXin%20Little%20Magic%203x3",
+     "kind": "search",
+     "q": "YuXin Little Magic 3x3",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -1532,6 +2566,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-356-me-3x3-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/en-gb/products/gan356-m-lite",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-356-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20356%20M",
+     "kind": "search",
+     "q": "GAN 356 M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20356%20M",
+     "kind": "search",
+     "q": "GAN 356 M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20356%20M",
+     "kind": "search",
+     "q": "GAN 356 M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20356%20M",
+     "kind": "search",
+     "q": "GAN 356 M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20356%20M",
+     "kind": "search",
+     "q": "GAN 356 M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20356%20M",
+     "kind": "search",
+     "q": "GAN 356 M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20356%20M",
+     "kind": "search",
+     "q": "GAN 356 M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -1643,6 +2807,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-v100-3x3-magnetic-maglev-core-magnets-1",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan-v100-maglev-uv-3x3",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-v100-maglev-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20V100%20MagLev",
+     "kind": "search",
+     "q": "GAN V100 MagLev",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20V100%20MagLev",
+     "kind": "search",
+     "q": "GAN V100 MagLev",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20V100%20MagLev",
+     "kind": "search",
+     "q": "GAN V100 MagLev",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20V100%20MagLev",
+     "kind": "search",
+     "q": "GAN V100 MagLev",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20V100%20MagLev",
+     "kind": "search",
+     "q": "GAN V100 MagLev",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20V100%20MagLev",
+     "kind": "search",
+     "q": "GAN V100 MagLev",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20V100%20MagLev",
+     "kind": "search",
+     "q": "GAN V100 MagLev",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -1748,6 +3042,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-weilong-3x3-v11-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-weilong-v11-3x3-20-magnet-ball-core-maglev-uv",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-weilong-v11-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20WeiLong%20V11",
+     "kind": "search",
+     "q": "MoYu WeiLong V11",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20WeiLong%20V11",
+     "kind": "search",
+     "q": "MoYu WeiLong V11",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20WeiLong%20V11",
+     "kind": "search",
+     "q": "MoYu WeiLong V11",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20WeiLong%20V11",
+     "kind": "search",
+     "q": "MoYu WeiLong V11",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20WeiLong%20V11",
+     "kind": "search",
+     "q": "MoYu WeiLong V11",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20WeiLong%20V11",
+     "kind": "search",
+     "q": "MoYu WeiLong V11",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20WeiLong%20V11",
+     "kind": "search",
+     "q": "MoYu WeiLong V11",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -1838,6 +3262,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/x-man-tornado-3x3-v4-flagship-magnetic-core-magnets",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/x-man-tornado-v4-m-3x3-flagship",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/x-man-tornado-v4-m-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=X-Man%20Tornado%20V4",
+     "kind": "search",
+     "q": "X-Man Tornado V4",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=X-Man%20Tornado%20V4",
+     "kind": "search",
+     "q": "X-Man Tornado V4",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=X-Man%20Tornado%20V4",
+     "kind": "search",
+     "q": "X-Man Tornado V4",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/X-Man%20Tornado%20V4",
+     "kind": "search",
+     "q": "X-Man Tornado V4",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/X-Man%20Tornado%20V4",
+     "kind": "search",
+     "q": "X-Man Tornado V4",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=X-Man%20Tornado%20V4",
+     "kind": "search",
+     "q": "X-Man Tornado V4",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=X-Man%20Tornado%20V4",
+     "kind": "search",
+     "q": "X-Man Tornado V4",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -1883,6 +3437,49 @@ window.GEAR = {
     {
      "n": "Atoutcubes",
      "url": "https://www.atoutcubes.com/fr/meilleur-cube-3x3/66214-yj-mgc-evo-3x3x3-v2-ball-core.html",
+     "regions": [
+      "eu"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yj-mgc-evo-v2-3x3-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/yj-mgc-evo-3x3",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/yj-mgc-evo-3x3-v2/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "KewbzUK",
+     "url": "https://kewbz.co.uk/products/yj-mgc-evo-3x3",
+     "kind": "product",
+     "regions": [
+      "uk"
+     ]
+    },
+    {
+     "n": "Atoutcubes",
+     "url": "https://www.atoutcubes.com/fr/meilleur-cube-3x3/66214-yj-mgc-evo-3x3x3-v2-ball-core.html",
+     "kind": "product",
      "regions": [
       "eu"
      ]
@@ -1983,6 +3580,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-weilong-ferrocore-v2-3x3-magnetic-20-magnet-ball-core",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-weilong-ferrocore-v2-3x3-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/ferrocore-v2-moyu-weilong-v11-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20WeiLong%20V11%20Ferrocore%20V2",
+     "kind": "search",
+     "q": "MoYu WeiLong V11 Ferrocore V2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20WeiLong%20V11%20Ferrocore%20V2",
+     "kind": "search",
+     "q": "MoYu WeiLong V11 Ferrocore V2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20WeiLong%20V11%20Ferrocore%20V2",
+     "kind": "search",
+     "q": "MoYu WeiLong V11 Ferrocore V2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20WeiLong%20V11%20Ferrocore%20V2",
+     "kind": "search",
+     "q": "MoYu WeiLong V11 Ferrocore V2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20WeiLong%20V11%20Ferrocore%20V2",
+     "kind": "search",
+     "q": "MoYu WeiLong V11 Ferrocore V2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20WeiLong%20V11%20Ferrocore%20V2",
+     "kind": "search",
+     "q": "MoYu WeiLong V11 Ferrocore V2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20WeiLong%20V11%20Ferrocore%20V2",
+     "kind": "search",
+     "q": "MoYu WeiLong V11 Ferrocore V2",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -2053,6 +3780,137 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-15-3x3-magnetic-maglev-core-magnets-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/product-category/brands/gan/page/2/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/gan-15-maglev/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%2015%20MagLev",
+     "kind": "search",
+     "q": "GAN 15 MagLev",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%2015%20MagLev",
+     "kind": "search",
+     "q": "GAN 15 MagLev",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%2015%20MagLev",
+     "kind": "search",
+     "q": "GAN 15 MagLev",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%2015%20MagLev",
+     "kind": "search",
+     "q": "GAN 15 MagLev",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%2015%20MagLev",
+     "kind": "search",
+     "q": "GAN 15 MagLev",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%2015%20MagLev",
+     "kind": "search",
+     "q": "GAN 15 MagLev",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%2015%20MagLev",
+     "kind": "search",
+     "q": "GAN 15 MagLev",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -2157,6 +4015,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-16-3x3-max-magnetic-maglev-core-magnets-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan16-maglev-max-uv-3x3",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-16-maglev-max-uv-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%2016%20MagLev%20Max",
+     "kind": "search",
+     "q": "GAN 16 MagLev Max",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%2016%20MagLev%20Max",
+     "kind": "search",
+     "q": "GAN 16 MagLev Max",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%2016%20MagLev%20Max",
+     "kind": "search",
+     "q": "GAN 16 MagLev Max",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%2016%20MagLev%20Max",
+     "kind": "search",
+     "q": "GAN 16 MagLev Max",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%2016%20MagLev%20Max",
+     "kind": "search",
+     "q": "GAN 16 MagLev Max",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%2016%20MagLev%20Max",
+     "kind": "search",
+     "q": "GAN 16 MagLev Max",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%2016%20MagLev%20Max",
+     "kind": "search",
+     "q": "GAN 16 MagLev Max",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -2259,6 +4247,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-17-magdrive-3x3-magnetic-maglev-ball-core-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan17-magdrive-uv-3x3",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-17-magdrive-uv-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%2017%20MagDrive",
+     "kind": "search",
+     "q": "GAN 17 MagDrive",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%2017%20MagDrive",
+     "kind": "search",
+     "q": "GAN 17 MagDrive",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%2017%20MagDrive",
+     "kind": "search",
+     "q": "GAN 17 MagDrive",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%2017%20MagDrive",
+     "kind": "search",
+     "q": "GAN 17 MagDrive",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%2017%20MagDrive",
+     "kind": "search",
+     "q": "GAN 17 MagDrive",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%2017%20MagDrive",
+     "kind": "search",
+     "q": "GAN 17 MagDrive",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%2017%20MagDrive",
+     "kind": "search",
+     "q": "GAN 17 MagDrive",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -2350,6 +4468,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-super-weilong-3x3-v2-magnetic-maglev-20-magnet-ball-core-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-super-weilong-3x3-v2-20-magnet-ball-core-maglev-uv",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-super-weilong-v2-3x3-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20Super%20WeiLong%20V2",
+     "kind": "search",
+     "q": "MoYu Super WeiLong V2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20Super%20WeiLong%20V2",
+     "kind": "search",
+     "q": "MoYu Super WeiLong V2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20Super%20WeiLong%20V2",
+     "kind": "search",
+     "q": "MoYu Super WeiLong V2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20Super%20WeiLong%20V2",
+     "kind": "search",
+     "q": "MoYu Super WeiLong V2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20Super%20WeiLong%20V2",
+     "kind": "search",
+     "q": "MoYu Super WeiLong V2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20Super%20WeiLong%20V2",
+     "kind": "search",
+     "q": "MoYu Super WeiLong V2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20Super%20WeiLong%20V2",
+     "kind": "search",
+     "q": "MoYu Super WeiLong V2",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -2453,6 +4701,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/x-man-tornado-3x3-v5-flagship-magnetic-ball-core-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/x-man-tornado-v5-3x3-flagship",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/x-man-tornado-v5-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=X-Man%20Tornado%20V5",
+     "kind": "search",
+     "q": "X-Man Tornado V5",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=X-Man%20Tornado%20V5",
+     "kind": "search",
+     "q": "X-Man Tornado V5",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=X-Man%20Tornado%20V5",
+     "kind": "search",
+     "q": "X-Man Tornado V5",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/X-Man%20Tornado%20V5",
+     "kind": "search",
+     "q": "X-Man Tornado V5",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/X-Man%20Tornado%20V5",
+     "kind": "search",
+     "q": "X-Man Tornado V5",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=X-Man%20Tornado%20V5",
+     "kind": "search",
+     "q": "X-Man Tornado V5",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=X-Man%20Tornado%20V5",
+     "kind": "search",
+     "q": "X-Man Tornado V5",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -2528,6 +4906,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-rs2-m-evolution-2x2-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-rs2-m-evolution-2x2",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/speedcubers-recommendations/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20RS2%20M%20Evolution%202x2",
+     "kind": "search",
+     "q": "MoYu RS2 M Evolution 2x2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20RS2%20M%20Evolution%202x2",
+     "kind": "search",
+     "q": "MoYu RS2 M Evolution 2x2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20RS2%20M%20Evolution%202x2",
+     "kind": "search",
+     "q": "MoYu RS2 M Evolution 2x2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20RS2%20M%20Evolution%202x2",
+     "kind": "search",
+     "q": "MoYu RS2 M Evolution 2x2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20RS2%20M%20Evolution%202x2",
+     "kind": "search",
+     "q": "MoYu RS2 M Evolution 2x2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20RS2%20M%20Evolution%202x2",
+     "kind": "search",
+     "q": "MoYu RS2 M Evolution 2x2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20RS2%20M%20Evolution%202x2",
+     "kind": "search",
+     "q": "MoYu RS2 M Evolution 2x2",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -2613,6 +5121,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-m-pro-2x2-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://thecubicle.com/products/qiyi-m-pro-2x2-ball-core",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-m-pro-2x2/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20M%20Pro%202x2",
+     "kind": "search",
+     "q": "QiYi M Pro 2x2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20M%20Pro%202x2",
+     "kind": "search",
+     "q": "QiYi M Pro 2x2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20M%20Pro%202x2",
+     "kind": "search",
+     "q": "QiYi M Pro 2x2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20M%20Pro%202x2",
+     "kind": "search",
+     "q": "QiYi M Pro 2x2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20M%20Pro%202x2",
+     "kind": "search",
+     "q": "QiYi M Pro 2x2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20M%20Pro%202x2",
+     "kind": "search",
+     "q": "QiYi M Pro 2x2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20M%20Pro%202x2",
+     "kind": "search",
+     "q": "QiYi M Pro 2x2",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -2666,6 +5304,120 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-qidi-s2/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20QiDi%20S2%202x2",
+     "kind": "search",
+     "q": "QiYi QiDi S2 2x2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20QiDi%20S2%202x2",
+     "kind": "search",
+     "q": "QiYi QiDi S2 2x2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20QiDi%20S2%202x2",
+     "kind": "search",
+     "q": "QiYi QiDi S2 2x2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20QiDi%20S2%202x2",
+     "kind": "search",
+     "q": "QiYi QiDi S2 2x2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20QiDi%20S2%202x2",
+     "kind": "search",
+     "q": "QiYi QiDi S2 2x2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20QiDi%20S2%202x2",
+     "kind": "search",
+     "q": "QiYi QiDi S2 2x2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20QiDi%20S2%202x2",
+     "kind": "search",
+     "q": "QiYi QiDi S2 2x2",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -2752,6 +5504,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yj-mgc-2x2-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/yj-mgc-2x2",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/yj-mgc-beta-2x2-ball-core-uv/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YJ%20MGC%20Beta%202x2",
+     "kind": "search",
+     "q": "YJ MGC Beta 2x2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YJ%20MGC%20Beta%202x2",
+     "kind": "search",
+     "q": "YJ MGC Beta 2x2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YJ%20MGC%20Beta%202x2",
+     "kind": "search",
+     "q": "YJ MGC Beta 2x2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YJ%20MGC%20Beta%202x2",
+     "kind": "search",
+     "q": "YJ MGC Beta 2x2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YJ%20MGC%20Beta%202x2",
+     "kind": "search",
+     "q": "YJ MGC Beta 2x2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YJ%20MGC%20Beta%202x2",
+     "kind": "search",
+     "q": "YJ MGC Beta 2x2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YJ%20MGC%20Beta%202x2",
+     "kind": "search",
+     "q": "YJ MGC Beta 2x2",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -2860,6 +5742,144 @@ window.GEAR = {
       "world"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-251-2x2-air-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://thecubicle.com/products/gan-251-m-pro",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-251-m-pro-air-leap/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "GAN",
+     "url": "https://www.gancube.com/products/gan251-m-flagship-2x2-magnetic-cube-series",
+     "kind": "product",
+     "regions": [
+      "world"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20251%20M%20Pro",
+     "kind": "search",
+     "q": "GAN 251 M Pro",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20251%20M%20Pro",
+     "kind": "search",
+     "q": "GAN 251 M Pro",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20251%20M%20Pro",
+     "kind": "search",
+     "q": "GAN 251 M Pro",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20251%20M%20Pro",
+     "kind": "search",
+     "q": "GAN 251 M Pro",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20251%20M%20Pro",
+     "kind": "search",
+     "q": "GAN 251 M Pro",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20251%20M%20Pro",
+     "kind": "search",
+     "q": "GAN 251 M Pro",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20251%20M%20Pro",
+     "kind": "search",
+     "q": "GAN 251 M Pro",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -2943,6 +5963,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-weipo-2x2-v5-magnetic-20-magnet-ball-core-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-weipo-v5-2x2-ball-core-uv",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-weipo-v5-2x2/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20WeiPo%20V5%202x2",
+     "kind": "search",
+     "q": "MoYu WeiPo V5 2x2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20WeiPo%20V5%202x2",
+     "kind": "search",
+     "q": "MoYu WeiPo V5 2x2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20WeiPo%20V5%202x2",
+     "kind": "search",
+     "q": "MoYu WeiPo V5 2x2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20WeiPo%20V5%202x2",
+     "kind": "search",
+     "q": "MoYu WeiPo V5 2x2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20WeiPo%20V5%202x2",
+     "kind": "search",
+     "q": "MoYu WeiPo V5 2x2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20WeiPo%20V5%202x2",
+     "kind": "search",
+     "q": "MoYu WeiPo V5 2x2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20WeiPo%20V5%202x2",
+     "kind": "search",
+     "q": "MoYu WeiPo V5 2x2",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -3020,6 +6170,128 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-meilong-4x4-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/mfjs-meilong-4x4-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MFJS%20Meilong%204x4%20M",
+     "kind": "search",
+     "q": "MFJS Meilong 4x4 M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MFJS%20Meilong%204x4%20M",
+     "kind": "search",
+     "q": "MFJS Meilong 4x4 M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MFJS%20Meilong%204x4%20M",
+     "kind": "search",
+     "q": "MFJS Meilong 4x4 M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MFJS%20Meilong%204x4%20M",
+     "kind": "search",
+     "q": "MFJS Meilong 4x4 M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MFJS%20Meilong%204x4%20M",
+     "kind": "search",
+     "q": "MFJS Meilong 4x4 M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MFJS%20Meilong%204x4%20M",
+     "kind": "search",
+     "q": "MFJS Meilong 4x4 M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MFJS%20Meilong%204x4%20M",
+     "kind": "search",
+     "q": "MFJS Meilong 4x4 M",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -3094,6 +6366,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-m-pro-4x4-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/qiyi-m-pro-4x4-v2-ball-core-uv",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-m-pro-4x4-v2-ball-core-uv/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20M%20Pro%204x4%20V2",
+     "kind": "search",
+     "q": "QiYi M Pro 4x4 V2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20M%20Pro%204x4%20V2",
+     "kind": "search",
+     "q": "QiYi M Pro 4x4 V2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20M%20Pro%204x4%20V2",
+     "kind": "search",
+     "q": "QiYi M Pro 4x4 V2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20M%20Pro%204x4%20V2",
+     "kind": "search",
+     "q": "QiYi M Pro 4x4 V2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20M%20Pro%204x4%20V2",
+     "kind": "search",
+     "q": "QiYi M Pro 4x4 V2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20M%20Pro%204x4%20V2",
+     "kind": "search",
+     "q": "QiYi M Pro 4x4 V2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20M%20Pro%204x4%20V2",
+     "kind": "search",
+     "q": "QiYi M Pro 4x4 V2",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -3176,6 +6578,120 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/vin-cube-4x4-v2-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=Vin%20Cube%204x4%20V2%20M",
+     "kind": "search",
+     "q": "Vin Cube 4x4 V2 M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=Vin%20Cube%204x4%20V2%20M",
+     "kind": "search",
+     "q": "Vin Cube 4x4 V2 M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=Vin%20Cube%204x4%20V2%20M",
+     "kind": "search",
+     "q": "Vin Cube 4x4 V2 M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/Vin%20Cube%204x4%20V2%20M",
+     "kind": "search",
+     "q": "Vin Cube 4x4 V2 M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/Vin%20Cube%204x4%20V2%20M",
+     "kind": "search",
+     "q": "Vin Cube 4x4 V2 M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=Vin%20Cube%204x4%20V2%20M",
+     "kind": "search",
+     "q": "Vin Cube 4x4 V2 M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=Vin%20Cube%204x4%20V2%20M",
+     "kind": "search",
+     "q": "Vin Cube 4x4 V2 M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -3267,6 +6783,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yj-mgc-elite-4x4-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/yj-mgc-4x4",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/yj-mgc-4x4/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YJ%20MGC%204x4",
+     "kind": "search",
+     "q": "YJ MGC 4x4",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YJ%20MGC%204x4",
+     "kind": "search",
+     "q": "YJ MGC 4x4",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YJ%20MGC%204x4",
+     "kind": "search",
+     "q": "YJ MGC 4x4",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YJ%20MGC%204x4",
+     "kind": "search",
+     "q": "YJ MGC 4x4",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YJ%20MGC%204x4",
+     "kind": "search",
+     "q": "YJ MGC 4x4",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YJ%20MGC%204x4",
+     "kind": "search",
+     "q": "YJ MGC 4x4",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YJ%20MGC%204x4",
+     "kind": "search",
+     "q": "YJ MGC 4x4",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -3353,6 +6999,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-460-4x4-v2-sp-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan460-m-v2-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-460-m-v2/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20460%20M%20V2%204x4",
+     "kind": "search",
+     "q": "GAN 460 M V2 4x4",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20460%20M%20V2%204x4",
+     "kind": "search",
+     "q": "GAN 460 M V2 4x4",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20460%20M%20V2%204x4",
+     "kind": "search",
+     "q": "GAN 460 M V2 4x4",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20460%20M%20V2%204x4",
+     "kind": "search",
+     "q": "GAN 460 M V2 4x4",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20460%20M%20V2%204x4",
+     "kind": "search",
+     "q": "GAN 460 M V2 4x4",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20460%20M%20V2%204x4",
+     "kind": "search",
+     "q": "GAN 460 M V2 4x4",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20460%20M%20V2%204x4",
+     "kind": "search",
+     "q": "GAN 460 M V2 4x4",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -3459,6 +7235,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-aosu-4x4-v7-single-track-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-aosu-v7-4x4-single-track",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-aosu-v7-4x4-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20AoSu%20V7%204x4",
+     "kind": "search",
+     "q": "MoYu AoSu V7 4x4",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20AoSu%20V7%204x4",
+     "kind": "search",
+     "q": "MoYu AoSu V7 4x4",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20AoSu%20V7%204x4",
+     "kind": "search",
+     "q": "MoYu AoSu V7 4x4",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20AoSu%20V7%204x4",
+     "kind": "search",
+     "q": "MoYu AoSu V7 4x4",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20AoSu%20V7%204x4",
+     "kind": "search",
+     "q": "MoYu AoSu V7 4x4",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20AoSu%20V7%204x4",
+     "kind": "search",
+     "q": "MoYu AoSu V7 4x4",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20AoSu%20V7%204x4",
+     "kind": "search",
+     "q": "MoYu AoSu V7 4x4",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -3529,6 +7435,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-meilong-5x5",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/mofang-jiaoshi-meilong-5x5/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MFJS%20MeiLong%205x5%20M",
+     "kind": "search",
+     "q": "MFJS MeiLong 5x5 M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MFJS%20MeiLong%205x5%20M",
+     "kind": "search",
+     "q": "MFJS MeiLong 5x5 M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MFJS%20MeiLong%205x5%20M",
+     "kind": "search",
+     "q": "MFJS MeiLong 5x5 M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MFJS%20MeiLong%205x5%20M",
+     "kind": "search",
+     "q": "MFJS MeiLong 5x5 M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MFJS%20MeiLong%205x5%20M",
+     "kind": "search",
+     "q": "MFJS MeiLong 5x5 M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MFJS%20MeiLong%205x5%20M",
+     "kind": "search",
+     "q": "MFJS MeiLong 5x5 M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MFJS%20MeiLong%205x5%20M",
+     "kind": "search",
+     "q": "MFJS MeiLong 5x5 M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -3618,6 +7646,136 @@ window.GEAR = {
       "eu"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-warrior-5x5-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-warrior-5x5/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Atoutcubes",
+     "url": "https://www.atoutcubes.com/en/5x5-cubes/68983-qiyi-warrior-5x5-magnetico-uv-4000000022190.html",
+     "kind": "product",
+     "regions": [
+      "eu"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20Warrior%205x5",
+     "kind": "search",
+     "q": "QiYi Warrior 5x5",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20Warrior%205x5",
+     "kind": "search",
+     "q": "QiYi Warrior 5x5",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20Warrior%205x5",
+     "kind": "search",
+     "q": "QiYi Warrior 5x5",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20Warrior%205x5",
+     "kind": "search",
+     "q": "QiYi Warrior 5x5",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20Warrior%205x5",
+     "kind": "search",
+     "q": "QiYi Warrior 5x5",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20Warrior%205x5",
+     "kind": "search",
+     "q": "QiYi Warrior 5x5",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20Warrior%205x5",
+     "kind": "search",
+     "q": "QiYi Warrior 5x5",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -3693,6 +7851,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yj-mgc-5x5-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/yj-mgc-5x5",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/yj-mgc-5x5/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YJ%20MGC%205x5",
+     "kind": "search",
+     "q": "YJ MGC 5x5",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YJ%20MGC%205x5",
+     "kind": "search",
+     "q": "YJ MGC 5x5",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YJ%20MGC%205x5",
+     "kind": "search",
+     "q": "YJ MGC 5x5",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YJ%20MGC%205x5",
+     "kind": "search",
+     "q": "YJ MGC 5x5",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YJ%20MGC%205x5",
+     "kind": "search",
+     "q": "YJ MGC 5x5",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YJ%20MGC%205x5",
+     "kind": "search",
+     "q": "YJ MGC 5x5",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YJ%20MGC%205x5",
+     "kind": "search",
+     "q": "YJ MGC 5x5",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -3719,6 +8007,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/m-pro-5x5-magnetic-ball-core-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-m-pro-5x5/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20M%20Pro%205x5",
+     "kind": "search",
+     "q": "QiYi M Pro 5x5",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20M%20Pro%205x5",
+     "kind": "search",
+     "q": "QiYi M Pro 5x5",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20M%20Pro%205x5",
+     "kind": "search",
+     "q": "QiYi M Pro 5x5",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20M%20Pro%205x5",
+     "kind": "search",
+     "q": "QiYi M Pro 5x5",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20M%20Pro%205x5",
+     "kind": "search",
+     "q": "QiYi M Pro 5x5",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20M%20Pro%205x5",
+     "kind": "search",
+     "q": "QiYi M Pro 5x5",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20M%20Pro%205x5",
+     "kind": "search",
+     "q": "QiYi M Pro 5x5",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -3803,6 +8213,137 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/x-man-hong-5x5-magnetic-ball-core-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/x-man-hong-5x5-m-ball-core-uv/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/qiyi-xmd-hong-5x5-uv-coated/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=X-Man%20Hong%205x5%20M",
+     "kind": "search",
+     "q": "X-Man Hong 5x5 M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=X-Man%20Hong%205x5%20M",
+     "kind": "search",
+     "q": "X-Man Hong 5x5 M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=X-Man%20Hong%205x5%20M",
+     "kind": "search",
+     "q": "X-Man Hong 5x5 M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/X-Man%20Hong%205x5%20M",
+     "kind": "search",
+     "q": "X-Man Hong 5x5 M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/X-Man%20Hong%205x5%20M",
+     "kind": "search",
+     "q": "X-Man Hong 5x5 M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=X-Man%20Hong%205x5%20M",
+     "kind": "search",
+     "q": "X-Man Hong 5x5 M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=X-Man%20Hong%205x5%20M",
+     "kind": "search",
+     "q": "X-Man Hong 5x5 M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -3892,6 +8433,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-562-5x5-magnetic-core-magnets",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan562-m-5x5-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-562-m-5x5/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20562%20M%205x5",
+     "kind": "search",
+     "q": "GAN 562 M 5x5",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20562%20M%205x5",
+     "kind": "search",
+     "q": "GAN 562 M 5x5",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20562%20M%205x5",
+     "kind": "search",
+     "q": "GAN 562 M 5x5",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20562%20M%205x5",
+     "kind": "search",
+     "q": "GAN 562 M 5x5",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20562%20M%205x5",
+     "kind": "search",
+     "q": "GAN 562 M 5x5",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20562%20M%205x5",
+     "kind": "search",
+     "q": "GAN 562 M 5x5",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20562%20M%205x5",
+     "kind": "search",
+     "q": "GAN 562 M 5x5",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -3991,6 +8662,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-aochuang-5x5-v6-single-track-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-aochuang-v6-5x5-single-track",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-aochuang-v6-5x5-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20AoChuang%20V6%205x5%20M",
+     "kind": "search",
+     "q": "MoYu AoChuang V6 5x5 M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20AoChuang%20V6%205x5%20M",
+     "kind": "search",
+     "q": "MoYu AoChuang V6 5x5 M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20AoChuang%20V6%205x5%20M",
+     "kind": "search",
+     "q": "MoYu AoChuang V6 5x5 M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20AoChuang%20V6%205x5%20M",
+     "kind": "search",
+     "q": "MoYu AoChuang V6 5x5 M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20AoChuang%20V6%205x5%20M",
+     "kind": "search",
+     "q": "MoYu AoChuang V6 5x5 M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20AoChuang%20V6%205x5%20M",
+     "kind": "search",
+     "q": "MoYu AoChuang V6 5x5 M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20AoChuang%20V6%205x5%20M",
+     "kind": "search",
+     "q": "MoYu AoChuang V6 5x5 M",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -4052,6 +8853,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-warrior-6x6",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-warrior-6x6/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20Warrior%206x6",
+     "kind": "search",
+     "q": "QiYi Warrior 6x6",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20Warrior%206x6",
+     "kind": "search",
+     "q": "QiYi Warrior 6x6",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20Warrior%206x6",
+     "kind": "search",
+     "q": "QiYi Warrior 6x6",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20Warrior%206x6",
+     "kind": "search",
+     "q": "QiYi Warrior 6x6",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20Warrior%206x6",
+     "kind": "search",
+     "q": "QiYi Warrior 6x6",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20Warrior%206x6",
+     "kind": "search",
+     "q": "QiYi Warrior 6x6",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20Warrior%206x6",
+     "kind": "search",
+     "q": "QiYi Warrior 6x6",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -4132,6 +9055,145 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yj-mgc-6x6-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/yj-mgc-6x6",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/yj-mgc-6x6/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/yj-mgc-6x6-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YJ%20MGC%206x6",
+     "kind": "search",
+     "q": "YJ MGC 6x6",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YJ%20MGC%206x6",
+     "kind": "search",
+     "q": "YJ MGC 6x6",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YJ%20MGC%206x6",
+     "kind": "search",
+     "q": "YJ MGC 6x6",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YJ%20MGC%206x6",
+     "kind": "search",
+     "q": "YJ MGC 6x6",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YJ%20MGC%206x6",
+     "kind": "search",
+     "q": "YJ MGC 6x6",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YJ%20MGC%206x6",
+     "kind": "search",
+     "q": "YJ MGC 6x6",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YJ%20MGC%206x6",
+     "kind": "search",
+     "q": "YJ MGC 6x6",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -4204,6 +9266,128 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-aoshi-6x6-v4-double-track-magnetic-ball-core",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-aoshi-wr-m-6x6/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20AoShi%20WR%20M%206x6",
+     "kind": "search",
+     "q": "MoYu AoShi WR M 6x6",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20AoShi%20WR%20M%206x6",
+     "kind": "search",
+     "q": "MoYu AoShi WR M 6x6",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20AoShi%20WR%20M%206x6",
+     "kind": "search",
+     "q": "MoYu AoShi WR M 6x6",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20AoShi%20WR%20M%206x6",
+     "kind": "search",
+     "q": "MoYu AoShi WR M 6x6",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20AoShi%20WR%20M%206x6",
+     "kind": "search",
+     "q": "MoYu AoShi WR M 6x6",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20AoShi%20WR%20M%206x6",
+     "kind": "search",
+     "q": "MoYu AoShi WR M 6x6",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20AoShi%20WR%20M%206x6",
+     "kind": "search",
+     "q": "MoYu AoShi WR M 6x6",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -4245,6 +9429,127 @@ window.GEAR = {
      "url": "https://www.thecubicle.com/products/mfjs-meilong-7x7-v2-m",
      "regions": [
       "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-meilong-7x7-v2-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/mfjs-meilong-7x7-v2-m",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20MeiLong%207x7%20V2M",
+     "kind": "search",
+     "q": "MoYu MeiLong 7x7 V2M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20MeiLong%207x7%20V2M",
+     "kind": "search",
+     "q": "MoYu MeiLong 7x7 V2M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20MeiLong%207x7%20V2M",
+     "kind": "search",
+     "q": "MoYu MeiLong 7x7 V2M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20MeiLong%207x7%20V2M",
+     "kind": "search",
+     "q": "MoYu MeiLong 7x7 V2M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20MeiLong%207x7%20V2M",
+     "kind": "search",
+     "q": "MoYu MeiLong 7x7 V2M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20MeiLong%207x7%20V2M",
+     "kind": "search",
+     "q": "MoYu MeiLong 7x7 V2M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20MeiLong%207x7%20V2M",
+     "kind": "search",
+     "q": "MoYu MeiLong 7x7 V2M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -4323,6 +9628,128 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-warrior-7x7-magnetic-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-warrior-7x7/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20Warrior%207x7",
+     "kind": "search",
+     "q": "QiYi Warrior 7x7",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20Warrior%207x7",
+     "kind": "search",
+     "q": "QiYi Warrior 7x7",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20Warrior%207x7",
+     "kind": "search",
+     "q": "QiYi Warrior 7x7",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20Warrior%207x7",
+     "kind": "search",
+     "q": "QiYi Warrior 7x7",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20Warrior%207x7",
+     "kind": "search",
+     "q": "QiYi Warrior 7x7",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20Warrior%207x7",
+     "kind": "search",
+     "q": "QiYi Warrior 7x7",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20Warrior%207x7",
+     "kind": "search",
+     "q": "QiYi Warrior 7x7",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -4370,6 +9797,127 @@ window.GEAR = {
      "url": "https://www.thecubicle.com/products/yj-mgc-7x7",
      "regions": [
       "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yj-mgc-7x7-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/yj-mgc-7x7",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YJ%20MGC%207x7",
+     "kind": "search",
+     "q": "YJ MGC 7x7",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YJ%20MGC%207x7",
+     "kind": "search",
+     "q": "YJ MGC 7x7",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YJ%20MGC%207x7",
+     "kind": "search",
+     "q": "YJ MGC 7x7",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YJ%20MGC%207x7",
+     "kind": "search",
+     "q": "YJ MGC 7x7",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YJ%20MGC%207x7",
+     "kind": "search",
+     "q": "YJ MGC 7x7",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YJ%20MGC%207x7",
+     "kind": "search",
+     "q": "YJ MGC 7x7",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YJ%20MGC%207x7",
+     "kind": "search",
+     "q": "YJ MGC 7x7",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -4467,6 +10015,145 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-aofu-7x7-v5-triple-track-magnetic-ball-core",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-aofu-v5-7x7-magnetic-triple-track",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-aofu-v5-7x7-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/moyu-aofu-v5-7x7/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20AoFu%20V5%207x7",
+     "kind": "search",
+     "q": "MoYu AoFu V5 7x7",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20AoFu%20V5%207x7",
+     "kind": "search",
+     "q": "MoYu AoFu V5 7x7",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20AoFu%20V5%207x7",
+     "kind": "search",
+     "q": "MoYu AoFu V5 7x7",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20AoFu%20V5%207x7",
+     "kind": "search",
+     "q": "MoYu AoFu V5 7x7",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20AoFu%20V5%207x7",
+     "kind": "search",
+     "q": "MoYu AoFu V5 7x7",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20AoFu%20V5%207x7",
+     "kind": "search",
+     "q": "MoYu AoFu V5 7x7",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20AoFu%20V5%207x7",
+     "kind": "search",
+     "q": "MoYu AoFu V5 7x7",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -4519,6 +10206,17 @@ window.GEAR = {
     {
      "n": "speedcube.nl",
      "url": "https://www.speedcube.nl/en/speedcube/moyu-aofu-wrm-7x7/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/moyu-aofu-wrm-7x7/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -4603,6 +10301,145 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/collections/Pyraminx",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/mfjs-meilong-pyraminx-v2-m",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-weilong-pyraminx-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/moyu-meilong-pyraminx/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20MeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu MeiLong Pyraminx",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20MeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu MeiLong Pyraminx",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20MeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu MeiLong Pyraminx",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20MeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu MeiLong Pyraminx",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20MeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu MeiLong Pyraminx",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20MeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu MeiLong Pyraminx",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20MeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu MeiLong Pyraminx",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -4696,6 +10533,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/collections/Pyraminx",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-rs-pyraminx-m-maglev",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-rs-pyraminx-m",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20RS%20Pyraminx%20M",
+     "kind": "search",
+     "q": "MoYu RS Pyraminx M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20RS%20Pyraminx%20M",
+     "kind": "search",
+     "q": "MoYu RS Pyraminx M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20RS%20Pyraminx%20M",
+     "kind": "search",
+     "q": "MoYu RS Pyraminx M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20RS%20Pyraminx%20M",
+     "kind": "search",
+     "q": "MoYu RS Pyraminx M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20RS%20Pyraminx%20M",
+     "kind": "search",
+     "q": "MoYu RS Pyraminx M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20RS%20Pyraminx%20M",
+     "kind": "search",
+     "q": "MoYu RS Pyraminx M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20RS%20Pyraminx%20M",
+     "kind": "search",
+     "q": "MoYu RS Pyraminx M",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -4768,6 +10735,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/collections/Pyraminx",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/yuxin-little-magic-pyraminx-m",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/yuxin-little-magic-pyraminx-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YuXin%20Little%20Magic%20Pyraminx%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Pyraminx M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YuXin%20Little%20Magic%20Pyraminx%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Pyraminx M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YuXin%20Little%20Magic%20Pyraminx%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Pyraminx M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YuXin%20Little%20Magic%20Pyraminx%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Pyraminx M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YuXin%20Little%20Magic%20Pyraminx%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Pyraminx M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YuXin%20Little%20Magic%20Pyraminx%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Pyraminx M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YuXin%20Little%20Magic%20Pyraminx%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Pyraminx M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -4861,6 +10958,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/collections/Pyraminx",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-weilong-pyraminx-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-weilong-pyraminx-m",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20WeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu WeiLong Pyraminx",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20WeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu WeiLong Pyraminx",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20WeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu WeiLong Pyraminx",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20WeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu WeiLong Pyraminx",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20WeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu WeiLong Pyraminx",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20WeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu WeiLong Pyraminx",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20WeiLong%20Pyraminx",
+     "kind": "search",
+     "q": "MoYu WeiLong Pyraminx",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -4965,6 +11192,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/collections/Pyraminx",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan-pyraminx-m",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-pyraminx-m",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20Pyraminx%20M",
+     "kind": "search",
+     "q": "GAN Pyraminx M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20Pyraminx%20M",
+     "kind": "search",
+     "q": "GAN Pyraminx M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20Pyraminx%20M",
+     "kind": "search",
+     "q": "GAN Pyraminx M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20Pyraminx%20M",
+     "kind": "search",
+     "q": "GAN Pyraminx M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20Pyraminx%20M",
+     "kind": "search",
+     "q": "GAN Pyraminx M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20Pyraminx%20M",
+     "kind": "search",
+     "q": "GAN Pyraminx M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20Pyraminx%20M",
+     "kind": "search",
+     "q": "GAN Pyraminx M",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -5049,6 +11406,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-rs-skewb-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-rs-skewb-m",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-rs-skewb-m",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20RS%20Skewb%20M",
+     "kind": "search",
+     "q": "MoYu RS Skewb M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20RS%20Skewb%20M",
+     "kind": "search",
+     "q": "MoYu RS Skewb M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20RS%20Skewb%20M",
+     "kind": "search",
+     "q": "MoYu RS Skewb M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20RS%20Skewb%20M",
+     "kind": "search",
+     "q": "MoYu RS Skewb M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20RS%20Skewb%20M",
+     "kind": "search",
+     "q": "MoYu RS Skewb M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20RS%20Skewb%20M",
+     "kind": "search",
+     "q": "MoYu RS Skewb M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20RS%20Skewb%20M",
+     "kind": "search",
+     "q": "MoYu RS Skewb M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -5136,6 +11623,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/dayan-skewb-v2-magnetic-maglev-ball-core-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/dayan-skewb-v2-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=DaYan%20Skewb%20V2M",
+     "kind": "search",
+     "q": "DaYan Skewb V2M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=DaYan%20Skewb%20V2M",
+     "kind": "search",
+     "q": "DaYan Skewb V2M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=DaYan%20Skewb%20V2M",
+     "kind": "search",
+     "q": "DaYan Skewb V2M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/DaYan%20Skewb%20V2M",
+     "kind": "search",
+     "q": "DaYan Skewb V2M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/DaYan%20Skewb%20V2M",
+     "kind": "search",
+     "q": "DaYan Skewb V2M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=DaYan%20Skewb%20V2M",
+     "kind": "search",
+     "q": "DaYan Skewb V2M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=DaYan%20Skewb%20V2M",
+     "kind": "search",
+     "q": "DaYan Skewb V2M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -5241,6 +11850,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-skewb-magnetic-core-magnets",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan-skewb-m-standard",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-skewb-m",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20Skewb%20M",
+     "kind": "search",
+     "q": "GAN Skewb M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20Skewb%20M",
+     "kind": "search",
+     "q": "GAN Skewb M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20Skewb%20M",
+     "kind": "search",
+     "q": "GAN Skewb M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20Skewb%20M",
+     "kind": "search",
+     "q": "GAN Skewb M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20Skewb%20M",
+     "kind": "search",
+     "q": "GAN Skewb M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20Skewb%20M",
+     "kind": "search",
+     "q": "GAN Skewb M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20Skewb%20M",
+     "kind": "search",
+     "q": "GAN Skewb M",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -5339,6 +12078,145 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-weilong-skewb-magnetic-maglev",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/moyu-weilong-skewb-maglev",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-weilong-skewb-maglev/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/moyu-weilong-skewb-maglev-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20WeiLong%20Skewb",
+     "kind": "search",
+     "q": "MoYu WeiLong Skewb",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20WeiLong%20Skewb",
+     "kind": "search",
+     "q": "MoYu WeiLong Skewb",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20WeiLong%20Skewb",
+     "kind": "search",
+     "q": "MoYu WeiLong Skewb",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20WeiLong%20Skewb",
+     "kind": "search",
+     "q": "MoYu WeiLong Skewb",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20WeiLong%20Skewb",
+     "kind": "search",
+     "q": "MoYu WeiLong Skewb",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20WeiLong%20Skewb",
+     "kind": "search",
+     "q": "MoYu WeiLong Skewb",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20WeiLong%20Skewb",
+     "kind": "search",
+     "q": "MoYu WeiLong Skewb",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -5406,6 +12284,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-meilong-megaminx-v2-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/mfjs-meilong-megaminx-v2-m",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-meilong-mfjs-megaminx-v2-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20MeiLong%20MFJS%20Megaminx%20V2%20M",
+     "kind": "search",
+     "q": "MoYu MeiLong MFJS Megaminx V2 M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20MeiLong%20MFJS%20Megaminx%20V2%20M",
+     "kind": "search",
+     "q": "MoYu MeiLong MFJS Megaminx V2 M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20MeiLong%20MFJS%20Megaminx%20V2%20M",
+     "kind": "search",
+     "q": "MoYu MeiLong MFJS Megaminx V2 M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20MeiLong%20MFJS%20Megaminx%20V2%20M",
+     "kind": "search",
+     "q": "MoYu MeiLong MFJS Megaminx V2 M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20MeiLong%20MFJS%20Megaminx%20V2%20M",
+     "kind": "search",
+     "q": "MoYu MeiLong MFJS Megaminx V2 M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20MeiLong%20MFJS%20Megaminx%20V2%20M",
+     "kind": "search",
+     "q": "MoYu MeiLong MFJS Megaminx V2 M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20MeiLong%20MFJS%20Megaminx%20V2%20M",
+     "kind": "search",
+     "q": "MoYu MeiLong MFJS Megaminx V2 M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -5481,6 +12489,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-qiheng-s2-megaminx",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-qiheng-s2-megaminx/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20QiHeng%20S2%20Megaminx",
+     "kind": "search",
+     "q": "QiYi QiHeng S2 Megaminx",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20QiHeng%20S2%20Megaminx",
+     "kind": "search",
+     "q": "QiYi QiHeng S2 Megaminx",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20QiHeng%20S2%20Megaminx",
+     "kind": "search",
+     "q": "QiYi QiHeng S2 Megaminx",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20QiHeng%20S2%20Megaminx",
+     "kind": "search",
+     "q": "QiYi QiHeng S2 Megaminx",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20QiHeng%20S2%20Megaminx",
+     "kind": "search",
+     "q": "QiYi QiHeng S2 Megaminx",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20QiHeng%20S2%20Megaminx",
+     "kind": "search",
+     "q": "QiYi QiHeng S2 Megaminx",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20QiHeng%20S2%20Megaminx",
+     "kind": "search",
+     "q": "QiYi QiHeng S2 Megaminx",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -5581,6 +12711,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/dayan-megaminx-pro-plus-magnetic-ball-core",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/dayan-megaminx-pro-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/product-category/wca-puzzles/megaminx/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=DaYan%20Megaminx%20Pro%2B",
+     "kind": "search",
+     "q": "DaYan Megaminx Pro+",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=DaYan%20Megaminx%20Pro%2B",
+     "kind": "search",
+     "q": "DaYan Megaminx Pro+",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=DaYan%20Megaminx%20Pro%2B",
+     "kind": "search",
+     "q": "DaYan Megaminx Pro+",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/DaYan%20Megaminx%20Pro%2B",
+     "kind": "search",
+     "q": "DaYan Megaminx Pro+",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/DaYan%20Megaminx%20Pro%2B",
+     "kind": "search",
+     "q": "DaYan Megaminx Pro+",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=DaYan%20Megaminx%20Pro%2B",
+     "kind": "search",
+     "q": "DaYan Megaminx Pro+",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=DaYan%20Megaminx%20Pro%2B",
+     "kind": "search",
+     "q": "DaYan Megaminx Pro+",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -5669,6 +12929,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yj-yuhu-megaminx-v2-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/yj-yuhu-megaminx-v3-maglev",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/yj-yuhu-megaminx-v3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YJ%20YuHu%20Megaminx%20V3",
+     "kind": "search",
+     "q": "YJ YuHu Megaminx V3",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YJ%20YuHu%20Megaminx%20V3",
+     "kind": "search",
+     "q": "YJ YuHu Megaminx V3",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YJ%20YuHu%20Megaminx%20V3",
+     "kind": "search",
+     "q": "YJ YuHu Megaminx V3",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YJ%20YuHu%20Megaminx%20V3",
+     "kind": "search",
+     "q": "YJ YuHu Megaminx V3",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YJ%20YuHu%20Megaminx%20V3",
+     "kind": "search",
+     "q": "YJ YuHu Megaminx V3",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YJ%20YuHu%20Megaminx%20V3",
+     "kind": "search",
+     "q": "YJ YuHu Megaminx V3",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YJ%20YuHu%20Megaminx%20V3",
+     "kind": "search",
+     "q": "YJ YuHu Megaminx V3",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -5777,6 +13167,144 @@ window.GEAR = {
       "eu"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-megaminx-v2-magnetic-maglev-ball-core-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan-megaminx-maglev-uv",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/speedcubers-recommendations/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Atoutcubes",
+     "url": "https://www.atoutcubes.com/en/megaminx/67084-gan-megaminx-v2-maglev-uv-4000000006091.html",
+     "kind": "product",
+     "regions": [
+      "eu"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20Megaminx%20V2",
+     "kind": "search",
+     "q": "GAN Megaminx V2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20Megaminx%20V2",
+     "kind": "search",
+     "q": "GAN Megaminx V2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20Megaminx%20V2",
+     "kind": "search",
+     "q": "GAN Megaminx V2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20Megaminx%20V2",
+     "kind": "search",
+     "q": "GAN Megaminx V2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20Megaminx%20V2",
+     "kind": "search",
+     "q": "GAN Megaminx V2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20Megaminx%20V2",
+     "kind": "search",
+     "q": "GAN Megaminx V2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20Megaminx%20V2",
+     "kind": "search",
+     "q": "GAN Megaminx V2",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -5837,6 +13365,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-qifa-square-1",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-qifa-square-1/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20Qifa%20Square-1",
+     "kind": "search",
+     "q": "QiYi Qifa Square-1",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20Qifa%20Square-1",
+     "kind": "search",
+     "q": "QiYi Qifa Square-1",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20Qifa%20Square-1",
+     "kind": "search",
+     "q": "QiYi Qifa Square-1",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20Qifa%20Square-1",
+     "kind": "search",
+     "q": "QiYi Qifa Square-1",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20Qifa%20Square-1",
+     "kind": "search",
+     "q": "QiYi Qifa Square-1",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20Qifa%20Square-1",
+     "kind": "search",
+     "q": "QiYi Qifa Square-1",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20Qifa%20Square-1",
+     "kind": "search",
+     "q": "QiYi Qifa Square-1",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -5906,6 +13556,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yuxin-little-magic-square-1-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/yuxin-little-magic-square-1-m",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/yuxin-little-magic-square-1-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YuXin%20Little%20Magic%20Square-1%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Square-1 M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YuXin%20Little%20Magic%20Square-1%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Square-1 M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YuXin%20Little%20Magic%20Square-1%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Square-1 M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YuXin%20Little%20Magic%20Square-1%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Square-1 M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YuXin%20Little%20Magic%20Square-1%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Square-1 M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YuXin%20Little%20Magic%20Square-1%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Square-1 M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YuXin%20Little%20Magic%20Square-1%20M",
+     "kind": "search",
+     "q": "YuXin Little Magic Square-1 M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -6015,6 +13795,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yj-mgc-square-1-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/yj-mgc-sq-1-fully-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/yj-mgc-square-1/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YJ%20MGC%20Square-1",
+     "kind": "search",
+     "q": "YJ MGC Square-1",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YJ%20MGC%20Square-1",
+     "kind": "search",
+     "q": "YJ MGC Square-1",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YJ%20MGC%20Square-1",
+     "kind": "search",
+     "q": "YJ MGC Square-1",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YJ%20MGC%20Square-1",
+     "kind": "search",
+     "q": "YJ MGC Square-1",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YJ%20MGC%20Square-1",
+     "kind": "search",
+     "q": "YJ MGC Square-1",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YJ%20MGC%20Square-1",
+     "kind": "search",
+     "q": "YJ MGC Square-1",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YJ%20MGC%20Square-1",
+     "kind": "search",
+     "q": "YJ MGC Square-1",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -6102,6 +14012,128 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yj-mgc-square-1-v2-magnetic-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/yj-mgc-square-1-v2-uv/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YJ%20MGC%20Square-1%20V2%20UV",
+     "kind": "search",
+     "q": "YJ MGC Square-1 V2 UV",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YJ%20MGC%20Square-1%20V2%20UV",
+     "kind": "search",
+     "q": "YJ MGC Square-1 V2 UV",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YJ%20MGC%20Square-1%20V2%20UV",
+     "kind": "search",
+     "q": "YJ MGC Square-1 V2 UV",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YJ%20MGC%20Square-1%20V2%20UV",
+     "kind": "search",
+     "q": "YJ MGC Square-1 V2 UV",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YJ%20MGC%20Square-1%20V2%20UV",
+     "kind": "search",
+     "q": "YJ MGC Square-1 V2 UV",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YJ%20MGC%20Square-1%20V2%20UV",
+     "kind": "search",
+     "q": "YJ MGC Square-1 V2 UV",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YJ%20MGC%20Square-1%20V2%20UV",
+     "kind": "search",
+     "q": "YJ MGC Square-1 V2 UV",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -6179,6 +14211,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-square-1-magnetic-maglev-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan-square-1-maglev-uv",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-square-1-maglev-uv/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20Square-1%20MagLev%20UV",
+     "kind": "search",
+     "q": "GAN Square-1 MagLev UV",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20Square-1%20MagLev%20UV",
+     "kind": "search",
+     "q": "GAN Square-1 MagLev UV",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20Square-1%20MagLev%20UV",
+     "kind": "search",
+     "q": "GAN Square-1 MagLev UV",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20Square-1%20MagLev%20UV",
+     "kind": "search",
+     "q": "GAN Square-1 MagLev UV",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20Square-1%20MagLev%20UV",
+     "kind": "search",
+     "q": "GAN Square-1 MagLev UV",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20Square-1%20MagLev%20UV",
+     "kind": "search",
+     "q": "GAN Square-1 MagLev UV",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20Square-1%20MagLev%20UV",
+     "kind": "search",
+     "q": "GAN Square-1 MagLev UV",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -6272,6 +14434,145 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/shengshou-clock-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/shengshou-magnetic-clock-v2",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/shengshou-magnetic-clock-v2/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/sengso-clock-v2/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=ShengShou%20Magnetic%20Clock%20V2",
+     "kind": "search",
+     "q": "ShengShou Magnetic Clock V2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=ShengShou%20Magnetic%20Clock%20V2",
+     "kind": "search",
+     "q": "ShengShou Magnetic Clock V2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=ShengShou%20Magnetic%20Clock%20V2",
+     "kind": "search",
+     "q": "ShengShou Magnetic Clock V2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/ShengShou%20Magnetic%20Clock%20V2",
+     "kind": "search",
+     "q": "ShengShou Magnetic Clock V2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/ShengShou%20Magnetic%20Clock%20V2",
+     "kind": "search",
+     "q": "ShengShou Magnetic Clock V2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=ShengShou%20Magnetic%20Clock%20V2",
+     "kind": "search",
+     "q": "ShengShou Magnetic Clock V2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=ShengShou%20Magnetic%20Clock%20V2",
+     "kind": "search",
+     "q": "ShengShou Magnetic Clock V2",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -6349,6 +14650,145 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-clock-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/qiyi-magnetic-clock",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-magnetic-clock/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/qiyi-magnetic-clock-blue/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20Clock",
+     "kind": "search",
+     "q": "QiYi Clock",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20Clock",
+     "kind": "search",
+     "q": "QiYi Clock",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20Clock",
+     "kind": "search",
+     "q": "QiYi Clock",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20Clock",
+     "kind": "search",
+     "q": "QiYi Clock",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20Clock",
+     "kind": "search",
+     "q": "QiYi Clock",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20Clock",
+     "kind": "search",
+     "q": "QiYi Clock",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20Clock",
+     "kind": "search",
+     "q": "QiYi Clock",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -6437,6 +14877,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/estar-clock-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/estar-clock-magnetic-bearings",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/estar-clock-magnetic/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=ESTAR%20Clock",
+     "kind": "search",
+     "q": "ESTAR Clock",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=ESTAR%20Clock",
+     "kind": "search",
+     "q": "ESTAR Clock",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=ESTAR%20Clock",
+     "kind": "search",
+     "q": "ESTAR Clock",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/ESTAR%20Clock",
+     "kind": "search",
+     "q": "ESTAR Clock",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/ESTAR%20Clock",
+     "kind": "search",
+     "q": "ESTAR Clock",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=ESTAR%20Clock",
+     "kind": "search",
+     "q": "ESTAR Clock",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=ESTAR%20Clock",
+     "kind": "search",
+     "q": "ESTAR Clock",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -6508,6 +15078,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/diansheng-fto",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/diansheng-fto-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=DianSheng%20Galaxy%20FTO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=DianSheng%20Galaxy%20FTO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=DianSheng%20Galaxy%20FTO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/DianSheng%20Galaxy%20FTO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/DianSheng%20Galaxy%20FTO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=DianSheng%20Galaxy%20FTO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=DianSheng%20Galaxy%20FTO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -6583,6 +15275,120 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-fto-tiled-face-turning-octahedron/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20FTO",
+     "kind": "search",
+     "q": "QiYi FTO",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20FTO",
+     "kind": "search",
+     "q": "QiYi FTO",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20FTO",
+     "kind": "search",
+     "q": "QiYi FTO",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20FTO",
+     "kind": "search",
+     "q": "QiYi FTO",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20FTO",
+     "kind": "search",
+     "q": "QiYi FTO",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20FTO",
+     "kind": "search",
+     "q": "QiYi FTO",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20FTO",
+     "kind": "search",
+     "q": "QiYi FTO",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -6666,6 +15472,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/shengshou-fto-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/shengshou-fto-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/shengshou-fto/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=ShengShou%20FTO",
+     "kind": "search",
+     "q": "ShengShou FTO",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=ShengShou%20FTO",
+     "kind": "search",
+     "q": "ShengShou FTO",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=ShengShou%20FTO",
+     "kind": "search",
+     "q": "ShengShou FTO",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/ShengShou%20FTO",
+     "kind": "search",
+     "q": "ShengShou FTO",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/ShengShou%20FTO",
+     "kind": "search",
+     "q": "ShengShou FTO",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=ShengShou%20FTO",
+     "kind": "search",
+     "q": "ShengShou FTO",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=ShengShou%20FTO",
+     "kind": "search",
+     "q": "ShengShou FTO",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -6742,6 +15678,136 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/diansheng-fto-neo-magnetic-ball-core",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/diansheng-galaxy-fto-neo-magnetic-ball-core",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/diansheng-fto-neo-magnetic-ball-core/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=DianSheng%20Galaxy%20FTO%20NEO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO NEO",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=DianSheng%20Galaxy%20FTO%20NEO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO NEO",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=DianSheng%20Galaxy%20FTO%20NEO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO NEO",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/DianSheng%20Galaxy%20FTO%20NEO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO NEO",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/DianSheng%20Galaxy%20FTO%20NEO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO NEO",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=DianSheng%20Galaxy%20FTO%20NEO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO NEO",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=DianSheng%20Galaxy%20FTO%20NEO",
+     "kind": "search",
+     "q": "DianSheng Galaxy FTO NEO",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -6836,6 +15902,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/dayan-fto-magnetic-ball-core",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/dayan-fto-magnetic-ball-core",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/dayan-fto-m-ball-core-face-turning-octahedron/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=DaYan%20FTO",
+     "kind": "search",
+     "q": "DaYan FTO",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=DaYan%20FTO",
+     "kind": "search",
+     "q": "DaYan FTO",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=DaYan%20FTO",
+     "kind": "search",
+     "q": "DaYan FTO",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/DaYan%20FTO",
+     "kind": "search",
+     "q": "DaYan FTO",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/DaYan%20FTO",
+     "kind": "search",
+     "q": "DaYan FTO",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=DaYan%20FTO",
+     "kind": "search",
+     "q": "DaYan FTO",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=DaYan%20FTO",
+     "kind": "search",
+     "q": "DaYan FTO",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -6905,6 +16101,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-i-carry-4-3x3-magnetic-bluetooth-smart-cube",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/gan-356-i-carry-4-smart-cube/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20i%20Carry%204%203x3",
+     "kind": "search",
+     "q": "GAN i Carry 4 3x3",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20i%20Carry%204%203x3",
+     "kind": "search",
+     "q": "GAN i Carry 4 3x3",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20i%20Carry%204%203x3",
+     "kind": "search",
+     "q": "GAN i Carry 4 3x3",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20i%20Carry%204%203x3",
+     "kind": "search",
+     "q": "GAN i Carry 4 3x3",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20i%20Carry%204%203x3",
+     "kind": "search",
+     "q": "GAN i Carry 4 3x3",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20i%20Carry%204%203x3",
+     "kind": "search",
+     "q": "GAN i Carry 4 3x3",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20i%20Carry%204%203x3",
+     "kind": "search",
+     "q": "GAN i Carry 4 3x3",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -6994,6 +16312,145 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-ai-3x3-magnetic-bluetooth-smart-cube",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/qiyi-smart-cube-3x3-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-smart-cube-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/qiyi-smart-cube/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20AI%20Smart%20Cube",
+     "kind": "search",
+     "q": "QiYi AI Smart Cube",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20AI%20Smart%20Cube",
+     "kind": "search",
+     "q": "QiYi AI Smart Cube",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20AI%20Smart%20Cube",
+     "kind": "search",
+     "q": "QiYi AI Smart Cube",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20AI%20Smart%20Cube",
+     "kind": "search",
+     "q": "QiYi AI Smart Cube",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20AI%20Smart%20Cube",
+     "kind": "search",
+     "q": "QiYi AI Smart Cube",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20AI%20Smart%20Cube",
+     "kind": "search",
+     "q": "QiYi AI Smart Cube",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20AI%20Smart%20Cube",
+     "kind": "search",
+     "q": "QiYi AI Smart Cube",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -7049,6 +16506,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-356-i-carry-e-3x3-magnetic-bluetooth-smart-cube",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-356-i-carry-e-3x3-smart-cube/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20356%20i%20Carry%202",
+     "kind": "search",
+     "q": "GAN 356 i Carry 2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20356%20i%20Carry%202",
+     "kind": "search",
+     "q": "GAN 356 i Carry 2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20356%20i%20Carry%202",
+     "kind": "search",
+     "q": "GAN 356 i Carry 2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20356%20i%20Carry%202",
+     "kind": "search",
+     "q": "GAN 356 i Carry 2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20356%20i%20Carry%202",
+     "kind": "search",
+     "q": "GAN 356 i Carry 2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20356%20i%20Carry%202",
+     "kind": "search",
+     "q": "GAN 356 i Carry 2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20356%20i%20Carry%202",
+     "kind": "search",
+     "q": "GAN 356 i Carry 2",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -7108,7 +16687,112 @@ window.GEAR = {
     "One reviewer describes it as aimed mainly at kids as a STEM toy rather than at adult speedsolvers, and an app reviewer found it too snappy and too strongly magnetic for competitive speedcubing. Charging uses a proprietary plug, the battery cannot be replaced and there is no power-off switch.",
     "Reviews disagree on battery life: one 2020 review reports 30 hours, a 2021 review about 60. Like every smart cube, it is not allowed in WCA competitions."
    ],
-   "shops": []
+   "shops": [],
+   "links": [
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GoCube%20Edge",
+     "kind": "search",
+     "q": "GoCube Edge",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GoCube%20Edge",
+     "kind": "search",
+     "q": "GoCube Edge",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GoCube%20Edge",
+     "kind": "search",
+     "q": "GoCube Edge",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GoCube%20Edge",
+     "kind": "search",
+     "q": "GoCube Edge",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GoCube%20Edge",
+     "kind": "search",
+     "q": "GoCube Edge",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GoCube%20Edge",
+     "kind": "search",
+     "q": "GoCube Edge",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GoCube%20Edge",
+     "kind": "search",
+     "q": "GoCube Edge",
+     "regions": [
+      "au"
+     ]
+    }
+   ]
   },
   {
    "id": "gan-12-ui-maglev-smart",
@@ -7209,6 +16893,144 @@ window.GEAR = {
       "world"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-12-ui-3x3-bluetooth-smart-cube-powerpod-charger-magnetic-maglev-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan12-ui-maglev-3x3-powerpod-2026-edition",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://speedcube.nl/en/speedcube/smartcubes/gan-12-ui-maglev-powerpod",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "GAN",
+     "url": "https://www.gancube.com/products/gan12-ui-maglev-3x3-magnetic-smart-cube",
+     "kind": "product",
+     "regions": [
+      "world"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%2012%20ui%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 12 ui Smart Cube",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%2012%20ui%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 12 ui Smart Cube",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%2012%20ui%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 12 ui Smart Cube",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%2012%20ui%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 12 ui Smart Cube",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%2012%20ui%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 12 ui Smart Cube",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%2012%20ui%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 12 ui Smart Cube",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%2012%20ui%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 12 ui Smart Cube",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -7275,6 +17097,128 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/16-ui-maglev-max-uv",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/gan-16-ui-maglev-max-uv/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%2016%20ui%203x3%20Max",
+     "kind": "search",
+     "q": "GAN 16 ui 3x3 Max",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%2016%20ui%203x3%20Max",
+     "kind": "search",
+     "q": "GAN 16 ui 3x3 Max",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%2016%20ui%203x3%20Max",
+     "kind": "search",
+     "q": "GAN 16 ui 3x3 Max",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%2016%20ui%203x3%20Max",
+     "kind": "search",
+     "q": "GAN 16 ui 3x3 Max",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%2016%20ui%203x3%20Max",
+     "kind": "search",
+     "q": "GAN 16 ui 3x3 Max",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%2016%20ui%203x3%20Max",
+     "kind": "search",
+     "q": "GAN 16 ui 3x3 Max",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%2016%20ui%203x3%20Max",
+     "kind": "search",
+     "q": "GAN 16 ui 3x3 Max",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -7294,6 +17238,120 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-251-m-ui-2x2-smart-cube-ball-core-uv/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20251%20M%20UI%202x2%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 251 M UI 2x2 Smart Cube",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20251%20M%20UI%202x2%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 251 M UI 2x2 Smart Cube",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20251%20M%20UI%202x2%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 251 M UI 2x2 Smart Cube",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20251%20M%20UI%202x2%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 251 M UI 2x2 Smart Cube",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20251%20M%20UI%202x2%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 251 M UI 2x2 Smart Cube",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20251%20M%20UI%202x2%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 251 M UI 2x2 Smart Cube",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20251%20M%20UI%202x2%20Smart%20Cube",
+     "kind": "search",
+     "q": "GAN 251 M UI 2x2 Smart Cube",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -7385,6 +17443,137 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-i4-3x3-magnetic-maglev-ball-core-uv-coated-bluetooth-smart-cube",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-i4-3x3-smart-cube/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/gan-i4-smart-cube/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20i4%203x3",
+     "kind": "search",
+     "q": "GAN i4 3x3",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20i4%203x3",
+     "kind": "search",
+     "q": "GAN i4 3x3",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20i4%203x3",
+     "kind": "search",
+     "q": "GAN i4 3x3",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20i4%203x3",
+     "kind": "search",
+     "q": "GAN i4 3x3",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20i4%203x3",
+     "kind": "search",
+     "q": "GAN i4 3x3",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20i4%203x3",
+     "kind": "search",
+     "q": "GAN i4 3x3",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20i4%203x3",
+     "kind": "search",
+     "q": "GAN i4 3x3",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -7467,6 +17656,137 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-weilong-ai-3x3-v10-magnetic-ball-core-bluetooth-smart-cube",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-weilong-v10-ai-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/moyu-weilong-v10-ai-gyroscope-core/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20WeiLong%20V10%20AI",
+     "kind": "search",
+     "q": "MoYu WeiLong V10 AI",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20WeiLong%20V10%20AI",
+     "kind": "search",
+     "q": "MoYu WeiLong V10 AI",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20WeiLong%20V10%20AI",
+     "kind": "search",
+     "q": "MoYu WeiLong V10 AI",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20WeiLong%20V10%20AI",
+     "kind": "search",
+     "q": "MoYu WeiLong V10 AI",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20WeiLong%20V10%20AI",
+     "kind": "search",
+     "q": "MoYu WeiLong V10 AI",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20WeiLong%20V10%20AI",
+     "kind": "search",
+     "q": "MoYu WeiLong V10 AI",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20WeiLong%20V10%20AI",
+     "kind": "search",
+     "q": "MoYu WeiLong V10 AI",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -7557,6 +17877,137 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-m-pro-3x3-v2-pioneer-magnetic-maglev-core-magnets-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-m-pro-v2-3x3/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/qiyi-m-pro-v2/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20M%20Pro%203x3",
+     "kind": "search",
+     "q": "QiYi M Pro 3x3",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20M%20Pro%203x3",
+     "kind": "search",
+     "q": "QiYi M Pro 3x3",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20M%20Pro%203x3",
+     "kind": "search",
+     "q": "QiYi M Pro 3x3",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20M%20Pro%203x3",
+     "kind": "search",
+     "q": "QiYi M Pro 3x3",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20M%20Pro%203x3",
+     "kind": "search",
+     "q": "QiYi M Pro 3x3",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20M%20Pro%203x3",
+     "kind": "search",
+     "q": "QiYi M Pro 3x3",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20M%20Pro%203x3",
+     "kind": "search",
+     "q": "QiYi M Pro 3x3",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -7635,6 +18086,128 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-weilong-wr-m-3x3-v10-magnetic-20-magnet-ball-core-uv-coated",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/speedcubers-recommendations/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20WeiLong%20WR%20M%20V10",
+     "kind": "search",
+     "q": "MoYu WeiLong WR M V10",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20WeiLong%20WR%20M%20V10",
+     "kind": "search",
+     "q": "MoYu WeiLong WR M V10",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20WeiLong%20WR%20M%20V10",
+     "kind": "search",
+     "q": "MoYu WeiLong WR M V10",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20WeiLong%20WR%20M%20V10",
+     "kind": "search",
+     "q": "MoYu WeiLong WR M V10",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20WeiLong%20WR%20M%20V10",
+     "kind": "search",
+     "q": "MoYu WeiLong WR M V10",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20WeiLong%20WR%20M%20V10",
+     "kind": "search",
+     "q": "MoYu WeiLong WR M V10",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20WeiLong%20WR%20M%20V10",
+     "kind": "search",
+     "q": "MoYu WeiLong WR M V10",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -7656,6 +18229,17 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/competition-package-most-popular-events/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -7672,6 +18256,17 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/cubing-classroom-gift-box/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/cubing-classroom-gift-box/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -7725,6 +18320,25 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/mfjs-meilong-magnetic-gift-box/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-meilong-bundle-2x2-5x5-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/mfjs-meilong-magnetic-gift-box/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -7796,6 +18410,25 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-wca-bundle-2x2-5x5",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/cubing-classroom-gift-box/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -7817,6 +18450,17 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/speedcubing-kit-cubes-accessories/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -7833,6 +18477,17 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/speedcubing-kit-starter/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/speedcubing-kit-starter/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -7866,6 +18521,25 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-meilong-competition-bundle-set-magnetic",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/competition-package-most-popular-events/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -7882,6 +18556,17 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/rubiks-speed-timer-mat/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/rubiks-speed-timer-mat/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -7941,6 +18626,25 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/speedstacks-pro-cube-timer-bundle-g5",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/speedstacks-g5-pro-timer/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -7969,6 +18673,25 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/wca-side-events-bundle-1",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/mfjs-meilong-wca-gift-box/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -7985,6 +18708,17 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/qiyi-timer-mat/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-timer-mat/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -8032,6 +18766,17 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/angstrom-dignitas/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/angstrom-dignitas/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -8091,6 +18836,25 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/angstrom-gravitas",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/angstrom-gravitas/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -8107,6 +18871,16 @@ window.GEAR = {
     {
      "n": "SpeedCubeShop",
      "url": "https://speedcubeshop.com/products/cosmic-lube-sampler",
+     "regions": [
+      "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/cosmic-lube-sampler",
+     "kind": "product",
      "regions": [
       "us"
      ]
@@ -8158,6 +18932,25 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/cubicle-silk/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/cubicle-labs-silk",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/cubicle-silk/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -8228,6 +19021,25 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/cubicle-silicone-lube-weight-3",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/cubicle-silicone-lube-weight-5/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -8279,6 +19091,25 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/dnm-37/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/dnm-37",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/dnm-37/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -8354,6 +19185,128 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan-lube-bundle",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/gan-oil-no-1-maintenance/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20Lube",
+     "kind": "search",
+     "q": "GAN Lube",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20Lube",
+     "kind": "search",
+     "q": "GAN Lube",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20Lube",
+     "kind": "search",
+     "q": "GAN Lube",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20Lube",
+     "kind": "search",
+     "q": "GAN Lube",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20Lube",
+     "kind": "search",
+     "q": "GAN Lube",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20Lube",
+     "kind": "search",
+     "q": "GAN Lube",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20Lube",
+     "kind": "search",
+     "q": "GAN Lube",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -8370,6 +19323,16 @@ window.GEAR = {
     {
      "n": "SpeedCubeShop",
      "url": "https://speedcubeshop.com/products/galaxy-lubricant",
+     "regions": [
+      "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/galaxy-lubricant",
+     "kind": "product",
      "regions": [
       "us"
      ]
@@ -8402,6 +19365,25 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/lubicle-speedy",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/lubicle-speedy/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -8418,6 +19400,17 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/luboss-drive/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/luboss-drive/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -8472,6 +19465,16 @@ window.GEAR = {
       "us"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/lunar-lubricant",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    }
    ]
   },
   {
@@ -8521,6 +19524,16 @@ window.GEAR = {
       "us"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/martian-lubricant",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    }
    ]
   },
   {
@@ -8540,6 +19553,120 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/qiyi-xmd-silicone-lubricant/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20XMD%20Silicone%20Lubricant",
+     "kind": "search",
+     "q": "QiYi XMD Silicone Lubricant",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20XMD%20Silicone%20Lubricant",
+     "kind": "search",
+     "q": "QiYi XMD Silicone Lubricant",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20XMD%20Silicone%20Lubricant",
+     "kind": "search",
+     "q": "QiYi XMD Silicone Lubricant",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20XMD%20Silicone%20Lubricant",
+     "kind": "search",
+     "q": "QiYi XMD Silicone Lubricant",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20XMD%20Silicone%20Lubricant",
+     "kind": "search",
+     "q": "QiYi XMD Silicone Lubricant",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20XMD%20Silicone%20Lubricant",
+     "kind": "search",
+     "q": "QiYi XMD Silicone Lubricant",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20XMD%20Silicone%20Lubricant",
+     "kind": "search",
+     "q": "QiYi XMD Silicone Lubricant",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -8583,6 +19710,16 @@ window.GEAR = {
     {
      "n": "SpeedCubeShop",
      "url": "https://speedcubeshop.com/products/stardust-lubricant",
+     "regions": [
+      "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/stardust-lubricant",
+     "kind": "product",
      "regions": [
       "us"
      ]
@@ -8650,6 +19787,17 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/how-to-lube-a-speedcube/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -8666,6 +19814,16 @@ window.GEAR = {
     {
      "n": "SpeedCubeShop",
      "url": "https://speedcubeshop.com/products/cleaning-kit",
+     "regions": [
+      "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/cleaning-kit",
+     "kind": "product",
      "regions": [
       "us"
      ]
@@ -8689,6 +19847,120 @@ window.GEAR = {
      "regions": [
       "world",
       "asia"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cubezz",
+     "url": "https://cubezz.com/Buy-5805-MoYu+Timer+White.html",
+     "kind": "product",
+     "regions": [
+      "world",
+      "asia"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20Timer",
+     "kind": "search",
+     "q": "MoYu Timer",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20Timer",
+     "kind": "search",
+     "q": "MoYu Timer",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20Timer",
+     "kind": "search",
+     "q": "MoYu Timer",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20Timer",
+     "kind": "search",
+     "q": "MoYu Timer",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20Timer",
+     "kind": "search",
+     "q": "MoYu Timer",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20Timer",
+     "kind": "search",
+     "q": "MoYu Timer",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20Timer",
+     "kind": "search",
+     "q": "MoYu Timer",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -8717,6 +19989,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-smart-timer-bluetooth",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-smart-timer/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20Smart%20Timer",
+     "kind": "search",
+     "q": "QiYi Smart Timer",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20Smart%20Timer",
+     "kind": "search",
+     "q": "QiYi Smart Timer",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20Smart%20Timer",
+     "kind": "search",
+     "q": "QiYi Smart Timer",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20Smart%20Timer",
+     "kind": "search",
+     "q": "QiYi Smart Timer",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20Smart%20Timer",
+     "kind": "search",
+     "q": "QiYi Smart Timer",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20Smart%20Timer",
+     "kind": "search",
+     "q": "QiYi Smart Timer",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20Smart%20Timer",
+     "kind": "search",
+     "q": "QiYi Smart Timer",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -8796,6 +20190,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-timer",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/qiyi-timer",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-speedcubing-timer/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20Timer",
+     "kind": "search",
+     "q": "QiYi Timer",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20Timer",
+     "kind": "search",
+     "q": "QiYi Timer",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20Timer",
+     "kind": "search",
+     "q": "QiYi Timer",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20Timer",
+     "kind": "search",
+     "q": "QiYi Timer",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20Timer",
+     "kind": "search",
+     "q": "QiYi Timer",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20Timer",
+     "kind": "search",
+     "q": "QiYi Timer",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20Timer",
+     "kind": "search",
+     "q": "QiYi Timer",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -8814,6 +20338,119 @@ window.GEAR = {
      "url": "https://speedcubeshop.com/products/shengshou-timer",
      "regions": [
       "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/shengshou-timer",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=ShengShou%20Timer",
+     "kind": "search",
+     "q": "ShengShou Timer",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=ShengShou%20Timer",
+     "kind": "search",
+     "q": "ShengShou Timer",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=ShengShou%20Timer",
+     "kind": "search",
+     "q": "ShengShou Timer",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/ShengShou%20Timer",
+     "kind": "search",
+     "q": "ShengShou Timer",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/ShengShou%20Timer",
+     "kind": "search",
+     "q": "ShengShou Timer",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=ShengShou%20Timer",
+     "kind": "search",
+     "q": "ShengShou Timer",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=ShengShou%20Timer",
+     "kind": "search",
+     "q": "ShengShou Timer",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -8842,6 +20479,128 @@ window.GEAR = {
      "regions": [
       "world",
       "asia"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/yj-pocket-cube-timer",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cubezz",
+     "url": "https://cubezz.com/Buy-5166-YuXin+Speed+Cube+Timer+New+Version+Black.html",
+     "kind": "product",
+     "regions": [
+      "world",
+      "asia"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=YuXin%20Speed%20Cube%20Timer",
+     "kind": "search",
+     "q": "YuXin Speed Cube Timer",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=YuXin%20Speed%20Cube%20Timer",
+     "kind": "search",
+     "q": "YuXin Speed Cube Timer",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=YuXin%20Speed%20Cube%20Timer",
+     "kind": "search",
+     "q": "YuXin Speed Cube Timer",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/YuXin%20Speed%20Cube%20Timer",
+     "kind": "search",
+     "q": "YuXin Speed Cube Timer",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/YuXin%20Speed%20Cube%20Timer",
+     "kind": "search",
+     "q": "YuXin Speed Cube Timer",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=YuXin%20Speed%20Cube%20Timer",
+     "kind": "search",
+     "q": "YuXin Speed Cube Timer",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=YuXin%20Speed%20Cube%20Timer",
+     "kind": "search",
+     "q": "YuXin Speed Cube Timer",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -8909,6 +20668,128 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-bluetooth-smart-timer",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-smart-timer/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20Bluetooth%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Bluetooth Smart Timer",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20Bluetooth%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Bluetooth Smart Timer",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20Bluetooth%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Bluetooth Smart Timer",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20Bluetooth%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Bluetooth Smart Timer",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20Bluetooth%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Bluetooth Smart Timer",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20Bluetooth%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Bluetooth Smart Timer",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20Bluetooth%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Bluetooth Smart Timer",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -8990,6 +20871,136 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/gan-halo-bluetooth-timer-smart",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/gan-halo-smart-timer",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-halo-smart-timer/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20Halo%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Halo Smart Timer",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20Halo%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Halo Smart Timer",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20Halo%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Halo Smart Timer",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20Halo%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Halo Smart Timer",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20Halo%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Halo Smart Timer",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20Halo%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Halo Smart Timer",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20Halo%20Smart%20Timer",
+     "kind": "search",
+     "q": "GAN Halo Smart Timer",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -9041,6 +21052,16 @@ window.GEAR = {
     {
      "n": "Atoutcubes",
      "url": "https://www.atoutcubes.com/en/plus-distribue/8603-timer-moyu-speedcube-4000000002307.html",
+     "regions": [
+      "eu"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Atoutcubes",
+     "url": "https://www.atoutcubes.com/en/plus-distribue/8603-timer-moyu-speedcube-4000000002307.html",
+     "kind": "product",
      "regions": [
       "eu"
      ]
@@ -9145,6 +21166,144 @@ window.GEAR = {
       "us"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/speedstacks-g5-pro-timer",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/stackmat-pro-timer-gen5",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/speedstacks-g5-pro-timer/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Speed Stacks",
+     "url": "https://www.speedstacks.com/store/retail/speed-stacks-g5-timer/",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=Speed%20Stacks%20G5%20StackMat%20Pro%20Timer",
+     "kind": "search",
+     "q": "Speed Stacks G5 StackMat Pro Timer",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=Speed%20Stacks%20G5%20StackMat%20Pro%20Timer",
+     "kind": "search",
+     "q": "Speed Stacks G5 StackMat Pro Timer",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=Speed%20Stacks%20G5%20StackMat%20Pro%20Timer",
+     "kind": "search",
+     "q": "Speed Stacks G5 StackMat Pro Timer",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/Speed%20Stacks%20G5%20StackMat%20Pro%20Timer",
+     "kind": "search",
+     "q": "Speed Stacks G5 StackMat Pro Timer",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/Speed%20Stacks%20G5%20StackMat%20Pro%20Timer",
+     "kind": "search",
+     "q": "Speed Stacks G5 StackMat Pro Timer",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=Speed%20Stacks%20G5%20StackMat%20Pro%20Timer",
+     "kind": "search",
+     "q": "Speed Stacks G5 StackMat Pro Timer",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=Speed%20Stacks%20G5%20StackMat%20Pro%20Timer",
+     "kind": "search",
+     "q": "Speed Stacks G5 StackMat Pro Timer",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -9161,6 +21320,16 @@ window.GEAR = {
     {
      "n": "SpeedCubeShop",
      "url": "https://speedcubeshop.com/products/cosmic-mini-mat-v2",
+     "regions": [
+      "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/cosmic-mini-mat-v2",
+     "kind": "product",
      "regions": [
       "us"
      ]
@@ -9184,6 +21353,120 @@ window.GEAR = {
      "regions": [
       "world",
       "asia"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cubezz",
+     "url": "https://cubezz.com/Buy-8358-MoYu+300x250+mm+Training+Mat.html",
+     "kind": "product",
+     "regions": [
+      "world",
+      "asia"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20Training%20Mat",
+     "kind": "search",
+     "q": "MoYu Training Mat",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20Training%20Mat",
+     "kind": "search",
+     "q": "MoYu Training Mat",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20Training%20Mat",
+     "kind": "search",
+     "q": "MoYu Training Mat",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20Training%20Mat",
+     "kind": "search",
+     "q": "MoYu Training Mat",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20Training%20Mat",
+     "kind": "search",
+     "q": "MoYu Training Mat",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20Training%20Mat",
+     "kind": "search",
+     "q": "MoYu Training Mat",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20Training%20Mat",
+     "kind": "search",
+     "q": "MoYu Training Mat",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -9259,6 +21542,138 @@ window.GEAR = {
      "regions": [
       "world",
       "asia"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-cfop-competition-mat/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/moyu-cfop-competition-mat/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubezz",
+     "url": "https://cubezz.com/Wholesale-346-b0-Sport+Stacking.html",
+     "kind": "product",
+     "regions": [
+      "world",
+      "asia"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20Professional%20Mat%20V2",
+     "kind": "search",
+     "q": "MoYu Professional Mat V2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20Professional%20Mat%20V2",
+     "kind": "search",
+     "q": "MoYu Professional Mat V2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20Professional%20Mat%20V2",
+     "kind": "search",
+     "q": "MoYu Professional Mat V2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20Professional%20Mat%20V2",
+     "kind": "search",
+     "q": "MoYu Professional Mat V2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20Professional%20Mat%20V2",
+     "kind": "search",
+     "q": "MoYu Professional Mat V2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20Professional%20Mat%20V2",
+     "kind": "search",
+     "q": "MoYu Professional Mat V2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20Professional%20Mat%20V2",
+     "kind": "search",
+     "q": "MoYu Professional Mat V2",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -9350,6 +21765,153 @@ window.GEAR = {
       "us"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/speedstacks-g5-speedcubing-mat",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/speedstacks-gen5-cubing-mat",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/speedstacks-g5-speedcubing-mat/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "speedcube.nl",
+     "url": "https://www.speedcube.nl/en/speedcube/speedstacks-g5-mat/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Speed Stacks",
+     "url": "https://www.speedstacks.com/store/retail/speed-stacks-g5-mat-only/",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=Speed%20Stacks%20G5%20Mat",
+     "kind": "search",
+     "q": "Speed Stacks G5 Mat",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=Speed%20Stacks%20G5%20Mat",
+     "kind": "search",
+     "q": "Speed Stacks G5 Mat",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=Speed%20Stacks%20G5%20Mat",
+     "kind": "search",
+     "q": "Speed Stacks G5 Mat",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/Speed%20Stacks%20G5%20Mat",
+     "kind": "search",
+     "q": "Speed Stacks G5 Mat",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/Speed%20Stacks%20G5%20Mat",
+     "kind": "search",
+     "q": "Speed Stacks G5 Mat",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=Speed%20Stacks%20G5%20Mat",
+     "kind": "search",
+     "q": "Speed Stacks G5 Mat",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=Speed%20Stacks%20G5%20Mat",
+     "kind": "search",
+     "q": "Speed Stacks G5 Mat",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -9411,6 +21973,128 @@ window.GEAR = {
       "asia"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "Atoutcubes",
+     "url": "https://www.atoutcubes.com/en/timers/67304-moyu-tournament-display-4000000017530.html",
+     "kind": "product",
+     "regions": [
+      "eu"
+     ]
+    },
+    {
+     "n": "Cubezz",
+     "url": "https://cubezz.com/Buy-5953-MoYu+Display+White.html",
+     "kind": "product",
+     "regions": [
+      "world",
+      "asia"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20Display",
+     "kind": "search",
+     "q": "MoYu Display",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20Display",
+     "kind": "search",
+     "q": "MoYu Display",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20Display",
+     "kind": "search",
+     "q": "MoYu Display",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20Display",
+     "kind": "search",
+     "q": "MoYu Display",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20Display",
+     "kind": "search",
+     "q": "MoYu Display",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20Display",
+     "kind": "search",
+     "q": "MoYu Display",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20Display",
+     "kind": "search",
+     "q": "MoYu Display",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -9429,6 +22113,119 @@ window.GEAR = {
      "url": "https://www.thecubicle.com/products/rubiks-mini-timer-display-stand",
      "regions": [
       "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/rubiks-mini-timer-display-stand",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=Rubik's%20Mini%20Timer%20Display%20%26%20Stand",
+     "kind": "search",
+     "q": "Rubik's Mini Timer Display & Stand",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=Rubik's%20Mini%20Timer%20Display%20%26%20Stand",
+     "kind": "search",
+     "q": "Rubik's Mini Timer Display & Stand",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=Rubik's%20Mini%20Timer%20Display%20%26%20Stand",
+     "kind": "search",
+     "q": "Rubik's Mini Timer Display & Stand",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/Rubik's%20Mini%20Timer%20Display%20%26%20Stand",
+     "kind": "search",
+     "q": "Rubik's Mini Timer Display & Stand",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/Rubik's%20Mini%20Timer%20Display%20%26%20Stand",
+     "kind": "search",
+     "q": "Rubik's Mini Timer Display & Stand",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=Rubik's%20Mini%20Timer%20Display%20%26%20Stand",
+     "kind": "search",
+     "q": "Rubik's Mini Timer Display & Stand",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=Rubik's%20Mini%20Timer%20Display%20%26%20Stand",
+     "kind": "search",
+     "q": "Rubik's Mini Timer Display & Stand",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -9483,6 +22280,127 @@ window.GEAR = {
       "us"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/speedstacks-tournament-display-pro",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Speed Stacks",
+     "url": "https://www.speedstacks.com/store/retail/speed-stacks-tournament-display-pro/",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=Speed%20Stacks%20Tournament%20Display%20Pro",
+     "kind": "search",
+     "q": "Speed Stacks Tournament Display Pro",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=Speed%20Stacks%20Tournament%20Display%20Pro",
+     "kind": "search",
+     "q": "Speed Stacks Tournament Display Pro",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=Speed%20Stacks%20Tournament%20Display%20Pro",
+     "kind": "search",
+     "q": "Speed Stacks Tournament Display Pro",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/Speed%20Stacks%20Tournament%20Display%20Pro",
+     "kind": "search",
+     "q": "Speed Stacks Tournament Display Pro",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/Speed%20Stacks%20Tournament%20Display%20Pro",
+     "kind": "search",
+     "q": "Speed Stacks Tournament Display Pro",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=Speed%20Stacks%20Tournament%20Display%20Pro",
+     "kind": "search",
+     "q": "Speed Stacks Tournament Display Pro",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=Speed%20Stacks%20Tournament%20Display%20Pro",
+     "kind": "search",
+     "q": "Speed Stacks Tournament Display Pro",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -9534,6 +22452,25 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/cubicle-embroidered-bag-size-7",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/cube-storage-bag/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -9553,6 +22490,120 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-cube-bag/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%20Cube%20Bag",
+     "kind": "search",
+     "q": "GAN Cube Bag",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%20Cube%20Bag",
+     "kind": "search",
+     "q": "GAN Cube Bag",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%20Cube%20Bag",
+     "kind": "search",
+     "q": "GAN Cube Bag",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%20Cube%20Bag",
+     "kind": "search",
+     "q": "GAN Cube Bag",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%20Cube%20Bag",
+     "kind": "search",
+     "q": "GAN Cube Bag",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%20Cube%20Bag",
+     "kind": "search",
+     "q": "GAN Cube Bag",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%20Cube%20Bag",
+     "kind": "search",
+     "q": "GAN Cube Bag",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -9583,6 +22634,128 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-puzzle-bag",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/moyu-cubing-bag/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20Puzzle%20Bag",
+     "kind": "search",
+     "q": "MoYu Puzzle Bag",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20Puzzle%20Bag",
+     "kind": "search",
+     "q": "MoYu Puzzle Bag",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20Puzzle%20Bag",
+     "kind": "search",
+     "q": "MoYu Puzzle Bag",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20Puzzle%20Bag",
+     "kind": "search",
+     "q": "MoYu Puzzle Bag",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20Puzzle%20Bag",
+     "kind": "search",
+     "q": "MoYu Puzzle Bag",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20Puzzle%20Bag",
+     "kind": "search",
+     "q": "MoYu Puzzle Bag",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20Puzzle%20Bag",
+     "kind": "search",
+     "q": "MoYu Puzzle Bag",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -9601,6 +22774,119 @@ window.GEAR = {
      "url": "https://speedcubeshop.com/products/moyu-shoulder-bag",
      "regions": [
       "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/moyu-shoulder-bag",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=MoYu%20Shoulder%20Bag",
+     "kind": "search",
+     "q": "MoYu Shoulder Bag",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=MoYu%20Shoulder%20Bag",
+     "kind": "search",
+     "q": "MoYu Shoulder Bag",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=MoYu%20Shoulder%20Bag",
+     "kind": "search",
+     "q": "MoYu Shoulder Bag",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/MoYu%20Shoulder%20Bag",
+     "kind": "search",
+     "q": "MoYu Shoulder Bag",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/MoYu%20Shoulder%20Bag",
+     "kind": "search",
+     "q": "MoYu Shoulder Bag",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=MoYu%20Shoulder%20Bag",
+     "kind": "search",
+     "q": "MoYu Shoulder Bag",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=MoYu%20Shoulder%20Bag",
+     "kind": "search",
+     "q": "MoYu Shoulder Bag",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -9663,6 +22949,128 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/qiyi-m-bag-v2",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/qiyi-m-bag-v2/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=QiYi%20M%20Bag%20V2",
+     "kind": "search",
+     "q": "QiYi M Bag V2",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=QiYi%20M%20Bag%20V2",
+     "kind": "search",
+     "q": "QiYi M Bag V2",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=QiYi%20M%20Bag%20V2",
+     "kind": "search",
+     "q": "QiYi M Bag V2",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/QiYi%20M%20Bag%20V2",
+     "kind": "search",
+     "q": "QiYi M Bag V2",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/QiYi%20M%20Bag%20V2",
+     "kind": "search",
+     "q": "QiYi M Bag V2",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=QiYi%20M%20Bag%20V2",
+     "kind": "search",
+     "q": "QiYi M Bag V2",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=QiYi%20M%20Bag%20V2",
+     "kind": "search",
+     "q": "QiYi M Bag V2",
+     "regions": [
+      "au"
+     ]
+    }
    ]
   },
   {
@@ -9710,6 +23118,25 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/cube-display-stand-v2",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/cube-stand/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -9733,6 +23160,25 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/cuboss-cube-cover/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/shapes-v2-cube-cover",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/cuboss-cube-cover/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -9766,6 +23212,25 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "TheCubicle",
+     "url": "https://www.thecubicle.com/products/cubicle-cube-cover-2025",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    },
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/cuboss-cube-cover/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -9782,6 +23247,16 @@ window.GEAR = {
     {
      "n": "SpeedCubeShop",
      "url": "https://speedcubeshop.com/products/lubricant-dispensing-tip",
+     "regions": [
+      "us"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/lubricant-dispensing-tip",
+     "kind": "product",
      "regions": [
       "us"
      ]
@@ -9806,6 +23281,16 @@ window.GEAR = {
       "us"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "SpeedCubeShop",
+     "url": "https://speedcubeshop.com/products/rs3-m-magnet-upgrade-kit-installs-in-minutes",
+     "kind": "product",
+     "regions": [
+      "us"
+     ]
+    }
    ]
   },
   {
@@ -9822,6 +23307,17 @@ window.GEAR = {
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/product-category/stickers/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/product-category/stickers/",
+     "kind": "product",
      "regions": [
       "eu",
       "de"
@@ -9848,6 +23344,17 @@ window.GEAR = {
       "de"
      ]
     }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/cube-guide-book-with-algorithms-english/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
    ]
   },
   {
@@ -9867,6 +23374,120 @@ window.GEAR = {
      "regions": [
       "eu",
       "de"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-12-m/",
+     "kind": "product",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    },
+    {
+     "n": "Cubelelo",
+     "url": "https://www.cubelelo.com/",
+     "kind": "home",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "Amazon.in",
+     "url": "https://www.amazon.in/s?k=GAN%2012%20M",
+     "kind": "search",
+     "q": "GAN 12 M",
+     "regions": [
+      "in"
+     ]
+    },
+    {
+     "n": "tribox",
+     "url": "https://select.tribox.com/",
+     "kind": "home",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Amazon.co.jp",
+     "url": "https://www.amazon.co.jp/s?k=GAN%2012%20M",
+     "kind": "search",
+     "q": "GAN 12 M",
+     "regions": [
+      "jp"
+     ]
+    },
+    {
+     "n": "Coupang",
+     "url": "https://www.coupang.com/np/search?q=GAN%2012%20M",
+     "kind": "search",
+     "q": "GAN 12 M",
+     "regions": [
+      "kr"
+     ]
+    },
+    {
+     "n": "Thế Giới Rubik",
+     "url": "https://thegioirubik.com/",
+     "kind": "home",
+     "regions": [
+      "vn"
+     ]
+    },
+    {
+     "n": "Cuber Brasil",
+     "url": "https://www.cuberbrasil.com/",
+     "kind": "home",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Livre",
+     "url": "https://lista.mercadolivre.com.br/GAN%2012%20M",
+     "kind": "search",
+     "q": "GAN 12 M",
+     "regions": [
+      "br"
+     ]
+    },
+    {
+     "n": "Mercado Libre",
+     "url": "https://listado.mercadolibre.com.mx/GAN%2012%20M",
+     "kind": "search",
+     "q": "GAN 12 M",
+     "regions": [
+      "latam"
+     ]
+    },
+    {
+     "n": "Kubekings",
+     "url": "https://kubekings.com/",
+     "kind": "home",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.es",
+     "url": "https://www.amazon.es/s?k=GAN%2012%20M",
+     "kind": "search",
+     "q": "GAN 12 M",
+     "regions": [
+      "es"
+     ]
+    },
+    {
+     "n": "Amazon.com.au",
+     "url": "https://www.amazon.com.au/s?k=GAN%2012%20M",
+     "kind": "search",
+     "q": "GAN 12 M",
+     "regions": [
+      "au"
      ]
     }
    ]
@@ -10068,5 +23689,353 @@ window.GEAR = {
   "Clock will no longer be offered after the 2027 World Championship. It stays a fun puzzle, but it is leaving competitions.",
   "From 2 January 2027 electronic parts are banned even when they are switched off. A smart cube cannot be used in a competition in any form.",
   "From 2 January 2027 a puzzle that falls apart or breaks easily no longer counts as normal wear. Durability matters for a competition cube."
+ ],
+ "regions": [
+  {
+   "id": "us",
+   "name": "United States and Canada",
+   "cc": [
+    "US",
+    "CA",
+    "PR",
+    "GU",
+    "VI",
+    "AS",
+    "MP",
+    "UM"
+   ],
+   "chain": [
+    "us",
+    "world"
+   ],
+   "shops": []
+  },
+  {
+   "id": "uk",
+   "name": "United Kingdom and Ireland",
+   "cc": [
+    "GB",
+    "IE",
+    "IM",
+    "JE",
+    "GG"
+   ],
+   "chain": [
+    "uk",
+    "world"
+   ],
+   "shops": []
+  },
+  {
+   "id": "de",
+   "name": "Germany, Austria, Switzerland",
+   "cc": [
+    "DE",
+    "AT",
+    "CH",
+    "LI"
+   ],
+   "chain": [
+    "de",
+    "eu",
+    "world"
+   ],
+   "shops": []
+  },
+  {
+   "id": "es",
+   "name": "Spain",
+   "cc": [
+    "ES",
+    "AD"
+   ],
+   "chain": [
+    "es",
+    "eu",
+    "world"
+   ],
+   "shops": [
+    {
+     "n": "Kubekings",
+     "kind": "home",
+     "url": "https://kubekings.com/"
+    },
+    {
+     "n": "Amazon.es",
+     "kind": "search",
+     "search": "https://www.amazon.es/s?k="
+    }
+   ]
+  },
+  {
+   "id": "eu",
+   "name": "Rest of Europe",
+   "cc": [
+    "FR",
+    "IT",
+    "PT",
+    "NL",
+    "BE",
+    "LU",
+    "DK",
+    "SE",
+    "FI",
+    "NO",
+    "IS",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "HR",
+    "RO",
+    "BG",
+    "GR",
+    "EE",
+    "LV",
+    "LT",
+    "MT",
+    "CY",
+    "MC",
+    "SM",
+    "VA"
+   ],
+   "chain": [
+    "eu",
+    "world"
+   ],
+   "shops": []
+  },
+  {
+   "id": "au",
+   "name": "Australia and New Zealand",
+   "cc": [
+    "AU",
+    "NZ"
+   ],
+   "chain": [
+    "au",
+    "world"
+   ],
+   "shops": [
+    {
+     "n": "Amazon.com.au",
+     "kind": "search",
+     "search": "https://www.amazon.com.au/s?k="
+    }
+   ]
+  },
+  {
+   "id": "in",
+   "name": "India",
+   "cc": [
+    "IN"
+   ],
+   "chain": [
+    "in",
+    "world"
+   ],
+   "shops": [
+    {
+     "n": "Cubelelo",
+     "kind": "home",
+     "url": "https://www.cubelelo.com/"
+    },
+    {
+     "n": "Amazon.in",
+     "kind": "search",
+     "search": "https://www.amazon.in/s?k="
+    },
+    {
+     "n": "Cuberkart",
+     "kind": "home",
+     "url": "https://cuberkart.com/"
+    }
+   ],
+   "makerNotes": {
+    "GAN": "GAN's own shop does not ship to India."
+   }
+  },
+  {
+   "id": "jp",
+   "name": "Japan",
+   "cc": [
+    "JP"
+   ],
+   "chain": [
+    "jp",
+    "asia",
+    "world"
+   ],
+   "shops": [
+    {
+     "n": "tribox",
+     "kind": "home",
+     "url": "https://select.tribox.com/"
+    },
+    {
+     "n": "Amazon.co.jp",
+     "kind": "search",
+     "search": "https://www.amazon.co.jp/s?k="
+    },
+    {
+     "n": "smartship",
+     "kind": "home",
+     "url": "https://store.smartship.co.jp/"
+    }
+   ]
+  },
+  {
+   "id": "kr",
+   "name": "South Korea",
+   "cc": [
+    "KR"
+   ],
+   "chain": [
+    "kr",
+    "asia",
+    "world"
+   ],
+   "shops": [
+    {
+     "n": "Coupang",
+     "kind": "search",
+     "search": "https://www.coupang.com/np/search?q="
+    }
+   ]
+  },
+  {
+   "id": "cn",
+   "name": "China (mainland)",
+   "cc": [
+    "CN"
+   ],
+   "chain": [
+    "cn",
+    "world"
+   ],
+   "shops": [],
+   "note": "In mainland China, buy from the maker's official flagship store (官方旗舰店) on Tmall or JD."
+  },
+  {
+   "id": "vn",
+   "name": "Vietnam",
+   "cc": [
+    "VN"
+   ],
+   "chain": [
+    "vn",
+    "asia",
+    "world"
+   ],
+   "shops": [
+    {
+     "n": "Thế Giới Rubik",
+     "kind": "home",
+     "url": "https://thegioirubik.com/"
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "name": "Other East and Southeast Asia",
+   "cc": [
+    "HK",
+    "MO",
+    "TW",
+    "SG",
+    "MY",
+    "TH",
+    "PH",
+    "ID",
+    "BN",
+    "KH",
+    "LA",
+    "MM",
+    "MN"
+   ],
+   "chain": [
+    "asia",
+    "world"
+   ],
+   "shops": []
+  },
+  {
+   "id": "br",
+   "name": "Brazil",
+   "cc": [
+    "BR"
+   ],
+   "chain": [
+    "br",
+    "latam",
+    "world"
+   ],
+   "shops": [
+    {
+     "n": "Cuber Brasil",
+     "kind": "home",
+     "url": "https://www.cuberbrasil.com/"
+    },
+    {
+     "n": "Mercado Livre",
+     "kind": "search",
+     "search": "https://lista.mercadolivre.com.br/"
+    }
+   ]
+  },
+  {
+   "id": "latam",
+   "name": "Spanish-speaking Latin America",
+   "cc": [
+    "MX",
+    "AR",
+    "CO",
+    "CL",
+    "PE",
+    "VE",
+    "EC",
+    "BO",
+    "PY",
+    "UY",
+    "CR",
+    "PA",
+    "GT",
+    "HN",
+    "SV",
+    "NI",
+    "DO",
+    "CU"
+   ],
+   "chain": [
+    "latam",
+    "world"
+   ],
+   "shops": [
+    {
+     "n": "Mercado Libre",
+     "kind": "search",
+     "search": "https://listado.mercadolibre.com.mx/",
+     "byCc": {
+      "MX": "https://listado.mercadolibre.com.mx/",
+      "AR": "https://listado.mercadolibre.com.ar/",
+      "CO": "https://listado.mercadolibre.com.co/",
+      "PE": "https://listado.mercadolibre.com.pe/",
+      "UY": "https://listado.mercadolibre.com.uy/",
+      "VE": "https://listado.mercadolibre.com.ve/",
+      "EC": "https://listado.mercadolibre.com.ec/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "name": "Other countries",
+   "cc": [],
+   "chain": [
+    "world"
+   ],
+   "shops": []
+  }
  ]
 };

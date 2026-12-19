@@ -304,6 +304,7 @@
       }
       dirty = true;
     }
+    const marks = markFrame(now);
     if (dirty && cw > 0) {
       dirty = false;
       ctx.clearRect(0, 0, cw, ch);
@@ -314,12 +315,86 @@
       else if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb, zoom: X.size === 5 ? 1.15 : 1 }); // 150 stickers: a bigger picture, so each one is easier to tap
       else
       C.draw3D(ctx, cw, ch, picking ? C.crossPickState(P.placements) : S.cubies,
-        { yaw: S.yaw, pitch: S.pitch, scheme: Q.on && Q.neutral && Q.kase && C.SCHEMES.any ? 'any' : S.scheme, mask: mask(), anim, hits, letters: cb });
+        { yaw: S.yaw, pitch: S.pitch, scheme: Q.on && Q.neutral && Q.kase && C.SCHEMES.any ? 'any' : S.scheme, mask: mask(), anim, hits, letters: cb, marks: picking ? null : marks });
     }
     if (F.on && hits && hits.length) F.hits = hits; // free play: the stickers of the last still picture, for dragging a layer
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  // ---------- show what moves ----------
+  // Before the first move of a case, the player marks the pieces the case is about and where they go (found by Cube.movingPieces,
+  // which compares the start of the case with its end). The marks fade out when a move plays and come back at the start.
+  // How much to mark, by the number of pieces that move (counted over the beginner course, F2L, OLL, PLL and the 2x2, 4x4, 5x5 sets):
+  //   1 to 3: an outline, a dashed outline where it goes and an arrow for each (beginner steps 2 to 4, F2L, U and A perms)
+  //   4 to 6: only the outlines; the arrows of four or more pieces cross each other (T perm, most 2x2 CLL, many OLL)
+  //   7 or more: no marks, they would cover most of the layer; one line says how many pieces move
+  function markRule(n) {
+    return n <= 3 ? 'arrows' : n <= 6 ? 'outlines' : 'nothing';
+  }
+  let markOn = true;
+  try { markOn = localStorage.getItem('tt-marks') !== '0'; } catch (e) { /* ignore */ }
+  const MK = { moves: null, pieces: [], rule: 'nothing', alpha: 0, t0: 0, last: 0, sig: '', shown: false, beat: 0 };
+  const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const markable = () => !!(markOn && S.kase && S.moves && S.moves.length && !S.model && !S.moves.puz && !S.moves.from && !S.moves.fwd && !S.moves.paint &&
+    !Q.on && !D.on && !P.on && !F.on && !A.on && !X.on && !T.on && !S.page);
+  const COLOUR_OF = { yellow: { U: 'yellow', D: 'white', F: 'blue', B: 'green', R: 'red', L: 'orange' }, white: { U: 'white', D: 'yellow', F: 'green', B: 'blue', R: 'red', L: 'orange' } };
+  function pieceSentence(p) { // "The white–blue edge moves from the top layer to the bottom layer."
+    const names = COLOUR_OF[S.scheme] || COLOUR_OF.yellow, e = (sizeOf(S.kase) - 1) / 2, h = p.home, cols = [];
+    if (Math.abs(h[1]) === e) cols.push(names[h[1] > 0 ? 'U' : 'D']);
+    if (Math.abs(h[2]) === e) cols.push(names[h[2] > 0 ? 'F' : 'B']);
+    if (Math.abs(h[0]) === e) cols.push(names[h[0] > 0 ? 'R' : 'L']);
+    const name = cols.join('–') + ' ' + ['corner', 'edge', 'centre piece'][p.kind];
+    const layer = (pos) => (pos[1] === e ? 'top layer' : pos[1] === -e ? 'bottom layer' : 'middle layer');
+    if (p.from.join() === p.to.join()) return 'The ' + name + ' turns in place.';
+    if (layer(p.from) === layer(p.to)) return 'The ' + name + ' moves to another place in the ' + layer(p.from) + '.';
+    return 'The ' + name + ' moves from the ' + layer(p.from) + ' to the ' + layer(p.to) + '.';
+  }
+  function markInfo(can) { // the line under the cube and the sentence for screen readers
+    const box = $('markinfo'), n = can ? MK.pieces.length : 0;
+    let line = '', say = '';
+    if (n) {
+      const each = n <= 6 ? MK.pieces.map((p) => tr(pieceSentence(p))) : [];
+      if (MK.rule === 'arrows') { say = each.join(' '); line = n === 1 ? each[0] : tr('White outline: the pieces that move. Dashed outline and arrow: where they go.'); }
+      else if (MK.rule === 'outlines') { line = tr(n + ' pieces move. Each one has a white outline.'); say = line + ' ' + each.join(' '); }
+      else line = say = tr(n + ' pieces move, too many to mark. Press Play and watch.');
+    }
+    box.textContent = line;
+    box.hidden = !line; // keeps its room while a case plays, so the cube does not jump
+    canvas.setAttribute('aria-label', say ? tr('3D cube') + ': ' + say : '3D cube');
+  }
+  function markFrame(now) { // called every frame: keeps the marks in step with the player; returns what draw3D should draw
+    const can = markable();
+    if (can && MK.moves !== S.moves) {
+      MK.moves = S.moves; MK.pieces = [];
+      try { const k = S.kase; MK.pieces = C.movingPieces(C.startState(S.moves, sizeOf(k)), S.moves, k.mask || MASK[ORIGIN.get(k).set.id] || 'full'); } catch (e) { MK.pieces = []; }
+      MK.rule = MK.pieces.length ? markRule(MK.pieces.length) : 'nothing';
+      MK.t0 = now; MK.ver = (MK.ver || 0) + 1;
+    }
+    const sig = can + '|' + S.scheme + '|' + (can ? MK.ver : '');
+    if (sig !== MK.sig) { MK.sig = sig; markInfo(can); }
+    const atStart = can && S.idx === 0 && !(S.anim && S.anim.step > 0);
+    const want = atStart && MK.rule !== 'nothing' ? 1 : 0;
+    if (atStart !== MK.shown) { MK.shown = atStart; $('markinfo').classList.toggle('on', atStart && MK.pieces.length > 0); }
+    const dt = Math.min(100, now - (MK.last || now));
+    MK.last = now;
+    if (!can) { if (MK.alpha) { MK.alpha = 0; dirty = true; } return null; }
+    if (MK.alpha !== want) {
+      if (want && MK.alpha === 0) MK.t0 = now; // the pulse starts again each time the marks come back
+      MK.alpha = stillMotion.matches ? want : want > MK.alpha ? Math.min(1, MK.alpha + dt / 260) : Math.max(0, MK.alpha - dt / 170);
+      dirty = true;
+    }
+    if (MK.alpha <= 0) return null;
+    let pulse = 0; // a gentle pulse for the first seconds, about 25 pictures a second; still after that, and never with reduced motion
+    const age = now - MK.t0;
+    if (!stillMotion.matches && age < 7000) {
+      pulse = 0.5 - 0.5 * Math.cos(age / 1400 * 2 * Math.PI);
+      if (now - MK.beat > 40) { MK.beat = now; dirty = true; }
+    } else if (age < 7100) dirty = true; // one last still picture
+    return { pieces: MK.pieces, alpha: ease(MK.alpha), pulse, arrows: MK.rule === 'arrows', dest: MK.rule === 'arrows' };
+  }
+  $('marks').checked = markOn;
+  $('marks').onchange = (e) => { markOn = e.target.checked; try { localStorage.setItem('tt-marks', markOn ? '1' : '0'); } catch (err) { /* ignore */ } dirty = true; };
 
   // ---------- playback ----------
   function viewFor(axis) { // null if the side is in view; else the view that shows it
@@ -571,7 +646,16 @@
       return;
     }
     $('clocktime').textContent = last && T.shown ? solveText(last) : '0.00';
-    $('clocksub').textContent = (T.pb ? '★ New best!   ' : '') + 'best ' + fmtTime(st.best) + '  ·  ao5 ' + fmtTime(st.ao5) + '  ·  ao12 ' + fmtTime(st.ao12);
+    const sub = $('clocksub'), simple = timerView() === 'simple';
+    sub.textContent = '';
+    if (simple) { // one short line: best and average, once there are times
+      const part = (word, ms) => { if (ms === null) return; if (sub.childNodes.length) sub.append('  ·  '); const w = document.createElement('span'), b = document.createElement('b'); w.className = 'tw'; w.textContent = word; b.className = 'notr'; b.textContent = fmtTime(ms); sub.append(w, ' ', b); };
+      if (T.pb) { const w = document.createElement('span'); w.className = 'tw'; w.textContent = '★ New best!'; sub.append(w); }
+      if (r.solves.length) { part('Best', st.best); part('Average', st.mean); }
+    } else { // only the numbers that exist yet
+      const parts = [['best', st.best], ['ao5', st.ao5], ['ao12', st.ao12]].filter((x) => x[1] !== null).map((x) => x[0] + ' ' + fmtTime(x[1]));
+      sub.textContent = (T.pb ? '★ New best!   ' : '') + parts.join('  ·  ');
+    }
     $('clockhint').textContent = T.opt.type ? 'Type the time, for example 12.34 or 1:05.20. Add +2 or write DNF if needed.'
       : T.inspOn ? (TOUCH ? 'Tap to start the 15 s inspection' : 'Press Space to start the 15 s inspection')
       : (TOUCH ? 'Hold here, release to start' : 'Hold Space (or hold the mouse here), release to start');
@@ -592,7 +676,7 @@
       btns.appendChild(row);
       if (!TOUCH) setTimeout(() => { if (inp.isConnected) inp.focus(); });
     }
-    if (last && T.shown) {
+    if (last && T.shown && !simple) { // Simple view: the same buttons are on the newest row of "Your times", right below
       const add = (label, on, fn) => {
         const b = document.createElement('button');
         b.className = 'btn pen' + (on ? ' on' : '');
@@ -697,9 +781,128 @@
     T.shown = false; T.pb = false; T.listN = 10;
     $('title').textContent = 'Timer';
     $('group').textContent = T.puzzle;
+    document.body.classList.toggle('tsimple', timerView() === 'simple');
     newScramble();
     paintTimer();
     buildList();
+  }
+  // Simple view: scramble, time and the list of times. Advanced: every statistic and option as well.
+  // First visit: Simple, unless times are already saved. The first choice is kept, so it does not change once the first times are in.
+  function timerView() {
+    if (T.view) return T.view;
+    T.view = raw('tt-tview');
+    if (T.view !== 'simple' && T.view !== 'adv') {
+      T.view = Object.values(T.data).some((x) => x && ((Array.isArray(x.solves) && x.solves.length) || (Array.isArray(x.last) && x.last.length))) ? 'adv' : 'simple';
+      keep('tt-tview', T.view);
+    }
+    return T.view;
+  }
+  function setTimerView(v, byKey) {
+    if (v !== timerView()) {
+      T.view = v;
+      keep('tt-tview', v);
+      document.body.classList.toggle('tsimple', v === 'simple');
+      paintTimer();
+      buildList();
+    }
+    if (byKey) { const b = $('tbar').querySelector('[aria-pressed=true]'); if (b) b.focus(); }
+  }
+  // The timer's own part of the main area: the switch and the puzzle, the settings that are on (Simple), the start hint and "Your times"
+  function buildTimerMain() {
+    const r = record(), st = timerStats(r), simple = timerView() === 'simple';
+    const mk = (tag, cls, text, to) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; if (to) to.appendChild(x); return x; };
+    const bar = $('tbar');
+    bar.textContent = '';
+    mk('h2', 'srhide', 'Timer', bar);
+    const seg = mk('div', 'tseg', '', bar);
+    seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Timer view');
+    for (const [v, label, title] of [['simple', 'Simple', 'The big time and your list of times'], ['adv', 'Advanced', 'Every statistic and option']]) {
+      const b = mk('button', '', label, seg);
+      b.type = 'button'; b.title = title; b.setAttribute('aria-pressed', String(T.view === v));
+      b.onclick = (e) => { const byKey = e.detail === 0; if (!byKey) b.blur(); setTimerView(v, byKey); };
+    }
+    const l = mk('label', 'tpuz', '', bar), sel = document.createElement('select');
+    for (const p of PUZZLES) sel.add(new Option(p, p, false, p === T.puzzle));
+    sel.onchange = () => { T.puzzle = sel.value; sel.blur(); stopTimer(); saveTimes(); startTimerTab(); };
+    mk('span', 'tpuzw', 'Puzzle', l);
+    l.appendChild(sel);
+
+    const note = $('tnote');
+    note.textContent = ''; note.className = '';
+    if (simple) { // settings chosen in Advanced keep working here: say so, with a way to turn each one off
+      const on = [];
+      if (T.inspOn) on.push(['15 s inspection', () => { T.inspOn = false; }]);
+      if (T.steps > 1) on.push(['Step times', () => { T.steps = 1; }]);
+      if (T.opt.hide) on.push(['Time hidden while solving', () => { T.opt.hide = false; }]);
+      if (T.opt.type) on.push(['Typing times by hand', () => { T.opt.type = false; }]);
+      if (T.opt.len[T.puzzle]) on.push(['Scramble length', () => { delete T.opt.len[T.puzzle]; newScramble(); }]);
+      if (on.length) {
+        note.className = 'tnote';
+        mk('span', '', 'Also on:', note);
+        for (const [label, off] of on) {
+          const c = mk('button', 'tchip', label, note), x = mk('i', '', '✕', c);
+          x.setAttribute('aria-hidden', 'true');
+          c.type = 'button'; c.title = 'Turn off';
+          c.onclick = () => { off(); saveTimes(); paintTimer(); buildList(); };
+        }
+        mk('button', 'link', 'Open Advanced', note).onclick = () => setTimerView('adv');
+      }
+    }
+    $('thint').textContent = ''; // the start hint is put back by addHint until it is closed
+
+    const box = $('ttimes');
+    box.textContent = '';
+    const head = mk('div', 'thead', '', box), h2 = mk('h2', '', '', head), n = r.solves.length;
+    h2.id = 'ttimeshead';
+    const inner = mk('div', '', '', box);
+    inner.id = 'ttimesbox';
+    if (simple) { h2.append('Your times'); if (n) { h2.append(' '); mk('small', 'notr', String(n), h2); } }
+    else { // Advanced: the list folds away with one tap; open at first on a computer, closed on a phone
+      const open = T.timesOpen !== undefined ? T.timesOpen : !isPhone(), fb = mk('button', 'tfold', '', h2);
+      fb.type = 'button'; fb.setAttribute('aria-expanded', String(open)); fb.setAttribute('aria-controls', 'ttimesbox');
+      mk('span', '', 'Your times', fb);
+      if (n) mk('small', 'notr', String(n), fb);
+      inner.hidden = !open;
+      fb.onclick = () => { T.timesOpen = inner.hidden; inner.hidden = !T.timesOpen; fb.setAttribute('aria-expanded', String(T.timesOpen)); };
+    }
+    if (!n) { mk('p', 'tempty', 'No times yet. Your times will show up here after your first solve.', inner); return; }
+    const ol = mk('ol', 'tlist2', '', inner);
+    const pbs = pbSet(r), goal = T.opt.target[T.puzzle] || 0, shown = Math.min(n, T.listN || 10);
+    let refocus = null;
+    const after = (key) => { T.pb = false; saveTimes(); paintTimer(); buildList(); if (key) { const f = $('ttimes').querySelector('[data-f="' + key + '"]'); if (f) f.focus(); } };
+    r.solves.slice(0, shown).forEach((s, i) => {
+      const li = mk('li', 'trow' + (i === 0 && T.shown ? ' new' : ''), '', ol);
+      mk('span', 'tnum notr', '#' + (n - i), li);
+      const tb = mk('button', 'ttime notr', solveText(s), li);
+      tb.type = 'button'; tb.title = 'Open this solve'; tb.dataset.f = i + 't';
+      tb.onclick = () => solveView(r, s);
+      const marks = (eff(s) === st.best ? '★' : !simple && pbs.has(s) ? 'PB' : '') + (!simple && goal && eff(s) <= goal ? ' 🎯' : '') + (s.c ? ' ✎' : '');
+      if (marks.trim()) mk('span', 'tmarks notr', marks.trim(), li);
+      if (i === 0) mk('small', 'tlatest', 'latest', li);
+      if (!simple && s.s) mk('span', 'tsplit notr', s.s.map((v, j) => fmtTime(v - (j ? s.s[j - 1] : 0))).concat(fmtTime(s.ms - s.s[s.s.length - 1])).join(' · '), li);
+      const act = mk('div', 'tact', '', li);
+      const btn = (label, short, on, title, key, fn) => {
+        const b = mk('button', key === 'x' ? 'tdel' : '', '', act);
+        b.type = 'button'; b.title = title; b.dataset.f = i + key;
+        mk('span', '', label, b);
+        if (short) mk('small', 'notr', short, b);
+        if (on !== null) b.setAttribute('aria-pressed', String(on));
+        b.onclick = (e) => { if (fn() === false) return; after(e.detail === 0 ? refocus || i + key : null); };
+      };
+      btn('+2 seconds', '', s.p === 2, 'Add or remove a 2 second penalty', 'p', () => { s.p = s.p === 2 ? 0 : 2; });
+      btn('Did not finish', 'DNF', s.p === 'dnf', 'Mark as did not finish', 'd', () => { s.p = s.p === 'dnf' ? 0 : 'dnf'; });
+      btn('Delete', '', null, 'Delete this time', 'x', () => {
+        if (!window.confirm(tr('Delete this time?'))) return false;
+        r.solves.splice(i, 1); if (i === 0) T.shown = false;
+        refocus = (i < r.solves.length ? i : i - 1) + 't';
+      });
+    });
+    if (shown < n) {
+      const more = mk('button', 'btn tmore', 'Show more times', inner);
+      more.type = 'button';
+      more.onclick = () => { T.listN = shown + 50; buildList(); };
+    }
+    if (!simple) mk('small', 'ttip', tapWord('Tap a time to see its scramble, add a comment or copy it. ★ best · PB a new best at the time'), inner);
   }
   // ----- timer statistics: progress chart, sessions, distribution -----
   const cssVar = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d);
@@ -973,13 +1176,11 @@
     return add.length;
   }
   function buildTimerPanel(box) {
+    buildTimerMain(); // the switch, the puzzle and the list of times are in the main area, in both views
+    if (timerView() === 'simple') return; // Simple view: no side panel
     const r = record(), st = timerStats(r);
     const wrap = document.createElement('div');
     wrap.className = 'solver';
-    const l = document.createElement('label'), sel = document.createElement('select');
-    for (const p of PUZZLES) sel.add(new Option(p, p, false, p === T.puzzle));
-    sel.onchange = () => { T.puzzle = sel.value; sel.blur(); stopTimer(); saveTimes(); startTimerTab(); };
-    l.append('Puzzle', sel);
     const l2 = document.createElement('label'), insp = document.createElement('input');
     insp.type = 'checkbox';
     insp.checked = T.inspOn;
@@ -994,20 +1195,29 @@
     stepNote.textContent = T.steps > 1 ? tapWord('While the clock runs, tap (or press Space) at the end of each step. The last tap stops the clock.') : '';
     const tiles = document.createElement('div');
     tiles.className = 'tiles';
-    const stat = (label, value, cls) => {
+    const stat = (label, ms, cls, text) => { // a box only once it has a value
+      if (ms === null && !text) return;
       const d = document.createElement('div'), b = document.createElement('b');
       d.className = 'stat ' + (cls || '');
-      b.textContent = value;
+      b.textContent = text || fmtTime(ms);
+      b.className = 'notr';
       d.append(label, b);
       tiles.appendChild(d);
     };
-    stat('★ Best', fmtTime(st.best), 'best');
-    stat('Best ao5', fmtTime(st.bestAo5));
-    stat('Ao5 now', fmtTime(st.ao5));
-    stat('Ao12 now', fmtTime(st.ao12));
-    stat('Mean', fmtTime(st.mean));
-    stat('Solves', String(st.count));
-    wrap.append(l, l2, l3, stepNote, tiles);
+    if (st.count) {
+      stat('★ Best', st.best, 'best');
+      stat('Best ao5', st.bestAo5);
+      stat('Ao5 now', st.ao5);
+      stat('Ao12 now', st.ao12);
+      stat('Mean', st.mean);
+      stat('Solves', null, '', String(st.count));
+      wrap.append(l2, l3, stepNote, tiles);
+    } else {
+      const none = document.createElement('small');
+      none.className = 'tline';
+      none.textContent = 'Statistics show up after your first solves.';
+      wrap.append(l2, l3, stepNote, none);
+    }
     if (T.puzzle === '3x3') { // type in the turns of a solve and see each CFOP step
       const ab = document.createElement('button'), last = r.solves[0];
       ab.className = 'btn'; ab.textContent = '📊 Analyse a solve';
@@ -1099,13 +1309,18 @@
       h.textContent = 'This session';
       row.className = 'tiles';
       const tile = (label, value) => { const d = document.createElement('div'), b = document.createElement('b'); d.className = 'stat'; b.textContent = value; d.append(label, b); row.appendChild(d); };
-      tile('Solves', String(ses.length));
-      tile('Best', fmtTime(okS.length ? Math.min(...okS) : null));
-      tile('Mean', fmtTime(okS.length ? okS.reduce((a, b) => a + b, 0) / okS.length : null));
+      if (ses.length) {
+        tile('Solves', String(ses.length));
+        if (okS.length) {
+          tile('Best', fmtTime(Math.min(...okS)));
+          tile('Mean', fmtTime(okS.reduce((a, b) => a + b, 0) / okS.length));
+        }
+      } else { row.className = 'tline'; row.textContent = 'No solves in this session yet.'; }
       nb.className = 'btn'; nb.textContent = 'Start a new session';
       nb.title = 'Your times stay saved; only the session numbers start again';
       nb.onclick = () => { if (ses.length) { r.from = Date.now(); r.ss.push(r.from); } saveTimes(); buildList(); };
-      wrap.append(h, row, nb);
+      wrap.append(h, row);
+      if (ses.length) wrap.append(nb); // a new session only makes sense once this one has times
       const withSteps = r.solves.filter((s) => s.s && s.p !== 'dnf').slice(0, 12);
       if (withSteps.length) { // average time per step over the last solves that have step times
         const n = Math.max(...withSteps.map((s) => s.s.length)) + 1, same = withSteps.filter((s) => s.s.length === n - 1);
@@ -1159,40 +1374,7 @@
         wrap.appendChild(row);
       }
     }
-    const h2 = document.createElement('h2');
-    h2.textContent = 'Times';
-    const table = document.createElement('table');
-    table.className = 'times tlist';
-    const pbs = pbSet(r), goal = T.opt.target[T.puzzle] || 0, shown = Math.min(r.solves.length, T.listN || 10);
-    r.solves.slice(0, shown).forEach((s, i) => {
-      const row = table.insertRow(), cell = () => row.insertCell();
-      row.title = 'Open this solve';
-      row.onclick = (e) => { if (!e.target.closest('button')) solveView(r, s); };
-      cell().textContent = '#' + (r.solves.length - i) + (i === 0 ? ' · latest' : ''); // solve number, counted from the first solve
-      cell().textContent = solveText(s) + (eff(s) === st.best ? '  ★' : pbs.has(s) ? '  PB' : '') + (goal && eff(s) <= goal ? '  🎯' : '') + (s.c ? '  ✎' : '') + (s.s ? '  (' + s.s.map((v, j) => fmtTime(v - (j ? s.s[j - 1] : 0))).concat(fmtTime(s.ms - s.s[s.s.length - 1])).join(' · ') + ')' : '');
-      const act = cell();
-      const btn = (label, on, title, fn) => {
-        const b = document.createElement('button');
-        b.textContent = label;
-        b.title = title;
-        b.className = on ? 'on' : '';
-        b.onclick = () => { if (fn() === false) return; T.pb = false; saveTimes(); paintTimer(); buildList(); };
-        act.appendChild(b);
-      };
-      btn('+2', s.p === 2, 'Add or remove a 2 second penalty', () => { s.p = s.p === 2 ? 0 : 2; });
-      btn('DNF', s.p === 'dnf', 'Mark as did not finish', () => { s.p = s.p === 'dnf' ? 0 : 'dnf'; });
-      btn('✕', false, 'Delete this time', () => { if (!window.confirm(tr('Delete this time?'))) return false; r.solves.splice(i, 1); if (i === 0) T.shown = false; });
-    });
-    if (!r.solves.length) table.insertRow().insertCell().textContent = 'No times yet';
-    wrap.append(h2, table);
-    if (r.solves.length) { const tip = document.createElement('small'); tip.textContent = tapWord('Tap a time to see its scramble, add a comment or copy it. ★ best · PB a new best at the time'); wrap.insertBefore(tip, table); }
-    if (shown < r.solves.length) { // the full list, 50 more at a time
-      const more = document.createElement('button');
-      more.className = 'btn'; more.style.marginTop = '8px';
-      more.textContent = 'Show more times';
-      more.onclick = () => { const top = $('list').scrollTop; T.listN = shown + 50; buildList(); $('list').scrollTop = top; };
-      wrap.appendChild(more);
-    }
+    { const h2 = document.createElement('h2'); h2.textContent = 'Times'; wrap.appendChild(h2); } // the list itself is in the main area ("Your times"); here: download, import, clear
     if (r.solves.length) { // all times of this puzzle as a table file for a spreadsheet
       const csv = document.createElement('button');
       csv.className = 'btn';
@@ -3366,15 +3548,121 @@
   }
 
   // ---------- buying guide: which cube to buy (all content comes from window.GEAR in data/gear.js) ----------
-  // Shop links: the ONE place for affiliate codes or other addresses later. Key = the shop's name exactly as in data/gear.js.
-  //   aff: true      the shop's links are paid links: rel="sponsored", an "Ad" label on the button, the disclosure line above the buttons
-  //   add: 'ref=X'   appended to every address of that shop (after ? or &)
-  //   url: (u) => …  builds a different address from the one in data/gear.js
-  // Example: 'GAN': { aff: true, add: 'ref=twisttutor' },
+  // Shop links: the ONE place for affiliate codes. Key = the shop's name exactly as in data/gear.js (links[].n, e.g. 'GAN', 'MoYuStore', 'Amazon.in').
+  //   add: 'ref=X'      appended to every address of that shop (after ? or &)
+  //   wrap: (u) => …    builds the tracking address from the plain one (for example an Awin deeplink)
+  // A link counts as paid (rel="sponsored", an "Ad" label, the disclosure line) ONLY when add or wrap really changed the address
+  // and the result is an https address. Without a code the link stays plain. Paid links never move up: the order is editorial.
+  // Example: 'GAN': { add: 'sca_ref=XXXX' },  'MoYuStore': { wrap: (u) => 'https://www.awin1.com/cread.php?awinmid=67352&awinaffid=PUBID&ued=' + encodeURIComponent(u) },
   const SHOP_LINKS = {
   };
+  // ---- shop routing: pure functions, no page access (the routing test cuts this block out and runs it) ----
+  // Time zone -> country, for the countries of GEAR.regions only. A = America/, E = Europe/, S = Asia/, P = Pacific/. Other Europe/* -> eu, Australia/* -> AU.
+  const TZ_ZONES = {
+    US: 'A/New_York A/Detroit A/Kentucky/Louisville A/Kentucky/Monticello A/Indiana/Indianapolis A/Indiana/Vincennes A/Indiana/Winamac A/Indiana/Marengo A/Indiana/Petersburg A/Indiana/Vevay A/Chicago A/Indiana/Tell_City A/Indiana/Knox A/Menominee A/North_Dakota/Center A/North_Dakota/New_Salem A/North_Dakota/Beulah A/Denver A/Boise A/Phoenix A/Los_Angeles A/Anchorage A/Juneau A/Sitka A/Metlakatla A/Yakutat A/Nome A/Adak P/Honolulu A/Indianapolis A/Fort_Wayne A/Louisville US/Eastern US/Central US/Mountain US/Pacific US/Alaska US/Hawaii US/Arizona EST5EDT CST6CDT MST7MDT PST8PDT',
+    CA: 'A/St_Johns A/Halifax A/Glace_Bay A/Moncton A/Goose_Bay A/Toronto A/Montreal A/Nipigon A/Thunder_Bay A/Iqaluit A/Pangnirtung A/Winnipeg A/Rainy_River A/Resolute A/Rankin_Inlet A/Regina A/Swift_Current A/Edmonton A/Cambridge_Bay A/Yellowknife A/Inuvik A/Creston A/Dawson_Creek A/Fort_Nelson A/Whitehorse A/Dawson A/Vancouver A/Atikokan A/Blanc-Sablon Canada/Atlantic Canada/Eastern Canada/Central Canada/Mountain Canada/Pacific Canada/Newfoundland',
+    PR: 'A/Puerto_Rico', VI: 'A/St_Thomas', GU: 'P/Guam', AS: 'P/Pago_Pago', MP: 'P/Saipan', UM: 'P/Midway P/Wake',
+    GB: 'E/London E/Belfast GB', IE: 'E/Dublin Eire', IM: 'E/Isle_of_Man', JE: 'E/Jersey', GG: 'E/Guernsey',
+    DE: 'E/Berlin E/Busingen', AT: 'E/Vienna', CH: 'E/Zurich', LI: 'E/Vaduz', ES: 'E/Madrid Africa/Ceuta Atlantic/Canary', AD: 'E/Andorra',
+    PT: 'E/Lisbon Atlantic/Madeira Atlantic/Azores Portugal', IS: 'Atlantic/Reykjavik Iceland', CY: 'S/Nicosia S/Famagusta E/Nicosia',
+    AU: 'Antarctica/Macquarie', NZ: 'P/Auckland P/Chatham NZ', IN: 'S/Kolkata S/Calcutta', JP: 'S/Tokyo Japan', KR: 'S/Seoul ROK',
+    CN: 'S/Shanghai S/Urumqi S/Chongqing S/Chungking S/Harbin S/Kashgar PRC', VN: 'S/Ho_Chi_Minh S/Saigon',
+    HK: 'S/Hong_Kong Hongkong', MO: 'S/Macau S/Macao', TW: 'S/Taipei ROC', SG: 'S/Singapore Singapore', MY: 'S/Kuala_Lumpur S/Kuching', TH: 'S/Bangkok',
+    PH: 'S/Manila', ID: 'S/Jakarta S/Pontianak S/Makassar S/Ujung_Pandang S/Jayapura', BN: 'S/Brunei', KH: 'S/Phnom_Penh', LA: 'S/Vientiane',
+    MM: 'S/Yangon S/Rangoon', MN: 'S/Ulaanbaatar S/Ulan_Bator S/Hovd S/Choibalsan',
+    BR: 'A/Noronha A/Belem A/Fortaleza A/Recife A/Araguaina A/Maceio A/Bahia A/Sao_Paulo A/Campo_Grande A/Cuiaba A/Santarem A/Porto_Velho A/Boa_Vista A/Manaus A/Eirunepe A/Rio_Branco Brazil/East Brazil/West',
+    MX: 'A/Mexico_City A/Cancun A/Merida A/Monterrey A/Matamoros A/Chihuahua A/Ciudad_Juarez A/Ojinaga A/Mazatlan A/Bahia_Banderas A/Hermosillo A/Tijuana Mexico/General',
+    AR: 'A/Argentina/Buenos_Aires A/Argentina/Cordoba A/Argentina/Salta A/Argentina/Jujuy A/Argentina/Tucuman A/Argentina/Catamarca A/Argentina/La_Rioja A/Argentina/San_Juan A/Argentina/Mendoza A/Argentina/San_Luis A/Argentina/Rio_Gallegos A/Argentina/Ushuaia A/Buenos_Aires A/Cordoba',
+    CO: 'A/Bogota', CL: 'A/Santiago A/Punta_Arenas P/Easter', PE: 'A/Lima', VE: 'A/Caracas', EC: 'A/Guayaquil P/Galapagos', BO: 'A/La_Paz', PY: 'A/Asuncion',
+    UY: 'A/Montevideo', CR: 'A/Costa_Rica', PA: 'A/Panama', GT: 'A/Guatemala', HN: 'A/Tegucigalpa', SV: 'A/El_Salvador', NI: 'A/Managua', DO: 'A/Santo_Domingo', CU: 'A/Havana Cuba',
+  };
+  const TZ2CC = {};
+  for (const cc in TZ_ZONES) for (const z of TZ_ZONES[cc].split(' ')) TZ2CC[z.replace(/^A\//, 'America/').replace(/^E\//, 'Europe/').replace(/^S\//, 'Asia/').replace(/^P\//, 'Pacific/')] = cc;
+  const TZ_NOT_EU = /^Europe\/(Moscow|Kirov|Volgograd|Samara|Ulyanovsk|Astrakhan|Saratov|Kaliningrad|Minsk|Istanbul|Simferopol)$/;
+  const SHOP_KINDS = ['product', 'search', 'home'];
+  const routeList = (v) => (Array.isArray(v) ? v.filter((x) => x !== null && x !== undefined && x !== '') : []);
+  function regionOfCc(regions, cc) { return (cc && regions.find((r) => routeList(r.cc).includes(cc))) || null; }
+  function tzGuess(regions, tz) { // {region, cc} from a time zone, or null
+    if (!tz || /^(UTC|GMT|UCT|Etc\/|Factory|Universal|Zulu)/.test(tz)) return null;
+    const cc = TZ2CC[tz], r = regionOfCc(regions, cc);
+    if (r) return { region: r, cc };
+    const fall = /^Australia\//.test(tz) ? 'au' : /^Europe\//.test(tz) && !TZ_NOT_EU.test(tz) ? 'eu' : '';
+    const f = fall && regions.find((x) => x.id === fall);
+    return f ? { region: f, cc: '' } : null;
+  }
+  // env: { kept, tz, locales: [...], lang }. Returns { id, cc, auto: the region without the stored choice }.
+  function guessRegion(regions, env) {
+    const world = regions.find((r) => r.id === 'world') || regions[regions.length - 1];
+    const find = () => {
+      const t = tzGuess(regions, env.tz);
+      if (t) return t;
+      for (const loc of routeList(env.locales)) {
+        const m = /^[a-z]{2,3}(?:[-_][A-Za-z]{4})?[-_]([A-Za-z]{2}|419)\b/.exec(String(loc));
+        if (!m) continue;
+        if (m[1] === '419') { const l = regions.find((r) => r.id === 'latam'); if (l) return { region: l, cc: '' }; continue; }
+        const cc = m[1].toUpperCase(), r = regionOfCc(regions, cc);
+        if (r) return { region: r, cc };
+      }
+      const id = { de: 'de', hi: 'in', ja: 'jp', vi: 'vn', zh: 'asia', pt: 'br', es: 'latam' }[env.lang] || 'world';
+      return { region: regions.find((r) => r.id === id) || world, cc: '' };
+    };
+    const auto = find(), kept = regions.find((r) => r.id === env.kept); // old saved ids (us uk de eu au in asia world) are all still regions
+    return { id: (kept || auto.region).id, cc: kept && kept !== auto.region ? '' : auto.cc, auto: auto.region.id };
+  }
+  function routeHref(l, cc, regions, shopLinks) { // { href, aff } or null: the address of one shop link, with a code only if SHOP_LINKS adds one
+    let plain = String(l.url || '');
+    if (cc && l.kind === 'search' && l.q) { // Mercado Libre: the country's own site
+      const local = regions.find((r) => routeList(l.regions).includes(r.id) && routeList(r.shops).some((s) => s.n === l.n && s.byCc && s.byCc[cc]));
+      if (local) plain = local.shops.find((s) => s.n === l.n).byCc[cc] + encodeURIComponent(l.q);
+    }
+    if (!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(plain)) return null;
+    const c = Object.prototype.hasOwnProperty.call(shopLinks, l.n) ? shopLinks[l.n] || {} : {};
+    let href = plain;
+    try {
+      const wrap = typeof c.wrap === 'function' ? c.wrap : typeof c.url === 'function' ? c.url : null; // url: the old name of wrap
+      if (wrap) href = String(wrap(plain));
+      else if (typeof c.add === 'string' && c.add.trim()) href = plain + (plain.includes('?') ? '&' : '?') + c.add.trim().replace(/^[?&]/, '');
+    } catch (e) { href = plain; }
+    if (!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(href)) href = plain;
+    return { href, aff: href !== plain };
+  }
+  // The buttons for one product in one region: primary (at most 3, best fit first), rest (in "All shops"), notes.
+  function routeShops(p, regionId, cc, regions, shopLinks) {
+    const R = regions.find((r) => r.id === regionId) || regions.find((r) => r.id === 'world') || { id: regionId, chain: [regionId, 'world'] };
+    const chain = routeList(R.chain).length ? routeList(R.chain) : [R.id, 'world'];
+    let links = routeList(p.links);
+    if (!links.length) links = routeList(p.shops).map((s) => Object.assign({ kind: 'product' }, s)); // data from before the regional links
+    const all = [], names = new Set();
+    for (const l of links) {
+      if (!l || !l.n) continue;
+      const L = routeHref(l, cc, regions, shopLinks);
+      if (L) all.push({ n: String(l.n), kind: SHOP_KINDS.includes(l.kind) ? l.kind : 'product', regions: routeList(l.regions), href: L.href, aff: L.aff });
+    }
+    const primary = [];
+    for (const id of chain) for (const kind of SHOP_KINDS) for (const s of all) {
+      if (primary.length < 3 && s.kind === kind && s.regions.includes(id) && !names.has(s.n)) { names.add(s.n); primary.push(s); }
+    }
+    const rest = [], seen = new Set(primary.map((s) => s.href));
+    for (const s of all) if (!seen.has(s.href)) { seen.add(s.href); rest.push(s); }
+    const notes = [];
+    if (R.note) notes.push(String(R.note));
+    const maker = String(p.maker || '').trim().split(/[\s(,]+/)[0];
+    if (R.makerNotes && maker && Object.prototype.hasOwnProperty.call(R.makerNotes, maker)) notes.push(String(R.makerNotes[maker]));
+    return { region: R.id, primary, rest, notes };
+  }
+  // ---- end of shop routing ----
   const GEAR_GROUPS = ['Cubes', 'Other puzzles', 'Smart cubes', 'Timers and mats', 'Care', 'Accessories'];
-  const GEAR_REGIONS = [['us', 'United States and Canada'], ['uk', 'United Kingdom'], ['de', 'Germany, Austria, Switzerland'], ['eu', 'Rest of Europe'], ['au', 'Australia and New Zealand'], ['in', 'India'], ['asia', 'Asia'], ['world', 'Other countries']];
+  const GEAR_REGIONS_OLD = [['us', 'United States and Canada'], ['uk', 'United Kingdom'], ['de', 'Germany, Austria, Switzerland'], ['eu', 'Rest of Europe'], ['au', 'Australia and New Zealand'], ['in', 'India'], ['asia', 'Asia'], ['world', 'Other countries']];
+  const gearRegions = () => { // GEAR.regions, or the old eight regions when an older data file is loaded
+    const g = gearData(), list = g ? routeList(g.regions).filter((r) => r && r.id && r.name) : [];
+    return list.length ? list : GEAR_REGIONS_OLD.map(([id, name]) => ({ id, name, cc: [], chain: [id].concat(id === 'de' ? ['eu'] : [], id === 'world' ? [] : ['world']) }));
+  };
+  function gearRegion() { // { id, cc, auto }: the stored choice, else time zone, browser language, app language. Read on the device, never sent or stored.
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* no time zone */ }
+    return guessRegion(gearRegions(), { kept: raw('tt-region'), tz, locales: [...(navigator.languages || []), navigator.language || ''], lang: (window.i18n && window.i18n.lang) || 'en' });
+  }
+  const gearRegionName = (id) => (gearRegions().find((r) => r.id === id) || { name: id }).name;
   const GEAR_LEVEL = { budget: ['Budget', 1], mid: ['Mid-range', 2], flagship: ['Flagship', 3] };
   const G = { view: 'home', id: '' }; // what the guide shows: home | cat | product | guide | rules
   const gearData = () => { const g = window.GEAR; return g && typeof g === 'object' ? g : null; };
@@ -3388,37 +3676,6 @@
     gearList(cat.picks).forEach((k) => take(gearProd(k.id)));
     gearList(cat.also).forEach((id) => take(gearProd(id)));
     if (g) gearList(g.products).filter((p) => p.cat === cat.id).forEach(take);
-    return out;
-  }
-  function shopLink(s) { // the address and whether it is a paid link
-    const c = SHOP_LINKS[s.n] || {};
-    let href = String(s.url || '');
-    try { if (c.url) href = String(c.url(href)); else if (c.add) href += (href.includes('?') ? '&' : '?') + c.add; } catch (e) { /* keep the plain address */ }
-    return { href: /^https?:\/\//i.test(href) ? href : '', aff: !!(c.aff || s.aff) };
-  }
-  function gearRegion() { // remembered choice, else the browser's country, else the app language
-    const ok = (r) => GEAR_REGIONS.some((x) => x[0] === r);
-    const kept = raw('tt-region');
-    if (ok(kept)) return kept;
-    const C2R = { US: 'us', CA: 'us', GB: 'uk', UK: 'uk', IE: 'eu', DE: 'de', AT: 'de', CH: 'de', LI: 'de', AU: 'au', NZ: 'au', IN: 'in',
-      CN: 'asia', JP: 'asia', VN: 'asia', KR: 'asia', TW: 'asia', HK: 'asia', SG: 'asia', MY: 'asia', TH: 'asia', PH: 'asia', ID: 'asia' };
-    const EU = 'FR ES IT PT NL BE LU DK SE FI NO PL CZ SK HU SI HR RO BG GR EE LV LT MT CY IS'.split(' ');
-    for (const loc of [...(navigator.languages || []), navigator.language || '']) {
-      const m = /^[a-z]{2,3}[-_]([A-Za-z]{2})\b/.exec(loc || '');
-      if (!m) continue;
-      const cc = m[1].toUpperCase();
-      if (C2R[cc]) return C2R[cc];
-      if (EU.includes(cc)) return 'eu';
-      return 'world';
-    }
-    const lang = (window.i18n && window.i18n.lang) || 'en';
-    return { de: 'de', hi: 'in', ja: 'asia', zh: 'asia', vi: 'asia' }[lang] || 'world';
-  }
-  function shopsFor(shops, region) { // the shops for this region first (Germany also gets the European shops), then the worldwide ones
-    const has = (s, r) => gearList(s.regions).includes(r);
-    const tiers = [region].concat(region === 'de' ? ['eu'] : [], 'world');
-    const out = [];
-    for (const r of tiers) for (const s of shops) if (has(s, r) && !out.includes(s)) out.push(s);
     return out;
   }
   function gearHash() {
@@ -3527,9 +3784,14 @@
       b.onclick = go;
       return b;
     };
-    const anyAff = (shops) => gearList(shops).some((s) => shopLink(s).aff);
-    const allShops = () => (g ? gearList(g.products).flatMap((p) => gearList(p.shops)) : []);
-    const disclose = (to) => el('p', 'gdisclose', 'Some shop links are paid links (marked “Ad”): if you buy through one, TwistTutor gets a small commission. It costs you nothing extra and does not change the picks.', to);
+    const routed = (p, R) => routeShops(p, R.id, R.cc, gearRegions(), SHOP_LINKS);
+    const anyAff = (list) => list.some((s) => s.aff);
+    const pageAff = () => { const R = gearRegion(); return gearList(g && g.products).some((p) => { const x = routed(p, R); return anyAff(x.primary) || anyAff(x.rest); }); };
+    const disclose = (to, amazon) => {
+      const d = el('p', 'gdisclose', 'Some shop links are paid links (marked “Ad”): if you buy through one, TwistTutor gets a small commission. It costs you nothing extra and does not change the picks.', to);
+      if (amazon) el('p', 'gdisclose', 'As an Amazon Associate I earn from qualifying purchases.', to);
+      return d;
+    };
     const cats = g ? gearList(g.cats).filter((c) => c && c.id && c.n) : [];
     if (!g || !cats.length) {
       el('h2', 'gtitle', 'Which cube should I buy?');
@@ -3557,7 +3819,7 @@
         paras(note, more);
         fold.onclick = () => { more.hidden = !more.hidden; fold.setAttribute('aria-expanded', more.hidden ? 'false' : 'true'); };
       }
-      if (anyAff(allShops())) disclose();
+      if (pageAff()) disclose();
       // "first cube": the pick marked first; else the first budget pick of a 3x3 category
       let first = null;
       for (const c of cats) for (const k of gearList(c.picks)) if (!first && k.level === 'first' && gearProd(k.id)) first = k;
@@ -3704,47 +3966,55 @@
         const t = el('table', 'gspecs'), tb = el('tbody', '', '', t);
         for (const x of vers) { const r = el('tr', '', '', tb); el('th', '', x[0], r).scope = 'row'; el('td', '', x[1] || '', r); }
       }
-      // where to buy: the shops for the visitor's region, a choice of region, all shops in a fold
-      const shops = gearList(p.shops).filter((s) => s && s.n && shopLink(s).href);
+      // where to buy: a choice of region, up to three shops for it (best fit first), the other shops in a fold
       el('h3', 'ghead', 'Where to buy');
       const buy = el('div', 'gbuy');
-      if (!shops.length) el('p', 'gsub', 'No shop is listed for this product yet.', buy);
+      let R = gearRegion();
+      const x0 = routed(p, R);
+      if (!x0.primary.length && !x0.rest.length) el('p', 'gsub', 'No shop is listed for this product yet.', buy);
       else {
-        let region = gearRegion();
         const lab = el('label', 'gregion', '', buy), sel = document.createElement('select');
         el('span', '', 'Shops for', lab);
-        for (const [code, name] of GEAR_REGIONS) sel.add(new Option(name, code, false, code === region));
         lab.appendChild(sel);
-        if (anyAff(shops)) disclose(buy);
-        const btns = el('div', 'gshops', '', buy);
+        const menu = () => { // 'Automatic' first (shows the region this device suggests), then every region in order
+          sel.textContent = '';
+          const kept = raw('tt-region');
+          sel.add(new Option('Automatic · ' + gearRegionName(R.auto), '', false, !gearRegions().some((r) => r.id === kept)));
+          for (const r of gearRegions()) sel.add(new Option(r.name, r.id, false, r.id === kept));
+        };
+        const notes = el('div', 'gnotes', '', buy), dis = el('div', 'gdis', '', buy), btns = el('div', 'gshops', '', buy);
         const shopBtn = (s, to) => {
-          const L = shopLink(s), a = el('a', 'btn gshop', '', to);
-          a.href = L.href; a.target = '_blank'; a.rel = 'noopener' + (L.aff ? ' sponsored' : '');
-          el('span', '', 'Check price', a);
+          const a = el('a', 'btn gshop', '', to);
+          a.href = s.href; a.target = '_blank'; a.rel = 'noopener' + (s.aff ? ' sponsored' : ''); // no noreferrer: the shop has to see where a paid click came from
+          el('span', '', s.kind === 'search' ? 'Search results at' : s.kind === 'home' ? 'Home page of' : 'Check price', a);
           el('b', 'notr', s.n, a);
-          if (L.aff) el('em', 'gad', 'Ad', a);
+          if (s.aff) el('em', 'gad', 'Ad', a);
           return a;
         };
-        let fold = null, all = null;
-        const fill = () => {
-          btns.textContent = '';
-          const mine = shopsFor(shops, region);
-          if (mine.length) mine.forEach((s) => shopBtn(s, btns));
-          else el('p', 'gsub', 'No shop for this region is listed. All shops are below.', btns);
-          if (all) { all.hidden = !!mine.length; fold.setAttribute('aria-expanded', mine.length ? 'false' : 'true'); }
-        };
-        sel.onchange = () => { region = sel.value; keep('tt-region', region); fill(); };
-        fold = el('button', 'fold', '', buy); all = el('ul', 'gall', '', buy);
-        el('span', '', 'All shops', fold); el('span', 'notr', ' (' + shops.length + ')', fold);
-        all.id = 'gear-allshops'; all.hidden = true; fold.setAttribute('aria-controls', all.id); fold.setAttribute('aria-expanded', 'false');
+        const fold = el('button', 'fold', '', buy), all = el('ul', 'gall', '', buy);
+        all.id = 'gear-allshops'; fold.setAttribute('aria-controls', all.id);
         fold.onclick = () => { all.hidden = !all.hidden; fold.setAttribute('aria-expanded', all.hidden ? 'false' : 'true'); };
-        for (const s of shops) {
-          const li = el('li', '', '', all);
-          shopBtn(s, li);
-          const rg = gearList(s.regions).map((r) => (GEAR_REGIONS.find((x) => x[0] === r) || [r, r])[1]);
-          if (rg.length) { const sm = el('small', '', '', li); rg.forEach((x, i) => { if (i) sm.append(', '); el('span', '', x, sm); }); }
-        }
-        fill();
+        const fill = () => {
+          const x = routed(p, R), shown = x.primary.concat(x.rest);
+          notes.textContent = ''; dis.textContent = ''; btns.textContent = ''; all.textContent = ''; fold.textContent = '';
+          x.notes.forEach((t) => el('p', 'gregnote', t, notes));
+          notes.hidden = !x.notes.length;
+          if (anyAff(shown)) disclose(dis, shown.some((s) => s.aff && /^Amazon/i.test(s.n)));
+          dis.hidden = !dis.childNodes.length;
+          if (x.primary.length) x.primary.forEach((s) => shopBtn(s, btns));
+          else el('p', 'gsub', 'No shop for this region is listed. All shops are below.', btns);
+          for (const s of x.rest) {
+            const li = el('li', '', '', all);
+            shopBtn(s, li);
+            if (s.regions.length) { const sm = el('small', '', '', li); s.regions.forEach((r, i) => { if (i) sm.append(', '); el('span', '', gearRegionName(r), sm); }); }
+          }
+          el('span', '', 'All shops', fold); el('span', 'notr', ' (' + x.rest.length + ')', fold);
+          fold.hidden = !x.rest.length;
+          all.hidden = !!x.primary.length || !x.rest.length;
+          fold.setAttribute('aria-expanded', all.hidden ? 'false' : 'true');
+        };
+        sel.onchange = () => { keep('tt-region', sel.value); R = gearRegion(); menu(); fill(); }; // stored only when the visitor picks; 'Automatic' removes it
+        menu(); fill();
         el('p', 'gsub', 'The shop shows the current price. The links open in a new tab.', buy);
       }
       if (c) { // the category's other picks, to compare
@@ -3846,7 +4116,8 @@
     const id = S.set.id === 'Patterns' ? 'Patterns' : ALGSETS.includes(S.set) ? 'ALGS' : S.set.id, text = HINT[id];
     if (!text || seen.includes(id)) return;
     const done = () => { seen.push(id); store('tt-hints', seen); };
-    if (isPhone() && !document.body.classList.contains('lists')) { // the panel is too small for a card
+    if (id === 'TIMER' && $('thint')) box = $('thint'); // the timer's hint sits in the main area, under the big time, in both views and on a phone
+    else if (isPhone() && !document.body.classList.contains('lists')) { // the panel is too small for a card
       done();
       if (id === 'DRILL') return; // Move practice: the panel already says the same, and a tip would cover the question
       toast(text, 9000, () => { if (Q.on && Q.kase && !Q.shown) Q.t0 = performance.now(); }); // the trainer's clock starts once the tip has gone

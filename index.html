@@ -246,6 +246,9 @@
   .gregion { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; color: var(--dim); }
   .gregion select { padding: 8px; min-height: 40px; max-width: 100%; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
   .gdisclose { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--panel2); font-size: 13px; color: var(--dim); }
+  .gnotes, .gdis { display: grid; gap: 6px; }
+  .gnotes[hidden], .gdis[hidden], .gbuy .fold[hidden] { display: none; }
+  .gregnote { margin: 0; padding: 8px 10px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--panel2); font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
   .gshops { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
   .gshops .gsub { grid-column: 1 / -1; }
   a.gshop { display: flex; flex-direction: column; justify-content: center; gap: 0; min-height: 52px; padding: 8px 14px; border-radius: 10px; text-decoration: none; position: relative; }
@@ -404,6 +407,61 @@
   .times button:hover { color: var(--bad); }
   .times td:last-child button { min-width: 40px; min-height: 40px; padding: 0 6px; } /* +2, DNF and delete: big enough for a finger, apart from each other */
   .times td:last-child { white-space: nowrap; }
+  /* timer: Simple / Advanced switch, the line of settings that are on, and "Your times" in the main area */
+  .srhide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #tbar, #tafter { display: none; }
+  body.timer #titlerow, body.timer #grouprow { display: none; }
+  body.timer #stage { overflow-y: auto; }
+  body.timer #view { flex: 1 0 auto; width: 100%; max-width: 1000px; margin: 0 auto; gap: 10px; }
+  body.timer #clock { flex: 1 0 auto; min-height: clamp(210px, 34vh, 330px); }
+  body.timer.tsimple #list { display: none; }
+  body.timer #clockbtns:empty { display: none; }
+  body.timer #tbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+  body.timer #tafter { display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+  .tseg { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); }
+  .tseg button { min-height: 38px; min-width: 104px; padding: 4px 16px; border: 0; border-radius: 999px; background: none; color: var(--dim); font: inherit; font-weight: 600; cursor: pointer; }
+  .tseg button:hover { color: var(--text); background: var(--hover); }
+  .tseg button[aria-pressed=true] { background: var(--fill); color: #fff; }
+  .tpuz { font-size: 14px; }
+  .tpuz select { min-height: 40px; max-width: 170px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  #clocksub .tw { font-family: "Segoe UI", system-ui, sans-serif; }
+  #clocksub b { color: var(--text); font-weight: 600; }
+  #clock.pb #clocksub b { color: var(--gold); }
+  #thint:empty, #tnote:empty { display: none; }
+  #thint .hintcard { margin: 0; }
+  .tnote { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 10px; border: 1px dashed var(--line); border-radius: 10px; font-size: 13px; color: var(--dim); }
+  .tchip { min-height: 32px; padding: 2px 10px; border: 1px solid var(--gold); border-radius: 999px; background: none; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .tchip:hover { border-color: var(--bad); }
+  .tchip i { font-style: normal; color: var(--dim); margin-left: 4px; }
+  .tnote .link { padding: 6px 4px; font-size: 13px; }
+  #ttimes { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 10px; }
+  #ttimes h2 { margin: 0; font-size: 17px; }
+  .thead { display: flex; align-items: center; gap: 8px; min-height: 46px; }
+  .thead small, .tfold small { color: var(--dim); font-size: 13px; font-weight: 400; }
+  .tfold { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 0; background: none; border: 0; color: var(--text); font: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer; }
+  .tfold::before { content: '▸'; color: var(--accent); width: 12px; }
+  .tfold[aria-expanded=true]::before { content: '▾'; }
+  .tlist2 { list-style: none; margin: 0; padding: 0; }
+  .trow { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+  .trow .tnum { min-width: 42px; color: var(--dim); font: 14px Consolas, monospace; }
+  .trow .ttime { min-height: 40px; padding: 4px 6px; margin-left: -6px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 600 20px Consolas, monospace; cursor: pointer; }
+  .trow .ttime:hover { background: var(--panel2); }
+  .trow.new .ttime { color: var(--accent); }
+  .trow .tmarks { color: var(--gold); font-size: 14px; }
+  .trow .tlatest { color: var(--dim); font-size: 12px; }
+  .trow .tsplit { color: var(--dim); font: 12px Consolas, monospace; }
+  .tact { display: flex; gap: 6px; margin-left: auto; }
+  .tact button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--panel2); color: var(--text); font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer; }
+  .tact button small { color: var(--dim); font-size: 11px; }
+  .tact button:hover { border-color: var(--accent); }
+  .tact button[aria-pressed=true] { border-color: var(--gold); color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+  .tact button[aria-pressed=true] small { color: inherit; }
+  .tact .tdel:hover { border-color: var(--bad); color: var(--bad); }
+  .tempty { margin: 0; padding: 14px 4px 10px; color: var(--dim); text-align: center; }
+  #ttimes .tmore { display: block; margin: 8px auto 0; min-height: 40px; }
+  #ttimes .ttip { display: block; margin: 6px 2px 0; color: var(--dim); font-size: 12px; }
+  .solver .tline { display: block; margin: 8px 2px; color: var(--dim); font-size: 13px; }
   .solver p { color: var(--dim); font-size: 13px; margin: 12px 2px; }
   .edge { display: flex; align-items: center; gap: 8px; width: 100%; margin: 6px 0; padding: 9px 10px; text-align: left; }
   .edge.on { border-color: var(--accent); background: var(--sel); }
@@ -530,6 +588,10 @@
   #cube { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
   #cube:active { cursor: grabbing; }
   #hint { position: absolute; right: 4px; bottom: 0; color: var(--dim); font-size: 12px; pointer-events: none; }
+  #markinfo { flex: none; min-height: 2.6em; margin-top: -4px; color: var(--text); font-size: 13px; line-height: 1.3; text-align: center; opacity: 0; transition: opacity .2s; }
+  #markinfo[hidden] { display: none; }
+  #markinfo.on { opacity: 1; }
+  body.puz label:has(#marks), body.analyse label:has(#marks), body.train label:has(#marks), body.timer #markinfo, body.play #markinfo { display: none; }
   #algs { display: flex; flex-direction: column; gap: 4px; max-height: 132px; overflow-y: auto; }
   .alg { display: flex; gap: 10px; align-items: baseline; padding: 5px 10px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; font-family: Consolas, monospace; }
   .alg:hover { background: var(--panel); }
@@ -585,6 +647,7 @@
     #stage { padding: 8px 10px; gap: 6px; }
     #title { font-size: 18px; } #title.big { font-size: 54px; }
     #hint { display: none; }
+    #markinfo { font-size: 12px; }
     #algs { max-height: 96px; flex: none; } /* never squeezed below its own height: the picture gets smaller instead */
     .mv { min-width: 32px; padding: 4px 6px; font-size: 14px; }
     body { overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
@@ -636,7 +699,28 @@
     .alg small { order: 2; flex-basis: 100%; font-size: 12px; line-height: 1.35; white-space: normal; }
     .alg .del { min-width: 40px; min-height: 40px; }
     .grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+    /* timer on a phone: one page that scrolls, in this order: switch, scramble, time, your times, then (Advanced) the rest; no panel over it */
+    body.timer main { display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
+    body.timer #stage { flex: none; height: auto; overflow: visible; padding-bottom: 6px; }
+    body.timer #list { position: static; order: 1; flex: none; height: auto; overflow: visible; padding: 2px 12px 24px; border-top: 1px solid var(--line);
+      border-radius: 0; box-shadow: none; transition: none; }
+    body.timer #grip { display: none; }
+    body.timer #clock { min-height: 190px; }
+    #ttimes { padding: 2px 10px 8px; }
+    .tseg button { min-width: 92px; padding: 4px 12px; }
   }
+  @media (max-width: 560px) {
+    .tpuzw { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } /* the select itself says 3x3, 4x4 …; the word stays for screen readers */
+    .tpuz select { max-width: 130px; }
+    .trow .tact { flex-basis: 100%; margin-left: 0; }
+    .tact button { flex: 1 1 0; flex-direction: column; gap: 0; padding: 4px 6px; min-width: 0; }
+  }
+  @media (max-width: 360px) {
+    .tseg button { min-width: 0; padding: 4px 9px; }
+    .tpuz select { max-width: 100px; }
+    body.timer #tbar { gap: 8px; }
+  }
+  @media (max-width: 800px) and (max-height: 700px) { body.timer #clock { min-height: 150px; } } /* short phones: "Your times" starts higher */
   @media (max-width: 800px) and (max-height: 680px) { /* short phones: a tighter colour palette, so the panel covers less of the cube */
     body.full .palette { gap: 4px; margin-bottom: 4px; }
     body.full .palette .edge { padding: 4px 6px; min-height: 34px; }
@@ -669,7 +753,8 @@
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
-    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="scr"><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
     <div id="algs"></div>
     <div id="train"></div>
     <div id="pad"></div>
@@ -682,6 +767,7 @@
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
       <span id="status"></span>
     </div>
   </section>

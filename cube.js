@@ -202,6 +202,48 @@
     return normalize(c);
   }
 
+  // ---------- what an algorithm moves ----------
+  // The pieces a case is about: coloured pieces (shown by the mask) whose place or turn differs between the start and the end
+  // of the algorithm. The end is compared the way round that changes the least, so turning the whole cube on the way does not count.
+  // A piece whose stickers only swap with same-looking stickers (two white centres of a 4x4, say) does not count either.
+  // Returns [{ kind: 0 corner | 1 edge | 2 centre, home, from: [x,y,z], to: [x,y,z], st: [{ from: {pos, d}, to: {pos, d}, shown, face }] }]
+  // where st lists the piece's stickers: where each one is now and where it will be.
+  function movingPieces(start, moves, mask) {
+    mask = mask || 'full';
+    const end = clone(start);
+    applyMoves(end, moves);
+    const slots = (c) => { const out = []; for (let d = 0; d < 6; d++) { const hd = homeDirIndex(c, d); if (hd >= 0) out.push({ d, hd }); } return out; };
+    const key = (p, d) => p[0] + ',' + p[1] + ',' + p[2] + '|' + d;
+    const picture = (cubies, m) => {
+      const pic = new Map();
+      for (const c of cubies) for (const s of slots(c)) pic.set(key(c.pos, s.d), stickerShown(c, s.hd, m) ? FACE_OF_DIR[s.hd] : '-');
+      return pic;
+    };
+    const full0 = picture(start, 'full');
+    let best = end, bestDiff = Infinity;
+    for (const R of ROTS) {
+      const turned = end.map((c) => ({ home: c.home, pos: mulMV(R, c.pos).map((v) => v + 0), rot: mulMM(R, c.rot).map((v) => v + 0), e: c.e }));
+      let diff = 0;
+      for (const [k, v] of picture(turned, 'full')) if (full0.get(k) !== v) diff++;
+      if (diff < bestDiff) { bestDiff = diff; best = turned; }
+      if (!diff) break;
+    }
+    const p0 = picture(start, mask), p1 = picture(best, mask), out = [];
+    start.forEach((c, i) => {
+      const t = best[i];
+      if (eq(c.pos, t.pos) && c.rot.every((v, j) => v === t.rot[j])) return;
+      const a = slots(c), b = slots(t);
+      if (!a.some((s) => stickerShown(c, s.hd, mask))) return; // a grey piece
+      const changed = a.some((s) => p0.get(key(c.pos, s.d)) !== p1.get(key(c.pos, s.d))) || b.some((s) => p0.get(key(t.pos, s.d)) !== p1.get(key(t.pos, s.d)));
+      if (!changed) return;
+      out.push({
+        kind: inner(c), home: c.home, from: c.pos.map((v) => v + 0), to: t.pos.slice(),
+        st: a.map((s) => ({ from: { pos: c.pos.map((v) => v + 0), d: s.d }, to: { pos: t.pos.slice(), d: b.find((x) => x.hd === s.hd).d }, shown: stickerShown(c, s.hd, mask), face: FACE_OF_DIR[s.hd] })),
+      });
+    });
+    return out;
+  }
+
   // ---------- rendering ----------
   const SCHEMES = {
     yellow: { U: '#ffd500', D: '#f4f4f4', F: '#1565d8', B: '#1faa4b', R: '#d92b2b', L: '#ff8a1c' },
@@ -314,6 +356,106 @@
         }
       }
     }
+    if (opts.marks && opts.marks.alpha > 0.01) drawMarks(ctx, opts.marks, {
+      unit: focal / dist * sc, cam, project, view,
+      spin: (pos) => (anim && anim.layers.indexOf(pos[ax]) >= 0 ? spin : null),
+    });
+  }
+
+  // "Show what moves": a bright outline round the pieces the case is about, a dashed outline where they go, and an arrow.
+  // marks: { pieces (from movingPieces), alpha 0..1, pulse 0..1, arrows: bool, dest: bool }
+  // Every line is drawn twice, dark and wide under light and thin, so it reads on white, yellow and grey stickers and on any page.
+  const CASING = 'rgba(12,14,22,0.92)', CORE = '#ffffff';
+  function drawMarks(ctx, marks, g) {
+    const u = g.unit;
+    const slot = (s, moving) => { // where a sticker place is on screen, and whether it faces the viewer
+      const f = FACE_CORNERS[s.d], sp = moving ? g.spin(s.pos) : null;
+      let n = f.d, a = f.u, b = f.v, c = s.pos;
+      if (sp) { n = sp(n); a = sp(a); b = sp(b); c = sp(c); }
+      const fc = [c[0] + n[0] * 0.5, c[1] + n[1] * 0.5, c[2] + n[2] * 0.5];
+      const facing = n[0] * (g.cam[0] - fc[0]) + n[1] * (g.cam[1] - fc[1]) + n[2] * (g.cam[2] - fc[2]) > 0.05;
+      const at = (p) => g.project(g.view(p));
+      const quad = (half) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => at([fc[0] + (a[0] * x + b[0] * y) * half, fc[1] + (a[1] * x + b[1] * y) * half, fc[2] + (a[2] * x + b[2] * y) * half]));
+      return { facing, mid: at(fc), out: at([fc[0] + n[0] * 1.1, fc[1] + n[1] * 1.1, fc[2] + n[2] * 1.1]), quad };
+    };
+    const outline = (pts) => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < 4; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); };
+    const wide = Math.max(3.5, u * 0.17), thin = Math.max(1.8, u * 0.08);
+    const pieces = marks.pieces, srcKeys = new Set();
+    for (const p of pieces) for (const s of p.st) srcKeys.add(s.from.pos.join() + '|' + s.from.d);
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, marks.alpha));
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // 1. dashed outline on the places the pieces go (not where another marked piece already has a solid outline)
+    if (marks.dest) for (const p of pieces) for (const s of p.st) {
+      if (srcKeys.has(s.to.pos.join() + '|' + s.to.d)) continue;
+      const q = slot(s.to, false);
+      if (!q.facing) continue;
+      const pts = q.quad(0.45), dash = Math.max(4, u * 0.16);
+      outline(pts);
+      ctx.setLineDash([]); ctx.strokeStyle = CASING; ctx.lineWidth = wide; ctx.stroke();
+      ctx.setLineDash([dash, dash * 0.8]); ctx.strokeStyle = CORE; ctx.lineWidth = thin; ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    // 2. one curved arrow per piece, from one of its stickers to the place that sticker goes
+    if (marks.arrows) {
+      const cx = g.project(g.view([0, 0, 0])), used = [];
+      for (const p of pieces) {
+        let best = null, bestScore = -Infinity;
+        for (const s of p.st) {
+          const a = slot(s.from, false);
+          if (!a.facing) continue;
+          const b = slot(s.to, false);
+          const len = Math.hypot(b.mid[0] - a.mid[0], b.mid[1] - a.mid[1]);
+          // both ends in view beats a place out of sight; a coloured sticker beats a grey one; staying on one side reads best
+          // and not side by side with an arrow already drawn (close and pointing the same way)
+          const mid = [(a.mid[0] + b.mid[0]) / 2, (a.mid[1] + b.mid[1]) / 2], dir = Math.atan2(b.mid[1] - a.mid[1], b.mid[0] - a.mid[0]);
+          const near = used.some((m) => Math.hypot(m.mid[0] - mid[0], m.mid[1] - mid[1]) < u * 0.9 && Math.cos(m.dir - dir) > 0.85);
+          const score = (b.facing ? 100 : 0) + (s.shown ? 20 : 0) + (s.from.d === s.to.d ? 10 : 0) - (near ? 15 : 0) - len / (u * 10);
+          if (score > bestScore) { bestScore = score; best = { a, b, len, hidden: !b.facing, mid, dir }; }
+        }
+        if (!best) continue;
+        used.push(best);
+        const A = best.a.mid, B = best.hidden ? best.b.out : best.b.mid; // a place out of sight: point past the edge, towards it
+        const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy);
+        if (len < u * 0.35) continue;
+        let nx = -dy / len, ny = dx / len; // bend away from the middle of the cube
+        const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+        if ((mx - cx[0]) * nx + (my - cx[1]) * ny < 0) { nx = -nx; ny = -ny; }
+        const bend = Math.min(len * 0.32, u * 1.1), C1 = [mx + nx * bend, my + ny * bend];
+        const head = Math.max(9, u * 0.42), tx = B[0] - C1[0], ty = B[1] - C1[1], tl = Math.hypot(tx, ty) || 1;
+        const ux = tx / tl, uy = ty / tl, E = [B[0] - ux * head * 0.6, B[1] - uy * head * 0.6]; // the line stops inside the head
+        const curve = () => { ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.quadraticCurveTo(C1[0], C1[1], E[0], E[1]); };
+        const tip = (grow) => {
+          const h = head + grow, w = h * 0.62;
+          ctx.beginPath();
+          ctx.moveTo(B[0] + ux * grow * 0.5, B[1] + uy * grow * 0.5);
+          ctx.lineTo(B[0] - ux * h - uy * w, B[1] - uy * h + ux * w);
+          ctx.lineTo(B[0] - ux * h + uy * w, B[1] - uy * h - ux * w);
+          ctx.closePath();
+        };
+        if (best.hidden) ctx.setLineDash([Math.max(5, u * 0.2), Math.max(4, u * 0.14)]);
+        curve(); ctx.strokeStyle = CASING; ctx.lineWidth = wide + 1.5; ctx.stroke();
+        ctx.setLineDash([]);
+        tip(2.5); ctx.fillStyle = CASING; ctx.fill();
+        ctx.beginPath(); ctx.arc(A[0], A[1], wide * 0.75, 0, Math.PI * 2); ctx.fill();
+        if (best.hidden) ctx.setLineDash([Math.max(5, u * 0.2), Math.max(4, u * 0.14)]);
+        curve(); ctx.strokeStyle = CORE; ctx.lineWidth = thin + 0.6; ctx.stroke();
+        ctx.setLineDash([]);
+        tip(0); ctx.fillStyle = CORE; ctx.fill();
+        ctx.beginPath(); ctx.arc(A[0], A[1], thin * 0.9, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    // 3. solid outline round every sticker of the pieces that move, on top; it follows a turning layer and pulses gently
+    const pulse = marks.pulse || 0;
+    for (const p of pieces) for (const s of p.st) {
+      const q = slot(s.from, true);
+      if (!q.facing) continue;
+      const pts = q.quad(0.46);
+      if (pulse) { outline(pts); ctx.strokeStyle = 'rgba(255,255,255,' + (0.38 * pulse).toFixed(3) + ')'; ctx.lineWidth = wide + u * 0.22 * pulse; ctx.stroke(); }
+      outline(pts); ctx.strokeStyle = CASING; ctx.lineWidth = wide; ctx.stroke();
+      outline(pts); ctx.strokeStyle = CORE; ctx.lineWidth = thin; ctx.stroke();
+    }
+    ctx.restore();
   }
 
   // Top-down diagram of the last layer: the U face plus the side stickers around it.
@@ -449,7 +591,7 @@
   const api = {
     crossPickState, crossPlacements, solveCross,
     parseAlg, invertMove, invertMoves, solved, clone, applyMove, applyMoves, facelet,
-    isSolvedOriented, looksSolved, normalize, startState, draw3D, drawTop, SCHEMES,
+    isSolvedOriented, looksSolved, normalize, startState, draw3D, drawTop, SCHEMES, movingPieces,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Cube = api;
