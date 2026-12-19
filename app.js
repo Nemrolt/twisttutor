@@ -120,9 +120,10 @@
     ['CFOP with one hand', ['OH-OLL', 'OH-PLL']],
     ['Roux method: the main sets', ['CMLL', 'LSE']],
     ['Roux method: extra set for advanced solvers', ['EOLR']],
+    ['Roux method: specialist sets', ['SBLS', 'CMLL-OH']],
     ['Just for fun', ['Patterns']],
   ];
-  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'Patterns': true, 'CMLL': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
+  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'Patterns': true, 'CMLL': true, 'CMLL-OH': true, 'SBLS': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
 
   const S = {
@@ -2242,6 +2243,8 @@
     ['Finger tricks', 'Turning a side with one finger push instead of the whole hand. It makes turning faster and smoother.'],
     ['Roux', 'A speed method: two blocks on the sides, then the top corners, then the last six edges.'],
     ['CMLL', 'The Roux step that solves the four top corners with one algorithm. There are 42 cases.'],
+    ['SBLS', 'The last pair of the second Roux block: one corner and one edge of the right block are still missing, and one algorithm puts both in. Most people do this step by feel; the set is for those who want every case ready. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back.'],
+    ['CMLL one-handed', 'The 42 CMLL cases again, with algorithms that are comfortable to turn with one hand. Only for one-handed solving.'],
     ['LSE', 'The last step of Roux: the last six edges. First turn all six edges the right way (4a), then put the left and the right edge in place (4b), then finish the four edges of the middle strip (4c). An edge is flipped when its yellow or white sticker does not point up or down. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back.'],
     ['EOLR', 'An advanced Roux set. One algorithm turns the last six edges the right way and at the same time brings the left and the right edge to the bottom, ready to be put in with M2. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back.'],
     ['One-handed', 'Solving with one hand only. Its own event at competitions, with algorithms picked for one hand.'],
@@ -2252,7 +2255,7 @@
     ['Cutoff', 'A time you must beat in your first solves of a round to be allowed to do the rest.'],
     ['Pattern', 'A pretty picture made from a solved cube with a short series of turns.'],
   ];
-  const WORD_OF = { 'Cross': 'Cross', 'F2L': 'F2L', '2-Look-OLL': '2-Look OLL', 'OLL': 'OLL', '2-Look-PLL': '2-Look PLL', 'PLL': 'PLL', 'Winter-Variation': 'Winter Variation', 'COLL': 'COLL', 'OLLCP': 'OLLCP', 'ZBLL': 'ZBLL', 'CMLL': 'CMLL', 'LSE': 'LSE', 'EOLR': 'EOLR' };
+  const WORD_OF = { 'Cross': 'Cross', 'F2L': 'F2L', '2-Look-OLL': '2-Look OLL', 'OLL': 'OLL', '2-Look-PLL': '2-Look PLL', 'PLL': 'PLL', 'Winter-Variation': 'Winter Variation', 'COLL': 'COLL', 'OLLCP': 'OLLCP', 'ZBLL': 'ZBLL', 'CMLL': 'CMLL', 'LSE': 'LSE', 'EOLR': 'EOLR', 'SBLS': 'SBLS', 'CMLL-OH': 'CMLL one-handed' };
   function showWord(word) {
     const w = WORDS.find((x) => x[0] === word);
     if (!w) return;
@@ -2516,7 +2519,7 @@
     const st = C.startState(parseFor(k, k.a[0].m), sz), ref = C.solved(sz), m = k.mask || MASK[ORIGIN.get(k).set.id] || 'full';
     if (k.pre) C.applyMoves(ref, C.parseAlg(k.pre, 3));
     C.applyMoves(st, moves);
-    C.normalize(st);
+    if (!k.pre) C.normalize(st); // a case that ends mid-solve may leave the middle centres turned on purpose
     const same = () => {
       for (let x = -lim; x <= lim; x++) for (let y = -lim; y <= lim; y++) for (let z = -lim; z <= lim; z++) for (let d = 0; d < 6; d++) {
         const f = C.facelet(st, [x, y, z], d, m);
