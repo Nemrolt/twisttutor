@@ -4,7 +4,8 @@ window.GEAR = {
  "note": [
   "This guide is based on research, not on hands-on testing. Nobody on this site has tried these products. Each review sums up what shop listings, buyers and published reviews say about a product.",
   "Picks were chosen in December 2026 by comparing review averages and review counts at several independent shops, buying guides from shops and the cubing community, how new a model is, and its price level. Where sources disagree, the review says so.",
-  "Most detailed cube guides are written by shops that sell the cubes they describe, so their advice can be partly promotional. The large cubing forums could not be read for this research, so community opinion comes mainly from shop guides and shop reviews.",
+  "Where the shops' favourites and the cubing community's own buying guide differ, both appear as picks, and the reason given with such a pick says whose view it reflects.",
+  "Most detailed cube guides are written by shops that sell the cubes they describe, so their advice can be partly promotional. Community opinion comes from a community buying guide updated in December 2026, forum threads and community wiki pages. Some forum threads are several years old, and the texts mark forum views as opinions.",
   "There are no prices on this page because they change often. Each product shows a price level instead: budget, mid-range or flagship. Use the shop links to check the current price. Shops are listed because they sell the product; some of them pay this site nothing.",
   "Makers release new flagship cubes about once a year, so check the date of this guide. Products that have been replaced are marked, together with the model that replaced them."
  ],
@@ -24,44 +25,46 @@ window.GEAR = {
      "level": "first",
      "label": "Best first cube",
      "id": "moyu-rs3m-v5",
-     "why": "SpeedCubeShop says it is the cube it gives most first-time buyers: magnetic, fast out of the box, with tension and magnets you can adjust as you improve."
+     "why": "What shops recommend most for a first cube, and also the first pick of the cubing community's own guide: magnetic, fast out of the box, with tension and magnets you can adjust as you improve."
     },
     {
      "level": "budget",
-     "label": "Best budget 3x3",
-     "id": "moyu-rs3m-v5",
-     "why": "Shops lead with it as the best-value magnetic cube, and Cuboss also lists it as its budget pick for competition."
-    },
-    {
-     "level": "cheapest",
-     "label": "Cheapest worth buying",
-     "id": "qiyi-warrior-m",
-     "why": "One of the cheapest magnetic cubes; buyers call it a light, fast first speedcube, though one finds the RS3M models better."
+     "label": "Quieter first cube",
+     "id": "dayan-guhong-pro-plus-m",
+     "why": "The cubing community's own guide names it next to the RS3M V5 for learners who prefer a softer, quieter cube."
     },
     {
      "level": "mid",
      "label": "Best mid-range 3x3",
      "id": "gan-v100",
-     "why": "GAN's most affordable 2025 cube has MagLev and a magnetic core, and SpeedCubeShop picks it as its competition-level choice at the price."
+     "why": "SpeedCubeShop's competition-level choice at the price and also a mid-range pick of the cubing community's own guide, which names the X-Man Tornado V4 and V5 beside it."
     },
     {
      "level": "flagship",
-     "label": "Best flagship 3x3",
+     "label": "Shop flagship pick",
      "id": "gan-17-magdrive",
-     "why": "GAN's newest flagship offers the widest tuning range of the compared cubes and strong auto-alignment, at the highest price."
+     "why": "SpeedCubeShop's pick as the 2026 flagship: GAN's newest cube offers the widest tuning range of the compared cubes and strong auto-alignment, at the highest price."
+    },
+    {
+     "level": "flagship",
+     "label": "Community flagship pick",
+     "id": "moyu-super-weilong-v2",
+     "why": "The pick of the cubing community's own guide, which names the MoYu WeiLong V11 and Super WeiLong V2, together with the GAN 15 and 16 Max, as its flagships."
     }
    ],
    "also": [
+    "qiyi-warrior-m",
     "moyu-rs3m-2020",
     "moyu-weilong-v11",
     "xman-tornado-v4",
     "gan-16-maglev-max",
-    "moyu-super-weilong-v2",
     "moyu-ferrocore-v2",
-    "dayan-guhong-pro-plus-m",
     "moyu-super-rs3m",
     "gan-356-m",
     "xman-tornado-v5",
+    "moyu-weilong-wrm-v10-3x3",
+    "qiyi-m-pro-3x3",
+    "gan-12-m",
     "yuxin-little-magic",
     "gan-356-rs-2",
     "gan-15-maglev",
@@ -98,11 +101,16 @@ window.GEAR = {
      "label": "Best flagship 2x2",
      "id": "gan-251-m-pro",
      "why": "The Cuboss team's top 2x2 and, per a shop article, the line most top solvers use."
+    },
+    {
+     "level": "flagship",
+     "label": "Community flagship pick",
+     "id": "moyu-weipo-v5",
+     "why": "The cubing community's own guide names it beside the GAN 251 M Pro as its top 2x2."
     }
    ],
    "also": [
     "qiyi-m-pro-2x2",
-    "moyu-weipo-v5",
     "qiyi-qidi-s2"
    ]
   },
@@ -401,12 +409,17 @@ window.GEAR = {
      "level": "flagship",
      "label": "Best for competition",
      "id": "gan-megaminx-v2-maglev",
-     "why": "Light, smooth and highly adjustable, with MagLev and a magnetic ball core."
+     "why": "The Cuboss team's top Megaminx and one of the two top picks of the cubing community's own guide: light, smooth and highly adjustable, with MagLev and a magnetic ball core."
+    },
+    {
+     "level": "mid",
+     "label": "Community Megaminx pick",
+     "id": "dayan-megaminx-pro-plus",
+     "why": "A DaYan Megaminx Pro is one of the two top picks of the cubing community's own guide, next to the GAN Megaminx V2."
     }
    ],
    "also": [
-    "moyu-meilong-mfjs-megaminx-v2-m",
-    "dayan-megaminx-pro-plus"
+    "moyu-meilong-mfjs-megaminx-v2-m"
    ]
   },
   {
@@ -436,11 +449,16 @@ window.GEAR = {
      "label": "Least popping",
      "id": "gan-square-1-maglev-uv",
      "why": "Reviewers say it pops little and stays controllable on tight settings."
+    },
+    {
+     "level": "mid",
+     "label": "Community Square-1 pick",
+     "id": "yj-mgc-square-1-v2-uv",
+     "why": "The pick of the cubing community's own guide, although Cuboss buyers rate it below the original MGC Square-1."
     }
    ],
    "also": [
-    "qiyi-qifa-square-1",
-    "yj-mgc-square-1-v2-uv"
+    "qiyi-qifa-square-1"
    ]
   },
   {
@@ -536,11 +554,16 @@ window.GEAR = {
      "label": "Smart cube for speedsolvers",
      "id": "gan-12-ui-maglev-smart",
      "why": "SpeedCubeShop presents it as the top choice for serious speedcubers; GAN has since released the 16 ui Max as its successor."
+    },
+    {
+     "level": "budget",
+     "label": "Community smart pick",
+     "id": "gan-i-carry-4-smart",
+     "why": "The cubing community's own guide names the GAN i Carry 4 and the older i Carry 2 as its smart cube picks, praising long battery life and automatic tracking."
     }
    ],
    "also": [
     "gan-16-ui-max-smart",
-    "gan-i-carry-4-smart",
     "moyu-weilong-v10-ai",
     "gocube-edge",
     "gan-356-i-carry-2",
@@ -790,7 +813,8 @@ window.GEAR = {
     "Buyers praise its price-to-quality; one calls it the best cube they own",
     "Adjustable magnets and dual adjustment at a budget price level",
     "The 54 mm version suits small hands and one-handed solving",
-    "Averages 4.65 out of 5 from 40 reviews at TheCubicle"
+    "Averages 4.65 out of 5 from 40 reviews at TheCubicle",
+    "Forum members report using it as their main cube"
    ],
    "bad": [
     "The glossy surface scratches easily",
@@ -799,7 +823,8 @@ window.GEAR = {
    "text": [
     "The GuHong Pro+ M is DaYan's 2025 3x3 and replaces the GuHong Pro M. It sits at the top of the budget range and costs a little more than the MoYu RS3M models.",
     "It is sold in 54, 55 and 56 mm sizes, each with springs or MagLev. MagLev means the metal springs under the centre caps are replaced by magnets that push apart, which gives a quieter, faster turn but can be harder for a beginner to control. Magnet strength is adjustable.",
-    "Buyers mostly praise how much cube they get for the price. The 54 mm version is smaller than the usual 55-56 mm, which suits small hands and one-handed solving. The main complaint is a glossy surface that scratches easily."
+    "Buyers mostly praise how much cube they get for the price. The 54 mm version is smaller than the usual 55-56 mm, which suits small hands and one-handed solving. The main complaint is a glossy surface that scratches easily.",
+    "The cubing community's own buying guide names it as a quieter, softer alternative to the RS3M V5 for beginners. Forum members report that it is light and fast, and some of them use it as their main cube."
    ],
    "versions": [
     [
@@ -1032,6 +1057,7 @@ window.GEAR = {
      "24 extra magnets pre-installed"
     ]
    ],
+   "by": "moyu-rs3m-v5",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -1126,7 +1152,8 @@ window.GEAR = {
     "The RS3M V5 is MoYu's 2023 budget 3x3 and the newest model in the RS3M line, after the RS3M 2020 and the Super RS3M. It is magnetic: small magnets in the pieces pull each layer into line, so the cube jams less. Tension is set with a tool through the centre caps.",
     "It comes in four main versions. The Standard version is the cheap one most beginners need. Dual Adjustment adds settings for spring strength. MagLev replaces the springs with magnets that push apart, for a quieter, faster turn. Ball Core adds a magnetic core and a UV-coated finish, and these top versions reach the mid-range price level.",
     "Shops are its main supporters. SpeedCubeShop leads with it for beginners and says the older RS3M 2020 loosens sooner. Shops disagree, though: speedcube.nl ranks the RS3M 2020 first and does not list the V5.",
-    "Budget MoYu cubes often arrive dry, so buy a small bottle of silicone lube with it. One buyer says a shop lube service made it feel right."
+    "Budget MoYu cubes often arrive dry, so buy a small bottle of silicone lube with it. One buyer says a shop lube service made it feel right.",
+    "The cubing community's own buying guide (December 2026) also calls it the default first speedcube. It adds that a flagship is not needed to get fast, and that many fast solvers practise on budget cubes."
    ],
    "versions": [
     [
@@ -1243,6 +1270,7 @@ window.GEAR = {
      "MagLev plus core magnets"
     ]
    ],
+   "by": "moyu-rs3m-v5",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -1567,7 +1595,8 @@ window.GEAR = {
    "text": [
     "The V100 is GAN's late-2025 cube and, per Cuboss, GAN's most affordable release of 2025. It has MagLev (magnets that push apart instead of springs) and a magnetic core for stability, at roughly half the price of the GAN 17 MagDrive.",
     "Buyers and Cuboss reviewers describe it as smooth, fast and stable, with good looks and coating. SpeedCubeShop calls it the competition pick among GAN cubes while pricing it far below the GAN 16 and 17. Cuboss also sells a signature edition and says a former 3x3 world-record holder uses it in competition.",
-    "It can feel too fast for some solvers, and a spring version is sold for a more controlled feel. Independent reviews are still few. A Cuboss commenter notes the size was first listed wrongly; it is 55 mm."
+    "It can feel too fast for some solvers, and a spring version is sold for a more controlled feel. Independent reviews are still few. A Cuboss commenter notes the size was first listed wrongly; it is 55 mm.",
+    "The cubing community's own buying guide also picks it at the mid-range level, for a very light, airy GAN feel without a flagship price. It names the X-Man Tornado V4 and V5 beside it for a plusher, quieter turn."
    ],
    "versions": [
     [
@@ -1671,7 +1700,8 @@ window.GEAR = {
    "text": [
     "The WeiLong V11 replaced the WeiLong WR M V10 in June 2025. Prices run from budget-like for the base Magnetic version to near flagship for the 20-magnet ball-core MagLev version, so check which version you are buying.",
     "A ball core is a small magnetic ball in the centre that pulls the corners into place and adds stability. The 8-magnet ball-core version keeps springs and is the more controllable one; a Cuboss reviewer names it their favourite. The 20-magnet MagLev version is faster and lighter, and some find it hard to control.",
-    "Reviewers praise its speed, smoothness and well-set magnets. The main concern is core durability: there are reports of the core breaking, which MoYu addressed in the Ferrocore V2, a stronger V11 variant. Cuboss's own team still prefers the V10 as its 3x3 pick."
+    "Reviewers praise its speed, smoothness and well-set magnets. The main concern is core durability: there are reports of the core breaking, which MoYu addressed in the Ferrocore V2, a stronger V11 variant. Cuboss's own team still prefers the V10 as its 3x3 pick.",
+    "The cubing community's own buying guide names the WeiLong V11, with the Super WeiLong V2 and the GAN 15 and 16 Max, as a flagship pick."
    ],
    "versions": [
     [
@@ -1771,7 +1801,8 @@ window.GEAR = {
    "text": [
     "The Tornado V4 is the 2024 X-Man cube from QiYi and was replaced by the Tornado V5 in April 2026. It is still sold.",
     "It comes in two versions. The Flagship uses classic springs and feels smooth, firm and more controllable. The Pioneer UV uses MagLev, with ring magnets in the core and extra edge magnets, so it is lighter and faster.",
-    "Reviewers say it is more stable, durable and easier to adjust than the V3. Cuboss rates it slightly below MoYu's flagships. It suits solvers who want a quiet, plush feel."
+    "Reviewers say it is more stable, durable and easier to adjust than the V3. Cuboss rates it slightly below MoYu's flagships. It suits solvers who want a quiet, plush feel.",
+    "The cubing community's own buying guide names the Tornado V4 and V5 as mid-range picks for a plush, controllable and quieter turn."
    ],
    "versions": [
     [
@@ -1783,6 +1814,7 @@ window.GEAR = {
      "MagLev, lighter and faster, extra edge magnets"
     ]
    ],
+   "by": "xman-tornado-v5",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -1915,7 +1947,8 @@ window.GEAR = {
    "text": [
     "The Ferrocore V2 is a variant of the MoYu WeiLong V11 released in June 2026. It keeps the V10/V11 adjustment system but uses stronger magnets that cannot be adjusted, springs with a higher base strength, and a fine-tuned magnetic core with an extra core screw.",
     "The reinforced core answers the main complaint about the V11, reports of its core breaking. Reviewers call it very smooth, and some report personal bests on it.",
-    "It is for solvers who like strong magnets. The seller admits it may lock up slightly more than the V10, and calling it the best speedcube of 2026 is the seller's own marketing."
+    "It is for solvers who like strong magnets. The seller admits it may lock up slightly more than the V10, and calling it the best speedcube of 2026 is the seller's own marketing.",
+    "The cubing community's own buying guide lists the Ferrocore V2 among the flagships it also likes, for its strong magnetic stability."
    ],
    "versions": [
     [
@@ -1994,8 +2027,10 @@ window.GEAR = {
    ],
    "text": [
     "The GAN 15 MagLev followed the GAN 14 MagLev Pro in 2024. It has since been replaced by the GAN 16 MagLev Max and then the GAN 17 MagDrive, but it is still sold.",
-    "Cuboss reviewers like its feel and easy turning, but lockups are its weakest score. GAN says it worked on the GAN 14's lockup issues; the Cuboss page does not say whether they are fixed. Written reviews are thin, so it makes sense mainly as a discounted older flagship."
+    "Cuboss reviewers like its feel and easy turning, but lockups are its weakest score. GAN says it worked on the GAN 14's lockup issues; the Cuboss page does not say whether they are fixed. Written reviews are thin, so it makes sense mainly as a discounted older flagship.",
+    "The cubing community's own buying guide (December 2026) still names the GAN 15, with the GAN 16 Max, among its flagship picks."
    ],
+   "by": "gan-17-magdrive",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -2077,7 +2112,8 @@ window.GEAR = {
    "text": [
     "The GAN 16 MagLev Max was GAN's flagship from August 2025 until the GAN 17 MagDrive arrived; SpeedCubeShop now calls it the previous flagship generation. It uses MagLev (magnets that push apart instead of springs) and lets you adjust magnets, centre travel and tension.",
     "It has a strong competition record. News reports say a 3x3 world-record single of 2.51 seconds was set on it in 2026, and tie it to a 3.84-second official average earlier that year; GAN's own product list marks it with a 'WR' label.",
-    "Cuboss reviewers praise its speed and stability but give it the lowest marks for value, and one buyer reported frequent lockups. Because it now has the same list price as the GAN 17, it is mainly worth buying at a discount. The difference between the Max and Max-L versions is not explained on the pages read."
+    "Cuboss reviewers praise its speed and stability but give it the lowest marks for value, and one buyer reported frequent lockups. Because it now has the same list price as the GAN 17, it is mainly worth buying at a discount. The difference between the Max and Max-L versions is not explained on the pages read.",
+    "The cubing community's own buying guide (December 2026) still names the GAN 15 and 16 Max, with the MoYu WeiLong V11 and Super WeiLong V2, as its flagship picks. It does not name the GAN 17."
    ],
    "versions": [
     [
@@ -2097,6 +2133,7 @@ window.GEAR = {
      "Limited edition"
     ]
    ],
+   "by": "gan-17-magdrive",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -2182,7 +2219,8 @@ window.GEAR = {
    "text": [
     "The GAN 17 MagDrive is GAN's newest flagship, listed by Cuboss in August 2026. MagDrive is GAN's name for its core-magnet system: 20 magnets in a ball core in the centre, plus MagLev instead of springs. It replaces the GAN 16 MagLev Max.",
     "It offers more tuning than its rivals: 72 tension and centre-travel combinations, swappable corner magnet rods in three strengths and detachable edge magnet rods. Reviewers single out its auto-alignment, the way pieces snap into place on their own.",
-    "Early reviews are few. Cuboss buyers give it high marks for speed and feel but lower marks for lockups and value, and one found it popped unless set very loose. GAN's own blog notes the UV coating is slippery at first and a few lockups remained after tuning. GAN's magnet count is inconsistent on its own page: 196 in the headline, 184 in the breakdown."
+    "Early reviews are few. Cuboss buyers give it high marks for speed and feel but lower marks for lockups and value, and one found it popped unless set very loose. GAN's own blog notes the UV coating is slippery at first and a few lockups remained after tuning. GAN's magnet count is inconsistent on its own page: 196 in the headline, 184 in the breakdown.",
+    "The cubing community's own buying guide (December 2026) does not name the GAN 17 among its flagship picks; it lists the GAN 15 and 16 Max and the MoYu WeiLong V11 and Super WeiLong V2 instead. Shops lead with the GAN 17 as the newest GAN flagship."
    ],
    "versions": [
     [
@@ -2278,7 +2316,8 @@ window.GEAR = {
    "text": [
     "The Super WeiLong V2 is MoYu's top 3x3, released in February 2025 as a pricier refinement above the WeiLong V11. It has a 20+20 magnetic core and an adjustment system that changes core and piece magnets together, plus separate corner magnet strength.",
     "It comes in a spring Ball Core UV version, which is more controllable, and a MagLev + Ball Core UV version with repelling magnets instead of springs.",
-    "Cuboss reviewers give it near-top scores and its roundup calls it possibly the highest-performing cube on the market, but value scores lowest because of the price. News reports say a 3.91-second official average, a world record at the time, was set on this cube in 2025."
+    "Cuboss reviewers give it near-top scores and its roundup calls it possibly the highest-performing cube on the market, but value scores lowest because of the price. News reports say a 3.91-second official average, a world record at the time, was set on this cube in 2025.",
+    "The cubing community's own buying guide names it, with the WeiLong V11 and the GAN 15 and 16 Max, as a flagship pick. It says the strong magnets of these cubes help keep hurried competition turning in line."
    ],
    "versions": [
     [
@@ -2374,7 +2413,8 @@ window.GEAR = {
    "text": [
     "The Tornado V5 replaced the Tornado V4 in April 2026. Both versions have UV coating. The Flagship UV has an 8-magnet core with springs and is more flexible and easier to control. The Pioneer UV has a 20-magnet core with MagLev and is very fast, with better auto-alignment.",
     "It is very adjustable: 8 tension and 8 elasticity settings, adjustable edge and corner magnets, and a core magnet wheel from 1 to 9. A Cuboss staff review praises its light, crisp feel but finds the wheel stiff and hard to read and the core magnets weak.",
-    "Note that the main review comes from Cuboss, a shop reviewing its own stock, and is based on few ratings. Shop averages differ: 4.77 out of 5 from 26 reviews at SpeedCubeShop, 4 out of 5 from 31 at TheCubicle."
+    "Note that the main review comes from Cuboss, a shop reviewing its own stock, and is based on few ratings. Shop averages differ: 4.77 out of 5 from 26 reviews at SpeedCubeShop, 4 out of 5 from 31 at TheCubicle.",
+    "The cubing community's own buying guide places the Tornado V5, together with the V4, at the mid-range level and names both as picks for a plush, controllable and quieter turn."
    ],
    "versions": [
     [
@@ -2769,7 +2809,8 @@ window.GEAR = {
    "text": [
     "The GAN 251 M is a family of four 2x2s that share the same 51 mm shape. The Air has corner and edge magnets only and is the lightest. The Pro adds core magnets with adjustable strength. The Leap has stronger core magnets for more aggressive alignment, and the Leap UV adds a UV coating.",
     "The Pro is the most popular version. The Cuboss team voted it their top 2x2, and a shop article says most of the world's top ten 2x2 solvers use a 251 variant, probably the Pro. Reviewers praise its smooth corner cutting and say it becomes fast and controllable after break-in.",
-    "Its main rival is the MoYu WeiPo V5, which is a little smaller. Cuboss reviewers rate the 251 M's value lower than its feel and speed. GAN has no newer non-smart 2x2; a smart version, the GAN 251 M UI, appeared in 2026."
+    "Its main rival is the MoYu WeiPo V5, which is a little smaller. Cuboss reviewers rate the 251 M's value lower than its feel and speed. GAN has no newer non-smart 2x2; a smart version, the GAN 251 M UI, appeared in 2026.",
+    "The cubing community's own buying guide names it, together with the MoYu WeiPo V5, as its top 2x2."
    ],
    "versions": [
     [
@@ -2876,7 +2917,8 @@ window.GEAR = {
    "text": [
     "The MoYu WeiPo V5 is MoYu's flagship 2x2, sold as a Ball Core UV version with a 20-magnet ball core and UV coating. At about 50 mm it is slightly smaller than the 51 mm GAN 251 M.",
     "Buyers describe it as fast, smooth and quiet, with tension adjustment. A shop article says the 2x2 world record holder uses the Ball Core UV version.",
-    "It is expensive for a 2x2, and one buyer found it dry, with poor corner cutting until loosened. There are only a few shop reviews so far. It replaces the older WeiPo WRS and WRM, which speedcubing.org calls increasingly scarce."
+    "It is expensive for a 2x2, and one buyer found it dry, with poor corner cutting until loosened. There are only a few shop reviews so far. It replaces the older WeiPo WRS and WRM, which speedcubing.org calls increasingly scarce.",
+    "The cubing community's own buying guide names it, together with the GAN 251 M Pro, as its top 2x2."
    ],
    "shops": [
     {
@@ -3110,7 +3152,8 @@ window.GEAR = {
    "text": [
     "The Vin Cube 4x4 V2 M comes in three versions with rising magnet levels. The Sprint has 96 magnets and no UV coating. The Surge has 112 magnets, a magnetic core and UV coating. The Apex is the flagship with 160 magnets.",
     "Cuboss staff say the Surge impressed them as an affordable competition option, and an Apex reviewer calls it one of the best 4x4s and quieter than the AoSu V7. Other reviews are less kind: one Surge owner reports poor corner cutting, easy popping and a scratchy feel. The Apex reviewer also finds it slower than the AoSu V7, with weaker magnets, and doubts most people would pick it over the MoYu.",
-    "With only two written reviews, the evidence is very thin. KewbzUK's top 4x4 list features the AoSu V7, YJ MGC, GAN 460 V2 and QiYi Warrior instead."
+    "With only two written reviews, the evidence is very thin. KewbzUK's top 4x4 list features the AoSu V7, YJ MGC, GAN 460 V2 and QiYi Warrior instead.",
+    "The cubing community's own buying guide lists a Vin 4x4 M as a good alternative to the AoSu V7."
    ],
    "versions": [
     [
@@ -3184,7 +3227,8 @@ window.GEAR = {
    "text": [
     "The YJ MGC 4x4 has been one of the most popular magnetic 4x4s since 2020. Buyers praise its smooth, fast turning and say it works out of the box. A 2023 shop text called it the most popular 4x4.",
     "Its weak points are pops, a blocky feel and occasional quality-control issues. Older guides found it slightly slower than the MoYu AoSu WR M.",
-    "YJ has released a successor, the YJ MGC4 Elite (2025), which costs less but has no reviews yet. The MGC is still sold. Its age matters: the MoYu AoSu V7 single track now costs about the same."
+    "YJ has released a successor, the YJ MGC4 Elite (2025), which costs less but has no reviews yet. The MGC is still sold. Its age matters: the MoYu AoSu V7 single track now costs about the same.",
+    "The cubing community's own buying guide lists it as a budget alternative to the AoSu V7."
    ],
    "versions": [
     [
@@ -3367,7 +3411,8 @@ window.GEAR = {
    "text": [
     "The MoYu AoSu V7 replaces the AoSu WR M, which was the benchmark 4x4 in 2023 guides. It comes in three magnet levels, called tracks. Single track has 96 magnets and is the cheapest. Dual track has 112 magnets plus a magnetic core. Triple track has 160 magnets, with an extra magnet layer in the piece bases.",
     "Written guides name the AoSu line the best-value flagship 4x4. The single-track version is priced like a budget cube, so it is also the best-value pick in the whole category. KewbzUK recommends the dual track and finds the triple track a little too magnetic. At 58 mm it is compact, and one shop says it suits small hands.",
-    "Cuboss reviewers score its value, quality and feel highest and its corner cutting lowest. Rivals compare themselves to it: a GAN 460 M V2 owner says the GAN is no better and costs more, and a Vin Cube V2 reviewer finds the Vin slower with weaker magnets."
+    "Cuboss reviewers score its value, quality and feel highest and its corner cutting lowest. Rivals compare themselves to it: a GAN 460 M V2 owner says the GAN is no better and costs more, and a Vin Cube V2 reviewer finds the Vin slower with weaker magnets.",
+    "The cubing community's own buying guide also names the AoSu V7, in its single- or dual-track version, as its top 4x4."
    ],
    "versions": [
     [
@@ -3622,7 +3667,8 @@ window.GEAR = {
    "text": [
     "The YJ MGC 5x5 has been a popular magnetic 5x5 since 2020. Buyers describe it as fast and relatively stable, and its large number of reviews shows how widely it is used.",
     "Its age now shows. One Cuboss reviewer calls it quite outdated compared with GAN or AoChuang, and another says the corner cutting is average. At 62.5 mm and 136 g it is bigger and heavier than the 60.5 mm MoYu AoChuang V6.",
-    "On price, the QiYi Warrior and MeiLong 5x5 M now cost less, and the AoChuang V6 single track UV costs only a little more."
+    "On price, the QiYi Warrior and MeiLong 5x5 M now cost less, and the AoChuang V6 single track UV costs only a little more.",
+    "The cubing community's own buying guide lists it as a good alternative to its top picks."
    ],
    "shops": [
     {
@@ -3812,7 +3858,8 @@ window.GEAR = {
    "text": [
     "The GAN 562 M is GAN's flagship 5x5, with a magnetic ball core and adjustable tension, in standard or UV-coated plastic. Cuboss reviewers score its pop resistance, feel and speed very high, and its value lowest.",
     "speedcubing.org calls it stable and fast and says top cubers prefer it; it also states that a 5x5 world-record single was set on a GAN 562. A retailer blog that sells both picks it over the X-Man Hong, mainly for its adjustable tension.",
-    "It costs the most of the 5x5s here and needs break-in and setup. At 62 mm it is a little larger than the 60.5 mm MoYu AoChuang V6, which shop guides still rank first for most people."
+    "It costs the most of the 5x5s here and needs break-in and setup. At 62 mm it is a little larger than the 60.5 mm MoYu AoChuang V6, which shop guides still rank first for most people.",
+    "The cubing community's own buying guide names it, together with the MoYu AoChuang V6, as its top 5x5."
    ],
    "versions": [
     [
@@ -3900,7 +3947,8 @@ window.GEAR = {
    "text": [
     "The MoYu AoChuang V6 comes in three magnet levels, called tracks. Single track has 96 magnets and no core magnets. Dual track has 112 magnets plus core magnets. Triple track has 160 magnets and a ball core.",
     "Shop guides agree that the dual track is the best 5x5 for most people, and the Cuboss team voted it their top 5x5. speedcubing.org says the single track UV performs very well for the price. Cuboss reviewers score its quality, feel and corner-twist resistance very high.",
-    "Some owners report lockups on the triple track, and one reviewer says the centre caps are hard to remove when you want to adjust tension. At 60.5 mm it is compact. Opinions on the GAN 562 M differ: a buyer of the PiCube Special Edition says the AoChuang beats it, while speedcubing.org ranks the GAN as a premium alternative."
+    "Some owners report lockups on the triple track, and one reviewer says the centre caps are hard to remove when you want to adjust tension. At 60.5 mm it is compact. Opinions on the GAN 562 M differ: a buyer of the PiCube Special Edition says the AoChuang beats it, while speedcubing.org ranks the GAN as a premium alternative.",
+    "The cubing community's own buying guide names it, together with the GAN 562 M, as its top 5x5."
    ],
    "versions": [
     [
@@ -4466,6 +4514,7 @@ window.GEAR = {
      "Core magnets add stability"
     ]
    ],
+   "by": "moyu-aofu-v5-7x7",
    "shops": [
     {
      "n": "speedcube.nl",
@@ -4774,7 +4823,8 @@ window.GEAR = {
    "text": [
     "The WeiLong Pyraminx is MoYu's mid-range Pyraminx. TheCubicle buyers call it very fast, with strong corner cutting and magnets you can adjust, and say it is good for setting personal bests. speedcubing.org says many fast solvers use it.",
     "It comes as a spring version and a MagLev version. speedcubing.org says fast solvers prefer the spring version and that the MagLev one is too fast without heavy lube. A premium PiCube version adds core magnets and costs much more.",
-    "Some TheCubicle buyers report broken cores, tips that are hard to remove and edge caps popping off. Opinions on the GAN differ: one Cuboss reviewer prefers the WeiLong over the GAN Pyraminx, while others prefer the GAN."
+    "Some TheCubicle buyers report broken cores, tips that are hard to remove and edge caps popping off. Opinions on the GAN differ: one Cuboss reviewer prefers the WeiLong over the GAN Pyraminx, while others prefer the GAN.",
+    "The cubing community's own buying guide names it among its top Pyraminx picks."
    ],
    "versions": [
     [
@@ -4871,7 +4921,8 @@ window.GEAR = {
    "text": [
     "The GAN Pyraminx M has core magnets and GAN's GES+ system, which changes the spring elasticity in 8 settings. The Standard version has edge-core magnets; the Enhanced adds edge-corner magnets, and the Enhanced UV adds a UV coating. The Explorer version comes with 3 extra sets of GES nuts.",
     "Cuboss buyers praise its corner cutting, light weight, long-lasting lube and tunability, but score pop and lockup resistance lowest. They also find the Enhanced version rougher.",
-    "Sources disagree. An earlier speedcubing.org review called every version probably the best Pyraminx on the market and the only one with full corner cutting, while the same shop's 2024 guide says most cubers do not really like it. Shop ratings stay high (4.49 out of 5 from 98 reviews at TheCubicle)."
+    "Sources disagree. An earlier speedcubing.org review called every version probably the best Pyraminx on the market and the only one with full corner cutting, while the same shop's 2024 guide says most cubers do not really like it. Shop ratings stay high (4.49 out of 5 from 98 reviews at TheCubicle).",
+    "The cubing community's own buying guide lists the GAN Pyraminx Enhanced as a good alternative to its top picks."
    ],
    "versions": [
     [
@@ -4964,7 +5015,8 @@ window.GEAR = {
    "text": [
     "The RS Skewb M is MoYu's magnetic budget Skewb. Magnets pull each turn into place, so it is easier to control than a non-magnetic puzzle.",
     "Cuboss buyers call it fast, crisp, controllable and light, and a good beginner puzzle. speedcubing.org calls it the best Skewb at its very low price. One Cuboss reviewer found the MagLev version, which uses repelling magnets instead of springs, noticeably better.",
-    "Corner cutting gets its weakest rating, one buyer reports it came apart mid-turn, and reviewers say it is not at GAN level. It averages 4.73 out of 5 from 88 reviews at SpeedCubeShop."
+    "Corner cutting gets its weakest rating, one buyer reports it came apart mid-turn, and reviewers say it is not at GAN level. It averages 4.73 out of 5 from 88 reviews at SpeedCubeShop.",
+    "Opinions on the MagLev version differ. A Skewb specialist on a forum (2023) prefers the spring version once the core is lubed and calls MagLev more than a Skewb needs, while the cubing community's own buying guide lists the MagLev version as its budget Skewb. Forum members in the same thread call the RS Skewb the best-performing Skewb at a very low price."
    ],
    "versions": [
     [
@@ -5149,7 +5201,8 @@ window.GEAR = {
    "text": [
     "The GAN Skewb M is GAN's flagship Skewb. The Standard version has core magnets only, the Enhanced adds magnets between the pieces, and the Enhanced UV adds a UV coating. GAN's GES system adjusts the spring elasticity.",
     "Cuboss buyers call it fast, smooth and controllable with strong corner cutting, and several say it is the best Skewb. speedcubing.org says it is the model most professionals use. It averages 4.8 out of 5 from 25 reviews at Cuboss.",
-    "Reported weak points are corners that can break, a slippery UV version, lower corner twist resistance and the price. Durability matters more for competitors from 2027, when WCA rules stop counting a puzzle that breaks easily as reasonable wear."
+    "Reported weak points are corners that can break, a slippery UV version, lower corner twist resistance and the price. Durability matters more for competitors from 2027, when WCA rules stop counting a puzzle that breaks easily as reasonable wear.",
+    "The cubing community's own buying guide names the GAN Skewb Enhanced, in UV or matte, as its top Skewb. In a 2023 forum comparison, a Skewb specialist ranked the GAN Skewb first among flagship Skewbs, and another member called even the base version good enough to count as a flagship. One member reports breaking a corner piece of the base version by dropping it."
    ],
    "versions": [
     [
@@ -5242,7 +5295,8 @@ window.GEAR = {
    "text": [
     "The WeiLong Skewb comes in two forms. The standard version is a MagLev Skewb (repelling magnets instead of springs) that speedcubing.org calls a solid budget option with smooth turning. The PiCube Core Magnetic version adds core magnets and costs nearly three times as much.",
     "speedcubing.org praises the PiCube version's feel and says it was used for a 3rd place at the 2025 UK Championships. Cuboss reviewers call the standard version easy to turn and good value, and one says it made Skewb a favourite event.",
-    "There are no written complaints, but also few written reviews, and speedcubing.org says the WeiLong is often overlooked. EU shops such as Cuboss and speedcube.nl list only the MagLev version."
+    "There are no written complaints, but also few written reviews, and speedcubing.org says the WeiLong is often overlooked. EU shops such as Cuboss and speedcube.nl list only the MagLev version.",
+    "In a 2023 forum comparison of flagship Skewbs, a Skewb specialist ranked the spring WeiLong third and the MagLev WeiLong fourth, behind the GAN Skewb and the X-Man Wingy V2."
    ],
    "versions": [
     [
@@ -5487,7 +5541,8 @@ window.GEAR = {
    "text": [
     "The Megaminx Pro+ is DaYan's tunable Megaminx. The Magnetic version has 160 magnets and springs; the MagLev version has 220 magnets. Both have 20 core magnets that you can adjust, and a numbered tension system.",
     "The one visible review at TheCubicle praised its durability and feel. The same reviewer found the centre caps hard to remove, got no instructions for swapping in the included black pieces, and heard spring noise on one side.",
-    "A large MagLev LM version also exists. With so few reviews, the YJ YuHu Megaminx V3 is the safer value choice."
+    "A large MagLev LM version also exists. With so few reviews, the YJ YuHu Megaminx V3 is the safer value choice.",
+    "The cubing community's own buying guide names a DaYan Megaminx Pro, with the GAN Megaminx V2, as its top Megaminx."
    ],
    "versions": [
     [
@@ -5580,7 +5635,8 @@ window.GEAR = {
    "text": [
     "The YuHu Megaminx V3 is YJ's inexpensive magnetic Megaminx and the successor to the YuHu V2 M. Cuboss reviewers said the V2 M was dry and loose out of the box and suggested the V3 instead; Cuboss lists the V2 M as out of stock.",
     "Buyers call the V3 smooth, light, stable and good value, with no pops. Its magnets are medium-to-weak and tension is set with screws only. A MagLev + Ball-Core version adds a magnetic ball core for more stability.",
-    "Corner cutting gets the lowest score, and one reviewer noticed it varies across faces. Even so, it has the strongest ratings in the category, which is why it is the value pick."
+    "Corner cutting gets the lowest score, and one reviewer noticed it varies across faces. Even so, it has the strongest ratings in the category, which is why it is the value pick.",
+    "The cubing community's own buying guide names the older YuHu V2 M as its best budget Megaminx."
    ],
    "versions": [
     [
@@ -5678,7 +5734,8 @@ window.GEAR = {
    "text": [
     "The GAN Megaminx V2 is GAN's flagship Megaminx. It combines MagLev (repelling magnets instead of springs) with a magnetic ball core and offers several spring and tension options. It comes with or without UV coating.",
     "Atout Cubes buyers call it light and smooth with many settings, and one said it eased wrist strain. Cuboss reviewers give pop resistance, feel and quality very high scores. Ratings: 4.9 out of 5 from 18 reviews at Cuboss and 4.7 out of 5 from 15 at Atout Cubes, both small samples.",
-    "Complaints are the high price, plastic wear at corners and edges, less corner cutting than a 3x3, fingerprints on the UV finish and a MagLev feel that takes getting used to. One reviewer found it too large, although Cuboss lists it at 30 mm."
+    "Complaints are the high price, plastic wear at corners and edges, less corner cutting than a 3x3, fingerprints on the UV finish and a MagLev feel that takes getting used to. One reviewer found it too large, although Cuboss lists it at 30 mm.",
+    "The cubing community's own buying guide names it, with a DaYan Megaminx Pro, as its top Megaminx."
    ],
    "versions": [
     [
@@ -5909,7 +5966,8 @@ window.GEAR = {
    "text": [
     "The YJ MGC Square-1 is a fully magnetic Square-1 that comes in several versions, from standard magnetic up to PiCube versions with extra edge and equator magnets, MagLev and UV coating. Extra black caps let you swap the yellow or white side colour.",
     "Cuboss buyers praise its magnet placement, smooth quiet turning, speed after set-up and value, and several call it the best Square-1. Some report popping or lockups, squeaking, arriving loose and inconsistent layers. Sources differ: Cuboss makes it its top pick, while a 2021 retailer blog calls it merely solid.",
-    "YJ has released the MGC Square-1 V2 UV as its successor, but buyers at Cuboss rate the V2 lower (4.1 versus 4.7 out of 5), so the original is still the value pick. Cuboss also recommends it as the replacement for the discontinued X-Man Volt V2 M and sells its own Premium MGC version."
+    "YJ has released the MGC Square-1 V2 UV as its successor, but buyers at Cuboss rate the V2 lower (4.1 versus 4.7 out of 5), so the original is still the value pick. Cuboss also recommends it as the replacement for the discontinued X-Man Volt V2 M and sells its own Premium MGC version.",
+    "The cubing community's own buying guide lists it as the alternative to its pick, the newer MGC Square-1 V2."
    ],
    "versions": [
     [
@@ -5933,6 +5991,7 @@ window.GEAR = {
      "Adds MagLev and UV coating"
     ]
    ],
+   "by": "yj-mgc-square-1-v2-uv",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -6014,7 +6073,8 @@ window.GEAR = {
    "text": [
     "The MGC Square-1 V2 UV is YJ's successor to the MGC Square-1. YJ describes a redesigned core, lighter pieces and an optimised magnet layout with 20 extra magnets, plus a UV coating.",
     "Reviewers like the strong magnets and the UV finish, but report that it arrives loose and sometimes pops, and a few detailed Cuboss reviews score its feel and value low.",
-    "Shops disagree: it averages 4.79 out of 5 from 28 reviews at SpeedCubeShop but only 4.1 out of 5 from 12 at Cuboss, where the original MGC scores 4.7. Until more reviews arrive, the original MGC is the safer buy."
+    "Shops disagree: it averages 4.79 out of 5 from 28 reviews at SpeedCubeShop but only 4.1 out of 5 from 12 at Cuboss, where the original MGC scores 4.7. Until more reviews arrive, the original MGC is the safer buy.",
+    "The cubing community's own buying guide picks the MGC Square-1 V2 as its Square-1, with the original MGC as the alternative."
    ],
    "versions": [
     [
@@ -6168,7 +6228,8 @@ window.GEAR = {
    "text": [
     "The ShengShou Magnetic Clock V2 is the 2025 update of ShengShou's magnetic Clock (speedcube.nl spells the brand SengSo). KewbzUK says the V2 improved on the V1 and is a viable option.",
     "Cuboss reviewers call it very good even next to the QiYi Clock, with a crisp feel, smooth and reliable simultaneous moves, and the best value on the market.",
-    "Drawbacks: a Cuboss reviewer finds it harder to read and less responsive to lube than the QiYi, another finds it slightly sandy, and the shop says it slows a little with three or four pins up. KewbzUK says looks and recognition issues kept most top solvers on the QiYi. It averages 4.21 out of 5 from 87 reviews at SpeedCubeShop. Cuboss also still sells the older V1."
+    "Drawbacks: a Cuboss reviewer finds it harder to read and less responsive to lube than the QiYi, another finds it slightly sandy, and the shop says it slows a little with three or four pins up. KewbzUK says looks and recognition issues kept most top solvers on the QiYi. It averages 4.21 out of 5 from 87 reviews at SpeedCubeShop. Cuboss also still sells the older V1.",
+    "The cubing community's own buying guide names a ShengShou Magnetic Clock as its budget Clock."
    ],
    "versions": [
     [
@@ -6256,7 +6317,8 @@ window.GEAR = {
    "text": [
     "The QiYi Clock (Magnetic) came out in 2020 and is still the reference Clock. KewbzUK calls it the benchmark and the most common choice of top solvers, because its feel is consistent and reliable.",
     "Cuboss reviewers call it the best Clock on the market and good out of the box, and give it high scores for feel and quality. Its lowest scores are for lockup resistance and speed, and overtightening the back screws slows the turning.",
-    "It averages 4.91 out of 5 from 68 reviews at SpeedCubeShop and 4.7 out of 5 from 63 at Cuboss. Clock leaves the WCA programme after the 2027 World Championship, but this remains the safe choice for anyone who enjoys the puzzle."
+    "It averages 4.91 out of 5 from 68 reviews at SpeedCubeShop and 4.7 out of 5 from 63 at Cuboss. Clock leaves the WCA programme after the 2027 World Championship, but this remains the safe choice for anyone who enjoys the puzzle.",
+    "The cubing community's own buying guide also names it as its Clock pick, with a ShengShou Magnetic Clock as the budget choice."
    ],
    "shops": [
     {
@@ -6431,6 +6493,7 @@ window.GEAR = {
     "Buyers like its compact size, crisp speed, build quality and feel out of the box. speedcubing.org called it instantly much better than even the best modded LanLan FTO.",
     "It has no modern anti-pop mechanism, so Cuboss says it pops relatively easily and locks up more than the DaYan FTO. DianSheng has replaced it with the Galaxy FTO NEO, which adds a magnetic ball core and an anti-pop design. It is still sold."
    ],
+   "by": "diansheng-galaxy-fto-neo",
    "shops": [
     {
      "n": "TheCubicle",
@@ -6825,7 +6888,8 @@ window.GEAR = {
    "text": [
     "The GAN i Carry 4 is GAN's budget smart cube. speedcube.nl lists it at 157 g with 48 magnets and full support in GAN's CubeStation app, including stats, training and online battles. It has a 72-step tension adjustment.",
     "It has no gyroscope. The speedcubing.org guide says that rarely matters for training. Like every smart cube, it is for practice only and is not allowed in WCA competitions.",
-    "It averages 4.57 out of 5 from 7 reviews at SpeedCubeShop. Little independent review material was found, so treat it as a sensible but lightly documented choice."
+    "It averages 4.57 out of 5 from 7 reviews at SpeedCubeShop. Little independent review material was found, so treat it as a sensible but lightly documented choice.",
+    "The cubing community's own buying guide names the GAN i Carry 4 and the older i Carry 2 as its smart cube picks. It praises long battery life, automatic tracking of each solve, algorithm training and online battles."
    ],
    "shops": [
     {
@@ -6968,7 +7032,8 @@ window.GEAR = {
    ],
    "text": [
     "The GAN 356 i Carry 2 is an older GAN smart cube. A SpeedCubeShop blog presents it as the budget-friendlier option next to the GAN 12 ui, good for portability, and says it needs no external charger or dock. It tracks solves in the GAN app.",
-    "The research found no shop page for this exact model, and how it relates to the newer GAN i Carry 4 is not confirmed. Like every smart cube, it is for practice only and is not allowed in WCA competitions."
+    "The research found no shop page for this exact model, and how it relates to the newer GAN i Carry 4 is not confirmed. Like every smart cube, it is for practice only and is not allowed in WCA competitions.",
+    "The cubing community's own buying guide names the GAN i Carry 2 and the newer i Carry 4 as its smart cube picks. It praises long battery life, automatic tracking of each solve, algorithm training and online battles."
    ],
    "shops": [
     {
@@ -7113,6 +7178,7 @@ window.GEAR = {
      "Without MagLev and without the PowerPod case"
     ]
    ],
+   "by": "gan-16-ui-max-smart",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -7454,7 +7520,8 @@ window.GEAR = {
    "text": [
     "The QiYi M Pro is a budget magnetic 3x3. European shops sell the M Pro V2 (2025); Cuboss also lists a newer V3, out of stock when checked, and speedcube.nl still has the older M Pro Elite.",
     "The Flagship version uses springs and a matte finish; the Pioneer UV version uses MagLev (magnets instead of springs), a UV coating and a magnetic core. Cuboss reviewers of the Pioneer UV call it good value and about as good as the MoYu RS3M, with good corner cutting and strong auto-alignment for the price.",
-    "For one-handed solving the evidence is thin: no source tested it, and the one-handed guide prefers lighter cubes."
+    "For one-handed solving the evidence is thin: no source tested it, and the one-handed guide prefers lighter cubes.",
+    "The cubing community's own buying guide names the QiYi M Pro V2 as a budget magnetic alternative to the RS3M V5 and calls it stable and controllable."
    ],
    "versions": [
     [
@@ -7538,7 +7605,8 @@ window.GEAR = {
    "text": [
     "The WeiLong WR M V10 is the direct descendant of the MoYu WeiLong WRM (2019), which the one-handed guide from the shop Cubelelo recommended. Every version is 55.5 mm and 72 g, the size and light weight that guide advises.",
     "A reviewer describes the Spring ball-core edition as crisp, airy and tactile, with magnets that click well. The MagLev edition feels lighter and faster, but not necessarily better.",
-    "Cuboss lists the WeiLong V11 (2025) as its successor but says the V11 is not necessarily better, and Team Cuboss still votes the V10 its 3x3 pick. Its one-handed suitability is inferred from size, weight and lineage rather than tested."
+    "Cuboss lists the WeiLong V11 (2025) as its successor but says the V11 is not necessarily better, and Team Cuboss still votes the V10 its 3x3 pick. Its one-handed suitability is inferred from size, weight and lineage rather than tested.",
+    "The cubing community's own buying guide lists the WeiLong WRM V10, with its 20-magnet ball core, among the mid-range cubes it also likes."
    ],
    "versions": [
     [
@@ -7550,6 +7618,7 @@ window.GEAR = {
      "Lighter and faster feel, not necessarily better"
     ]
    ],
+   "by": "moyu-weilong-v11",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -8967,6 +9036,7 @@ window.GEAR = {
     "The Speed Stacks G3 and G4 are the generations before the G5. They have two palm pads with a reset button between them, and the G4 has tilted touch sensors and connects to a display.",
     "They have been replaced by the Speed Stacks G5 and are listed as discontinued or unavailable. From 2 January 2027 WCA competitions require 4-Pad mode, which the G3 and G4 do not have. G5 mats are not compatible with them."
    ],
+   "by": "speed-stacks-g5-stackmat-pro-timer",
    "shops": [
     {
      "n": "Atoutcubes",
@@ -9779,6 +9849,27 @@ window.GEAR = {
      ]
     }
    ]
+  },
+  {
+   "id": "gan-12-m",
+   "cat": "3x3",
+   "n": "GAN 12 M",
+   "maker": "GAN",
+   "year": 2021,
+   "level": "flagship",
+   "status": "current",
+   "full": false,
+   "oneLine": "GAN's 2021 flagship, still sold at Cuboss, where it averages 4.8 out of 5 from 38 reviews; the cubing community's own buying guide lists the GAN 12 MagLev among the flagships it also likes.",
+   "shops": [
+    {
+     "n": "Cuboss",
+     "url": "https://cuboss.com/shop/gan-12-m/",
+     "regions": [
+      "eu",
+      "de"
+     ]
+    }
+   ]
   }
  ],
  "guide": [
@@ -9798,7 +9889,8 @@ window.GEAR = {
     "Small magnets sit inside the corner and edge pieces. When you turn a layer, they pull the pieces into line. That corrects slight over- or under-turns and makes the cube jam less often. Cubers call a jam a \"lockup\".",
     "Magnets add a little weight and a more stable feel, and they cost only a little more. They help most on big cubes (4x4 to 7x7), and also on Square-1, Pyraminx and Skewb. A typical magnetic 3x3 weighs about 65 to 80 grams.",
     "Shops sort magnet strength into light, moderate (the most popular), strong and adjustable. On some cubes you can change the strength yourself, for example the MoYu RS3M V5, the GAN V100 and the GAN 17 MagDrive.",
-    "Do beginners need magnets? Sources disagree. Most shops recommend magnetic cubes for beginners; Cuboss says magnets matter less at the start, but still recommends them for anyone who solves often. In practice almost every recommended budget cube is now magnetic, and the price difference is small."
+    "Do beginners need magnets? Sources disagree. Most shops recommend magnetic cubes for beginners; Cuboss says magnets matter less at the start, but still recommends them for anyone who solves often. In practice almost every recommended budget cube is now magnetic, and the price difference is small.",
+    "Magnets do not suit every puzzle or every solver. On puzzles that need very many magnets, such as a 7x7, some cubers find the extra weight tiring. On a 2x2 some prefer no magnets, because the solve is so short that speed matters more than stability. Some Megaminx owners feel they fight the magnets and choose a non-magnetic version."
    ]
   },
   {
@@ -9832,7 +9924,9 @@ window.GEAR = {
    "n": "Stickerless or stickered",
    "t": [
     "Stickerless cubes are made from six coloured plastics, so there are no stickers to peel off. Black or white cubes carry stickers instead.",
-    "Both kinds are allowed in official competitions. Colour shades differ by brand. A black or white cube with stickers can help colour-blind solvers and in low light."
+    "Both kinds are allowed in official competitions. Colour shades differ by brand. A black or white cube with stickers can help colour-blind solvers and in low light.",
+    "Stickerless cubes have no stickers to chip or peel. That matters most for speedsolving and on puzzles with many small stickers. Their colours cannot easily be changed.",
+    "Stickered cubes need new stickers from time to time, and badly chipped stickers can make a puzzle unusable at a competition. In return you can choose your own colour scheme, or swap colours that are hard to tell apart. Specialist shops sell replacement sticker sets."
    ]
   },
   {
@@ -9842,7 +9936,8 @@ window.GEAR = {
     "Tension is set with the screw under each centre cap: clockwise makes the cube tighter, counter-clockwise looser. Turn all six faces the same amount, a quarter turn at a time.",
     "Tighter gives more control; looser gives more speed. Too tight and the cube catches when you turn slightly off; too loose and pieces can pop out. Change one small step at a time.",
     "Compression is the spring strength. Changing it changes speed and control without making pops more likely. Each maker uses different words for these settings (tension, travel, compression, dual adjustment), so check the manual for your model.",
-    "Corner cutting is how far a face can be off and still let the next face turn through. Almost every modern cube cuts well past 45 degrees. Reverse corner cutting is the same test in the other direction and is always smaller."
+    "Corner cutting is how far a face can be off and still let the next face turn through. Almost every modern cube cuts well past 45 degrees. Reverse corner cutting is the same test in the other direction and is always smaller.",
+    "A dual-adjustment cube has two separate settings under each centre. The screw sets how far the centre piece can move. That changes corner cutting and how easily pieces pop out. The second setting, usually a dial turned with the included tool, sets how hard the spring is pressed. That changes how fast or how controlled the cube feels. On some models the dial comes on its loosest setting, and a tighter setting makes the cube more controllable."
    ]
   },
   {
@@ -9851,7 +9946,18 @@ window.GEAR = {
    "t": [
     "Many budget cubes arrive without lube, so they feel dry and the springs squeak. MoYu and MoFang JiaoShi cubes are named as examples. That is why shops advise buying a bottle of lube with a budget cube.",
     "Factory lube is often a cheap oil that soon leaks out, and factory tension is often uneven. Some shops sell \"set-up\" or \"lube service\" versions that are taken apart, lubed and adjusted before shipping. Set-up is not a standard term; each shop does it differently.",
-    "Modern 3x3 speedcubes are usually about 55 to 56 mm wide. Smaller ones, around 54 mm, suit small hands and one-handed solving."
+    "Modern 3x3 speedcubes are usually about 55 to 56 mm wide. Smaller ones, around 54 mm, suit small hands and one-handed solving.",
+    "The feel out of the box is only a starting point. Breaking in means using a cube until the pieces wear in, which takes anywhere from minutes to weeks; modern cubes need no sanding. Owners report that big cubes and Megaminxes in particular change a lot after break-in, lube and loosening, so a stiff or dry first impression can mislead."
+   ]
+  },
+  {
+   "id": "size",
+   "n": "Cube size",
+   "t": [
+    "Cube size is mostly a matter of taste. Shops often suggest small cubes for small hands, but forum members report that people with similar hands prefer different sizes. Some solvers with small hands use 56 mm cubes, and some adults prefer 55 mm. Most current 3x3s from the big makers are about 55.5 to 56 mm.",
+    "Listed sizes cannot be compared between makers. Brands measure in different ways, for example with or without stickers or tiles, and with rounded or sharp corners. So two cubes listed at 55.5 mm can feel different in the hand. Forum members say even half a millimetre can be felt.",
+    "Size matters more on big cubes. From 5x5 up, some solvers find that a cube one or two millimetres smaller is clearly easier to handle.",
+    "If you can, try two cubes for a week and keep the one that feels better, rather than choosing by price or release date."
    ]
   },
   {
@@ -9861,7 +9967,8 @@ window.GEAR = {
     "A good beginner's cube is smooth, resists lockups, has adjustable tension and clear colours, and is sturdy enough for rough turning. Choose control over raw speed.",
     "Brand matters less than it used to. GAN, MoYu, QiYi and YJ all make good cubes at many price levels.",
     "Upgrade when you solve consistently in under about 30 seconds, or when the cube clearly holds you back. A budget cube can last months, and later it becomes your backup cube.",
-    "A fast solver pays for MagLev, core magnets, adjustable magnets, a UV coating and fine adjustment. These change the feel and let you tune the cube exactly, which matters once every tenth of a second counts."
+    "A fast solver pays for MagLev, core magnets, adjustable magnets, a UV coating and fine adjustment. These change the feel and let you tune the cube exactly, which matters once every tenth of a second counts.",
+    "A common myth says beginners should learn on a poor cube and buy a good one only once they are faster. The cubing community calls this a misconception: a worse cube gives no advantage, can teach poor turning habits and makes the later switch harder. At the same time, the newest flagship is not what makes a beginner faster. Getting comfortable with one good cube is."
    ]
   },
   {
@@ -9882,6 +9989,17 @@ window.GEAR = {
     "For the pieces, start with a few drops where the pieces touch, about five. Adding more later is easy; removing extra means cleaning the cube again.",
     "Then turn the cube a lot. Shops say the feel keeps changing over several solves or even days. Wipe off any extra lube.",
     "MagLev and complex adjustable cores are different. One shop says to lube only the pieces and leave a MagLev core alone; another gives a step for the core anyway. Follow the manual for your cube. Complex adjustable cores can be damaged by lube."
+   ]
+  },
+  {
+   "id": "lube-rules",
+   "n": "Lube rules in short",
+   "t": [
+    "Thick lube goes in the core and on the springs; thin lube goes on the pieces. For the core of a spring cube, one small drop of a very thick lube, such as a differential oil, is enough. More makes the cube slow and sticky.",
+    "Water-based lube belongs on plastic only. On screws and springs it causes rust. Silicone lube is safe on metal parts.",
+    "Never use WD-40 or any other petroleum-based product, such as petroleum jelly or bicycle chain lube. Over time they can dissolve the plastic and break the core. Some sprays labelled \"silicone\" still contain petroleum products. Household substitutes such as hair oil are also a bad idea, because nobody knows what is in them.",
+    "If a cube feels gummy or dirty, take it apart, wash the plastic pieces in soapy water with a soft toothbrush, let them dry and lube again. Keep the core, screws and springs out of the water.",
+    "No lube at hand? Most cubes work fine when they are simply clean, and the lube can wait until you can buy one from a cube shop."
    ]
   },
   {
@@ -9908,7 +10026,9 @@ window.GEAR = {
    "t": [
     "GAN, MoYu and QiYi are the brands faked most often. Warning signs: a price far below normal, a seller nobody in the cubing world knows, a listing without brand, model and version, generic packaging or wrong logos, official photos but no buyers' own photos, reviews that only talk about looks, a scratchy or hollow feel, weak magnets, and missing parts such as the adjustment tool or manual.",
     "Some fake shops copy the look and text of real cube shops and send the wrong item or nothing. No maker publishes a list of authorised sellers, so buy from long-established specialist shops or the maker's own store. A part that looks different from the photos is not proof of a fake; makers change parts between revisions.",
-    "The original Rubik's cube is fine for casual solving, but it is stiff, jams easily and cannot be adjusted, so it is not the cube for getting fast. A budget speedcube usually costs less and gets far better reviews."
+    "The original Rubik's cube is fine for casual solving, but it is stiff, jams easily and cannot be adjusted, so it is not the cube for getting fast. A budget speedcube usually costs less and gets far better reviews.",
+    "Makers change parts during a model's life. Forum members describe a typical case: a parent feared that a new GAN 11 M Pro was fake because its magnet parts looked different from older videos, but GAN had changed those parts in later production runs. A cube that differs from old reviews is not necessarily fake.",
+    "Forum members trust specialist cube shops more than general marketplaces, where it is harder to be sure what you get."
    ]
   },
   {
@@ -9916,7 +10036,9 @@ window.GEAR = {
    "n": "Smart cubes",
    "t": [
     "A smart cube has sensors and Bluetooth inside. It connects to an app on a phone or computer, which shows your turns, times your solves and can teach you step by step.",
-    "Smart cubes are for practice and learning only. They are never allowed in official competitions, and from 2 January 2027 that holds even when the electronics are switched off."
+    "Smart cubes are for practice and learning only. They are never allowed in official competitions, and from 2 January 2027 that holds even when the electronics are switched off.",
+    "The app matters as much as the cube. Owners of older smart cubes report apps that needed a registration, were partly untranslated or felt unfinished. Before buying, check what owners say about the maker's app, and whether independent timer apps support the cube.",
+    "The electronics sit in the core. Lube sparingly, on the pieces only and away from the core; one owner advises keeping water- and alcohol-based lubes away from it. Disconnect the cube when you are not using it, because it drains the battery while connected, and follow the charging instructions. Check that the version you buy is meant for your country, for app language and certification."
    ]
   },
   {
