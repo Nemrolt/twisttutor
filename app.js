@@ -18,9 +18,10 @@
   let learned = new Set();
   try { learned = new Set(JSON.parse(localStorage.getItem('tt-learn')) || []); } catch (e) { /* ignore */ }
   const ORIGIN = new Map(); // case -> the set and group it belongs to
-  const MORE = window.MORE_SETS || []; // courses for other cube sizes
+  const EXTRA = window.EXTRA_COURSES || []; // more 3x3 courses: faster CFOP, Roux, blindfolded
+  const MORE = EXTRA.concat(window.MORE_SETS || []); // then the courses for other puzzles
   const COURSES = [BEGIN, ...MORE];
-  for (const m of MORE) SETS.push({ id: m.id + '-algs', n: 'Course cases', size: m.size, puzzle: m.puzzle, model: m.model, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
+  for (const m of MORE) if (!m.nocases) SETS.push({ id: m.id + '-algs', n: 'Course cases', size: m.size, puzzle: m.puzzle, model: m.model, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
   { const first = SETS[0], rest = SETS.slice(1), isCourse = (x) => /-algs$/.test(x.id);
     SETS.splice(0, SETS.length, first, ...rest.filter((x) => !x.size && !x.puzzle), ...rest.filter((x) => (x.size || x.puzzle) && isCourse(x)), ...rest.filter((x) => (x.size || x.puzzle) && !isCourse(x))); }
   for (const set of [BEGIN, ...MORE, ...SETS]) for (const g of set.g) for (const k of g.c) ORIGIN.set(k, { set, group: g.n });
@@ -83,6 +84,9 @@
     try { localStorage.setItem('tt-status', JSON.stringify(stat)); localStorage.setItem('tt-srs', JSON.stringify(srs)); } catch (e) { /* ignore */ }
   };
   const TRAIN = { id: 'TRAIN', n: 'Trainer', g: [] };
+  const GUIDE = { id: 'GUIDE', n: 'Guides', g: [] };
+  const TYPED = { n: 'Your algorithm', a: [{ m: '' }] }, TYPED_SET = { id: 'TYPED', n: 'Guides', g: [{ n: 'Play any algorithm', c: [TYPED] }] };
+  ORIGIN.set(TYPED, { set: TYPED_SET, group: 'Play any algorithm' });
   // Whole-cube solver: the user paints the stickers, we answer with the beginner-method solution.
   const FULL = { id: 'FULL', n: 'Whole-cube solver', g: [] };
   const X = { on: false, st: null, color: 'U', result: null, from: [], msg: '', size: 3, puz: null, pst: null, pcolor: null }; // puz: Pyraminx or Skewb, painted in pst
@@ -109,7 +113,7 @@
   const any = (list) => list[Math.floor(Math.random() * list.length)];
   let rnd = Math.random; // swapped for a date-seeded generator when making the daily scramble
   const MASK = { 'Cross': 'cross', 'F2L': 'f2l', 'Winter-Variation': 'oll', '2-Look-OLL': 'oll', 'OLL': 'oll' };
-  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true };
+  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'Patterns': true, 'CMLL': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
 
   const S = {
@@ -220,7 +224,7 @@
     document.body.classList.toggle('puz', !!S.moves.puz); // the colour options only make sense on a cube
     if (S.moves.puz) { S.model = modelFor(S.moves); Z.applyMoves(S.model, S.moves.slice(0, n)); }
     else {
-      S.cubies = C.startState(S.moves, X.on ? X.size : sizeOf(S.kase));
+      S.cubies = S.moves.fwd ? C.solved(3) : C.startState(S.moves, X.on ? X.size : sizeOf(S.kase)); // patterns start solved
       C.applyMoves(S.cubies, S.moves.slice(0, n));
     }
     S.idx = n;
@@ -244,7 +248,7 @@
     }
     $('status').textContent = D.on ? 'Move #' + D.count : P.on && P.solution === null
       ? P.placements.filter(Boolean).length + ' / 4 edges marked'
-      : S.idx >= S.moves.length ? 'Solved ✔' : 'Move ' + S.idx + ' / ' + S.moves.length;
+      : S.idx >= S.moves.length && !S.moves.fwd ? 'Solved ✔' : 'Move ' + S.idx + ' / ' + S.moves.length;
   }
 
   // ---------- selection ----------
@@ -252,6 +256,7 @@
     S.algIdx = i;
     setPlaying(false);
     S.moves = parseFor(S.kase, variant(S.algs[i].m));
+    if (S.kase.fwd) S.moves.fwd = true;
     [...$('algs').children].forEach((el, k) => el.classList.toggle('on', k === i));
     buildChips();
     jumpTo(0);
@@ -622,6 +627,278 @@
       wrap.appendChild(clear);
     }
     box.appendChild(wrap);
+  }
+
+  // ---------- camera scan: six pictures, one per side, read into the colour entry of the 3x3 ----------
+  let scanStream = null;
+  function stopScan() { if (scanStream) { scanStream.getTracks().forEach((t) => t.stop()); scanStream = null; } }
+  // side shown to the camera, the side that points up in the picture, and where row r / column c of the picture sits on the cube
+  const SCAN = [
+    ['F', 'U', (r, c) => [[c - 1, 1 - r, 1], 4]], ['R', 'U', (r, c) => [[1, 1 - r, 1 - c], 0]], ['B', 'U', (r, c) => [[1 - c, 1 - r, -1], 5]],
+    ['L', 'U', (r, c) => [[-1, 1 - r, c - 1], 1]], ['U', 'B', (r, c) => [[c - 1, 1, r - 1], 2]], ['D', 'F', (r, c) => [[c - 1, -1, 1 - r], 3]],
+  ];
+  function scanSample(src, sw, sh) { // average colour in the middle of each of the nine fields of the white grid
+    const cv = document.createElement('canvas'), side = Math.min(sw, sh) * 0.7;
+    cv.width = cv.height = 90;
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    c.drawImage(src, (sw - side) / 2, (sh - side) / 2, side, side, 0, 0, 90, 90);
+    const out = [];
+    for (let r = 0; r < 3; r++) for (let q = 0; q < 3; q++) {
+      const d = c.getImageData(q * 30 + 9, r * 30 + 9, 12, 12).data, sum = [0, 0, 0];
+      for (let i = 0; i < d.length; i += 4) { sum[0] += d[i]; sum[1] += d[i + 1]; sum[2] += d[i + 2]; }
+      out.push(sum.map((v) => v / (d.length / 4)));
+    }
+    return out;
+  }
+  // What a colour looks like apart from how bright it is: the share of red, green and blue. A side held in shadow reads the same as one in the light.
+  const toLab = (rgb) => { const sum = rgb[0] + rgb[1] + rgb[2] + 15; return [(rgb[0] + 5) / sum, (rgb[1] + 5) / sum, (rgb[2] + 5) / sum]; };
+  // faces: { F: [9 colours], … } -> the sticker list of the solver. Every sticker gets the side whose centre it looks like most, nine per side.
+  function scanClassify(faces) {
+    const refs = SCAN.map(([f]) => [f, toLab(faces[f][4])]), items = [], st = blankCube(), left = {};
+    const dist = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+    for (const [f, , where] of SCAN) {
+      left[f] = 8;
+      for (let i = 0; i < 9; i++) { if (i === 4) continue; const [pos, d] = where(Math.floor(i / 3), i % 3), lab = toLab(faces[f][i]); for (const [g, ref] of refs) items.push([dist(lab, ref), V.loc(pos, d), g]); }
+    }
+    items.sort((a, b) => a[0] - b[0]);
+    for (const [, loc, g] of items) if (!st[loc] && left[g] > 0) { st[loc] = g; left[g]--; }
+    return st;
+  }
+  function scanCube() {
+    const box = videoModal('Scan with the camera'), info = document.createElement('p'), frame = document.createElement('div'), video = document.createElement('video'), still = document.createElement('canvas');
+    const grid = document.createElement('div'), done = document.createElement('div'), seg = document.createElement('div'), note = document.createElement('small'), file = document.createElement('input');
+    frame.className = 'scanbox'; grid.className = 'scangrid'; done.className = 'scandone'; seg.className = 'seg';
+    for (let i = 0; i < 9; i++) grid.appendChild(document.createElement('i'));
+    video.playsInline = true; video.muted = true; video.autoplay = true;
+    still.style.display = 'none';
+    frame.append(video, still, grid);
+    file.type = 'file'; file.accept = 'image/*'; file.style.display = 'none';
+    const faces = {};
+    let n = 0;
+    const btn = (text, cls, fn) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = text; b.onclick = fn; seg.appendChild(b); return b; };
+    const paint = () => {
+      const [f, up] = SCAN[Math.min(n, 5)];
+      info.textContent = 'Side ' + (Math.min(n, 5) + 1) + ' of 6: show the side with the ' + colorName(f) + ' centre. The ' + colorName(up) + ' side points up. Fill the white grid with the nine stickers.';
+      done.textContent = '';
+      for (const [g] of SCAN) if (faces[g]) { const s = document.createElement('span'); for (const rgb of faces[g]) { const b = document.createElement('b'); b.style.background = 'rgb(' + rgb.map(Math.round).join(',') + ')'; s.appendChild(b); } done.appendChild(s); }
+      back.disabled = n === 0;
+    };
+    const take = (src, w, h) => {
+      if (!w || !h) return;
+      faces[SCAN[n][0]] = scanSample(src, w, h);
+      n++;
+      if (n < 6) { paint(); return; }
+      X.st = scanClassify(faces); markManual();
+      X.msg = 'Scanned. Check every side against your cube and tap a sticker to correct it. Then press Solve.';
+      closeVideo(); showFull();
+    };
+    btn('📷 Take picture', 'go', () => take(video, video.videoWidth, video.videoHeight));
+    const back = btn('← One side back', '', () => { if (n > 0) { n--; delete faces[SCAN[n][0]]; paint(); } });
+    btn('Use a photo instead', '', () => file.click());
+    file.onchange = () => {
+      const f = file.files && file.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { take(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(img.src); };
+      img.src = URL.createObjectURL(f);
+      file.value = '';
+    };
+    note.textContent = 'Use even light without glare. The pictures stay on your device; nothing is sent anywhere.';
+    box.append(info, frame, done, seg, note, file);
+    paint();
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then((stream) => {
+      if (!$('video')) { stream.getTracks().forEach((t) => t.stop()); return; } // closed in the meantime
+      scanStream = stream; video.srcObject = stream;
+    }).catch(() => { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; });
+  }
+
+  // ---------- guides: what to learn next, play any algorithm, competitions, print sheet ----------
+  const TOKEN = /^(?:[RLUDFBMESrludfbxyz]|[RLUDFB]w)(?:2|'|2')?$/;
+  function playTyped(text, fwd, msg) {
+    const clean = text.replace(/[’`]/g, "'").replace(/[()]/g, ' ').trim().split(/\s+/).filter(Boolean);
+    if (!clean.length || clean.length > 120 || !clean.every((t) => TOKEN.test(t))) { if (msg) msg.textContent = "I cannot read that. Use letters like R U2 F', separated by spaces."; return false; }
+    if (msg) msg.textContent = '';
+    TYPED.a[0].m = clean.join(' '); TYPED.fwd = !!fwd;
+    selectCase(TYPED, 'Play any algorithm', null);
+    $('fav').style.visibility = 'hidden';
+    $('stat').style.display = 'none';
+    collapseSheet();
+    setPlaying(true);
+    return true;
+  }
+  const algLink = (text, fwd) => location.origin + location.pathname + '#alg=' + text.trim().split(/\s+/).join('_').replace(/'/g, '-') + (fwd ? '~s' : '');
+  function openAlg() { // a shared link: #alg=R_U_R-_U- (a dash stands for the stroke), ~s at the end = start from a solved cube
+    const m = /^#alg=([A-Za-z0-9_-]{1,500})(~s)?$/.exec(location.hash);
+    selectSet(GUIDE);
+    if (m) playTyped(m[1].replace(/_/g, ' ').replace(/-/g, "'"), !!m[2], null);
+    history.replaceState(null, '', location.pathname);
+  }
+  function printSheet() {
+    let p = $('print');
+    if (!p) { p = document.createElement('div'); p.id = 'print'; document.body.appendChild(p); }
+    p.textContent = '';
+    const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; p.appendChild(e); return e; };
+    add('h1', 'TwistTutor · ' + tr('3x3 beginner course')).className = 'notr';
+    for (const g of BEGIN.g) {
+      add('h2', g.n);
+      for (const t of g.t || []) add('p', t);
+      for (const k of g.c) { const row = add('p', ''), b = document.createElement('span'), a = document.createElement('span'); b.textContent = tr(k.n) + ':  '; b.className = 'notr'; a.textContent = k.a[0].m; a.className = 'a notr'; row.append(b, a); }
+    }
+    document.body.classList.add('printing');
+    setTimeout(() => { window.print(); document.body.classList.remove('printing'); }, 150);
+  }
+  function buildGuidePanel(box) {
+    const wrap = document.createElement('div');
+    wrap.className = 'solver';
+    const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || wrap).appendChild(e); return e; };
+    const target = (id) => ({ DRILL, SOLVER, TIMER, FULL, TRAIN, Cross: SETS[0], Beginner: BEGIN }[id] || [...COURSES, ...SETS].find((x) => x.id === id));
+    el('h2', '', 'What to learn next');
+    const rec = T.data['3x3'], st = rec && rec.solves && rec.solves.length ? timerStats(rec) : null, avg = st ? (st.ao12 && st.ao12 !== Infinity ? st.ao12 : st.mean) : null;
+    el('p', '', avg ? 'Your 3x3 average right now: ' + fmtTime(avg) + '. The step that fits it is marked.' : 'Time a few 3x3 solves and this list marks the step that fits your average.');
+    const ROAD = [
+      [Infinity, 'Not solving yet, or over 2 minutes', 'Finish the beginner course and solve without looking at the steps. Then time yourself.', [['Beginner', '3x3 beginner course'], ['TIMER', 'Timer']]],
+      [120000, 'Under 2 minutes', 'Build the cross on the bottom and finish the top layer in four short looks instead of the beginner steps.', [['CFOP2', 'Faster with CFOP'], ['2-Look-OLL', '2-Look OLL'], ['2-Look-PLL', '2-Look PLL']]],
+      [60000, 'Under 1 minute', 'Learn F2L: corner and edge go in together. Plan the whole cross before you start.', [['F2L', 'F2L'], ['SOLVER', 'Cross trainer']]],
+      [40000, 'Under 40 seconds', 'Learn all 21 PLL cases, a few per week. Keep F2L smooth and without pauses.', [['PLL', 'PLL'], ['TRAIN', 'Trainer']]],
+      [30000, 'Under 30 seconds', 'Learn all 57 OLL cases. Work on looking ahead and on your slowest cases.', [['OLL', 'OLL'], ['TRAIN', 'Trainer']]],
+      [20000, 'Under 20 seconds', 'Extra sets save a look now and then: COLL and Winter Variation first, the big sets later.', [['COLL', 'COLL'], ['Winter-Variation', 'Winter Variation'], ['ZBLL', 'ZBLL']]],
+    ];
+    const cur = avg === null ? 0 : Math.max(0, ROAD.filter((r) => avg < r[0]).length - 1);
+    ROAD.forEach((r, i) => {
+      const d = el('div', 'word' + (i === cur ? ' here' : '')), b = el('b', '', r[1], d);
+      if (i === cur) { const you = el('small', '', '← you are here', b); you.style.fontWeight = '400'; you.style.marginLeft = '8px'; }
+      el('span', '', r[2], d);
+      const seg = el('div', 'seg', '', d);
+      seg.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:6px';
+      for (const [id, label] of r[3]) { const t = target(id); if (t) el('button', 'btn', label, seg).onclick = () => selectSet(t); }
+    });
+    el('h2', '', 'Play any algorithm');
+    el('p', '', 'Type or paste turns and watch them on the cube. Send the link to a friend: it opens the same algorithm.');
+    const inp = el('input'), lab = el('label'), chk = document.createElement('input'), msg = el('small');
+    inp.type = 'text'; inp.placeholder = "R U R' U'"; inp.className = 'notr'; inp.style.cssText = 'width:100%;padding:10px;font-size:16px;box-sizing:border-box';
+    inp.value = TYPED.a[0].m; inp.autocapitalize = 'off'; inp.autocomplete = 'off'; inp.spellcheck = false;
+    chk.type = 'checkbox'; chk.checked = !!TYPED.fwd;
+    lab.append(chk, 'Start from a solved cube (for patterns)');
+    const seg2 = el('div', 'seg');
+    seg2.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';
+    el('button', 'btn go', '▶ Play', seg2).onclick = () => playTyped(inp.value, chk.checked, msg);
+    el('button', 'btn', 'Copy link', seg2).onclick = () => {
+      if (!playTyped(inp.value, chk.checked, msg)) return;
+      const link = algLink(TYPED.a[0].m, chk.checked);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => toast('Link copied'), () => window.prompt(tr('Copy this link'), link)); else window.prompt(tr('Copy this link'), link);
+    };
+    inp.onkeydown = (e) => { e.stopPropagation(); if (e.code === 'Enter') playTyped(inp.value, chk.checked, msg); };
+    wrap.appendChild(msg);
+    el('h2', '', 'Pattern gallery');
+    el('p', '', 'Twenty pretty patterns you can make from a solved cube.');
+    el('button', 'btn', 'Open the pattern gallery').onclick = () => selectSet(SETS.find((x) => x.id === 'Patterns'));
+    el('h2', '', 'Your first competition');
+    for (const t of [
+      'Official competitions are run under the rules of the World Cube Association (WCA). Anybody can take part: there are no age groups and no minimum speed. You find all competitions on the WCA website.',
+      'Sign up on the page of the competition. The organisers confirm each sign-up by hand, so it can take a few days. Bring your own puzzles and an ID. Newcomers get a short introduction on the day.',
+      'A solve goes like this: the judge uncovers the scrambled cube and you have 15 seconds to look at it without turning. Put it down, lay both hands on the timer, lift them to start, and stop the timer with both hands when you are done.',
+      'Start later than 15 seconds: 2 seconds are added. Later than 17 seconds: the solve does not count (DNF). If the cube is one turn away from solved at the end, 2 seconds are added; more than one turn is a DNF.',
+      'In most events you do five solves. The best and the worst are left out, and the average of the other three is your result. One DNF is simply your worst solve; two make the whole average a DNF.',
+      'Some rounds have a cutoff: you must beat a given time in your first solves to do the rest. There is also a time limit per solve, 10 minutes unless the competition says otherwise.',
+      'You will probably be asked to help as a judge or runner for another group. It is easy, and it is how competitions work.',
+    ]) el('p', '', t);
+    el('button', 'btn', 'Practise with the 15 s inspection').onclick = () => { T.inspOn = true; saveTimes(); selectSet(TIMER); };
+    el('h2', '', 'Beginner sheet to print');
+    el('p', '', 'All steps of the beginner course with their algorithms on paper, to keep next to your cube.');
+    el('button', 'btn', '🖨 Print the beginner sheet').onclick = printSheet;
+    el('h2', '', 'Cube words explained');
+    el('button', 'btn', 'Open the word list').onclick = () => { showPage('me'); setTimeout(() => { const w = $('words'); if (w) w.scrollIntoView(); }, 300); };
+    box.appendChild(wrap);
+  }
+
+  // ---------- blindfolded tools inside the course ----------
+  const WG = { U: '#f4f4f4', L: '#ff8a1c', F: '#1faa4b', R: '#d92b2b', B: '#1565d8', D: '#ffd500' };
+  let memoTask = null, pairs = load('tt-pairs', {});
+  function courseTool(kind) {
+    const box = document.createElement('div');
+    box.className = 'tool';
+    const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || box).appendChild(e); return e; };
+    const B = window.BLD;
+    if (kind === 'net') { // the six sides laid flat, with the letter of every sticker
+      const cv = el('canvas'), s = 26, dpr = window.devicePixelRatio || 1, w = s * 12 + 10, h = s * 9 + 10;
+      cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px';
+      const c = cv.getContext('2d');
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const at = { U: [3, 0], L: [0, 3], F: [3, 3], R: [6, 3], B: [9, 3], D: [3, 6] }, L4 = { U: 'ABCD', L: 'EFGH', F: 'IJKL', R: 'MNOP', B: 'QRST', D: 'UVWX' };
+      const cell = [[0, 0, 0], [1, 0, 0], [2, 0, 1], [2, 1, 1], [2, 2, 2], [1, 2, 2], [0, 2, 3], [0, 1, 3]]; // around the side, clockwise: corner, edge, corner, …
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 1.5; c.strokeStyle = '#111';
+      for (const f of Object.keys(at)) for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+        const x = 5 + (at[f][0] + i) * s, y = 5 + (at[f][1] + j) * s, k = cell.find((q) => q[0] === i && q[1] === j);
+        c.fillStyle = WG[f]; c.fillRect(x, y, s, s); c.strokeRect(x, y, s, s);
+        if (k) { c.fillStyle = '#000'; c.font = ((i + j) % 2 ? '500 ' : '800 ') + (s * 0.5) + 'px system-ui, sans-serif'; c.fillText(L4[f][k[2]], x + s / 2, y + s / 2 + 1); }
+      }
+      el('small', '', 'White on top, green in front. Orange is on the left, red on the right, blue at the back, yellow at the bottom.');
+    } else if (kind === 'setupsE' || kind === 'setupsC') {
+      const set = kind === 'setupsE' ? B.SETUP_E : B.SETUP_C, tb = el('table', 'times notr'), head = tb.insertRow();
+      for (const t of ['Letter', 'Set-up turns', 'Undo']) { const th = document.createElement('th'); th.textContent = tr(t); th.style.textAlign = 'left'; head.appendChild(th); }
+      for (const l of Object.keys(set)) { const r = tb.insertRow(); r.insertCell().textContent = l; r.insertCell().textContent = set[l] || '–'; r.insertCell().textContent = B.undo(set[l]) || '–'; }
+      el('small', '', kind === 'setupsE' ? 'Lw and Dw are wide turns: the side and the middle layer next to it together. B and M are the buffer itself.' : 'A, E and R are the buffer itself.');
+    } else if (kind === 'pairs') {
+      const big = el('div', 'pair notr'), info = el('small'), inp = el('input'), seg = el('div', 'seg');
+      inp.type = 'text'; inp.maxLength = 30; inp.placeholder = tr('Your word or picture');
+      let cur = '';
+      const next = () => {
+        const a = B.LETTERS[Math.floor(Math.random() * 24)]; let b = a; while (b === a) b = B.LETTERS[Math.floor(Math.random() * 24)];
+        cur = a + b; big.textContent = cur; inp.value = '';
+        info.textContent = pairs[cur] ? 'You saved a word for this pair. Do you remember it?' : 'No word yet. What do you see?';
+        show.style.display = pairs[cur] ? '' : 'none';
+        count.textContent = Object.keys(pairs).length + ' / 552';
+      };
+      const save = el('button', 'btn go', 'Save and next', seg), show = el('button', 'btn', 'Show my word', seg), skip = el('button', 'btn', 'Next pair', seg), count = el('small', 'notr');
+      save.onclick = () => { const v = inp.value.trim(); if (v) { pairs[cur] = v; store('tt-pairs', pairs); } next(); };
+      show.onclick = () => { inp.value = pairs[cur] || ''; };
+      skip.onclick = next;
+      inp.onkeydown = (e) => { e.stopPropagation(); if (e.code === 'Enter') save.onclick(); };
+      next();
+    } else if (kind === 'memo') {
+      const scr = el('div', 'alg on notr'), cv = el('canvas'), l1 = el('label', '', 'Edge letters'), e1 = el('input'), l2 = el('label', '', 'Corner letters'), e2 = el('input'), seg = el('div', 'seg'), out = el('div');
+      for (const i of [e1, e2]) { i.type = 'text'; i.autocapitalize = 'characters'; i.autocomplete = 'off'; i.spellcheck = false; i.className = 'notr'; i.onkeydown = (e) => e.stopPropagation(); }
+      l1.after(e1); l2.after(e2);
+      const draw = () => {
+        const dpr = window.devicePixelRatio || 1, size = 220;
+        cv.width = cv.height = size * dpr; cv.style.width = size + 'px';
+        const c = cv.getContext('2d');
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        C.draw3D(c, size, size, memoTask.st, { yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch, scheme: 'white', mask: 'full', letters: cb });
+      };
+      const fresh = () => {
+        const text = cubeScramble(3, 20), st = C.solved(3);
+        C.applyMoves(st, C.parseAlg(text, 3));
+        memoTask = { text, st };
+      };
+      const paint = () => { scr.textContent = memoTask.text; draw(); out.textContent = ''; e1.value = e2.value = ''; };
+      const line = (text, ok) => { const p = el('p', '', text, out); p.style.color = ok ? 'var(--good, #1a9c5b)' : 'var(--bad, #d33)'; p.style.fontWeight = '600'; };
+      const judge = (name, T2, buf, at, val) => {
+        const letters = val.toUpperCase().replace(/[^A-X]/g, '').split(''), r = B.check(at, T2, buf, letters);
+        if (r.bad !== undefined) line(name + ': the letter ' + letters[r.bad] + ' cannot be used, it is on the buffer piece.', false);
+        else if (r.ok) line(name + ': correct ✔', true);
+        else line(name + ': not solved yet. ' + Math.round(r.left) + ' pieces are still wrong.', false);
+        return letters.length;
+      };
+      el('button', 'btn go', 'Check my letters', seg).onclick = () => {
+        out.textContent = '';
+        const n = judge('Edges', B.E, 'B', B.edges(memoTask.st), e1.value);
+        judge('Corners', B.K, 'A', B.corners(memoTask.st), e2.value);
+        if (n % 2) el('p', '', 'Your edge chain has an odd number of letters: do the extra algorithm from step 5 between the edges and the corners.', out);
+      };
+      el('button', 'btn', 'Show a correct answer', seg).onclick = () => {
+        out.textContent = '';
+        const two = (a) => a.join('').replace(/(..)/g, '$1 ').trim();
+        const ed = B.memoFor(B.edges(memoTask.st), B.E, 'B'), co = B.memoFor(B.corners(memoTask.st), B.K, 'A');
+        for (const [name, v] of [['Edges', ed], ['Corners', co]]) { const p = el('p', 'notr', '', out), b = document.createElement('b'); b.textContent = tr(name) + ':  '; p.append(b, two(v) || '–'); }
+        if (ed.length % 2) el('p', '', 'Your edge chain has an odd number of letters: do the extra algorithm from step 5 between the edges and the corners.', out);
+      };
+      el('button', 'btn', 'New scramble', seg).onclick = () => { fresh(); paint(); };
+      if (!memoTask) fresh();
+      paint();
+      el('small', '', 'Scramble with white on top and green in front. The picture shows the top, the front and the right side.');
+    }
+    return box;
   }
 
   // ---------- move practice ----------
@@ -1149,6 +1426,7 @@
     clear.className = 'btn'; clear.textContent = 'Clear';
     clear.onclick = () => { X.st = blankCube(); markManual(); X.msg = ''; showFull(); };
     row.append(go, clear);
+    if (X.size === 3 && navigator.mediaDevices) { const cam = document.createElement('button'); cam.className = 'btn'; cam.textContent = '📷 Scan with the camera'; cam.onclick = scanCube; row.appendChild(cam); }
     if (X.msg) el('p', 'warn', X.msg);
     if (X.size === 4) {
       el('p', '', 'Hold your 4x4 any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.');
@@ -1628,6 +1906,20 @@
     ['ao5', 'Average of 5: your last five times, with the best and the worst left out.'],
     ['ao12', 'Average of 12: your last twelve times, with the best and the worst left out.'],
     ['DNF', 'Did not finish. The solve does not count.'],
+    ['+2', 'Two seconds added to a time as a penalty, for example when the cube is one turn away from solved at the end.'],
+    ['AUF', 'Adjust the upper face: the last turn of the top layer that lines everything up.'],
+    ['Lookahead', 'Looking for the next pieces while your hands still finish the current step, so that you never have to stop.'],
+    ['Colour neutral', 'Being able to start the solve on any colour, not only on white.'],
+    ['Finger tricks', 'Turning a side with one finger push instead of the whole hand. It makes turning faster and smoother.'],
+    ['Roux', 'A speed method: two blocks on the sides, then the top corners, then the last six edges.'],
+    ['CMLL', 'The Roux step that solves the four top corners with one algorithm. There are 42 cases.'],
+    ['One-handed', 'Solving with one hand only. Its own event at competitions, with algorithms picked for one hand.'],
+    ['Blindfolded', 'Memorise the cube, then solve it without looking. The time for memorising counts.'],
+    ['Buffer', 'In blindfolded solving: the place every swap goes through.'],
+    ['Letter pair', 'In blindfolded solving: two letters turned into one picture, to remember them more easily.'],
+    ['Mean of 3', 'The plain average of three solves, used for some events at competitions.'],
+    ['Cutoff', 'A time you must beat in your first solves of a round to be allowed to do the rest.'],
+    ['Pattern', 'A pretty picture made from a solved cube with a short series of turns.'],
   ];
   const WORD_OF = { 'Cross': 'Cross', 'F2L': 'F2L', '2-Look-OLL': '2-Look OLL', 'OLL': 'OLL', '2-Look-PLL': '2-Look PLL', 'PLL': 'PLL', 'Winter-Variation': 'Winter Variation', 'COLL': 'COLL', 'OLLCP': 'OLLCP', 'ZBLL': 'ZBLL' };
   function showWord(word) {
@@ -1761,6 +2053,7 @@
   // ---------- video tutorials (played from YouTube, need internet) ----------
   const ytSearch = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
   function closeVideo() {
+    stopScan();
     const m = $('video');
     if (m) m.remove();
     document.body.classList.remove('video');
@@ -2277,7 +2570,7 @@
   const span = (ms) => (ms < 36e5 ? Math.max(1, Math.round(ms / 6e4)) + ' min' : ms < 864e5 ? Math.round(ms / 36e5) + ' h'
     : Math.round(ms / 864e5) + (Math.round(ms / 864e5) === 1 ? ' day' : ' days'));
   function setupText(moves) { // the turns that take a solved puzzle to the start position of these moves
-    if (moves.end) return ''; // ends lying on another side: no simple way back
+    if (moves.end || moves.fwd) return ''; // ends lying on another side: no simple way back
     const puz = moves.puz || '';
     return moves.slice().reverse().map((mv) => {
       const t = mv.text;
@@ -2470,7 +2763,7 @@
     for (const fam of FAMS) { // one block per puzzle, so the list stays easy to scan
       const og = document.createElement('optgroup');
       og.label = fam;
-      for (const set of SETS.slice(1)) if (famOf(set) === fam) opt(og, set.id, tr(set.n) + ' (' + set.g.reduce((n, g) => n + g.c.length, 0) + ')');
+      for (const set of SETS.slice(1)) if (famOf(set) === fam && !set.fwd) opt(og, set.id, tr(set.n) + ' (' + set.g.reduce((n, g) => n + g.c.length, 0) + ')');
       if (og.children.length) sel.appendChild(og);
     }
     sel.value = Q.src;
@@ -2539,7 +2832,8 @@
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (puzOf(kase)) { Z.render(c, size, size, modelFor(parseFor(kase, kase.a[0].m)), { zoom: 0.95 }); return; }
-    const state = C.startState(C.parseAlg(kase.a[0].m, sizeOf(kase)), sizeOf(kase));
+    const state = kase.fwd ? C.solved(3) : C.startState(C.parseAlg(kase.a[0].m, sizeOf(kase)), sizeOf(kase));
+    if (kase.fwd) C.applyMoves(state, C.parseAlg(kase.a[0].m, 3));
     const opts = { yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: mask(kase), zoom: 1.05 };
     if ((ISO_THUMB[ORIGIN.get(kase).set.id] && !kase.top) || sizeOf(kase) !== 3) C.draw3D(c, size, size, state, opts); else C.drawTop(c, size, size, state, opts);
   }
@@ -2557,6 +2851,7 @@
     if (S.set === TIMER) { buildTimerPanel(box); return; }
     if (S.set === TRAIN) { buildTrainPanel(box); return; }
     if (S.set === FULL) { buildFullPanel(box); return; }
+    if (S.set === GUIDE) { buildGuidePanel(box); return; }
     if (SETS.includes(S.set) && !q) { // how much of this set is learned
       const all = [].concat(...S.set.g.map((g) => g.c)), n = (v) => all.filter((k) => stat[favKey(k)] === v).length;
       const wrap = document.createElement('div'), bar = document.createElement('div'), txt = document.createElement('small');
@@ -2623,6 +2918,7 @@
         observer.observe(cv);
       }
       box.append(h, text, grid);
+      if (course && g.tool) box.appendChild(courseTool(g.tool));
       if (!course) continue;
       const foot = document.createElement('div');
       foot.className = 'lesson foot';
@@ -2685,8 +2981,8 @@
     $('train').textContent = '';
     stopTimer();
     document.body.classList.toggle('timer', T.on);
-    $('fav').style.visibility = P.on || D.on || T.on || X.on ? 'hidden' : '';
-    $('search').style.display = P.on || D.on || T.on || Q.on || X.on || COURSES.includes(set) ? 'none' : '';
+    $('fav').style.visibility = P.on || D.on || T.on || X.on || set === GUIDE ? 'hidden' : '';
+    $('search').style.display = P.on || D.on || T.on || Q.on || X.on || set === GUIDE || COURSES.includes(set) ? 'none' : '';
     $('vids').style.display = T.on ? 'none' : '';
     $('stat').style.display = P.on || D.on || T.on || X.on ? 'none' : '';
     if (X.on) { startFull(); return; }
@@ -2717,7 +3013,7 @@
   };
   const SECTIONS = [
     { id: 'home', label: 'Home' },
-    { id: 'learn', label: 'Learn', tabs: [...COURSES, DRILL] },
+    { id: 'learn', label: 'Learn', tabs: [...COURSES, DRILL, GUIDE] },
     { id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, SETS[0]] },
     { id: 'practice', label: 'Practice', tabs: ['ALGS', TRAIN, TIMER, FAV] },
     { id: 'me', label: 'Me' },
@@ -2866,9 +3162,9 @@
     history.replaceState(null, '', location.pathname);
     startDuel(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
   };
-  if (/^#duel=/.test(location.hash)) openDuel(); else showPage('home');
+  if (/^#duel=/.test(location.hash)) openDuel(); else if (/^#alg=/.test(location.hash)) openAlg(); else showPage('home');
   window.addEventListener('hashchange', openDuel);
 
   useFreeze(); if (bonus.lv === undefined) { bonus.lv = levelOf(xpNow()); store('tt-xp', bonus); } paintStreak();
-  window.__tt = { S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
+  window.__tt = { scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
 })();

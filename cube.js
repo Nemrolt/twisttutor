@@ -120,6 +120,10 @@
       const zeros = (c.home[0] === 0) + (c.home[1] === 0) + (c.home[2] === 0);
       return zeros === 2 || (zeros === 1 && c.home[1] === -1);
     }
+    if (mask === 'cmll') { // Roux: the two side blocks and all corners; the middle strip and the top edges are grey
+      const zeros = (c.home[0] === 0) + (c.home[1] === 0) + (c.home[2] === 0);
+      return zeros === 0 || (c.home[0] !== 0 && !(zeros === 1 && c.home[1] === c.e));
+    }
     if (mask === 'layer1') return c.home[1] === -c.e || inner(c) === 2; // centres + the whole bottom layer
     if (mask === 'centres') return inner(c) === 2;
     if (mask === 'reduced') return inner(c) >= 1; // centres and edges, corners grey
