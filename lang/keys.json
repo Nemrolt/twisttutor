@@ -1241,5 +1241,8 @@
  "Dots",
  "All edges are right. Only the centres of the middle strip are swapped.",
  "The last step of Roux: the last six edges. First turn all six edges the right way (4a), then put the left and the right edge in place (4b), then finish the four edges of the middle strip (4c). An edge is flipped when its yellow or white sticker does not point up or down. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back.",
- "An advanced Roux set. One algorithm turns the last six edges the right way and at the same time brings the left and the right edge to the bottom, ready to be put in with M2. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back."
+ "An advanced Roux set. One algorithm turns the last six edges the right way and at the same time brings the left and the right edge to the bottom, ready to be put in with M2. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back.",
+ "Steps 4 to 6 are the easy way for the start. Fast Roux solvers do the last six edges in another order: first turn all six edges the right way, then place the left and the right edge, then finish the middle strip. When the easy way feels safe, learn that order with the set LSE. After that comes EOLR, which joins its first two parts.",
+ "The last six edges, the fast way",
+ "EOLR for advanced solvers"
 ]
