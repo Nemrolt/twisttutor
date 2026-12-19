@@ -403,6 +403,27 @@
       else if (name === 'Clock') drawClock(ctx, size, scramble, flip);
     },
     scramble: (name, rnd) => (name === 'Clock' ? clockScramble(rnd) : ''),
+    // Free play: the sticker at index i was dragged by (dx, dy) on the screen. Of the moves in `moves` (already read), the one that
+    // carries that sticker most nearly along the drag. Returns null when none goes that way. The view is the one render() draws.
+    dragMove(model, i, dx, dy, w, h, o, moves) {
+      const s = model.st[i];
+      if (!s) return null;
+      o = o || {};
+      const size = Math.min(w, h) * (o.zoom || 1), yaw = o.yaw === undefined ? -0.45 : o.yaw, pitch = o.pitch === undefined ? 0.45 : o.pitch;
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), dist = 14, k0 = size * 0.46 / model.r * dist;
+      const flat = (p) => { const x = p[0] * cy + p[2] * sy, z0 = -p[0] * sy + p[2] * cy, y = p[1] * cp - z0 * sp, z = p[1] * sp + z0 * cp, k = k0 / (dist - z); return [x * k, -y * k]; };
+      const c = mid(s.p), at = flat(c), len = Math.hypot(dx, dy);
+      if (!len) return null;
+      let best = null;
+      for (const mv of moves) {
+        if (!mv.sel(dot(c, mv.axis))) continue;
+        const to = flat(rot(c, mv.axis, mv.ang * 0.08)), ex = to[0] - at[0], ey = to[1] - at[1], el = Math.hypot(ex, ey);
+        if (el < 0.02 * size * 0.08) continue; // the sticker hardly moves on the screen with this turn (it sits on the turning axis)
+        const cos = (ex * dx + ey * dy) / (el * len), count = model.st.filter((x) => mv.sel(dot(mid(x.p), mv.axis))).length;
+        if (!best || cos > best.cos + 0.03 || (Math.abs(cos - best.cos) <= 0.03 && count < best.count)) best = { mv, cos, count }; // nearly the same: the smaller part (a tip rather than two layers)
+      }
+      return best && best.cos > 0.55 ? best.mv : null;
+    },
     _test: { MODEL, clockRun, mid, dot },
   };
 })();

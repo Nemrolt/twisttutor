@@ -84,7 +84,8 @@
   let hits = null; // clickable stickers of the last picking frame
   // Timer: stopwatch with the last 10 times and the all-time best per puzzle.
   const TIMER = { id: 'TIMER', n: 'Timer', g: [] };
-  const PUZZLES = ['3x3', '2x2', '4x4', 'Pyraminx', 'Skewb', 'Megaminx', 'Clock'];
+  const PUZZLES = ['3x3', '2x2', '4x4', 'Pyraminx', 'Skewb', 'Megaminx', 'Clock', '3x3 last layer', '2x2–4x4 relay'];
+  const RELAY = '2x2–4x4 relay', LLONLY = '3x3 last layer'; // extra scramble types: their times are kept apart from the whole-puzzle times
   const T = { on: false, steps: +(localStorage.getItem('tt-steps') || 1) || 1, splits: [], state: 'idle', start: 0, tick: 0, holdTimer: 0, block: 0, puzzle: '3x3', data: {}, scramble: '',
     inspOn: false, inInsp: false, armInsp: false, inspStart: 0, pen: 0, shown: false, pb: false, flip: false };
   try {
@@ -93,10 +94,19 @@
     if (!PUZZLES.includes(T.puzzle)) T.puzzle = '3x3'; // a puzzle that is no longer offered (its saved times stay in the backup)
     T.inspOn = !!localStorage.getItem('tt-insp');
   } catch (e) { /* ignore */ }
+  // Timer options: hide the running time, type times by hand, scramble length and target time per puzzle
+  T.opt = { hide: false, type: false, len: {}, target: {} };
+  try { Object.assign(T.opt, JSON.parse(localStorage.getItem('tt-topt')) || {}); } catch (e) { /* ignore */ }
   // Move practice: show one move, wait, animate it, repeat.
   const DRILL = { id: 'DRILL', n: 'Move practice', g: [] };
   const D = { on: false, running: true, timer: 0, wait: 2, count: 0, text: '', puz: '3x3',
     groups: { basic: true, wide: true, slice: true, rot: true } };
+  // Free play: a puzzle the visitor turns by dragging or with buttons; scramble, undo, a move counter and a clock.
+  const PLAY = { id: 'PLAY', n: 'Free play', g: [] };
+  // Solve analysis: a typed 3x3 solve, replayed and split into the CFOP steps.
+  const ANALYZE = { id: 'ANALYZE', n: 'Solve analysis', g: [] };
+  const A = { on: false, scr: '', sol: '', time: '', at: null, r: null };
+  const F = { on: false, puz: '3x3', hist: [], queue: [], t0: 0, scr: false, done: null, tick: 0, hits: null, wide: false, more: false, clock: true, busy: false };
   // Learning status per case ('learning' | 'learned') and the trainer's schedule (level + next review time).
   let stat = {}, srs = {};
   try { stat = JSON.parse(localStorage.getItem('tt-status')) || {}; srs = JSON.parse(localStorage.getItem('tt-srs')) || {}; } catch (e) { /* ignore */ }
@@ -241,7 +251,7 @@
     yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch,
     full: false, scheme: 'yellow', page: null,
   };
-  const mask = (k) => (S.full || (!k && D.on) ? 'full' : !k && P.on ? 'cross' : !(k || S.kase) ? 'full' : (k || S.kase).mask || MASK[ORIGIN.get(k || S.kase).set.id] || 'full');
+  const mask = (k) => (S.full || F.on || A.on || (!k && D.on) ? 'full' : !k && P.on ? 'cross' : !(k || S.kase) ? 'full' : (k || S.kase).mask || MASK[ORIGIN.get(k || S.kase).set.id] || 'full');
 
   // ---------- main canvas ----------
   const canvas = $('cube'), ctx = canvas.getContext('2d');
@@ -280,7 +290,8 @@
         updateMoves();
         if (a.onDone) a.onDone();
         if (S.playing) {
-          if (S.idx < S.moves.length) startMove(1); else setPlaying(false);
+          if (S.stopAt && S.idx >= S.stopAt) { S.stopAt = 0; setPlaying(false); } // the analysis plays one step and stops
+          else if (S.idx < S.moves.length) startMove(1); else setPlaying(false);
         }
       } else {
         anim = S.model ? { mv: a.mv, f: ease(t) } : { axis: a.mv.axis, layers: a.mv.layers, angle: a.mv.q * Math.PI / 2 * ease(t) };
@@ -291,14 +302,15 @@
       dirty = false;
       ctx.clearRect(0, 0, cw, ch);
       const picking = P.on && P.solution === null, painting = X.on && !X.result;
-      hits = picking || painting ? [] : null;
-      if (S.model && !picking && !painting) Z.render(ctx, cw, ch, S.model, { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, anim, zoom: 0.92, letters: cb && PZ_LETTERS });
+      hits = picking || painting || F.on ? [] : null;
+      if (S.model && !picking && !painting) Z.render(ctx, cw, ch, S.model, { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, anim, zoom: 0.92, letters: cb && PZ_LETTERS, hits: F.on ? hits : null });
       else if (painting && X.puz) Z.render(ctx, cw, ch, paintedModel(X.puz, X.pst), { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, zoom: 0.92, hits, letters: cb && PZ_LETTERS });
       else if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb });
       else
       C.draw3D(ctx, cw, ch, picking ? C.crossPickState(P.placements) : S.cubies,
         { yaw: S.yaw, pitch: S.pitch, scheme: Q.on && Q.neutral && Q.kase && C.SCHEMES.any ? 'any' : S.scheme, mask: mask(), anim, hits, letters: cb });
     }
+    if (F.on && hits && hits.length) F.hits = hits; // free play: the stickers of the last still picture, for dragging a layer
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -342,7 +354,7 @@
     document.body.classList.toggle('puz', !!S.moves.puz); // the colour options only make sense on a cube
     if (S.moves.puz) { S.model = modelFor(S.moves); Z.applyMoves(S.model, S.moves.slice(0, n)); }
     else {
-      S.cubies = S.moves.fwd ? C.solved(3) : C.startState(S.moves, X.on ? X.size : sizeOf(S.kase)); // patterns start solved
+      S.cubies = S.moves.from ? C.clone(S.moves.from) : S.moves.fwd ? C.solved(3) : C.startState(S.moves, X.on ? X.size : sizeOf(S.kase)); // patterns start solved
       C.applyMoves(S.cubies, S.moves.slice(0, n));
     }
     S.idx = n;
@@ -355,6 +367,7 @@
     const current = S.anim ? (S.anim.step > 0 ? S.idx : S.idx - 1) : -1;
     for (let i = 0; i < kids.length; i++)
       kids[i].className = 'mv' + (i === current ? ' now' : i < S.idx ? ' done' : '');
+    if (A.on) { const chip = kids[Math.min(kids.length - 1, Math.max(0, S.idx))]; if (chip) $('moves').scrollLeft = chip.offsetLeft - $('moves').offsetLeft - $('moves').clientWidth / 2; }
     if (X.on && X.result) {
       [...$('algs').children].forEach((row, i) => {
         const on = S.idx >= X.from[i] && (i + 1 === X.from.length || S.idx < X.from[i + 1]);
@@ -437,6 +450,7 @@
       localStorage.setItem('tt-puzzle', T.puzzle);
       localStorage.setItem('tt-insp', T.inspOn ? '1' : '');
       localStorage.setItem('tt-steps', String(T.steps || 1));
+      localStorage.setItem('tt-topt', JSON.stringify(T.opt));
     } catch (e) { /* ignore */ }
   };
 
@@ -469,23 +483,43 @@
   function newScramble() {
     T.daily = '';
     T.duel = null;
-    const p = T.puzzle, n = { '2x2': [2, 9], '3x3': [3, 20], '4x4': [4, 40] }[p];
+    const p = T.puzzle, len = T.opt.len[p], n = { '2x2': [2, len || 9], '3x3': [3, len || 20], '4x4': [4, len || 40] }[p];
     if (n) T.scramble = cubeScramble(n[0], n[1]);
-    else if (p === 'Skewb') T.scramble = simpleScramble('RLUB', 9).join(' ');
+    else if (p === RELAY) T.scramble = '2x2: ' + cubeScramble(2, 9) + '\n3x3: ' + cubeScramble(3, 20) + '\n4x4: ' + cubeScramble(4, 40);
+    else if (p === LLONLY) T.scramble = llScramble();
+    else if (p === 'Skewb') T.scramble = simpleScramble('RLUB', len || 9).join(' ');
     else if (p === 'Pyraminx') {
       const tips = 'ulrb'.split('').map((t) => pick([null, t, t + "'"])).filter(Boolean);
-      T.scramble = simpleScramble('ULRB', 9).concat(tips).join(' ');
+      T.scramble = simpleScramble('ULRB', len || 9).concat(tips).join(' ');
     } else if (p === 'Megaminx') {
-      T.scramble = Array.from({ length: 7 }, () =>
+      T.scramble = Array.from({ length: len || 7 }, () =>
         Array.from({ length: 10 }, (_, i) => (i % 2 ? 'D' : 'R') + pick(['++', '--'])).join(' ') + ' U' + pick(['', "'"])).join('\n');
     } else T.scramble = window.Puzzles ? window.Puzzles.scramble(p, rnd) : '';
     showScramble();
   }
+  // Last layer only: the turns that lead to a random OLL case followed by a random PLL case (from the site's own sets), the first two layers solved
+  function llScramble() {
+    const algs = (id) => { const set = SETS.find((x) => x.id === id); return set ? set.g.flatMap((g) => g.c.map((k) => k.a[0].m)).filter((m) => !/[xyz]/.test(m)) : []; };
+    const auf = () => pick(['', 'U', 'U2', "U'"]), text = [auf(), pick(algs('OLL')), auf(), pick(algs('PLL')), auf()].join(' ');
+    let out;
+    try { out = setupText(C.parseAlg(text)).split(/\s+/).filter(Boolean); } catch (e) { return cubeScramble(3, 20); }
+    const q = (t) => (t.endsWith("'") ? 3 : t.endsWith('2') ? 2 : 1), merged = [];
+    for (const t of out) { // U U2 -> U'
+      const last = merged[merged.length - 1];
+      if (last && last[0] === t[0] && /^[UDRLFB]['2]?$/.test(t) && /^[UDRLFB]['2]?$/.test(last)) {
+        const n = (q(last) + q(t)) % 4;
+        merged.pop();
+        if (n) merged.push(t[0] + ['', '', '2', "'"][n]);
+      } else merged.push(t);
+    }
+    return merged.join(' ');
+  }
+  const scrLens = (p) => ({ '2x2': [5, 7, 9, 11, 15], '3x3': [10, 15, 20, 25, 30], '4x4': [20, 30, 40, 50, 60], Pyraminx: [6, 9, 11, 15], Skewb: [7, 9, 11, 15], Megaminx: [3, 5, 7] }[p]);
   function showScramble() {
     const text = $('scrtext'), cv = $('scrprev');
     text.textContent = T.scramble || 'Scramble this puzzle by hand.';
     text.className = T.scramble.length > 150 ? 'long' : '';
-    const n = T.scramble ? parseInt(T.puzzle, 10) || 0 : 0; // every cube (2x2, 3x3, 4x4) gets a picture of the scrambled state
+    const n = T.scramble && T.puzzle !== RELAY ? parseInt(T.puzzle, 10) || 0 : 0; // every cube (2x2, 3x3, 4x4) gets a picture of the scrambled state
     const other = !n && T.scramble && window.Puzzles && window.Puzzles.has(T.puzzle);
     cv.style.display = n || other ? '' : 'none';
     if (!n && !other) return;
@@ -510,7 +544,7 @@
   }
   function timerTick() {
     const now = performance.now();
-    if (T.state === 'run') $('clocktime').textContent = fmtTime(now - T.start);
+    if (T.state === 'run') $('clocktime').textContent = T.opt.hide ? tr('Solving…') : fmtTime(now - T.start);
     else if (T.inInsp) {
       const e = (now - T.inspStart) / 1000;
       $('clocktime').textContent = e < 15 ? String(Math.ceil(15 - e)) : e < 17 ? '+2' : 'DNF';
@@ -532,8 +566,26 @@
     }
     $('clocktime').textContent = last && T.shown ? solveText(last) : '0.00';
     $('clocksub').textContent = (T.pb ? '★ New best!   ' : '') + 'best ' + fmtTime(st.best) + '  ·  ao5 ' + fmtTime(st.ao5) + '  ·  ao12 ' + fmtTime(st.ao12);
-    $('clockhint').textContent = T.inspOn ? (TOUCH ? 'Tap to start the 15 s inspection' : 'Press Space to start the 15 s inspection')
+    $('clockhint').textContent = T.opt.type ? 'Type the time, for example 12.34 or 1:05.20. Add +2 or write DNF if needed.'
+      : T.inspOn ? (TOUCH ? 'Tap to start the 15 s inspection' : 'Press Space to start the 15 s inspection')
       : (TOUCH ? 'Hold here, release to start' : 'Hold Space (or hold the mouse here), release to start');
+    if (T.opt.type) { // times typed by hand (from a real timer or a competition)
+      const row = document.createElement('div'), inp = document.createElement('input'), ok = document.createElement('button');
+      row.className = 'typed';
+      inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = '12.34'; inp.className = 'notr'; inp.autocomplete = 'off';
+      ok.className = 'btn go'; ok.textContent = 'Save';
+      const save = () => {
+        const v = parseTyped(inp.value);
+        if (!v) { inp.value = ''; inp.placeholder = tr('Write it like 12.34'); inp.focus(); return; }
+        T.splits = [];
+        addSolve(v.ms, v.p);
+      };
+      ok.onclick = save;
+      inp.onkeydown = (e) => { e.stopPropagation(); if (e.code === 'Enter' || e.code === 'NumpadEnter') save(); };
+      row.append(inp, ok);
+      btns.appendChild(row);
+      if (!TOUCH) setTimeout(() => { if (inp.isConnected) inp.focus(); });
+    }
     if (last && T.shown) {
       const add = (label, on, fn) => {
         const b = document.createElement('button');
@@ -547,8 +599,22 @@
       add('Delete', false, () => { if (!window.confirm(tr('Delete this time?'))) return false; r.solves.shift(); T.shown = false; });
     }
   }
+  // A typed time: 12.34, 1:05.20, 1234 (= 12.34), with +2 at the end or DNF. Returns { ms, p } or null.
+  function parseTyped(text) {
+    let t = String(text || '').trim().toLowerCase().replace(',', '.'), p = 0;
+    if (/dnf/.test(t)) { p = 'dnf'; t = t.replace(/dnf|[()]/g, '').trim(); }
+    if (/\+2?$/.test(t)) { p = p || 2; t = t.replace(/\+2?$/, '').trim(); }
+    let ms = null;
+    const m = /^(?:(\d{1,2}):)?(\d{1,4})(?:\.(\d{1,3}))?$/.exec(t);
+    if (m) {
+      if (!m[1] && !m[3] && m[2].length >= 3) ms = parseInt(m[2], 10) * 10; // digits only: the last two are hundredths
+      else ms = Math.round(((+m[1] || 0) * 60 + parseFloat(m[2] + '.' + (m[3] || '0'))) * 1000);
+    } else if (p === 'dnf' && !t) ms = 0;
+    if (ms === null || ms > 36e5 || (ms <= 0 && p !== 'dnf')) return null;
+    return { ms, p };
+  }
   function timerPress() {
-    if (performance.now() < T.block) return;
+    if (performance.now() < T.block || T.opt.type) return; // times typed by hand: the clock does not run
     if (T.state === 'run') { // with step times switched on, every tap but the last marks the end of a step
       if (T.steps > 1 && T.splits.length < T.steps - 1) { T.splits.push(Math.round(performance.now() - T.start)); T.block = performance.now() + 250; return paintTimer(); }
       return timerFinish();
@@ -583,13 +649,18 @@
     paintTimer();
   }
   function timerFinish() {
-    const ms = Math.round(performance.now() - T.start), r = record(), before = timerStats(r).best;
+    const ms = Math.round(performance.now() - T.start);
     stopTimer();
     T.block = performance.now() + 400; // ignore the bounce of the tap that stopped the clock
-    const solve = { ms, p: T.pen || 0, d: Date.now() };
+    addSolve(ms, T.pen || 0);
+  }
+  function addSolve(ms, pen) { // a finished solve: timed, or typed by hand
+    const r = record(), before = timerStats(r).best;
+    const solve = { ms, p: pen, d: Date.now() };
+    if (T.scramble) solve.sc = T.scramble; // shown in the solve's own view, used by the analysis
     if (T.steps > 1 && T.splits && T.splits.length === T.steps - 1) solve.s = T.splits.slice();
     r.solves.unshift(solve);
-    r.solves.length = Math.min(r.solves.length, 5000);
+    r.solves.length = Math.min(r.solves.length, 20000);
     T.shown = true;
     T.pb = eff(solve) !== Infinity && before !== null && eff(solve) < before;
     if (T.daily === dayKey() && eff(solve) !== Infinity && !(daily[T.daily] < eff(solve))) { daily[T.daily] = eff(solve); store('tt-daily', { [T.daily]: daily[T.daily] }); }
@@ -617,7 +688,7 @@
   function startTimerTab() {
     setPlaying(false);
     S.anim = null;
-    T.shown = false; T.pb = false;
+    T.shown = false; T.pb = false; T.listN = 10;
     $('title').textContent = 'Timer';
     $('group').textContent = T.puzzle;
     newScramble();
@@ -629,15 +700,18 @@
   // Solves (newest first) for the range chosen above the chart, returned oldest first.
   function rangeSolves(r) {
     const all = r.solves.slice().reverse(), k = T.range || '50';
-    if (k === 'session') return all.filter((s) => s.d >= (r.from || 0));
+    if (k === 'session') return all.filter((s) => inSession(s, r));
     return k === 'all' ? all : all.slice(-(+k || 50));
   }
+  // Imported times keep their own dates but belong to the session the import started (s.im = the moment of the import).
+  const inSession = (s, r) => (s.im ? s.im >= (r.from || 0) : s.d >= (r.from || 0));
   // Past sessions: the boundaries in r.ss are the moments "Start a new session" was pressed.
   function sessionsOf(r) {
     const bounds = (r.ss || []).slice().sort((a, b) => a - b), groups = [[]];
     r.solves.slice().reverse().forEach((s) => {
       let k = 0;
-      while (k < bounds.length && s.d >= bounds[k]) k++;
+      const when = s.im || s.d;
+      while (k < bounds.length && when >= bounds[k]) k++;
       while (groups.length <= k) groups.push([]);
       groups[k].push(s);
     });
@@ -656,8 +730,9 @@
     const n = list.length, single = list.map((s) => eff(s));
     const ao = (k) => list.map((_, i) => (i + 1 >= k ? avgOf(list.slice(i + 1 - k, i + 1)) : Infinity));
     const a5 = ao(5), a12 = ao(12), fin = (arr) => arr.filter((t) => t !== Infinity);
-    const vals = fin(single).concat(fin(a5), fin(a12));
+    const vals = fin(single).concat(fin(a5), fin(a12)), goal = T.opt.target[T.puzzle] || 0;
     if (!vals.length) return;
+    if (goal) vals.push(goal); // the target line always shows
     let lo = Math.min(...vals), hi = Math.max(...vals);
     const pad = (hi - lo) * 0.06 || 500;
     lo -= pad; hi += pad;
@@ -680,6 +755,10 @@
       c.stroke();
       if (dots) { c.setLineDash([]); arr.forEach((t, i) => { if (t !== Infinity) { c.beginPath(); c.arc(x(i), y(t), n > 60 ? 1.5 : 2.2, 0, 7); c.fill(); } }); }
     };
+    if (goal) { // target time: a thin red dashed line across the chart
+      c.strokeStyle = cssVar('--bad', '#ff6b6b'); c.lineWidth = 1.2; c.setLineDash([3, 3]);
+      c.beginPath(); c.moveTo(L, y(goal)); c.lineTo(w - R, y(goal)); c.stroke(); c.setLineDash([]);
+    }
     line(single, cDim, 1.25, [], true);
     line(a12, cB, 2.6, [2, 4], false);
     line(a5, cA, 2.2, [8, 4], false);
@@ -746,6 +825,147 @@
     c.beginPath(); c.moveTo(L, bot + .5); c.lineTo(w - R, bot + .5); c.stroke();
     return step / 1000;
   }
+  // ----- timer extras: more statistics, one solve in full, importing times -----
+  // Average of a list of times: the best and worst 5 % are left out (one each up to 12 times); more DNFs than that make it a DNF.
+  function trimAvg(v) {
+    const n = v.length, cut = n <= 12 ? 1 : Math.ceil(n * 0.05), sorted = v.slice().sort((a, b) => a - b);
+    if (n < 3) return null;
+    if (sorted.filter((t) => t === Infinity).length > cut) return Infinity;
+    const mid = sorted.slice(cut, n - cut);
+    return mid.reduce((a, b) => a + b, 0) / mid.length;
+  }
+  const meanOf3 = (v) => (v.includes(Infinity) ? Infinity : v.reduce((a, b) => a + b, 0) / v.length);
+  let statCache = { key: '', rows: null };
+  function moreStats(list) { // list: solves, oldest first. Rows: [label, current, best]
+    const v = list.map(eff), key = v.join(',');
+    if (statCache.key === key) return statCache.rows;
+    const rows = [], n = v.length, fin = v.filter((t) => t !== Infinity);
+    const run = (k, fn) => {
+      if (n < k) return [null, null];
+      let best = null;
+      if (k <= 100 || n <= 3000) for (let i = 0; i + k <= n; i++) { const a = fn(v.slice(i, i + k)); if (a !== Infinity && (best === null || a < best)) best = a; }
+      else for (let i = 0; i + k <= n; i += 10) { const a = fn(v.slice(i, i + k)); if (a !== Infinity && (best === null || a < best)) best = a; } // very long lists: every tenth window, so the page stays quick
+      return [fn(v.slice(n - k)), best];
+    };
+    rows.push(['Single', n ? v[n - 1] : null, fin.length ? Math.min(...fin) : null]);
+    rows.push(['Mean of 3', ...run(3, meanOf3)]);
+    for (const k of [5, 12, 50, 100, 1000]) rows.push(['Ao' + k, ...run(k, trimAvg)]);
+    const mean = fin.length ? fin.reduce((a, b) => a + b, 0) / fin.length : null;
+    const sd = fin.length > 1 ? Math.sqrt(fin.reduce((a, t) => a + (t - mean) * (t - mean), 0) / (fin.length - 1)) : null;
+    statCache = { key, rows: { rows, mean, sd, count: n, dnf: n - fin.length } };
+    return statCache.rows;
+  }
+  function pbSet(r) { // the solves that were a new best single when they were done
+    const out = new Set();
+    let best = r.old !== null && r.old !== undefined ? r.old : Infinity;
+    r.solves.slice().reverse().forEach((s) => { const t = eff(s); if (t < best) { best = t; out.add(s); } });
+    return out;
+  }
+  const copyText = (text, done) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(done), () => window.prompt(tr('Copy this text'), text));
+    else window.prompt(tr('Copy this text'), text);
+  };
+  function solveView(r, s) { // one solve in full: time, date, scramble, step times, comment
+    const i = r.solves.indexOf(s);
+    if (i < 0) return;
+    const box = videoModal(tr('Solve') + ' #' + (r.solves.length - i)), body = document.createElement('div');
+    body.className = 'vlist solveview';
+    const el = (tag, cls, text, to) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; (to || body).appendChild(x); return x; };
+    const big = el('div', 'svtime notr', solveText(s));
+    const after = () => { T.pb = false; saveTimes(); paintTimer(); buildList(); big.textContent = solveText(s); };
+    if (s.d) { const d = new Date(s.d); el('small', 'notr', d.toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'medium', timeStyle: 'short' })); }
+    if (s.s) el('p', 'notr', s.s.map((v, j) => fmtTime(v - (j ? s.s[j - 1] : 0))).concat(fmtTime(s.ms - s.s[s.s.length - 1])).join(' · '));
+    const pen = el('div', 'seg');
+    for (const [label, val] of [['OK', 0], ['+2', 2], ['DNF', 'dnf']]) {
+      const b = el('button', 'btn' + (s.p === val ? ' on' : ''), label, pen);
+      b.onclick = () => { s.p = val; [...pen.children].forEach((x) => x.classList.toggle('on', x === b)); after(); };
+    }
+    el('h3', '', 'Scramble');
+    el('div', 'svscr notr', s.sc || '—');
+    el('h3', '', 'Comment');
+    const note = el('textarea', 'svnote');
+    note.rows = 2; note.value = s.c || ''; note.placeholder = tr('For example: easy cross, lost a pair');
+    note.oninput = () => { if (note.value.trim()) s.c = note.value.slice(0, 300); else delete s.c; saveTimes(); };
+    note.onkeydown = (e) => e.stopPropagation();
+    note.onchange = () => buildList(); // the ✎ mark in the list
+    const act = el('div', 'seg');
+    act.style.marginTop = '10px';
+    el('button', 'btn', 'Copy', act).onclick = () => copyText(solveText(s) + (s.sc ? '   ' + s.sc.replace(/\n/g, ' ') : '') + (s.c ? '   // ' + s.c : ''), 'Copied');
+    if (T.puzzle === '3x3' && s.sc) el('button', 'btn', '📊 Analyse', act).onclick = () => { closeVideo(); analyseSolve(s.sc, '', eff(s) === Infinity ? '' : (eff(s) / 1000).toFixed(2), null); };
+    el('button', 'btn', 'Delete', act).onclick = () => {
+      if (!window.confirm(tr('Delete this time?'))) return;
+      r.solves.splice(r.solves.indexOf(s), 1);
+      if (i === 0) T.shown = false;
+      closeVideo(); after();
+    };
+    box.appendChild(body);
+  }
+  // A CSV file in this app's own download format, or a csTimer export (JSON). The times go into a new session; nothing is replaced.
+  function csvRows(text) {
+    const rows = [];
+    let row = [], cur = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',' || ch === ';') { row.push(cur); cur = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += ch;
+    }
+    if (cur || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter((x) => x.some((c) => c.trim()));
+  }
+  function readTimes(text) { // returns { sessions: [{ name, solves }] } or null
+    const t = text.replace(/^﻿/, '').trim();
+    if (t[0] === '{') { // csTimer: {"session1": [[[penalty, ms], scramble, comment, seconds], ...], "properties": {...}}
+      let o;
+      try { o = JSON.parse(t); } catch (e) { return null; }
+      let names = {};
+      try { const sd = o.properties && o.properties.sessionData; names = typeof sd === 'string' ? JSON.parse(sd) : sd || {}; } catch (e) { names = {}; }
+      const sessions = Object.keys(o).filter((k) => /^session\d+$/.test(k) && Array.isArray(o[k])).map((k) => {
+        const num = k.slice(7), nm = names[num] && names[num].name !== undefined ? String(names[num].name) : num;
+        const solves = o[k].filter((x) => Array.isArray(x) && Array.isArray(x[0]) && typeof x[0][1] === 'number').map((x) => {
+          const pen = x[0][0], ms = x[0][1], sv = { ms: Math.round(ms), p: pen === -1 ? 'dnf' : pen === 2000 ? 2 : 0, d: typeof x[3] === 'number' ? x[3] * 1000 : 0 };
+          if (pen > 0 && pen !== 2000) sv.ms += pen; // other penalties are added to the time
+          if (x[0].length > 2) { const ends = x[0].slice(1).reverse(); sv.s = ends.slice(0, -1); } // phase end times, last phase first
+          if (typeof x[1] === 'string' && x[1].trim()) sv.sc = x[1].trim();
+          if (typeof x[2] === 'string' && x[2].trim()) sv.c = x[2].trim().slice(0, 300);
+          return sv;
+        });
+        return { name: nm, solves };
+      }).filter((x) => x.solves.length);
+      return sessions.length ? { sessions } : null;
+    }
+    const rows = csvRows(t);
+    if (!rows.length) return null;
+    const head = rows[0].map((h) => h.trim().toLowerCase()), col = (n) => head.indexOf(n);
+    if (col('seconds') < 0 || col('date') < 0) return null; // this app's own format: solve,date,seconds,penalty,result,steps,scramble,comment
+    const solves = rows.slice(1).map((c) => {
+      const ms = Math.round(parseFloat(c[col('seconds')]) * 1000), d = Date.parse(c[col('date')]), pen = (c[col('penalty')] || '').trim().toUpperCase();
+      if (!(ms >= 0) || isNaN(d)) return null;
+      const sv = { ms, p: pen === 'DNF' ? 'dnf' : pen === '+2' ? 2 : 0, d };
+      const st = col('steps') >= 0 ? (c[col('steps')] || '').trim().split(/\s+/).filter(Boolean).map(Number) : [];
+      if (st.length > 1 && st.every((x) => x >= 0)) { let sum = 0; sv.s = st.slice(0, -1).map((x) => Math.round((sum += x) * 1000)); }
+      if (col('scramble') >= 0 && (c[col('scramble')] || '').trim()) sv.sc = c[col('scramble')].trim();
+      if (col('comment') >= 0 && (c[col('comment')] || '').trim()) sv.c = c[col('comment')].trim().slice(0, 300);
+      return sv;
+    }).filter(Boolean);
+    return solves.length ? { sessions: [{ name: '', solves }] } : null;
+  }
+  function addImported(solves) { // into a new session of the current puzzle; times already saved (same date and time) are skipped
+    const key = (x) => x.d + '|' + Math.round(x.ms / 10); // to the hundredth, as files often round
+    const r = record(), have = new Set(r.solves.map(key)), stamp = Date.now();
+    const add = solves.filter((x) => !have.has(key(x)));
+    if (!add.length) return 0;
+    if (r.solves.length + add.length > 20000) return -1;
+    const before = JSON.stringify(T.data);
+    add.forEach((x) => { x.im = stamp; });
+    r.solves = r.solves.concat(add).sort((a, b) => (b.d || 0) - (a.d || 0)); // newest first, as always
+    r.from = stamp; r.ss.push(stamp);
+    try { localStorage.setItem('tt-times', JSON.stringify(T.data)); } catch (e) { T.data = JSON.parse(before); return -2; } // the device is full: nothing changes
+    statCache.key = '';
+    return add.length;
+  }
   function buildTimerPanel(box) {
     const r = record(), st = timerStats(r);
     const wrap = document.createElement('div');
@@ -782,8 +1002,86 @@
     stat('Mean', fmtTime(st.mean));
     stat('Solves', String(st.count));
     wrap.append(l, l2, l3, stepNote, tiles);
+    if (T.puzzle === '3x3') { // type in the turns of a solve and see each CFOP step
+      const ab = document.createElement('button'), last = r.solves[0];
+      ab.className = 'btn'; ab.textContent = '📊 Analyse a solve';
+      ab.title = 'Type the turns of a solve and see how long each step took';
+      ab.onclick = () => analyseSolve(last && last.sc ? last.sc : '', '', last && eff(last) !== Infinity ? (eff(last) / 1000).toFixed(2) : '', null);
+      wrap.appendChild(ab);
+    }
+    const fold = (key, label, fill) => { // a section that opens on a tap, so the timer stays simple
+      const b = document.createElement('button'), inner = document.createElement('div'), open = openFold.has(key);
+      b.className = 'fold'; b.textContent = label; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      inner.hidden = !open;
+      if (open) fill(inner);
+      b.onclick = () => { const now = inner.hidden; inner.hidden = !now; b.setAttribute('aria-expanded', now ? 'true' : 'false'); if (now) { openFold.add(key); if (!inner.childNodes.length) fill(inner); } else openFold.delete(key); };
+      wrap.append(b, inner);
+    };
+    if (r.solves.length) fold('timer|stats', 'More statistics', (inner) => {
+      const pickS = document.createElement('select');
+      for (const [v, text] of [['all', 'All solves'], ['session', 'This session']]) pickS.add(new Option(text, v, false, v === (T.statsOf || 'all')));
+      pickS.style.margin = '8px 0';
+      const out = document.createElement('div');
+      const paint = () => {
+        out.textContent = '';
+        const list = r.solves.slice().reverse().filter((x) => T.statsOf !== 'session' || inSession(x, r)), st2 = moreStats(list);
+        const tb = document.createElement('table'), head = tb.insertRow();
+        tb.className = 'times morestats';
+        for (const h of ['', 'Now', 'Best']) { const th = document.createElement('th'); th.textContent = h; head.appendChild(th); }
+        for (const [label, now, best] of st2.rows) {
+          if (now === null) continue;
+          const row = tb.insertRow();
+          row.insertCell().textContent = label;
+          row.insertCell().textContent = fmtTime(now);
+          row.insertCell().textContent = fmtTime(best);
+        }
+        const tiles2 = document.createElement('div');
+        tiles2.className = 'tiles';
+        const t2 = (label, value) => { const d = document.createElement('div'), b = document.createElement('b'); d.className = 'stat'; b.textContent = value; b.className = 'notr'; d.append(label, b); tiles2.appendChild(d); };
+        t2('Solves', String(st2.count));
+        t2('DNFs', String(st2.dnf));
+        t2('Mean', fmtTime(st2.mean));
+        t2('Standard deviation', fmtTime(st2.sd));
+        const note = document.createElement('small');
+        note.textContent = 'Averages leave out the best and the worst 5 % of the times (one of each up to 12 times). Mean of 3 counts every time.';
+        out.append(tb, tiles2, note);
+      };
+      pickS.onchange = () => { T.statsOf = pickS.value; pickS.blur(); paint(); };
+      paint();
+      inner.append(pickS, out);
+    });
+    fold('timer|opts', 'More options', (inner) => {
+      const check = (label, key) => {
+        const l = document.createElement('label'), c = document.createElement('input');
+        c.type = 'checkbox'; c.checked = !!T.opt[key];
+        c.onchange = () => { T.opt[key] = c.checked; saveTimes(); paintTimer(); };
+        l.append(c, label);
+        inner.appendChild(l);
+      };
+      check('Hide the time while the clock runs', 'hide');
+      check('Type times by hand instead of timing', 'type');
+      const lens = scrLens(T.puzzle);
+      if (lens) {
+        const l = document.createElement('label'), sel = document.createElement('select');
+        sel.add(new Option(tr('Normal'), ''));
+        for (const n of lens) sel.add(new Option(T.puzzle === 'Megaminx' ? n + ' × 11' : String(n), String(n), false, n === T.opt.len[T.puzzle]));
+        sel.onchange = () => { if (sel.value) T.opt.len[T.puzzle] = +sel.value; else delete T.opt.len[T.puzzle]; sel.blur(); saveTimes(); newScramble(); };
+        l.append(T.puzzle === 'Megaminx' ? 'Scramble lines' : 'Scramble length (turns)', sel);
+        inner.appendChild(l);
+      }
+      const l = document.createElement('label'), inp = document.createElement('input');
+      inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = '—'; inp.className = 'notr'; inp.style.width = '90px';
+      inp.value = T.opt.target[T.puzzle] ? (T.opt.target[T.puzzle] / 1000).toFixed(2) : '';
+      inp.onkeydown = (e) => e.stopPropagation();
+      inp.onchange = () => { const v = parseTyped(inp.value); if (v && v.p === 0) T.opt.target[T.puzzle] = v.ms; else { delete T.opt.target[T.puzzle]; inp.value = ''; } saveTimes(); buildList(); };
+      l.append('Target time (seconds)', inp);
+      inner.appendChild(l);
+      const hint = document.createElement('small');
+      hint.textContent = 'The target shows as a red line on the progress chart, and times under it get a 🎯 in the list.';
+      inner.appendChild(hint);
+    });
     { // this session: everything since "New session" was pressed
-      const from = r.from || 0, ses = r.solves.filter((s) => s.d >= from), okS = ses.map(eff).filter((t) => t !== Infinity);
+      const ses = r.solves.filter((s) => inSession(s, r)), okS = ses.map(eff).filter((t) => t !== Infinity);
       const h = document.createElement('h2'), row = document.createElement('div'), nb = document.createElement('button');
       h.textContent = 'This session';
       row.className = 'tiles';
@@ -849,13 +1147,16 @@
       }
     }
     const h2 = document.createElement('h2');
-    h2.textContent = 'Last 10 times';
+    h2.textContent = 'Times';
     const table = document.createElement('table');
-    table.className = 'times';
-    r.solves.slice(0, 10).forEach((s, i) => {
+    table.className = 'times tlist';
+    const pbs = pbSet(r), goal = T.opt.target[T.puzzle] || 0, shown = Math.min(r.solves.length, T.listN || 10);
+    r.solves.slice(0, shown).forEach((s, i) => {
       const row = table.insertRow(), cell = () => row.insertCell();
+      row.title = 'Open this solve';
+      row.onclick = (e) => { if (!e.target.closest('button')) solveView(r, s); };
       cell().textContent = '#' + (r.solves.length - i) + (i === 0 ? ' · latest' : ''); // solve number, counted from the first solve
-      cell().textContent = solveText(s) + (eff(s) === st.best ? '  ★' : '') + (s.s ? '  (' + s.s.map((v, j) => fmtTime(v - (j ? s.s[j - 1] : 0))).concat(fmtTime(s.ms - s.s[s.s.length - 1])).join(' · ') + ')' : '');
+      cell().textContent = solveText(s) + (eff(s) === st.best ? '  ★' : pbs.has(s) ? '  PB' : '') + (goal && eff(s) <= goal ? '  🎯' : '') + (s.c ? '  ✎' : '') + (s.s ? '  (' + s.s.map((v, j) => fmtTime(v - (j ? s.s[j - 1] : 0))).concat(fmtTime(s.ms - s.s[s.s.length - 1])).join(' · ') + ')' : '');
       const act = cell();
       const btn = (label, on, title, fn) => {
         const b = document.createElement('button');
@@ -871,6 +1172,14 @@
     });
     if (!r.solves.length) table.insertRow().insertCell().textContent = 'No times yet';
     wrap.append(h2, table);
+    if (r.solves.length) { const tip = document.createElement('small'); tip.textContent = tapWord('Tap a time to see its scramble, add a comment or copy it. ★ best · PB a new best at the time'); wrap.insertBefore(tip, table); }
+    if (shown < r.solves.length) { // the full list, 50 more at a time
+      const more = document.createElement('button');
+      more.className = 'btn'; more.style.marginTop = '8px';
+      more.textContent = 'Show more times';
+      more.onclick = () => { const top = $('list').scrollTop; T.listN = shown + 50; buildList(); $('list').scrollTop = top; };
+      wrap.appendChild(more);
+    }
     if (r.solves.length) { // all times of this puzzle as a table file for a spreadsheet
       const csv = document.createElement('button');
       csv.className = 'btn';
@@ -878,11 +1187,13 @@
       csv.style.marginRight = '8px';
       csv.textContent = 'Download times (CSV)';
       csv.onclick = () => {
-        const n = r.solves.length, rows = [['solve', 'date', 'seconds', 'penalty', 'result', 'steps']];
+        const n = r.solves.length, rows = [['solve', 'date', 'seconds', 'penalty', 'result', 'steps', 'scramble', 'comment']];
+        const q = (v) => (/[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
         r.solves.slice().reverse().forEach((x, i) => {
           const t = eff(x);
-          rows.push([i + 1, new Date(x.d).toISOString(), (x.ms / 1000).toFixed(2), x.p === 'dnf' ? 'DNF' : x.p === 2 ? '+2' : '', t === Infinity ? 'DNF' : (t / 1000).toFixed(2),
-            x.s ? x.s.map((v, j) => ((v - (j ? x.s[j - 1] : 0)) / 1000).toFixed(2)).concat(((x.ms - x.s[x.s.length - 1]) / 1000).toFixed(2)).join(' ') : '']);
+          rows.push([i + 1, new Date(x.d).toISOString(), (x.ms / 1000).toFixed(3), x.p === 'dnf' ? 'DNF' : x.p === 2 ? '+2' : '', t === Infinity ? 'DNF' : (t / 1000).toFixed(2),
+            x.s ? x.s.map((v, j) => ((v - (j ? x.s[j - 1] : 0)) / 1000).toFixed(2)).concat(((x.ms - x.s[x.s.length - 1]) / 1000).toFixed(2)).join(' ') : '',
+            q((x.sc || '').replace(/\s*\n\s*/g, ' ')), q(x.c || '')]);
         });
         const url = URL.createObjectURL(new Blob([rows.map((row) => row.join(',')).join('\r\n') + '\r\n'], { type: 'text/csv' }));
         const a = document.createElement('a');
@@ -891,6 +1202,40 @@
         setTimeout(() => URL.revokeObjectURL(url), 2000);
       };
       wrap.appendChild(csv);
+    }
+    { // times from a file: this app's CSV download, or a csTimer export
+      const imp = document.createElement('button'), file = document.createElement('input'), msg = document.createElement('small'), choose = document.createElement('div');
+      imp.className = 'btn'; imp.style.marginTop = '14px'; imp.style.marginRight = '8px';
+      imp.textContent = 'Import times';
+      imp.title = 'From a CSV file this app made, or a csTimer export. The times go into a new session; nothing is replaced.';
+      file.type = 'file'; file.accept = '.csv,.txt,.json,text/csv,text/plain,application/json'; file.hidden = true;
+      msg.style.display = 'block';
+      choose.className = 'seg'; choose.style.cssText = 'flex-wrap:wrap;margin-top:6px';
+      const done = (n) => {
+        if (n > 0) { msg.textContent = ''; toast(tr('Times imported:') + ' ' + n); T.shown = false; T.pb = false; paintTimer(); buildList(); }
+        else msg.textContent = n === 0 ? 'These times are already saved.' : n === -1 ? 'Too many times for one puzzle. Nothing was imported.' : 'There is not enough space on this device. Nothing was imported.';
+      };
+      imp.onclick = () => file.click();
+      file.onchange = () => {
+        const f = file.files && file.files[0];
+        file.value = '';
+        if (!f) return;
+        if (f.size > 8e6) { msg.textContent = 'This file is too big.'; return; }
+        f.text().then((text) => {
+          const got = readTimes(text);
+          choose.textContent = '';
+          if (!got) { msg.textContent = 'This file cannot be read. Use a CSV file from this app or a csTimer export.'; return; }
+          if (got.sessions.length === 1) { done(addImported(got.sessions[0].solves)); return; }
+          msg.textContent = tr('The file has several sessions. Which one is for this puzzle?');
+          for (const ses of got.sessions) {
+            const b = document.createElement('button');
+            b.className = 'btn notr'; b.textContent = ses.name + ' · ' + ses.solves.length;
+            b.onclick = () => { choose.textContent = ''; done(addImported(ses.solves)); };
+            choose.appendChild(b);
+          }
+        }, () => { msg.textContent = 'This file cannot be read. Use a CSV file from this app or a csTimer export.'; });
+      };
+      wrap.append(imp, file, msg, choose);
     }
     if (r.solves.length || r.old !== null) {
       const clear = document.createElement('button');
@@ -1489,6 +1834,357 @@
     wrap.append(h, table);
     box.appendChild(wrap);
   }
+
+  // ---------- free play: turn a puzzle yourself ----------
+  const PLAY_PAD = { // the buttons under the picture; a drag on the picture does the same
+    '3x3': ['R', 'U', 'F', 'L', 'D', 'B'], '2x2': ['R', 'U', 'F', 'L', 'D', 'B'], '4x4': ['R', 'U', 'F', 'L', 'D', 'B'],
+    Pyraminx: ['U', 'L', 'R', 'B'], Skewb: ['R', 'U', 'L', 'B'], Megaminx: ['U', 'F', 'R', 'L', 'BR', 'BL'],
+  };
+  const PLAY_MORE = { '3x3': ['M', 'E', 'S'], '4x4': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw'], Pyraminx: ['u', 'l', 'r', 'b'], Megaminx: ['D', 'DL', 'DBR', 'DBL', 'DB', 'Bo'] };
+  const PLAY_MORE_LABEL = { '3x3': 'Buttons for the middle layers', '4x4': 'Buttons for wide turns', Pyraminx: 'Buttons for the tips', Megaminx: 'Buttons for the lower faces' };
+  const playSize = () => parseInt(F.puz, 10) || 0; // 0: not a cube
+  const playRead = (text) => (playSize() ? C.parseAlg(text, playSize()) : Z.parse(F.puz, text));
+  const playInv = (mv) => (playSize() ? C.invertMove(mv) : Z.invert(mv));
+  const playSolved = () => (S.model ? Z.solved(S.model) : C.looksSolved(S.cubies));
+  function playScrambleText() {
+    const p = F.puz, n = playSize();
+    if (n) return cubeScramble(n, { 2: 11, 3: 20, 4: 40 }[n]);
+    if (p === 'Skewb') return simpleScramble('RLUB', 11).join(' ');
+    if (p === 'Pyraminx') return simpleScramble('ULRB', 11).concat('ulrb'.split('').map((t) => pick([null, t, t + "'"])).filter(Boolean)).join(' ');
+    return Array.from({ length: 7 }, () => Array.from({ length: 10 }, (_, i) => (i % 2 ? 'D' : 'R') + pick(['++', '--'])).join(' ') + ' U' + pick(['', "'"])).join(' ');
+  }
+  function playFresh() { // a solved puzzle, nothing done yet
+    S.anim = null; S.cam = null; F.cur = null;
+    F.queue = []; F.hist = []; F.at = []; F.scrText = ''; F.t0 = 0; F.scr = false; F.done = null; F.hits = null;
+    clearInterval(F.tick);
+    const n = playSize();
+    S.cubies = C.solved(n || 3);
+    S.model = n ? null : Z.start(F.puz, [], '', false);
+    S.moves = []; S.idx = 0;
+    document.body.classList.toggle('puz', !n);
+    dirty = true;
+  }
+  function playScramble() {
+    playFresh();
+    const text = playScrambleText(), moves = playRead(text);
+    if (S.model) Z.applyMoves(S.model, moves); else C.applyMoves(S.cubies, moves);
+    if (playSolved()) return playScramble(); // a scramble that happens to undo itself (only possible on the small puzzles)
+    F.scr = true; F.scrText = text;
+    dirty = true;
+    paintPad();
+  }
+  function playTick() {
+    const el = $('padtime');
+    if (el && F.t0 && !F.done) el.textContent = fmtTime(performance.now() - F.t0);
+  }
+  function playNext() {
+    if (S.anim || !F.queue.length) return;
+    const job = F.queue.shift();
+    F.cur = job;
+    S.anim = { mv: job.mv, step: 0, start: null, dur: F.queue.length ? 90 : 170, onDone: () => {
+      F.cur = null;
+      if (!F.on) return;
+      if (job.undo) { F.hist.pop(); F.at.pop(); } else { F.hist.push(job.mv); F.at.push(F.t0 ? Math.round(performance.now() - F.t0) : 0); }
+      if (F.scr && playSolved()) { // solved after a scramble
+        F.done = { n: F.hist.length, ms: F.t0 ? performance.now() - F.t0 : null, moves: F.hist.map((m) => m.text), at: F.at.slice(), scr: F.scrText };
+        F.scr = false;
+        clearInterval(F.tick);
+        F.queue = [];
+        toast('🎉 Solved!');
+        active();
+      }
+      paintPad();
+      playNext();
+    } };
+    dirty = true;
+  }
+  function playTurn(mv) {
+    if (!mv) return;
+    if (F.done) F.done = null; // turning on after a solve: a new round of free turning
+    if (F.scr && !F.t0) { // the clock starts with the first turn after a scramble
+      F.t0 = performance.now();
+      clearInterval(F.tick);
+      F.tick = setInterval(playTick, 47);
+    }
+    F.queue.push({ mv });
+    playNext();
+    paintPad();
+  }
+  function playText(text) { try { playTurn(playRead(text)[0]); } catch (e) { /* a letter this puzzle does not have */ } }
+  function playUndo() {
+    if (F.queue.length) { F.queue.pop(); paintPad(); return; }
+    const last = F.cur ? (F.cur.undo ? null : F.cur.mv) : F.hist[F.hist.length - 1]; // a turn still moving is undone right after it
+    if (!last) return;
+    F.done = null;
+    F.queue.push({ mv: playInv(last), undo: true });
+    playNext();
+  }
+  // A drag that starts on a sticker of a cube: the layer through that sticker turns the way the finger moves.
+  function cubeDragMove(hit, dx, dy) {
+    const n = playSize(), e = (n - 1) / 2, d = hit.d, ax = d >> 1, s = d & 1 ? -1 : 1;
+    const nrm = [0, 0, 0]; nrm[ax] = s;
+    const u = [0, 0, 0], v = [0, 0, 0]; // the two directions along the sticker, as the picture draws them
+    u[(ax + 1) % 3] = 1; v[(ax + 2) % 3] = s;
+    const p = hit.pts, su = [p[1][0] - p[0][0], p[1][1] - p[0][1]], sv = [p[3][0] - p[0][0], p[3][1] - p[0][1]];
+    const cu = (su[0] * dx + su[1] * dy) / (Math.hypot(...su) || 1), cv = (sv[0] * dx + sv[1] * dy) / (Math.hypot(...sv) || 1);
+    const t = Math.abs(cu) >= Math.abs(cv) ? u.map((x) => x * Math.sign(cu)) : v.map((x) => x * Math.sign(cv)); // the way the sticker should go
+    const w = [nrm[1] * t[2] - nrm[2] * t[1], nrm[2] * t[0] - nrm[0] * t[2], nrm[0] * t[1] - nrm[1] * t[0]]; // turning axis (right-hand rule)
+    const axis = w[0] ? 0 : w[1] ? 1 : 2, q = w[axis], layer = hit.pos[axis];
+    const plus = 'RUF'[axis], minus = 'LDB'[axis];
+    let name, cw; // cw: the turn direction of the plain letter
+    if (Math.abs(layer) === e) { name = layer > 0 ? plus : minus; cw = layer > 0 ? -1 : 1; }
+    else if (n === 3) { name = 'MES'[axis]; cw = axis === 2 ? -1 : 1; } // M turns like L, E like D, S like F
+    else { name = '2' + (layer > 0 ? plus : minus); cw = layer > 0 ? -1 : 1; }
+    return playRead(name + (q === cw ? '' : "'"))[0];
+  }
+  function playDrag(hit, dx, dy) {
+    if (playSize()) return cubeDragMove(hit, dx, dy);
+    const all = PLAY_PAD[F.puz].concat(PLAY_MORE[F.puz] || []).map((t) => [t, t + "'"]).flat();
+    return Z.dragMove(S.model, hit.i, dx, dy, cw, ch, { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, zoom: 0.92 }, playRead(all.join(' ')));
+  }
+  function hitAt(list, x, y) { // the sticker under a point (the last one drawn is on top)
+    const inside = (pts) => {
+      let sign = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length], k = Math.sign((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]));
+        if (k && sign && k !== sign) return false;
+        if (k) sign = k;
+      }
+      return true;
+    };
+    for (let i = (list || []).length - 1; i >= 0; i--) if (inside(list[i].pts)) return list[i];
+    return null;
+  }
+  function paintPad() {
+    const box = $('pad');
+    if (!F.on) { box.textContent = ''; return; }
+    box.textContent = '';
+    const el = (tag, cls, text, to) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; (to || box).appendChild(x); return x; };
+    const info = el('div', 'padinfo');
+    if (F.done) {
+      const b = el('b', 'padwin', '🎉 Solved!', info);
+      b.setAttribute('role', 'status');
+      el('span', '', '', info).append(el('span', '', 'Moves'), ' ', el('b', 'notr', String(F.done.n)));
+      if (F.done.ms !== null) el('span', '', '', info).append(el('span', '', 'Time'), ' ', el('b', 'notr', fmtTime(F.done.ms)));
+      if (F.puz === '3x3' && F.done.ms !== null) { const d = F.done, b = el('button', 'btn', '📊 Analyse this solve', info); b.onclick = () => analyseSolve(d.scr, d.moves.join(' '), (d.ms / 1000).toFixed(2), d.at); }
+    } else {
+      el('span', '', '', info).append(el('span', '', 'Moves'), ' ', el('b', 'notr', String(F.hist.length + F.queue.filter((j) => !j.undo).length - F.queue.filter((j) => j.undo).length)));
+      if (F.clock) { const t = el('span', '', '', info); t.append(el('span', '', 'Time'), ' '); el('b', 'notr', F.t0 ? fmtTime(performance.now() - F.t0) : '0.00', t).id = 'padtime'; }
+      el('small', '', F.scr ? (F.t0 ? 'Solve it!' : 'Scrambled. The clock starts with your first turn.') : TOUCH ? 'Drag a row of the puzzle to turn it.' : 'Drag a row of the puzzle to turn it, or use the letter keys.', info);
+    }
+    const act = el('div', 'seg');
+    el('button', 'btn go', '🎲 Scramble', act).onclick = () => { playScramble(); };
+    const un = el('button', 'btn', '↶ Undo', act);
+    un.disabled = !F.hist.length && !F.queue.length && !F.cur;
+    un.onclick = playUndo;
+    el('button', 'btn', '⟲ Reset', act).onclick = () => { playFresh(); paintPad(); };
+    const grid = el('div', 'padkeys');
+    const keys = PLAY_PAD[F.puz].concat(F.more && PLAY_MORE[F.puz] ? PLAY_MORE[F.puz] : []);
+    grid.style.setProperty('--cols', PLAY_PAD[F.puz].length === 4 ? 8 : 6); // a turn and its opposite side by side
+    for (const k of keys) for (const t of [k, k + "'"]) {
+      const b = el('button', 'btn notr', t, grid);
+      b.title = t;
+      b.onclick = () => playText(t);
+    }
+  }
+  function startPlay() {
+    setPlaying(false);
+    const want = raw('tt-playpuz');
+    if (FAMS.includes(want)) F.puz = want;
+    F.clock = raw('tt-playclock') !== 'off';
+    $('title').textContent = 'Free play';
+    $('group').textContent = F.puz;
+    $('tip').textContent = '';
+    $('moves').textContent = '';
+    $('algs').textContent = '';
+    playFresh();
+    buildList();
+    paintPad();
+  }
+  function buildPlayPanel(box) {
+    const wrap = document.createElement('div');
+    wrap.className = 'solver';
+    const el = (tag, cls, text, to) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; (to || wrap).appendChild(x); return x; };
+    el('p', '', TOUCH ? 'Turn the puzzle yourself. Put your finger on a sticker and slide it the way the row should turn. Slide outside the puzzle to look around it.'
+      : 'Turn the puzzle yourself. Drag a sticker the way the row should turn. Drag outside the puzzle to look around it.');
+    const fams = el('div', 'fams');
+    for (const f of FAMS) {
+      const b = el('button', 'pill notr' + (f === F.puz ? ' on' : ''), f, fams);
+      b.onclick = () => { F.puz = f; F.more = false; keep('tt-playpuz', f); startPlay(); };
+    }
+    if (PLAY_MORE[F.puz]) {
+      const l = el('label'), c = document.createElement('input');
+      c.type = 'checkbox'; c.checked = F.more;
+      c.onchange = () => { F.more = c.checked; paintPad(); };
+      l.append(c, PLAY_MORE_LABEL[F.puz]);
+    }
+    const l2 = el('label'), c2 = document.createElement('input');
+    c2.type = 'checkbox'; c2.checked = F.clock;
+    c2.onchange = () => { F.clock = c2.checked; keep('tt-playclock', c2.checked ? '' : 'off'); paintPad(); };
+    l2.append(c2, 'Show a clock');
+    if (!TOUCH) {
+      el('h2', '', 'Keys');
+      const keysText = { '3x3': 'R L U D F B M E S', '2x2': 'R L U D F B', '4x4': 'R L U D F B', Pyraminx: 'U L R B', Skewb: 'R U L B', Megaminx: 'U F R L D' }[F.puz];
+      const p = el('p');
+      p.append(el('b', 'notr', keysText), ' ');
+      el('span', '', "Press a letter to turn that side. Hold Shift for the other way ('). Backspace undoes the last turn.", p);
+    }
+    el('h2', '', 'What the letters mean');
+    el('p', '', F.puz === '3x3' || playSize() ? "R = right, L = left, U = top, D = bottom, F = front, B = back. A letter alone turns that side clockwise, as you look at it; with ' it turns the other way." : 'Each letter turns one part of the puzzle. Step 1 of the course for this puzzle explains the letters.');
+    box.appendChild(wrap);
+  }
+
+  // ---------- solve analysis: replay a typed 3x3 solve and split it into the CFOP steps ----------
+  const COLOUR_WORD = { '#ffd500': 'Yellow', '#f4f4f4': 'White', '#1565d8': 'Blue', '#1faa4b': 'Green', '#d92b2b': 'Red', '#ff8a1c': 'Orange' };
+  let anCases = false;
+  function anRun(msg) {
+    const SA = window.SolveAnalysis;
+    if (!anCases) { // the site's own OLL and PLL cases, for naming the case that came up
+      const list = (id) => { const s = SETS.find((x) => x.id === id); return s ? s.g.flatMap((g) => g.c.map((k) => ({ name: k.n, alg: k.a[0].m, k, set: s }))) : []; };
+      SA.setCases(list('OLL'), list('PLL'));
+      anCases = true;
+    }
+    let ms = null;
+    const tm = /^\s*(?:(\d+):)?(\d+(?:[.,]\d+)?)\s*$/.exec(A.time || '');
+    if (tm) ms = Math.round(((+tm[1] || 0) * 60 + parseFloat(tm[2].replace(',', '.'))) * 1000);
+    else if ((A.time || '').trim()) { if (msg) msg.textContent = 'Write the time like 12.34 or 1:05.20.'; return false; }
+    try {
+      A.r = SA.analyse(A.scr, A.sol, { total: ms, at: A.at || null });
+    } catch (e) {
+      A.r = null;
+      if (msg) msg.textContent = e.empty ? 'Type the turns of your solution first.' : "I cannot read that. Use letters like R U2 F', separated by spaces.";
+      if (msg && e.token) { const b = document.createElement('b'); b.className = 'notr'; b.textContent = '  ' + e.token; msg.appendChild(b); }
+      return false;
+    }
+    if (ms) { A.r.total = ms; A.r.tps = A.r.turns / (ms / 1000); }
+    const mv = A.r.moves.slice();
+    mv.from = A.r.start; mv.fwd = !A.r.endSolved; // the status line says "Solved" only when it is
+    S.moves = mv; S.stopAt = 0;
+    setPlaying(false);
+    buildChips();
+    anMarkChips();
+    jumpTo(0);
+    return true;
+  }
+  function anMarkChips() { // the first turn of every step starts a new group in the row of turns
+    if (!A.r) return;
+    const kids = $('moves').children;
+    for (const st of A.r.stages) { const c = kids[st.from]; if (c && st.to > st.from) { c.classList.add('stage'); c.title = st.name; } }
+  }
+  const anLink = () => {
+    const enc = (list) => list.join('_').replace(/'/g, '-');
+    return location.origin + location.pathname + '#solve=' + enc(A.r.scramble) + '~' + enc(A.r.tokens) + (A.r.total ? '~' + Math.round(A.r.total / 10) : '');
+  };
+  function openSolve() { // a shared link: #solve=<scramble>~<solution>~<time in hundredths>
+    const m = /^#solve=([A-Za-z0-9_-]{0,800})~([A-Za-z0-9_-]{1,2000})(?:~(\d{1,7}))?$/.exec(location.hash);
+    history.replaceState(null, '', location.pathname);
+    const dec = (t) => t.replace(/_/g, ' ').replace(/-/g, "'");
+    selectSet(ANALYZE);
+    if (!m) { toast('This solve link cannot be read.'); return; }
+    A.scr = dec(m[1]); A.sol = dec(m[2]); A.time = m[3] ? (m[3] / 100).toFixed(2) : ''; A.at = null;
+    if (anRun(null)) buildList(); else toast('This solve link cannot be read.');
+  }
+  function analyseSolve(scr, sol, time, at) { // from the Timer or Free play
+    A.scr = scr || ''; A.sol = sol || ''; A.time = time || ''; A.at = at || null; A.r = null;
+    selectSet(ANALYZE);
+    if (A.sol) { anRun(null); buildList(); }
+  }
+  function startAnalyse() {
+    setPlaying(false);
+    $('title').textContent = 'Solve analysis';
+    $('group').textContent = '3x3';
+    $('tip').textContent = '';
+    $('algs').textContent = '';
+    S.model = null;
+    document.body.classList.remove('puz');
+    if (A.r) { const mv = A.r.moves.slice(); mv.from = A.r.start; mv.fwd = !A.r.endSolved; S.moves = mv; }
+    else { S.moves = []; S.moves.fwd = true; }
+    buildChips();
+    anMarkChips();
+    jumpTo(0);
+    buildList();
+    if (isPhone() && !A.r) setTimeout(() => setSheet(sheetStops()[2])); // the form needs the panel open
+  }
+  function buildAnalysePanel(box) {
+    const wrap = document.createElement('div');
+    wrap.className = 'solver';
+    const el = (tag, cls, text, to) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; (to || wrap).appendChild(x); return x; };
+    el('p', '', 'Type or paste a 3x3 solve: the scramble and the turns you did. The cube replays it and shows how many turns each step of CFOP took.');
+    const field = (label, value, rows, ph, set) => {
+      const l = el('label', 'anfield'), t = document.createElement(rows ? 'textarea' : 'input');
+      l.append(el('span', '', label, l), t);
+      if (rows) t.rows = rows; else t.type = 'text';
+      t.className = 'notr'; t.value = value; t.placeholder = ph;
+      t.autocapitalize = 'off'; t.autocomplete = 'off'; t.spellcheck = false;
+      t.oninput = () => set(t.value);
+      t.onkeydown = (e) => e.stopPropagation();
+      return t;
+    };
+    const formTop = el('h2', '', A.r ? 'Change the solve' : 'Your solve');
+    field('Scramble', A.scr, 2, "D2 F' U2 R' …", (v) => { A.scr = v; A.at = null; });
+    field('Your solution', A.sol, 5, "y' R U R' …", (v) => { A.sol = v; A.at = null; });
+    const tIn = field('Time in seconds (if you know it)', A.time, 0, '12.34', (v) => { A.time = v; });
+    tIn.inputMode = 'decimal';
+    el('small', 'anhelp', 'Leave a space between the turns. Notes after // are skipped, so you can write "// cross" at the end of a line.');
+    const seg = el('div', 'seg');
+    seg.style.margin = '8px 0';
+    const msg = el('small', 'anmsg');
+    el('button', 'btn go', '📊 Analyse', seg).onclick = () => { if (anRun(msg)) { buildList(); collapseSheetTo(1); } };
+    el('button', 'btn', 'Clear', seg).onclick = () => { A.scr = A.sol = A.time = ''; A.at = null; A.r = null; startAnalyse(); };
+    const r = A.r;
+    if (!r) { box.appendChild(wrap); return; }
+    const res = el('div', 'anres');
+    const say = (text, cls) => el('p', cls || '', text, res);
+    if (!r.endSolved) say('The cube is not solved at the end. Check that the scramble and the turns are complete and in the right order.', 'anwarn');
+    if (!r.colour) say('No cross was finished in this solve, so it cannot be split into the CFOP steps.', 'anwarn');
+    else if (!r.cfop && r.endSolved) say('This solve does not follow CFOP: some pairs were built before the cross was finished (as in Roux or a block method). The steps below are only a rough guide.', 'anwarn');
+    const tiles = el('div', 'tiles', '', res);
+    const tile = (label, value) => { const d = el('div', 'stat', '', tiles); d.append(label); el('b', 'notr', value, d); };
+    tile('Turns', String(r.turns));
+    if (r.rots) tile('Cube turns (x y z)', String(r.rots));
+    if (r.total) tile('Time', fmtTime(r.total));
+    if (r.tps) tile('Turns per second', r.tps.toFixed(2));
+    if (r.colour) { const word = COLOUR_WORD[(C.SCHEMES[S.scheme] || C.SCHEMES.yellow)[r.colour]]; const d = el('div', 'stat', '', tiles); d.append('Cross colour'); el('b', '', word || r.colour, d); }
+    if (r.stages.length) {
+      const timed = r.stages.every((s) => s.ms !== undefined), table = el('table', 'times antable', '', res), head = table.insertRow();
+      for (const h of ['Step', 'Turns'].concat(timed ? ['Time', 'Turns per second'] : [])) { const th = document.createElement('th'); th.textContent = h; head.appendChild(th); }
+      head.appendChild(document.createElement('th'));
+      r.stages.forEach((s, k) => {
+        const row = table.insertRow(), name = row.insertCell();
+        el('b', '', s.name, name);
+        const kase = k === 5 ? r.ollCase : k === 6 ? r.pllCase : null;
+        if (kase) {
+          const line = el('div', 'ancase', '', name);
+          if (kase.skip) el('span', '', k === 5 ? 'Skipped: the top was already done' : 'Skipped: only the top layer had to turn', line);
+          else if (kase.k) { const b = el('button', 'link notr', kase.name, line); b.title = 'Open this case'; b.onclick = () => { selectSet(kase.set, kase.k.n); showDetail(); }; }
+          else el('span', '', k === 5 ? 'Done in more than one algorithm' : 'Not one of the PLL cases (more than one algorithm)', line);
+        }
+        if (s.moves.length) el('div', 'anmoves notr', s.moves.join(' '), name);
+        row.insertCell().textContent = String(s.turns) + (s.rots ? ' + ' + s.rots + ' ↻' : '');
+        if (timed) { row.insertCell().textContent = fmtTime(s.ms); row.insertCell().textContent = s.tps ? s.tps.toFixed(1) : '—'; }
+        const go = row.insertCell(), b = el('button', '', '▶', go);
+        b.title = 'Play this step on the cube';
+        b.disabled = !s.moves.length;
+        b.onclick = () => { collapseSheet(); jumpTo(s.from); S.stopAt = s.to; setPlaying(true); };
+      });
+      if (r.stages.length < 7 && r.colour) say('Not every CFOP step was finished, so the list stops early.', 'anwarn');
+    }
+    if (r.pauses) {
+      const p = el('p', '', '', res);
+      if (r.pauses.list.length) { p.append(el('span', '', 'Pauses of a second or more:'), ' '); el('b', 'notr', r.pauses.list.length + ' · ' + fmtTime(r.pauses.total) + ' s', p); }
+      else p.textContent = 'No pauses of a second or more.';
+    }
+    for (const t of window.SolveAnalysis.advice(r)) say(t, 'anadvice');
+    const seg2 = el('div', 'seg', '', res);
+    seg2.style.margin = '8px 0';
+    el('button', 'btn', 'Copy link', seg2).onclick = () => {
+      const link = anLink();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => toast('Link copied'), () => window.prompt(tr('Copy this link'), link)); else window.prompt(tr('Copy this link'), link);
+    };
+    wrap.insertBefore(res, formTop); // the result first, the form to change it below
+    box.appendChild(wrap);
+  }
+  const collapseSheetTo = (i) => { if (isPhone()) setSheet(sheetStops()[i]); };
 
   // ---------- whole-cube solver ----------
   const colorName = (f) => COLOR_NAMES[C.SCHEMES[S.scheme][f]];
@@ -2258,7 +2954,7 @@
     if (COURSES.includes(set)) courseSet = set;
     for (const t of sec.tabs) {
       const b = document.createElement('button');
-      b.className = 'pill' + (tabSet(t) === set ? ' on' : '');
+      b.className = 'pill' + (tabSet(t) === set || (t === TIMER && set === ANALYZE) ? ' on' : ''); // the analysis belongs to the Timer
       b.textContent = tabLabel(t);
       b.onclick = () => { askNext = true; const to = tabSet(t), pg = pageOf(to); if (pg) askList = pageOf(set) === pg || wasList[pg]; againFull(to); selectSet(to); };
       if (tabSet(t) === set) sec.last = t;
@@ -2603,6 +3299,8 @@
       tile(mine ? fmtTime(mine) : '🎲', "Today's scramble", startDaily);
       tile('🧩', 'Solve my cube', () => selectSet(FULL));
       if (level === 'new') tile('↻', 'Move practice', () => selectSet(DRILL)); else tile('⏱', 'Timer', () => selectSet(TIMER));
+      tile('🎮', 'Free play', () => selectSet(PLAY));
+      if (level === 'new') tile('⏱', 'Timer', () => selectSet(TIMER)); else tile('📊', 'Solve analysis', () => selectSet(ANALYZE));
       if (days.length) {
         const done = today.d === dayKey() ? today.n : 0;
         add('small', '', "Today's goal").style.color = 'var(--dim)';
@@ -2734,6 +3432,8 @@
     add('Whole-cube solver', 'Solve', () => selectSet(FULL), 'solve my cube enter colours', true);
     add('Trainer', 'Practice', () => selectSet(TRAIN), 'quiz review', true);
     add('Timer', 'Practice', () => selectSet(TIMER), 'stopwatch times scramble', true);
+    add('Solve analysis', 'Practice', () => selectSet(ANALYZE), 'analyse analyze reconstruction reconstruct cfop splits steps tps turns per second review solve', true);
+    add('Free play', 'Practice', () => selectSet(PLAY), 'virtual cube simulator turn play sandbox scramble online cube', true);
     add('Move practice', 'Learn', () => selectSet(DRILL), 'notation letters', true);
     add('Cross solver', 'Solve', () => selectSet(SOLVER), '', true);
     add('★ Favorites', 'Practice', () => selectSet(FAV), 'favourites', true);
@@ -3682,6 +4382,8 @@
     if (S.set === SOLVER) { buildSolverPanel(box); return; }
     if (S.set === DRILL) { buildDrillPanel(box); return; }
     if (S.set === TIMER) { buildTimerPanel(box); return; }
+    if (S.set === PLAY) { buildPlayPanel(box); return; }
+    if (S.set === ANALYZE) { buildAnalysePanel(box); return; }
     if (S.set === TRAIN) { buildTrainPanel(box); return; }
     if (S.set === FULL) { buildFullPanel(box); return; }
     if (S.set === GUIDE) { buildGuidePanel(box); if (isPhone() && !guideOpen) { guideOpen = true; setTimeout(() => setSheet(sheetStops()[2])); } return; }
@@ -3842,6 +4544,13 @@
     $('title').classList.toggle('big', D.on);
     $('back').style.visibility = $('reset').style.visibility = D.on ? 'hidden' : '';
     T.on = set === TIMER;
+    F.on = set === PLAY;
+    A.on = set === ANALYZE;
+    document.body.classList.toggle('analyse', A.on);
+    if (!A.on) S.stopAt = 0;
+    clearInterval(F.tick);
+    document.body.classList.toggle('play', F.on);
+    if (!F.on) { F.queue = []; F.cur = null; $('pad').textContent = ''; }
     Q.on = set === TRAIN;
     X.on = set === FULL;
     document.body.classList.toggle('full', X.on);
@@ -3850,16 +4559,18 @@
     $('train').textContent = '';
     stopTimer();
     document.body.classList.toggle('timer', T.on);
-    $('fav').style.visibility = P.on || D.on || T.on || X.on || set === GUIDE ? 'hidden' : '';
-    $('search').style.display = P.on || D.on || T.on || Q.on || X.on || set === GUIDE || COURSES.includes(set) ? 'none' : '';
-    $('vids').style.display = T.on ? 'none' : '';
-    $('stat').style.display = P.on || D.on || T.on || X.on ? 'none' : '';
+    $('fav').style.visibility = P.on || D.on || T.on || X.on || F.on || A.on || set === GUIDE ? 'hidden' : '';
+    $('search').style.display = P.on || D.on || T.on || Q.on || X.on || F.on || A.on || set === GUIDE || COURSES.includes(set) ? 'none' : '';
+    $('vids').style.display = T.on || F.on || A.on ? 'none' : '';
+    $('stat').style.display = P.on || D.on || T.on || X.on || F.on || A.on ? 'none' : '';
     $('scanbtn').style.display = 'none';
     if (!isList(set)) $('list').scrollTop = 0; // a tool opens at the top of its panel, not where the last screen was left
     if (!X.on && fullRaised) { fullRaised = false; if (isPhone()) setSheet(sheetStops()[0]); } // the taller Whole-cube panel stays there
     if (X.on) { startFull(); return; }
     if (Q.on) { startTrain(); return; }
     if (P.on || D.on || T.on) $('tip').textContent = '';
+    if (F.on) { startPlay(); return; }
+    if (A.on) { startAnalyse(); return; }
     if (T.on) { collapseSheet(); startTimerTab(); return; } // back on the timer: the panel starts closed, so it does not cover the big time
     if (D.on) { startDrill(); return; }
     if (P.on) { refreshSolver(); return; }
@@ -3888,13 +4599,13 @@
     { id: 'home', label: 'Home' },
     { id: 'learn', label: 'Learn', tabs: ['COURSE', DRILL, GUIDE] },
     { id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, SETS[0]] },
-    { id: 'practice', label: 'Practice', tabs: ['ALGS', TRAIN, TIMER, FAV] },
+    { id: 'practice', label: 'Practice', tabs: ['ALGS', TRAIN, TIMER, PLAY, FAV] },
     { id: 'me', label: 'Me' },
   ];
   const itemLabel = (set) => (set === SETS[0] ? 'Cross cases' : set === SOLVER ? 'Cross solver' : set === FULL ? 'Whole cube' : set === BEGIN ? '3x3 beginner course' : set.n);
   const tabSet = (t) => (t === 'ALGS' ? algSet : t === 'COURSE' ? courseSet : t);
   const tabLabel = (t) => (t === 'ALGS' ? 'Algorithms' : t === 'COURSE' ? 'Courses' : itemLabel(t));
-  const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) : t === 'COURSE' ? COURSES.includes(set) : t === set)));
+  const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) : t === 'COURSE' ? COURSES.includes(set) : t === set || (t === TIMER && set === ANALYZE))));
   for (const s of SECTIONS) {
     s.button = document.createElement('button');
     s.button.className = 'tab';
@@ -3998,6 +4709,13 @@
       if (e.code === 'Space') { e.preventDefault(); drillToggle(); } else if (e.code === 'ArrowRight') nextRound();
       return;
     }
+    if (F.on) { // free play: a letter turns that side, Shift turns it the other way
+      if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'SELECT') return;
+      if (e.code === 'Backspace') { e.preventDefault(); playUndo(); return; }
+      const m = /^Key([A-Z])$/.exec(e.code), L = m && m[1], keysOf = { '3x3': 'RLUDFBMES', '2x2': 'RLUDFB', '4x4': 'RLUDFB', Pyraminx: 'ULRB', Skewb: 'RULB', Megaminx: 'UFRLD' };
+      if (L && keysOf[F.puz].includes(L)) { e.preventDefault(); playText(L + (e.shiftKey ? "'" : '')); }
+      return;
+    }
     if (e.code === 'Space') { e.preventDefault(); setPlaying(!S.playing); }
     else if (e.code === 'ArrowRight') { setPlaying(false); startMove(1); }
     else if (e.code === 'ArrowLeft') { setPlaying(false); startMove(-1); }
@@ -4007,12 +4725,12 @@
 
   document.addEventListener('keyup', (e) => { if (T.on && !S.page && e.code === 'Space') timerRelease(); });
   $('clock').addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button, input')) return;
     e.preventDefault();
     $('clock').setPointerCapture(e.pointerId);
     timerPress();
   });
-  $('clock').addEventListener('pointerup', (e) => { if (!e.target.closest('button')) timerRelease(); });
+  $('clock').addEventListener('pointerup', (e) => { if (!e.target.closest('button, input')) timerRelease(); });
   $('clock').addEventListener('pointercancel', () => { if (T.state === 'hold' || T.state === 'ready') { T.state = 'hold'; timerRelease(); } T.armInsp = false; });
   $('clock').addEventListener('contextmenu', (e) => e.preventDefault());
   $('scrnew').onclick = newScramble;
@@ -4021,10 +4739,19 @@
   let drag = null;
   canvas.addEventListener('pointerdown', (e) => {
     drag = { x: e.clientX, y: e.clientY, yaw: S.yaw, pitch: S.pitch };
+    if (F.on) { const r = canvas.getBoundingClientRect(); drag.hit = hitAt(F.hits, e.clientX - r.left, e.clientY - r.top); } // free play: a drag that starts on a sticker turns a layer
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => {
     if (!drag) return;
+    if (drag.hit) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.used && Math.hypot(dx, dy) > (TOUCH ? 14 : 10)) {
+        const mv = playDrag(drag.hit, dx, dy);
+        if (mv) { drag.used = true; playTurn(mv); } else drag.hit = null; // no turn goes that way: the drag turns the view instead
+      }
+      if (drag.hit) return;
+    }
     if (Q.on && Q.lock && !Q.shown && Q.kase) return; // trainer with a locked view: recognise the case from the sides you see
     S.yaw = drag.yaw + (e.clientX - drag.x) * 0.01;
     S.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01));
@@ -4034,7 +4761,7 @@
   canvas.addEventListener('pointerup', (e) => {
     const d = drag;
     drag = null;
-    if (!d || !hits || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5) return; // a drag, not a click
+    if (!d || !hits || F.on || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5) return; // a drag, not a click
     const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     const inside = (pts) => {
       let sign = 0;
@@ -4064,15 +4791,16 @@
     startDuel(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
     return true;
   };
-  if (/^#duel=/.test(location.hash)) { if (!openDuel()) showPage('home'); } else if (/^#alg=/.test(location.hash)) openAlg(); else if (!openLink() && !badLink()) showPage('home');
+  if (/^#duel=/.test(location.hash)) { if (!openDuel()) showPage('home'); } else if (/^#solve=/.test(location.hash)) openSolve(); else if (/^#alg=/.test(location.hash)) openAlg(); else if (!openLink() && !badLink()) showPage('home');
   booted = true; showLink();
   window.addEventListener('hashchange', () => {
     if (/^#duel=/.test(location.hash)) openDuel();
+    else if (/^#solve=/.test(location.hash)) openSolve();
     else if (/^#alg=/.test(location.hash)) openAlg();
     else if (!openLink() && !badLink()) showLink();
   });
 
   useFreeze(); if (bonus.lv === undefined) { bonus.lv = levelOf(xpNow()); store('tt-xp', bonus); } paintStreak();
   $('scanbtn').onclick = scanStart;
-  window.__tt = { scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
+  window.__tt = { scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve }; // handy for debugging in the console
 })();

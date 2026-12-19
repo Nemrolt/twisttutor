@@ -333,6 +333,48 @@
   .progress { display: flex; }
   .progress i.l { background: var(--gold); }
   #train { display: flex; flex-wrap: wrap; gap: 8px; }
+  #pad { display: none; }
+  #clockbtns .typed { display: flex; gap: 8px; flex-basis: 100%; max-width: 320px; margin: 0 auto; }
+  #clockbtns .typed input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 600 22px Consolas, monospace; text-align: center; }
+  #clockbtns .typed .btn { padding: 10px 16px; }
+  #clockbtns:has(.typed) { flex-wrap: wrap; justify-content: center; }
+  .tlist tr { cursor: pointer; }
+  .tlist tr:hover td { background: var(--sel); }
+  .morestats { width: 100%; }
+  .morestats th { text-align: left; font-size: 12px; color: var(--dim); font-weight: 600; }
+  .solveview { display: flex; flex-direction: column; gap: 6px; }
+  .solveview .svtime { font: 700 40px Consolas, monospace; text-align: center; }
+  .solveview h3 { margin: 10px 0 2px; font-size: 14px; color: var(--dim); }
+  .solveview .svscr { font: 15px Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .solveview .svnote { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  body.analyse #moves { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  body.analyse #moves .mv { flex: none; }
+  body.analyse #moves .mv.stage { margin-left: 10px; box-shadow: -6px 0 0 -4px var(--accent); }
+  body.analyse #moves .mv.stage:first-child { margin-left: 0; }
+  body.analyse #controls label:nth-of-type(2) { display: none; } /* "all colours": a replayed solve always shows every colour */
+  .anfield { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+  .anfield textarea, .anfield input { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 16px Consolas, monospace; resize: vertical; }
+  .anhelp, .anmsg { display: block; color: var(--dim); }
+  .anmsg { color: var(--bad); }
+  .anwarn { padding: 8px 10px; border-radius: 8px; background: var(--badbg); border: 1px solid var(--bad); }
+  .anadvice { padding: 8px 10px; border-radius: 8px; background: var(--sel); border: 1px solid var(--accent); }
+  .antable { width: 100%; margin: 8px 0; }
+  .antable th { text-align: left; font-size: 12px; color: var(--dim); font-weight: 600; padding: 4px; }
+  .antable td { vertical-align: top; }
+  .anmoves { font: 12px Consolas, monospace; color: var(--dim); overflow-wrap: anywhere; margin-top: 2px; }
+  .ancase { font-size: 13px; margin-top: 2px; }
+  .ancase .link { padding: 0; font-weight: 600; }
+  body.play #pad { display: flex; flex-direction: column; gap: 8px; flex: none; }
+  body.play #moves, body.play #controls, body.play #algs, body.play #train, body.play #hint { display: none; }
+  .padinfo { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; font-size: 15px; min-height: 24px; }
+  .padinfo b { font-variant-numeric: tabular-nums; }
+  .padinfo small { color: var(--dim); font-size: 13px; }
+  .padwin { color: var(--accent2); font-size: 18px; }
+  .padkeys { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 6px; max-width: 560px; }
+  .padkeys .btn { padding: 8px 0; min-width: 0; min-height: 44px; font: 600 16px Consolas, monospace; }
+  #pad .seg { max-width: 560px; }
+  #pad .seg .btn { padding: 10px 6px; min-height: 44px; }
+  #pad .btn:disabled { opacity: .45; cursor: default; }
   #train:empty { display: none; }
   #train .btn { flex: 1 1 30%; padding: 12px 10px; font-size: 15px; }
   body.puz #full, body.puz #white { visibility: hidden; }
@@ -524,6 +566,7 @@
     <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="scr"><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="hint">drag to rotate · double-click to reset view</div></div>
     <div id="algs"></div>
     <div id="train"></div>
+    <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
       <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
@@ -561,6 +604,7 @@
 <script src="solver4.js"></script>
 <script src="puzzles.js"></script>
 <script src="megasolver.js"></script>
+<script src="analyze.js"></script>
 <script src="app.js"></script>
 <script>
   // Offline copy (only possible when the page comes from a web address, not from a file on disk).

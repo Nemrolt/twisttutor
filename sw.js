@@ -1,8 +1,8 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twisttutor-v2';
-const FILES = ['./', 'index.html', 'app.js', 'cube.js', 'solver.js', 'solver4.js', 'puzzles.js', 'megasolver.js', 'bld.js', 'data/extra.js', 'i18n.js', 'data/algs.js', 'data/learn.js', 'data/sets2.js', 'data/sets3.js', 'data/sets4.js', 'data/sets5.js', 'data/sets6.js', 'data/sets7.js', 'data/sets8.js', 'data/sets9.js', 'data/sets10.js', 'data/extra2.js', 'data/extra3.js', 'data/extra4.js', 'data/more.js', 'data/other.js', 'manifest.json', 'icon.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const CACHE = 'twisttutor-v3';
+const FILES = ['./', 'index.html', 'app.js', 'cube.js', 'solver.js', 'solver4.js', 'puzzles.js', 'megasolver.js', 'analyze.js', 'bld.js', 'data/extra.js', 'i18n.js', 'data/algs.js', 'data/learn.js', 'data/sets2.js', 'data/sets3.js', 'data/sets4.js', 'data/sets5.js', 'data/sets6.js', 'data/sets7.js', 'data/sets8.js', 'data/sets9.js', 'data/sets10.js', 'data/extra2.js', 'data/extra3.js', 'data/extra4.js', 'data/more.js', 'data/other.js', 'manifest.json', 'icon.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
 
 self.addEventListener('install', (e) => {
