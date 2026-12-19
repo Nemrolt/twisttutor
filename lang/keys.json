@@ -4737,5 +4737,8 @@
  "+2 seconds",
  "Did not finish",
  "Statistics show up after your first solves.",
- "No solves in this session yet."
+ "No solves in this session yet.",
+ "Continue",
+ "Start",
+ "Open"
 ]

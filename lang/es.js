@@ -4737,5 +4737,8 @@ window.TT_LANG = {
  "+2 seconds": "+2 segundos",
  "Did not finish": "No resuelto",
  "Statistics show up after your first solves.": "Las estadísticas aparecen después de tus primeras resoluciones.",
- "No solves in this session yet.": "Aún no hay resoluciones en esta sesión."
+ "No solves in this session yet.": "Aún no hay resoluciones en esta sesión.",
+ "Continue": "Continuar",
+ "Start": "Empezar",
+ "Open": "Abrir"
 };

@@ -4737,5 +4737,8 @@ window.TT_LANG = {
  "+2 seconds": "+2 सेकंड",
  "Did not finish": "पूरा नहीं हुआ",
  "Statistics show up after your first solves.": "आँकड़े पहले कुछ सॉल्व के बाद दिखेंगे।",
- "No solves in this session yet.": "इस सेशन में अभी कोई सॉल्व नहीं है।"
+ "No solves in this session yet.": "इस सेशन में अभी कोई सॉल्व नहीं है।",
+ "Continue": "जारी रखें",
+ "Start": "शुरू करें",
+ "Open": "खोलें"
 };

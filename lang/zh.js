@@ -4737,5 +4737,8 @@ window.TT_LANG = {
  "+2 seconds": "+2 秒",
  "Did not finish": "未完成",
  "Statistics show up after your first solves.": "前几次还原后会显示统计。",
- "No solves in this session yet.": "本次练习还没有还原记录。"
+ "No solves in this session yet.": "本次练习还没有还原记录。",
+ "Continue": "继续",
+ "Start": "开始",
+ "Open": "打开"
 };

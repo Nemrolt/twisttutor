@@ -4737,5 +4737,8 @@ window.TT_LANG = {
  "+2 seconds": "+2 giây",
  "Did not finish": "Không hoàn thành",
  "Statistics show up after your first solves.": "Thống kê sẽ hiện sau vài lần giải đầu tiên.",
- "No solves in this session yet.": "Phiên này chưa có lần giải nào."
+ "No solves in this session yet.": "Phiên này chưa có lần giải nào.",
+ "Continue": "Tiếp tục",
+ "Start": "Bắt đầu",
+ "Open": "Mở"
 };

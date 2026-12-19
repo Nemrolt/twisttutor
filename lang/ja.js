@@ -4737,5 +4737,8 @@ window.TT_LANG = {
  "+2 seconds": "+2秒",
  "Did not finish": "できなかった",
  "Statistics show up after your first solves.": "最初の何回か解くと、統計が出ます。",
- "No solves in this session yet.": "今回はまだ解いていません。"
+ "No solves in this session yet.": "今回はまだ解いていません。",
+ "Continue": "続ける",
+ "Start": "はじめる",
+ "Open": "開く"
 };

@@ -3450,7 +3450,7 @@
     const t = theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
     document.documentElement.dataset.theme = t;
     const meta = document.querySelector('meta[name=theme-color]');
-    if (meta) meta.content = t === 'light' ? '#ffffff' : '#181c2e';
+    if (meta) meta.content = t === 'light' ? '#F5F6F8' : '#0B1020';
   }
   function langSelect() {
     const sel = document.createElement('select');
@@ -3465,6 +3465,17 @@
     const h = [...document.querySelectorAll('#cases h2')].find((el) => el._g === g);
     if (h && set.g.indexOf(g) > 0) h.scrollIntoView({ block: 'start' }); // the first step: stay at the top, where the course starts
   }
+  // drawn icons for the home tiles (24 px grid, stroke only)
+  const TILE_ICONS = {
+    check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/>',
+    review: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4"/><path d="M12 8.5v4l2.5 1.5"/>',
+    day: '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+    cube: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    turn: '<path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4.5v4h-4"/>',
+    timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/>',
+    play: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="m10.2 9.2 5 2.8-5 2.8z"/>',
+    chart: '<path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/>',
+  };
   function buildHome(box) {
     const wrap = document.createElement('div');
     wrap.className = 'home';
@@ -3477,12 +3488,17 @@
       b.onclick = go;
       return b;
     };
-    window.LOGO.play(add('canvas')); // the animated logo
-    wrap.firstChild.id = 'hero';
-    wrap.firstChild.setAttribute('role', 'img'); wrap.firstChild.setAttribute('aria-label', 'A turning cube');
+    // the stage: the animated logo on its dark ground, with the one main action beside it
+    const stage = document.createElement('div'), sbody = document.createElement('div'), cv = document.createElement('canvas');
+    stage.className = 'stage'; sbody.className = 'stagebody';
+    cv.id = 'hero'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'A turning cube');
+    stage.appendChild(sbody); stage.appendChild(cv);
+    window.LOGO.play(cv);
+    const main = (title, sub, go, word) => { const b = choice(sbody, true, title, sub, go); b.dataset.go = tr(word); return b; };
     if (!level) { // first visit: say what this is and ask one question
-      add('h2', '', "Learn to solve a Rubik's cube");
-      add('p', '', 'Free. No account. No ads. Works offline.');
+      add('h2', '', "Learn to solve a Rubik's cube", sbody);
+      add('p', '', 'Free. No account. No ads. Works offline.', sbody);
+      wrap.appendChild(stage);
       const ch = add('div', 'choices');
       const pick = (lv, set) => () => { level = lv; keep('tt-level', lv); askNext = true; selectSet(set); };
       choice(ch, true, "I'm new", 'Teach me step by step', pick('new', BEGIN));
@@ -3495,33 +3511,39 @@
       const n = streakNow();
       add('h2', '', 'Welcome back');
       add('p', '', n > 1 ? n + '-day streak' : 'Free. No account. No ads. Works offline.');
-      const ch = add('div', 'choices');
+      wrap.appendChild(stage);
       const next = level === 'new' ? BEGIN.g.find((g) => !learned.has(stepKey(BEGIN, g))) : null;
       let last = null;
       try { last = JSON.parse(localStorage.getItem('tt-last')); } catch (e) { /* ignore */ }
       const lastSet = last && [...COURSES, ...SETS].find((s) => s.id === last[0]);
       if (next) {
-        choice(ch, true, learned.size ? 'Continue the course' : 'Start the course', next.n, () => gotoStep(BEGIN, next));
+        main(next.n, learned.size ? 'Continue the course' : 'Start the course', () => gotoStep(BEGIN, next), learned.size ? 'Continue' : 'Start');
         const done = BEGIN.g.filter((g) => learned.has(stepKey(BEGIN, g))).length;
-        add('div', 'progress').innerHTML = '<i style="width:' + Math.round(100 * done / BEGIN.g.length) + '%"></i>';
-        add('small', '', done + ' of ' + BEGIN.g.length + ' steps done').style.color = 'var(--dim)';
-      } else if (lastSet) choice(ch, true, 'Continue where you left off', lastSet.n + ' · ' + last[1], () => { selectSet(lastSet, last[1]); showDetail(); });
-      else choice(ch, true, 'Browse algorithms', 'F2L, OLL, PLL', () => { askNext = true; selectSet(algSet); });
+        add('div', 'progress', '', sbody).innerHTML = '<i style="width:' + Math.round(100 * done / BEGIN.g.length) + '%"></i>';
+        add('small', 'steps', done + ' of ' + BEGIN.g.length + ' steps done', sbody);
+      } else if (lastSet) main(lastSet.n + ' · ' + last[1], 'Continue where you left off', () => { selectSet(lastSet, last[1]); showDetail(); }, 'Continue');
+      else main('Browse algorithms', 'F2L, OLL, PLL', () => { askNext = true; selectSet(algSet); }, 'Open');
       const grid = add('div', 'tilegrid');
-      const tile = (big, label, go) => { const b = add('button', 'tile', '', grid); add('b', 'notr', big, b); add('small', '', label, b); b.onclick = go; };
+      const tile = (icon, big, label, go) => { // a drawn icon, a label, and a number when there is one
+        const b = add('button', 'tile' + (big ? ' val' : ''), '', grid);
+        b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true">' + TILE_ICONS[icon] + '</svg>');
+        add('small', '', label, b);
+        if (big) add('b', 'notr', big, b);
+        b.onclick = go;
+      };
       const due = dueCount(), mine = daily[dayKey()];
-      tile(due ? String(due) : '✔', due ? 'Reviews due' : 'Nothing to review', () => selectSet(TRAIN));
-      tile(mine ? fmtTime(mine) : '🎲', "Today's scramble", startDaily);
-      tile('🧩', 'Solve my cube', () => selectSet(FULL));
-      if (level === 'new') tile('↻', 'Move practice', () => selectSet(DRILL)); else tile('⏱', 'Timer', () => selectSet(TIMER));
-      tile('🎮', 'Free play', () => selectSet(PLAY));
-      if (level === 'new') tile('⏱', 'Timer', () => selectSet(TIMER)); else tile('📊', 'Solve analysis', () => selectSet(ANALYZE));
+      tile(due ? 'review' : 'check', due ? String(due) : '', due ? 'Reviews due' : 'Nothing to review', () => selectSet(TRAIN));
+      tile('day', mine ? fmtTime(mine) : '', "Today's scramble", startDaily);
+      tile('cube', '', 'Solve my cube', () => selectSet(FULL));
+      if (level === 'new') tile('turn', '', 'Move practice', () => selectSet(DRILL)); else tile('timer', '', 'Timer', () => selectSet(TIMER));
+      tile('play', '', 'Free play', () => selectSet(PLAY));
+      if (level === 'new') tile('timer', '', 'Timer', () => selectSet(TIMER)); else tile('chart', '', 'Solve analysis', () => selectSet(ANALYZE));
       if (gearData()) choice(add('div', 'choices'), false, 'Which cube should I buy?', 'Cubes, timers and more, for every level', () => openGear('home')).classList.add('slim', 'gearhome');
       if (days.length) {
         const done = today.d === dayKey() ? today.n : 0;
-        add('small', '', "Today's goal").style.color = 'var(--dim)';
+        add('small', 'goal', "Today's goal");
         add('div', 'progress').innerHTML = '<i style="width:' + Math.min(100, 100 * done / GOAL) + '%"></i>';
-        add('small', '', Math.min(done, GOAL) + ' of ' + GOAL + ' done' + (done >= GOAL ? ' ✔' : '')).style.color = 'var(--dim)';
+        add('small', 'goal', Math.min(done, GOAL) + ' of ' + GOAL + ' done' + (done >= GOAL ? ' ✔' : ''));
       }
       const foot = add('p', 'foot');
       add('button', 'link', level === 'new' ? 'I can already solve the cube' : 'Show me the beginner course', foot).onclick = () => {
