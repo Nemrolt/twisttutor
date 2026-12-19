@@ -2163,13 +2163,13 @@
       const b = document.createElement('button');
       b.className = 'pill' + (tabSet(t) === set ? ' on' : '');
       b.textContent = tabLabel(t);
-      b.onclick = () => { askNext = true; selectSet(tabSet(t)); };
+      b.onclick = () => { askNext = true; const to = tabSet(t), pg = pageOf(to); if (pg) askList = pageOf(set) === pg || wasList[pg]; selectSet(to); };
       if (tabSet(t) === set) sec.last = t;
       row.appendChild(b);
     }
     const on = row.querySelector('.on'); // keep the current tab in view when the row scrolls
     if (on) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
-    $('list').classList.remove('choosing');
+    $('list').classList.toggle('choosing', listView && !!pageOf(set));
     if (COURSES.includes(set)) { buildCoursePicker(set, pick); return; }
     if (!ALGSETS.includes(set)) return;
     buildSetPicker(set, pick);
@@ -2177,6 +2177,32 @@
 
   // ---------- the algorithm sets: puzzle, method (3x3), then the sets as a learning path ----------
   let choosing = false, askNext = false; // the 3x3 method choice shows on the first visit (askNext: opened from a menu, not from a link) or when asked for
+  // Two states on Learn > Courses and Practice > Algorithms: "choosing" shows the picker alone, "open" shows a bar back to it, then the course or set.
+  let listView = false, askList = false; // askList: the next selectSet shows the picker (a menu tap, a puzzle or method tap); links open the item
+  const wasList = { learn: !raw('tt-learnpuz'), algs: !raw('tt-algpick') }; // how each page looked when the user left it; nothing opened yet = the picker
+  const pageOf = (set) => (COURSES.includes(set) ? 'learn' : ALGSETS.includes(set) ? 'algs' : null);
+  function backToList() { listView = true; wasList[pageOf(S.set)] = true; showNav(S.set); $('list').scrollTop = 0; }
+  function itemHead(pick, back, trail, name, r, fam) { // the open state: a bar back to the list, the name, what it gets you, before / after
+    const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
+    const bar = el('button', 'backbar');
+    el('b', '', back, bar);
+    el('span', 'notr', trail, bar);
+    bar.onclick = backToList;
+    el('h2', 'picktitle notr', name);
+    if (!r) return;
+    const box = el('div', 'setinfo');
+    el('p', '', r.text, box);
+    for (const [label, ids] of [['Learn first:', r.first], ['Next:', r.next]]) {
+      const to = ids.map(courseLink).filter(Boolean);
+      if (!to.length) continue;
+      const line = el('div', 'links', '', box);
+      el('span', '', label, line);
+      for (const x of to) {
+        const nm = COURSES.includes(x) || !ALGSETS.includes(x) ? tr(itemLabel(x)) : tr(x.n) + (famOf(x) !== fam ? ' · ' + famOf(x) : '');
+        el('button', 'link notr', nm, line).onclick = () => selectSet(x);
+      }
+    }
+  }
   const openFold = new Set(); // the paths whose "More sets for later" is open
   const lastIn = {}; // the last set opened per method or puzzle, to come back to it
   const methodOf = (a) => (famOf(a) !== '3x3' ? famOf(a) : PATH_OF[a.id] ? PATH_OF[a.id].m : null);
@@ -2195,11 +2221,18 @@
   function buildSetPicker(set, pick) {
     const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
     const fam = famOf(set);
+    if (!listView) { // open: only the bar back to the list, then the set
+      const m = fam !== '3x3' ? fam : methodOf(set) || raw('tt-method') || 'CFOP', mi = METHOD_INFO.find((x) => x.id === methodOf(set));
+      if (fam === '3x3' && methodOf(set)) keep('tt-method', m); // a set opened from a course or the search also counts as the choice
+      lastIn[m] = set;
+      itemHead(pick, '‹ All sets', fam + (fam === '3x3' && mi ? ' · ' + tr(mi.n) : ''), tr(set.n), PATH_OF[set.id], fam);
+      return;
+    }
     const top = el('div', 'fams'); // first the puzzle
     for (const f of [...new Set(ALGSETS.map(famOf))]) {
       const b = el('button', 'pill notr' + (f === fam ? ' on' : ''), f, top);
       if (f === fam) b.setAttribute('aria-current', 'true');
-      b.onclick = () => { askNext = true; selectSet(startOf(f)); };
+      b.onclick = () => { askNext = true; askList = true; selectSet(startOf(f)); };
     }
     let m = fam;
     if (fam === '3x3') {
@@ -2215,7 +2248,7 @@
           el('b', 'notr', tr(mi.n), sp);
           el('small', '', mi.text, sp);
           if (mi.id === now) { b.setAttribute('aria-current', 'true'); el('i', '', '✔', b); }
-          b.onclick = () => { keep('tt-method', mi.id); choosing = false; selectSet(firstOf('3x3', mi.id)); };
+          b.onclick = () => { keep('tt-method', mi.id); choosing = false; askList = true; selectSet(firstOf('3x3', mi.id)); };
         }
         el('small', '', 'Learning ZZ or Petrus? They finish with the CFOP sets for the top layer, so pick CFOP.', box);
         return;
@@ -2227,7 +2260,7 @@
       for (const mi of METHOD_INFO) {
         const b = el('button', 'pill notr' + (mi.id === m ? ' on' : ''), tr(mi.short), row);
         if (mi.id === m) b.setAttribute('aria-current', 'true');
-        b.onclick = () => { keep('tt-method', mi.id); selectSet(firstOf('3x3', mi.id)); };
+        b.onclick = () => { keep('tt-method', mi.id); askList = true; selectSet(firstOf('3x3', mi.id)); };
       }
       el('button', 'link', 'Which one?', row).onclick = () => { choosing = true; showNav(S.set); $('list').scrollTop = 0; };
     }
@@ -2263,21 +2296,6 @@
         if (now) openFold.add(key); else openFold.delete(key);
       };
     }
-    const r = PATH_OF[set.id]; // the open set: what it does, what comes before and after
-    if (!r) return;
-    const box = el('div', 'setinfo');
-    el('b', 'notr', tr(set.n), box);
-    el('p', '', r.text, box);
-    for (const [label, ids] of [['Learn first:', r.first], ['Next:', r.next]]) {
-      const to = ids.map(linkTarget).filter(Boolean);
-      if (!to.length) continue;
-      const line = el('div', 'links', '', box);
-      el('span', '', label, line);
-      for (const x of to) {
-        const name = COURSES.includes(x) ? tr(itemLabel(x)) : tr(x.n) + (famOf(x) !== fam ? ' · ' + famOf(x) : '');
-        el('button', 'link notr', name, line).onclick = () => selectSet(x);
-      }
-    }
   }
 
   // ---------- the courses: puzzle first, then its courses in the order to take them ----------
@@ -2297,13 +2315,13 @@
     const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
     const fam = famOf(set);
     lastCourse[fam] = set;
-    keep('tt-learnpuz', fam);
+    if (!listView) { itemHead(pick, '‹ All courses', fam, tr(itemLabel(set)), CPATH_OF[set.id], fam); return; } // open: only the bar back to the list, then the course
     const top = el('div', 'fams'); // first the puzzle
     for (const f of FAMS) {
       if (!COURSES.some((c) => famOf(c) === f)) continue;
       const b = el('button', 'pill notr' + (f === fam ? ' on' : ''), f, top);
       if (f === fam) b.setAttribute('aria-current', 'true');
-      b.onclick = () => selectSet(courseStart(f));
+      b.onclick = () => { askList = true; selectSet(courseStart(f)); };
     }
     const row = (c, mark, to) => { // one course: number, name, what it teaches, progress
       const li = el('li', '', '', to), b = el('button', 'step' + (c === set ? ' on' : ''), '', li), r = CPATH_OF[c.id];
@@ -2336,21 +2354,6 @@
         fold.setAttribute('aria-expanded', now ? 'true' : 'false');
         if (now) openFold.add(fk); else openFold.delete(fk);
       };
-    }
-    const r = CPATH_OF[set.id]; // the open course: what it gets you, what comes before and after
-    if (!r) return;
-    const box = el('div', 'setinfo');
-    el('b', 'notr', tr(itemLabel(set)), box);
-    el('p', '', r.text, box);
-    for (const [label, ids] of [['Learn first:', r.first], ['Next:', r.next]]) {
-      const to = ids.map(courseLink).filter(Boolean);
-      if (!to.length) continue;
-      const line = el('div', 'links', '', box);
-      el('span', '', label, line);
-      for (const x of to) {
-        const name = COURSES.includes(x) || !ALGSETS.includes(x) ? tr(itemLabel(x)) : tr(x.n) + (famOf(x) !== fam ? ' · ' + famOf(x) : '');
-        el('button', 'link notr', name, line).onclick = () => selectSet(x);
-      }
     }
   }
 
@@ -2385,7 +2388,7 @@
   function gotoStep(set, g) { // open a course at one step
     selectSet(set);
     const h = [...document.querySelectorAll('#cases h2')].find((el) => el._g === g);
-    if (h) h.scrollIntoView({ block: 'start' });
+    if (h && set.g.indexOf(g) > 0) h.scrollIntoView({ block: 'start' }); // the first step: stay at the top, where the course starts
   }
   function heroSpin(cv) { // the slowly turning cube on the home screen
     const size = 170, dpr = Math.min(2, window.devicePixelRatio || 1), c = cv.getContext('2d');
@@ -3566,6 +3569,11 @@
     document.querySelectorAll('.toast.hint').forEach((t) => t.remove());
     choosing = askNext && famOf(set) === '3x3' && ALGSETS.includes(set) && !raw('tt-method'); // first visit: ask for the method
     askNext = false;
+    listView = !!pageOf(set) && (askList || choosing); // the picker alone, or the course / set opened
+    askList = false;
+    if (pageOf(set)) wasList[pageOf(set)] = listView;
+    if (!listView && COURSES.includes(set)) keep('tt-learnpuz', famOf(set));
+    if (!listView && ALGSETS.includes(set)) keep('tt-algpick', set.id);
     showNav(set);
     $('search').value = '';
     P.on = set === SOLVER;
@@ -3595,7 +3603,7 @@
     if (P.on) { refreshSolver(); return; }
     let pick = null;
     for (const g of set.g) for (const k of g.c) if (!pick || k.n === caseName) { if (!pick || k.n === caseName) pick = [k, g.n]; }
-    if (!pick) { buildList(); if (S.kase) selectCase(S.kase, S.group, null); return; } // empty favorites: keep showing the current case
+    if (!pick) { buildList(); if (S.kase) selectCase(S.kase, S.group, null); if (set !== FAV) $('list').scrollTop = 0; return; } // empty favorites: keep showing the current case
     S.kase = pick[0];
     buildList();
     selectCase(pick[0], pick[1], document.querySelector('.card.on'));
@@ -3605,7 +3613,7 @@
   // ---------- wiring ----------
   // The five places. Each one (except Home and Me) has a row of tabs under the header.
   const ALGSETS = SETS.slice(1);
-  let algSet = ALGSETS[0];
+  let algSet = ALGSETS.find((a) => a.id === raw('tt-algpick')) || ALGSETS[0];
   let courseSet = courseStart(FAMS.includes(raw('tt-learnpuz')) ? raw('tt-learnpuz') : '3x3') || BEGIN; // the course the Learn tab opens: on the puzzle chosen last time
   const ICON = {
     home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -3632,7 +3640,13 @@
     const label = document.createElement('span');
     label.textContent = s.label;
     s.button.appendChild(label);
-    s.button.onclick = () => { if (s.tabs) { askNext = true; selectSet(tabSet(s.last || s.tabs[0])); } else showPage(s.id); };
+    s.button.onclick = () => {
+      if (!s.tabs) { showPage(s.id); return; }
+      askNext = true;
+      const to = tabSet(s.last || s.tabs[0]), pg = pageOf(to);
+      if (pg) askList = (!S.page && pageOf(S.set) === pg) || wasList[pg]; // a second tap goes back to the list; coming back shows it as it was left
+      selectSet(to);
+    };
     $('sets').appendChild(s.button);
   }
   $('logo').onclick = () => showPage('home');
@@ -3758,6 +3772,7 @@
   let last = null;
   try { last = JSON.parse(localStorage.getItem('tt-last')); } catch (e) { /* ignore */ }
   const startSet = (last && [BEGIN, ...MORE, ...SETS].find((s) => s.id === last[0])) || BEGIN; // first visit: the beginner course
+  askList = !!pageOf(startSet) && wasList[pageOf(startSet)]; // the start is not a choice: keep how each page was left
   selectSet(startSet, last && last[1]);
   const openDuel = () => { // a challenge link from a friend: #duel=<scramble seed>-<their time in ms>
     const m = /^#duel=(\d{1,10})(?:-(\d{1,8}))?$/.exec(location.hash);

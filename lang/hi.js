@@ -1962,5 +1962,7 @@ window.TT_LANG = {
  "Other speed methods": "दूसरे स्पीड तरीके",
  "Each one is a whole way to solve the cube, instead of CFOP. You need only one.": "हर एक CFOP की जगह क्यूब हल करने का पूरा तरीका है। आपको सिर्फ़ एक चाहिए।",
  "Special goals": "खास लक्ष्य",
- "{1} steps": "{1} स्टेप"
+ "{1} steps": "{1} स्टेप",
+ "‹ All courses": "‹ सभी कोर्स",
+ "‹ All sets": "‹ सभी सेट"
 };

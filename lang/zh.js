@@ -1962,5 +1962,7 @@ window.TT_LANG = {
  "Other speed methods": "其他速拧方法",
  "Each one is a whole way to solve the cube, instead of CFOP. You need only one.": "每一种都是解魔方的完整方法，用来代替 CFOP。你只需要学一种。",
  "Special goals": "特别目标",
- "{1} steps": "{1} 步"
+ "{1} steps": "{1} 步",
+ "‹ All courses": "‹ 全部课程",
+ "‹ All sets": "‹ 全部公式集"
 };

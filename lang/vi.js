@@ -1962,5 +1962,7 @@ window.TT_LANG = {
  "Other speed methods": "Các phương pháp tốc độ khác",
  "Each one is a whole way to solve the cube, instead of CFOP. You need only one.": "Mỗi cái là một cách giải khối hoàn chỉnh, thay cho CFOP. Bạn chỉ cần học một cái.",
  "Special goals": "Mục tiêu đặc biệt",
- "{1} steps": "{1} bước"
+ "{1} steps": "{1} bước",
+ "‹ All courses": "‹ Tất cả khóa học",
+ "‹ All sets": "‹ Tất cả bộ"
 };

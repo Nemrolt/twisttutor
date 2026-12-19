@@ -1962,5 +1962,7 @@ window.TT_LANG = {
  "Other speed methods": "Outros métodos de velocidade",
  "Each one is a whole way to solve the cube, instead of CFOP. You need only one.": "Cada um é um jeito completo de resolver o cubo, no lugar do CFOP. Você só precisa de um.",
  "Special goals": "Objetivos especiais",
- "{1} steps": "{1} passos"
+ "{1} steps": "{1} passos",
+ "‹ All courses": "‹ Todos os cursos",
+ "‹ All sets": "‹ Todos os sets"
 };

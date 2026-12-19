@@ -1962,5 +1962,7 @@ window.TT_LANG = {
  "Other speed methods": "ほかのスピード解法",
  "Each one is a whole way to solve the cube, instead of CFOP. You need only one.": "どれもCFOPのかわりになる、キューブを解く完全な方法です。1つだけおぼえればOKです。",
  "Special goals": "とくべつな目標",
- "{1} steps": "{1}ステップ"
+ "{1} steps": "{1}ステップ",
+ "‹ All courses": "‹ すべてのコース",
+ "‹ All sets": "‹ すべてのセット"
 };
