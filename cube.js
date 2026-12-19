@@ -185,6 +185,7 @@
   // END turned, so we look for the way of holding the solved cube from which undoing the algorithm lands in the normal orientation.
   function startState(moves, size) {
     const n = size || 3, e = (n - 1) / 2, back = invertMoves(moves);
+    if (moves.pre) { const c = solved(n); applyMoves(c, moves.pre); applyMoves(c, back); return c; } // a case that does not end on a solved cube
     const home = (cubies) => (e === 0.5
       ? cubies.some((c) => c.home.every((v) => v === -e) && c.pos.every((v) => v === -e) && c.rot.every((v, i) => v === (i % 4 === 0 ? 1 : 0)))
       : cubies.every((c) => inner(c) !== 2 || c.home.every((v, i) => Math.abs(v) < e || c.pos[i] === v)));

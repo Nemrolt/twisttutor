@@ -32,7 +32,7 @@
   const modelName = (k) => ORIGIN.get(k).set.model || puzOf(k); // a set may use its own letters for a puzzle
   function parseFor(k, text) { // the moves of an algorithm, for whatever puzzle the case belongs to
     const pz = puzOf(k);
-    if (!pz) return C.parseAlg(text, sizeOf(k));
+    if (!pz) { const mv = C.parseAlg(text, sizeOf(k)); if (k.pre) mv.pre = C.parseAlg(k.pre, 3); return mv; } // pre: the case ends in a later step, not solved
     const name = modelName(k), mv = Z.parse(name, text);
     const alg = k.a.find((x) => x.m === text); // an alternative may leave the puzzle held another way
     mv.puz = name; mv.end = (alg && alg.end) || k.end || ''; mv.alt = !!ORIGIN.get(k).set.alt;
@@ -118,10 +118,11 @@
     ['CFOP method: the main sets', ['F2L', '2-Look-OLL', '2-Look-PLL', 'OLL', 'PLL']],
     ['CFOP method: extra sets for advanced solvers', ['Winter-Variation', 'COLL', 'OLLCP', 'ZBLL']],
     ['CFOP with one hand', ['OH-OLL', 'OH-PLL']],
-    ['Roux method', ['CMLL']],
+    ['Roux method: the main sets', ['CMLL', 'LSE']],
+    ['Roux method: extra set for advanced solvers', ['EOLR']],
     ['Just for fun', ['Patterns']],
   ];
-  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'Patterns': true, 'CMLL': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
+  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'Patterns': true, 'CMLL': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
 
   const S = {
@@ -256,7 +257,7 @@
     }
     $('status').textContent = D.on ? 'Move #' + D.count : P.on && P.solution === null
       ? P.placements.filter(Boolean).length + ' / 4 edges marked'
-      : S.idx >= S.moves.length && !S.moves.fwd ? 'Solved ✔' : 'Move ' + S.idx + ' / ' + S.moves.length;
+      : S.idx >= S.moves.length && !S.moves.fwd ? (S.moves.pre ? 'Step done ✔' : 'Solved ✔') : 'Move ' + S.idx + ' / ' + S.moves.length;
   }
 
   // ---------- selection ----------
@@ -2077,6 +2078,8 @@
     ['Finger tricks', 'Turning a side with one finger push instead of the whole hand. It makes turning faster and smoother.'],
     ['Roux', 'A speed method: two blocks on the sides, then the top corners, then the last six edges.'],
     ['CMLL', 'The Roux step that solves the four top corners with one algorithm. There are 42 cases.'],
+    ['LSE', 'The last step of Roux: the last six edges. First turn all six edges the right way (4a), then put the left and the right edge in place (4b), then finish the four edges of the middle strip (4c). An edge is flipped when its yellow or white sticker does not point up or down. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back.'],
+    ['EOLR', 'An advanced Roux set. One algorithm turns the last six edges the right way and at the same time brings the left and the right edge to the bottom, ready to be put in with M2. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back.'],
     ['One-handed', 'Solving with one hand only. Its own event at competitions, with algorithms picked for one hand.'],
     ['Blindfolded', 'Memorise the cube, then solve it without looking. The time for memorising counts.'],
     ['Buffer', 'In blindfolded solving: the place every swap goes through.'],
@@ -2085,7 +2088,7 @@
     ['Cutoff', 'A time you must beat in your first solves of a round to be allowed to do the rest.'],
     ['Pattern', 'A pretty picture made from a solved cube with a short series of turns.'],
   ];
-  const WORD_OF = { 'Cross': 'Cross', 'F2L': 'F2L', '2-Look-OLL': '2-Look OLL', 'OLL': 'OLL', '2-Look-PLL': '2-Look PLL', 'PLL': 'PLL', 'Winter-Variation': 'Winter Variation', 'COLL': 'COLL', 'OLLCP': 'OLLCP', 'ZBLL': 'ZBLL' };
+  const WORD_OF = { 'Cross': 'Cross', 'F2L': 'F2L', '2-Look-OLL': '2-Look OLL', 'OLL': 'OLL', '2-Look-PLL': '2-Look PLL', 'PLL': 'PLL', 'Winter-Variation': 'Winter Variation', 'COLL': 'COLL', 'OLLCP': 'OLLCP', 'ZBLL': 'ZBLL', 'CMLL': 'CMLL', 'LSE': 'LSE', 'EOLR': 'EOLR' };
   function showWord(word) {
     const w = WORDS.find((x) => x[0] === word);
     if (!w) return;
@@ -2346,7 +2349,8 @@
     const sz = sizeOf(k), lim = (sz - 1) / 2;
     try { moves = C.parseAlg(text, sz); } catch (e) { return 'I cannot read that. Use letters like R U R\' U2, separated by spaces.'; }
     if (!moves.length) return 'Type the moves first.';
-    const st = C.startState(C.parseAlg(k.a[0].m, sz), sz), ref = C.solved(sz), m = k.mask || MASK[ORIGIN.get(k).set.id] || 'full';
+    const st = C.startState(parseFor(k, k.a[0].m), sz), ref = C.solved(sz), m = k.mask || MASK[ORIGIN.get(k).set.id] || 'full';
+    if (k.pre) C.applyMoves(ref, C.parseAlg(k.pre, 3));
     C.applyMoves(st, moves);
     C.normalize(st);
     const same = () => {
@@ -2736,7 +2740,7 @@
   function setupText(moves) { // the turns that take a solved puzzle to the start position of these moves
     if (moves.end || moves.fwd) return ''; // ends lying on another side: no simple way back
     const puz = moves.puz || '';
-    return moves.slice().reverse().map((mv) => {
+    return (moves.pre ? moves.pre.map((mv) => mv.text).join(' ') + ' ' : '') + moves.slice().reverse().map((mv) => {
       const t = mv.text;
       if (puz === 'Megaminx') return t.includes("'") ? t.replace("'", '') : t.replace(/^([A-Za-z]+)/, "$1'");
       if (t.endsWith("'")) return t.slice(0, -1);
@@ -3003,7 +3007,7 @@
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (puzOf(kase)) { Z.render(c, size, size, modelFor(parseFor(kase, kase.a[0].m)), { zoom: 0.95 }); return; }
-    const state = kase.fwd ? C.solved(3) : C.startState(C.parseAlg(kase.a[0].m, sizeOf(kase)), sizeOf(kase));
+    const state = kase.fwd ? C.solved(3) : C.startState(parseFor(kase, kase.a[0].m), sizeOf(kase));
     if (kase.fwd) C.applyMoves(state, C.parseAlg(kase.a[0].m, 3));
     const opts = { yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: mask(kase), zoom: 1.05 };
     if ((ISO_THUMB[ORIGIN.get(kase).set.id] && !kase.top) || sizeOf(kase) !== 3) C.draw3D(c, size, size, state, opts); else C.drawTop(c, size, size, state, opts);
