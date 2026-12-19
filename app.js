@@ -384,14 +384,15 @@
       MK.alpha = stillMotion.matches ? want : want > MK.alpha ? Math.min(1, MK.alpha + dt / 260) : Math.max(0, MK.alpha - dt / 170);
       dirty = true;
     }
-    if (MK.alpha <= 0) return null;
+    if (MK.rule === 'nothing') return null;
+    if (S.anim || S.idx > 0) dirty = dirty || false; // the outlines stay on the pieces while the case plays; only the arrows fade
     let pulse = 0; // a gentle pulse for the first seconds, about 25 pictures a second; still after that, and never with reduced motion
     const age = now - MK.t0;
-    if (!stillMotion.matches && age < 7000) {
+    if (!stillMotion.matches && age < 7000 && atStart) {
       pulse = 0.5 - 0.5 * Math.cos(age / 1400 * 2 * Math.PI);
       if (now - MK.beat > 40) { MK.beat = now; dirty = true; }
     } else if (age < 7100) dirty = true; // one last still picture
-    return { pieces: MK.pieces, alpha: ease(MK.alpha), pulse, arrows: MK.rule === 'arrows', dest: MK.rule === 'arrows' };
+    return { pieces: MK.pieces, alpha: 1, arrowAlpha: ease(MK.alpha), pulse, arrows: MK.rule === 'arrows', dest: MK.rule === 'arrows' };
   }
   $('marks').checked = markOn;
   $('marks').onchange = (e) => { markOn = e.target.checked; try { localStorage.setItem('tt-marks', markOn ? '1' : '0'); } catch (err) { /* ignore */ } dirty = true; };

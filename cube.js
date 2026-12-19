@@ -357,7 +357,7 @@
       }
     }
     if (opts.marks && opts.marks.alpha > 0.01) drawMarks(ctx, opts.marks, {
-      unit: focal / dist * sc, cam, project, view,
+      unit: focal / dist * sc, cam, project, view, cubies,
       spin: (pos) => (anim && anim.layers.indexOf(pos[ax]) >= 0 ? spin : null),
     });
   }
@@ -383,10 +383,11 @@
     const pieces = marks.pieces, srcKeys = new Set();
     for (const p of pieces) for (const s of p.st) srcKeys.add(s.from.pos.join() + '|' + s.from.d);
     ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, marks.alpha));
+    const aAll = Math.max(0, Math.min(1, marks.alpha)), aArrow = aAll * Math.max(0, Math.min(1, marks.arrowAlpha === undefined ? 1 : marks.arrowAlpha));
+    ctx.globalAlpha = aArrow;
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     // 1. dashed outline on the places the pieces go (not where another marked piece already has a solid outline)
-    if (marks.dest) for (const p of pieces) for (const s of p.st) {
+    if (marks.dest && aArrow > 0.01) for (const p of pieces) for (const s of p.st) {
       if (srcKeys.has(s.to.pos.join() + '|' + s.to.d)) continue;
       const q = slot(s.to, false);
       if (!q.facing) continue;
@@ -398,11 +399,22 @@
     }
     // 2. one arrow per piece, from one of its stickers to the place that sticker goes. The arrow is an object fixed to the cube:
     //    its sticker and its arc are chosen once, in 3D, and then only projected, so it turns with the cube and never changes shape.
-    if (marks.arrows) {
+    if (marks.arrows && aArrow > 0.01) {
       const P = (q) => g.project(g.view(q));
       const face = (t) => { const f = FACE_CORNERS[t.d], n = f.d; return { n, u: f.u, c: [t.pos[0] + n[0] * 0.5, t.pos[1] + n[1] * 0.5, t.pos[2] + n[2] * 0.5] }; };
       const dot = (x, y) => x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
       const chosen = [];
+      // when two or three pieces share a colour, the arrows start on that colour, so they read as one group
+      if (pieces.length > 1 && pieces.common === undefined) {
+        let bestF = null, bestV = -1;
+        for (const f of 'UDFBRL') {
+          const sts = pieces.map((p) => p.st.find((x) => x.face === f && x.shown));
+          if (sts.some((x) => !x)) continue;
+          const v = sts.reduce((n, x) => n + (slot(x.from, false).facing ? 2 : 0) + (slot(x.to, false).facing ? 1 : 0), 0);
+          if (v > bestV) { bestV = v; bestF = f; }
+        }
+        pieces.common = bestF;
+      }
       for (const p of pieces) {
         if (p.arrow === undefined) {
           let best = null, bestScore = -Infinity;
@@ -413,7 +425,7 @@
             // in view when first shown beats out of sight; a coloured sticker beats a grey one; staying on one side reads best;
             // and not side by side with an arrow already chosen
             const near = chosen.some((m) => Math.hypot(m.mid[0] - mid[0], m.mid[1] - mid[1], m.mid[2] - mid[2]) < 0.9 && dot(m.d, d) / (m.dl * dl) > 0.85);
-            const score = (slot(st.from, false).facing ? 200 : 0) + (slot(st.to, false).facing ? 100 : 0) + (st.shown ? 20 : 0) + (st.from.d === st.to.d ? 10 : 0) - (near ? 15 : 0) - dl / 10;
+            const score = (slot(st.from, false).facing ? 200 : 0) + (slot(st.to, false).facing ? 100 : 0) + (st.shown ? 20 : 0) + (st.from.d === st.to.d ? 10 : 0) + (pieces.common && st.face === pieces.common ? 150 : 0) - (near ? 15 : 0) - dl / 10;
             if (score > bestScore) { bestScore = score; best = { st, A, B, mid, d, dl }; }
           }
           if (best) {
@@ -466,14 +478,18 @@
     }
     // 3. solid outline round every sticker of the pieces that move, on top; it follows a turning layer and pulses gently
     const pulse = marks.pulse || 0;
-    for (const p of pieces) for (const s of p.st) {
-      const q = slot(s.from, true);
+    ctx.globalAlpha = aAll;
+    const now = new Map();
+    for (const c of g.cubies) now.set(c.home.join(), c);
+    for (const p of pieces) { const c = now.get(p.home.join()); if (!c) continue; for (let d = 0; d < 6; d++) {
+      if (homeDirIndex(c, d) < 0) continue;
+      const q = slot({ pos: c.pos, d }, true);
       if (!q.facing) continue;
       const pts = q.quad(0.46);
       if (pulse) { outline(pts); ctx.strokeStyle = 'rgba(255,255,255,' + (0.38 * pulse).toFixed(3) + ')'; ctx.lineWidth = wide + u * 0.22 * pulse; ctx.stroke(); }
       outline(pts); ctx.strokeStyle = CASING; ctx.lineWidth = wide; ctx.stroke();
       outline(pts); ctx.strokeStyle = CORE; ctx.lineWidth = thin; ctx.stroke();
-    }
+    } }
     ctx.restore();
   }
 
