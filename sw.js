@@ -1,14 +1,16 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twisttutor-v4';
-const FILES = ['./', 'index.html', 'app.js', 'cube.js', 'solver.js', 'solver4.js', 'puzzles.js', 'megasolver.js', 'analyze.js', 'bld.js', 'data/extra.js', 'i18n.js', 'data/algs.js', 'data/learn.js', 'data/sets2.js', 'data/sets3.js', 'data/sets4.js', 'data/sets5.js', 'data/sets6.js', 'data/sets7.js', 'data/sets8.js', 'data/sets9.js', 'data/sets10.js', 'data/extra2.js', 'data/extra3.js', 'data/extra4.js', 'data/extra5.js', 'data/more.js', 'data/other.js', 'manifest.json', 'icon.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const CACHE = 'twisttutor-v5';
+const FILES = ['./', 'index.html', 'app.js', 'cube.js', 'solver.js', 'solver4.js', 'puzzles.js', 'megasolver.js', 'analyze.js', 'bld.js', 'data/extra.js', 'i18n.js', 'data/algs.js', 'data/learn.js', 'data/sets2.js', 'data/sets3.js', 'data/sets4.js', 'data/sets5.js', 'data/sets6.js', 'data/sets7.js', 'data/sets8.js', 'data/sets9.js', 'data/sets10.js', 'data/extra2.js', 'data/extra3.js', 'data/extra4.js', 'data/extra5.js', 'data/gear.js', 'data/more.js', 'data/other.js', 'manifest.json', 'icon.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const OPTIONAL = ['data/gear.js']; // the buying guide: a missing file must not stop the app from working offline
 const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll(FILES);
+    await c.addAll(FILES.filter((f) => !OPTIONAL.includes(f)));
+    for (const f of OPTIONAL) { try { await c.add(f); } catch (err) { /* not there (yet): the app works without it */ } }
     // the very first page load happens before this worker controls the page, so its language file was not seen:
     // fetch the browser's language now (usually still in the browser's own cache)
     const guess = ((self.navigator && navigator.language) || 'en').slice(0, 2).toLowerCase();

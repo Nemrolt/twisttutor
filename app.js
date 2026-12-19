@@ -1259,6 +1259,7 @@
       };
       wrap.appendChild(clear);
     }
+    { const tc = gearCatBy((c) => c.group === 'Timers and mats' && !/mat/i.test(c.id)); if (tc) { const p = document.createElement('p'); p.className = 'gearline'; gearLink(p, 'Want a real timer and mat? See the buying guide', tc.id); wrap.appendChild(p); } }
     box.appendChild(wrap);
   }
 
@@ -1599,6 +1600,11 @@
     el('h2', '', 'Pattern gallery');
     el('p', '', 'Twenty pretty patterns you can make from a solved cube.');
     el('button', 'btn', 'Open the pattern gallery').onclick = () => selectSet(SETS.find((x) => x.id === 'Patterns'));
+    if (gearData()) {
+      el('h2', '', 'Which cube should I buy?');
+      el('p', '', 'A research-based buying guide: the best first cube, faster cubes, other puzzles, timers and lube.');
+      el('button', 'btn', 'Open the buying guide').onclick = () => openGear('home');
+    }
     el('h2', '', 'Your first competition');
     for (const t of [
       'Official competitions are run under the rules of the World Cube Association (WCA). Anybody can take part: there are no age groups and no minimum speed. You find all competitions on the WCA website.',
@@ -1610,6 +1616,7 @@
       'You will probably be asked to help as a judge or runner for another group. It is easy, and it is how competitions work.',
     ]) el('p', '', t);
     el('button', 'btn', 'Practise with the 15 s inspection').onclick = () => { T.inspOn = true; saveTimes(); selectSet(TIMER); };
+    { const tc = gearCatBy((c) => c.group === 'Timers and mats' && !/mat/i.test(c.id)); if (tc) gearLink(wrap, 'Which timer is used at competitions?', tc.id); }
     el('h2', '', 'Beginner sheet to print');
     el('p', '', 'All steps of the beginner course with their algorithms on paper, to keep next to your cube.');
     el('button', 'btn', '🖨 Print the beginner sheet').onclick = printSheet;
@@ -2950,7 +2957,7 @@
   // full label for wide screens, short one for phones (CSS shows one of the two)
   // highlight the current place and build its row of tabs
   function showNav(set) {
-    const sec = S.page ? SECTIONS.find((s) => s.id === S.page) : sectionOf(set);
+    const sec = S.page ? SECTIONS.find((s) => s.id === (S.page === 'gear' ? 'me' : S.page)) : sectionOf(set); // the buying guide belongs to Me
     for (const s of SECTIONS) {
       s.button.classList.toggle('on', s === sec);
       if (s === sec) s.button.setAttribute('aria-current', 'page'); else s.button.removeAttribute('aria-current');
@@ -2991,7 +2998,7 @@
   const itemLink = (set) => location.origin + location.pathname + '#' + (COURSES.includes(set) ? 'course' : 'set') + '=' + encodeURIComponent(set.id || 'Beginner');
   const itemOf = (hash) => { const m = /^#(set|course)=([^&]{1,60})$/.exec(hash); if (!m) return null; let id = ''; try { id = decodeURIComponent(m[2]); } catch (e) { return null; }
     return m[1] === 'course' ? COURSES.find((c) => (c.id || 'Beginner') === id) || null : ALGSETS.find((a) => a.id === id) || null; };
-  const showLink = () => { if (!booted || location.protocol === 'file:') return; const set = S.set, open = !S.page && !listView && (COURSES.includes(set) || ALGSETS.includes(set));
+  const showLink = () => { if (!booted || location.protocol === 'file:') return; if (S.page === 'gear') { try { history.replaceState(null, '', gearHash()); } catch (e) { /* ignore */ } return; } const set = S.set, open = !S.page && !listView && (COURSES.includes(set) || ALGSETS.includes(set));
     try { history.replaceState(null, '', open ? '#' + itemLink(set).split('#')[1] : location.pathname); } catch (e) { /* ignore */ } };
   const openLink = () => { const set = itemOf(location.hash); if (!set) return false; askList = false; askNext = false; selectSet(set); return true; };
   const badLink = () => { // a #set= or #course= link whose id does not exist: say so and show the list to choose from
@@ -3223,7 +3230,7 @@
     showNav(S.set);
     const box = $('page');
     box.textContent = '';
-    (name === 'home' ? buildHome : buildMe)(box);
+    (name === 'home' ? buildHome : name === 'gear' ? buildGear : buildMe)(box);
     box.scrollTop = 0;
   }
   function applyTheme() {
@@ -3283,6 +3290,7 @@
       choice(ch, true, "I'm new", 'Teach me step by step', pick('new', BEGIN));
       choice(ch, false, 'I can solve it', 'I want to get faster', pick('fast', ALGSETS[0]));
       choice(ch, false, 'Solve my cube now', 'Enter the colours, get the moves', pick('new', FULL));
+      if (gearData()) choice(ch, false, 'Which cube should I buy?', 'A buying guide for beginners and parents', () => openGear('home')).classList.add('slim');
       if (window.i18n) { const row = add('label', 'setrow'); add('span', '', '🌐', row).style.flex = 'none'; add('span', '', 'Language', row); row.appendChild(langSelect()); }
       add('p', 'foot', 'Your progress is saved on this device only.');
     } else {
@@ -3310,6 +3318,7 @@
       if (level === 'new') tile('↻', 'Move practice', () => selectSet(DRILL)); else tile('⏱', 'Timer', () => selectSet(TIMER));
       tile('🎮', 'Free play', () => selectSet(PLAY));
       if (level === 'new') tile('⏱', 'Timer', () => selectSet(TIMER)); else tile('📊', 'Solve analysis', () => selectSet(ANALYZE));
+      if (gearData()) choice(add('div', 'choices'), false, 'Which cube should I buy?', 'Cubes, timers and more, for every level', () => openGear('home')).classList.add('slim', 'gearhome');
       if (days.length) {
         const done = today.d === dayKey() ? today.n : 0;
         add('small', '', "Today's goal").style.color = 'var(--dim)';
@@ -3322,6 +3331,413 @@
         keep('tt-level', level);
         showPage('home');
       };
+    }
+    box.appendChild(wrap);
+  }
+
+  // ---------- buying guide: which cube to buy (all content comes from window.GEAR in data/gear.js) ----------
+  // Shop links: the ONE place for affiliate codes or other addresses later. Key = the shop's name exactly as in data/gear.js.
+  //   aff: true      the shop's links are paid links: rel="sponsored", an "Ad" label on the button, the disclosure line above the buttons
+  //   add: 'ref=X'   appended to every address of that shop (after ? or &)
+  //   url: (u) => …  builds a different address from the one in data/gear.js
+  // Example: 'GAN': { aff: true, add: 'ref=twisttutor' },
+  const SHOP_LINKS = {
+  };
+  const GEAR_GROUPS = ['Cubes', 'Other puzzles', 'Smart cubes', 'Timers and mats', 'Care', 'Accessories'];
+  const GEAR_REGIONS = [['us', 'United States and Canada'], ['uk', 'United Kingdom'], ['de', 'Germany, Austria, Switzerland'], ['eu', 'Rest of Europe'], ['au', 'Australia and New Zealand'], ['in', 'India'], ['asia', 'Asia'], ['world', 'Other countries']];
+  const GEAR_LEVEL = { budget: ['Budget', 1], mid: ['Mid-range', 2], flagship: ['Flagship', 3] };
+  const G = { view: 'home', id: '' }; // what the guide shows: home | cat | product | guide | rules
+  const gearData = () => { const g = window.GEAR; return g && typeof g === 'object' ? g : null; };
+  const gearList = (v) => (Array.isArray(v) ? v.filter((x) => x !== null && x !== undefined && x !== '') : []);
+  const gearCat = (id) => { const g = gearData(); return (g && gearList(g.cats).find((c) => c.id === id)) || null; };
+  const gearProd = (id) => { const g = gearData(); return (g && gearList(g.products).find((p) => p.id === id)) || null; };
+  const gearCatOf = (p) => (p ? gearCat(p.cat) : null);
+  function gearProducts(cat) { // picks first, then the "also" list, then the rest of the category; each product once
+    const out = [], seen = new Set(), g = gearData();
+    const take = (p) => { if (p && !seen.has(p.id)) { seen.add(p.id); out.push(p); } };
+    gearList(cat.picks).forEach((k) => take(gearProd(k.id)));
+    gearList(cat.also).forEach((id) => take(gearProd(id)));
+    if (g) gearList(g.products).filter((p) => p.cat === cat.id).forEach(take);
+    return out;
+  }
+  function shopLink(s) { // the address and whether it is a paid link
+    const c = SHOP_LINKS[s.n] || {};
+    let href = String(s.url || '');
+    try { if (c.url) href = String(c.url(href)); else if (c.add) href += (href.includes('?') ? '&' : '?') + c.add; } catch (e) { /* keep the plain address */ }
+    return { href: /^https?:\/\//i.test(href) ? href : '', aff: !!(c.aff || s.aff) };
+  }
+  function gearRegion() { // remembered choice, else the browser's country, else the app language
+    const ok = (r) => GEAR_REGIONS.some((x) => x[0] === r);
+    const kept = raw('tt-region');
+    if (ok(kept)) return kept;
+    const C2R = { US: 'us', CA: 'us', GB: 'uk', UK: 'uk', IE: 'eu', DE: 'de', AT: 'de', CH: 'de', LI: 'de', AU: 'au', NZ: 'au', IN: 'in',
+      CN: 'asia', JP: 'asia', VN: 'asia', KR: 'asia', TW: 'asia', HK: 'asia', SG: 'asia', MY: 'asia', TH: 'asia', PH: 'asia', ID: 'asia' };
+    const EU = 'FR ES IT PT NL BE LU DK SE FI NO PL CZ SK HU SI HR RO BG GR EE LV LT MT CY IS'.split(' ');
+    for (const loc of [...(navigator.languages || []), navigator.language || '']) {
+      const m = /^[a-z]{2,3}[-_]([A-Za-z]{2})\b/.exec(loc || '');
+      if (!m) continue;
+      const cc = m[1].toUpperCase();
+      if (C2R[cc]) return C2R[cc];
+      if (EU.includes(cc)) return 'eu';
+      return 'world';
+    }
+    const lang = (window.i18n && window.i18n.lang) || 'en';
+    return { de: 'de', hi: 'in', ja: 'asia', zh: 'asia', vi: 'asia' }[lang] || 'world';
+  }
+  function shopsFor(shops, region) { // the shops for this region first (Germany also gets the European shops), then the worldwide ones
+    const has = (s, r) => gearList(s.regions).includes(r);
+    const tiers = [region].concat(region === 'de' ? ['eu'] : [], 'world');
+    const out = [];
+    for (const r of tiers) for (const s of shops) if (has(s, r) && !out.includes(s)) out.push(s);
+    return out;
+  }
+  function gearHash() {
+    if (G.view === 'cat') return '#gear=cat:' + encodeURIComponent(G.id);
+    if (G.view === 'product') return '#gear=' + encodeURIComponent(G.id);
+    if (G.view === 'guide') return '#gear=guide:' + encodeURIComponent(G.id);
+    if (G.view === 'rules') return '#gear=rules';
+    return '#gear';
+  }
+  function openGear(view, id) { G.view = view || 'home'; G.id = id || ''; showPage('gear'); }
+  const openGearLink = () => { // #gear, #gear=<product id>, #gear=cat:<id>, #gear=guide:<id>, #gear=rules
+    const m = /^#gear(?:=([^&]{0,80}))?$/.exec(location.hash);
+    if (!m) return false;
+    let v = '';
+    try { v = decodeURIComponent(m[1] || ''); } catch (e) { v = '\u0000'; }
+    const k = /^(cat|guide):(.*)$/.exec(v), g = gearData();
+    let view = null, id = '';
+    if (!v) view = 'home';
+    else if (v === 'rules') view = g && gearList(g.rules).length ? 'rules' : null;
+    else if (k && k[1] === 'cat') { view = gearCat(k[2]) ? 'cat' : null; id = k[2]; }
+    else if (k) { view = g && gearList(g.guide).some((c) => c.id === k[2]) ? 'guide' : null; id = k[2]; }
+    else { view = gearProd(v) ? 'product' : null; id = v; }
+    if (!view) { openGear('home'); toast(g ? 'This link to the buying guide does not work (any more). Here is the whole guide.' : 'The buying guide could not be loaded. Check your internet connection and try again.'); return true; }
+    openGear(view, id);
+    return true;
+  };
+  function gearPic(puzzle, group, catId) { // a small drawing of the puzzle in the app's style, or a neutral icon
+    const size = 48, n = /^(\d)x\1$/.exec(puzzle || ''), model = ['Pyraminx', 'Skewb', 'Megaminx'].includes(puzzle);
+    if (n || model) {
+      const cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1), c = cv.getContext('2d');
+      cv.className = 'gpic'; cv.width = cv.height = size * dpr; cv.setAttribute('aria-hidden', 'true');
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      try {
+        if (n) C.draw3D(c, size, size, C.solved(+n[1]), { yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: 'full', zoom: 1.05 });
+        else Z.render(c, size, size, Z.start(puzzle, [], '', false), { zoom: 0.95 });
+      } catch (e) { /* an empty square is better than a broken page */ }
+      return cv;
+    }
+    const I = { // simple line icons, drawn in the accent colour
+      timer: '<rect x="3" y="9" width="18" height="10" rx="5"/><circle cx="8" cy="14" r="2"/><circle cx="16" cy="14" r="2"/><path d="M10 5h4"/>',
+      mat: '<path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v5l9 4 9-4V8"/>',
+      care: '<path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z"/>',
+      bag: '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+      smart: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/><path d="M17 2.5a3 3 0 0 1 3 2"/>',
+      clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+      puzzle: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/>',
+    };
+    const key = puzzle === 'Clock' ? 'clock' : group === 'Timers and mats' ? (/mat/i.test(catId || '') ? 'mat' : 'timer') : group === 'Care' ? 'care' : group === 'Accessories' ? 'bag' : group === 'Smart cubes' ? 'smart' : 'puzzle';
+    const s = document.createElement('span');
+    s.className = 'gpic gicon'; s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<svg viewBox="0 0 24 24">' + I[key] + '</svg>';
+    return s;
+  }
+  function copyGearLink(name) {
+    const link = location.origin + location.pathname + gearHash();
+    if (TOUCH && navigator.share) { navigator.share({ title: 'TwistTutor · ' + name, url: link }).catch(() => {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => toast('Link copied'), () => window.prompt(tr('Copy this link'), link)); else window.prompt(tr('Copy this link'), link);
+  }
+  function gearLink(box, label, catId) { // "Which timer to buy?" and the like, in other parts of the app; nothing when the guide has no such category
+    const g = gearData();
+    if (!g || (catId && !gearCat(catId))) return null;
+    const b = document.createElement('button');
+    b.className = 'link gearlink';
+    b.textContent = label;
+    b.onclick = () => openGear(catId ? 'cat' : 'home', catId);
+    box.appendChild(b);
+    return b;
+  }
+  const gearCatBy = (test) => { const g = gearData(); return (g && gearList(g.cats).find(test)) || null; };
+  function buildGear(box) {
+    const g = gearData(), wrap = document.createElement('div');
+    wrap.className = 'gear';
+    const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null && text !== '') e.textContent = String(text); (to || wrap).appendChild(e); return e; };
+    const paras = (list, to) => gearList(list).forEach((t) => el('p', '', t, to));
+    const level = (lv, to) => { // price level: three dots and a word
+      const L = GEAR_LEVEL[lv];
+      if (!L) return null;
+      const s = el('span', 'glevel', '', to);
+      el('i', 'notr', '●'.repeat(L[1]) + '○'.repeat(3 - L[1]), s).setAttribute('aria-hidden', 'true');
+      el('span', '', L[0], s);
+      return s;
+    };
+    const status = (p, to) => {
+      if (p.status === 'superseded') el('span', 'gtag old', 'Replaced', to);
+      else if (p.status === 'discontinued') el('span', 'gtag old', 'Discontinued', to);
+    };
+    const back = (label, trail, go) => {
+      const bar = el('button', 'backbar');
+      el('b', '', '‹', bar).style.marginRight = '-6px';
+      el('b', '', label, bar);
+      if (trail) el('span', '', trail, bar);
+      bar.onclick = go;
+    };
+    const head = (name, notr) => {
+      const h = el('div', 'pickhead');
+      el('h2', 'picktitle' + (notr ? ' notr' : ''), name, h);
+      el('button', 'btn sharebtn', 'Copy link', h).onclick = () => copyGearLink(name);
+    };
+    const row = (to, pic, name, sub, go, mark) => { // one line of a list: picture or number, name, one line, arrow
+      const b = el('button', 'step grow', '', el('li', '', '', to));
+      if (pic) b.appendChild(pic); else if (mark) el('i', 'notr', mark, b);
+      const sp = el('span', '', '', b);
+      el('b', name.notr ? 'notr' : '', name.text, sp);
+      if (sub) el('small', sub.notr ? 'notr' : '', sub.text, sp);
+      el('em', 'arrow', '›', b).setAttribute('aria-hidden', 'true');
+      b.onclick = go;
+      return b;
+    };
+    const anyAff = (shops) => gearList(shops).some((s) => shopLink(s).aff);
+    const allShops = () => (g ? gearList(g.products).flatMap((p) => gearList(p.shops)) : []);
+    const disclose = (to) => el('p', 'gdisclose', 'Some shop links are paid links (marked “Ad”): if you buy through one, TwistTutor gets a small commission. It costs you nothing extra and does not change the picks.', to);
+    const cats = g ? gearList(g.cats).filter((c) => c && c.id && c.n) : [];
+    if (!g || !cats.length) {
+      el('h2', 'gtitle', 'Which cube should I buy?');
+      el('p', 'empty', g ? 'The buying guide is still being written. Please look again soon.' : 'The buying guide could not be loaded. Check your internet connection and try again.');
+      el('button', 'btn', 'Back to Home').onclick = () => showPage('home');
+      box.appendChild(wrap);
+      return;
+    }
+    const home = () => openGear('home');
+    if (G.view === 'product' && !gearProd(G.id)) G.view = 'home';
+    if (G.view === 'cat' && !gearCat(G.id)) G.view = 'home';
+    if (G.view === 'guide' && !gearList(g.guide).some((c) => c.id === G.id)) G.view = 'home';
+    if (G.view === 'rules' && !gearList(g.rules).length) G.view = 'home';
+
+    if (G.view === 'home') {
+      el('h2', 'gtitle', 'Which cube should I buy?');
+      el('p', 'glead', 'A buying guide for cubes, other puzzles, timers and everything around them.');
+      const how = el('div', 'setinfo ghow');
+      el('p', '', 'Research-based: the picks come from shop reviews, buyer feedback, maker information and what experienced cubers use. We have not tested the products ourselves. No prices: they change too often, so each product shows a price level and links to shops.', how);
+      if (g.updated) { const u = el('p', 'gdate', '', how); el('span', '', 'Last reviewed:', u); el('span', 'notr', ' ' + g.updated, u); }
+      const note = gearList(g.note);
+      if (note.length) {
+        const fold = el('button', 'fold', 'How we choose', how), more = el('div', 'gfold', '', how);
+        more.id = 'gear-how'; fold.setAttribute('aria-controls', more.id); fold.setAttribute('aria-expanded', 'false'); more.hidden = true;
+        paras(note, more);
+        fold.onclick = () => { more.hidden = !more.hidden; fold.setAttribute('aria-expanded', more.hidden ? 'false' : 'true'); };
+      }
+      if (anyAff(allShops())) disclose();
+      // "first cube": the pick marked first; else the first budget pick of a 3x3 category
+      let first = null;
+      for (const c of cats) for (const k of gearList(c.picks)) if (!first && k.level === 'first' && gearProd(k.id)) first = k;
+      if (!first) { const c3 = cats.find((c) => c.puzzle === '3x3' && c.group === 'Cubes'); if (c3) first = gearList(c3.picks).find((k) => gearProd(k.id)) || null; }
+      if (first) {
+        const p = gearProd(first.id), b = el('button', 'choice primary gstart'), s = el('span', '', '', b);
+        el('b', '', 'First cube? Start here', s);
+        el('small', 'notr', p.n, s);
+        el('i', '', '›', b).setAttribute('aria-hidden', 'true');
+        b.onclick = () => openGear('product', p.id);
+      }
+      const groups = GEAR_GROUPS.concat([...new Set(cats.map((c) => c.group || ''))].filter((x) => !GEAR_GROUPS.includes(x)));
+      for (const grp of groups) {
+        const mine = cats.filter((c) => (c.group || '') === grp);
+        if (!mine.length) continue;
+        el('h3', 'ghead', grp || 'More');
+        const list = el('ul', 'glist');
+        for (const c of mine) {
+          const tops = gearList(c.picks).map((k) => gearProd(k.id)).filter(Boolean).map((p) => p.n).filter((n, i, all) => all.indexOf(n) === i).slice(0, 2);
+          const count = gearProducts(c).length;
+          row(list, gearPic(c.puzzle, c.group, c.id), { text: c.n }, tops.length ? { text: tops.join(' · '), notr: true } : count ? { text: count === 1 ? '1 product' : count + ' products' } : null, () => openGear('cat', c.id));
+        }
+      }
+      const guide = gearList(g.guide).filter((c) => c.id && c.n);
+      if (guide.length) {
+        el('h3', 'ghead', 'Buying basics');
+        el('p', 'gsub', 'What the words in the reviews mean and what to look for.');
+        const list = el('ul', 'glist');
+        guide.forEach((c, i) => row(list, null, { text: c.n }, null, () => openGear('guide', c.id), String(i + 1)));
+      }
+      if (gearList(g.rules).length) {
+        el('h3', 'ghead', 'Competitions');
+        row(el('ul', 'glist'), null, { text: 'Competition rules for puzzles and timers' }, { text: 'What is allowed at official competitions' }, () => openGear('rules'), '§');
+      }
+      const foot = el('p', 'gfoot');
+      el('button', 'linkbtn', 'Found a mistake? Report it', foot).onclick = () => reportMistake('Buying guide');
+    } else if (G.view === 'cat') {
+      const c = gearCat(G.id), items = gearProducts(c);
+      back('All gear', 'Buying guide', home);
+      head(c.n);
+      const intro = gearList(c.intro);
+      if (intro.length) { // the first lines only: the rest sits in a fold, so the picks are near the top
+        const box = el('div', 'gintro');
+        paras(intro.slice(0, 1), box);
+        if (intro.length > 1) {
+          const fold = el('button', 'fold', 'More on choosing', box), more = el('div', 'gfold', '', box);
+          more.id = 'gear-intro'; fold.setAttribute('aria-controls', more.id); fold.setAttribute('aria-expanded', 'false'); more.hidden = true;
+          paras(intro.slice(1), more);
+          fold.onclick = () => { more.hidden = !more.hidden; fold.setAttribute('aria-expanded', more.hidden ? 'false' : 'true'); };
+        }
+      }
+      const picks = [];
+      for (const k of gearList(c.picks)) { // one card per product: a product picked twice shows both labels
+        if (!gearProd(k.id)) continue;
+        const same = picks.find((x) => x.id === k.id);
+        if (same) same.labels.push(k.label || 'Pick'); else picks.push(Object.assign({}, k, { labels: [k.label || 'Pick'] }));
+      }
+      if (picks.length) {
+        el('h3', 'ghead', picks.length === 1 ? 'The pick' : 'The picks');
+        const grid = el('div', 'gcards' + (picks.length === 1 ? ' one' : ''));
+        for (const k of picks) {
+          const p = gearProd(k.id), card = el('button', 'gcard', '', grid);
+          const top = el('span', 'gcardtop', '', card);
+          for (const l of k.labels) el('span', 'gbadge', l, top);
+          level(p.level || k.level, top);
+          el('b', 'gname notr', p.n, card);
+          if (p.maker || p.year) el('small', 'gmaker notr', [p.maker, p.year].filter(Boolean).join(' · '), card);
+          if (p.oneLine) el('span', 'gone', p.oneLine, card);
+          if (k.why) el('span', 'gwhy', k.why, card);
+          el('span', 'gmore', 'Read the review ›', card);
+          status(p, top);
+          card.onclick = () => openGear('product', p.id);
+        }
+      }
+      if (items.length > 1) { // the comparison table: name, level and the specs most products of the category share
+        el('h3', 'ghead', 'Compare');
+        const freq = new Map();
+        for (const p of items) for (const s of gearList(p.specs)) if (Array.isArray(s) && s[0]) freq.set(s[0], (freq.get(s[0]) || 0) + 1);
+        const cols = [...freq.entries()].filter((e) => e[1] >= 2 || items.length <= 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map((e) => e[0]);
+        const tw = el('div', 'gtable'), t = el('table', '', '', tw), tr0 = el('tr', '', '', el('thead', '', '', t));
+        tw.tabIndex = 0; tw.setAttribute('role', 'region'); tw.setAttribute('aria-label', 'Compare');
+        for (const h of ['Product', 'Price level'].concat(cols)) el('th', '', h, tr0).scope = 'col';
+        const tb = el('tbody', '', '', t);
+        for (const p of items) {
+          const r = el('tr', '', '', tb), th = el('th', '', '', r);
+          th.scope = 'row';
+          const b = el('button', 'link notr', p.n, th);
+          b.onclick = () => openGear('product', p.id);
+          status(p, th);
+          level(p.level, el('td', '', '', r));
+          for (const col of cols) { const s = gearList(p.specs).find((x) => Array.isArray(x) && x[0] === col); el('td', '', s ? s[1] : '–', r); }
+        }
+      }
+      const pickIds = new Set(picks.map((k) => k.id)), rest = items.filter((p) => !pickIds.has(p.id));
+      if (rest.length) {
+        el('h3', 'ghead', picks.length ? 'Also worth a look' : 'Products');
+        const list = el('ul', 'glist');
+        for (const p of rest) {
+          const b = row(list, null, { text: p.n, notr: true }, p.oneLine ? { text: p.oneLine } : null, () => openGear('product', p.id), '•');
+          const tags = el('span', 'gtags', '', b.querySelector('span'));
+          level(p.level, tags); status(p, tags);
+          if (!tags.childNodes.length) tags.remove();
+        }
+      }
+      if (!picks.length && !rest.length) el('p', 'empty', 'No products in this category yet.');
+    } else if (G.view === 'product') {
+      const p = gearProd(G.id), c = gearCatOf(p);
+      if (c) back(c.n, 'Buying guide', () => openGear('cat', c.id)); else back('All gear', 'Buying guide', home);
+      head(p.n, true);
+      const meta = el('p', 'gmeta');
+      if (p.maker) el('span', 'notr', p.maker, meta);
+      if (p.year) el('span', 'notr', String(p.year), meta);
+      level(p.level, meta);
+      if (!meta.childNodes.length) meta.remove();
+      if (p.status === 'superseded' || p.status === 'discontinued') {
+        const n = el('div', 'gnote');
+        el('b', '', p.status === 'superseded' ? 'Replaced by a newer model' : 'No longer made', n);
+        el('span', '', p.status === 'superseded' ? 'It can still be a good buy while shops have it, but check the newer model first.' : 'Shops may still have it for a while. Look at the other picks of this category.', n);
+        const nx = gearProd(p.by || p.replacedBy || p.superseded_by);
+        if (nx && nx.id !== p.id) { const l = el('div', 'links', '', n); el('span', '', 'Newer model:', l); const b = el('button', 'link notr', nx.n, l); b.onclick = () => openGear('product', nx.id); }
+      }
+      if (p.oneLine || p.forWho) {
+        const v = el('div', 'setinfo gverdict');
+        if (p.oneLine) el('p', 'gone', p.oneLine, v);
+        if (p.forWho) { const w = el('p', '', '', v); el('b', '', 'Who it is for:', w); w.append(' '); el('span', '', p.forWho, w); }
+      }
+      const specs = gearList(p.specs).filter((s) => Array.isArray(s) && s[0]);
+      if (specs.length) {
+        el('h3', 'ghead', 'Specs');
+        const t = el('table', 'gspecs'), tb = el('tbody', '', '', t);
+        for (const s of specs) { const r = el('tr', '', '', tb); el('th', '', s[0], r).scope = 'row'; el('td', '', s[1], r); }
+      }
+      const good = gearList(p.good), bad = gearList(p.bad);
+      if (good.length || bad.length) {
+        const pc = el('div', 'gpc');
+        if (good.length) { const d = el('div', 'gpro', '', pc); el('h3', 'ghead', 'What people like', d); const ul = el('ul', '', '', d); good.forEach((x) => el('li', '', x, ul)); }
+        if (bad.length) { const d = el('div', 'gcon', '', pc); el('h3', 'ghead', 'What to know', d); const ul = el('ul', '', '', d); bad.forEach((x) => el('li', '', x, ul)); }
+      }
+      const text = gearList(p.text);
+      if (text.length) { el('h3', 'ghead', 'The review'); paras(text, el('div', 'gtext')); }
+      const vers = gearList(p.versions).filter((x) => Array.isArray(x) && x[0]);
+      if (vers.length) {
+        el('h3', 'ghead', 'Versions');
+        const t = el('table', 'gspecs'), tb = el('tbody', '', '', t);
+        for (const x of vers) { const r = el('tr', '', '', tb); el('th', '', x[0], r).scope = 'row'; el('td', '', x[1] || '', r); }
+      }
+      // where to buy: the shops for the visitor's region, a choice of region, all shops in a fold
+      const shops = gearList(p.shops).filter((s) => s && s.n && shopLink(s).href);
+      el('h3', 'ghead', 'Where to buy');
+      const buy = el('div', 'gbuy');
+      if (!shops.length) el('p', 'gsub', 'No shop is listed for this product yet.', buy);
+      else {
+        let region = gearRegion();
+        const lab = el('label', 'gregion', '', buy), sel = document.createElement('select');
+        el('span', '', 'Shops for', lab);
+        for (const [code, name] of GEAR_REGIONS) sel.add(new Option(name, code, false, code === region));
+        lab.appendChild(sel);
+        if (anyAff(shops)) disclose(buy);
+        const btns = el('div', 'gshops', '', buy);
+        const shopBtn = (s, to) => {
+          const L = shopLink(s), a = el('a', 'btn gshop', '', to);
+          a.href = L.href; a.target = '_blank'; a.rel = 'noopener' + (L.aff ? ' sponsored' : '');
+          el('span', '', 'Check price', a);
+          el('b', 'notr', s.n, a);
+          if (L.aff) el('em', 'gad', 'Ad', a);
+          return a;
+        };
+        let fold = null, all = null;
+        const fill = () => {
+          btns.textContent = '';
+          const mine = shopsFor(shops, region);
+          if (mine.length) mine.forEach((s) => shopBtn(s, btns));
+          else el('p', 'gsub', 'No shop for this region is listed. All shops are below.', btns);
+          if (all) { all.hidden = !!mine.length; fold.setAttribute('aria-expanded', mine.length ? 'false' : 'true'); }
+        };
+        sel.onchange = () => { region = sel.value; keep('tt-region', region); fill(); };
+        fold = el('button', 'fold', '', buy); all = el('ul', 'gall', '', buy);
+        el('span', '', 'All shops', fold); el('span', 'notr', ' (' + shops.length + ')', fold);
+        all.id = 'gear-allshops'; all.hidden = true; fold.setAttribute('aria-controls', all.id); fold.setAttribute('aria-expanded', 'false');
+        fold.onclick = () => { all.hidden = !all.hidden; fold.setAttribute('aria-expanded', all.hidden ? 'false' : 'true'); };
+        for (const s of shops) {
+          const li = el('li', '', '', all);
+          shopBtn(s, li);
+          const rg = gearList(s.regions).map((r) => (GEAR_REGIONS.find((x) => x[0] === r) || [r, r])[1]);
+          if (rg.length) { const sm = el('small', '', '', li); rg.forEach((x, i) => { if (i) sm.append(', '); el('span', '', x, sm); }); }
+        }
+        fill();
+        el('p', 'gsub', 'The shop shows the current price. The links open in a new tab.', buy);
+      }
+      if (c) { // the category's other picks, to compare
+        const others = gearList(c.picks).filter((k) => k.id !== p.id && gearProd(k.id));
+        if (others.length) {
+          el('h3', 'ghead', 'Other picks in this category');
+          const list = el('ul', 'glist');
+          for (const k of others) row(list, null, { text: gearProd(k.id).n, notr: true }, { text: k.label || '' }, () => openGear('product', k.id), '•');
+        }
+      }
+      const foot = el('p', 'gfoot');
+      el('button', 'linkbtn', 'Found a mistake? Report it', foot).onclick = () => reportMistake('Buying guide · ' + p.n);
+    } else if (G.view === 'guide') {
+      const list = gearList(g.guide).filter((c) => c.id && c.n), i = list.findIndex((c) => c.id === G.id), ch = list[i];
+      back('All gear', 'Buying basics', home);
+      head(ch.n);
+      paras(ch.t, el('div', 'gtext'));
+      const next = list[i + 1];
+      if (next) { const l = el('div', 'links gnext'); el('span', '', 'Next:', l); const b = el('button', 'link', next.n, l); b.onclick = () => openGear('guide', next.id); }
+    } else if (G.view === 'rules') {
+      back('All gear', 'Buying guide', home);
+      head('Competition rules for puzzles and timers');
+      paras(g.rules, el('div', 'gtext'));
     }
     box.appendChild(wrap);
   }
@@ -3453,6 +3869,13 @@
     for (const set of COURSES) for (const g of set.g) add(g.n, itemLabel(set), () => gotoStep(set, g), famOf(set));
     for (const set of [...COURSES, ...SETS]) for (const g of set.g) for (const k of g.c) add(k.n, set.n + ' · ' + g.n, () => { selectSet(set, k.n); showDetail(); }, famOf(set), false, (famOf(set) === '3x3' ? 0.2 : 0) + (COURSES.includes(set) ? 0 : 0.1) + (set === BEGIN ? 0.05 : 0)); // the same name in many places: the 3x3 algorithm set first
     for (const [w, d] of WORDS) add(w, 'Cube words explained', () => showWord(w), d + ' ' + tr(d));
+    const gd = gearData();
+    if (gd && gearList(gd.cats).length) { // the buying guide: the guide itself, its categories, its products by name and maker
+      add('Which cube should I buy?', 'Buying guide', () => openGear('home'), 'buy buying shop store purchase gift present best cube recommendation gear speedcube magnetic timer mat lube', true);
+      for (const c of gearList(gd.cats)) if (c.id && c.n) add(c.n, 'Buying guide', () => openGear('cat', c.id), 'buy best ' + (c.puzzle || '') + ' ' + (c.group || '') + ' ' + tr(c.group || ''), false, 0.4);
+      for (const p of gearList(gd.products)) if (p.id && p.n) { const c = gearCatOf(p); add(p.n, c ? 'Buying guide · ' + c.n : 'Buying guide', () => openGear('product', p.id), (p.maker || '') + ' buy ' + (c ? c.puzzle || '' : '')); }
+      for (const ch of gearList(gd.guide)) if (ch.id && ch.n) add(ch.n, 'Buying basics', () => openGear('guide', ch.id), 'buy');
+    }
     INDEX = out;
     return out;
   }
@@ -3978,6 +4401,13 @@
       arrow.textContent = '›';
       sp.append(nm, sm); b.append(sp, arrow);
       b.onclick = () => selectSet(course || SETS.find((x) => famOf(x) === fam));
+    }
+    if (gearData()) {
+      el('h3', '', 'Buying guide');
+      const b = el('button', 'choice slim'), sp = document.createElement('span'), nm = document.createElement('b'), sm = document.createElement('small'), arrow = document.createElement('i');
+      nm.textContent = 'Which cube should I buy?'; sm.textContent = 'Cubes, other puzzles, timers, lube and accessories'; arrow.textContent = '›';
+      sp.append(nm, sm); b.append(sp, arrow);
+      b.onclick = () => openGear('home');
     }
     el('h3', '', "Today's scramble");
     const mine = daily[dayKey()];
@@ -4511,6 +4941,9 @@
       const end = document.createElement('div'), r = CPATH_OF[CS.id || 'Beginner'];
       end.className = 'setinfo courseend';
       if (r) itemLinks(end, 'Next:', r.next, famOf(CS));
+      if (CS === BEGIN) gearLink(end, 'Ready for a faster cube? See the buying guide');
+      else if (famOf(CS) === 'Clock') { const cc = gearCatBy((c) => c.puzzle === 'Clock'); if (cc) gearLink(end, 'Which Clock to buy?', cc.id); }
+      else { const fc = gearCatBy((c) => c.puzzle === famOf(CS) && c.group !== 'Smart cubes'); if (fc) gearLink(end, 'Which ' + famOf(CS) + ' to buy?', fc.id); }
       reportLink(end, tr(itemLabel(CS)));
       box.appendChild(end);
     }
@@ -4803,12 +5236,13 @@
     startDuel(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
     return true;
   };
-  if (/^#duel=/.test(location.hash)) { if (!openDuel()) showPage('home'); } else if (/^#solve=/.test(location.hash)) openSolve(); else if (/^#alg=/.test(location.hash)) openAlg(); else if (!openLink() && !badLink()) showPage('home');
+  if (/^#duel=/.test(location.hash)) { if (!openDuel()) showPage('home'); } else if (/^#solve=/.test(location.hash)) openSolve(); else if (/^#alg=/.test(location.hash)) openAlg(); else if (/^#gear\b/.test(location.hash)) openGearLink(); else if (!openLink() && !badLink()) showPage('home');
   booted = true; showLink();
   window.addEventListener('hashchange', () => {
     if (/^#duel=/.test(location.hash)) openDuel();
     else if (/^#solve=/.test(location.hash)) openSolve();
     else if (/^#alg=/.test(location.hash)) openAlg();
+    else if (/^#gear\b/.test(location.hash)) openGearLink();
     else if (!openLink() && !badLink()) showLink();
   });
 

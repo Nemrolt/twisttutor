@@ -167,6 +167,112 @@
     font: inherit; cursor: pointer; text-align: left; }
   .tile b { font-size: 24px; line-height: 1.2; color: var(--accent); }
   .tile small { color: var(--dim); font-size: 13px; }
+  /* buying guide (Me > Which cube should I buy?): overview, category, review */
+  .gear { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .gear > * { min-width: 0; }
+  .gear .pickhead { margin: 4px 2px 0; align-items: flex-start; }
+  .gear h2.picktitle, .gear h2.gtitle { flex: 1 1 0; min-width: 0; margin: 0; font-size: 24px; line-height: 1.25; overflow-wrap: anywhere; }
+  .gear h2.gtitle { font-size: 28px; margin-top: 4px; }
+  .gear .sharebtn { margin-top: 2px; min-height: 36px; }
+  .gear .glead { margin: -4px 2px 0; color: var(--dim); font-size: 16px; }
+  .gear .setinfo { margin: 0; }
+  .gear .ghow p { margin: 2px 0 6px; }
+  .gear .ghow .fold { margin-top: 6px; background: var(--panel); border-style: solid; min-height: 40px; padding: 8px 12px; }
+  .gear .gfold { padding: 6px 2px 0; }
+  .gear .gdate { color: var(--dim); font-size: 13px; }
+  .gear .gstart { margin-top: 4px; }
+  .gear .gstart small { display: block; }
+  .ghead { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--dim); margin: 16px 2px 0; }
+  .gear .gsub { margin: -4px 2px 0; color: var(--dim); font-size: 14px; }
+  .glist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .glist .step { min-height: 60px; gap: 12px; }
+  .glist .step b { font-size: 16px; }
+  .glist .step small { display: block; color: var(--dim); font-size: 13px; line-height: 1.35; margin-top: 1px; overflow-wrap: anywhere; }
+  .glist .step em.arrow { align-self: center; margin: 0; font-size: 22px; color: var(--dim); }
+  .gpic, .step > span.gpic { flex: none; width: 48px; height: 48px; }
+  .gicon { display: grid; place-items: center; border-radius: 12px; background: var(--sel); }
+  .gicon svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .gintro p, .gtext p { margin: 0 2px 10px; line-height: 1.6; }
+  .gintro p:last-child, .gtext p:last-child { margin-bottom: 0; }
+  .gcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .gcard { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+    color: var(--text); font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+  .gcard:hover { border-color: var(--accent); }
+  .gcardtop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 4px; }
+  .gbadge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--fill); color: #fff; font-size: 13px; font-weight: 600; }
+  .gcard .gname { font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+  .gcard .gmaker { color: var(--dim); font-size: 13px; }
+  .gcard .gone { font-size: 14px; line-height: 1.45; margin-top: 4px; }
+  .gcard .gwhy { font-size: 13px; line-height: 1.45; color: var(--dim); }
+  .gcard .gmore { margin-top: auto; padding-top: 8px; color: var(--accent); font-size: 14px; font-weight: 600; }
+  .glevel { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--dim); white-space: nowrap; }
+  .glevel i { font-style: normal; color: var(--accent); letter-spacing: 1px; font-size: 10px; }
+  .gtag { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; color: var(--dim); white-space: nowrap; }
+  .gtag.old { border-color: var(--gold); color: var(--gold); }
+  .gtags { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; }
+  .gtable { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); -webkit-overflow-scrolling: touch; }
+  .gtable table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 520px; font-size: 14px; }
+  .gtable th, .gtable td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.4; }
+  .gtable tbody tr:last-child > * { border-bottom: 0; }
+  .gtable thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--dim); font-weight: 600; white-space: nowrap; background: var(--panel2); }
+  .gtable tbody th { position: sticky; left: 0; z-index: 1; background: var(--panel); width: 34%; min-width: 150px; max-width: 220px; font-weight: 400; border-right: 1px solid var(--line); }
+  .gtable thead th:first-child { position: sticky; left: 0; z-index: 2; border-right: 1px solid var(--line); }
+  .gtable td { min-width: 180px; max-width: 280px; overflow-wrap: anywhere; }
+  .gtable td:nth-child(2) { min-width: 110px; white-space: nowrap; }
+  .gintro .fold { margin-top: 10px; }
+  .gtable .link { padding: 0; text-align: left; font-weight: 600; overflow-wrap: anywhere; }
+  .gtable .gtag { display: table; margin-top: 4px; }
+  .gear .gmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: -4px 2px 0; color: var(--dim); font-size: 14px; }
+  .gnote { padding: 10px 12px; border: 1px solid var(--gold); border-left-width: 4px; border-radius: 10px; font-size: 14px; }
+  .gnote b { display: block; color: var(--gold); }
+  .gnote .links, .gnext { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin-top: 4px; }
+  .gnote .links > span, .gnext > span { color: var(--dim); }
+  .gnote .link, .gnext .link { padding: 8px 4px; min-height: 40px; text-align: left; }
+  .gverdict { font-size: 15px; }
+  .gverdict .gone { font-size: 17px; font-weight: 600; line-height: 1.4; margin-bottom: 8px; }
+  .gspecs { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; border-style: hidden; box-shadow: 0 0 0 1px var(--line); }
+  .gspecs th, .gspecs td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.4; overflow-wrap: anywhere; }
+  .gspecs tr:last-child > * { border-bottom: 0; }
+  .gspecs th { width: 38%; color: var(--dim); font-weight: 600; }
+  .gpc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gpc > div { padding: 2px 14px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .gpc .ghead { margin-top: 12px; }
+  .gpc ul { margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; }
+  .gpc li { position: relative; padding-left: 22px; margin: 6px 0; }
+  .gpro li::before { content: '✓'; position: absolute; left: 2px; color: var(--accent2); font-weight: 700; }
+  .gcon li::before { content: '!'; position: absolute; left: 5px; color: var(--gold); font-weight: 700; }
+  .gbuy { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .gbuy .gsub { margin: 0; font-size: 13px; }
+  .gregion { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; color: var(--dim); }
+  .gregion select { padding: 8px; min-height: 40px; max-width: 100%; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  .gdisclose { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--panel2); font-size: 13px; color: var(--dim); }
+  .gshops { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+  .gshops .gsub { grid-column: 1 / -1; }
+  a.gshop { display: flex; flex-direction: column; justify-content: center; gap: 0; min-height: 52px; padding: 8px 14px; border-radius: 10px; text-decoration: none; position: relative; }
+  .gshops a.gshop { background: var(--fill); border-color: var(--fill); color: #fff; }
+  .gshops a.gshop span { font-size: 12px; opacity: .9; }
+  a.gshop b { font-size: 15px; overflow-wrap: anywhere; }
+  a.gshop span { font-size: 12px; color: inherit; }
+  .gad { position: absolute; top: 6px; right: 8px; font-style: normal; font-size: 11px; padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; opacity: .9; }
+  .gbuy .fold { margin: 0; }
+  .gall { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .gall[hidden] { display: none; }
+  .gall li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .gall a.gshop { min-width: 180px; flex: 0 1 auto; }
+  .gall small { color: var(--dim); font-size: 13px; flex: 1 1 140px; }
+  .gfoot { margin: 10px 2px 0; }
+  .gearline { margin: 14px 0 0; }
+  .gearlink { padding: 8px 0; text-align: left; }
+  .courseend .gearlink { display: block; }
+  .home .gearhome { margin-top: 4px; }
+  @media (max-width: 800px) {
+    .gear h2.gtitle { font-size: 24px; }
+    .gear h2.picktitle { font-size: 21px; }
+    .gpc { grid-template-columns: 1fr; }
+    .gcards { grid-template-columns: 1fr; }
+    .gshops { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 360px) { .gshops { grid-template-columns: 1fr; } .gall a.gshop { min-width: 0; flex: 1 1 100%; } }
   .home .foot { margin-top: 22px; color: var(--dim); font-size: 13px; }
   .link { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; padding: 8px; }
   .setrow { display: flex; align-items: center; gap: 10px; margin: 10px 2px; color: var(--text); font-size: 15px; }
@@ -599,6 +705,7 @@
 <script src="data/extra3.js"></script>
 <script src="data/extra4.js"></script>
 <script src="data/extra5.js"></script>
+<script src="data/gear.js"></script>
 <script src="cube.js"></script>
 <script src="bld.js"></script>
 <script src="solver.js"></script>
