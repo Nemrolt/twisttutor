@@ -75,6 +75,8 @@
       'Hold your cube like the picture: {t1} centre on top, {t2} centre facing you. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.'],
     [/^Hold your cube with the (\w+) centre on top and the (\w+) centre facing you\. Pick an edge below, then click the spot on the big cube where that edge's (\w+) sticker is\. Drag the cube to reach the back and the bottom\.$/,
       "Hold your cube with the {t1} centre on top and the {t2} centre facing you. Pick an edge below, then click the spot on the big cube where that edge's {t3} sticker is. Drag the cube to reach the back and the bottom."],
+    [/^Hold your cube with the (\w+) centre on top and the (\w+) centre facing you\. Pick an edge below, then tap the spot on the big cube where that edge's (\w+) sticker is\. Drag the cube to reach the back and the bottom\.$/,
+      "Hold your cube with the {t1} centre on top and the {t2} centre facing you. Pick an edge below, then tap the spot on the big cube where that edge's {t3} sticker is. Drag the cube to reach the back and the bottom."],
     [/^Find the corner with the colours (\w+), (\w+) and (\w+) on your 2x2\. Hold it at the bottom back left with \w+ facing down, like the coloured corner in the picture \(drag the cube to see it\)\. Then pick a colour and tap every sticker of that colour\.$/,
       'Find the corner with the colours {t1}, {t2} and {t3} on your 2x2. Hold it at the bottom back left with {t1} facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour.'],
     [/^(\w+)–(\w+)$/, '{t1}–{t2}'],
@@ -98,6 +100,15 @@
     [/^Your time: (.+) s$/, 'Your time: {1} s'],
     [/^your average for this case: (.+) s$/, 'your average for this case: {1} s'],
     [/^(.+) \(mirrored\)$/, '{1} (mirrored)'],
+    [/^Inverse of (OLL \d+), Can be written as commutator (\[.+\])$/, 'Inverse of {1}, can be written as commutator {2}'],
+    [/^Inverse of (.+)$/, 'Inverse of {t1}'],
+    [/^Mirror of (.+)$/, 'Mirror of {t1}'],
+    [/^([UZH] Perm|X Perm \d|Swirl Perm \d|Wat Perm \d): the (.+) centres are out of place\.$/, '{1}: the {t2} centres are out of place.'],
+    [/^(Short 'n Easy|Reducing to Vertical U Perm|Reducing to Horizontal CCW U Perm \(From Pi\)|Reducing to Horizontal CW U Perm \(From Pi\)|Pi \+ Easy Horizontal U Perms|Peanut \+ Horizontal U Perms|Pi \+ Z Perm Conjugates|Peanut \+ Z Perm Conjugates|Peanut \+ U Perm Conjugates|Actual Pure Pi and U perm|Reduce to Pure Pi \(From Peanut\)|Reduce to Triple Sledge \(From Pi\)|Front Opp|Right Opp|Right Bar|Front Bar) (\d+)$/, '{t1} {2}'],
+    [/^(\d|[A-Z]{2})-flip ((?:U|Z|H)-PLL(?: [ab])?)$/, '{1}-flip {2}'],
+    [/^(\w+) oriented$/, '{1} oriented'],
+    [/^(2|4|[A-Z]{2}) Flip$/, '{1} Flip'],
+    [/^(.+) \((more cases|extra cases|extra L5C cases)\)$/, '{t1} ({t2})'],
     [/^Cases I am learning \((\d+)\)$/, 'Cases I am learning ({1})'],
     [/^★ Favorites \((\d+)\)$/, '★ Favorites ({1})'],
   ];
@@ -155,23 +166,26 @@
       done.set(n, next);
       n.nodeValue = next;
     } else if (n.nodeType === 1) {
-      if (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.tagName === 'CANVAS' || n.classList.contains('mv') || n.classList.contains('notr')) return;
-      for (const a of ['title', 'placeholder']) {
+      if (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.classList.contains('mv') || n.classList.contains('notr')) return;
+      for (const a of ['title', 'placeholder', 'aria-label']) {
         const v = n.getAttribute(a);
         if (v && n['_tt' + a] !== v) { const out = find(v); if (out !== null && out !== v) { n['_tt' + a] = out; n.setAttribute(a, out); } }
       }
-      for (const c of n.childNodes) node(c);
+      if (n.tagName !== 'CANVAS') for (const c of n.childNodes) node(c);
     }
   }
   function start() {
     document.documentElement.lang = lang;
+    const ti = find(document.title); if (ti) document.title = ti;
+    const md = document.querySelector('meta[name="description"]');
+    if (md) { const d = find(md.getAttribute('content') || ''); if (d) md.setAttribute('content', d); }
     node(document.body);
     new MutationObserver((list) => {
       for (const m of list) {
         if (m.type === 'childList') m.addedNodes.forEach(node);
         else node(m.target);
       }
-    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder'] });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder', 'aria-label'] });
   }
   window.i18n = {
     LANGS, t,

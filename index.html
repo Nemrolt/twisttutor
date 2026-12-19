@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#181c2e">
 <meta name="description" content="Learn to solve a Rubik's cube step by step. Free, no account, no ads, works offline.">
+<!-- the site address appears in the tags below and in robots.txt, sitemap.xml and 404.html -->
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistTutor">
+<meta property="og:title" content="TwistTutor – learn to solve the cube">
+<meta property="og:description" content="Learn to solve a Rubik's cube step by step. Free, no account, no ads, works offline.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistTutor – learn to solve the cube, with a drawn cube">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TwistTutor – learn to solve the cube">
+<meta name="twitter:description" content="Learn to solve a Rubik's cube step by step. Free, no account, no ads, works offline.">
+<meta name="twitter:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta name="mobile-web-app-capable" content="yes">
 <script>
   // light or dark before the first paint
   try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
@@ -191,7 +207,7 @@
   .word span { color: var(--dim); }
   .hintcard { display: flex; gap: 10px; align-items: flex-start; background: var(--sel); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; font-size: 14px; }
   .hintcard span { flex: 1; }
-  .hintcard button { flex: none; background: none; border: 0; color: var(--dim); font-size: 16px; cursor: pointer; padding: 2px 6px; }
+  .hintcard button { flex: none; background: none; border: 0; color: var(--dim); font-size: 16px; cursor: pointer; padding: 2px 6px; min-width: 40px; min-height: 40px; margin: -8px -8px -8px 0; }
   .q { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--dim); font: 600 12px sans-serif; cursor: pointer; margin-left: 8px; padding: 0; }
   .q:hover { border-color: var(--accent); color: var(--accent); }
   body.asking #what { display: none; }
@@ -239,7 +255,7 @@
   .card { position: relative; }
   .card.drop { border-color: var(--accent); }
   .card[draggable=true] { cursor: grab; }
-  .star { position: absolute; top: 1px; right: 5px; font-size: 17px; color: var(--mute); }
+  .star { position: absolute; top: 0; right: 0; width: 40px; height: 40px; padding: 1px 5px 0 0; text-align: right; line-height: 1.3; font-size: 17px; color: var(--mute); cursor: pointer; } /* a clear 40 px corner for the star; the rest of the card opens the case */
   #empty { color: var(--dim); padding: 24px 8px; text-align: center; }
   #title.big { font: 700 72px/1.1 Consolas, monospace; color: var(--accent); }
   .solver label { margin: 8px 2px; color: var(--text); }
@@ -280,6 +296,8 @@
   .times td:last-child { text-align: right; }
   .times button { background: none; border: 0; color: var(--dim); cursor: pointer; font-size: 14px; }
   .times button:hover { color: var(--bad); }
+  .times td:last-child button { min-width: 40px; min-height: 40px; padding: 0 6px; } /* +2, DNF and delete: big enough for a finger, apart from each other */
+  .times td:last-child { white-space: nowrap; }
   .solver p { color: var(--dim); font-size: 13px; margin: 12px 2px; }
   .edge { display: flex; align-items: center; gap: 8px; width: 100%; margin: 6px 0; padding: 9px 10px; text-align: left; }
   .edge.on { border-color: var(--accent); background: var(--sel); }
@@ -296,7 +314,7 @@
   .seg .go:disabled { opacity: .45; cursor: default; }
   .seg input[type=text] { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 15px Consolas, monospace; }
   #langrow { display: flex; align-items: center; gap: 8px; margin: 14px 4px 0; font-size: 13px; color: var(--dim); }
-  #langrow select { flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+  #langrow select { flex: 1; min-height: 40px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
   .prog > .btn { margin: 6px 6px 0 0; }
   .toast + .toast { bottom: 76px; }
   .toast.hint { bottom: auto; top: calc(190px + env(safe-area-inset-top)); width: min(92vw, 420px); } /* first-visit tips sit at the top on a phone, so they never cover the sheet at the bottom */
@@ -370,6 +388,7 @@
   .alg:hover { background: var(--panel); }
   .alg.on { background: var(--panel2); border-color: var(--accent); }
   .alg small { color: var(--dim); font-family: "Segoe UI", system-ui, sans-serif; }
+  .alg { flex-wrap: wrap; row-gap: 0; } .alg small { white-space: nowrap; } /* a label never squeezes into a thin column: after a long row it goes to the next line */
   #moves { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; }
   .mv { min-width: 38px; text-align: center; padding: 6px 8px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); font: 600 16px Consolas, monospace; cursor: pointer; color: var(--dim); }
   .mv.done { color: var(--text); background: var(--donebg); }
@@ -392,8 +411,11 @@
     .tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .tab svg { width: 23px; height: 23px; }
     .tab.on, .tab:hover { background: none; }
-    #subnav { padding: 6px 10px; }
+    #subnav { padding: 6px 8px; gap: 4px; }
     .pill { padding: 8px 14px; }
+    #subnav .pill { padding: 8px 11px; }
+    /* more tabs to the right than fit: the row fades out at the edge, so it is clear that it scrolls */
+    #subnav.more { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
     #setpick .pill, #setpick .method .link { min-height: 40px; }
     #page { padding: 14px 14px 30px; }
     .home h2 { font-size: 24px; }
@@ -401,15 +423,16 @@
     .tilegrid { grid-template-columns: 1fr 1fr; }
     .alg.add input { font-size: 16px; }
     #stat, #vids { padding: 5px 8px; }
+    #titlerow { flex-wrap: wrap; row-gap: 4px; } /* the longer button words may need a second line */
     #train .btn { padding: 11px 6px; font-size: 14px; }
     body.train #moves { flex-wrap: nowrap; overflow-x: auto; }
     body.train #moves .mv { flex: none; }
-    body.train #algs { max-height: 38px; }
+    body.train #algs { max-height: 34vh; } /* the answer shows in full, not as one clipped line */
     #tip { font-size: 13px; margin-top: 2px; }
     #stage { padding: 8px 10px; gap: 6px; }
     #title { font-size: 18px; } #title.big { font-size: 54px; }
     #hint { display: none; }
-    #algs { max-height: 76px; }
+    #algs { max-height: 96px; flex: none; } /* never squeezed below its own height: the picture gets smaller instead */
     .mv { min-width: 32px; padding: 4px 6px; font-size: 14px; }
     body { overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
     header, #stage { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -428,6 +451,9 @@
     .solver .edges { order: -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .solver .edges .edge { margin: 0; padding: 10px 8px; }
     .edge small { font-size: 0; }
+    /* whole cube: Solve and Clear stay in view at the bottom of the panel while the rest scrolls */
+    .solver .seg.act { position: sticky; bottom: -12px; z-index: 5; margin: 0 0 -12px; padding: 6px 0 18px; background: var(--panel); } /* -12px: also covers the panel's bottom padding */
+    .solver .seg.act .btn, .solver .seg.back .btn { min-height: 44px; margin-top: 0; }
     .edge small.ok::before { content: '✔'; font-size: 15px; }
     main { display: block; }
     #stage { height: 100%; padding-bottom: calc(min(var(--sheet, 150px), 46vh) + 8px); overflow-y: auto; } /* room for the panel, also when it is pulled up a little */
@@ -447,11 +473,18 @@
     body.lists.detail #stage { display: flex; }
     body.lists.detail #crumb { display: flex; justify-content: space-between; gap: 8px; }
     #crumb .btn { min-height: 40px; }
+    /* case view: every algorithm and "Add my own" show in full; the page scrolls instead of a small box */
+    body.lists.detail #algs { max-height: none; overflow: visible; flex: none; }
+    body.lists.detail #view { min-height: 200px; }
+    .alg { flex-wrap: wrap; align-items: center; row-gap: 0; overflow-wrap: anywhere; }
+    .alg small { order: 2; flex-basis: 100%; font-size: 12px; line-height: 1.35; white-space: normal; }
+    .alg .del { min-width: 40px; min-height: 40px; }
     .grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
   }
 </style>
 </head>
 <body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistTutor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <h1 id="logo" title="Home">Twist<span>Tutor</span></h1>
   <nav id="sets" aria-label="Main menu"></nav>
@@ -471,7 +504,7 @@
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favorites (F)">☆</button><button id="stat" class="btn">＋ Learn</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favorites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
