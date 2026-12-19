@@ -396,53 +396,72 @@
       ctx.setLineDash([dash, dash * 0.8]); ctx.strokeStyle = CORE; ctx.lineWidth = thin; ctx.stroke();
       ctx.setLineDash([]);
     }
-    // 2. one curved arrow per piece, from one of its stickers to the place that sticker goes
+    // 2. one arrow per piece, from one of its stickers to the place that sticker goes. The arrow is an object fixed to the cube:
+    //    its sticker and its arc are chosen once, in 3D, and then only projected, so it turns with the cube and never changes shape.
     if (marks.arrows) {
-      const cx = g.project(g.view([0, 0, 0])), used = [];
+      const P = (q) => g.project(g.view(q));
+      const face = (t) => { const f = FACE_CORNERS[t.d], n = f.d; return { n, u: f.u, c: [t.pos[0] + n[0] * 0.5, t.pos[1] + n[1] * 0.5, t.pos[2] + n[2] * 0.5] }; };
+      const dot = (x, y) => x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
+      const chosen = [];
       for (const p of pieces) {
-        let best = null, bestScore = -Infinity;
-        for (const s of p.st) {
-          const a = slot(s.from, false);
-          if (!a.facing) continue;
-          const b = slot(s.to, false);
-          const len = Math.hypot(b.mid[0] - a.mid[0], b.mid[1] - a.mid[1]);
-          // both ends in view beats a place out of sight; a coloured sticker beats a grey one; staying on one side reads best
-          // and not side by side with an arrow already drawn (close and pointing the same way)
-          const mid = [(a.mid[0] + b.mid[0]) / 2, (a.mid[1] + b.mid[1]) / 2], dir = Math.atan2(b.mid[1] - a.mid[1], b.mid[0] - a.mid[0]);
-          const near = used.some((m) => Math.hypot(m.mid[0] - mid[0], m.mid[1] - mid[1]) < u * 0.9 && Math.cos(m.dir - dir) > 0.85);
-          const score = (b.facing ? 100 : 0) + (s.shown ? 20 : 0) + (s.from.d === s.to.d ? 10 : 0) - (near ? 15 : 0) - len / (u * 10);
-          if (score > bestScore) { bestScore = score; best = { a, b, len, hidden: !b.facing, mid, dir }; }
+        if (p.arrow === undefined) {
+          let best = null, bestScore = -Infinity;
+          for (const st of p.st) {
+            const A = face(st.from), B = face(st.to);
+            const mid = [(A.c[0] + B.c[0]) / 2, (A.c[1] + B.c[1]) / 2, (A.c[2] + B.c[2]) / 2], d = [B.c[0] - A.c[0], B.c[1] - A.c[1], B.c[2] - A.c[2]], dl = Math.hypot(d[0], d[1], d[2]);
+            if (dl < 0.3) continue;
+            // in view when first shown beats out of sight; a coloured sticker beats a grey one; staying on one side reads best;
+            // and not side by side with an arrow already chosen
+            const near = chosen.some((m) => Math.hypot(m.mid[0] - mid[0], m.mid[1] - mid[1], m.mid[2] - mid[2]) < 0.9 && dot(m.d, d) / (m.dl * dl) > 0.85);
+            const score = (slot(st.from, false).facing ? 200 : 0) + (slot(st.to, false).facing ? 100 : 0) + (st.shown ? 20 : 0) + (st.from.d === st.to.d ? 10 : 0) - (near ? 15 : 0) - dl / 10;
+            if (score > bestScore) { bestScore = score; best = { st, A, B, mid, d, dl }; }
+          }
+          if (best) {
+            // the arc lifts off the surface: straight up from one side, out over the edge between two sides, round the outside between opposite sides
+            const A = best.A, B = best.B, mid = best.mid;
+            let w = [A.n[0] + B.n[0], A.n[1] + B.n[1], A.n[2] + B.n[2]], wl = Math.hypot(w[0], w[1], w[2]), lift = 0.45 * best.dl + 0.35;
+            if (wl < 0.1) {
+              const k = dot(mid, A.n); w = [mid[0] - A.n[0] * k, mid[1] - A.n[1] * k, mid[2] - A.n[2] * k]; wl = Math.hypot(w[0], w[1], w[2]);
+              const h = wl; if (wl < 0.1) { w = A.u; wl = Math.hypot(w[0], w[1], w[2]); }
+              lift = 2 * (Math.abs(dot(A.c, A.n)) - h + 0.5);
+            }
+            const C = [mid[0] + w[0] / wl * lift, mid[1] + w[1] / wl * lift, mid[2] + w[2] / wl * lift];
+            const off = (f) => [f.c[0] + f.n[0] * 0.04, f.c[1] + f.n[1] * 0.04, f.c[2] + f.n[2] * 0.04];
+            const a3 = off(A), b3 = off(B), line = [];
+            for (let i = 0; i <= 20; i++) { const t = i / 20, r = 1 - t; line.push([r * r * a3[0] + 2 * r * t * C[0] + t * t * b3[0], r * r * a3[1] + 2 * r * t * C[1] + t * t * b3[1], r * r * a3[2] + 2 * r * t * C[2] + t * t * b3[2]]); }
+            p.arrow = { st: best.st, line, mid, d: best.d, dl: best.dl };
+          } else p.arrow = null;
         }
-        if (!best) continue;
-        used.push(best);
-        const A = best.a.mid, B = best.hidden ? best.b.out : best.b.mid; // a place out of sight: point past the edge, towards it
-        const dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy);
-        if (len < u * 0.35) continue;
-        let nx = -dy / len, ny = dx / len; // bend away from the middle of the cube
-        const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
-        if ((mx - cx[0]) * nx + (my - cx[1]) * ny < 0) { nx = -nx; ny = -ny; }
-        const bend = Math.min(len * 0.32, u * 1.1), C1 = [mx + nx * bend, my + ny * bend];
-        const head = Math.max(9, u * 0.42), tx = B[0] - C1[0], ty = B[1] - C1[1], tl = Math.hypot(tx, ty) || 1;
-        const ux = tx / tl, uy = ty / tl, E = [B[0] - ux * head * 0.6, B[1] - uy * head * 0.6]; // the line stops inside the head
-        const curve = () => { ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.quadraticCurveTo(C1[0], C1[1], E[0], E[1]); };
+        const ar = p.arrow;
+        if (!ar) continue;
+        chosen.push(ar);
+        const fa = slot(ar.st.from, false).facing, fb = slot(ar.st.to, false).facing;
+        if (!fa && !fb) continue; // both ends on the far side
+        const pts = ar.line.map(P), A2 = pts[0], B2 = pts[pts.length - 1];
+        if (Math.hypot(B2[0] - A2[0], B2[1] - A2[1]) < u * 0.3) continue;
+        const head = Math.max(9, u * 0.42);
+        let k = pts.length - 2; while (k > 0 && Math.hypot(B2[0] - pts[k][0], B2[1] - pts[k][1]) < head * 0.6) k--; // the line stops inside the head
+        const tx = B2[0] - pts[k][0], ty = B2[1] - pts[k][1], tl = Math.hypot(tx, ty) || 1, ux = tx / tl, uy = ty / tl;
+        const curve = () => { ctx.beginPath(); ctx.moveTo(A2[0], A2[1]); for (let i = 1; i <= k; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.lineTo(B2[0] - ux * head * 0.6, B2[1] - uy * head * 0.6); };
         const tip = (grow) => {
           const h = head + grow, w = h * 0.62;
           ctx.beginPath();
-          ctx.moveTo(B[0] + ux * grow * 0.5, B[1] + uy * grow * 0.5);
-          ctx.lineTo(B[0] - ux * h - uy * w, B[1] - uy * h + ux * w);
-          ctx.lineTo(B[0] - ux * h + uy * w, B[1] - uy * h - ux * w);
+          ctx.moveTo(B2[0] + ux * grow * 0.5, B2[1] + uy * grow * 0.5);
+          ctx.lineTo(B2[0] - ux * h - uy * w, B2[1] - uy * h + ux * w);
+          ctx.lineTo(B2[0] - ux * h + uy * w, B2[1] - uy * h - ux * w);
           ctx.closePath();
         };
-        if (best.hidden) ctx.setLineDash([Math.max(5, u * 0.2), Math.max(4, u * 0.14)]);
+        const dash = fa && fb ? [] : [Math.max(5, u * 0.2), Math.max(4, u * 0.14)]; // one end out of sight: dashed
+        ctx.setLineDash(dash);
         curve(); ctx.strokeStyle = CASING; ctx.lineWidth = wide + 1.5; ctx.stroke();
         ctx.setLineDash([]);
         tip(2.5); ctx.fillStyle = CASING; ctx.fill();
-        ctx.beginPath(); ctx.arc(A[0], A[1], wide * 0.75, 0, Math.PI * 2); ctx.fill();
-        if (best.hidden) ctx.setLineDash([Math.max(5, u * 0.2), Math.max(4, u * 0.14)]);
+        ctx.beginPath(); ctx.arc(A2[0], A2[1], wide * 0.75, 0, Math.PI * 2); ctx.fill();
+        ctx.setLineDash(dash);
         curve(); ctx.strokeStyle = CORE; ctx.lineWidth = thin + 0.6; ctx.stroke();
         ctx.setLineDash([]);
         tip(0); ctx.fillStyle = CORE; ctx.fill();
-        ctx.beginPath(); ctx.arc(A[0], A[1], thin * 0.9, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(A2[0], A2[1], thin * 0.9, 0, Math.PI * 2); ctx.fill();
       }
     }
     // 3. solid outline round every sticker of the pieces that move, on top; it follows a turning layer and pulses gently
