@@ -68,6 +68,7 @@
   try { favs = new Set(JSON.parse(localStorage.getItem('tt-favs')) || []); } catch (e) { /* ignore */ }
   const FAV = { id: 'FAV', n: '★ Favorites', g: [], all: [] };
   const FAMS = ['3x3', '2x2', '4x4', 'Pyraminx', 'Skewb', 'Megaminx']; // the puzzles, always in this order
+  const LEARN_FAMS = [...FAMS, 'Clock']; // the Learn page also has a Clock course; the Clock is no puzzle anywhere else (no model, no algorithm sets), so it stays out of FAMS
   function refreshFav() {
     // one flat list, in the order the user arranged them
     const byKey = new Map([...ORIGIN.keys()].map((k) => [favKey(k), k]));
@@ -228,6 +229,7 @@
     { id: 'Skewb', fam: 'Skewb', grp: 'main', p: 1, first: [], next: ['Skewb-L5C'], line: 'A cube that turns around its corners. First side, top corners, then centres.', text: 'At the end you can solve this puzzle on your own.' },
     { id: 'Megaminx', fam: 'Megaminx', grp: 'main', p: 1, first: ['Beginner'], next: ['Mega-S2L', 'Megaminx-4LLL'], line: '12 faces, but the same idea as the 3x3. Learn the 3x3 first.', text: 'At the end you can solve this puzzle on your own.' },
     { id: 'Mega-S2L', fam: 'Megaminx', grp: 'main', p: 2, first: ['Megaminx'], next: ['Megaminx-4LLL'], line: 'After the course: a tidy order for the middle part, with no new algorithms.', text: 'At the end you solve the middle part in the order fast solvers use.' },
+    { id: 'Clock', fam: 'Clock', grp: 'main', p: 1, first: [], next: [], line: '18 small clocks on two sides. Learn to turn every clock to 12.', text: 'At the end you can solve the Clock on your own, in about 14 turns, with no algorithms to learn.' },
   ];
   const CPATH_OF = {};
   for (const r of COURSE_PATH) CPATH_OF[r.id] = r;
@@ -1008,6 +1010,13 @@
       ab.title = 'Type the turns of a solve and see how long each step took';
       ab.onclick = () => analyseSolve(last && last.sc ? last.sc : '', '', last && eff(last) !== Infinity ? (eff(last) / 1000).toFixed(2) : '', null);
       wrap.appendChild(ab);
+    }
+    const clockCourse = T.puzzle === 'Clock' && COURSES.find((c) => famOf(c) === 'Clock');
+    if (clockCourse) { // the Clock has a course on the Learn page
+      const cb = document.createElement('button');
+      cb.className = 'btn'; cb.textContent = '🎓 Learn to solve the Clock';
+      cb.onclick = () => selectSet(clockCourse);
+      wrap.appendChild(cb);
     }
     const fold = (key, label, fill) => { // a section that opens on a tap, so the timer stays simple
       const b = document.createElement('button'), inner = document.createElement('div'), open = openFold.has(key);
@@ -3160,7 +3169,7 @@
     lastCourse[fam] = set;
     if (!listView) { itemHead(pick, '‹ All courses', fam, tr(itemLabel(set)), CPATH_OF[set.id], fam); return; } // open: only the bar back to the list, then the course
     const top = el('div', 'fams'); // first the puzzle
-    for (const f of FAMS) {
+    for (const f of LEARN_FAMS) {
       if (!COURSES.some((c) => famOf(c) === f)) continue;
       const b = el('button', 'pill notr' + (f === fam ? ' on' : ''), f, top);
       if (f === fam) b.setAttribute('aria-current', 'true');
@@ -3439,7 +3448,7 @@
     add('★ Favorites', 'Practice', () => selectSet(FAV), 'favourites', true);
     add('Your progress', 'Me', () => showPage('me'), 'streak badges backup settings language theme dark light install keyboard shortcuts keys', true);
     add("Today's scramble", 'Practice', startDaily, 'daily', true);
-    for (const set of MORE) add(itemLabel(set), 'Learn', () => selectSet(set), famOf(set));
+    for (const set of MORE) add(itemLabel(set), 'Learn', () => selectSet(set), famOf(set), false, famOf(set) === 'Clock' ? 1.2 : 0); // "clock" finds the Clock course before its steps
     for (const set of ALGSETS) add(set.n, 'Algorithms', () => selectSet(set), famOf(set), false, 0.6); // a whole set comes before its own cases ("vls" finds the VLS set first)
     for (const set of COURSES) for (const g of set.g) add(g.n, itemLabel(set), () => gotoStep(set, g), famOf(set));
     for (const set of [...COURSES, ...SETS]) for (const g of set.g) for (const k of g.c) add(k.n, set.n + ' · ' + g.n, () => { selectSet(set, k.n); showDetail(); }, famOf(set), false, (famOf(set) === '3x3' ? 0.2 : 0) + (COURSES.includes(set) ? 0 : 0.1) + (set === BEGIN ? 0.05 : 0)); // the same name in many places: the 3x3 algorithm set first
@@ -4473,7 +4482,10 @@
         const b = document.createElement('button');
         b.className = 'btn';
         b.textContent = label;
-        b.onclick = () => selectSet({ DRILL, SOLVER, TIMER, FULL, TRAIN, Cross: SETS[0], Beginner: BEGIN }[target] || [...COURSES, ...SETS].find((x) => x.id === target));
+        b.onclick = () => {
+          if (target === 'TIMER' && famOf(CS) === 'Clock' && T.puzzle !== 'Clock' && S.set !== TIMER) { T.puzzle = 'Clock'; saveTimes(); } // the Clock course times the Clock
+          selectSet({ DRILL, SOLVER, TIMER, FULL, TRAIN, Cross: SETS[0], Beginner: BEGIN }[target] || [...COURSES, ...SETS].find((x) => x.id === target));
+        };
         foot.appendChild(b);
       }
       const ok = document.createElement('button');
@@ -4587,7 +4599,7 @@
   // The five places. Each one (except Home and Me) has a row of tabs under the header.
   const ALGSETS = SETS.slice(1);
   let algSet = ALGSETS.find((a) => a.id === raw('tt-algpick')) || ALGSETS[0];
-  let courseSet = courseStart(FAMS.includes(raw('tt-learnpuz')) ? raw('tt-learnpuz') : '3x3') || BEGIN; // the course the Learn tab opens: on the puzzle chosen last time
+  let courseSet = courseStart(LEARN_FAMS.includes(raw('tt-learnpuz')) ? raw('tt-learnpuz') : '3x3') || BEGIN; // the course the Learn tab opens: on the puzzle chosen last time
   const ICON = {
     home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     learn: '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13"/>',
@@ -4780,7 +4792,7 @@
 
   let last = null;
   try { last = JSON.parse(localStorage.getItem('tt-last')); } catch (e) { /* ignore */ }
-  const startSet = (last && [BEGIN, ...MORE, ...SETS].find((s) => s.id === last[0])) || BEGIN; // first visit: the beginner course
+  const startSet = (last && [BEGIN, ...MORE, ...SETS].find((s) => s.id === last[0])) || (raw('tt-learnpuz') ? courseSet : BEGIN); // first visit: the beginner course; later: the course opened last time
   askList = !!pageOf(startSet) && wasList[pageOf(startSet)]; // the start is not a choice: keep how each page was left
   bootQuiet = true; selectSet(startSet, last && last[1]); bootQuiet = false;
   const openDuel = () => { // a challenge link from a friend: #duel=<scramble seed>-<their time in ms>
