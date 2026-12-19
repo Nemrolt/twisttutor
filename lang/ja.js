@@ -874,5 +874,8 @@ window.TT_LANG = {
  "light green": "黄緑",
  "pink": "ピンク",
  "cream": "クリーム色",
- "light blue": "水色"
+ "light blue": "水色",
+ "These colours do not fit together on any piece. Pick another colour.": "この色の組み合わせのパーツはありません。別の色を選んでください。",
+ "No piece has the colours {t1}. Pick another colour.": "{t1} の色のパーツはありません。別の色を選んでください。",
+ "The piece {t1} is already on the cube. Pick another colour.": "{t1} のパーツはすでにキューブにあります。別の色を選んでください。"
 };

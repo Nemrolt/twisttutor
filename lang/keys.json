@@ -874,5 +874,8 @@
  "light green",
  "pink",
  "cream",
- "light blue"
+ "light blue",
+ "These colours do not fit together on any piece. Pick another colour.",
+ "No piece has the colours {t1}. Pick another colour.",
+ "The piece {t1} is already on the cube. Pick another colour."
 ]

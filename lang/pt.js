@@ -874,5 +874,8 @@ window.TT_LANG = {
  "light green": "verde-claro",
  "pink": "rosa",
  "cream": "creme",
- "light blue": "azul-claro"
+ "light blue": "azul-claro",
+ "These colours do not fit together on any piece. Pick another colour.": "Essas cores não ficam juntas em nenhuma peça. Escolha outra cor.",
+ "No piece has the colours {t1}. Pick another colour.": "Nenhuma peça tem as cores {t1}. Escolha outra cor.",
+ "The piece {t1} is already on the cube. Pick another colour.": "A peça {t1} já está no cubo. Escolha outra cor."
 };

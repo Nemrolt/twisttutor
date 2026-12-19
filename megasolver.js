@@ -306,7 +306,21 @@
     return st;
   }
 
-  const api = { core, FACES, TEXT, solve, read, fromMoves, deduce, get size() { return core().n; }, get colours() { return core().colours; }, per: 11 };
+  function possible(paint) { // can these stickers be part of a real Megaminx?
+    const c = core(), face = new Map();
+    let centres = 0;
+    for (let i = 0; i < c.n; i += 11) if (paint[i]) { centres++; face.set(paint[i], c.stFace(i)); }
+    if (face.size !== centres) return false; // two centres with the same colour
+    if (centres < 12) return true;
+    const colourOf = []; for (const [col, f] of face) colourOf[f] = col;
+    return c.locs.every((g, l) => {
+      if (!g.some((s) => paint[s])) return true;
+      for (let q = l < c.NE ? 0 : c.NE; q < (l < c.NE ? c.NE : c.NP); q++) for (let a = 0; a < g.length; a++)
+        if (g.every((s, k) => !paint[s] || paint[s] === colourOf[c.stFace(c.locs[q][(k - a + g.length) % g.length])])) return true;
+      return false;
+    });
+  }
+  const api = { core, FACES, TEXT, solve, read, fromMoves, deduce, possible, get size() { return core().n; }, get colours() { return core().colours; }, per: 11 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.MegaSolver = api;
 })(typeof window !== 'undefined' ? window : globalThis);

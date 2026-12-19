@@ -34,6 +34,8 @@
     [/^The middle layer between top and bottom, (.+) as seen from below \(like D\)\.$/, 'The middle layer between top and bottom, {t1} as seen from below (like D).'],
     [/^The middle layer between front and back, (.+) as seen from the front \(like F\)\.$/, 'The middle layer between front and back, {t1} as seen from the front (like F).'],
     [/^The whole cube, (.+) in the direction of ([RUF])\.$/, 'The whole cube, {t1} in the direction of {2}.'],
+    [/^No piece has the colours (.+)\. Pick another colour\.$/, 'No piece has the colours {t1}. Pick another colour.'],
+    [/^The piece (.+) is already on the cube\. Pick another colour\.$/, 'The piece {t1} is already on the cube. Pick another colour.'],
     [/^There is a piece with the colours (.+)\. No such piece exists — check those stickers\.$/, 'There is a piece with the colours {t1}. No such piece exists — check those stickers.'],
     [/^The piece (.+) appears twice\. Check those stickers\.$/, 'The piece {t1} appears twice. Check those stickers.'],
     [/^Your cube, solved the way the beginner course teaches it\. Press Play, or go move by move with Next and copy each turn on your cube\. Hold it as shown: (\w+) centre on top, (\w+) centre facing you — and do not turn the whole cube while you follow\.$/,

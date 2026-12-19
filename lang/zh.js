@@ -874,5 +874,8 @@ window.TT_LANG = {
  "light green": "浅绿色",
  "pink": "粉色",
  "cream": "奶油色",
- "light blue": "浅蓝色"
+ "light blue": "浅蓝色",
+ "These colours do not fit together on any piece. Pick another colour.": "没有哪一块同时有这些颜色。请选另一种颜色。",
+ "No piece has the colours {t1}. Pick another colour.": "没有哪一块的颜色是 {t1}。请选另一种颜色。",
+ "The piece {t1} is already on the cube. Pick another colour.": "{t1} 这一块已经在魔方上了。请选另一种颜色。"
 };

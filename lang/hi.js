@@ -874,5 +874,8 @@ window.TT_LANG = {
  "light green": "हल्का हरा",
  "pink": "गुलाबी",
  "cream": "क्रीम",
- "light blue": "हल्का नीला"
+ "light blue": "हल्का नीला",
+ "These colours do not fit together on any piece. Pick another colour.": "ये रंग किसी भी टुकड़े पर एक साथ नहीं होते। कोई दूसरा रंग चुनो।",
+ "No piece has the colours {t1}. Pick another colour.": "किसी भी टुकड़े पर {t1} रंग नहीं होते। कोई दूसरा रंग चुनो।",
+ "The piece {t1} is already on the cube. Pick another colour.": "{t1} वाला टुकड़ा क्यूब पर पहले से है। कोई दूसरा रंग चुनो।"
 };

@@ -874,5 +874,8 @@ window.TT_LANG = {
  "light green": "xanh lá nhạt",
  "pink": "hồng",
  "cream": "kem",
- "light blue": "xanh dương nhạt"
+ "light blue": "xanh dương nhạt",
+ "These colours do not fit together on any piece. Pick another colour.": "Không có mảnh nào có các màu này cùng nhau. Hãy chọn màu khác.",
+ "No piece has the colours {t1}. Pick another colour.": "Không có mảnh nào có các màu {t1}. Hãy chọn màu khác.",
+ "The piece {t1} is already on the cube. Pick another colour.": "Mảnh {t1} đã có trên khối rồi. Hãy chọn màu khác."
 };

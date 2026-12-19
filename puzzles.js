@@ -256,7 +256,7 @@
     }
     // ----- Stickers that can only be one colour. Nothing is assumed about how the puzzle is held or which colours sit next to each other:
     // every way of giving the colours to the sides is tried, and a sticker is filled in only if all the ways that still fit agree on it.
-    let parts = null, ways = null;
+    let parts = null, ways = null, fitsAny = true;
     function setup() {
       const sig = home.map((_, i) => moves.concat(tips.flatMap((t) => t.opts.map(([t2, p]) => ({ t: t2, p })))).map((m) => (m.p[i] !== i ? 1 : 0)).join(''));
       const groups = new Map();
@@ -305,6 +305,7 @@
           any = true;
           mine.forEach((list, l) => { for (const x of list) x.bits.forEach((col, k) => { can[parts[l].at[k]] |= 1 << col; }); });
         }
+        fitsAny = any;
         if (!any) break; // what was entered fits no puzzle: fill nothing
         for (let i = 0; i < n; i++) if (st[i] < 0 && can[i] && !(can[i] & (can[i] - 1))) { st[i] = 31 - Math.clz32(can[i]); again = true; }
       }
@@ -312,7 +313,8 @@
       if (open.length === 1) for (let i = 0; i < n; i++) if (st[i] < 0) st[i] = open[0];
       return st.map((v) => (v < 0 ? null : colours[v]));
     }
-    return (SOLVERS[name] = { size: n, colours, per, solve, deduce });
+    const possible = (paint) => { fitsAny = true; deduce(paint, paint.map(Boolean)); return fitsAny; }; // can these stickers be part of a real puzzle?
+    return (SOLVERS[name] = { size: n, colours, per, solve, deduce, possible });
   }
 
   // ----- Square-1: two layers of 12 slots (30° each); an edge fills one slot, a corner two. "/" turns the right half upside down.

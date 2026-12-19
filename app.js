@@ -838,8 +838,13 @@
   function paintAt(hit) {
     if (X.puz) {
       const z = Z.solver(X.puz), used = (c) => X.pst.filter((v) => v === c).length;
-      const offP = X.pman[hit.i] && X.pst[hit.i] === X.pcolor;
+      const offP = X.pman[hit.i] && X.pst[hit.i] === X.pcolor, was = [X.pst[hit.i], X.pman[hit.i]];
       X.pst[hit.i] = offP ? null : X.pcolor; X.pman[hit.i] = !offP;
+      X.bad = '';
+      if (!offP && !z.possible(X.pst.map((v, i) => (X.pman[i] ? v : null)))) { // no real piece looks like this: the tap is not taken
+        X.pst[hit.i] = was[0]; X.pman[hit.i] = was[1];
+        X.bad = 'These colours do not fit together on any piece. Pick another colour.';
+      }
       autoFill();
       X.msg = '';
       if (used(X.pcolor) >= z.per) X.pcolor = z.colours.find((c) => used(c) < z.per) || X.pcolor;
@@ -849,12 +854,25 @@
     }
     if (X.size === 2 ? M2.fixed(hit.pos) : X.size === 3 && hit.pos.filter((v) => v === 0).length === 2) return; // centres (2x2: the starting corner) are fixed
     const i = xLoc(hit.pos, hit.d), full = X.size * X.size;
-    const off = X.man[i] && X.st[i] === X.color;
+    const off = X.man[i] && X.st[i] === X.color, was = [X.st[i], X.man[i]];
     X.st[i] = off ? null : X.color; X.man[i] = !off;
+    X.bad = '';
+    if (!off) { // no real piece looks like this, or the piece is on the cube already: the tap is not taken
+      const slots = slotsFor(X.size), set = (sl) => sl.dirs.map((d) => { const j = xLoc(sl.p, d); return X.man[j] ? X.st[j] : null; });
+      const fit = (sl) => { const m = set(sl); return sl.cands.filter((c) => c.cols.every((f, k) => !m[k] || m[k] === f)); };
+      const mine = slots.find((sl) => sl.dirs.some((d) => xLoc(sl.p, d) === i));
+      if (mine) {
+        const m = set(mine), c = fit(mine), names = m.filter(Boolean).map(colorName).join(' / ');
+        const whole = (sl) => set(sl).every(Boolean), one = c.length && c.every((q) => q.id === c[0].id);
+        if (!c.length) X.bad = 'No piece has the colours ' + names + '. Pick another colour.';
+        else if (X.size < 4 && whole(mine) && one && slots.some((sl) => sl !== mine && whole(sl) && fit(sl).some((q) => q.id === c[0].id))) X.bad = 'The piece ' + names + ' is already on the cube. Pick another colour.';
+        if (X.bad) { X.st[i] = was[0]; X.man[i] = was[1]; }
+      }
+    }
     autoFill();
     X.msg = '';
     const used = (f) => X.st.filter((v) => v === f).length;
-    if (used(X.color) >= full) X.color = 'UFRBLD'.split('').find((f) => used(f) < full) || X.color; // colour finished: go on to the next
+    if (!X.bad && used(X.color) >= full) X.color = 'UFRBLD'.split('').find((f) => used(f) < full) || X.color; // colour finished: go on to the next
     dirty = true;
     showFull();
   }
@@ -943,7 +961,8 @@
       document.body.classList.toggle('puz', !!X.puz);
       $('title').textContent = X.puz ? 'Enter your puzzle' : 'Enter your cube';
       const left = (X.puz ? X.pst : X.st).filter((v) => !v).length;
-      $('group').textContent = left ? left + (X.puz ? ' stickers to go · drag the puzzle to turn it' : ' stickers to go · drag the cube to turn it') : 'All stickers set — press Solve';
+      $('group').classList.toggle('warn', !!X.bad);
+      $('group').textContent = X.bad ? X.bad : left ? left + (X.puz ? ' stickers to go · drag the puzzle to turn it' : ' stickers to go · drag the cube to turn it') : 'All stickers set — press Solve';
       for (const n of [3, 2, 4]) { // which cube: the choice sits right under the picture
         const b = document.createElement('button');
         b.className = 'btn notr' + (!X.puz && X.size === n ? ' on' : '');
