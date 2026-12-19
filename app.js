@@ -2206,6 +2206,7 @@
     };
     if (!r) return;
     const box = el('div', 'setinfo');
+    setTimeout(() => { if (!box.isConnected) return; const rep = el('button', 'linkbtn', 'Found a mistake? Report it', box); rep.onclick = () => reportMistake(name); }, 0);
     el('p', '', r.text, box);
     for (const [label, ids] of [['Learn first:', r.first], ['Next:', r.next]]) {
       const to = ids.map(courseLink).filter(Boolean);
@@ -2585,9 +2586,9 @@
   function searchIndex() {
     if (INDEX) return INDEX;
     const out = [];
-    const add = (label, ctx, go, extra, tool) => {
+    const add = (label, ctx, go, extra, tool, boost) => {
       const key = norm([label, tr(label), ctx, tr(ctx), extra || ''].join(' '));
-      out.push({ label, ctx, go, key, words: key.split(' '), tool: !!tool });
+      out.push({ label, ctx, go, key, words: key.split(' '), tool: !!tool, boost: boost || 0 });
     };
     add('3x3 beginner course', 'Learn', () => selectSet(BEGIN), 'start tutorial lesson how to solve beginner', true);
     add('Whole-cube solver', 'Solve', () => selectSet(FULL), 'solve my cube enter colours', true);
@@ -2601,7 +2602,7 @@
     for (const set of MORE) add(itemLabel(set), 'Learn', () => selectSet(set));
     for (const set of ALGSETS) add(set.n, 'Algorithms', () => selectSet(set));
     for (const set of COURSES) for (const g of set.g) add(g.n, itemLabel(set), () => gotoStep(set, g));
-    for (const set of [...COURSES, ...SETS]) for (const g of set.g) for (const k of g.c) add(k.n, set.n + ' · ' + g.n, () => { selectSet(set, k.n); showDetail(); });
+    for (const set of [...COURSES, ...SETS]) for (const g of set.g) for (const k of g.c) add(k.n, set.n + ' · ' + g.n, () => { selectSet(set, k.n); showDetail(); }, '', false, (famOf(set) === '3x3' ? 0.2 : 0) + (COURSES.includes(set) ? 0 : 0.1) + (set === BEGIN ? 0.05 : 0)); // the same name in many places: the 3x3 algorithm set first
     for (const [w, d] of WORDS) add(w, 'Cube words explained', () => showWord(w), d + ' ' + tr(d));
     INDEX = out;
     return out;
@@ -2644,7 +2645,7 @@
         let score = 0;
         if (toks.every((t) => it.key.includes(t))) score = norm(it.label).startsWith(q) || norm(tr(it.label)).startsWith(q) ? 3 : 2;
         else if (toks.every((t) => it.key.includes(t) || (t.length >= 4 && it.words.some((w) => near(t, w) || near(t, w.slice(0, t.length)))))) score = 1;
-        if (score) hits.push([score + (it.tool ? 0.5 : 0), it]);
+        if (score) hits.push([score + (it.tool ? 0.5 : 0) + (norm(it.label) === q ? 0.3 : 0) + it.boost, it]);
       }
       hits.sort((a, b) => b[0] - a[0]);
       hits.slice(0, 40).forEach((h) => row(h[1]));
@@ -3055,6 +3056,13 @@
     };
     reader.readAsText(file);
   }
+  const SITE_NOTICE = []; // the owner's name, address and contact, one line each; shown on the Me page when filled in
+  function reportMistake(where) { // opens a ready-made report form; nothing is sent by the app itself
+    const at = where || (S.set && !S.page && S.set.n ? S.set.n + (S.kase && S.kase.n ? ' · ' + S.kase.n : '') : '');
+    const body = 'Where (set, case or course step): ' + at + '\n\nWhat is wrong:\n\nWhat it should be (if you know):\n\n---\nLanguage: ' + ((window.i18n && window.i18n.lang) || 'en');
+    const url = 'https://github.com/Nemrolt/twisttutor/issues/new?title=' + encodeURIComponent('Mistake' + (at ? ': ' + at : '')) + '&body=' + encodeURIComponent(body);
+    window.open(url, '_blank', 'noopener');
+  }
   function buildMe(box) {
     const body = document.createElement('div');
     body.className = 'vlist prog';
@@ -3149,9 +3157,19 @@
     loadB.onclick = () => inp.click();
     inp.onchange = () => { if (inp.files[0]) backupLoad(inp.files[0], msg); };
     row.append(save, loadB, inp);
+    el('h3', '', 'Found a mistake?');
+    el('small', '', 'Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.');
+    el('button', 'btn', 'Report a mistake').onclick = () => reportMistake();
     el('h3', '', 'About');
     el('small', '', 'Free. No account. No ads. Works offline.');
     el('small', '', 'Your progress is saved on this device only.');
+    el('h3', '', 'Privacy').id = 'privacy';
+    el('small', '', 'TwistTutor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.');
+    el('small', '', 'The camera scan works on your device. Pictures are not saved and not sent anywhere.');
+    el('small', '', 'The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.');
+    el('small', '', 'Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.');
+    el('small', '', 'Reporting a mistake opens GitHub, where you need a free account. What you write there is public.');
+    if (SITE_NOTICE.length) { el('h3', '', 'Site notice').id = 'notice'; for (const line of SITE_NOTICE) el('small', 'notr', line); }
     box.appendChild(body);
   }
 
@@ -3547,7 +3565,7 @@
       }
       const ok = document.createElement('button');
       ok.className = 'btn ok' + (learned.has(sk) ? ' on' : '');
-      ok.textContent = learned.has(sk) ? '✔ I can do this step' : 'Mark this step as learned';
+      ok.textContent = learned.has(sk) ? '✔ Learned (tap to undo)' : 'Mark this step as learned';
       ok.onclick = () => {
         const fresh = !learned.has(sk);
         if (fresh) { learned.add(sk); active(); } else learned.delete(sk);

@@ -1964,5 +1964,17 @@ window.TT_LANG = {
  "Special goals": "Metas especiales",
  "{1} steps": "{1} pasos",
  "‹ All courses": "‹ Todos los cursos",
- "‹ All sets": "‹ Todos los sets"
+ "‹ All sets": "‹ Todos los sets",
+ "✔ Learned (tap to undo)": "✔ Aprendido (toca para deshacer)",
+ "Found a mistake?": "¿Has encontrado un error?",
+ "Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.": "Dinos de qué set, caso o paso se trata y qué está mal. Cada aviso ayuda a mantener la web correcta.",
+ "Report a mistake": "Informar de un error",
+ "Privacy": "Privacidad",
+ "TwistTutor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistTutor no tiene cuentas, ni anuncios, ni cookies, ni seguimiento. Tu progreso, tus tiempos y tus ajustes se guardan solo en este navegador de tu dispositivo y no se envían a ningún sitio.",
+ "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "El escaneo con la cámara funciona en tu dispositivo. Las imágenes no se guardan ni se envían a ningún sitio.",
+ "The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.": "El sitio está alojado en GitHub Pages. Como cualquier servidor web, GitHub recibe datos técnicos, como tu dirección IP, cuando se cargan las páginas.",
+ "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "Los vídeos vienen de YouTube. No se carga nada de YouTube hasta que tocas un vídeo. Entonces YouTube recibe tu dirección IP y puede crear sus propias cookies.",
+ "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "Al informar de un error se abre GitHub, donde necesitas una cuenta gratuita. Lo que escribas allí es público.",
+ "Site notice": "Aviso legal",
+ "Found a mistake? Report it": "¿Has encontrado un error? Infórmanos"
 };

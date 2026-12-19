@@ -1964,5 +1964,17 @@ window.TT_LANG = {
  "Special goals": "Objetivos especiais",
  "{1} steps": "{1} passos",
  "‹ All courses": "‹ Todos os cursos",
- "‹ All sets": "‹ Todos os sets"
+ "‹ All sets": "‹ Todos os sets",
+ "✔ Learned (tap to undo)": "✔ Aprendido (toque para desfazer)",
+ "Found a mistake?": "Encontrou um erro?",
+ "Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.": "Diga qual set, caso ou passo é e o que está errado. Cada aviso ajuda a manter o site correto.",
+ "Report a mistake": "Informar um erro",
+ "Privacy": "Privacidade",
+ "TwistTutor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "O TwistTutor não tem contas, anúncios, cookies nem rastreamento. Seu progresso, seus tempos e suas configurações são salvos apenas neste navegador, no seu dispositivo, e não são enviados a lugar nenhum.",
+ "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "A leitura pela câmera funciona no seu dispositivo. As imagens não são salvas nem enviadas a lugar nenhum.",
+ "The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.": "O site está hospedado no GitHub Pages. Como todo servidor web, o GitHub recebe dados técnicos, como seu endereço IP, quando as páginas são carregadas.",
+ "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "Os vídeos vêm do YouTube. Nada é carregado do YouTube até você tocar em um vídeo. Aí o YouTube recebe seu endereço IP e pode definir seus próprios cookies.",
+ "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "Ao informar um erro, o GitHub é aberto, e você precisa de uma conta gratuita. O que você escrever lá é público.",
+ "Site notice": "Aviso legal",
+ "Found a mistake? Report it": "Encontrou um erro? Informe"
 };

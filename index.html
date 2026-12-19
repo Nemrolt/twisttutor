@@ -99,6 +99,7 @@
   .backbar { flex-basis: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px;
     background: var(--panel2); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
   .backbar:hover { border-color: var(--accent); }
+  .linkbtn { display: block; margin-top: 10px; padding: 6px 0; background: none; border: 0; color: var(--dim); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
   .pickhead { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 2px 0; }
   #list .pickhead h2.picktitle { flex: 1 1 0; min-width: 0; margin: 0; }
   .sharebtn { flex: none; font-size: 13px; padding: 6px 10px; }
@@ -298,6 +299,8 @@
   #langrow select { flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
   .prog > .btn { margin: 6px 6px 0 0; }
   .toast + .toast { bottom: 76px; }
+  .toast.hint { bottom: auto; top: calc(190px + env(safe-area-inset-top)); width: min(92vw, 420px); } /* first-visit tips sit at the top on a phone, so they never cover the sheet at the bottom */
+  .toast.hint ~ .toast.hint { top: calc(290px + env(safe-area-inset-top)); }
   .solver p.warn { color: var(--bad); }
   body.asking #group.warn { color: var(--bad); font-weight: 600; }
   body.full #moves { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }

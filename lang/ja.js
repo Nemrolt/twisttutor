@@ -1964,5 +1964,17 @@ window.TT_LANG = {
  "Special goals": "とくべつな目標",
  "{1} steps": "{1}ステップ",
  "‹ All courses": "‹ すべてのコース",
- "‹ All sets": "‹ すべてのセット"
+ "‹ All sets": "‹ すべてのセット",
+ "✔ Learned (tap to undo)": "✔ おぼえた（タップで取り消し）",
+ "Found a mistake?": "まちがいを見つけましたか？",
+ "Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.": "どのセット、ケース、ステップなのか、何がまちがっているのかを教えてください。報告のひとつひとつが、サイトを正しく保つ助けになります。",
+ "Report a mistake": "まちがいを報告",
+ "Privacy": "プライバシー",
+ "TwistTutor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistTutor にはアカウントも広告もクッキーもトラッキングもありません。あなたの進み具合、タイム、設定は、お使いの端末のこのブラウザにだけ保存され、どこにも送られません。",
+ "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "カメラスキャンはお使いの端末の中で動きます。画像は保存されず、どこにも送られません。",
+ "The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.": "このサイトは GitHub Pages で公開されています。ほかのウェブサーバーと同じく、ページを読み込むとき GitHub には IP アドレスなどの技術的なデータが届きます。",
+ "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "動画は YouTube のものです。動画をタップするまで、YouTube からは何も読み込まれません。タップすると、YouTube にあなたの IP アドレスが届き、YouTube が独自のクッキーを設定することがあります。",
+ "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "まちがいを報告すると GitHub が開きます。無料のアカウントが必要です。そこに書いた内容は公開されます。",
+ "Site notice": "サイト情報",
+ "Found a mistake? Report it": "まちがいを見つけた？ 報告する"
 };

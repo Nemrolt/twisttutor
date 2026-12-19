@@ -1964,5 +1964,17 @@ window.TT_LANG = {
  "Special goals": "खास लक्ष्य",
  "{1} steps": "{1} स्टेप",
  "‹ All courses": "‹ सभी कोर्स",
- "‹ All sets": "‹ सभी सेट"
+ "‹ All sets": "‹ सभी सेट",
+ "✔ Learned (tap to undo)": "✔ सीख लिया (पूर्ववत करने के लिए टैप करें)",
+ "Found a mistake?": "कोई गलती मिली?",
+ "Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.": "हमें बताएँ कि यह कौन सा सेट, केस या स्टेप है और क्या गलत है। हर रिपोर्ट साइट को सही रखने में मदद करती है।",
+ "Report a mistake": "गलती बताएँ",
+ "Privacy": "गोपनीयता",
+ "TwistTutor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistTutor में कोई खाता, कोई विज्ञापन, कोई कुकी और कोई ट्रैकिंग नहीं है। आपकी प्रगति, समय और सेटिंग केवल आपके डिवाइस पर इसी ब्राउज़र में सेव होती हैं और कहीं भेजी नहीं जातीं।",
+ "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "कैमरा स्कैन आपके डिवाइस पर ही चलता है। तस्वीरें सेव नहीं की जातीं और कहीं भेजी नहीं जातीं।",
+ "The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.": "यह साइट GitHub Pages पर होस्ट की गई है। हर वेब सर्वर की तरह, पेज लोड होने पर GitHub को तकनीकी डेटा, जैसे आपका IP पता, मिलता है।",
+ "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "वीडियो YouTube से आते हैं। जब तक आप किसी वीडियो पर टैप नहीं करते, YouTube से कुछ भी लोड नहीं होता। तब YouTube को आपका IP पता मिलता है और वह अपनी कुकी सेट कर सकता है।",
+ "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "गलती बताने पर GitHub खुलता है, जहाँ आपको एक मुफ़्त खाता चाहिए। वहाँ आप जो लिखते हैं वह सार्वजनिक होता है।",
+ "Site notice": "साइट सूचना",
+ "Found a mistake? Report it": "कोई गलती मिली? बताएँ"
 };

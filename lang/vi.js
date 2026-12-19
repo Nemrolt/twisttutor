@@ -1964,5 +1964,17 @@ window.TT_LANG = {
  "Special goals": "Mục tiêu đặc biệt",
  "{1} steps": "{1} bước",
  "‹ All courses": "‹ Tất cả khóa học",
- "‹ All sets": "‹ Tất cả bộ"
+ "‹ All sets": "‹ Tất cả bộ",
+ "✔ Learned (tap to undo)": "✔ Đã học (chạm để hoàn tác)",
+ "Found a mistake?": "Bạn thấy lỗi?",
+ "Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.": "Hãy cho chúng tôi biết đó là bộ, trường hợp hay bước nào và sai ở đâu. Mỗi báo cáo đều giúp trang luôn chính xác.",
+ "Report a mistake": "Báo lỗi",
+ "Privacy": "Quyền riêng tư",
+ "TwistTutor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistTutor không có tài khoản, không có quảng cáo, không có cookie và không theo dõi. Tiến độ, thời gian và cài đặt của bạn chỉ được lưu trong trình duyệt này trên thiết bị của bạn và không được gửi đi đâu cả.",
+ "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "Tính năng quét bằng camera chạy ngay trên thiết bị của bạn. Ảnh không được lưu và không được gửi đi đâu cả.",
+ "The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.": "Trang được lưu trữ trên GitHub Pages. Như mọi máy chủ web, GitHub nhận được dữ liệu kỹ thuật như địa chỉ IP của bạn khi các trang được tải.",
+ "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "Video đến từ YouTube. Không có gì được tải từ YouTube cho đến khi bạn chạm vào video. Khi đó YouTube nhận được địa chỉ IP của bạn và có thể đặt cookie riêng.",
+ "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "Khi báo lỗi, GitHub sẽ mở ra và bạn cần một tài khoản miễn phí. Những gì bạn viết ở đó là công khai.",
+ "Site notice": "Thông tin trang web",
+ "Found a mistake? Report it": "Bạn thấy lỗi? Hãy báo"
 };

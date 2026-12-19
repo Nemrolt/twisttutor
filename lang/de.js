@@ -1964,5 +1964,17 @@ window.TT_LANG = {
  "Special goals": "Besondere Ziele",
  "{1} steps": "{1} Schritte",
  "‹ All courses": "‹ Alle Kurse",
- "‹ All sets": "‹ Alle Sets"
+ "‹ All sets": "‹ Alle Sets",
+ "✔ Learned (tap to undo)": "✔ Gelernt (tippen zum Rückgängigmachen)",
+ "Found a mistake?": "Fehler gefunden?",
+ "Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.": "Sag uns, um welches Set, welchen Fall oder welchen Schritt es geht und was falsch ist. Jede Meldung hilft, die Seite korrekt zu halten.",
+ "Report a mistake": "Fehler melden",
+ "Privacy": "Datenschutz",
+ "TwistTutor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistTutor hat keine Konten, keine Werbung, keine Cookies und kein Tracking. Dein Fortschritt, deine Zeiten und deine Einstellungen werden nur in diesem Browser auf deinem Gerät gespeichert und nirgendwohin gesendet.",
+ "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "Der Kamera-Scan funktioniert auf deinem Gerät. Bilder werden nicht gespeichert und nirgendwohin gesendet.",
+ "The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.": "Die Seite wird auf GitHub Pages gehostet. Wie jeder Webserver erhält GitHub technische Daten wie deine IP-Adresse, wenn die Seiten geladen werden.",
+ "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "Videos kommen von YouTube. Von YouTube wird nichts geladen, bis du auf ein Video tippst. Dann erhält YouTube deine IP-Adresse und kann eigene Cookies setzen.",
+ "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "Wenn du einen Fehler meldest, öffnet sich GitHub. Dafür brauchst du ein kostenloses Konto. Was du dort schreibst, ist öffentlich.",
+ "Site notice": "Impressum",
+ "Found a mistake? Report it": "Fehler gefunden? Melde ihn"
 };
