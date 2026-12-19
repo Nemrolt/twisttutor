@@ -126,6 +126,17 @@
       const out = build(m, (part) => { const r = find(part); if (r !== null) hit = true; return r === null ? part : r; });
       if (hit) return out;
     }
+    // several short sentences or parts in a row: translate each part by itself
+    const bits = text.match(/[^.;]+[.;]?\s*/g);
+    if (bits && bits.length > 1 && bits.join('') === text) {
+      const cjk = lang === 'zh' || lang === 'ja', out = [];
+      for (const b of bits) {
+        const m = /^(.*?)([.;]?)\s*$/.exec(b), r = find(m[1]) || (/^[a-z]/.test(m[1]) ? find(m[1][0].toUpperCase() + m[1].slice(1)) : null);
+        if (r === null) return null;
+        out.push(r + (m[2] === '.' ? (cjk ? '。' : lang === 'hi' ? '।' : '.') : m[2] === ';' ? (cjk ? '；' : ';') : ''));
+      }
+      return out.join(cjk ? '' : ' ');
+    }
     return null;
   }
   const t = (text) => (dict ? find(String(text)) || text : text);
