@@ -1,5 +1,5 @@
 // Beginner course (layer by layer) and the video tutorials shown per section.
-// Lesson texts are written for TwistTutor. Videos are embedded from YouTube and belong to their creators.
+// Lesson texts are written for TwistMentor. Videos are embedded from YouTube and belong to their creators.
 window.LEARN_SET = {
   id: 'Beginner', n: 'Beginner course',
   intro: [

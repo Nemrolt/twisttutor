@@ -1393,7 +1393,7 @@
         });
         const url = URL.createObjectURL(new Blob([rows.map((row) => row.join(',')).join('\r\n') + '\r\n'], { type: 'text/csv' }));
         const a = document.createElement('a');
-        a.href = url; a.download = 'twisttutor-' + T.puzzle.replace(/\W+/g, '') + '-times-' + n + '.csv';
+        a.href = url; a.download = 'twistmentor-' + T.puzzle.replace(/\W+/g, '') + '-times-' + n + '.csv';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 2000);
       };
@@ -1733,7 +1733,7 @@
     if (!p) { p = document.createElement('div'); p.id = 'print'; document.body.appendChild(p); }
     p.textContent = '';
     const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; p.appendChild(e); return e; };
-    add('h1', 'TwistTutor · ' + tr('3x3 beginner course')).className = 'notr';
+    add('h1', 'TwistMentor · ' + tr('3x3 beginner course')).className = 'notr';
     for (const g of BEGIN.g) {
       add('h2', g.n);
       for (const t of g.t || []) add('p', t);
@@ -3234,7 +3234,7 @@
     const share = el('button', 'btn sharebtn', 'Copy link', head); // a link that opens this set or course directly
     share.onclick = () => {
       const link = itemLink(S.set);
-      if (TOUCH && navigator.share) { navigator.share({ title: 'TwistTutor · ' + name, url: link }).catch(() => {}); return; }
+      if (TOUCH && navigator.share) { navigator.share({ title: 'TwistMentor · ' + name, url: link }).catch(() => {}); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => toast('Link copied'), () => window.prompt(tr('Copy this link'), link)); else window.prompt(tr('Copy this link'), link);
     };
     if (!r) return;
@@ -3732,7 +3732,7 @@
   }
   function copyGearLink(name) {
     const link = location.origin + location.pathname + gearHash();
-    if (TOUCH && navigator.share) { navigator.share({ title: 'TwistTutor · ' + name, url: link }).catch(() => {}); return; }
+    if (TOUCH && navigator.share) { navigator.share({ title: 'TwistMentor · ' + name, url: link }).catch(() => {}); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => toast('Link copied'), () => window.prompt(tr('Copy this link'), link)); else window.prompt(tr('Copy this link'), link);
   }
   function gearLink(box, label, catId) { // "Which timer to buy?" and the like, in other parts of the app; nothing when the guide has no such category
@@ -3789,7 +3789,7 @@
     const anyAff = (list) => list.some((s) => s.aff);
     const pageAff = () => { const R = gearRegion(); return gearList(g && g.products).some((p) => { const x = routed(p, R); return anyAff(x.primary) || anyAff(x.rest); }); };
     const disclose = (to, amazon) => {
-      const d = el('p', 'gdisclose', 'Some shop links are paid links (marked “Ad”): if you buy through one, TwistTutor gets a small commission. It costs you nothing extra and does not change the picks.', to);
+      const d = el('p', 'gdisclose', 'Some shop links are paid links (marked “Ad”): if you buy through one, TwistMentor gets a small commission. It costs you nothing extra and does not change the picks.', to);
       if (amazon) el('p', 'gdisclose', 'As an Amazon Associate I earn from qualifying purchases.', to);
       return d;
     };
@@ -4272,7 +4272,7 @@
     const frame = document.createElement('div');
     frame.className = 'vframe';
     if (navigator.onLine === false) {
-      frame.textContent = 'Videos need an internet connection. Everything else in TwistTutor works offline.';
+      frame.textContent = 'Videos need an internet connection. Everything else in TwistMentor works offline.';
     } else {
       const f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1';
@@ -4548,7 +4548,7 @@
       c.strokeStyle = '#5b46d6'; c.lineWidth = 14; c.strokeRect(30, 30, 1140, 790);
       c.lineWidth = 3; c.strokeRect(52, 52, 1096, 746);
       c.textAlign = 'center'; c.fillStyle = '#5b46d6';
-      c.font = '700 40px system-ui, sans-serif'; c.fillText('TwistTutor', mid, 140);
+      c.font = '700 40px system-ui, sans-serif'; c.fillText('TwistMentor', mid, 140);
       c.fillStyle = '#1b1d29'; c.font = '700 84px Georgia, serif'; c.fillText(tr('Certificate'), mid, 270);
       c.font = '30px system-ui, sans-serif'; c.fillStyle = '#555c70'; c.fillText(tr('This certifies that'), mid, 350);
       c.fillStyle = '#1b1d29'; { const name = inp.value.trim() || '· · ·'; let px = 60; do { c.font = '700 ' + px + 'px Georgia, serif'; px -= 2; } while (px > 20 && c.measureText(name).width > 1040); c.fillText(name, mid, 440); }
@@ -4559,7 +4559,7 @@
     inp.oninput = draw;
     save.className = 'btn go'; save.textContent = 'Save as picture';
     save.onclick = () => cv.toBlob((blob) => {
-      const name = 'twisttutor-certificate.png', file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
+      const name = 'twistmentor-certificate.png', file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
       if (TOUCH && file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: name }).catch(() => {}); return; }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
     });
@@ -4608,7 +4608,7 @@
     const send = el('button', 'btn', d.rival ? 'Send your result back' : 'Send the challenge');
     send.onclick = () => {
       const text = tr('Can you beat my time on this scramble?');
-      if (navigator.share) navigator.share({ title: 'TwistTutor', text, url: link }).catch(() => {});
+      if (navigator.share) navigator.share({ title: 'TwistMentor', text, url: link }).catch(() => {});
       else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link).then(() => toast('Link copied — paste it into a message'), () => window.prompt('', link));
       else window.prompt('', link);
     };
@@ -4619,8 +4619,8 @@
   function backupSave() {
     const data = {};
     for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('tt-')) data[k] = localStorage.getItem(k); }
-    const name = 'twisttutor-backup-' + dayKey() + '.json';
-    const blob = new Blob([JSON.stringify({ app: 'TwistTutor', version: 1, saved: new Date().toISOString(), data })], { type: 'application/json' });
+    const name = 'twistmentor-backup-' + dayKey() + '.json';
+    const blob = new Blob([JSON.stringify({ app: 'TwistMentor', version: 1, saved: new Date().toISOString(), data })], { type: 'application/json' });
     const file = typeof File === 'function' ? new File([blob], name, { type: 'application/json' }) : null;
     if (TOUCH && file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: name }).catch(() => {}); return; }
     const a = document.createElement('a');
@@ -4636,7 +4636,7 @@
     reader.onload = () => {
       let b = null;
       try { b = JSON.parse(reader.result); } catch (e) { /* handled below */ }
-      if (!b || b.app !== 'TwistTutor' || !b.data || typeof b.data !== 'object') { msg.textContent = 'That is not a TwistTutor backup file.'; return; }
+      if (!b || (b.app !== 'TwistMentor' && b.app !== 'Twist' + 'Tutor') || !b.data || typeof b.data !== 'object') { msg.textContent = 'That is not a TwistMentor backup file.'; return; }
       const keys = Object.keys(b.data).filter((k) => k.startsWith('tt-') && typeof b.data[k] === 'string');
       if (!window.confirm(tr('Replace everything on this device (favorites, progress, times) with the backup from ' + backupDate(b.saved) + '?'))) return;
       for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k.startsWith('tt-')) localStorage.removeItem(k); }
@@ -4713,7 +4713,7 @@
     }
     el('h3', '', "Today's scramble");
     const mine = daily[dayKey()];
-    el('small', '', mine ? 'Your time today: ' + fmtTime(mine) + '. A new scramble comes tomorrow.' : 'One 3x3 scramble per day, the same for everyone who uses TwistTutor.');
+    el('small', '', mine ? 'Your time today: ' + fmtTime(mine) + '. A new scramble comes tomorrow.' : 'One 3x3 scramble per day, the same for everyone who uses TwistMentor.');
     const go = el('button', 'btn', mine ? 'Try it again' : "Solve today's scramble");
     go.onclick = startDaily;
     el('h3', '', 'Challenge a friend');
@@ -4752,7 +4752,7 @@
     setrow('Letters on the stickers (helps if colours are hard to tell apart)', letters);
     if (!standalone()) {
       el('h3', '', 'Install as an app');
-      el('small', '', 'Put TwistTutor on your home screen. It then opens like an app, works without internet and keeps your progress safe.');
+      el('small', '', 'Put TwistMentor on your home screen. It then opens like an app, works without internet and keeps your progress safe.');
       if (installEvt) {
         el('button', 'btn', 'Install').onclick = () => { installEvt.prompt(); installEvt = null; };
       } else if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
@@ -4785,7 +4785,7 @@
     el('small', '', 'Free. No account. No ads. Works offline.');
     el('small', '', 'Your progress is saved on this device only.');
     el('h3', '', 'Privacy').id = 'privacy';
-    el('small', '', 'TwistTutor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.');
+    el('small', '', 'TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.');
     el('small', '', 'The camera scan works on your device. Pictures are not saved and not sent anywhere.');
     el('small', '', 'The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.');
     el('small', '', tapWord('Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.'));
