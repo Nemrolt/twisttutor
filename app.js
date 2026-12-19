@@ -2181,14 +2181,29 @@
   let listView = false, askList = false; // askList: the next selectSet shows the picker (a menu tap, a puzzle or method tap); links open the item
   const wasList = { learn: !raw('tt-learnpuz'), algs: !raw('tt-algpick') }; // how each page looked when the user left it; nothing opened yet = the picker
   const pageOf = (set) => (COURSES.includes(set) ? 'learn' : ALGSETS.includes(set) ? 'algs' : null);
-  function backToList() { listView = true; wasList[pageOf(S.set)] = true; showNav(S.set); $('list').scrollTop = 0; }
+  function backToList() { listView = true; wasList[pageOf(S.set)] = true; showNav(S.set); $('list').scrollTop = 0; showLink(); }
+  // Links to one set or course: #set=<id> or #course=<id>. The address shows the link while the item is open.
+  let booted = false;
+  const itemLink = (set) => location.origin + location.pathname + '#' + (COURSES.includes(set) ? 'course' : 'set') + '=' + encodeURIComponent(set.id || 'Beginner');
+  const itemOf = (hash) => { const m = /^#(set|course)=([^&]{1,60})$/.exec(hash); if (!m) return null; let id = ''; try { id = decodeURIComponent(m[2]); } catch (e) { return null; }
+    return m[1] === 'course' ? COURSES.find((c) => (c.id || 'Beginner') === id) || null : ALGSETS.find((a) => a.id === id) || null; };
+  const showLink = () => { if (!booted || location.protocol === 'file:') return; const set = S.set, open = !S.page && !listView && (COURSES.includes(set) || ALGSETS.includes(set));
+    try { history.replaceState(null, '', open ? '#' + itemLink(set).split('#')[1] : location.pathname); } catch (e) { /* ignore */ } };
+  const openLink = () => { const set = itemOf(location.hash); if (!set) return false; askList = false; askNext = false; selectSet(set); return true; };
   function itemHead(pick, back, trail, name, r, fam) { // the open state: a bar back to the list, the name, what it gets you, before / after
     const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
     const bar = el('button', 'backbar');
     el('b', '', back, bar);
     el('span', 'notr', trail, bar);
     bar.onclick = backToList;
-    el('h2', 'picktitle notr', name);
+    const head = el('div', 'pickhead');
+    el('h2', 'picktitle notr', name, head);
+    const share = el('button', 'btn sharebtn', 'Copy link', head); // a link that opens this set or course directly
+    share.onclick = () => {
+      const link = itemLink(S.set);
+      if (TOUCH && navigator.share) { navigator.share({ title: 'TwistTutor · ' + name, url: link }).catch(() => {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => toast('Link copied'), () => window.prompt(tr('Copy this link'), link)); else window.prompt(tr('Copy this link'), link);
+    };
     if (!r) return;
     const box = el('div', 'setinfo');
     el('p', '', r.text, box);
@@ -2359,6 +2374,7 @@
 
   // ---------- pages: Home and Me ----------
   function showPage(name) {
+    setTimeout(showLink, 0); // a page that is not a set or course has no link of its own
     closeVideo();
     setPlaying(false);
     if (T.on) stopTimer();
@@ -3574,6 +3590,7 @@
     if (pageOf(set)) wasList[pageOf(set)] = listView;
     if (!listView && COURSES.includes(set)) keep('tt-learnpuz', famOf(set));
     if (!listView && ALGSETS.includes(set)) keep('tt-algpick', set.id);
+    showLink();
     showNav(set);
     $('search').value = '';
     P.on = set === SOLVER;
@@ -3780,8 +3797,9 @@
     history.replaceState(null, '', location.pathname);
     startDuel(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
   };
-  if (/^#duel=/.test(location.hash)) openDuel(); else if (/^#alg=/.test(location.hash)) openAlg(); else showPage('home');
-  window.addEventListener('hashchange', openDuel);
+  if (/^#duel=/.test(location.hash)) openDuel(); else if (/^#alg=/.test(location.hash)) openAlg(); else if (!openLink()) showPage('home');
+  booted = true; showLink();
+  window.addEventListener('hashchange', () => { openDuel(); if (!openLink()) showLink(); });
 
   useFreeze(); if (bonus.lv === undefined) { bonus.lv = levelOf(xpNow()); store('tt-xp', bonus); } paintStreak();
   $('scanbtn').onclick = scanStart;
