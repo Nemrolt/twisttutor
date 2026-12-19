@@ -119,4 +119,89 @@ window.MORE_SETS = [
       },
     ],
   },
+  // 5x5 by reduction, in the five steps published on jperm.net/5x5 (first centre, opposite centre, last four centres, edges, 3x3 stage)
+  // and in ruwix.com's big-cube guide. The edge flip R U R' F R' F' R and the last-edge fix are written as on jperm.net/5x5;
+  // the centre and last-two-edges cases are cases of the published sets in sets2.js (sarah.cubing.net/5x5x5/l2c and /l2e).
+  // "No parity at the 3x3 stage on odd cubes": jperm.net/5x5 and ruwix.com; the solver tests confirm it on the cube engine.
+  {
+    id: '5x5', n: '5x5 course', size: 5,
+    intro: [
+      'The 5x5 is solved like the 4x4: turn it into a 3x3, then solve it like one. You need the 3x3 beginner course first. The 4x4 course helps, because the ideas are the same.',
+      'Five stages: the first centre, the opposite centre, the last four centres, then the edges (three pieces each), then solve it as a 3x3. Each centre has a middle piece that stays in its place, as on a 3x3, so you always know which colour goes where. And good news: an odd cube like the 5x5 has no parity at the 3x3 stage. Only the very last edge can need one extra sequence.',
+    ],
+    g: [
+      {
+        n: '5x5 · Step 1 · New moves',
+        t: [
+          'The 5x5 has five layers from one side to the other. A plain letter turns only the outer layer, exactly like on the 3x3.',
+          'A "w" after the letter means wide: Rw turns the two right layers together. A number in front says how many layers: 3Rw turns the three right layers, up to and including the middle one.',
+          'A number without "w" turns only that one layer: 2R is the second layer from the right. M is the middle layer alone, turning in the same direction as L.',
+        ],
+        c: [
+          { n: 'Wide turn Rw', mask: 'full', h: 'The two right layers go up together.', a: [{ m: 'Rw' }] },
+          { n: 'Wide turn 3Rw', mask: 'full', h: 'The three right layers go up together.', a: [{ m: '3Rw' }] },
+          { n: 'Inner turn 2R', mask: 'full', h: 'Only the second layer from the right moves.', a: [{ m: '2R' }] },
+          { n: 'Middle turn M', mask: 'full', h: 'Only the middle layer moves, in the direction of L.', a: [{ m: 'M' }] },
+        ],
+      },
+      {
+        n: '5x5 · Step 2 · The first two centres',
+        t: [
+          'Each centre has nine pieces: the middle piece, four pieces next to it and four in the corners. Start with white. First make a bar of three: a white piece on each side of the white middle piece. Then make two more bars of three and put one on each side of it.',
+          'The trick for every bar: line it up on another side, move it over with a wide or inner turn, turn that side so the bar does not come back, then undo the wide or inner turn.',
+          'Then hold white at the bottom and build yellow on top the same way, without breaking white: every turn that moves white pieces away must be undone. The pictures show only the centres.',
+        ],
+        c: [
+          { n: 'Swap two bars of three', mask: 'centres', h: 'The right bar of the front centre belongs on top, and the left bar of the top centre belongs at the front. Rw lifts the front bar, U2 puts the other bar in its way, Rw\' brings it down.', a: [{ m: "Rw U2 Rw'" }] },
+          { n: 'Move two pieces', mask: 'centres', h: 'Two pieces on the right of the front centre belong on top; two pieces at the back of the top centre belong at the front. They change places.', a: [{ m: "Rw U Rw'" }] },
+        ],
+      },
+      {
+        n: '5x5 · Step 3 · The last four centres',
+        t: [
+          'Hold the two finished centres on the left and on the right. Build the centre on top with the same bars: the middle bar first, then one bar on each side. Then turn the whole cube to bring the next unfinished centre to the top. Only use moves that you undo, so the finished centres stay whole.',
+          'The last two centres are the hardest. Hold them at the front and on top. Build a block of six on the front centre (two bars of three) first. Then one of 18 small cases is left; two of them are below, and the "Last two centres" set has all 18.',
+        ],
+        go: [['5x5-L2C', 'All 18 last-two-centres cases →']],
+        c: [
+          { n: 'Two pieces left', mask: 'centres', h: 'Two pieces of the front centre (middle right and top right) belong on top; the front-left and front-middle pieces of the top centre belong at the front.', a: [{ m: "Rw U' Rw'" }] },
+          { n: 'One piece left', mask: 'centres', h: 'Only the top-right corner piece of the front centre is wrong. The front piece it needs is in the back-left corner of the top centre.', a: [{ m: "Rw U2 Rw' U' Rw U' Rw'" }] },
+        ],
+      },
+      {
+        n: '5x5 · Step 4 · Join the edges',
+        t: [
+          'Each edge has three pieces: a middle piece and a wing on each side of it. Find the two wings that show the same two colours as a middle piece and bring all three next to each other. There are twelve edges to join.',
+          'Hold the open edge at the front right and the missing wing at the front left, in the same row. A wide turn of the top (Uw\' or Uw) or the bottom (Dw or Dw\') joins them. Then put the finished edge away on top with R U R\' and bring an open edge down. Undo the wide turn to make the centres whole again.',
+          'If the wing is turned the wrong way, flip the edge first with R U R\' F R\' F\' R. It turns the front-right edge around in its place; the top layer gets mixed, which does not matter yet. The pictures show the centres and edges only.',
+        ],
+        c: [
+          { n: 'Join, put away, slice back', mask: 'reduced', h: 'At the front right, the middle piece and the lower wing match; the top wing they need is at the front left. Uw\' joins it, R U R\' puts the finished edge away on top and brings an open edge down, Uw repairs the centres.', a: [{ m: "Uw' R U R' Uw" }] },
+          { n: 'Flip an edge', mask: 'reduced', h: 'The front-right edge is the wrong way round. This turns it over in its place; edges of the top layer move too.', a: [{ m: "R U R' F R' F' R" }] },
+        ],
+      },
+      {
+        n: '5x5 · Step 5 · The last edges',
+        t: [
+          'With only a few open edges left, hold two of them at the top front and the top back. The "Last two edges" set has one algorithm for every case of the last two; the first case below is one of them.',
+          'If at the very end one edge is left with its two wings the wrong way round (the wings show their colours swapped next to the middle piece), hold it at the top front and do the edge fix. It is long: keep this page open while you learn it. The x in it turns the whole cube, in the direction of R.',
+        ],
+        go: [['5x5-L2E', 'All 12 last-two-edges cases →']],
+        c: [
+          { n: 'Two open edges on top', mask: 'reduced', h: 'The top-front and top-back edges are both open. One sequence joins all six pieces.', a: [{ m: "Rw' U' R' U R' F R F' Rw" }] },
+          { n: 'The edge fix', mask: 'reduced', h: 'The two wings of the top-front edge are swapped. The sequence swaps them back. It also swaps the left and right top edges as a whole, which the 3x3 stage fixes later.', a: [{ m: "Rw U2 x Rw U2 Rw U2 3Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" }] },
+        ],
+      },
+      {
+        n: '5x5 · Step 6 · Solve it like a 3x3',
+        t: [
+          'Centres built, edges joined: your cube is now a 3x3 in disguise. Each centre is one big centre, each edge of three pieces is one edge.',
+          'From here on use only outer turns: a wide or inner turn would break your centres and edges. Solve it with the 3x3 method you know.',
+          'Unlike the 4x4, the 5x5 has no parity at this stage: every position can be solved exactly like a 3x3. If a step seems impossible, look at the edges again: one of them may have the wrong wings.',
+        ],
+        go: [['Beginner', 'Open the 3x3 beginner course →']],
+        c: [],
+      },
+    ],
+  },
 ];

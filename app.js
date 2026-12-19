@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const SETS = window.ALG_SETS, C = window.Cube, V = window.Solver, V4 = window.Solver4;
+  const SETS = window.ALG_SETS, C = window.Cube, V = window.Solver, V4 = window.Solver4, V5 = window.Solver5;
   const tr = (text) => (window.i18n ? window.i18n.t(text) : text); // for text the page cannot swap by itself (canvas, dialogs)
   const $ = (id) => document.getElementById(id);
   // The cross is normally solved by feel, so this is a small home-made set: one white edge into the front-bottom spot.
@@ -67,7 +67,7 @@
   let favs = new Set();
   try { favs = new Set(JSON.parse(localStorage.getItem('tt-favs')) || []); } catch (e) { /* ignore */ }
   const FAV = { id: 'FAV', n: '★ Favorites', g: [], all: [] };
-  const FAMS = ['3x3', '2x2', '4x4', 'Pyraminx', 'Skewb', 'Megaminx']; // the puzzles, always in this order
+  const FAMS = ['3x3', '2x2', '4x4', '5x5', 'Pyraminx', 'Skewb', 'Megaminx']; // the puzzles, always in this order
   const LEARN_FAMS = [...FAMS, 'Clock']; // the Learn page also has a Clock course; the Clock is no puzzle anywhere else (no model, no algorithm sets), so it stays out of FAMS
   function refreshFav() {
     // one flat list, in the order the user arranged them
@@ -85,7 +85,7 @@
   let hits = null; // clickable stickers of the last picking frame
   // Timer: stopwatch with the last 10 times and the all-time best per puzzle.
   const TIMER = { id: 'TIMER', n: 'Timer', g: [] };
-  const PUZZLES = ['3x3', '2x2', '4x4', 'Pyraminx', 'Skewb', 'Megaminx', 'Clock', '3x3 last layer', '2x2–4x4 relay'];
+  const PUZZLES = ['3x3', '2x2', '4x4', '5x5', 'Pyraminx', 'Skewb', 'Megaminx', 'Clock', '3x3 last layer', '2x2–4x4 relay'];
   const RELAY = '2x2–4x4 relay', LLONLY = '3x3 last layer'; // extra scramble types: their times are kept apart from the whole-puzzle times
   const T = { on: false, steps: +(localStorage.getItem('tt-steps') || 1) || 1, splits: [], state: 'idle', start: 0, tick: 0, holdTimer: 0, block: 0, puzzle: '3x3', data: {}, scramble: '',
     inspOn: false, inInsp: false, armInsp: false, inspStart: 0, pen: 0, shown: false, pb: false, flip: false };
@@ -185,6 +185,9 @@
     { id: '4x4-Parity', m: '4x4', p: 2, lv: 1, first: ['4x4-algs'], next: ['4x4-PLL'], line: 'Fix the two problems a 3x3 never has.', text: 'Parity means a position that cannot happen on a 3x3: one edge pair flipped on top, or two edge pairs swapped at the very end. Each has its own algorithm. Every 4x4 solver needs these.' },
     { id: '4x4-PLL', m: '4x4', p: 3, lv: 2, first: ['PLL', '4x4-Parity'], next: ['4x4-OLL'], line: 'PLL cases with the swapped edge pairs fixed at the same time.', text: 'When the last layer has two edge pairs swapped, these algorithms fix that and put the top pieces in place together, instead of one after the other. Know the 3x3 PLL first. For advanced solvers.' },
     { id: '4x4-OLL', m: '4x4', p: 4, lv: 2, first: ['OLL', '4x4-Parity'], next: [], line: 'OLL cases with the flipped edge pair fixed at the same time.', text: 'When one edge pair on top is flipped, these algorithms fix it and turn the top yellow together. Know the 3x3 OLL first. For advanced solvers.' },
+    { id: '5x5-algs', m: '5x5', p: 1, lv: 1, first: ['5x5'], next: ['5x5-L2C', '5x5-L2E'], line: 'The cases of the 5x5 course.', text: 'The moves of the 5x5 course in one place: centres, edges and the edge fix for the last edge. After the centres and edges, the 5x5 is solved like a 3x3.' },
+    { id: '5x5-L2C', m: '5x5', p: 2, lv: 1, first: ['5x5-algs'], next: ['5x5-L2E'], line: 'The last two centres, every case.', text: 'For the end of the centres. Hold the cube so that the two unfinished centres are at the front and on top, and build a block of six (two bars of three) on the front centre. Then one of these 18 cases is left, each solved with a short algorithm. Learn it when the course feels easy and the last two centres take you long.' },
+    { id: '5x5-L2E', m: '5x5', p: 3, lv: 1, first: ['5x5-L2C'], next: [], line: 'The last two edges, every case.', text: 'For the end of the edges. Hold the cube so that the two open edges are at the top front and the top back. One algorithm joins both. The first four cases are short; the other eight also do the work of the edge fix (parity), so you need no extra step.' },
     { id: 'Pyraminx-algs', m: 'Pyraminx', p: 1, lv: 1, first: ['Pyraminx'], next: ['Pyraminx-Keyhole'], line: 'The cases of the Pyraminx course.', text: 'The moves of the Pyraminx course in one place: the bottom edges and the last three edges. With them you can solve the Pyraminx. Practise them here until they feel easy.' },
     { id: 'Pyraminx-Keyhole', m: 'Pyraminx', p: 2, lv: 1, first: ['Pyraminx-algs'], next: ['Pyraminx-L4E'], line: 'Fill the last gap at the bottom, then the top edges.', text: 'In the Keyhole method the bottom is solved except one edge, which leaves a gap like a keyhole. First put that last bottom edge in, then solve the last three edges. A small set and a good step after the course.' },
     { id: 'Pyraminx-L4E', m: 'Pyraminx', p: 3, lv: 2, first: ['Pyraminx-Keyhole'], next: [], line: 'The last four edges in one go.', text: 'L4E means "last four edges". The tips, the corners and two bottom edges are solved first. Then one algorithm solves the four edges that are left. For advanced solvers.' },
@@ -224,6 +227,7 @@
     { id: '2x2', fam: '2x2', grp: 'main', p: 1, first: ['Beginner'], next: ['2x2-algs', '2x2-Ortega'], line: 'Solve the 2x2 in three steps. Easy if you know the 3x3 beginner course.', text: 'At the end you can solve this puzzle on your own.' },
     { id: '4x4', fam: '4x4', grp: 'main', p: 1, first: ['Beginner'], next: ['Yau', '4x4-Parity'], line: 'Turn the 4x4 into a 3x3, then solve it like one. Learn the 3x3 first.', text: 'At the end you can solve the 4x4, also the two surprises a 3x3 never has.' },
     { id: 'Yau', fam: '4x4', grp: 'main', p: 2, first: ['4x4'], next: ['4x4-Parity'], line: 'After the course: the same pieces of work in a faster order.', text: 'At the end you solve the 4x4 in the order most fast solvers use.' },
+    { id: '5x5', fam: '5x5', grp: 'main', p: 1, first: ['Beginner', '4x4'], next: ['5x5-L2C', '5x5-L2E'], line: 'Like the 4x4: build the centres, join the edges, then solve it like a 3x3. No parity at the end.', text: 'At the end you can solve the 5x5, also the one surprise of the last edge.' },
     { id: 'Pyraminx', fam: 'Pyraminx', grp: 'main', p: 1, first: [], next: ['Pyra-1flip', 'Pyraminx-Keyhole'], line: 'Easier than the 3x3: many people solve it on their first day.', text: 'At the end you can solve this puzzle on your own.' },
     { id: 'Pyra-1flip', fam: 'Pyraminx', grp: 'main', p: 2, first: ['Pyraminx'], next: ['Pyraminx-L4E'], line: 'After the course: a faster way that starts with the top.', text: 'At the end you solve the Pyraminx a faster way, top first.' },
     { id: 'Skewb', fam: 'Skewb', grp: 'main', p: 1, first: [], next: ['Skewb-L5C'], line: 'A cube that turns around its corners. First side, top corners, then centres.', text: 'At the end you can solve this puzzle on your own.' },
@@ -269,7 +273,7 @@
   new ResizeObserver(resize).observe(canvas);
 
   const PZ_LETTERS = { '#f4f4f4': 'W', '#ffd500': 'Y', '#1faa4b': 'G', '#1565d8': 'B', '#d92b2b': 'R', '#ff8a1c': 'O', '#8e44c9': 'P', '#9aa0ac': 'Gy', '#8fd16a': 'LG', '#f48fb1': 'Pk', '#fff3b0': 'Cr', '#7ec8ff': 'LB' };
-  const PAINT_CUBE = { 3: C.solved(), 2: C.solved(2), 4: C.solved(4) };
+  const PAINT_CUBE = { 3: C.solved(), 2: C.solved(2), 4: C.solved(4), 5: C.solved(5) };
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   function frame(now) {
     let anim = null;
@@ -307,7 +311,7 @@
       hits = picking || painting || F.on ? [] : null;
       if (S.model && !picking && !painting) Z.render(ctx, cw, ch, S.model, { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, anim, zoom: 0.92, letters: cb && PZ_LETTERS, hits: F.on ? hits : null });
       else if (painting && X.puz) Z.render(ctx, cw, ch, paintedModel(X.puz, X.pst), { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, zoom: 0.92, hits, letters: cb && PZ_LETTERS });
-      else if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb });
+      else if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb, zoom: X.size === 5 ? 1.15 : 1 }); // 150 stickers: a bigger picture, so each one is easier to tap
       else
       C.draw3D(ctx, cw, ch, picking ? C.crossPickState(P.placements) : S.cubies,
         { yaw: S.yaw, pitch: S.pitch, scheme: Q.on && Q.neutral && Q.kase && C.SCHEMES.any ? 'any' : S.scheme, mask: mask(), anim, hits, letters: cb });
@@ -485,7 +489,7 @@
   function newScramble() {
     T.daily = '';
     T.duel = null;
-    const p = T.puzzle, len = T.opt.len[p], n = { '2x2': [2, len || 9], '3x3': [3, len || 20], '4x4': [4, len || 40] }[p];
+    const p = T.puzzle, len = T.opt.len[p], n = { '2x2': [2, len || 9], '3x3': [3, len || 20], '4x4': [4, len || 40], '5x5': [5, len || 60] }[p];
     if (n) T.scramble = cubeScramble(n[0], n[1]);
     else if (p === RELAY) T.scramble = '2x2: ' + cubeScramble(2, 9) + '\n3x3: ' + cubeScramble(3, 20) + '\n4x4: ' + cubeScramble(4, 40);
     else if (p === LLONLY) T.scramble = llScramble();
@@ -516,12 +520,12 @@
     }
     return merged.join(' ');
   }
-  const scrLens = (p) => ({ '2x2': [5, 7, 9, 11, 15], '3x3': [10, 15, 20, 25, 30], '4x4': [20, 30, 40, 50, 60], Pyraminx: [6, 9, 11, 15], Skewb: [7, 9, 11, 15], Megaminx: [3, 5, 7] }[p]);
+  const scrLens = (p) => ({ '2x2': [5, 7, 9, 11, 15], '3x3': [10, 15, 20, 25, 30], '4x4': [20, 30, 40, 50, 60], '5x5': [40, 50, 60, 70, 80], Pyraminx: [6, 9, 11, 15], Skewb: [7, 9, 11, 15], Megaminx: [3, 5, 7] }[p]);
   function showScramble() {
     const text = $('scrtext'), cv = $('scrprev');
     text.textContent = T.scramble || 'Scramble this puzzle by hand.';
     text.className = T.scramble.length > 150 ? 'long' : '';
-    const n = T.scramble && T.puzzle !== RELAY ? parseInt(T.puzzle, 10) || 0 : 0; // every cube (2x2, 3x3, 4x4) gets a picture of the scrambled state
+    const n = T.scramble && T.puzzle !== RELAY ? parseInt(T.puzzle, 10) || 0 : 0; // every cube (2x2 to 5x5) gets a picture of the scrambled state
     const other = !n && T.scramble && window.Puzzles && window.Puzzles.has(T.puzzle);
     cv.style.display = n || other ? '' : 'none';
     if (!n && !other) return;
@@ -1735,14 +1739,16 @@
   ];
   const DRILL_POOL = {
     '2x2': ['R', 'L', 'U', 'D', 'F', 'B'], '4x4': ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw', '2R', '2L', '2U', '2D', '2F', '2B'],
+    '5x5': ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw', '2R', '2L', '2U', '2D', '2F', '2B', '3Rw', '3Uw', '3Fw'],
     Pyraminx: ['R', 'L', 'U', 'B', 'r', 'l', 'u', 'b'], Skewb: ['R', 'U', 'L', 'B'], Megaminx: ['R', 'U', 'F', 'L', 'D'],
   };
   const drillSize = () => parseInt(D.puz, 10) || 0; // 0 for the puzzles that are not cubes
   function describeMove(text) {
     if (D.puz !== '3x3') {
-      const m = /^(2?)([RLUDFB])(w?)(['2]?)$/.exec(text);
+      const m = /^([23]?)([RLUDFB])(w?)(['2]?)$/.exec(text);
       if (!drillSize() || !m) return 'Watch which part turns, and which way.';
       const how4 = m[4] === "'" ? 'a quarter turn counter-clockwise' : m[4] === '2' ? 'a half turn' : 'a quarter turn clockwise';
+      if (drillSize() === 5) return m[1] === '3' ? 'Wide turn: the three ' + FACE_NAME[m[2]] + ' layers together (up to the middle), ' + how4 + '.' : m[3] ? 'Wide turn: the two ' + FACE_NAME[m[2]] + ' layers together, ' + how4 + '.' : m[1] ? 'Only the second layer from the ' + FACE_NAME[m[2]] + ', ' + how4 + '.' : 'The ' + FACE_NAME[m[2]] + ' face, ' + how4 + '.';
       return m[3] ? 'Wide turn: both ' + FACE_NAME[m[2]] + ' layers together, ' + how4 + '.' : m[1] ? 'Only the inner ' + FACE_NAME[m[2]] + ' layer, ' + how4 + '.' : 'The ' + FACE_NAME[m[2]] + ' face, ' + how4 + '.';
     }
     const f = text[0], suffix = text.slice(1);
@@ -1853,18 +1859,18 @@
 
   // ---------- free play: turn a puzzle yourself ----------
   const PLAY_PAD = { // the buttons under the picture; a drag on the picture does the same
-    '3x3': ['R', 'U', 'F', 'L', 'D', 'B'], '2x2': ['R', 'U', 'F', 'L', 'D', 'B'], '4x4': ['R', 'U', 'F', 'L', 'D', 'B'],
+    '3x3': ['R', 'U', 'F', 'L', 'D', 'B'], '2x2': ['R', 'U', 'F', 'L', 'D', 'B'], '4x4': ['R', 'U', 'F', 'L', 'D', 'B'], '5x5': ['R', 'U', 'F', 'L', 'D', 'B'],
     Pyraminx: ['U', 'L', 'R', 'B'], Skewb: ['R', 'U', 'L', 'B'], Megaminx: ['U', 'F', 'R', 'L', 'BR', 'BL'],
   };
-  const PLAY_MORE = { '3x3': ['M', 'E', 'S'], '4x4': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw'], Pyraminx: ['u', 'l', 'r', 'b'], Megaminx: ['D', 'DL', 'DBR', 'DBL', 'DB', 'Bo'] };
-  const PLAY_MORE_LABEL = { '3x3': 'Buttons for the middle layers', '4x4': 'Buttons for wide turns', Pyraminx: 'Buttons for the tips', Megaminx: 'Buttons for the lower faces' };
+  const PLAY_MORE = { '3x3': ['M', 'E', 'S'], '4x4': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw'], '5x5': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw'], Pyraminx: ['u', 'l', 'r', 'b'], Megaminx: ['D', 'DL', 'DBR', 'DBL', 'DB', 'Bo'] };
+  const PLAY_MORE_LABEL = { '3x3': 'Buttons for the middle layers', '4x4': 'Buttons for wide turns', '5x5': 'Buttons for wide turns', Pyraminx: 'Buttons for the tips', Megaminx: 'Buttons for the lower faces' };
   const playSize = () => parseInt(F.puz, 10) || 0; // 0: not a cube
   const playRead = (text) => (playSize() ? C.parseAlg(text, playSize()) : Z.parse(F.puz, text));
   const playInv = (mv) => (playSize() ? C.invertMove(mv) : Z.invert(mv));
   const playSolved = () => (S.model ? Z.solved(S.model) : C.looksSolved(S.cubies));
   function playScrambleText() {
     const p = F.puz, n = playSize();
-    if (n) return cubeScramble(n, { 2: 11, 3: 20, 4: 40 }[n]);
+    if (n) return cubeScramble(n, { 2: 11, 3: 20, 4: 40, 5: 60 }[n]);
     if (p === 'Skewb') return simpleScramble('RLUB', 11).join(' ');
     if (p === 'Pyraminx') return simpleScramble('ULRB', 11).concat('ulrb'.split('').map((t) => pick([null, t, t + "'"])).filter(Boolean)).join(' ');
     return Array.from({ length: 7 }, () => Array.from({ length: 10 }, (_, i) => (i % 2 ? 'D' : 'R') + pick(['++', '--'])).join(' ') + ' U' + pick(['', "'"])).join(' ');
@@ -1950,7 +1956,7 @@
     let name, cw; // cw: the turn direction of the plain letter
     if (Math.abs(layer) === e) { name = layer > 0 ? plus : minus; cw = layer > 0 ? -1 : 1; }
     else if (n === 3) { name = 'MES'[axis]; cw = axis === 2 ? -1 : 1; } // M turns like L, E like D, S like F
-    else { name = '2' + (layer > 0 ? plus : minus); cw = layer > 0 ? -1 : 1; }
+    else { name = (e - Math.abs(layer) + 1) + (layer >= 0 ? plus : minus); cw = layer >= 0 ? -1 : 1; } // 2R = the second layer; on a 5x5 the middle layer is 3R
     return playRead(name + (q === cw ? '' : "'"))[0];
   }
   function playDrag(hit, dx, dy) {
@@ -2040,7 +2046,7 @@
     l2.append(c2, 'Show a clock');
     if (!TOUCH) {
       el('h2', '', 'Keys');
-      const keysText = { '3x3': 'R L U D F B M E S', '2x2': 'R L U D F B', '4x4': 'R L U D F B', Pyraminx: 'U L R B', Skewb: 'R U L B', Megaminx: 'U F R L D' }[F.puz];
+      const keysText = { '3x3': 'R L U D F B M E S', '2x2': 'R L U D F B', '4x4': 'R L U D F B', '5x5': 'R L U D F B', Pyraminx: 'U L R B', Skewb: 'R U L B', Megaminx: 'U F R L D' }[F.puz];
       const p = el('p');
       p.append(el('b', 'notr', keysText), ' ');
       el('span', '', "Press a letter to turn that side. Hold Shift for the other way ('). Backspace undoes the last turn.", p);
@@ -2269,8 +2275,9 @@
     }
     return { loc, SOLVED, fixed, solve, apply, MOVES, blank: () => SOLVED.map((f, i) => (fixed(locs[i].pos) ? f : null)) };
   })();
-  const xLoc = (pos, d) => (X.size === 2 ? M2.loc(pos, d) : X.size === 4 ? V4.loc(pos, d) : V.loc(pos, d));
-  const blankCube = () => (X.size === 2 ? M2.blank() : X.size === 4 ? V4.SOLVED.map(() => null) : V.SOLVED.map((f, i) => (V.LOCS[i].p.filter((v) => v === 0).length === 2 ? f : null))); // only the centres (2x2: one corner) are known
+  const xLoc = (pos, d) => (X.size === 2 ? M2.loc(pos, d) : X.size === 4 ? V4.loc(pos, d) : X.size === 5 ? V5.loc(pos, d) : V.loc(pos, d));
+  const blankCube = () => (X.size === 2 ? M2.blank() : X.size === 4 ? V4.SOLVED.map(() => null) : X.size === 5 ? V5.SOLVED.map((f, i) => (V5.LOCS[i].p.filter((v) => v === 0).length === 2 ? f : null))
+    : V.SOLVED.map((f, i) => (V.LOCS[i].p.filter((v) => v === 0).length === 2 ? f : null))); // only the centres (5x5: the six middle pieces; 2x2: one corner) are known
   // Stickers that can only be one colour are filled in for the user: the third side of a corner, the last piece of a kind,
   // the last colour left. X.man remembers which stickers the user set; everything else is worked out again after each tap.
   const DEDUCE = {};
@@ -2337,7 +2344,7 @@
       showFull();
       return;
     }
-    if (X.size === 2 ? M2.fixed(hit.pos) : X.size === 3 && hit.pos.filter((v) => v === 0).length === 2) return; // centres (2x2: the starting corner) are fixed
+    if (X.size === 2 ? M2.fixed(hit.pos) : (X.size === 3 || X.size === 5) && hit.pos.filter((v) => v === 0).length === 2) return; // centres (5x5: the middle pieces; 2x2: the starting corner) are fixed
     const i = xLoc(hit.pos, hit.d), full = X.size * X.size;
     const off = X.man[i] && X.st[i] === X.color, was = [X.st[i], X.man[i]];
     X.st[i] = off ? null : X.color; X.man[i] = !off;
@@ -2350,7 +2357,7 @@
         const m = set(mine), c = fit(mine), names = m.filter(Boolean).map(colorName).join(' / ');
         const whole = (sl) => set(sl).every(Boolean), one = c.length && c.every((q) => q.id === c[0].id);
         if (!c.length) X.bad = 'No piece has the colours ' + names + '. Pick another colour.';
-        else if (X.size < 4 && whole(mine) && one && slots.some((sl) => sl !== mine && whole(sl) && fit(sl).some((q) => q.id === c[0].id))) X.bad = 'The piece ' + names + ' is already on the cube. Pick another colour.';
+        else if ((X.size < 4 || (X.size === 5 && !mine.p.some((v) => Math.abs(v) === 1))) && whole(mine) && one && slots.some((sl) => sl !== mine && whole(sl) && fit(sl).some((q) => q.id === c[0].id))) X.bad = 'The piece ' + names + ' is already on the cube. Pick another colour.';
         if (X.bad) { X.st[i] = was[0]; X.man[i] = was[1]; }
       }
     }
@@ -2413,6 +2420,18 @@
       showFull();
       return;
     }
+    if (X.size === 5) {
+      const r5 = V5.solve(X.st), e5 = r5.error;
+      X.msg = !e5 ? (r5.steps.length ? '' : 'This cube is already solved.')
+        : e5.type === 'count' ? 'Every colour must appear exactly 25 times. Check the stickers.'
+        : e5.type === 'centres' ? 'The six middle stickers of the sides must have six different colours, placed as on a real cube. Check the centres.'
+        : e5.type === 'centrecount' ? 'The centre stickers do not add up: around each middle sticker, every colour must appear four times in the corners of the centre and four times next to the middle sticker, counted over all six sides. Check the centres.'
+        : e5.type === 'twist' ? 'The colours are possible, but one corner is twisted — this cube cannot be solved by turning. Check the stickers again. If they are right, twist that corner in place by hand.'
+        : e5.type === 'stuck' ? 'This cube cannot be solved as entered. Please check the colours.' : fullError(e5);
+      if (!X.msg) X.result = r5.steps;
+      showFull();
+      return;
+    }
     if (X.size === 4) {
       const r4 = V4.solve(X.st), e4 = r4.error;
       X.msg = !e4 ? (r4.steps.length ? '' : 'This cube is already solved.')
@@ -2451,7 +2470,7 @@
       const left = (X.puz ? X.pst : X.st).filter((v) => !v).length;
       $('group').classList.toggle('warn', !!X.bad);
       $('group').textContent = X.bad ? X.bad : left ? left + (X.puz ? ' stickers to go · drag the puzzle to turn it' : ' stickers to go · drag the cube to turn it') : 'All stickers set — press Solve';
-      for (const n of [3, 2, 4]) { // which cube: the choice sits right under the picture
+      for (const n of [3, 2, 4, 5]) { // which cube: the choice sits right under the picture
         const b = document.createElement('button');
         b.className = 'btn notr' + (!X.puz && X.size === n ? ' on' : '');
         b.textContent = n + 'x' + n;
@@ -2475,7 +2494,7 @@
     S.moves = readMoves(all);
     if (X.puz) { S.moves.puz = X.puz; S.moves.paint = X.pst.slice(); }
     $('title').textContent = 'Solution · ' + nMoves(S.moves.length);
-    $('group').textContent = X.puz === 'Megaminx' ? tapWord('The way the Megaminx course teaches it. Tap a step to jump to it.') : X.puz || X.size === 2 ? 'The fewest moves possible.' : X.size === 4 ? tapWord('The way the 4x4 course teaches it. Tap a step to jump to it.') : tapWord('The beginner method, step by step. Tap a step to jump to it.');
+    $('group').textContent = X.puz === 'Megaminx' ? tapWord('The way the Megaminx course teaches it. Tap a step to jump to it.') : X.puz || X.size === 2 ? 'The fewest moves possible.' : X.size === 4 ? tapWord('The way the 4x4 course teaches it. Tap a step to jump to it.') : X.size === 5 ? tapWord('The way the 5x5 course teaches it. Tap a step to jump to it.') : tapWord('The beginner method, step by step. Tap a step to jump to it.');
     X.from = [];
     let n = 0;
     for (const s of X.result) {
@@ -2550,14 +2569,14 @@
       const line = el('div', 'seg'), inp = document.createElement('input'), use = document.createElement('button');
       inp.type = 'text'; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false;
       inp.placeholder = X.puz === 'Megaminx' ? "e.g. R++ D-- R-- D++ U'" : X.puz === 'Pyraminx' ? "e.g. U L' R B' u l'" : X.puz === 'Skewb' ? "e.g. R U' L B' R'"
-        : X.size === 2 ? "e.g. R U2 F' R U'" : X.size === 4 ? "e.g. Rw U2 F' L Uw'" : "e.g. R U F' L2 D B";
+        : X.size === 2 ? "e.g. R U2 F' R U'" : X.size === 4 || X.size === 5 ? "e.g. Rw U2 F' L Uw'" : "e.g. R U F' L2 D B";
       use.className = 'btn'; use.textContent = 'Use';
       const fill = () => {
         const text = inp.value.replace(/[’`]/g, "'");
         if (!text.trim()) { X.msg = 'Type or paste a scramble first.'; showFull(); return; }
         try {
           if (!X.puz && /[RLUDFBrludfbMESxyz]w?[013-9]/.test(text)) throw new Error('turn count'); // only 2 may follow a letter: F3 is not a turn
-          if (X.puz) X.pst = typedPuzzle(X.puz, text); else X.st = X.size === 2 ? typed2x2(text) : X.size === 4 ? V4.fromMoves(text) : V.fromMoves(text);
+          if (X.puz) X.pst = typedPuzzle(X.puz, text); else X.st = X.size === 2 ? typed2x2(text) : X.size === 4 ? V4.fromMoves(text) : X.size === 5 ? V5.fromMoves(text) : V.fromMoves(text);
           markManual(); X.msg = '';
         } catch (e) { X.msg = X.puz || X.size !== 3 ? 'I cannot read that. Use the letters of this puzzle, separated by spaces.' : 'I cannot read that scramble. Use letters like R U2 F\', separated by spaces.'; }
         showFull();
@@ -2599,6 +2618,10 @@
     if (X.result) {
       backRow();
       if (X.size === 4) el('p', '', 'Your 4x4, solved the way the 4x4 course teaches it: centres, edge pairs, then like a 3x3. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.');
+      else if (X.size === 5) {
+        el('p', '', 'Your 5x5, solved the way the 5x5 course teaches it: the centres, the edges, then like a 3x3. Press Play, or go move by move with Next and copy each turn on your cube. Hold it exactly as you entered it and do not turn the whole cube while you follow.');
+        if (X.result.some((s) => /edge fix/.test(s.name))) el('p', '', 'The edge fix for the last edge has one x in it: there, turn the whole cube in the direction of R, as the picture shows. At the end of the fix the cube is held the way it was before.');
+      }
       else el('p', '', 'Your cube, solved the way the beginner course teaches it. Press Play, or go move by move with Next and copy each turn on your cube. Hold it as shown: ' + colorName('U') + ' centre on top, ' + colorName('F') + ' centre facing you — and do not turn the whole cube while you follow.');
       if (X.size === 3) el('p', '', 'The step numbers are those of the Beginner course. Step 1 there is getting to know the cube, without moves, so the list starts at Step 2.');
       X.result.forEach((s, i) => {
@@ -2609,7 +2632,7 @@
         b.title = s.how;
         b.onclick = () => { setPlaying(false); jumpTo(X.from[i]); collapseSheet(); };
       });
-      el('p', '', X.size === 4 ? 'This is not the shortest solution — it is the one you can learn. Each step is explained in the 4x4 course.' : 'This is not the shortest solution — it is the one you can learn. Each step is explained in the Beginner course.');
+      el('p', '', X.size === 4 ? 'This is not the shortest solution — it is the one you can learn. Each step is explained in the 4x4 course.' : X.size === 5 ? 'This is not the shortest solution — it is the one you can learn. Each step is explained in the 5x5 course.' : 'This is not the shortest solution — it is the one you can learn. Each step is explained in the Beginner course.');
       box.appendChild(wrap);
       return;
     }
@@ -2660,6 +2683,13 @@
     clear.onclick = () => { X.st = blankCube(); markManual(); X.msg = ''; showFull(); };
     row.append(go, clear);
     if (X.msg) el('p', 'warn', X.msg);
+    if (X.size === 5) {
+      el('p', '', tapWord('Hold your 5x5 like the picture: ' + colorName('U') + ' middle piece on top, ' + colorName('F') + ' middle piece facing you. The six middle pieces are already filled in. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.'));
+      el('p', '', 'Stickers that can only be one colour fill themselves in. With 150 stickers, the camera scan or a typed scramble is quicker: scan one side at a time, then check and correct.');
+      typedRow();
+      box.appendChild(wrap);
+      return;
+    }
     if (X.size === 4) {
       el('p', '', tapWord('Hold your 4x4 any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.'));
       el('p', '', 'Stickers that can only be one colour fill themselves in.');
@@ -5157,7 +5187,7 @@
     if (F.on) { // free play: a letter turns that side, Shift turns it the other way
       if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'SELECT') return;
       if (e.code === 'Backspace') { e.preventDefault(); playUndo(); return; }
-      const m = /^Key([A-Z])$/.exec(e.code), L = m && m[1], keysOf = { '3x3': 'RLUDFBMES', '2x2': 'RLUDFB', '4x4': 'RLUDFB', Pyraminx: 'ULRB', Skewb: 'RULB', Megaminx: 'UFRLD' };
+      const m = /^Key([A-Z])$/.exec(e.code), L = m && m[1], keysOf = { '3x3': 'RLUDFBMES', '2x2': 'RLUDFB', '4x4': 'RLUDFB', '5x5': 'RLUDFB', Pyraminx: 'ULRB', Skewb: 'RULB', Megaminx: 'UFRLD' };
       if (L && keysOf[F.puz].includes(L)) { e.preventDefault(); playText(L + (e.shiftKey ? "'" : '')); }
       return;
     }
