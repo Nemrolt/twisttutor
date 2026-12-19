@@ -379,7 +379,7 @@
     .edge small { font-size: 0; }
     .edge small.ok::before { content: '✔'; font-size: 15px; }
     main { display: block; }
-    #stage { height: 100%; padding-bottom: calc(min(var(--sheet, 150px), 150px) + 8px); overflow-y: auto; } /* room for the collapsed panel */
+    #stage { height: 100%; padding-bottom: calc(min(var(--sheet, 150px), 46vh) + 8px); overflow-y: auto; } /* room for the panel, also when it is pulled up a little */
     #view { min-height: 150px; }
     #list { position: fixed; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); z-index: 15; width: auto; height: var(--sheet, 150px);
       padding: 0 12px 12px; border-right: 0; border-top: 1px solid var(--line);
