@@ -182,6 +182,20 @@
     list.sort((x, y) => x.z - y.z);
     for (const s of list) paint(s.q, '#14161a', 1.02);
     for (const s of list) paint(s.q, s.c, 0.86);
+    if (o.letters) { // a letter on every sticker, for people who cannot tell the colours apart
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (const s of list) {
+        const t = o.letters[s.c];
+        if (!t) continue;
+        const pts = s.q.map(flat), c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]);
+        let area = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; area += p[0] * q[1] - q[0] * p[1]; });
+        const px = Math.sqrt(Math.abs(area) / 2) * (t.length > 1 ? 0.42 : 0.6);
+        if (px < 5) continue;
+        ctx.font = '700 ' + px + 'px system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(0,0,0,0.75)';
+        ctx.fillText(t, c[0], c[1]);
+      }
+    }
     if (o.hits) for (const s of list) o.hits.push({ pts: s.q.map(flat), i: s.i }); // back to front: the last hit is the one on top
   }
 

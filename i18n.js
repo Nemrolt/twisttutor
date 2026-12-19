@@ -6,7 +6,16 @@
   // Texts with changing parts: {1} is copied as it is, {t1} is translated too. Checked in order, after exact matches.
   const PATTERNS = [
     [/^Move (\d+) \/ (\d+)$/, 'Move {1} / {2}'],
+    [/^To set it up, start solved and do: (.+)$/, 'To set it up, start solved and do: {1}'],
+    [/^My slowest cases \((\d+)\)$/, 'My slowest cases ({1})'],
     [/^Move #(\d+)$/, 'Move #{1}'],
+    [/^Level (\d+) · (.+)$/, 'Level {1} · {t2}'],
+    [/^⬆ Level (\d+): (.+)$/, '⬆ Level {1}: {t2}'],
+    [/^(\d+) XP · (\d+) to the next level$/, '{1} XP · {2} to the next level'],
+    [/^✔ Quest done: (.+) · \+15 XP$/, '✔ Quest done: {t1} · +15 XP'],
+    [/^Streak freezes: (\d) of 2\. A freeze saves your streak when you miss one day\. You earn one for every 7 days in a row\.$/, 'Streak freezes: {1} of 2. A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.'],
+    [/^Step (\d+) \/ (\d+)$/, 'Step {1} / {2}'],
+    [/^Step (\d+)$/, 'Step {1}'],
     [/^(\d+) \/ 4 edges marked$/, '{1} / 4 edges marked'],
     [/^(\d+) moves – the fewest possible$/, '{1} moves – the fewest possible'],
     [/^(\d+) moves$/, '{1} moves'],
