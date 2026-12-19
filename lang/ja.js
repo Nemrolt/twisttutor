@@ -1976,5 +1976,6 @@ window.TT_LANG = {
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "動画は YouTube のものです。動画をタップするまで、YouTube からは何も読み込まれません。タップすると、YouTube にあなたの IP アドレスが届き、YouTube が独自のクッキーを設定することがあります。",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "まちがいを報告すると GitHub が開きます。無料のアカウントが必要です。そこに書いた内容は公開されます。",
  "Site notice": "サイト情報",
- "Found a mistake? Report it": "まちがいを見つけた？ 報告する"
+ "Found a mistake? Report it": "まちがいを見つけた？ 報告する",
+ "Delete this time?": "このタイムを削除しますか？"
 };

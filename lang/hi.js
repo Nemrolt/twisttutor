@@ -1976,5 +1976,6 @@ window.TT_LANG = {
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "वीडियो YouTube से आते हैं। जब तक आप किसी वीडियो पर टैप नहीं करते, YouTube से कुछ भी लोड नहीं होता। तब YouTube को आपका IP पता मिलता है और वह अपनी कुकी सेट कर सकता है।",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "गलती बताने पर GitHub खुलता है, जहाँ आपको एक मुफ़्त खाता चाहिए। वहाँ आप जो लिखते हैं वह सार्वजनिक होता है।",
  "Site notice": "साइट सूचना",
- "Found a mistake? Report it": "कोई गलती मिली? बताएँ"
+ "Found a mistake? Report it": "कोई गलती मिली? बताएँ",
+ "Delete this time?": "यह समय हटाएँ?"
 };

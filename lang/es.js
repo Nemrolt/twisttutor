@@ -1976,5 +1976,6 @@ window.TT_LANG = {
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "Los vídeos vienen de YouTube. No se carga nada de YouTube hasta que tocas un vídeo. Entonces YouTube recibe tu dirección IP y puede crear sus propias cookies.",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "Al informar de un error se abre GitHub, donde necesitas una cuenta gratuita. Lo que escribas allí es público.",
  "Site notice": "Aviso legal",
- "Found a mistake? Report it": "¿Has encontrado un error? Infórmanos"
+ "Found a mistake? Report it": "¿Has encontrado un error? Infórmanos",
+ "Delete this time?": "¿Borrar este tiempo?"
 };

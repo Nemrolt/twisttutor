@@ -1976,5 +1976,6 @@ window.TT_LANG = {
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "Video đến từ YouTube. Không có gì được tải từ YouTube cho đến khi bạn chạm vào video. Khi đó YouTube nhận được địa chỉ IP của bạn và có thể đặt cookie riêng.",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "Khi báo lỗi, GitHub sẽ mở ra và bạn cần một tài khoản miễn phí. Những gì bạn viết ở đó là công khai.",
  "Site notice": "Thông tin trang web",
- "Found a mistake? Report it": "Bạn thấy lỗi? Hãy báo"
+ "Found a mistake? Report it": "Bạn thấy lỗi? Hãy báo",
+ "Delete this time?": "Xóa thời gian này?"
 };

@@ -1976,5 +1976,6 @@
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.",
  "Site notice",
- "Found a mistake? Report it"
+ "Found a mistake? Report it",
+ "Delete this time?"
 ]

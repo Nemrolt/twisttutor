@@ -857,7 +857,7 @@
       };
       btn('+2', s.p === 2, 'Add or remove a 2 second penalty', () => { s.p = s.p === 2 ? 0 : 2; });
       btn('DNF', s.p === 'dnf', 'Mark as did not finish', () => { s.p = s.p === 'dnf' ? 0 : 'dnf'; });
-      btn('✕', false, 'Delete this time', () => { r.solves.splice(i, 1); if (i === 0) T.shown = false; });
+      btn('✕', false, 'Delete this time', () => { if (!window.confirm(tr('Delete this time?'))) return; r.solves.splice(i, 1); if (i === 0) T.shown = false; });
     });
     if (!r.solves.length) table.insertRow().insertCell().textContent = 'No times yet';
     wrap.append(h2, table);
@@ -1644,7 +1644,7 @@
     }
     if (X.puz) {
       const r = Z.solver(X.puz).solve(X.pst);
-      X.msg = r.error === 'count' ? 'Every colour must appear exactly ' + Z.solver(X.puz).per + ' times. Check the stickers.'
+      X.msg = r.error === 'empty' ? 'Some stickers are still grey.' : r.error === 'count' ? 'Every colour must appear exactly ' + Z.solver(X.puz).per + ' times. Check the stickers.'
         : r.error === 'tip' ? 'One of the small tips has colours that do not fit its corner. Check the tips.'
         : r.error ? 'This puzzle cannot be solved as entered. Please check the colours.'
         : !r.moves.length && !r.tips.length ? 'This puzzle is already solved.' : '';

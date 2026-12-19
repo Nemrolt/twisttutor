@@ -1976,5 +1976,6 @@ window.TT_LANG = {
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "视频来自 YouTube。在你点按视频之前，不会从 YouTube 加载任何内容。之后 YouTube 会收到你的 IP 地址，并可能设置自己的 Cookie。",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "报告错误会打开 GitHub，你需要一个免费账号。你在那里写的内容是公开的。",
  "Site notice": "网站声明",
- "Found a mistake? Report it": "发现错误了吗？去报告"
+ "Found a mistake? Report it": "发现错误了吗？去报告",
+ "Delete this time?": "删除这个成绩？"
 };
