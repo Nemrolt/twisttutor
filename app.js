@@ -191,6 +191,32 @@
     { id: 'OH', n: 'One-handed', short: 'One hand', text: 'The CFOP top-layer sets with algorithms for one hand. For when you already solve with two.' },
     { id: 'Fun', n: 'Patterns', short: 'Patterns', text: 'Pretty pictures to make on a solved cube. Just for fun.' },
   ];
+  // The courses on the Learn page, per puzzle: one line per course. Adding a course later = adding one line here.
+  //   fam: the puzzle   grp: 'main' = the numbered path, 'alt' = other speed methods instead of the main one, 'goal' = special goals ('alt' and 'goal' sit in folds)
+  //   p: place in its group   first / next: ids of courses, sets or tools to learn before / after it   line: one short line for the list   text: what the course gets you, shown above its steps
+  // A course that is missing here still shows, at the end of its puzzle's numbered list.
+  const COURSE_PATH = [
+    { id: 'Beginner', fam: '3x3', grp: 'main', p: 1, first: [], next: ['CFOP2', '2x2'], line: 'Never solved a cube? Start here and learn it layer by layer.', text: 'At the end you can solve the whole cube on your own.' },
+    { id: 'CFOP2', fam: '3x3', grp: 'main', p: 2, first: ['Beginner'], next: ['F2L', '2-Look-OLL', '2-Look-PLL'], line: 'You can solve it and want to get faster? This is the usual next step.', text: 'At the end you know how fast solvers work and which algorithm sets to practise next.' },
+    { id: 'Roux', fam: '3x3', grp: 'alt', p: 1, first: ['Beginner', 'DRILL'], next: ['CMLL', 'LSE'], line: 'Two blocks on the sides, then the top. Fewer turns than CFOP and almost no turning of the whole cube.', text: 'A full Roux solve in six steps. The top corners come the easy way first, in two looks.' },
+    { id: 'ZZ', fam: '3x3', grp: 'alt', p: 2, first: ['Beginner'], next: ['2-Look-OLL', '2-Look-PLL'], line: 'Turn every edge the right way first, then solve with only right, top and left turns.', text: 'A full ZZ solve in six steps. The first step takes practice, so the course also shows an easier way to start.' },
+    { id: 'Petrus', fam: '3x3', grp: 'alt', p: 3, first: ['Beginner'], next: ['2-Look-OLL', '2-Look-PLL'], line: 'Build a block and grow it, so every turn counts. Very few algorithms, more thinking.', text: 'A full Petrus solve in six steps, with fewer algorithms than the beginner course.' },
+    { id: 'Mehta', fam: '3x3', grp: 'alt', p: 4, first: ['Beginner', 'DRILL'], next: [], line: 'Mostly algorithms: think less, turn more. You never turn the whole cube.', text: 'At the end you can do a full Mehta solve the beginner way, with about 20 short algorithms.' },
+    { id: 'Heise', fam: '3x3', grp: 'alt', p: 5, first: ['Beginner', 'DRILL'], next: ['FMC'], line: 'No algorithms at all: you plan every turn. Very few turns, but hard to do fast.', text: 'At the end you can solve the cube in about 40 turns, by thinking alone.' },
+    { id: 'BLD', fam: '3x3', grp: 'goal', p: 1, first: ['Beginner'], next: ['BLD-3style'], line: 'Look at the cube once, remember it, then solve it with your eyes closed.', text: 'At the end you can solve the cube without looking, with three algorithms and pictures that help you remember.' },
+    { id: 'BLD-3style', fam: '3x3', grp: 'goal', p: 2, first: ['BLD'], next: [], line: 'After the blindfolded course: move three pieces at once to get faster.', text: 'You learn to build your own algorithms from one simple idea, the commutator.' },
+    { id: 'FMC', fam: '3x3', grp: 'goal', p: 3, first: ['Beginner'], next: ['Heise'], line: 'No clock: find the shortest solution you can. A puzzle for thinkers.', text: 'You learn the rules and the tricks that help you find short solutions.' },
+    { id: '2x2', fam: '2x2', grp: 'main', p: 1, first: ['Beginner'], next: ['2x2-algs', '2x2-Ortega'], line: 'Solve the 2x2 in three steps. Easy if you know the 3x3 beginner course.', text: 'At the end you can solve this puzzle on your own.' },
+    { id: '4x4', fam: '4x4', grp: 'main', p: 1, first: ['Beginner'], next: ['Yau', '4x4-Parity'], line: 'Turn the 4x4 into a 3x3, then solve it like one. Learn the 3x3 first.', text: 'At the end you can solve the 4x4, also the two surprises a 3x3 never has.' },
+    { id: 'Yau', fam: '4x4', grp: 'main', p: 2, first: ['4x4'], next: ['4x4-Parity'], line: 'After the course: the same pieces of work in a faster order.', text: 'At the end you solve the 4x4 in the order most fast solvers use.' },
+    { id: 'Pyraminx', fam: 'Pyraminx', grp: 'main', p: 1, first: [], next: ['Pyra-1flip', 'Pyraminx-Keyhole'], line: 'Easier than the 3x3: many people solve it on their first day.', text: 'At the end you can solve this puzzle on your own.' },
+    { id: 'Pyra-1flip', fam: 'Pyraminx', grp: 'main', p: 2, first: ['Pyraminx'], next: ['Pyraminx-L4E'], line: 'After the course: a faster way that starts with the top.', text: 'At the end you solve the Pyraminx a faster way, top first.' },
+    { id: 'Skewb', fam: 'Skewb', grp: 'main', p: 1, first: [], next: ['Skewb-L5C'], line: 'A cube that turns around its corners. First side, top corners, then centres.', text: 'At the end you can solve this puzzle on your own.' },
+    { id: 'Megaminx', fam: 'Megaminx', grp: 'main', p: 1, first: ['Beginner'], next: ['Mega-S2L', 'Megaminx-4LLL'], line: '12 faces, but the same idea as the 3x3. Learn the 3x3 first.', text: 'At the end you can solve this puzzle on your own.' },
+    { id: 'Mega-S2L', fam: 'Megaminx', grp: 'main', p: 2, first: ['Megaminx'], next: ['Megaminx-4LLL'], line: 'After the course: a tidy order for the middle part, with no new algorithms.', text: 'At the end you solve the middle part in the order fast solvers use.' },
+  ];
+  const CPATH_OF = {};
+  for (const r of COURSE_PATH) CPATH_OF[r.id] = r;
   // the trainer's list of sources still groups the 3x3 sets like before: built from PATH
   const METHODS = [
     ['CFOP method: the main sets', (r) => r.m === 'CFOP' && r.lv === 1],
@@ -2132,6 +2158,7 @@
     pick.textContent = '';
     if (!sec || !sec.tabs) return;
     if (ALGSETS.includes(set)) algSet = set;
+    if (COURSES.includes(set)) courseSet = set;
     for (const t of sec.tabs) {
       const b = document.createElement('button');
       b.className = 'pill' + (tabSet(t) === set ? ' on' : '');
@@ -2143,6 +2170,7 @@
     const on = row.querySelector('.on'); // keep the current tab in view when the row scrolls
     if (on) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
     $('list').classList.remove('choosing');
+    if (COURSES.includes(set)) { buildCoursePicker(set, pick); return; }
     if (!ALGSETS.includes(set)) return;
     buildSetPicker(set, pick);
   }
@@ -2247,6 +2275,80 @@
       el('span', '', label, line);
       for (const x of to) {
         const name = COURSES.includes(x) ? tr(itemLabel(x)) : tr(x.n) + (famOf(x) !== fam ? ' · ' + famOf(x) : '');
+        el('button', 'link notr', name, line).onclick = () => selectSet(x);
+      }
+    }
+  }
+
+  // ---------- the courses: puzzle first, then its courses in the order to take them ----------
+  const lastCourse = {}; // the last course opened per puzzle, to come back to it
+  const stepsDone = (c) => c.g.filter((g) => learned.has(stepKey(c, g))).length;
+  function coursesOf(fam) { // [numbered path, other speed methods, special goals]; a course missing from COURSE_PATH goes at the end of the path
+    const mine = COURSES.filter((c) => famOf(c) === fam);
+    const grp = (g) => mine.filter((c) => CPATH_OF[c.id] && CPATH_OF[c.id].grp === g).sort((a, b) => CPATH_OF[a.id].p - CPATH_OF[b.id].p);
+    return [grp('main').concat(mine.filter((c) => !CPATH_OF[c.id])), grp('alt'), grp('goal')];
+  }
+  function courseStart(fam) { // where a tap on a puzzle goes: the last course opened there, else the first one not finished yet
+    const [main, alt, goal] = coursesOf(fam);
+    return lastCourse[fam] || main.find((c) => stepsDone(c) < c.g.length) || main[0] || alt[0] || goal[0];
+  }
+  const courseLink = (id) => ({ DRILL, GUIDE, TIMER }[id] || linkTarget(id));
+  function buildCoursePicker(set, pick) {
+    const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
+    const fam = famOf(set);
+    lastCourse[fam] = set;
+    keep('tt-learnpuz', fam);
+    const top = el('div', 'fams'); // first the puzzle
+    for (const f of FAMS) {
+      if (!COURSES.some((c) => famOf(c) === f)) continue;
+      const b = el('button', 'pill notr' + (f === fam ? ' on' : ''), f, top);
+      if (f === fam) b.setAttribute('aria-current', 'true');
+      b.onclick = () => selectSet(courseStart(f));
+    }
+    const row = (c, mark, to) => { // one course: number, name, what it teaches, progress
+      const li = el('li', '', '', to), b = el('button', 'step' + (c === set ? ' on' : ''), '', li), r = CPATH_OF[c.id];
+      if (c === set) b.setAttribute('aria-current', 'true');
+      el('i', 'notr', mark, b);
+      const sp = el('span', '', '', b);
+      el('b', 'notr', tr(itemLabel(c)), sp);
+      if (r) el('small', '', r.line, sp);
+      const done = stepsDone(c);
+      el('em', '', done ? done + ' of ' + c.g.length + ' steps done' : c.g.length + ' steps', b);
+      b.onclick = () => selectSet(c);
+    };
+    const [main, alt, goal] = coursesOf(fam);
+    const list = el('ol', 'path');
+    main.forEach((c, i) => row(c, String(i + 1), list));
+    for (const [key, label, note, items] of [['alt', 'Other speed methods', 'Each one is a whole way to solve the cube, instead of CFOP. You need only one.', alt], ['goal', 'Special goals', '', goal]]) {
+      if (!items.length) continue;
+      const fk = 'learn|' + fam + '|' + key, open = openFold.has(fk) || items.includes(set);
+      const fold = el('button', 'fold', label + ' (' + items.length + ')');
+      const more = el('ul', 'path');
+      more.id = 'learnfold-' + key;
+      fold.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fold.setAttribute('aria-controls', more.id);
+      more.hidden = !open;
+      if (note) el('small', 'foldnote', note, el('li', '', '', more));
+      items.forEach((c) => row(c, '•', more));
+      fold.onclick = () => {
+        const now = more.hidden;
+        more.hidden = !now;
+        fold.setAttribute('aria-expanded', now ? 'true' : 'false');
+        if (now) openFold.add(fk); else openFold.delete(fk);
+      };
+    }
+    const r = CPATH_OF[set.id]; // the open course: what it gets you, what comes before and after
+    if (!r) return;
+    const box = el('div', 'setinfo');
+    el('b', 'notr', tr(itemLabel(set)), box);
+    el('p', '', r.text, box);
+    for (const [label, ids] of [['Learn first:', r.first], ['Next:', r.next]]) {
+      const to = ids.map(courseLink).filter(Boolean);
+      if (!to.length) continue;
+      const line = el('div', 'links', '', box);
+      el('span', '', label, line);
+      for (const x of to) {
+        const name = COURSES.includes(x) || !ALGSETS.includes(x) ? tr(itemLabel(x)) : tr(x.n) + (famOf(x) !== fam ? ' · ' + famOf(x) : '');
         el('button', 'link notr', name, line).onclick = () => selectSet(x);
       }
     }
@@ -3432,6 +3534,7 @@
         if (fresh) { learned.add(sk); active(); } else learned.delete(sk);
         try { localStorage.setItem('tt-learn', JSON.stringify([...learned])); } catch (e) { /* ignore */ }
         const top = $('list').scrollTop;
+        showNav(S.set); // the course list shows the new count
         buildList();
         $('list').scrollTop = top;
         if (!fresh) return;
@@ -3503,6 +3606,7 @@
   // The five places. Each one (except Home and Me) has a row of tabs under the header.
   const ALGSETS = SETS.slice(1);
   let algSet = ALGSETS[0];
+  let courseSet = courseStart(FAMS.includes(raw('tt-learnpuz')) ? raw('tt-learnpuz') : '3x3') || BEGIN; // the course the Learn tab opens: on the puzzle chosen last time
   const ICON = {
     home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     learn: '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13"/>',
@@ -3512,15 +3616,15 @@
   };
   const SECTIONS = [
     { id: 'home', label: 'Home' },
-    { id: 'learn', label: 'Learn', tabs: [...COURSES, DRILL, GUIDE] },
+    { id: 'learn', label: 'Learn', tabs: ['COURSE', DRILL, GUIDE] },
     { id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, SETS[0]] },
     { id: 'practice', label: 'Practice', tabs: ['ALGS', TRAIN, TIMER, FAV] },
     { id: 'me', label: 'Me' },
   ];
   const itemLabel = (set) => (set === SETS[0] ? 'Cross cases' : set === SOLVER ? 'Cross solver' : set === FULL ? 'Whole cube' : set === BEGIN ? '3x3 beginner course' : set.n);
-  const tabSet = (t) => (t === 'ALGS' ? algSet : t);
-  const tabLabel = (t) => (t === 'ALGS' ? 'Algorithms' : itemLabel(t));
-  const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) : t === set)));
+  const tabSet = (t) => (t === 'ALGS' ? algSet : t === 'COURSE' ? courseSet : t);
+  const tabLabel = (t) => (t === 'ALGS' ? 'Algorithms' : t === 'COURSE' ? 'Courses' : itemLabel(t));
+  const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) : t === 'COURSE' ? COURSES.includes(set) : t === set)));
   for (const s of SECTIONS) {
     s.button = document.createElement('button');
     s.button.className = 'tab';
