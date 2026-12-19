@@ -1244,5 +1244,9 @@ window.TT_LANG = {
  "An advanced Roux set. One algorithm turns the last six edges the right way and at the same time brings the left and the right edge to the bottom, ready to be put in with M2. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back.": "Một bộ Roux nâng cao. Một công thức xoay sáu cạnh cuối về đúng chiều và đồng thời đưa cạnh trái và cạnh phải xuống dưới, sẵn sàng đưa vào bằng M2. UF là trên phía trước, UB là trên phía sau, UL là trên bên trái, UR là trên bên phải, DF là dưới phía trước, DB là dưới phía sau.",
  "Steps 4 to 6 are the easy way for the start. Fast Roux solvers do the last six edges in another order: first turn all six edges the right way, then place the left and the right edge, then finish the middle strip. When the easy way feels safe, learn that order with the set LSE. After that comes EOLR, which joins its first two parts.": "Các bước 4 đến 6 là cách dễ để bắt đầu. Người giải Roux nhanh làm sáu cạnh cuối theo thứ tự khác: trước tiên xoay cả sáu cạnh cho đúng chiều, sau đó đặt cạnh trái và cạnh phải, rồi hoàn thành dải giữa. Khi cách dễ đã chắc tay, hãy học thứ tự đó với bộ LSE. Sau đó là EOLR, bộ gộp hai phần đầu lại.",
  "The last six edges, the fast way": "Sáu cạnh cuối, cách nhanh",
- "EOLR for advanced solvers": "EOLR cho người nâng cao"
+ "EOLR for advanced solvers": "EOLR cho người nâng cao",
+ "📷 Scan": "📷 Quét",
+ "Picture 1 of {1}: hold any side towards the camera and fit it into the white outline.": "Ảnh 1 trên {1}: đưa một mặt bất kỳ về phía camera và đặt nó khớp vào khung trắng.",
+ "Picture {1} of {2}: turn the puzzle so that it looks like the small picture. The sides you already scanned show their colours. Fit the side facing you into the white outline.": "Ảnh {1} trên {2}: xoay khối sao cho giống hình nhỏ. Các mặt bạn đã quét sẽ hiện màu của chúng. Đặt mặt đang hướng về bạn khớp vào khung trắng.",
+ "Scanned. Check every side against your puzzle and tap a sticker to correct it. Then press Solve.": "Đã quét xong. Hãy so từng mặt với khối của bạn và chạm vào một ô để sửa. Sau đó nhấn Giải."
 };

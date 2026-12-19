@@ -1244,5 +1244,9 @@ window.TT_LANG = {
  "An advanced Roux set. One algorithm turns the last six edges the right way and at the same time brings the left and the right edge to the bottom, ready to be put in with M2. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back.": "Rouxの上級者向けセット。1つのアルゴリズムで、最後の6個のエッジの向きを直しながら、左と右のエッジを下に下ろして、M2で入れられる状態にします。UFは上の前、UBは上の後ろ、ULは上の左、URは上の右、DFは下の前、DBは下の後ろです。",
  "Steps 4 to 6 are the easy way for the start. Fast Roux solvers do the last six edges in another order: first turn all six edges the right way, then place the left and the right edge, then finish the middle strip. When the easy way feels safe, learn that order with the set LSE. After that comes EOLR, which joins its first two parts.": "ステップ4〜6は、はじめのうちの簡単なやり方です。速い Roux の人は、最後の6つのエッジを別の順番でそろえます。まず6つのエッジをすべて正しい向きにし、次に左と右のエッジを入れ、最後に中央の帯を仕上げます。簡単なやり方に慣れたら、LSE のセットでその順番を覚えましょう。その次は EOLR で、はじめの2つをまとめて行います。",
  "The last six edges, the fast way": "最後の6つのエッジ、速いやり方",
- "EOLR for advanced solvers": "上級者向けの EOLR"
+ "EOLR for advanced solvers": "上級者向けの EOLR",
+ "📷 Scan": "📷 スキャン",
+ "Picture 1 of {1}: hold any side towards the camera and fit it into the white outline.": "{1}枚中1枚目:好きな面をカメラに向けて、白い枠に合わせましょう。",
+ "Picture {1} of {2}: turn the puzzle so that it looks like the small picture. The sides you already scanned show their colours. Fit the side facing you into the white outline.": "{2}枚中{1}枚目:小さな絵と同じ向きになるようにパズルを回しましょう。スキャン済みの面には色が表示されます。手前の面を白い枠に合わせましょう。",
+ "Scanned. Check every side against your puzzle and tap a sticker to correct it. Then press Solve.": "スキャンできました。それぞれの面を自分のパズルと見比べ、ステッカーをタップして直しましょう。そのあと「解く」を押してください。"
 };

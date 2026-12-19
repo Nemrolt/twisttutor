@@ -131,6 +131,10 @@
   .scanbox video, .scanbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .scangrid { position: absolute; left: 15%; top: 15%; width: 70%; height: 70%; display: grid; grid-template-columns: repeat(3, 1fr); pointer-events: none; }
   .scangrid i { border: 2px solid #fff; box-shadow: 0 0 0 1px #0008 inset; }
+  .scanhead { display: flex; gap: 12px; align-items: center; }
+  .scanhead canvas { width: 110px; height: 110px; flex: none; }
+  .scanhead p { margin: 0; }
+  #scanbtn { margin-left: auto; white-space: nowrap; font-weight: 600; }
   .scandone { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
   .scandone span { display: grid; grid-template-columns: repeat(3, 9px); gap: 1px; }
   .scandone b { width: 9px; height: 9px; display: block; }
@@ -420,7 +424,7 @@
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="fav" title="Add to favorites (F)">☆</button><button id="stat" class="btn">＋ Learn</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favorites (F)">☆</button><button id="stat" class="btn">＋ Learn</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>

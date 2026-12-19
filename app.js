@@ -855,6 +855,170 @@
     }).catch(() => { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; });
   }
 
+  // ---------- camera scan for every other puzzle: one picture per side, the outline on the camera picture has the shape of that side ----------
+  const v3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+    cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
+  function scanModel() { // the puzzle as flat stickers, numbered like the colour entry
+    if (X.puz) return Z.start(X.puz, [], '', false);
+    const n = X.size, e = (n - 1) / 2, st = [], DIR = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], vals = [];
+    for (let v = -e; v <= e; v++) vals.push(v);
+    for (const x of vals) for (const y of vals) for (const z of vals) for (let d = 0; d < 6; d++) {
+      const pos = [x, y, z], a = d >> 1, sign = DIR[d][a];
+      if (pos[a] !== e * sign) continue;
+      const i = xLoc(pos, d);
+      if (i === undefined) continue;
+      const t1 = [0, 0, 0], t2 = [0, 0, 0];
+      t1[(a + (sign > 0 ? 1 : 2)) % 3] = 0.5; t2[(a + (sign > 0 ? 2 : 1)) % 3] = 0.5;
+      const c = pos.map((v, k) => v + DIR[d][k] * 0.5), pt = (s1, s2) => c.map((v, k) => v + s1 * t1[k] + s2 * t2[k]);
+      st[i] = { p: [pt(-1, -1), pt(1, -1), pt(1, 1), pt(-1, 1)], c: GREY };
+    }
+    return { st, r: n * 0.9 };
+  }
+  function scanFaces(model) { // the sides: which stickers lie on each, and which way it points
+    const faces = [];
+    model.st.forEach((s, i) => {
+      const n = v3.unit(v3.cross(v3.sub(s.p[1], s.p[0]), v3.sub(s.p[2], s.p[0])));
+      let f = faces.find((x) => v3.dot(x.n, n) > 0.999);
+      if (!f) faces.push(f = { n, idx: [] });
+      f.idx.push(i);
+    });
+    return faces;
+  }
+  const scanView = (v) => ({ yaw: Math.atan2(-v[0], v[2]), pitch: Math.atan2(v[1], Math.hypot(v[0], v[2])) }); // the view that looks straight at direction v
+  function scanShape(model, face) { // the stickers of one side seen straight on, fitted into a square from 0 to 1
+    const cv = document.createElement('canvas'), hits = [];
+    cv.width = cv.height = 400;
+    Z.render(cv.getContext('2d'), 400, 400, model, Object.assign({ hits }, scanView(face.n)));
+    const polys = face.idx.map((i) => (hits.find((h) => h.i === i) || { pts: [] }).pts), all = polys.flat();
+    const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]), side = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+    const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+    return polys.map((q) => q.map((p) => [(p[0] - cx) / side + 0.5, (p[1] - cy) / side + 0.5]));
+  }
+  const polyMid = (q) => q.reduce((a, p) => [a[0] + p[0] / q.length, a[1] + p[1] / q.length], [0, 0]);
+  const polyArea = (q) => Math.abs(q.reduce((a, p, i) => { const n = q[(i + 1) % q.length]; return a + p[0] * n[1] - n[0] * p[1]; }, 0)) / 2;
+  function scanRead(src, sw, sh, polys) { // the average colour in the middle of every sticker outline
+    const cv = document.createElement('canvas'), N = 240, side = Math.min(sw, sh);
+    cv.width = cv.height = N;
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    c.drawImage(src, (sw - side) / 2, (sh - side) / 2, side, side, 0, 0, N, N);
+    return polys.map((q) => {
+      const m = polyMid(q), r = Math.max(2, Math.round(0.22 * Math.sqrt(polyArea(q)) * 0.7 * N));
+      const x = Math.round((0.15 + 0.7 * m[0]) * N) - r, y = Math.round((0.15 + 0.7 * m[1]) * N) - r, d = c.getImageData(Math.max(0, x), Math.max(0, y), 2 * r, 2 * r).data, sum = [0, 0, 0];
+      for (let i = 0; i < d.length; i += 4) { sum[0] += d[i]; sum[1] += d[i + 1]; sum[2] += d[i + 2]; }
+      return sum.map((v) => v / (d.length / 4));
+    });
+  }
+  // Sorts all scanned stickers into the puzzle's colours: equally many per colour, each sticker with the ones it looks like most.
+  // seeds: the stickers that start a colour group (the centre of each side where the puzzle has one). Returns the colour name per sticker.
+  function scanSort(rgbs, names, hexes, seeds, bright) {
+    const feat = (c) => { const sum = c[0] + c[1] + c[2] + 15; return [(c[0] + 5) / sum, (c[1] + 5) / sum, (c[2] + 5) / sum, bright * (c[0] + c[1] + c[2]) / 765]; };
+    const dist = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2 + (a[3] - b[3]) ** 2;
+    const F = rgbs.map(feat), K = names.length, cap = rgbs.length / K;
+    let refs;
+    if (seeds) refs = seeds.map((i) => F[i]);
+    else { // no centres: start from the stickers that look most different from each other
+      refs = [F[0]];
+      while (refs.length < K) { let best = 0, far = -1; F.forEach((f, i) => { const d = Math.min(...refs.map((r) => dist(f, r))); if (d > far) { far = d; best = i; } }); refs.push(F[best]); }
+    }
+    let group = [];
+    for (let round = 0; round < 8; round++) {
+      const items = [], left = new Array(K).fill(cap);
+      group = new Array(F.length).fill(-1);
+      if (seeds) seeds.forEach((i, k) => { group[i] = k; left[k]--; });
+      F.forEach((f, i) => { if (group[i] < 0) refs.forEach((r, k) => items.push([dist(f, r), i, k])); });
+      items.sort((a, b) => a[0] - b[0]);
+      for (const [, i, k] of items) if (group[i] < 0 && left[k] > 0) { group[i] = k; left[k]--; }
+      refs = refs.map((r, k) => { const mine = F.filter((f, i) => group[i] === k); return mine.length ? r.map((v, j) => mine.reduce((a, f) => a + f[j], 0) / mine.length) : r; });
+    }
+    const pal = hexes.map((h) => feat([1, 3, 5].map((j) => parseInt(h.slice(j, j + 2), 16)))), pairs = [], nameOf = new Array(K).fill(null), used = new Set();
+    refs.forEach((r, k) => pal.forEach((p, j) => pairs.push([dist(r, p), k, j])));
+    pairs.sort((a, b) => a[0] - b[0]);
+    for (const [, k, j] of pairs) if (nameOf[k] === null && !used.has(j)) { nameOf[k] = names[j]; used.add(j); }
+    const wi = nameOf.indexOf('#f4f4f4'), gi = nameOf.indexOf('#9aa0ac'); // white and grey differ only in brightness: the brighter group is white
+    if (bright && wi >= 0 && gi >= 0 && refs[gi][3] > refs[wi][3]) { nameOf[wi] = '#9aa0ac'; nameOf[gi] = '#f4f4f4'; }
+    return group.map((k) => nameOf[k]);
+  }
+  let scanTake = null; // the running scan's "take a picture", so that it can be tested without a camera
+  function scanPuzzle() {
+    const model = scanModel(), faces = scanFaces(model), total = faces.length;
+    faces.forEach((f) => { f.polys = scanShape(model, f); });
+    const box = videoModal('Scan with the camera'), head = document.createElement('div'), guide = document.createElement('canvas'), info = document.createElement('p'), frame = document.createElement('div');
+    const video = document.createElement('video'), lines = document.createElement('canvas'), seg = document.createElement('div'), note = document.createElement('small'), file = document.createElement('input');
+    head.className = 'scanhead'; frame.className = 'scanbox'; seg.className = 'seg';
+    guide.width = guide.height = 220; lines.width = lines.height = 600;
+    video.playsInline = true; video.muted = true; video.autoplay = true;
+    frame.append(video, lines); head.append(guide, info);
+    file.type = 'file'; file.accept = 'image/*'; file.style.display = 'none';
+    const order = [], seen = []; // the sides in the order they are asked for, and their colours
+    const nextFace = () => {
+      const open = faces.filter((f) => !order.includes(f));
+      if (!order.length) return open[0];
+      const last = order[order.length - 1];
+      return open.reduce((a, f) => (v3.dot(f.n, last.n) > v3.dot(a.n, last.n) + 1e-6 ? f : a));
+    };
+    let cur = nextFace();
+    const paint = () => {
+      const n = order.length;
+      info.textContent = n === 0 ? 'Picture 1 of ' + total + ': hold any side towards the camera and fit it into the white outline.'
+        : 'Picture ' + (n + 1) + ' of ' + total + ': turn the puzzle so that it looks like the small picture. The sides you already scanned show their colours. Fit the side facing you into the white outline.';
+      const c = lines.getContext('2d');
+      c.clearRect(0, 0, 600, 600);
+      for (const [w, col] of [[7, 'rgba(0,0,0,0.55)'], [3, '#fff']]) {
+        c.lineWidth = w; c.strokeStyle = col; c.lineJoin = 'round';
+        for (const q of cur.polys) { c.beginPath(); q.forEach((p, i) => { const x = (0.15 + 0.7 * p[0]) * 600, y = (0.15 + 0.7 * p[1]) * 600; if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); c.stroke(); }
+      }
+      model.st.forEach((s) => { s.c = '#5b606b'; });
+      order.forEach((f, k) => f.idx.forEach((i, j) => { model.st[i].c = 'rgb(' + seen[k][j].map(Math.round).join(',') + ')'; }));
+      cur.idx.forEach((i) => { model.st[i].c = '#ffffff'; });
+      const near = order.length ? order.reduce((a, f) => (v3.dot(f.n, cur.n) > v3.dot(a.n, cur.n) ? f : a)) : null; // lean towards a side that is already scanned, so that it shows
+      const g = guide.getContext('2d');
+      g.clearRect(0, 0, 220, 220);
+      Z.render(g, 220, 220, model, scanView(near ? v3.unit(cur.n.map((v, k) => v + 0.6 * near.n[k])) : cur.n));
+      back.disabled = n === 0;
+    };
+    const finish = () => {
+      const rgbs = [], where = [];
+      order.forEach((f, k) => f.idx.forEach((i, j) => { rgbs.push(seen[k][j]); where.push(i); }));
+      const centres = order.map((f) => { let best = 0, d = 9; f.polys.forEach((q, j) => { const m = polyMid(q), x = Math.hypot(m[0] - 0.5, m[1] - 0.5); if (x < d) { d = x; best = j; } }); return d < 0.04 ? f.idx[best] : -1; });
+      const seeds = centres.every((i) => i >= 0) ? centres.map((i) => where.indexOf(i)) : null;
+      const names = X.puz ? Z.solver(X.puz).colours.slice() : 'UFRBLD'.split(''), hexes = X.puz ? names : names.map((f) => C.SCHEMES[S.scheme][f]);
+      const got = scanSort(rgbs, names, hexes, seeds, X.puz === 'Megaminx' ? 0.3 : 0);
+      const st = X.puz ? X.pst : X.st;
+      where.forEach((i, k) => { st[i] = got[k]; });
+      markManual();
+      X.msg = 'Scanned. Check every side against your puzzle and tap a sticker to correct it. Then press Solve.';
+      scanTake = null; closeVideo(); showFull();
+    };
+    const take = (src, w, h) => {
+      if (!w || !h) return;
+      seen.push(scanRead(src, w, h, cur.polys)); order.push(cur);
+      if (order.length === total) { finish(); return; }
+      cur = nextFace(); paint();
+    };
+    scanTake = take; take.cur = () => cur;
+    const btn = (text, cls, fn) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = text; b.onclick = fn; seg.appendChild(b); return b; };
+    btn('📷 Take picture', 'go', () => take(video, video.videoWidth, video.videoHeight));
+    const back = btn('← One side back', '', () => { if (order.length) { cur = order.pop(); seen.pop(); paint(); } });
+    btn('Use a photo instead', '', () => file.click());
+    file.onchange = () => {
+      const f = file.files && file.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { take(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(img.src); };
+      img.src = URL.createObjectURL(f);
+      file.value = '';
+    };
+    note.textContent = 'Use even light without glare. The pictures stay on your device; nothing is sent anywhere.';
+    box.append(head, frame, seg, note, file);
+    paint();
+    if (!navigator.mediaDevices) { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then((stream) => {
+      if (!$('video')) { stream.getTracks().forEach((t) => t.stop()); return; } // closed in the meantime
+      scanStream = stream; video.srcObject = stream;
+    }).catch(() => { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; });
+  }
+  const scanStart = () => (X.puz || X.size !== 3 ? scanPuzzle() : scanCube());
+
   // ---------- guides: what to learn next, play any algorithm, competitions, print sheet ----------
   const TOKEN = /^(?:[RLUDFBMESrludfbxyz]|[RLUDFB]w)(?:2|'|2')?$/;
   let guideOpen = false;
@@ -1422,6 +1586,7 @@
     $('train').textContent = '';
     const box = $('algs');
     box.textContent = '';
+    $('scanbtn').style.display = X.result ? 'none' : '';
     if (!X.result) {
       document.body.classList.add('asking');
       S.moves = []; S.idx = 0; S.anim = null;
@@ -1575,7 +1740,6 @@
     clear.className = 'btn'; clear.textContent = 'Clear';
     clear.onclick = () => { X.st = blankCube(); markManual(); X.msg = ''; showFull(); };
     row.append(go, clear);
-    if (X.size === 3 && navigator.mediaDevices) { const cam = document.createElement('button'); cam.className = 'btn'; cam.textContent = '📷 Scan with the camera'; cam.onclick = scanCube; row.appendChild(cam); }
     if (X.msg) el('p', 'warn', X.msg);
     if (X.size === 4) {
       el('p', '', 'Hold your 4x4 any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.');
@@ -3161,6 +3325,7 @@
     $('search').style.display = P.on || D.on || T.on || Q.on || X.on || set === GUIDE || COURSES.includes(set) ? 'none' : '';
     $('vids').style.display = T.on ? 'none' : '';
     $('stat').style.display = P.on || D.on || T.on || X.on ? 'none' : '';
+    $('scanbtn').style.display = 'none';
     if (X.on) { startFull(); return; }
     if (Q.on) { startTrain(); return; }
     if (P.on || D.on || T.on) $('tip').textContent = '';
@@ -3342,5 +3507,6 @@
   window.addEventListener('hashchange', openDuel);
 
   useFreeze(); if (bonus.lv === undefined) { bonus.lv = levelOf(xpNow()); store('tt-xp', bonus); } paintStreak();
-  window.__tt = { scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
+  $('scanbtn').onclick = scanStart;
+  window.__tt = { scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying }; // handy for debugging in the console
 })();

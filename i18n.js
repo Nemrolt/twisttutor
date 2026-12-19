@@ -41,6 +41,8 @@
     [/^Friend: (.+)$/, 'Friend: {1}'],
     [/^fastest (.+)$/, 'fastest {1}'],
     [/^mean (.+)$/, 'mean {1}'],
+    [/^Picture 1 of (\d+): hold any side towards the camera and fit it into the white outline\.$/, 'Picture 1 of {1}: hold any side towards the camera and fit it into the white outline.'],
+    [/^Picture (\d+) of (\d+): turn the puzzle so that it looks like the small picture\. The sides you already scanned show their colours\. Fit the side facing you into the white outline\.$/, 'Picture {1} of {2}: turn the puzzle so that it looks like the small picture. The sides you already scanned show their colours. Fit the side facing you into the white outline.'],
     [/^(.+) · ([UD][FBLR] \+ [UD][FBLR])$/, '{t1} · {2}'],
     [/^Flipped edges at: ([A-Z, ]+)\.$/, 'Flipped edges at: {1}.'],
     [/^Flipped edges at: ([A-Z, ]+)\. The left and right edge are at: ([A-Z, ]+)\.$/, 'Flipped edges at: {1}. The left and right edge are at: {2}.'],

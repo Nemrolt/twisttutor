@@ -1244,5 +1244,9 @@ window.TT_LANG = {
  "An advanced Roux set. One algorithm turns the last six edges the right way and at the same time brings the left and the right edge to the bottom, ready to be put in with M2. UF means top front, UB top back, UL top left, UR top right, DF bottom front, DB bottom back.": "Roux 的进阶公式集。一个公式就能把最后六个棱块翻到正确方向,同时把左边和右边的棱块带到底部,准备用 M2 放进去。UF 是顶面前面,UB 是顶面后面,UL 是顶面左边,UR 是顶面右边,DF 是底部前面,DB 是底部后面。",
  "Steps 4 to 6 are the easy way for the start. Fast Roux solvers do the last six edges in another order: first turn all six edges the right way, then place the left and the right edge, then finish the middle strip. When the easy way feels safe, learn that order with the set LSE. After that comes EOLR, which joins its first two parts.": "第 4 到第 6 步是入门时的简单做法。速度快的 Roux 玩家用另一种顺序完成最后六个棱块:先把六个棱块都转到正确的朝向,再放好左边和右边的棱块,最后完成中间那一条。等简单做法熟练了,就用 LSE 公式集学习这个顺序。之后是 EOLR,它把前两部分合在一起。",
  "The last six edges, the fast way": "最后六个棱块,快速做法",
- "EOLR for advanced solvers": "进阶 EOLR"
+ "EOLR for advanced solvers": "进阶 EOLR",
+ "📷 Scan": "📷 扫描",
+ "Picture 1 of {1}: hold any side towards the camera and fit it into the white outline.": "第 1 张,共 {1} 张:把任意一面对准摄像头,放进白色轮廓里。",
+ "Picture {1} of {2}: turn the puzzle so that it looks like the small picture. The sides you already scanned show their colours. Fit the side facing you into the white outline.": "第 {1} 张,共 {2} 张:转动魔方,让它看起来和小图一样。已经扫描过的面会显示它们的颜色。把朝向你的那一面放进白色轮廓里。",
+ "Scanned. Check every side against your puzzle and tap a sticker to correct it. Then press Solve.": "扫描完成。请把每一面和你的魔方对照一下,点一下贴纸就可以修改。然后按“求解”。"
 };
