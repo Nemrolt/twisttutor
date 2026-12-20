@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "Cubing news": "Tin tức rubik",
+ "Competitions, records and new puzzles": "Giải đấu, kỷ lục và khối mới (bằng tiếng Anh)",
  "7": "7",
  "20": "20",
  "48": "48",

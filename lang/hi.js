@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "Cubing news": "क्यूबिंग समाचार",
+ "Competitions, records and new puzzles": "प्रतियोगिताएँ, रिकॉर्ड और नई पहेलियाँ (अंग्रेज़ी में)",
  "7": "7",
  "20": "20",
  "48": "48",

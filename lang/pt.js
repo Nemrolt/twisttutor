@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "Cubing news": "Notícias de cubo",
+ "Competitions, records and new puzzles": "Competições, recordes e novos quebra-cabeças (em inglês)",
  "7": "7",
  "20": "20",
  "48": "48",

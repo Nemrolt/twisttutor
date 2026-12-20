@@ -3732,6 +3732,7 @@
       choice(ch, false, 'I can solve it', 'I want to get faster', pick('fast', ALGSETS[0]));
       choice(ch, false, 'Solve my cube now', 'Enter the colours, get the moves', pick('new', FULL));
       if (gearData()) choice(ch, false, 'Which cube should I buy?', 'A buying guide for beginners and parents', () => openGear('home')).classList.add('slim');
+      choice(ch, false, 'Cubing news', 'Competitions, records and new puzzles', () => { location.href = 'news/'; }).classList.add('slim');
       if (window.i18n) { const row = add('label', 'setrow'); add('span', '', '🌐', row).style.flex = 'none'; add('span', '', 'Language', row); row.appendChild(langSelect()); }
       add('p', 'foot', 'Your progress is saved on this device only.');
     } else {
@@ -3766,6 +3767,7 @@
       tile('play', '', 'Free play', () => selectSet(PLAY));
       if (level === 'new') tile('timer', '', 'Timer', () => selectSet(TIMER)); else tile('chart', '', 'Solve analysis', () => selectSet(ANALYZE));
       if (gearData()) choice(add('div', 'choices'), false, 'Which cube should I buy?', 'Cubes, timers and more, for every level', () => openGear('home')).classList.add('slim', 'gearhome');
+      choice(add('div', 'choices'), false, 'Cubing news', 'Competitions, records and new puzzles', () => { location.href = 'news/'; }).classList.add('slim', 'gearhome');
       if (days.length) {
         const done = today.d === dayKey() ? today.n : 0;
         add('small', 'goal', "Today's goal");

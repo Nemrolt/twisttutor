@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "Cubing news": "魔方新闻",
+ "Competitions, records and new puzzles": "比赛、纪录和新魔方（英文）",
  "7": "7",
  "20": "20",
  "48": "48",
