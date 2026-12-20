@@ -1578,20 +1578,24 @@
     const box = videoModal('Scan with the camera');
     box.classList.add('scanlive');
     scanLiveNow = window.ScanLive.open({
-      box, scheme: S.scheme, name: colorName, hex: (f) => C.SCHEMES[S.scheme][f],
+      box, n: X.size, scheme: S.scheme, name: colorName, hex: (f) => C.SCHEMES[S.scheme][f],
       alive: () => box.isConnected, setStream: (s) => { scanStream = s; },
-      done: (st, check) => {
-        X.st = st.slice(); markManual();
-        X.check = check.length ? { locs: new Set(check), st: st.slice() } : null;
+      done: (st, check, how, stickers) => {
+        if (stickers) { // 2x2, 4x4, 5x5: the scan's sticker order -> the colour entry's
+          const at = stickers.map((q) => xLoc(q.p, q.d));
+          X.st = blankCube(); st.forEach((v, i) => { X.st[at[i]] = v; }); check = check.map((i) => at[i]);
+        } else X.st = st.slice();
+        markManual();
+        X.check = check.length ? { locs: new Set(check), st: X.st.slice() } : null;
         X.msg = tapWord(check.length ? RING_MSG : 'Scanned. Check every side against your cube and tap a sticker to correct it. Then press Solve.');
         scanLiveNow = null; closeVideo(); showFull();
       },
       byHand: () => { scanLiveNow = null; closeVideo(); showFull(); },
-      grid: () => { scanLiveNow = null; scanCube(); },
+      grid: () => { scanLiveNow = null; if (X.size === 3) scanCube(); else scanPuzzle(); },
     });
   }
   // a ring on the stickers the scan was unsure about, until they are tapped or changed
-  const ringAt = (pos, d) => { if (!X.check || X.puz || X.size !== 3) return false; const i = xLoc(pos, d); return X.check.locs.has(i) && X.st[i] === X.check.st[i]; };
+  const ringAt = (pos, d) => { if (!X.check || X.puz) return false; const i = xLoc(pos, d); return X.check.locs.has(i) && X.st[i] === X.check.st[i]; };
 
   // ---------- camera scan for every other puzzle: one picture per side, the outline on the camera picture has the shape of that side ----------
   const v3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
@@ -1755,7 +1759,8 @@
       scanStream = stream; video.srcObject = stream;
     }).catch(() => { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; });
   }
-  const scanStart = () => (X.puz || X.size !== 3 ? scanPuzzle() : window.ScanLive ? scanLive() : scanCube());
+  const LIVE_SIZES = [2]; // the cubes besides the 3x3 that already use the scan without a grid
+  const scanStart = () => (X.puz ? scanPuzzle() : X.size === 3 ? (window.ScanLive ? scanLive() : scanCube()) : window.ScanLive && window.ScanCube && LIVE_SIZES.includes(X.size) ? scanLive() : scanPuzzle());
 
   // ---------- guides: what to learn next, play any algorithm, competitions, print sheet ----------
   const TOKEN = /^(?:[RLUDFBMESrludfbxyz]|[RLUDFB]w)(?:2|'|2')?$/;

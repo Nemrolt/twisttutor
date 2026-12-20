@@ -1,18 +1,30 @@
-// The camera scan window of the 3x3, without a grid: hold any side to the camera, it is captured once it is held still,
+// The camera scan window of the cubes, without a grid: hold any side to the camera, it is captured once it is held still,
 // sides in any order and any turn. When the cube is decided (often after five sides) the result goes to the colour entry,
-// where uncertain stickers carry a ring. Uses scan.js (CubeModel, Detect, Scanner). Pictures never leave the device.
+// where uncertain stickers carry a ring. Uses scan.js (CubeModel, Detect, Scanner: the 3x3) and scancube.js (2x2, 4x4, 5x5).
+// Pictures never leave the device.
 (function (root) {
   'use strict';
   const M = root.CubeModel, D = root.Detect, Sc = root.Scanner;
   const SIZE = 480; // the camera picture is read as a square of this size, the same square the learner sees
 
   // The scan without a screen: one picture in, what to tell the learner out. Tests drive it with generated pictures.
-  function Flow(schemeName) {
-    const scheme = M.SCHEMES[schemeName] || M.SCHEMES.yellow;
-    let session = Sc.Session(), pending = null, result = null;
-    const finish = (r, how) => { result = { st: r.st.slice(), check: r.check.slice(), how, valid: M.validate(r.st) }; return result; };
+  function Flow(schemeName, size = 3) {
+    const scheme = M.SCHEMES[schemeName] || M.SCHEMES.yellow, SN = root.ScanCube, big = size !== 3, nn = size * size;
+    const newSession = () => (big ? SN.Session(size) : Sc.Session());
+    let session = newSession(), pending = null, result = null;
+    const finish = (r, how) => { result = { st: r.st.slice(), check: r.check.slice(), how, valid: big ? true : M.validate(r.st), stickers: big ? SN.model(size).stickers : null }; return result; };
     function afterCapture() {
       const n = session.sides.length;
+      if (big) { // 2x2: often decided after five sides; 4x4 and 5x5 need all six (their middle pieces cannot be worked out)
+        if (n < 6 && !(size === 2 && n === 5)) return null;
+        const r = SN.resolve(size, session.sides, scheme);
+        if (size === 2 && n === 6 && r.check.length >= 4) { // a poor fit: perhaps one side was taken twice; five of the six may decide the cube
+          for (let j = 0; j < 6; j++) { const r5 = SN.resolve(size, session.sides.filter((_, q) => q !== j), scheme); if (r5.st && r5.decided && !r5.check.length) return finish({ st: r5.st, check: [] }, 'five'); }
+        }
+        if (r.st && ((r.decided && !r.check.length) || n === 6)) return finish({ st: r.st.map((v) => v || 'U'), check: r.check }, n === 6 ? 'six' : 'five');
+        pending = { needSixth: true };
+        return null;
+      }
       if (n === 5) {
         const r = Sc.resolve(session.sides, scheme);
         if (!r.ask && !r.needSixth && !r.check.length) return finish(r, 'five');
@@ -24,7 +36,7 @@
     }
     function feed(img) {
       if (result) return { status: '', done: result };
-      const det = D.detect(img);
+      const det = big ? D.detect(img, { n: size }) : D.detect(img);
       let sum = 0; for (let i = 0; i < img.data.length; i += 64) sum += img.data[i] + img.data[i + 1] + img.data[i + 2];
       const dark = sum / (img.data.length / 64) / 3 < 45;
       const out = session.onFrame(det), n = session.sides.length, last = pending ? 'Nearly done. Show the last side' : 'Show a side you have not scanned yet';
@@ -34,7 +46,7 @@
       else if (out.state === 'duplicate') status = 'You scanned this side already. Show another side';
       else status = pending ? last : 'Side scanned. Turn the cube to another side';
       if (dark) hint = 'It is quite dark. More light helps.';
-      else if (det && det.found < 7 && det.info.some((s) => s.glare > 0.3)) hint = 'A bright reflection is on the cube. Tilt it a little.';
+      else if (det && det.found < Math.ceil(nn * 0.78) && det.info.some((s) => s.glare > 0.3)) hint = 'A bright reflection is on the cube. Tilt it a little.';
       else if (!det && !n) hint = 'Show the whole side, filling about a third of the picture.';
       let done = null;
       if (out.captured) done = afterCapture();
@@ -53,7 +65,7 @@
   // The window. ctx: { box, scheme, name(letter) -> colour word, hex(letter) -> colour, alive() -> window still open,
   //   setStream(stream), done(st, check), byHand(), grid() }
   function open(ctx) {
-    const flow = Flow(ctx.scheme), mk = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+    const size = ctx.n || 3, nn = size * size, flow = Flow(ctx.scheme, size), mk = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; };
     const stat = mk('p', 'scanstat', '', ctx.box), frame = mk('div', 'scanbox', '', ctx.box);
     const video = mk('video', '', '', frame), over = mk('canvas', '', '', frame), hint = mk('small', 'scanhint', '', ctx.box);
     const row = mk('div', 'scanrow', '', ctx.box), done = mk('div', 'scandone', '', row), count = mk('span', 'scancount', '', row);
@@ -63,7 +75,11 @@
     over.width = over.height = SIZE;
     const grab = document.createElement('canvas'); grab.width = grab.height = SIZE;
     const gctx = grab.getContext('2d', { willReadFrequently: true }), octx = over.getContext('2d');
-    for (let i = 0; i < 6; i++) { const s = mk('span', 'scanwait', '', done); for (let j = 0; j < 9; j++) mk('b', '', '', s); }
+    for (let i = 0; i < 6; i++) { // little pictures of the captured sides, always 27 px wide
+      const s = mk('span', 'scanwait', '', done), px = Math.floor(27 / size) - 1;
+      s.style.gridTemplateColumns = 'repeat(' + size + ', ' + px + 'px)';
+      for (let j = 0; j < nn; j++) { const b = mk('b', '', '', s); b.style.width = b.style.height = px + 'px'; }
+    }
     const icon = (path) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
     const btn = (text, path, fn) => { const b = mk('button', 'btn', '', seg); b.innerHTML = icon(path); mk('span', '', text, b); b.onclick = fn; return b; };
     const undo = btn('Undo last side', '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', () => { flow.undo(); paint(); setStat('Show a side you have not scanned yet', ''); });
@@ -108,13 +124,13 @@
       octx.clearRect(0, 0, SIZE, SIZE);
       const det = f && f.det, now = Date.now();
       if (!det) return;
-      const good = det.found >= 7, cap = now < flash;
+      const good = det.found >= Math.ceil(nn * 0.78), cap = now < flash;
       octx.lineJoin = 'round';
       octx.lineWidth = 4; octx.strokeStyle = cap ? '#4CC38A' : good ? '#ffffff' : 'rgba(255,255,255,.45)';
       octx.beginPath(); det.quad.forEach(([x, y], i) => (i ? octx.lineTo(x, y) : octx.moveTo(x, y))); octx.closePath(); octx.stroke();
       det.cells.forEach(([x, y], j) => { octx.beginPath(); octx.arc(x, y, 7, 0, 7); octx.fillStyle = 'rgb(' + det.colours[j].map(Math.round).join(',') + ')'; octx.fill(); octx.lineWidth = 2; octx.strokeStyle = 'rgba(11,16,32,.85)'; octx.stroke(); });
       if (f.out && f.out.state === 'steady' && f.out.progress) { // a ring round the centre that closes while the side is held still
-        const c = det.cells[4]; octx.beginPath(); octx.arc(c[0], c[1], 20, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * f.out.progress);
+        const c = [0, 1].map((q) => det.cells.reduce((a, p) => a + p[q], 0) / det.cells.length); octx.beginPath(); octx.arc(c[0], c[1], 20, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * f.out.progress);
         octx.lineWidth = 5; octx.strokeStyle = '#6BA4FF'; octx.stroke();
       }
     }
@@ -127,7 +143,7 @@
       setStat(f.status, f.hint);
       return f;
     }
-    function end(r) { stop(); ctx.done(r.st, r.check, r.how); }
+    function end(r) { stop(); ctx.done(r.st, r.check, r.how, r.stickers); }
     let stream = null;
     function stop() { running = false; if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } }
     function tick() {

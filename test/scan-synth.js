@@ -59,6 +59,8 @@
   function render(st, scheme, face, opts) {
     const o = Object.assign({ W: 640, H: 480, level: 1, seed: 1, stickerless: false, spin: 0 }, opts);
     const L = LEVELS[o.level], r = rng(o.seed), U = (a, b) => a + (b - a) * r();
+    // o.n: cube size (3 by default). For other sizes the cube is in ScanCube's sticker order.
+    const N = o.n || 3, sc = 3 / N, GM = N === 3 ? { GRID: M.GRID, P: (i) => M.LOCS[i].p } : (() => { const md = root.ScanCube.model(N); return { GRID: md.GRID, P: (i) => md.stickers[i].p }; })();
     const SS = 2, W = o.W * SS, H = o.H * SS, buf = new Float32Array(W * H * 3);
     // per-cube colour variety
     const pal = {}; for (const k in BASE) pal[k] = BASE[k].map((v) => Math.max(0, Math.min(255, v + gauss(r) * 8)));
@@ -105,9 +107,9 @@
       const cen = n.map((v) => v * 1.5);
       const quad = [[-1.5, -1.5], [1.5, -1.5], [1.5, 1.5], [-1.5, 1.5]].map(([s, t]) => proj(cen.map((v, k) => v + s * a[k] + t * b[k])));
       fillPoly(buf, W, H, quad, (body || [40, 40, 42]).map((v) => v * shade));
-      M.GRID[fc.fl].forEach((li) => {
-        const p = M.LOCS[li].p, c = p.map((v, k) => (n[k] ? 1.5 * n[k] : v));
-        const pts = rounded(c, a, b, o.stickerless ? 0.485 : 0.43, o.stickerless ? 0.12 : 0.18).map(proj);
+      GM.GRID[fc.fl].forEach((li) => {
+        const p = GM.P(li), c = p.map((v, k) => (n[k] ? 1.5 * n[k] : v * sc));
+        const pts = rounded(c, a, b, (o.stickerless ? 0.485 : 0.43) * sc, o.stickerless ? 0.12 : 0.18).map(proj);
         const col = pal[scheme[st[li]]].map((v, k) => v * shade * cast[k]);
         fillPoly(buf, W, H, pts, col);
       });
@@ -154,8 +156,8 @@
       for (let c = 0; c < 3; c++) out[j + c] = s[c] / n + gauss(r) * L.noise;
       out[j + 3] = 255;
     }
-    const tcells = M.GRID[face].map((li) => { const n = DIRS['RLUDFB'.indexOf(face)], p = M.LOCS[li].p, q = proj(p.map((v, k) => (n[k] ? 1.5 * n[k] : v))); return [q[0] / SS, q[1] / SS]; });
-    return { data: out, width: w, height: h, truth: { face, colours: M.GRID[face].map((i) => scheme[st[i]]), cells: tcells } };
+    const tcells = GM.GRID[face].map((li) => { const n = DIRS['RLUDFB'.indexOf(face)], p = GM.P(li), q = proj(p.map((v, k) => (n[k] ? 1.5 * n[k] : v * sc))); return [q[0] / SS, q[1] / SS]; });
+    return { data: out, width: w, height: h, truth: { face, colours: GM.GRID[face].map((i) => scheme[st[i]]), cells: tcells } };
   }
 
   const api = { render, LEVELS, BASE, rng };

@@ -292,7 +292,7 @@
   }
 
   // patches between edges, with the numbers needed to judge their shape
-  function blobs(s, mag, T) {
+  function blobs(s, mag, T, big) {
     const { w, h, R, G, B } = s, n = w * h, wall = new Uint8Array(n);
     for (let i = 0; i < n; i++) if (mag[i] > T) wall[i] = 1;
     // thicken the walls by one pixel so tiles touching through a thin gap come apart
@@ -302,7 +302,7 @@
       wall2[i] = wall[i] || (x > 0 && wall[i - 1]) || (x < w - 1 && wall[i + 1]) || (y > 0 && wall[i - w]) || (y < h - 1 && wall[i + w]) || x === 0 || y === 0 || x === w - 1 || y === h - 1 ? 1 : 0;
     }
     const lab = new Int32Array(n).fill(-1), out = [], stack = new Int32Array(n);
-    const maxA = n / 10, minA = Math.max(12, n / 2500);
+    const maxA = n / (big ? 5 : 10), minA = Math.max(12, n / 2500);
     for (let start = 0; start < n; start++) {
       if (wall2[start] || lab[start] >= 0) continue;
       let sp = 0, cnt = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, sr = 0, sg = 0, sb = 0, edge = false;
@@ -338,8 +338,9 @@
     return d < 0.6 && sizeRatio > 0.25 && sizeRatio < 1.3;
   }
 
-  // the best 3x3 lattice among the blobs
-  function lattice(bl) {
+  // the best N x N lattice among the blobs (N = 3 unless asked otherwise)
+  function lattice(bl, N3 = 3) {
+    const R = N3 - 1, minCnt = N3 === 2 ? 3 : 4, half = (N3 - 1) / 2;
     let best = null;
     const N = bl.length;
     for (let a = 0; a < N; a++) {
@@ -366,19 +367,19 @@
         for (let k = 0; k < N; k++) {
           const B = bl[k], dx = B.x - A.x, dy = B.y - A.y, fi = iu[0] * dx + iu[1] * dy, fj = iv[0] * dx + iv[1] * dy;
           const ri = Math.round(fi), rj = Math.round(fj), e = Math.max(Math.abs(fi - ri), Math.abs(fj - rj));
-          if (Math.abs(ri) > 2 || Math.abs(rj) > 2 || e > 0.25) continue;
+          if (Math.abs(ri) > R || Math.abs(rj) > R || e > 0.25) continue;
           if (!shapeOK(B, u, v)) continue;
           const key = ri + ',' + rj, old = cell.get(key);
           if (!old || old.e > e) cell.set(key, { k, e, i: ri, j: rj });
         }
-        for (let i0 = -2; i0 <= 0; i0++) for (let j0 = -2; j0 <= 0; j0++) {
+        for (let i0 = -R; i0 <= 0; i0++) for (let j0 = -R; j0 <= 0; j0++) {
           let cnt = 0, err = 0; const pts = [];
-          for (const c of cell.values()) if (c.i >= i0 && c.i <= i0 + 2 && c.j >= j0 && c.j <= j0 + 2) { cnt++; err += c.e; pts.push({ k: c.k, X: c.i - i0 - 1, Y: c.j - j0 - 1 }); }
+          for (const c of cell.values()) if (c.i >= i0 && c.i <= i0 + R && c.j >= j0 && c.j <= j0 + R) { cnt++; err += c.e; pts.push({ k: c.k, X: c.i - i0 - half, Y: c.j - j0 - half }); }
           // tiles just outside the 3x3 mean we are looking at the wrong window (or another face)
           let outside = 0;
-          for (const c of cell.values()) if (!(c.i >= i0 && c.i <= i0 + 2 && c.j >= j0 && c.j <= j0 + 2)) outside++;
+          for (const c of cell.values()) if (!(c.i >= i0 && c.i <= i0 + R && c.j >= j0 && c.j <= j0 + R)) outside++;
           const score = cnt - 0.3 * outside - err * 0.5;
-          if (cnt >= 4 && (!best || score > best.score)) best = { score, cnt, pts };
+          if (cnt >= minCnt && (!best || score > best.score)) best = { score, cnt, pts };
         }
       }
     }
@@ -399,7 +400,7 @@
   // lattice cell (X,Y) in -1..1 -> picture point: a homography when enough tiles, else affine
   function fitMap(pts, bl) {
     const rowsUsed = new Set(pts.map((p) => p.Y)).size, colsUsed = new Set(pts.map((p) => p.X)).size;
-    if (pts.length >= 6 && rowsUsed === 3 && colsUsed === 3) {
+    if (pts.length >= 6 && rowsUsed >= 3 && colsUsed >= 3) {
       const AtA = Array.from({ length: 8 }, () => new Array(8).fill(0)), Atb = new Array(8).fill(0);
       for (const p of pts) {
         const { X, Y } = p, x = bl[p.k].x, y = bl[p.k].y;
@@ -438,12 +439,12 @@
 
   // the whole step for one frame. Returns null when no face is seen.
   function detect(img, opts = {}) {
-    const s = shrink(img, opts.target || 320), mag = edges(s);
+    const N3 = opts.n || 3, half = (N3 - 1) / 2, s = shrink(img, opts.target || 320), mag = edges(s);
     let best = null, bestBl = null;
     for (const T of opts.thresholds || [30, 18, 50]) {
-      const bl = blobs(s, mag, T), L = lattice(bl);
+      const bl = blobs(s, mag, T, N3 === 2), L = lattice(bl, N3);
       if (L && (!best || L.score > best.score)) { best = L; bestBl = bl; }
-      if (best && best.cnt === 9) break;
+      if (best && best.cnt === N3 * N3) break;
     }
     if (!best) return null;
     let map = fitMap(best.pts, bestBl);
@@ -451,7 +452,7 @@
     // second round: with the fitted lattice, pick up blobs that sit in the cells, then fit again
     const spacing = Math.hypot(...[0, 1].map((k) => map(1, 0)[k] - map(-1, 0)[k])) / 2;
     const pts = [];
-    for (let Y = -1; Y <= 1; Y++) for (let X = -1; X <= 1; X++) {
+    for (let Y = -half; Y <= half; Y++) for (let X = -half; X <= half; X++) {
       const c = map(X, Y); let hit = -1, hd = 0.3 * spacing;
       bestBl.forEach((b, k) => { const d = Math.hypot(b.x - c[0], b.y - c[1]); if (d < hd) { hd = d; hit = k; } });
       if (hit >= 0) pts.push({ k: hit, X, Y });
@@ -459,16 +460,16 @@
     if (pts.length >= best.pts.length) { const m2 = fitMap(pts, bestBl); if (m2) map = m2; }
     const found = Math.max(pts.length, best.pts.length);
     const cells = [], colours = [], info = [];
-    for (let Y = -1; Y <= 1; Y++) for (let X = -1; X <= 1; X++) {
+    for (let Y = -half; Y <= half; Y++) for (let X = -half; X <= half; X++) {
       const c = map(X, Y); cells.push([c[0] * s.k, c[1] * s.k]);
       const sm = sampleCell(img, map, X, Y, s.k); colours.push(sm.rgb); info.push(sm);
     }
-    const quad = [[-1.5, -1.5], [1.5, -1.5], [1.5, 1.5], [-1.5, 1.5]].map(([X, Y]) => map(X, Y).map((v) => v * s.k));
+    const q = half + 0.5, quad = [[-q, -q], [q, -q], [q, q], [-q, q]].map(([X, Y]) => map(X, Y).map((v) => v * s.k));
     // the quad must be a sensible convex shape inside the picture
     let convex = true;
     for (let i = 0; i < 4; i++) { const a = quad[i], b = quad[(i + 1) % 4], c = quad[(i + 2) % 4]; if ((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) <= 0) convex = false; }
     if (!convex) return null;
-    return { found, cells, colours, info, quad, size: spacing * s.k * 3 };
+    return { found, cells, colours, info, quad, size: spacing * s.k * N3 };
   }
 
   const api = { detect, shrink, edges, blobs, lattice };
