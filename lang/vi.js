@@ -5222,5 +5222,8 @@ window.TT_LANG = {
  "What you find in Me": "Trong Tôi có gì",
  "Close the tips": "Đóng gợi ý",
  "Show the guide again": "Xem lại hướng dẫn",
- "The short tips about the tabs come back, once each.": "Các gợi ý ngắn về các thẻ sẽ hiện lại, mỗi cái một lần."
+ "The short tips about the tabs come back, once each.": "Các gợi ý ngắn về các thẻ sẽ hiện lại, mỗi cái một lần.",
+ "Which puzzle do you want to learn?": "Bạn muốn học giải khối nào?",
+ "Most people start here": "Hầu hết mọi người bắt đầu từ đây",
+ "Close": "Đóng"
 };

@@ -5222,5 +5222,8 @@ window.TT_LANG = {
  "What you find in Me": "我的里有什么",
  "Close the tips": "关闭提示",
  "Show the guide again": "再看一次引导",
- "The short tips about the tabs come back, once each.": "关于各标签的简短提示会重新出现，每个一次。"
+ "The short tips about the tabs come back, once each.": "关于各标签的简短提示会重新出现，每个一次。",
+ "Which puzzle do you want to learn?": "你想学哪种魔方？",
+ "Most people start here": "大多数人从这里开始",
+ "Close": "关闭"
 };

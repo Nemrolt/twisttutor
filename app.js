@@ -3703,6 +3703,16 @@
     play: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="m10.2 9.2 5 2.8-5 2.8z"/>',
     chart: '<path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/>',
   };
+  function pickFirstPuzzle(from, pick) { // Home > I'm new: first which puzzle (3x3 first, the usual start), then its first course at step 1
+    const fams = LEARN_FAMS.filter((f) => coursesOf(f)[0].length), first = (f) => coursesOf(f)[0][0];
+    if (!window.TTGuide || !window.TTGuide.pick) { pick('new', BEGIN)(); return; }
+    window.TTGuide.pick({
+      title: 'Which puzzle do you want to learn?',
+      items: fams.map((f) => ({ id: f, name: f, pic: gearPic(f, '', '', f === '3x3' ? 60 : 52), note: f === '3x3' ? 'Most people start here' : '' })),
+      go: (f) => pick('new', first(f))(),
+      back: from,
+    });
+  }
   function buildHome(box) {
     const wrap = document.createElement('div');
     wrap.className = 'home';
@@ -3728,7 +3738,7 @@
       wrap.appendChild(stage);
       const ch = add('div', 'choices');
       const pick = (lv, set) => () => { level = lv; keep('tt-level', lv); askNext = true; selectSet(set); };
-      choice(ch, true, "I'm new", 'Teach me step by step', pick('new', BEGIN));
+      const newBtn = choice(ch, true, "I'm new", 'Teach me step by step', () => pickFirstPuzzle(newBtn, pick));
       choice(ch, false, 'I can solve it', 'I want to get faster', pick('fast', ALGSETS[0]));
       choice(ch, false, 'Solve my cube now', 'Enter the colours, get the moves', pick('new', FULL));
       if (gearData()) choice(ch, false, 'Which cube should I buy?', 'A buying guide for beginners and parents', () => openGear('home')).classList.add('slim');
@@ -3939,8 +3949,8 @@
     openGear(view, id);
     return true;
   };
-  function gearPic(puzzle, group, catId) { // a small drawing of the puzzle in the app's style, or a neutral icon
-    const size = 48, n = /^(\d)x\1$/.exec(puzzle || ''), model = ['Pyraminx', 'Skewb', 'Megaminx', 'Square-1'].includes(puzzle);
+  function gearPic(puzzle, group, catId, px) { // a small drawing of the puzzle in the app's style, or a neutral icon (px: another size than 48)
+    const size = px || 48, n = /^(\d)x\1$/.exec(puzzle || ''), model = ['Pyraminx', 'Skewb', 'Megaminx', 'Square-1'].includes(puzzle);
     if (n || model) {
       const cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1), c = cv.getContext('2d');
       cv.className = 'gpic'; cv.width = cv.height = size * dpr; cv.setAttribute('aria-hidden', 'true');

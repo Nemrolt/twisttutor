@@ -3,6 +3,7 @@
 // 2) The first time Learn, Solve, Practice or Me is opened from the tab bar, a light card under the bright row of small tabs says what each one is for.
 // A tap anywhere closes it. Each layer shows once, never right after another tip, and never for someone who used the site before.
 // Me > Help > "Show the guide again" brings it back. State: localStorage 'tt-guide'.
+// 3) Home > "I'm new" asks first which puzzle to learn (TTGuide.pick, called by app.js), in the same light card.
 // Loaded before app.js (so it can tell a first visit from a returning one); it starts working once the page is built.
 (function () {
   'use strict';
@@ -83,11 +84,31 @@ html:not([data-theme=light]) .gov-card { background: #EEF1F8; }
 @media (prefers-reduced-motion: reduce) { .gov-tabs li, .gov-card, .gov-arrow, .gov-chev, .gov-arrow svg { animation: none; } }
 @media (prefers-reduced-transparency: reduce) { #gov { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5, 8, 18, .9); } }
 @media (forced-colors: active) { #gov { background: Canvas; } .gov-card { border: 1px solid CanvasText; } .gov-tabs li { color: CanvasText; } .gov-chev, .gov-arrow { color: CanvasText; filter: none; } }
+#gpk { position: fixed; inset: 0; z-index: 88; display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); background: rgba(5, 8, 18, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-family: var(--ui); -webkit-tap-highlight-color: transparent; }
+.gpk-card { position: relative; width: 100%; max-width: 480px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px 16px; background: #FFFFFF; color: #0E1424; border-radius: 18px; box-shadow: 0 2px 6px rgba(14, 20, 36, .08), 0 24px 60px -12px rgba(0, 0, 0, .5); cursor: default; }
+html:not([data-theme=light]) .gpk-card { background: #EEF1F8; }
+.gpk-card h2 { margin: 0 4px 14px; font-size: 19px; line-height: 1.3; font-weight: 700; color: #0E1424; }
+.gpk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gpk-grid li:first-child { grid-column: 1 / -1; }
+.gpk-grid button { width: 100%; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 9px; border: 1px solid rgba(14, 20, 36, .12); border-radius: 14px; background: rgba(255, 255, 255, .7); color: #0E1424; font: 600 14px/1.25 var(--ui); cursor: pointer; text-align: center; }
+html:not([data-theme=light]) .gpk-grid button { background: #FFFFFF; }
+.gpk-grid button:hover { border-color: #1C58D4; }
+.gpk-grid button:focus-visible { outline: 2px solid #1C58D4; outline-offset: 2px; }
+.gpk-grid li:first-child button { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 10px 14px; border-color: rgba(28, 88, 212, .45); background: #E4ECFB; text-align: left; font-size: 16px; }
+.gpk-grid button > span { display: block; min-width: 0; overflow-wrap: anywhere; }
+.gpk-grid small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #1C58D4; }
+.gpk-grid .gpic { width: 52px; height: 52px; }
+.gpk-grid li:first-child .gpic { width: 60px; height: 60px; }
+.gpk-grid .gicon { background: #E4ECFB; }
+.gpk-grid .gicon svg { stroke: #1C58D4; }
+.gpk-card .gov-close { position: static; transform: none; display: block; margin: 12px auto 0; background: #E4ECFB; }
+@media (prefers-reduced-transparency: reduce) { #gpk { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5, 8, 18, .9); } }
+@media (forced-colors: active) { #gpk { background: Canvas; } .gpk-card, .gpk-grid button { border: 1px solid CanvasText; } }
 `;
   const CHEV = '<svg viewBox="0 0 24 14" width="22" height="13" aria-hidden="true"><path d="M3 3 L12 11 L21 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // ---------- the layer ----------
-  let ov = null, kind = null, pending = null, back = null;
+  let ov = null, kind = null, pending = null, back = null, pk = null, pkBack = null;
   const $ = (s) => document.querySelector(s);
   const phone = () => window.matchMedia('(max-width: 800px)').matches;
   const tabButtons = () => [...document.querySelectorAll('#sets .tab')];
@@ -95,7 +116,7 @@ html:not([data-theme=light]) .gov-card { background: #EEF1F8; }
   const shown = (el) => !!el && el.getClientRects().length > 0 && el.getBoundingClientRect().height > 0;
   const row = () => (kind === 'me' || (!kind && current() === 'me') ? $('#page .metabs') : $('#subnav'));
   // another window is open (a video, the camera scan, the solve clock): no guide now, it waits
-  const blocked = () => { const v = $('#video'); return (v && !v.classList.contains('mini') && shown(v)) || document.body.classList.contains('solving'); };
+  const blocked = () => { const v = $('#video'); return !!pk || (v && !v.classList.contains('mini') && shown(v)) || document.body.classList.contains('solving'); };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const lifted = () => (kind === 'tabs' ? [$('header')] : [row()]);
 
@@ -174,11 +195,68 @@ html:not([data-theme=light]) .gov-card { background: #EEF1F8; }
     }
   }
 
+  // ---------- "I'm new" on Home: which puzzle first ----------
+  // A light card with a picture and the name of each puzzle that has a beginner course. A tap on one opens its course;
+  // a tap outside, Escape or the close button leaves Home as it was. items: [{ id, name, pic (an element), note }]
+  function pick(o) {
+    close(false);
+    pickClose(false);
+    css();
+    pk = document.createElement('div');
+    pk.id = 'gpk';
+    pk.setAttribute('role', 'dialog');
+    pk.setAttribute('aria-modal', 'true');
+    pk.setAttribute('aria-labelledby', 'gpk-t');
+    const card = document.createElement('div'), h = document.createElement('h2'), list = document.createElement('ul');
+    card.className = 'gpk-card';
+    h.id = 'gpk-t'; h.textContent = o.title;
+    list.className = 'gpk-grid';
+    for (const it of o.items) {
+      const li = document.createElement('li'), b = document.createElement('button'), sp = document.createElement('span'), nm = document.createElement('b');
+      b.type = 'button';
+      if (it.pic) b.appendChild(it.pic);
+      nm.className = 'notr'; nm.textContent = it.name; nm.style.fontWeight = 'inherit';
+      sp.appendChild(nm);
+      if (it.note) { const n = document.createElement('small'); n.textContent = it.note; sp.appendChild(n); }
+      b.appendChild(sp);
+      b.addEventListener('click', (e) => { e.stopPropagation(); pickClose(false); o.go(it.id); });
+      li.appendChild(b);
+      list.appendChild(li);
+    }
+    const x = document.createElement('button');
+    x.type = 'button'; x.className = 'gov-close'; x.textContent = 'Close';
+    x.addEventListener('click', (e) => { e.stopPropagation(); pickClose(true); });
+    card.append(h, list, x);
+    pk.appendChild(card);
+    pkBack = o.back || document.activeElement;
+    pk.addEventListener('click', (e) => { e.stopPropagation(); if (!card.contains(e.target)) pickClose(true); });
+    pk.addEventListener('keydown', (e) => {
+      e.stopPropagation(); // the site's own shortcuts wait
+      if (e.key === 'Escape') { e.preventDefault(); pickClose(true); return; }
+      if (e.key !== 'Tab') return;
+      const all = [...pk.querySelectorAll('button')], i = all.indexOf(document.activeElement);
+      e.preventDefault(); // the focus stays inside the card
+      all[(i + (e.shiftKey ? -1 : 1) + all.length) % all.length].focus();
+    });
+    document.body.appendChild(pk);
+    document.body.classList.add('gov-on');
+    list.querySelector('button').focus({ preventScroll: true });
+    return true;
+  }
+  function pickClose(byHand) {
+    if (!pk) return;
+    pk.remove();
+    pk = null;
+    if (!ov) document.body.classList.remove('gov-on');
+    if (byHand && pkBack && pkBack.isConnected) pkBack.focus({ preventScroll: true });
+    pkBack = null;
+  }
+
   // ---------- when ----------
   // A tap on Learn, Solve, Practice or Me in the tab bar: that place's card, the first time. Arriving from a Home choice, a link or the search shows none.
   function onTabTap(e) {
     const b = e.target.closest('#sets .tab');
-    if (!b || ov) return;
+    if (!b || ov || pk) return;
     const s = SECS[tabButtons().indexOf(b)];
     if (!SUBS[s] || G[s]) return;
     pending = s; // also holds back the site's own tip for this place, so two tips never come at once
@@ -189,15 +267,19 @@ html:not([data-theme=light]) .gov-card { background: #EEF1F8; }
   }
   // Home after a shared link: the five lines come the first time the visitor reaches Home on their own
   function homeWatch() {
-    if (G.bar || ov || pending) return;
+    if (G.bar || ov || pk || pending) return;
     if (current() === 'home') setTimeout(() => { if (!G.bar && !ov && current() === 'home') open('tabs'); }, 250);
   }
-  function start() {
-    if (!document.querySelector('#sets .tab')) return;
+  function css() {
+    if (document.getElementById('gov-css')) return;
     const st = document.createElement('style');
     st.id = 'gov-css';
     st.textContent = CSS;
     document.head.appendChild(st);
+  }
+  function start() {
+    if (!document.querySelector('#sets .tab')) return;
+    css();
     // the full line of each tab, for screen readers and as a hover hint
     tabButtons().forEach((b, i) => {
       const s = SECS[i], d = document.createElement('span');
@@ -214,13 +296,14 @@ html:not([data-theme=light]) .gov-card { background: #EEF1F8; }
   }
 
   window.TTGuide = {
-    busy: () => !!(ov || pending), // the site's own tips wait while the guide speaks
+    busy: () => !!(ov || pk || pending), // the site's own tips wait while the guide speaks
+    pick, // Home > I'm new: which puzzle first
     again() { // Me > Help > Show the guide again: the five lines now, each card once more
       G = { v: 1, me: 1 };
       save();
       open('tabs');
     },
-    close: () => close(false),
+    close: () => { close(false); pickClose(false); },
     state: () => JSON.parse(JSON.stringify(G)),
   };
   if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => setTimeout(start, 0));

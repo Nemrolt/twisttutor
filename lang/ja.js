@@ -5222,5 +5222,8 @@ window.TT_LANG = {
  "What you find in Me": "じぶんにあるもの",
  "Close the tips": "ヒントを閉じる",
  "Show the guide again": "ガイドをもう一度見る",
- "The short tips about the tabs come back, once each.": "タブについての短いヒントが、それぞれもう一度出ます。"
+ "The short tips about the tabs come back, once each.": "タブについての短いヒントが、それぞれもう一度出ます。",
+ "Which puzzle do you want to learn?": "どのパズルを覚えたいですか？",
+ "Most people start here": "多くの人はここから始めます",
+ "Close": "閉じる"
 };

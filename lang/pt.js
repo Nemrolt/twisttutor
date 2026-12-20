@@ -5222,5 +5222,8 @@ window.TT_LANG = {
  "What you find in Me": "O que você encontra em Eu",
  "Close the tips": "Fechar as dicas",
  "Show the guide again": "Mostrar o guia de novo",
- "The short tips about the tabs come back, once each.": "As dicas curtas sobre as abas voltam, uma vez cada."
+ "The short tips about the tabs come back, once each.": "As dicas curtas sobre as abas voltam, uma vez cada.",
+ "Which puzzle do you want to learn?": "Qual quebra-cabeça você quer aprender?",
+ "Most people start here": "A maioria começa aqui",
+ "Close": "Fechar"
 };

@@ -5222,5 +5222,8 @@ window.TT_LANG = {
  "What you find in Me": "मैं में क्या है",
  "Close the tips": "टिप बंद करें",
  "Show the guide again": "गाइड फिर से दिखाएँ",
- "The short tips about the tabs come back, once each.": "टैब के बारे में छोटी टिप फिर से आएँगी, हर एक बार।"
+ "The short tips about the tabs come back, once each.": "टैब के बारे में छोटी टिप फिर से आएँगी, हर एक बार।",
+ "Which puzzle do you want to learn?": "आप कौन-सी पहेली सीखना चाहते हैं?",
+ "Most people start here": "ज़्यादातर लोग यहीं से शुरू करते हैं",
+ "Close": "बंद करें"
 };
