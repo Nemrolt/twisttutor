@@ -4787,11 +4787,23 @@
         row(g, { title: fam, plain: true, sub: bits.join(' · '), subplain: true, go: () => selectSet(course || SETS.find((x) => famOf(x) === fam)) });
       }
 
+      el('h3', '', 'Friends');
+      g = group();
+      { const site = location.origin + location.pathname, b3 = best3(), xp = xpNow(), lv = levelOf(xp), n = streakNow();
+        const shareOut = (text) => {
+          if (navigator.share) navigator.share({ title: 'TwistMentor', text, url: site }).catch(() => {});
+          else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + site).then(() => toast('Link copied — paste it into a message'), () => window.prompt('', text + ' ' + site));
+          else window.prompt('', text + ' ' + site);
+        };
+        row(g, { icon: 'duel', title: 'Challenge a friend', sub: 'Solve a scramble, then send the link. Your friend gets the same scramble and sees your time to beat. No account needed.', go: () => startDuel(1 + Math.floor(Math.random() * 1e9)) });
+        if (b3 < Infinity) row(g, { icon: 'timer', title: 'Share my best time', value: fmtTime(b3), go: () => shareOut(tr('My best 3x3 time') + ': ' + fmtTime(b3) + '. ' + tr('Can you beat it?')) });
+        row(g, { icon: 'chart', title: 'Share my progress', go: () => shareOut(tr('Level ' + (lv + 1) + ' · ' + RANKS[lv][1]) + ' · ' + n + ' ' + tr(n === 1 ? 'day in a row' : 'days in a row') + ' · ' + tr('Cases learned') + ': ' + nLearned()) });
+        row(g, { icon: 'flag', title: 'Invite a friend', go: () => shareOut(tr('Free. No account. No ads. Works offline.')) });
+      }
       el('h3', '', 'More');
       g = group();
       const mine = daily[dayKey()];
       row(g, { icon: 'day', title: "Today's scramble", sub: mine ? 'A new scramble comes tomorrow.' : 'One 3x3 scramble per day, the same for everyone who uses TwistMentor.', value: mine ? fmtTime(mine) : undefined, go: startDaily });
-      row(g, { icon: 'duel', title: 'Challenge a friend', sub: 'Solve a scramble, then send the link. Your friend gets the same scramble and sees your time to beat. No account needed.', go: () => startDuel(1 + Math.floor(Math.random() * 1e9)) });
       if (gearData()) row(g, { icon: 'bag', title: 'Which cube should I buy?', sub: 'Cubes, other puzzles, timers, lube and accessories', go: () => openGear('home') });
     }
 
