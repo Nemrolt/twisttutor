@@ -4978,5 +4978,9 @@ window.TT_LANG = {
  "Back to a cube: five cases": "Volver al cubo: cinco casos",
  "The middle layer": "La capa del medio",
  "Edges in place and parity": "Aristas en su sitio y paridad",
- "Middle layer and layers swapped": "Capa del medio y capas intercambiadas"
+ "Middle layer and layers swapped": "Capa del medio y capas intercambiadas",
+ "Summer Variation": "Summer Variation",
+ "Like Winter Variation, for a last pair that goes in with R U R'.": "Como Winter Variation, para un último par que entra con R U R'.",
+ "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers.": "La pareja de Winter Variation. Se usa cuando arriba ya hay una cruz amarilla y el último par de F2L está listo para entrar con R U R'. El algoritmo mete el par y pone amarillas todas las esquinas de arriba a la vez, así que te saltas el OLL. Apréndelo después de Winter Variation. Para solucionadores avanzados.",
+ "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers.": "Pone las esquinas de arriba en amarillo mientras colocas el último par de F2L con R U R'. La pareja de Winter Variation, para solucionadores avanzados."
 };

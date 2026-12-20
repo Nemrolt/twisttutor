@@ -4978,5 +4978,9 @@
  "Back to a cube: five cases",
  "The middle layer",
  "Edges in place and parity",
- "Middle layer and layers swapped"
+ "Middle layer and layers swapped",
+ "Summer Variation",
+ "Like Winter Variation, for a last pair that goes in with R U R'.",
+ "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers.",
+ "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers."
 ]

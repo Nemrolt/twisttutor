@@ -4978,5 +4978,9 @@ window.TT_LANG = {
  "Back to a cube: five cases": "キューブの形にもどす：5つのケース",
  "The middle layer": "真ん中の層",
  "Edges in place and parity": "エッジを正しい場所へ、そしてパリティ",
- "Middle layer and layers swapped": "真ん中の層と入れかわった層"
+ "Middle layer and layers swapped": "真ん中の層と入れかわった層",
+ "Summer Variation": "Summer Variation",
+ "Like Winter Variation, for a last pair that goes in with R U R'.": "Winter Variationと同じように、R U R'で入るさいごのペアに使います。",
+ "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers.": "Winter Variationと対になるセットです。上にもう黄色のクロスがあって、さいごのF2LのペアをR U R'で入れられるときに使います。手順でペアを入れながら、上のコーナーをぜんぶ黄色にするので、OLLを飛ばせます。Winter Variationのあとに覚えましょう。上級者むけです。",
+ "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers.": "最後の F2L のペアを R U R' で入れながら、上のコーナーを黄色にします。Winter Variation と対になるセットで、上級者向けです。"
 };

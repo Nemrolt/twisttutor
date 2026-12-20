@@ -4978,5 +4978,9 @@ window.TT_LANG = {
  "Back to a cube: five cases": "Trở lại hình lập phương: năm trường hợp",
  "The middle layer": "Tầng giữa",
  "Edges in place and parity": "Cạnh vào chỗ và chẵn lẻ",
- "Middle layer and layers swapped": "Tầng giữa và các tầng bị đổi chỗ"
+ "Middle layer and layers swapped": "Tầng giữa và các tầng bị đổi chỗ",
+ "Summer Variation": "Summer Variation",
+ "Like Winter Variation, for a last pair that goes in with R U R'.": "Giống Winter Variation, cho cặp cuối được đưa vào bằng R U R'.",
+ "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers.": "Bộ đi đôi với Winter Variation. Dùng khi mặt trên đã có chữ thập vàng và cặp F2L cuối sẵn sàng để vào bằng R U R'. Công thức đặt cặp vào và xoay tất cả góc trên thành vàng cùng lúc, nên bỏ qua được OLL. Hãy học sau Winter Variation. Dành cho người giải nâng cao.",
+ "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers.": "Làm các góc trên thành màu vàng trong lúc đưa cặp F2L cuối cùng vào bằng R U R'. Bộ đi đôi với Winter Variation, dành cho người giải giỏi."
 };

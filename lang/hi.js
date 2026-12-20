@@ -4978,5 +4978,9 @@ window.TT_LANG = {
  "Back to a cube: five cases": "वापस क्यूब बनाएँ: पाँच केस",
  "The middle layer": "बीच की परत",
  "Edges in place and parity": "एज अपनी जगह पर और पैरिटी",
- "Middle layer and layers swapped": "बीच की परत और बदली हुई परतें"
+ "Middle layer and layers swapped": "बीच की परत और बदली हुई परतें",
+ "Summer Variation": "Summer Variation",
+ "Like Winter Variation, for a last pair that goes in with R U R'.": "Winter Variation जैसा, उस आख़िरी जोड़ी के लिए जो R U R' से अंदर जाती है।",
+ "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers.": "Winter Variation का जोड़ीदार सेट। तब काम आता है जब ऊपर पहले से पीला क्रॉस हो और F2L की आख़िरी जोड़ी R U R' से अंदर जाने को तैयार हो। एल्गोरिदम जोड़ी को अंदर डालता है और ऊपर के सारे कॉर्नर साथ-साथ पीले कर देता है, इसलिए OLL छूट जाता है। इसे Winter Variation के बाद सीखें। एडवांस्ड सॉल्वर के लिए।",
+ "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers.": "आखिरी F2L जोड़ी को R U R' से लगाते हुए ऊपर के कॉर्नर पीले करता है। Winter Variation का जोड़ीदार, अनुभवी सॉल्वर के लिए।"
 };

@@ -4978,5 +4978,9 @@ window.TT_LANG = {
  "Back to a cube: five cases": "Zurück zum Würfel: fünf Fälle",
  "The middle layer": "Die mittlere Schicht",
  "Edges in place and parity": "Kanten an ihren Platz und Parität",
- "Middle layer and layers swapped": "Mittlere Schicht und vertauschte Schichten"
+ "Middle layer and layers swapped": "Mittlere Schicht und vertauschte Schichten",
+ "Summer Variation": "Summer Variation",
+ "Like Winter Variation, for a last pair that goes in with R U R'.": "Wie Winter Variation, für ein letztes Paar, das mit R U R' hineingeht.",
+ "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers.": "Das Gegenstück zu Winter Variation. Wird benutzt, wenn oben schon ein gelbes Kreuz ist und das letzte F2L-Paar bereit ist, mit R U R' eingesetzt zu werden. Der Algorithmus setzt das Paar ein und dreht gleichzeitig alle oberen Ecken gelb, sodass OLL entfällt. Lerne es nach Winter Variation. Für Fortgeschrittene.",
+ "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers.": "Macht die oberen Ecken gelb, während du das letzte F2L-Paar mit R U R' einsetzt. Das Gegenstück zu Winter Variation, für Fortgeschrittene."
 };

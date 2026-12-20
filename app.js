@@ -148,7 +148,7 @@
   const algsOf = (k) => (own[favKey(k)] || []).map((m) => ({ m, l: 'my algorithm', own: true })).concat(k.a);
   const any = (list) => list[Math.floor(Math.random() * list.length)];
   let rnd = Math.random; // swapped for a date-seeded generator when making the daily scramble
-  const MASK = { 'Cross': 'cross', 'F2L': 'f2l', 'Winter-Variation': 'oll', '2-Look-OLL': 'oll', 'OLL': 'oll' };
+  const MASK = { 'Cross': 'cross', 'F2L': 'f2l', 'Winter-Variation': 'oll', 'Summer-Variation': 'oll', '2-Look-OLL': 'oll', 'OLL': 'oll' };
   // The learning path of every algorithm set: one line per set. Adding a set later = adding one line here.
   //   m: the method (3x3) or the puzzle (other puzzles)   p: place in the learning order   lv: 1 = main path, 2 = advanced, 3 = experts (2 and 3 sit in the fold)
   //   first / next: ids of sets or courses to learn before / after it   line: one short line for the list   text: the explanation shown above the cases
@@ -160,6 +160,7 @@
     { id: 'PLL', m: 'CFOP', p: 4, lv: 1, first: ['2-Look-PLL'], next: ['OLL'], line: 'All top pieces to their places in one go.', text: 'The full set: 21 cases, each solved with one algorithm, so the last step needs only one look. Learn it before full OLL, two or three new cases a week.' },
     { id: 'OLL', m: 'CFOP', p: 5, lv: 1, first: ['2-Look-OLL'], next: ['Winter-Variation', 'COLL'], line: 'The whole top yellow in one go.', text: 'The full set: 57 cases, each turning the whole top yellow with one algorithm. It is the biggest set of the main path, so take your time: two or three new cases a week, repeated every day.' },
     { id: 'Winter-Variation', m: 'CFOP', p: 6, lv: 2, first: ['F2L', 'OLL'], next: ['VLS'], line: 'Last pair in, top corners yellow at the same time.', text: 'Used when the top already has a yellow cross and the last F2L pair is ready to go in. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. For advanced solvers.' },
+    { id: 'Summer-Variation', m: 'CFOP', p: 6.5, lv: 2, first: ['Winter-Variation'], next: [], line: "Like Winter Variation, for a last pair that goes in with R U R'.", text: "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers." },
     { id: 'COLL', m: 'CFOP', p: 7, lv: 2, first: ['OLL', 'PLL'], next: ['ZBLL'], line: 'The top corners fully solved in one go.', text: 'Used when the top has a yellow cross after F2L. One algorithm turns the corners yellow and also puts them in their places. Only the edges are left, and they take one of the four edge cases of PLL. For advanced solvers.' },
     { id: 'VHLS', m: 'CFOP', p: 8, lv: 2, first: ['F2L', '2-Look-OLL'], next: ['COLL', 'ZBLL'], line: 'Last pair in, top edges yellow at the same time.', text: 'While you put in the last F2L pair, the algorithm also turns the four top edges yellow, so the yellow cross is done for free. Then a set like COLL or ZBLL finishes the top. For advanced solvers.' },
     { id: 'VLS', m: 'CFOP', p: 9, lv: 3, first: ['Winter-Variation'], next: [], line: 'Last pair in and the whole top yellow, even with flipped edges.', text: 'It continues where Winter Variation stops: the last pair goes in and the whole top turns yellow, also when some top edges are not yellow yet. A very large set, for experts.' },
@@ -262,7 +263,7 @@
     ['Roux method: specialist sets', (r) => r.m === 'Roux' && r.lv === 3],
     ['Just for fun', (r) => r.m === 'Fun'],
   ].map(([label, test]) => [label, PATH.filter(test).sort((a, b) => a.p - b.p).map((r) => r.id)]);
-  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'VLS': true, 'VHLS': true, 'ZBLS': true, 'CLS': true, 'TSLE': true, 'TTLL': true, 'ZZ': true, 'Petrus': true, 'Mehta': true, 'Heise': true, 'FMC': true, 'BLD-3style': true, 'Patterns': true, 'CMLL': true, 'CMLL-OH': true, 'SBLS': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
+  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'Summer-Variation': true, 'VLS': true, 'VHLS': true, 'ZBLS': true, 'CLS': true, 'TSLE': true, 'TTLL': true, 'ZZ': true, 'Petrus': true, 'Mehta': true, 'Heise': true, 'FMC': true, 'BLD-3style': true, 'Patterns': true, 'CMLL': true, 'CMLL-OH': true, 'SBLS': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
 
   const S = {
@@ -4109,6 +4110,7 @@
     ['2-Look PLL', 'Move the top pieces to their places in two easier steps. Only 6 algorithms instead of 21.'],
     ['CFOP', 'The most used speed method: Cross, F2L, OLL, PLL.'],
     ['Winter Variation', 'Turns the top corners yellow while you put in the last F2L pair. For advanced solvers.'],
+    ['Summer Variation', "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers."],
     ['VHLS', 'Turns the four top edges yellow while you put in the last F2L pair, so the yellow cross is done for free. 32 cases, for advanced solvers.'],
     ['VLS', 'Turns the whole top yellow while you put in the last F2L pair, also when top edges are flipped. It continues where Winter Variation stops. A very large set, for experts.'],
     ['ZZ', 'A speed method: first turn all edges the right way and build a line, then finish the first two layers with only R, U and L turns, then the last layer.'],
@@ -4141,7 +4143,7 @@
     ['Cutoff', 'A time you must beat in your first solves of a round to be allowed to do the rest.'],
     ['Pattern', 'A pretty picture made from a solved cube with a short series of turns.'],
   ];
-  const WORD_OF = { 'Cross': 'Cross', 'F2L': 'F2L', '2-Look-OLL': '2-Look OLL', 'OLL': 'OLL', '2-Look-PLL': '2-Look PLL', 'PLL': 'PLL', 'Winter-Variation': 'Winter Variation', 'VLS': 'VLS', 'VHLS': 'VHLS', 'COLL': 'COLL', 'OLLCP': 'OLLCP', 'ZBLL': 'ZBLL', 'CMLL': 'CMLL', 'LSE': 'LSE', 'EOLR': 'EOLR', 'SBLS': 'SBLS', 'CMLL-OH': 'CMLL one-handed' };
+  const WORD_OF = { 'Cross': 'Cross', 'F2L': 'F2L', '2-Look-OLL': '2-Look OLL', 'OLL': 'OLL', '2-Look-PLL': '2-Look PLL', 'PLL': 'PLL', 'Winter-Variation': 'Winter Variation', 'Summer-Variation': 'Summer Variation', 'VLS': 'VLS', 'VHLS': 'VHLS', 'COLL': 'COLL', 'OLLCP': 'OLLCP', 'ZBLL': 'ZBLL', 'CMLL': 'CMLL', 'LSE': 'LSE', 'EOLR': 'EOLR', 'SBLS': 'SBLS', 'CMLL-OH': 'CMLL one-handed' };
   function showWord(word) {
     const w = WORDS.find((x) => x[0] === word);
     if (!w) return;
