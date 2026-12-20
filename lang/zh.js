@@ -4769,5 +4769,7 @@ window.TT_LANG = {
  "Can you beat it?": "你能超过吗？",
  "Open the timer": "打开计时器",
  "Your name": "你的名字",
- "Change colour": "更换颜色"
+ "Change colour": "更换颜色",
+ "Share my last solve": "分享我最近一次还原",
+ "My last solve": "我最近一次还原"
 };

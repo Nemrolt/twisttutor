@@ -4769,5 +4769,7 @@ window.TT_LANG = {
  "Can you beat it?": "Você consegue bater?",
  "Open the timer": "Abrir o cronômetro",
  "Your name": "Seu nome",
- "Change colour": "Mudar a cor"
+ "Change colour": "Mudar a cor",
+ "Share my last solve": "Compartilhar minha última resolução",
+ "My last solve": "Minha última resolução"
 };

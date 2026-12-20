@@ -4769,5 +4769,7 @@ window.TT_LANG = {
  "Can you beat it?": "Bạn có vượt qua được không?",
  "Open the timer": "Mở đồng hồ bấm giờ",
  "Your name": "Tên của bạn",
- "Change colour": "Đổi màu"
+ "Change colour": "Đổi màu",
+ "Share my last solve": "Chia sẻ lần giải gần nhất của tôi",
+ "My last solve": "Lần giải gần nhất của tôi"
 };

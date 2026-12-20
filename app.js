@@ -4744,7 +4744,7 @@
     else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link).then(() => toast('Link copied — paste it into a message'), () => window.prompt('', text + ' ' + link));
     else window.prompt('', text + ' ' + link);
   }
-  let meTab = 'overview', meKeep = false; // the Me page opens on its overview, unless a link asks for one of its other parts
+  let meTab = 'overview', meKeep = false, meFam = ''; // the Me page opens on its overview, unless a link asks for one of its other parts
   function openMe(tab, id) {
     meTab = tab; meKeep = true;
     showPage('me');
@@ -4828,11 +4828,13 @@
       statTile(String(nSolves()), 'Solves timed');
       statTile(b3 < Infinity ? fmtTime(b3) : '–', 'Best 3x3 time');
       statTile(String(streakBest()), 'Longest streak');
-      { let fam = '3x3', most = 0;
-        for (const f of FAMS) { const r = T.data[f], c = r && r.solves ? r.solves.length : 0; if (c > most) { most = c; fam = f; } }
-        const rec = T.data[fam], ts = rec && rec.solves ? rec.solves.map(eff).filter((v) => v < Infinity).slice(-50) : [];
+      { const count = (f) => { const r = T.data[f]; return r && r.solves ? r.solves.length : 0; }, timed = FAMS.filter((f) => count(f) > 1);
+        let fam = timed.includes(meFam) ? meFam : '3x3', most = timed.includes(meFam) ? Infinity : 0;
+        for (const f of FAMS) if (count(f) > most) { most = count(f); fam = f; } // the puzzle with the most times, until another one is picked
+        const rec = T.data[fam], ts = rec && rec.solves ? rec.solves.slice(0, 50).reverse().map(eff).filter((v) => v < Infinity) : []; // saved newest first, drawn oldest first
         const card = el('div', 'mecard megraph'), head = mk('div', 'megraphhead', '', card);
         mk('b', '', 'Your times', head); mk('span', 'notr', fam, head);
+        if (timed.length > 1) { const chips = mk('div', 'mechips', '', card); for (const f of timed) mk('button', 'pill notr' + (f === fam ? ' on' : ''), f, chips).onclick = () => { meFam = f; const at = box.scrollTop; redo(); box.scrollTop = at; }; }
         if (ts.length < 2) {
           mk('small', '', 'No times yet. Your times will show up here after your first solve.', card);
           mk('button', 'btn', 'Open the timer', card).onclick = () => selectSet(TIMER);
@@ -4871,6 +4873,7 @@
         mk('span', 'mepuzpic', '', b).innerHTML = puzSvg(fam);
         mk('b', 'notr', fam, b);
         if (course) { const sn = course.g.filter((x) => learned.has(stepKey(course, x))).length; mk('small', 'notr', sn + ' / ' + course.g.length, b); }
+        { const r = T.data[fam], t = r && r.solves && r.solves.length ? timerStats(r) : null; if (t && t.best !== null) mk('small', 'notr pb', fmtTime(t.best), b); }
         b.onclick = () => selectSet(course || SETS.find((x) => famOf(x) === fam));
       }
 
@@ -4879,6 +4882,8 @@
       const site = location.origin + location.pathname;
       row(g, { icon: 'duel', tint: 'r', title: 'Challenge a friend', sub: 'Solve a scramble, then send the link. Your friend gets the same scramble and sees your time to beat. No account needed.', go: () => startDuel(1 + Math.floor(Math.random() * 1e9)) });
       if (b3 < Infinity) row(g, { icon: 'timer', tint: 'o', title: 'Share my best time', value: fmtTime(b3), go: () => shareOut(tr('My best 3x3 time') + ': ' + fmtTime(b3) + '. ' + tr('Can you beat it?'), site) });
+      { let last = null, lf = ''; for (const f of FAMS) { const r = T.data[f], s = r && r.solves && r.solves[0]; if (s && eff(s) < Infinity && (!last || (s.d || 0) > (last.d || 0))) { last = s; lf = f; } }
+        if (last) row(g, { icon: 'review', tint: 'y', title: 'Share my last solve', value: fmtTime(eff(last)), go: () => shareOut(tr('My last solve') + ' (' + lf + '): ' + fmtTime(eff(last)) + '. ' + tr('Can you beat it?'), site) }); }
       row(g, { icon: 'chart', tint: 'b', title: 'Share my progress', go: () => shareOut(tr('Level ' + (lv + 1) + ' · ' + RANKS[lv][1]) + ' · ' + n + ' ' + tr(n === 1 ? 'day in a row' : 'days in a row') + ' · ' + tr('Cases learned') + ': ' + nLearned(), site) });
       row(g, { icon: 'flag', tint: 'g', title: 'Invite a friend', go: () => shareOut(tr('Free. No account. No ads. Works offline.'), site) });
 

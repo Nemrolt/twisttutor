@@ -4769,5 +4769,7 @@ window.TT_LANG = {
  "Can you beat it?": "超えられる？",
  "Open the timer": "タイマーを開く",
  "Your name": "あなたの名前",
- "Change colour": "色を変える"
+ "Change colour": "色を変える",
+ "Share my last solve": "直近のソルブをシェア",
+ "My last solve": "私の直近のソルブ"
 };

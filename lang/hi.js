@@ -4769,5 +4769,7 @@ window.TT_LANG = {
  "Can you beat it?": "क्या आप इसे हरा सकते हैं?",
  "Open the timer": "टाइमर खोलें",
  "Your name": "आपका नाम",
- "Change colour": "रंग बदलें"
+ "Change colour": "रंग बदलें",
+ "Share my last solve": "मेरा पिछला सॉल्व साझा करें",
+ "My last solve": "मेरा पिछला सॉल्व"
 };
