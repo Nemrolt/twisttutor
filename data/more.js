@@ -294,7 +294,7 @@ window.MORE_SETS = [
         ],
         go: [['Beginner', 'Open the 3x3 beginner course →']],
         c: [
-          { n: 'One flipped edge', mask: 'full', h: 'The top-front edge is the wrong way round. Two top corners move too, so do this before the top corners.', a: [{ m: "3Rw U2 x 3Rw U2 3Rw U2 3Rw' U2 3Lw U2 3Rw' U2 3Rw U2 3Rw' U2 3Rw'" }] },
+          { n: 'One flipped edge', mask: 'full', h: 'The top-front edge is the wrong way round. It also swaps the top-left and top-right edges and the two front top corners, so do this before the top corners.', a: [{ m: "3Rw U2 x 3Rw U2 3Rw U2 3Rw' U2 3Lw U2 3Rw' U2 3Rw U2 3Rw' U2 3Rw'" }] },
           { n: 'Two edges swapped', mask: 'full', h: 'The top-front and top-back edges change places; nothing else moves.', a: [{ m: '3Rw2 F2 U2 3Rw2 R2 U2 F2 3Rw2' }, { m: '3Uw2 3Rw2 U2 3Rw2 R2 U2 3Rw2 3Uw2' }] },
         ],
       },

@@ -109,7 +109,7 @@ window.MORE_SETS.push(
         n: 'Skewb · Step 2 · The first side',
         t: [
           'Pick white. Start from the white centre and bring the white corners next to it one by one, so that the side colours of neighbouring corners match. This needs no algorithm: play with the moves until three corners are done.',
-          'The last corner is often the tricky one. Hold white at the bottom with the empty spot at the bottom front. Bring the last corner to the top left or the top right, with its white sticker on a face towards you. Then use the matching case.',
+          'The last corner is often the tricky one. Hold white at the bottom with the empty spot at the bottom front. Bring the last corner to the top left or the top right, with its white sticker on a face towards you. Then use the matching case.', 'If the white sticker of the last corner faces up or is on a side you cannot see, or the corner sits in the empty spot but twisted, do the top right case once and look again.',
         ],
         c: [
           { n: 'Last corner at the top left', a: [{ m: "L F' L'" }] },
@@ -141,7 +141,7 @@ window.MORE_SETS.push(
         n: 'Skewb · Step 5 · The last centres',
         t: [
           'Tip the Skewb so that white is on the front left and yellow on the back right. Four centres are left. Compare the centre on top and the centre on the front right with the pictures.',
-          'Each case uses the same trick as step 4, once or twice. The letters x and z also turn the whole Skewb, just watch the picture.',
+          'Each case uses the same trick as step 4, once or twice. The letters x and z also turn the whole Skewb: z a quarter turn clockwise as you look at the front right face, x a quarter turn anticlockwise as you look at the front left face.', 'If one centre is already right, the other three go round. Turn the whole Skewb, with white staying on the front left and yellow on the back right, until the right centre is at the bottom, and do the first case. If the three still go round, they went the other way: hold the Skewb the same way again and do the first case once more. If no centre is right, two pairs swap: each swap case swaps the pair in its name and the other two centres as well.',
         ],
         c: [
           { n: 'Three centres go round', end: "x' y", a: [{ m: "R' F R F' y2 R' F R F'" }, { m: "F R' F' R y2 F R' F' R" }] },
@@ -208,7 +208,7 @@ window.MORE_SETS.push(
       {
         n: 'Megaminx · Step 5 · Top edges in place',
         t: [
-          'Now move the star edges to their places, so that each one also matches the side centre below it. Each algorithm moves three edges round. Repeat, turning the top in between, until all five fit.',
+          'Now move the star edges to their places, so that each one also matches the side centre below it. Each algorithm moves three edges round and leaves the edges above the right face and the back right face alone.', 'Turn the top until two neighbouring edges fit. Hold the puzzle so that they are the edges above the right face and the back right face, and do the first case. If not all five fit yet, do it once more (the second case does the same as the first one done twice). If no turn of the top gives two neighbouring edges that fit, turn it so that exactly one edge fits, hold the puzzle so that this edge is above the left face, do the first case and look again.',
         ],
         c: [
           { n: 'Three edges go round', a: [{ m: "R U R' U R U3 R' U" }] },
@@ -218,7 +218,7 @@ window.MORE_SETS.push(
       {
         n: 'Megaminx · Step 6 · Top corners in place',
         t: [
-          'Next the corners. Do not look at how they are twisted yet, only at whether each corner sits between its three colours. Each algorithm moves three corners round.',
+          'Next the corners. Do not look at how they are twisted yet, only at whether each corner sits between its three colours. Each algorithm moves three corners round.', 'Do not turn the top now, or the edges move out again: turn the whole puzzle instead. If two neighbouring corners fit, hold the puzzle so that they are the two top corners of the right face and do the first case, and once more if not all five fit yet. If only one corner fits, hold it at the front right. If two corners fit that are not neighbours, hold one at the back right (between the right face and the face behind it) and the other at the back left. Do the first case, and once more if still no two neighbouring corners fit. If no corner fits, do the first case from any side. Then look again.',
         ],
         c: [
           { n: 'Three corners go round', a: [{ m: "L' U2 R U'2 L U2 R' U'2" }] },
