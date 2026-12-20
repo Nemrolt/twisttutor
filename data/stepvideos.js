@@ -1,0 +1,29 @@
+// Videos for single course steps. Each entry is a real YouTube video; "s" is the second where that part starts,
+// taken from the chapter list YouTube shows for the video (read 2026-12-20). Videos belong to their creators.
+// course id -> { v: the whole video for the top of the course, steps: { step number: [video, start second] } }
+(function () {
+  const V = {
+    jp3: { id: '7Ron6MN45LY', t: "Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial)", by: 'J Perm' },
+    jpN: { id: '24eHm4ri8WM', t: "Rubik's Cube: How to Read Algorithms (Full Notation Guide)", by: 'J Perm' },
+    hw2: { id: 'bCn8TajrPqc', t: "How To Solve a 2x2 Rubik's Cube | Simple Method", by: 'HowToWeekly' },
+    nr4: { id: 'f9ilC-ePrg4', t: "Easiest Tutorial: How to Solve the 4x4 Rubik's Cube (The Rubik's Revenge)", by: 'Noah Richardson' },
+    jp5: { id: 'd1I-jJlVwB4', t: 'Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial)', by: 'J Perm' },
+    pxP: { id: 'sCJcd6FKWAc', t: 'How to Solve a Pyraminx (EASY Beginner Tutorial)', by: 'ParadoxCubing' },
+    pxS: { id: 'LkdxkQuKzjY', t: 'How to Solve the Skewb with 1 Algorithm (EASY Beginner Tutorial)', by: 'ParadoxCubing' },
+    jpM: { id: 'oVRooYDvRqg', t: 'How to Solve a Megaminx! [Beginner Tutorial]', by: 'J Perm' },
+    jpC: { id: '5OerYjT0pGg', t: "How To Solve The Rubik's Clock | Easy Beginner Tutorial", by: 'J Perm' },
+    jpX: { id: 'IWXpkfwimo0', t: "Rubik's Cube: 7 Tips For An Efficient Cross Every Solve (CFOP)", by: 'J Perm' },
+    jpF: { id: 'Ar_Zit1VLG0', t: 'Learn F2L in 6 minutes (Full Intuitive F2L Tutorial)', by: 'J Perm' },
+  };
+  window.STEP_VIDEOS = {
+    Beginner: { steps: { 1: [V.jpN, 0], 2: [V.jp3, 0], 3: [V.jp3, 105], 4: [V.jp3, 240], 5: [V.jp3, 345] } },
+    '2x2': { v: V.hw2, steps: { 1: [V.hw2, 0], 2: [V.hw2, 185], 3: [V.hw2, 294] } },
+    '4x4': { v: V.nr4, steps: { 2: [V.nr4, 42], 3: [V.nr4, 576], 4: [V.nr4, 1292], 5: [V.nr4, 1722] } },
+    '5x5': { v: V.jp5, steps: { 2: [V.jp5, 0], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp5, 322], 6: [V.jp5, 425] } },
+    Pyraminx: { v: V.pxP, steps: { 2: [V.pxP, 13], 3: [V.pxP, 80], 4: [V.pxP, 291] } },
+    Skewb: { v: V.pxS, steps: { 2: [V.pxS, 30], 3: [V.pxS, 293], 4: [V.pxS, 354], 5: [V.pxS, 384] } },
+    Megaminx: { v: V.jpM, steps: { 2: [V.jpM, 0], 3: [V.jpM, 70], 4: [V.jpM, 178], 5: [V.jpM, 229] } },
+    Clock: { v: V.jpC, steps: { 1: [V.jpC, 0], 3: [V.jpC, 33], 4: [V.jpC, 95], 5: [V.jpC, 146] } },
+    CFOP2: { steps: { 1: [V.jpX, 0], 3: [V.jpF, 0] } },
+  };
+})();

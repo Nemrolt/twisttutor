@@ -4771,5 +4771,7 @@ window.TT_LANG = {
  "Your name": "你的名字",
  "Change colour": "更换颜色",
  "Share my last solve": "分享我最近一次还原",
- "My last solve": "我最近一次还原"
+ "My last solve": "我最近一次还原",
+ "Watch this step": "观看这一步",
+ "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "视频讲的是同样的步骤，有些细节做法略有不同。两种做法都可以，选一种就好。"
 };

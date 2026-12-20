@@ -40,6 +40,10 @@
   const EXTRA = window.EXTRA_COURSES || []; // more 3x3 courses: faster CFOP, Roux, blindfolded
   const MORE = EXTRA.concat(window.MORE_SETS || []); // then the courses for other puzzles
   const COURSES = [BEGIN, ...MORE];
+  // videos for single steps: each step gets the part of a video that teaches it; a course without its own videos gets the whole video on top
+  for (const c of COURSES) { const sv = (window.STEP_VIDEOS || {})[c.id || 'Beginner']; if (!sv) continue;
+    if (sv.v && !c.v) { c.v = [sv.v]; c.vnote = 'The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.'; }
+    for (const g of c.g) { const m = /Step (\d+)/.exec(g.n), e = m && sv.steps[m[1]]; if (e) g.v = [Object.assign({}, e[0], { s: e[1] })]; } }
   for (const m of MORE) if (!m.nocases) SETS.push({ id: m.id + '-algs', n: 'Course cases', size: m.size, puzzle: m.puzzle, model: m.model, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
   { const first = SETS[0], rest = SETS.slice(1), isCourse = (x) => /-algs$/.test(x.id);
     SETS.splice(0, SETS.length, first, ...rest.filter((x) => !x.size && !x.puzzle), ...rest.filter((x) => (x.size || x.puzzle) && isCourse(x)), ...rest.filter((x) => (x.size || x.puzzle) && !isCourse(x))); }
@@ -3493,7 +3497,7 @@
     stage.className = 'stage'; sbody.className = 'stagebody';
     cv.id = 'hero'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'A turning cube');
     stage.appendChild(sbody); stage.appendChild(cv);
-    window.LOGO.play(cv);
+    window.LOGO.play(cv, { zoom: 0.72 });
     const main = (title, sub, go, word) => { const b = choice(sbody, true, title, sub, go); b.dataset.go = tr(word); return b; };
     if (!level) { // first visit: say what this is and ask one question
       add('h2', '', "Learn to solve a Rubik's cube", sbody);
@@ -4282,7 +4286,7 @@
       frame.textContent = 'Videos need an internet connection. Everything else in TwistMentor works offline.';
     } else {
       const f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1' + (v.s ? '&start=' + v.s : '');
       f.title = v.t;
       f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
       f.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -4304,13 +4308,14 @@
     }
     box.append(frame, foot);
   }
-  function videoButtons(box, list, back) {
+  function videoButtons(box, list, back, label) {
     for (const v of list) {
       const b = document.createElement('button'), i = document.createElement('i'), t = document.createElement('span'), by = document.createElement('small');
       b.className = 'vid';
       i.textContent = '▶';
-      t.textContent = v.t;
-      by.textContent = v.by;
+      t.textContent = label || v.t;
+      by.textContent = label ? v.t + ' · ' + v.by : v.by;
+      if (label) by.className = 'notr';
       t.appendChild(by);
       b.append(i, t);
       b.onclick = () => playVideo(v, back);
@@ -5281,6 +5286,7 @@
       const text = document.createElement('div');
       text.className = 'lesson';
       for (const t of g.t || []) { const p = document.createElement('p'); p.textContent = t; text.appendChild(p); }
+      if (course && g.v) videoButtons(text, g.v, null, 'Watch this step');
       for (const k of cases) {
         const card = document.createElement('div');
         card.className = 'card' + (k === S.kase ? ' on' : '');

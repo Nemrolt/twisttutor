@@ -27,9 +27,10 @@ window.LOGO = { play(cv, o) {
   const rotY = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; };
   const rotX = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; };
 
+  const ZOOM = o.zoom || 1; // below 1: the cube is drawn smaller inside its canvas, so the flying tiles have room
   let W = 0, S = 1;
   let started = false;
-  function size() { const r = cv.getBoundingClientRect(), d = Math.min(2.5, window.devicePixelRatio || 1), w = Math.round(r.width * d); if (w && w !== W) { W = w; cv.width = cv.height = W; S = W / 560; } }
+  function size() { const r = cv.getBoundingClientRect(), d = Math.min(2.5, window.devicePixelRatio || 1), w = Math.round(r.width * d); if (w && w !== W) { W = w; cv.width = cv.height = W; S = W / 560 * ZOOM; } }
 
   function frame(now) {
     if (started && !cv.isConnected) return;
@@ -51,7 +52,7 @@ window.LOGO = { play(cv, o) {
     
 
     const view = (q, top) => rotX(rotY(top ? rotY(q, twist) : q, yawEnd), PITCH);
-    const F = W * 1.55;
+    const F = W * 1.55 * ZOOM;
     const P = (v) => { const s = F / (DIST - v[2]); return [W / 2 + v[0] * s, W * 0.52 - v[1] * s]; };
     const pr = (q, top) => P(view(q, top));
 

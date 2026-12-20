@@ -816,7 +816,15 @@
   .home > p { margin: 0 0 16px; }
   .stage { position: relative; overflow: hidden; border-radius: 24px; color: #EEF1F8; min-height: 190px; padding: 20px; margin: 0 0 12px; display: flex; flex-direction: column; justify-content: center;
     background: radial-gradient(60% 70% at 78% 45%, rgba(60, 110, 255, .30), transparent 70%), var(--stage); }
-  .stage #hero { position: absolute; right: -18px; top: 50%; width: 210px; height: 210px; margin: -105px 0 0; pointer-events: none; }
+  .stage #hero { position: absolute; right: -52px; top: 50%; width: 290px; height: 290px; margin: -145px 0 0; pointer-events: none; }
+  @media (min-width: 801px) {
+    .stage { min-height: 250px; padding: 28px 32px; }
+    .stage #hero { width: 400px; height: 400px; margin-top: -200px; right: -30px; }
+    .stage .stagebody { width: 52%; }
+    .stage .choice b, .stage h2 { font-size: 28px; }
+    .stage .choice small, .stage p { font-size: 15px; }
+    .stage > .progress, .stage > small.steps { max-width: 52%; }
+  }
   .stage .stagebody { position: relative; z-index: 1; width: 58%; min-width: 0; }
   .stage .choice { display: block; background: none; padding: 0; color: inherit; border: 0; border-radius: 8px; }
   .stage .choice:hover { background: none; }
@@ -867,7 +875,7 @@
     .tab { font-weight: 500; }
     .tab.on { background: none; font-weight: 600; }
     .stage { min-height: 180px; padding: 18px; }
-    .stage #hero { width: 180px; height: 180px; margin-top: -90px; right: -22px; }
+    .stage #hero { width: 236px; height: 236px; margin-top: -118px; right: -54px; }
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { header::before, #sets { background: var(--bg); } }
   /* the Me page: four parts, a summary on the stage, grouped rows */
@@ -998,6 +1006,7 @@
 <script src="data/extra3.js"></script>
 <script src="data/extra4.js"></script>
 <script src="data/extra5.js"></script>
+<script src="data/stepvideos.js"></script>
 <script src="data/gear.js"></script>
 <script src="cube.js"></script>
 <script src="logo.js"></script>

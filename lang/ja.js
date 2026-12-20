@@ -4771,5 +4771,7 @@ window.TT_LANG = {
  "Your name": "あなたの名前",
  "Change colour": "色を変える",
  "Share my last solve": "直近のソルブをシェア",
- "My last solve": "私の直近のソルブ"
+ "My last solve": "私の直近のソルブ",
+ "Watch this step": "このステップを見る",
+ "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "動画も同じステップを説明しています。細かいところは少し違うやり方です。どちらでも解けるので、好きな方を選んでください。"
 };

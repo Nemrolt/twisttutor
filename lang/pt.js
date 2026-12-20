@@ -4771,5 +4771,7 @@ window.TT_LANG = {
  "Your name": "Seu nome",
  "Change colour": "Mudar a cor",
  "Share my last solve": "Compartilhar minha última resolução",
- "My last solve": "Minha última resolução"
+ "My last solve": "Minha última resolução",
+ "Watch this step": "Ver este passo",
+ "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "O vídeo mostra os mesmos passos. Alguns detalhes são feitos de um jeito um pouco diferente. Os dois jeitos funcionam, escolha um."
 };
