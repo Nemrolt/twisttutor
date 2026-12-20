@@ -5180,5 +5180,12 @@ window.TT_LANG = {
  "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and tap a sticker to correct it. Then press Solve.": "扫描完成。请先检查带圆环的贴纸：它们比较难识别。对照你的魔方检查每一面，点一下贴纸来修改。然后按“求解”。",
  "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and tap a sticker to correct it. Then press Find my case.": "已扫描。请先检查带圆环的贴纸：它们比较难识别。把每一面和你的魔方对照，点一下色块即可更正。然后按“找到我的情况”。",
  "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and click a sticker to correct it. Then press Solve.": "扫描完成。请先检查带圆环的贴纸：它们比较难识别。对照你的魔方检查每一面，点击贴纸来修改。然后按“求解”。",
- "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and click a sticker to correct it. Then press Find my case.": "已扫描。请先检查带圆环的贴纸：它们比较难识别。把每一面和你的魔方对照，点击色块即可更正。然后按“找到我的情况”。"
+ "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and click a sticker to correct it. Then press Find my case.": "已扫描。请先检查带圆环的贴纸：它们比较难识别。把每一面和你的魔方对照，点击色块即可更正。然后按“找到我的情况”。",
+ "Hold any side of the puzzle to the camera": "把魔方的任意一面对准摄像头",
+ "Side scanned. Turn the puzzle to another side": "这一面扫描好了。把魔方转到另一面",
+ "A bright reflection is on the puzzle. Tilt it a little.": "魔方上有强烈反光。请稍微倾斜一下。",
+ "The colours did not fit together. Scan every side again, in even light": "这些颜色对不上。请在均匀的光线下把每一面重新扫描一遍",
+ "{1} of {2} sides scanned": "已扫描 {1}/{2} 面",
+ "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your puzzle and tap a sticker to correct it. Then press Solve.": "扫描完成。请先检查带圆环的贴纸：它们比较难识别。请把每一面和你的魔方对照一下,点一下贴纸就可以修改。然后按“求解”。",
+ "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your puzzle and click a sticker to correct it. Then press Solve.": "扫描完成。请先检查带圆环的贴纸：它们比较难识别。请把每一面和你的魔方对照一下，点击贴纸就可以修改。然后按“求解”。"
 };

@@ -160,7 +160,7 @@
     return { data: out, width: w, height: h, truth: { face, colours: GM.GRID[face].map((i) => scheme[st[i]]), cells: tcells } };
   }
 
-  const api = { render, LEVELS, BASE, rng };
+  const api = { render, LEVELS, BASE, rng, _h: { fillPoly, fillCircle, gauss, rotMat, apply } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Synth = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -224,18 +224,20 @@
   }
 
   // Watches frames and captures a side once it is held still, like Scanner.Session, for any n.
+  // n: the cube size; other puzzles pass n = 0 and opts.K (stickers on a side), opts.rots (the side turned, as sticker orders),
+  // opts.total (number of sides) and opts.centre (the sticker in the middle, or -1)
   function Session(n, opts = {}) {
-    const nn = n * n, centre = n % 2 ? (nn - 1) / 2 : -1;
+    const nn = opts.K || n * n, centre = opts.centre !== undefined ? opts.centre : n % 2 ? (nn - 1) / 2 : -1, total = opts.total || 6;
     const o = Object.assign({ steady: 6, minTiles: Math.ceil(nn * 0.55), move: 0.06, colour: 0.0025, same: 0.02, capTiles: Math.ceil(nn * 0.78) }, opts); // 4x4, 5x5: every tile found, or a side read one row off could be taken
     const sides = []; let hist = [], waitChange = false, lostFrames = 0, dupHold = 0;
-    const ID = Array.from({ length: nn }, (_, i) => i);
+    const ID = Array.from({ length: nn }, (_, i) => i), ROT = opts.rots || [0, 1, 2, 3].map((k) => rotN(ID, n, k));
     const pattern = (rgb) => rgb.map(feat);
     const chroma2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
     const samePattern = (a, b) => { // the same side again? the shift every tile shares (a lamp's tint) is taken out first
       let best = 1e9;
       if (centre >= 0 && chroma2(a[centre], b[centre]) > 0.05) return 1;
-      for (let k = 0; k < 4; k++) {
-        const idx = rotN(ID, n, k), d = b.map((x, j) => [0, 1, 2].map((c) => a[idx[j]][c] - x[c]));
+      for (const idx of ROT) {
+        const d = b.map((x, j) => [0, 1, 2].map((c) => a[idx[j]][c] - x[c]));
         const mn = [0, 1, 2].map((c) => d.reduce((t, v) => t + v[c], 0) / nn);
         best = Math.min(best, d.reduce((t, v) => t + chroma2(v, mn), 0) / nn);
       }
@@ -243,13 +245,13 @@
     };
     const align = (det, prev) => {
       let bk = 0, bd = 1e18;
-      for (let k = 0; k < 4; k++) { const idx = rotN(ID, n, k); let d = 0; for (let j = 0; j < nn; j++) d += Math.hypot(det.cells[idx[j]][0] - prev.cells[j][0], det.cells[idx[j]][1] - prev.cells[j][1]); if (d < bd) { bd = d; bk = k; } }
+      for (let k = 0; k < ROT.length; k++) { const idx = ROT[k]; let d = 0; for (let j = 0; j < nn; j++) d += Math.hypot(det.cells[idx[j]][0] - prev.cells[j][0], det.cells[idx[j]][1] - prev.cells[j][1]); if (d < bd) { bd = d; bk = k; } }
       if (!bk) return det;
-      const idx = rotN(ID, n, bk);
+      const idx = ROT[bk];
       return Object.assign({}, det, { cells: idx.map((i) => det.cells[i]), colours: idx.map((i) => det.colours[i]), info: idx.map((i) => det.info[i]) });
     };
     function onFrame(det) {
-      if (sides.length >= 6) return { state: 'finished', sides: 6 };
+      if (sides.length >= total) return { state: 'finished', sides: total };
       if (!det || det.found < o.minTiles) {
         lostFrames++; dupHold = 0; // the cube was turned away: a repeat must be held again from the start
         if (lostFrames > 2) { hist = []; if (waitChange && lostFrames > 4) waitChange = false; }
@@ -276,7 +278,7 @@
       if (det.found < o.capTiles) { hist = []; return { state: 'steady', progress: 0, sides: sides.length }; }
       if (hist.length < o.steady) return { state: 'steady', progress: hist.length / o.steady, sides: sides.length };
       const rgb = det.colours.map((_, j) => [0, 1, 2].map((c) => hist.reduce((a, h) => a + h.det.colours[j][c], 0) / hist.length));
-      sides.push({ rgb, pat: pattern(rgb) });
+      sides.push({ rgb, pat: pattern(rgb), miss: det.info.map((x) => !!x.miss) });
       hist = []; waitChange = true; dupHold = 0;
       return { state: 'captured', sides: sides.length, captured: true };
     }

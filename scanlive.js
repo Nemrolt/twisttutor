@@ -1,6 +1,7 @@
 // The camera scan window of the cubes, without a grid: hold any side to the camera, it is captured once it is held still,
 // sides in any order and any turn. When the cube is decided (often after five sides) the result goes to the colour entry,
-// where uncertain stickers carry a ring. Uses scan.js (CubeModel, Detect, Scanner: the 3x3) and scancube.js (2x2, 4x4, 5x5).
+// where uncertain stickers carry a ring. Uses scan.js (CubeModel, Detect, Scanner: the 3x3), scancube.js (2x2, 4x4, 5x5)
+// and scanpuz.js (Pyraminx, Skewb, Megaminx: every side is needed).
 // Pictures never leave the device.
 (function (root) {
   'use strict';
@@ -8,13 +9,23 @@
   const SIZE = 480; // the camera picture is read as a square of this size, the same square the learner sees
 
   // The scan without a screen: one picture in, what to tell the learner out. Tests drive it with generated pictures.
-  function Flow(schemeName, size = 3) {
-    const scheme = M.SCHEMES[schemeName] || M.SCHEMES.yellow, SN = root.ScanCube, big = size !== 3, nn = size * size;
-    const newSession = () => (big ? SN.Session(size) : Sc.Session());
-    let session = newSession(), pending = null, result = null;
+  // puz: 'Pyraminx', 'Skewb' or 'Megaminx' for those puzzles (size is then ignored)
+  function Flow(schemeName, size = 3, puz = null) {
+    const scheme = M.SCHEMES[schemeName] || M.SCHEMES.yellow, SN = root.ScanCube, SP = root.ScanPuz, big = !puz && size !== 3;
+    const PM = puz ? SP.model(puz) : null, nn = puz ? PM.K : size * size, total = puz ? PM.total : 6, cap = puz ? (PM.K <= 5 ? PM.K : Math.ceil(PM.K * 0.8)) : Math.ceil(nn * 0.78);
+    const thing = puz ? 'puzzle' : 'cube';
+    const newSession = () => (puz ? SP.Session(puz) : big ? SN.Session(size) : Sc.Session());
+    let session = newSession(), pending = null, result = null, misfit = false;
     const finish = (r, how) => { result = { st: r.st.slice(), check: r.check.slice(), how, valid: big ? true : M.validate(r.st), stickers: big ? SN.model(size).stickers : null }; return result; };
     function afterCapture() {
       const n = session.sides.length;
+      if (puz) { // every side is needed: the hidden stickers of these puzzles cannot be worked out
+        if (n < total) return null;
+        const r = SP.resolve(puz, session.sides);
+        if (r) return finish({ st: r.st, check: r.check }, 'all');
+        session = newSession(); pending = null; misfit = true; // the colours fit no real puzzle: scan again
+        return null;
+      }
       if (big) { // 2x2: often decided after five sides; 4x4 and 5x5 need all six (their middle pieces cannot be worked out)
         if (n < 6 && !(size === 2 && n === 5)) return null;
         const r = SN.resolve(size, session.sides, scheme);
@@ -36,17 +47,19 @@
     }
     function feed(img) {
       if (result) return { status: '', done: result };
-      const det = big ? D.detect(img, { n: size }) : D.detect(img);
+      const det = puz ? SP.detect(img, puz) : big ? D.detect(img, { n: size }) : D.detect(img);
       let sum = 0; for (let i = 0; i < img.data.length; i += 64) sum += img.data[i] + img.data[i + 1] + img.data[i + 2];
       const dark = sum / (img.data.length / 64) / 3 < 45;
-      const out = session.onFrame(det), n = session.sides.length, last = pending ? 'Nearly done. Show the last side' : 'Show a side you have not scanned yet';
+      const out = session.onFrame(det), n = session.sides.length, last = pending || (puz && n === total - 1) ? 'Nearly done. Show the last side' : 'Show a side you have not scanned yet';
       let status = '', hint = '';
-      if (out.state === 'searching') status = n ? last : 'Hold any side of the cube to the camera';
+      if (n) misfit = false;
+      if (misfit) status = 'The colours did not fit together. Scan every side again, in even light';
+      else if (out.state === 'searching') status = n ? last : 'Hold any side of the ' + thing + ' to the camera';
       else if (out.state === 'steady') status = out.progress ? 'Hold still' : 'Hold the side a little closer and straighter';
       else if (out.state === 'duplicate') status = 'You scanned this side already. Show another side';
-      else status = pending ? last : 'Side scanned. Turn the cube to another side';
+      else status = pending || (puz && n === total - 1) ? last : 'Side scanned. Turn the ' + thing + ' to another side';
       if (dark) hint = 'It is quite dark. More light helps.';
-      else if (det && det.found < Math.ceil(nn * 0.78) && det.info.some((s) => s.glare > 0.3)) hint = 'A bright reflection is on the cube. Tilt it a little.';
+      else if (det && det.found < cap && det.info.some((s) => s.glare > 0.3)) hint = 'A bright reflection is on the ' + thing + '. Tilt it a little.';
       else if (!det && !n) hint = 'Show the whole side, filling about a third of the picture.';
       let done = null;
       if (out.captured) done = afterCapture();
@@ -59,13 +72,13 @@
       return st ? finish(Object.assign({}, pending, { st }), 'answer') : null;
     }
     function undo() { session.undo(); pending = null; result = null; }
-    return { feed, answer, undo, get sides() { return session.sides; }, get pending() { return pending; }, get result() { return result; } };
+    return { feed, answer, undo, total, cap, model: PM, get sides() { return session.sides; }, get pending() { return pending; }, get result() { return result; } };
   }
 
   // The window. ctx: { box, scheme, name(letter) -> colour word, hex(letter) -> colour, alive() -> window still open,
   //   setStream(stream), done(st, check), byHand(), grid() }
   function open(ctx) {
-    const size = ctx.n || 3, nn = size * size, flow = Flow(ctx.scheme, size), mk = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+    const size = ctx.n || 3, flow = Flow(ctx.scheme, size, ctx.puz), PM = flow.model, nn = PM ? PM.K : size * size, total = flow.total, mk = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; };
     const stat = mk('p', 'scanstat', '', ctx.box), frame = mk('div', 'scanbox', '', ctx.box);
     const video = mk('video', '', '', frame), over = mk('canvas', '', '', frame), hint = mk('small', 'scanhint', '', ctx.box);
     const row = mk('div', 'scanrow', '', ctx.box), done = mk('div', 'scandone', '', row), count = mk('span', 'scancount', '', row);
@@ -75,7 +88,11 @@
     over.width = over.height = SIZE;
     const grab = document.createElement('canvas'); grab.width = grab.height = SIZE;
     const gctx = grab.getContext('2d', { willReadFrequently: true }), octx = over.getContext('2d');
-    for (let i = 0; i < 6; i++) { // little pictures of the captured sides, always 27 px wide
+    if (PM) for (let i = 0; i < total; i++) { // little pictures of the captured sides in the shape of a side
+      const s = mk('span', 'scanwait scanpz', '', done), c = mk('canvas', '', '', s), px = total > 6 ? 22 : 27;
+      c.width = c.height = px * 2; c.style.width = c.style.height = px + 'px';
+    }
+    else for (let i = 0; i < 6; i++) { // little pictures of the captured sides, always 27 px wide
       const s = mk('span', 'scanwait', '', done), px = Math.floor(27 / size) - 1;
       s.style.gridTemplateColumns = 'repeat(' + size + ', ' + px + 'px)';
       for (let j = 0; j < nn; j++) { const b = mk('b', '', '', s); b.style.width = b.style.height = px + 'px'; }
@@ -87,14 +104,25 @@
     btn('Scan with the grid instead', '<path d="M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>', () => { stop(); ctx.grid(); });
     let running = true, flash = 0, lastStat = '', lastHint = '';
     function setStat(s, h) { if (s !== lastStat) { stat.textContent = s; lastStat = s; } if (h !== lastHint) { hint.textContent = h; lastHint = h; } }
+    function thumb(c, side) { // a side of the puzzle, drawn from its layout with the colours seen
+      const g = c.getContext('2d'), W = c.width, T0 = PM.T, an = PM.m === 4 ? -Math.PI / 4 : -Math.PI / 2, ca = Math.cos(an), sa = Math.sin(an); // upright: a corner on top, or a square's edge at the bottom
+      const tu = (p) => [p[0] * ca - p[1] * sa, p[0] * sa + p[1] * ca], T = { outline: T0.outline.map(tu), polys: T0.polys.map((q) => q.map(tu)) }, xs = T.outline.map((p) => p[0]), ys = T.outline.map((p) => p[1]);
+      const k = W * 0.92 / Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)), ox = W / 2 - k * (Math.max(...xs) + Math.min(...xs)) / 2, oy = W / 2 - k * (Math.max(...ys) + Math.min(...ys)) / 2;
+      const path = (q, sh) => { const m = q.reduce((a, p) => [a[0] + p[0] / q.length, a[1] + p[1] / q.length], [0, 0]); g.beginPath(); q.forEach((p, i) => { const x = ox + k * (m[0] + (p[0] - m[0]) * sh), y = oy + k * (m[1] + (p[1] - m[1]) * sh); if (i) g.lineTo(x, y); else g.moveTo(x, y); }); g.closePath(); };
+      g.clearRect(0, 0, W, W);
+      if (!side) { path(T.outline, 1); g.lineWidth = 2; g.strokeStyle = getComputedStyle(c).getPropertyValue('--edge') || '#888'; g.stroke(); return; }
+      path(T.outline, 1); g.fillStyle = '#14161a'; g.fill();
+      T.polys.forEach((q, j) => { path(q, 0.8); g.fillStyle = 'rgb(' + side.rgb[j].map(Math.round).join(',') + ')'; g.fill(); });
+    }
     function paint() {
       const sides = flow.sides;
       [...done.children].forEach((s, i) => {
         const side = sides[i];
+        if (PM) { s.className = 'scanpz'; thumb(s.firstChild, side); return; }
         s.className = side ? '' : 'scanwait';
         [...s.children].forEach((b, j) => { b.style.background = side ? 'rgb(' + side.rgb[j].map(Math.round).join(',') + ')' : ''; });
       });
-      count.textContent = sides.length + ' of 6 sides scanned';
+      count.textContent = sides.length + ' of ' + total + ' sides scanned';
       undo.disabled = !sides.length;
       paintAsk();
     }
@@ -124,7 +152,7 @@
       octx.clearRect(0, 0, SIZE, SIZE);
       const det = f && f.det, now = Date.now();
       if (!det) return;
-      const good = det.found >= Math.ceil(nn * 0.78), cap = now < flash;
+      const good = det.found >= flow.cap, cap = now < flash;
       octx.lineJoin = 'round';
       octx.lineWidth = 4; octx.strokeStyle = cap ? '#4CC38A' : good ? '#ffffff' : 'rgba(255,255,255,.45)';
       octx.beginPath(); det.quad.forEach(([x, y], i) => (i ? octx.lineTo(x, y) : octx.moveTo(x, y))); octx.closePath(); octx.stroke();
@@ -158,7 +186,7 @@
       setTimeout(() => (video.requestVideoFrameCallback ? video.requestVideoFrameCallback(tick) : requestAnimationFrame(tick)), 60); // about 10 pictures a second
     }
     paint();
-    setStat('Hold any side of the cube to the camera', '');
+    setStat('Hold any side of the ' + (PM ? 'puzzle' : 'cube') + ' to the camera', '');
     const noCamera = () => { // only the two ways out are left
       setStat('The camera cannot be used here (no permission, or no camera).', 'Enter the colours by hand, or use photos with the grid scan.');
       frame.style.display = row.style.display = undo.style.display = 'none';

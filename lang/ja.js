@@ -5180,5 +5180,12 @@ window.TT_LANG = {
  "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and tap a sticker to correct it. Then press Solve.": "スキャンしました。まずリングのついたシールを確認してください。読み取りにくかったシールです。各面を自分のキューブとくらべて、まちがっているシールはタップして直します。そのあと「解く」を押します。",
  "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and tap a sticker to correct it. Then press Find my case.": "スキャンしました。まずリングのついたシールを確認してください。読み取りにくかったシールです。各面を自分のキューブと比べ、違うステッカーはタップして直してください。そのあと「自分のケースを探す」を押します。",
  "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and click a sticker to correct it. Then press Solve.": "スキャンしました。まずリングのついたシールを確認してください。読み取りにくかったシールです。各面を自分のキューブとくらべて、まちがっているシールはクリックして直します。そのあと「解く」を押します。",
- "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and click a sticker to correct it. Then press Find my case.": "スキャンしました。まずリングのついたシールを確認してください。読み取りにくかったシールです。各面を自分のキューブと比べ、違うステッカーはクリックして直してください。そのあと「自分のケースを探す」を押します。"
+ "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and click a sticker to correct it. Then press Find my case.": "スキャンしました。まずリングのついたシールを確認してください。読み取りにくかったシールです。各面を自分のキューブと比べ、違うステッカーはクリックして直してください。そのあと「自分のケースを探す」を押します。",
+ "Hold any side of the puzzle to the camera": "パズルのどの面でもカメラに向けてください",
+ "Side scanned. Turn the puzzle to another side": "面をスキャンしました。パズルを別の面に回してください",
+ "A bright reflection is on the puzzle. Tilt it a little.": "パズルに強い反射があります。少し傾けてください。",
+ "The colours did not fit together. Scan every side again, in even light": "色がうまく合いませんでした。むらのない明るさで、すべての面をもう一度スキャンしてください",
+ "{1} of {2} sides scanned": "{2}面中{1}面スキャン済み",
+ "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your puzzle and tap a sticker to correct it. Then press Solve.": "スキャンできました。まずリングのついたシールを確認してください。読み取りにくかったシールです。それぞれの面を自分のパズルと見比べ、ステッカーをタップして直しましょう。そのあと「解く」を押してください。",
+ "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your puzzle and click a sticker to correct it. Then press Solve.": "スキャンできました。まずリングのついたシールを確認してください。読み取りにくかったシールです。それぞれの面を自分のパズルと見比べ、シールをクリックして直しましょう。そのあと「解く」を押してください。"
 };

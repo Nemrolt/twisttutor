@@ -349,7 +349,7 @@
       const picking = P.on && P.solution === null, painting = X.on && !X.result;
       hits = picking || painting || F.on ? [] : null;
       if (S.model && !picking && !painting) Z.render(ctx, cw, ch, S.model, { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, anim, zoom: 0.92, letters: cb && PZ_LETTERS, hits: F.on ? hits : null });
-      else if (painting && X.puz) Z.render(ctx, cw, ch, paintedModel(X.puz, X.pst), { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, zoom: 0.92, hits, letters: cb && PZ_LETTERS });
+      else if (painting && X.puz) Z.render(ctx, cw, ch, paintedModel(X.puz, X.pst), { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, zoom: 0.92, hits, letters: cb && PZ_LETTERS, ring: ringAtP });
       else if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, ring: ringAt, letters: cb, zoom: X.size === 5 ? 1.15 : 1 }); // 150 stickers: a bigger picture, so each one is easier to tap
       else
       C.draw3D(ctx, cw, ch, picking ? C.crossPickState(P.placements) : S.cubies,
@@ -1578,9 +1578,16 @@
     const box = videoModal('Scan with the camera');
     box.classList.add('scanlive');
     scanLiveNow = window.ScanLive.open({
-      box, n: X.size, scheme: S.scheme, name: colorName, hex: (f) => C.SCHEMES[S.scheme][f],
+      box, n: X.size, puz: X.puz && LIVE_PUZ.includes(X.puz) ? X.puz : null, scheme: S.scheme, name: colorName, hex: (f) => C.SCHEMES[S.scheme][f],
       alive: () => box.isConnected, setStream: (s) => { scanStream = s; },
       done: (st, check, how, stickers) => {
+        if (X.puz) { // Pyraminx, Skewb, Megaminx: the scan gives the solver's colours in the colour entry's own order
+          X.pst = st.slice(); markManual();
+          X.check = check.length ? { locs: new Set(check), st: X.pst.slice() } : null;
+          X.msg = tapWord(check.length ? RING_MSG.replace(/cube/g, 'puzzle') : 'Scanned. Check every side against your puzzle and tap a sticker to correct it. Then press Solve.');
+          scanLiveNow = null; closeVideo(); showFull();
+          return;
+        }
         if (stickers) { // 2x2, 4x4, 5x5: the scan's sticker order -> the colour entry's
           const at = stickers.map((q) => xLoc(q.p, q.d));
           X.st = blankCube(); st.forEach((v, i) => { X.st[at[i]] = v; }); check = check.map((i) => at[i]);
@@ -1591,11 +1598,12 @@
         scanLiveNow = null; closeVideo(); showFull();
       },
       byHand: () => { scanLiveNow = null; closeVideo(); showFull(); },
-      grid: () => { scanLiveNow = null; if (X.size === 3) scanCube(); else scanPuzzle(); },
+      grid: () => { scanLiveNow = null; if (!X.puz && X.size === 3) scanCube(); else scanPuzzle(); },
     });
   }
   // a ring on the stickers the scan was unsure about, until they are tapped or changed
   const ringAt = (pos, d) => { if (!X.check || X.puz) return false; const i = xLoc(pos, d); return X.check.locs.has(i) && X.st[i] === X.check.st[i]; };
+  const ringAtP = (i) => !!(X.check && X.puz && X.check.locs.has(i) && X.pst[i] === X.check.st[i]);
 
   // ---------- camera scan for every other puzzle: one picture per side, the outline on the camera picture has the shape of that side ----------
   const v3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
@@ -1760,7 +1768,8 @@
     }).catch(() => { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; });
   }
   const LIVE_SIZES = [2, 4, 5]; // the cubes besides the 3x3 that already use the scan without a grid
-  const scanStart = () => (X.puz ? scanPuzzle() : X.size === 3 ? (window.ScanLive ? scanLive() : scanCube()) : window.ScanLive && window.ScanCube && LIVE_SIZES.includes(X.size) ? scanLive() : scanPuzzle());
+  const LIVE_PUZ = ['Pyraminx']; // the other puzzles keep the outline scan until theirs is reliable
+  const scanStart = () => (X.puz ? (window.ScanLive && window.ScanPuz && LIVE_PUZ.includes(X.puz) ? scanLive() : scanPuzzle()) : X.size === 3 ? (window.ScanLive ? scanLive() : scanCube()) : window.ScanLive && window.ScanCube && LIVE_SIZES.includes(X.size) ? scanLive() : scanPuzzle());
 
   // ---------- guides: what to learn next, play any algorithm, competitions, print sheet ----------
   const TOKEN = /^(?:[RLUDFBMESrludfbxyz]|[RLUDFB]w)(?:2|'|2')?$/;
@@ -2603,6 +2612,7 @@
       const offP = X.pman[hit.i] && X.pst[hit.i] === X.pcolor, was = [X.pst[hit.i], X.pman[hit.i]];
       X.pst[hit.i] = offP ? null : X.pcolor; X.pman[hit.i] = !offP;
       X.bad = '';
+      if (X.check) X.check.locs.delete(hit.i);
       if (!offP && !z.possible(X.pst.map((v, i) => (X.pman[i] ? v : null)))) { // no real piece looks like this: the tap is not taken
         X.pst[hit.i] = was[0]; X.pman[hit.i] = was[1];
         X.bad = 'These colours do not fit together on any piece. Pick another colour.';

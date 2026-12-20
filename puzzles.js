@@ -283,6 +283,14 @@
       for (const s of list) paint(s.q, '#14161a', 1.02);
       for (const s of list) paint(s.q, s.c, 0.86);
     }
+    if (o.ring) for (const s of list) { // a ring on the stickers to check (the camera scan was unsure about them)
+      if (!o.ring(s.i)) continue;
+      const c = mid(s.q), q = s.q.map((p) => flat(add(c, mul(sub(p, c), 0.8))));
+      for (const [lw, col] of [[Math.max(3, size * 0.012), '#ffffff'], [Math.max(1, size * 0.004), '#14161a']]) {
+        ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath();
+        ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.stroke();
+      }
+    }
     if (o.letters) { // a letter on every sticker, for people who cannot tell the colours apart
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       for (const s of list) {

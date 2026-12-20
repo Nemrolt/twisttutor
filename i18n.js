@@ -49,6 +49,7 @@
     [/^Picture 1 of (\d+): hold any side towards the camera and fit it into the white outline\.$/, 'Picture 1 of {1}: hold any side towards the camera and fit it into the white outline.'],
     [/^Picture (\d+) of (\d+): turn the puzzle so that it looks like the small picture\. The sides you already scanned show their colours\. Fit the side facing you into the white outline\.$/, 'Picture {1} of {2}: turn the puzzle so that it looks like the small picture. The sides you already scanned show their colours. Fit the side facing you into the white outline.'],
     [/^(\d) of 6 sides scanned$/, '{1} of 6 sides scanned'],
+    [/^(\d+) of (\d+) sides scanned$/, '{1} of {2} sides scanned'],
     [/^Turn the cube so that the (.+) centre faces you and the (.+) centre is on top\. What colour is the sticker with the ring\?$/, 'Turn the cube so that the {t1} centre faces you and the {t2} centre is on top. What colour is the sticker with the ring?'],
     [/^(.+) · ([UD][FBLR] \+ [UD][FBLR])$/, '{t1} · {2}'],
     [/^Flipped edges at: ([A-Z, ]+)\.$/, 'Flipped edges at: {1}.'],

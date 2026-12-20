@@ -5180,5 +5180,12 @@ window.TT_LANG = {
  "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and tap a sticker to correct it. Then press Solve.": "Đã quét xong. Hãy kiểm tra trước các ô có vòng tròn: chúng khó đọc. Hãy so từng mặt với khối của bạn và chạm vào một ô để sửa. Sau đó bấm Giải.",
  "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and tap a sticker to correct it. Then press Find my case.": "Đã quét. Hãy kiểm tra trước các ô có vòng tròn: chúng khó đọc. So từng mặt với khối của bạn và chạm vào một ô màu để sửa. Sau đó bấm “Tìm trường hợp của tôi”.",
  "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and click a sticker to correct it. Then press Solve.": "Đã quét xong. Hãy kiểm tra trước các ô có vòng tròn: chúng khó đọc. Hãy so từng mặt với khối của bạn và nhấp vào một ô để sửa. Sau đó bấm Giải.",
- "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and click a sticker to correct it. Then press Find my case.": "Đã quét. Hãy kiểm tra trước các ô có vòng tròn: chúng khó đọc. So từng mặt với khối của bạn và nhấp vào một ô màu để sửa. Sau đó bấm “Tìm trường hợp của tôi”."
+ "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and click a sticker to correct it. Then press Find my case.": "Đã quét. Hãy kiểm tra trước các ô có vòng tròn: chúng khó đọc. So từng mặt với khối của bạn và nhấp vào một ô màu để sửa. Sau đó bấm “Tìm trường hợp của tôi”.",
+ "Hold any side of the puzzle to the camera": "Đưa một mặt bất kỳ của khối về phía camera",
+ "Side scanned. Turn the puzzle to another side": "Đã quét mặt. Xoay khối sang mặt khác",
+ "A bright reflection is on the puzzle. Tilt it a little.": "Có vệt sáng chói trên khối. Hãy nghiêng nó một chút.",
+ "The colours did not fit together. Scan every side again, in even light": "Các màu không khớp với nhau. Hãy quét lại tất cả các mặt, với ánh sáng đều",
+ "{1} of {2} sides scanned": "Đã quét {1} trên {2} mặt",
+ "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your puzzle and tap a sticker to correct it. Then press Solve.": "Đã quét xong. Hãy kiểm tra trước các ô có vòng tròn: chúng khó đọc. Hãy so từng mặt với khối của bạn và chạm vào một ô để sửa. Sau đó nhấn Giải.",
+ "Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your puzzle and click a sticker to correct it. Then press Solve.": "Đã quét xong. Hãy kiểm tra trước các ô có vòng tròn: chúng khó đọc. Hãy so từng mặt với khối của bạn và nhấp vào một ô để sửa. Sau đó nhấn Giải."
 };
