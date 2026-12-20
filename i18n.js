@@ -58,6 +58,7 @@
     [/^(\d+) products$/, '{1} products'],
     [/^(\d+) algorithms$/, '{1} algorithms'],
     [/^(\d+) steps$/, '{1} steps'],
+    [/^(.+) \((Even|Odd)\)$/, '{t1} ({t2})'], // Square-1 cube shape with parity: a case name and which parity
     [/^Each bar is (.+) s wide$/, 'Each bar is {1} s wide'],
     [/^★ New best!\s+(.*)$/, '★ New best!   {1}'],
     [/^The answer plays after (.+) s$/, 'The answer plays after {1} s'],

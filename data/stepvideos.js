@@ -12,6 +12,7 @@
     pxS: { id: 'LkdxkQuKzjY', t: 'How to Solve the Skewb with 1 Algorithm (EASY Beginner Tutorial)', by: 'ParadoxCubing' },
     jpM: { id: 'oVRooYDvRqg', t: 'How to Solve a Megaminx! [Beginner Tutorial]', by: 'J Perm' },
     jpC: { id: '5OerYjT0pGg', t: "How To Solve The Rubik's Clock | Easy Beginner Tutorial", by: 'J Perm' },
+    blQ: { id: 'Ds2lC5bVui4', t: 'How to Solve a Square-1', by: 'Brandon Lin' },
     jpX: { id: 'IWXpkfwimo0', t: "Rubik's Cube: 7 Tips For An Efficient Cross Every Solve (CFOP)", by: 'J Perm' },
     jpF: { id: 'Ar_Zit1VLG0', t: 'Learn F2L in 6 minutes (Full Intuitive F2L Tutorial)', by: 'J Perm' },
   };
@@ -23,6 +24,7 @@
     Pyraminx: { v: V.pxP, steps: { 2: [V.pxP, 13], 3: [V.pxP, 80], 4: [V.pxP, 291] } },
     Skewb: { v: V.pxS, steps: { 2: [V.pxS, 30], 3: [V.pxS, 293], 4: [V.pxS, 354], 5: [V.pxS, 384] } },
     Megaminx: { v: V.jpM, steps: { 2: [V.jpM, 0], 3: [V.jpM, 70], 4: [V.jpM, 178], 5: [V.jpM, 229] } },
+    'Square-1': { v: V.blQ, steps: { 1: [V.blQ, 27], 2: [V.blQ, 175], 3: [V.blQ, 175], 5: [V.blQ, 336], 6: [V.blQ, 409], 7: [V.blQ, 490], 8: [V.blQ, 559], 9: [V.blQ, 646] } },
     Clock: { v: V.jpC, steps: { 1: [V.jpC, 0], 3: [V.jpC, 33], 4: [V.jpC, 95], 5: [V.jpC, 146] } },
     CFOP2: { steps: { 1: [V.jpX, 0], 3: [V.jpF, 0] } },
   };

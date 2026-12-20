@@ -129,17 +129,94 @@
     return { st, faces, r: 1.9, read, flip, names: ALL, normals: N };
   }
 
+  // ----- Square-1: a top and a bottom layer of corners (60 degrees) and edges (30 degrees) around the middle, and a middle layer in two halves.
+  // Notation: (x,y) turns the top layer x twelfths of a circle clockwise (seen from above) and the bottom layer y twelfths;
+  // "/" turns the right half of the whole puzzle half a circle. The slice only works when no piece of the top or bottom crosses its cut.
+  // Each piece keeps its own shape, so the picture also shows the shapes that are not a cube.
+  const SQ1 = { bottomFromBelow: true, sliceFront: -1 }; // conventions, checked against published algorithms by the tests
+  function square1() {
+    const st = [], t = Math.tan(15 * DEG), re = 1 / Math.cos(15 * DEG), H = 1 / 3, gap = 0.004, INNER = '#14161a';
+    const at = (deg, r, y) => [r * Math.sin(deg * DEG), y, r * Math.cos(deg * DEG)]; // 0 degrees = front, 90 = right
+    const side = (a, b, y0, y1, c) => sticker([[a[0], y0, a[2]], [b[0], y0, b[2]], [b[0], y1, b[2]], [a[0], y1, a[2]]], c);
+    const cap = (ring, y, c, inner, down) => { const s = sticker(ring.map((p) => [p[0], y, p[2]]), c); if (inner) s.inner = true; if ((s.p.length && cross(sub(s.p[1], s.p[0]), sub(s.p[2], s.p[0]))[1] < 0) !== !!down) s.p.reverse(); return s; }; // down: faces downwards
+    const faceCol = (deg) => { const d = ((Math.round(deg) % 360) + 360) % 360; return d === 0 ? G : d === 90 ? R : d === 180 ? B : O; };
+    for (const [top, y0, y1, capCol] of [[true, H, 1, W], [false, -1, -H, Y]]) {
+      for (let k = 0; k < 4; k++) {
+        const e = 90 * k, c = e + 45; // an edge in the middle of each side, a corner at each corner
+        const Z0 = [0, 0, 0], p1 = at(e - 15, re, 0), p2 = at(e + 15, re, 0);
+        st.push(side(p1, p2, y0, y1, faceCol(e)));
+        st.push(cap([Z0, p1, p2], top ? y1 : y0, capCol, false, !top), cap([Z0, p1, p2], top ? y0 + gap : y1 - gap, INNER, true, top));
+        const q1 = at(c - 30, re, 0), qm = at(c, Math.SQRT2, 0), q2 = at(c + 30, re, 0);
+        st.push(side(q1, qm, y0, y1, faceCol(c - 45)), side(qm, q2, y0, y1, faceCol(c + 45)));
+        st.push(cap([Z0, q1, qm, q2], top ? y1 : y0, capCol, false, !top), cap([Z0, q1, qm, q2], top ? y0 + gap : y1 - gap, INNER, true, top));
+      }
+    }
+    // the middle layer: the square cut in two along the slice
+    const f = SQ1.sliceFront, A = [f * t, 0, 1], Bk = [-f * t, 0, -1];
+    for (const half of [[A, [1, 0, 1], [1, 0, -1], Bk], [Bk, [-1, 0, -1], [-1, 0, 1], A]]) {
+      for (let i = 0; i < 3; i++) { const a = half[i], b = half[i + 1], m = mid([a, b]); st.push(side(a, b, -H, H, Math.abs(m[2]) > 0.99 ? (m[2] > 0 ? G : B) : m[0] > 0 ? R : O)); }
+      st.push(cap(half, H - gap, INNER, true, false), cap(half, -H + gap, INNER, true, true));
+    }
+    const n = unit(cross([0, 1, 0], sub(A, Bk))); // the normal of the slice, pointing to the half that turns
+    const sliceN = dot(n, [1, 0, 0]) > 0 ? n : mul(n, -1);
+    const UP = [0, 1, 0], top = (d) => d > H, low = (d) => d > H;
+    const tw = (k) => ((k % 12) + 12) % 12;
+    const read = (tok) => {
+      if (tok === '/') return { text: '/', axis: sliceN, ang: Math.PI, sel: (d) => d > 0, q: 2, slice: true };
+      const m = /^\(?\s*(-?\d+)\s*,\s*(-?\d+)\s*\)?$/.exec(tok);
+      if (!m) return null;
+      const x = +m[1], y = +m[2], parts = [];
+      if (tw(x)) parts.push({ axis: UP, ang: -x * 30 * DEG, sel: top });
+      if (tw(y)) parts.push({ axis: [0, -1, 0], ang: (SQ1.bottomFromBelow ? -y : y) * 30 * DEG, sel: low });
+      const text = '(' + x + ',' + y + ')';
+      return { text, itext: '(' + -x + ',' + -y + ')', parts, axis: UP, ang: parts.length ? parts[0].ang : 0, sel: parts.length ? parts[0].sel : () => false, q: Math.max(Math.abs(x), Math.abs(y)) > 3 ? 2 : 1, x, y };
+    };
+    const tokens = (text) => { // "(1,0)/(-1,-1)/", "1,0/-1,-1/" and "(1, 0) / (-1, -1) /" all read the same
+      const s = String(text).replace(/[’`]/g, "'"), out = [], re = /\(\s*-?\d+\s*,\s*-?\d+\s*\)|-?\d+\s*,\s*-?\d+|\/|\S+/g;
+      let mm; while ((mm = re.exec(s))) out.push(mm[0].replace(/\s+/g, ''));
+      return out;
+    };
+    // can this move be made now? A slice is blocked when a piece of the top or bottom lies across the cut.
+    const can = (model, mv) => {
+      if (!mv.slice) return true;
+      for (const s of model.st) {
+        if (Math.abs(mid(s.p)[1]) < H) continue;
+        let lo = 0, hi = 0;
+        for (const p of s.p) { const d = dot(p, mv.axis); lo = Math.min(lo, d); hi = Math.max(hi, d); }
+        if (lo < -1e-6 && hi > 1e-6) return false;
+      }
+      return true;
+    };
+    const solvedSq1 = (model) => { // cube shape (every outside face points straight out) and one colour per side
+      const seen = new Map();
+      for (const s of model.st) {
+        if (s.inner) continue;
+        const nn = unit(cross(sub(s.p[1], s.p[0]), sub(s.p[2], s.p[0])));
+        if (Math.max(...nn.map(Math.abs)) < 0.999) return false;
+        const key = nn.map((x) => Math.round(x)).join();
+        if (seen.has(key) && seen.get(key) !== s.c) return false;
+        seen.set(key, s.c);
+      }
+      return true;
+    };
+    return { st, r: 1.75, read, tokens, can, solved: solvedSq1, layered: H, sliceN };
+  }
+
   // One model per puzzle: read an algorithm, apply moves, draw (also in the middle of a turn).
   function parse(name, text, loose) {
     const model = MODEL[name](), out = [];
-    for (const t of String(text).replace(/[()\[\],]/g, ' ').replace(/[’`]/g, "'").split(/\s+/).filter(Boolean)) {
+    const toks = model.tokens ? model.tokens(text) : String(text).replace(/[()\[\],]/g, ' ').replace(/[’`]/g, "'").split(/\s+/).filter(Boolean);
+    for (const t of toks) {
       const mv = model.read(t);
       if (mv) out.push(mv); else if (!loose) throw new Error('Unknown move: ' + t);
     }
     return out;
   }
-  const applyMove = (model, mv) => turn(model.st, mv.axis, mv.ang, mv.sel);
-  const invert = (mv) => Object.assign({}, mv, { ang: -mv.ang, text: mv.text.endsWith("'") ? mv.text.slice(0, -1) : mv.text + "'" });
+  // a move may turn several parts at once (Square-1: the top and the bottom layer in one (x,y) move)
+  const applyMove = (model, mv) => { if (mv.parts) { const at = model.st.map((s) => mid(s.p)); for (const pt of mv.parts) model.st.forEach((s, i) => { if (pt.sel(dot(at[i], pt.axis))) s.p = s.p.map((q) => rot(q, pt.axis, pt.ang)); }); } else turn(model.st, mv.axis, mv.ang, mv.sel); };
+  const invert = (mv) => (mv.parts ? Object.assign({}, mv, { ang: -mv.ang, text: mv.itext, itext: mv.text, x: -mv.x, y: -mv.y, parts: mv.parts.map((pt) => Object.assign({}, pt, { ang: -pt.ang })) })
+    : Object.assign({}, mv, { ang: -mv.ang, text: mv.text.endsWith("'") ? mv.text.slice(0, -1) : mv.text + "'" }));
+  const partOf = (mv, c) => (mv.parts ? mv.parts.find((pt) => pt.sel(dot(c, pt.axis))) : mv.sel(dot(c, mv.axis)) ? mv : null); // which part of a move carries this point
   const SWAP = { [W]: Y, [Y]: W, [R]: O, [O]: R }; // the same puzzle held upside down: white at the bottom
   function start(name, moves, end, alt) { // the position from which these moves lead to solved (held as `end` says)
     const model = MODEL[name]();
@@ -149,6 +226,7 @@
     return model;
   }
   function solved(model) {
+    if (model.solved) return model.solved(model);
     const seen = new Map();
     for (const s of model.st) {
       const n = unit(cross(sub(s.p[1], s.p[0]), sub(s.p[2], s.p[0]))).map((x) => Math.round(x * 50)).join();
@@ -172,16 +250,37 @@
       ctx.fillStyle = colour;
       ctx.fill();
     };
-    const a = o.anim, list = [];
-    for (let i = 0; i < model.st.length; i++) {
-      const s = model.st[i];
-      const moving = a && a.mv.sel(dot(mid(s.p), a.mv.axis));
-      const q = (moving ? s.p.map((p) => rot(p, a.mv.axis, a.mv.ang * a.f)) : s.p).map(view), c = mid(q);
-      if (dot(cross(sub(q[1], q[0]), sub(q[2], q[0])), sub([0, 0, dist], c)) > 0) list.push({ q, c: s.c, z: c[2], i }); // only what faces us
+    const a = o.anim, list = [], H = model.layered;
+    // Square-1: the puzzle is drawn block by block (the two halves during a slice), and in each block layer by layer from the far one,
+    // the sides of a layer before its top; sorting by distance alone fails for shapes that are not a cube.
+    let cam = null, slab = null;
+    if (H) {
+      const v = [0, 0, dist], x0 = v[0], y0 = v[1] * cp + v[2] * sp, z0 = -v[1] * sp + v[2] * cp; // the eye, turned back into the puzzle's frame
+      cam = [x0 * cy - z0 * sy, y0, x0 * sy + z0 * cy];
+      slab = (h) => (h > 1 ? [0, 1, 2] : h < -1 ? [2, 1, 0] : h > H ? [0, 2, 1] : h < -H ? [2, 0, 1] : [0, 2, 1]); // far to near: the layer order seen from height h
     }
-    list.sort((x, y) => x.z - y.z);
-    for (const s of list) paint(s.q, '#14161a', 1.02);
-    for (const s of list) paint(s.q, s.c, 0.86);
+    for (let i = 0; i < model.st.length; i++) {
+      const s = model.st[i], c0 = mid(s.p);
+      const pt = a && partOf(a.mv, c0);
+      const q = (pt ? s.p.map((p) => rot(p, pt.axis, pt.ang * a.f)) : s.p).map(view), c = mid(q);
+      if (dot(cross(sub(q[1], q[0]), sub(q[2], q[0])), sub([0, 0, dist], c)) > 0) { // only what faces us
+        const e = { q, c: s.c, z: c[2], i };
+        if (H) {
+          const half = a && a.mv.slice ? (pt ? 1 : 0) : 0, up = pt && a.mv.slice ? rot([0, 1, 0], pt.axis, pt.ang * a.f) : [0, 1, 0];
+          const lay = c0[1] > H ? 2 : c0[1] < -H ? 0 : 1, order = slab(dot(cam, up));
+          const flat = Math.abs(unit(cross(sub(s.p[1], s.p[0]), sub(s.p[2], s.p[0])))[1]) > 0.5;
+          const far = a && a.mv.slice ? (dot(cam, a.mv.axis) > 0 ? half : 1 - half) : 0; // the half away from the eye first
+          e.key = far * 100 + order.indexOf(lay) * 10 + (flat ? 1 : 0);
+        }
+        list.push(e);
+      }
+    }
+    list.sort((x, y) => (H ? x.key - y.key : 0) || x.z - y.z);
+    if (H) for (const s of list) { paint(s.q, '#14161a', 1.02); if (s.c !== '#14161a') paint(s.q, s.c, 0.86); } // layer by layer: each layer covers the one behind it
+    else {
+      for (const s of list) paint(s.q, '#14161a', 1.02);
+      for (const s of list) paint(s.q, s.c, 0.86);
+    }
     if (o.letters) { // a letter on every sticker, for people who cannot tell the colours apart
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       for (const s of list) {
@@ -392,17 +491,38 @@
     }
   }
 
-  const MODEL = { Skewb: skewb, 'Skewb-S': () => skewb(true), Pyraminx: pyraminx, Megaminx: megaminx, 'Megaminx-S': () => megaminx(true) };
+  // Square-1 scramble in the official notation: random turns of the top and bottom, each followed by a slice that the shape allows
+  function sq1Scramble(rnd, len) {
+    const m = square1(), out = [];
+    for (let n = 0; n < (len || 12); n++) {
+      const ok = [];
+      for (let x = -5; x <= 6; x++) for (let y = -5; y <= 6; y++) {
+        if (!x && !y && n) continue; // two slices in a row would undo each other
+        if (!x && !y) { ok.push([0, 0]); continue; }
+        const t = m.read('(' + x + ',' + y + ')'), test = { st: m.st.map((s) => ({ p: s.p.slice() })) };
+        applyMove(test, t);
+        if (m.can(test, m.read('/'))) ok.push([x, y]);
+      }
+      const [x, y] = ok[Math.floor(rnd() * ok.length)];
+      if (x || y) { const t = m.read('(' + x + ',' + y + ')'); applyMove(m, t); out.push(t.text); }
+      applyMove(m, m.read('/'));
+      out.push('/');
+    }
+    return out.join(' ');
+  }
+  const MODEL = { 'Square-1': square1, Skewb: skewb, 'Skewb-S': () => skewb(true), Pyraminx: pyraminx, Megaminx: megaminx, 'Megaminx-S': () => megaminx(true) };
   window.Puzzles = {
     has: (name) => !!MODEL[name] || name === 'Clock',
     parse, start, applyMove, invert, solved, solver,
+    can: (model, mv) => !model.can || model.can(model, mv), // false when a corner blocks the move (Square-1 slice)
+    canAll: (model, moves) => { const m = { st: model.st.map((s) => ({ c: s.c, p: s.p.slice(), inner: s.inner })), can: model.can }; for (const mv of moves) { if (m.can && !m.can(m, mv)) return false; applyMove(m, mv); } return true; },
     applyMoves: (model, moves) => moves.forEach((mv) => applyMove(model, mv)),
     render: (ctx, w, h, model, o) => draw3D(ctx, Math.min(w, h) * ((o && o.zoom) || 1), model, false, Object.assign({ w, h }, o)),
     draw(ctx, size, name, scramble, flip) {
       if (MODEL[name]) { const model = MODEL[name](); parse(name, scramble, true).forEach((mv) => applyMove(model, mv)); draw3D(ctx, size, model, flip); }
       else if (name === 'Clock') drawClock(ctx, size, scramble, flip);
     },
-    scramble: (name, rnd) => (name === 'Clock' ? clockScramble(rnd) : ''),
+    scramble: (name, rnd, len) => (name === 'Clock' ? clockScramble(rnd) : name === 'Square-1' ? sq1Scramble(rnd, len) : ''),
     // Free play: the sticker at index i was dragged by (dx, dy) on the screen. Of the moves in `moves` (already read), the one that
     // carries that sticker most nearly along the drag. Returns null when none goes that way. The view is the one render() draws.
     dragMove(model, i, dx, dy, w, h, o, moves) {
@@ -416,14 +536,15 @@
       if (!len) return null;
       let best = null;
       for (const mv of moves) {
-        if (!mv.sel(dot(c, mv.axis))) continue;
-        const to = flat(rot(c, mv.axis, mv.ang * 0.08)), ex = to[0] - at[0], ey = to[1] - at[1], el = Math.hypot(ex, ey);
+        const pt = partOf(mv, c);
+        if (!pt) continue;
+        const to = flat(rot(c, pt.axis, pt.ang * 0.08)), ex = to[0] - at[0], ey = to[1] - at[1], el = Math.hypot(ex, ey);
         if (el < 0.02 * size * 0.08) continue; // the sticker hardly moves on the screen with this turn (it sits on the turning axis)
-        const cos = (ex * dx + ey * dy) / (el * len), count = model.st.filter((x) => mv.sel(dot(mid(x.p), mv.axis))).length;
+        const cos = (ex * dx + ey * dy) / (el * len), count = model.st.filter((x) => partOf(mv, mid(x.p))).length;
         if (!best || cos > best.cos + 0.03 || (Math.abs(cos - best.cos) <= 0.03 && count < best.count)) best = { mv, cos, count }; // nearly the same: the smaller part (a tip rather than two layers)
       }
       return best && best.cos > 0.55 ? best.mv : null;
     },
-    _test: { MODEL, clockRun, mid, dot },
+    _test: { MODEL, clockRun, mid, dot, SQ1 },
   };
 })();

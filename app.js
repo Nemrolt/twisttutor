@@ -71,7 +71,7 @@
   let favs = new Set();
   try { favs = new Set(JSON.parse(localStorage.getItem('tt-favs')) || []); } catch (e) { /* ignore */ }
   const FAV = { id: 'FAV', n: '★ Favorites', g: [], all: [] };
-  const FAMS = ['3x3', '2x2', '4x4', '5x5', 'Pyraminx', 'Skewb', 'Megaminx']; // the puzzles, always in this order
+  const FAMS = ['3x3', '2x2', '4x4', '5x5', 'Pyraminx', 'Skewb', 'Megaminx', 'Square-1']; // the puzzles, always in this order
   const LEARN_FAMS = [...FAMS, 'Clock']; // the Learn page also has a Clock course; the Clock is no puzzle anywhere else (no model, no algorithm sets), so it stays out of FAMS
   function refreshFav() {
     // one flat list, in the order the user arranged them
@@ -89,7 +89,7 @@
   let hits = null; // clickable stickers of the last picking frame
   // Timer: stopwatch with the last 10 times and the all-time best per puzzle.
   const TIMER = { id: 'TIMER', n: 'Timer', g: [] };
-  const PUZZLES = ['3x3', '2x2', '4x4', '5x5', 'Pyraminx', 'Skewb', 'Megaminx', 'Clock', '3x3 last layer', '2x2–4x4 relay'];
+  const PUZZLES = ['3x3', '2x2', '4x4', '5x5', 'Pyraminx', 'Skewb', 'Megaminx', 'Square-1', 'Clock', '3x3 last layer', '2x2–4x4 relay'];
   const RELAY = '2x2–4x4 relay', LLONLY = '3x3 last layer'; // extra scramble types: their times are kept apart from the whole-puzzle times
   const T = { on: false, steps: +(localStorage.getItem('tt-steps') || 1) || 1, splits: [], state: 'idle', start: 0, tick: 0, holdTimer: 0, block: 0, puzzle: '3x3', data: {}, scramble: '',
     inspOn: false, inInsp: false, armInsp: false, inspStart: 0, pen: 0, shown: false, pb: false, flip: false };
@@ -203,6 +203,15 @@
     { id: 'Megaminx-4LLL', m: 'Megaminx', p: 2, lv: 1, first: ['Megaminx-algs'], next: ['Megaminx-OLL'], line: 'The last face in four steps.', text: 'The last face in four looks: turn the edges up, turn the corners up, put the edges in place, put the corners in place. A good step after the course.' },
     { id: 'Megaminx-OLL', m: 'Megaminx', p: 3, lv: 3, first: ['Megaminx-4LLL'], next: ['Megaminx-PLL'], line: 'The first two of the four steps in one go.', text: 'One algorithm turns all pieces of the last face the right way up, instead of edges first and corners after. A very large set, for experts.' },
     { id: 'Megaminx-PLL', m: 'Megaminx', p: 4, lv: 3, first: ['Megaminx-4LLL'], next: [], line: 'The last two of the four steps in one go.', text: 'One algorithm moves all pieces of the last face to their places, instead of edges first and corners after. A very large set, for experts.' },
+    { id: 'Square-1-algs', m: 'Square-1', p: 1, lv: 1, first: ['Square-1'], next: ['Square-1-CO'], line: 'The cases of the Square-1 course.', text: 'The moves of the Square-1 course in one place: back to a cube, the middle layer, corners and edges to their layers and in place, and parity. With them you can solve the Square-1.' },
+    { id: 'Square-1-CO', m: 'Square-1', p: 2, lv: 1, first: ['Square-1-algs'], next: ['Square-1-EO'], line: 'All corners to their layers in one go.', text: 'After the shape, the four top corners go to the top and the four bottom corners to the bottom. Seven cases, each with at most three slashes.' },
+    { id: 'Square-1-EO', m: 'Square-1', p: 3, lv: 1, first: ['Square-1-CO'], next: ['Square-1-CP'], line: 'All edges to their layers in one go.', text: 'Every edge goes to its layer with one algorithm, instead of swapping one pair at a time. Seven cases.' },
+    { id: 'Square-1-CP', m: 'Square-1', p: 4, lv: 1, first: ['Square-1-EO'], next: ['Square-1-EP'], line: 'The corners of both layers in place in one go.', text: 'Looks at the corners of the top and the bottom together and puts all of them in place with one short algorithm. Eight cases.' },
+    { id: 'Square-1-Parity', m: 'Square-1', p: 5, lv: 1, first: ['Square-1-algs'], next: ['Square-1-EP'], line: 'Shorter algorithms for parity.', text: 'When one layer needs one swap of edges more than the other, one of these five algorithms fixes it. After it, the edges can be solved with the normal edge cases.' },
+    { id: 'Square-1-EP', m: 'Square-1', p: 6, lv: 2, first: ['Square-1-CP', 'Square-1-Parity'], next: ['Square-1-CS'], line: 'The edges of both layers in place in one go.', text: 'All edges of the top and the bottom in place with one algorithm, when there is no parity. 49 cases, grouped by the top layer. The biggest step of the method.' },
+    { id: 'Square-1-CS', m: 'Square-1', p: 7, lv: 2, first: ['Square-1-algs'], next: ['Square-1-CSP'], line: 'Every shape back to a cube.', text: 'One algorithm for each of the 169 shapes that are not a cube yet. Each case is named after its top shape and its bottom shape. Learn the short ones first.' },
+    { id: 'Square-1-CSP', m: 'Square-1', p: 8, lv: 3, first: ['Square-1-CS'], next: [], line: 'Back to a cube without parity.', text: 'Every shape comes in two versions, one that would end with parity and one that would not. These algorithms bring the puzzle back to a cube and remove parity at the same time, so the end of the solve never needs the parity algorithm. For experts.' },
+    { id: 'Square-1-OBL', m: 'Square-1', p: 9, lv: 3, first: ['Square-1-algs'], next: [], line: 'Another way: sort the colours of both layers together.', text: 'OBL means "orient both layers": after the shape, the top and bottom colours go to their layers in one step, corners and edges together. It belongs to a different method from the course. 185 cases, for experts.' },
   ];
   const PATH_OF = {};
   for (const r of PATH) PATH_OF[r.id] = r;
@@ -237,6 +246,8 @@
     { id: 'Skewb', fam: 'Skewb', grp: 'main', p: 1, first: [], next: ['Skewb-L5C'], line: 'A cube that turns around its corners. First side, top corners, then centres.', text: 'At the end you can solve this puzzle on your own.' },
     { id: 'Megaminx', fam: 'Megaminx', grp: 'main', p: 1, first: ['Beginner'], next: ['Mega-S2L', 'Megaminx-4LLL'], line: '12 faces, but the same idea as the 3x3. Learn the 3x3 first.', text: 'At the end you can solve this puzzle on your own.' },
     { id: 'Mega-S2L', fam: 'Megaminx', grp: 'main', p: 2, first: ['Megaminx'], next: ['Megaminx-4LLL'], line: 'After the course: a tidy order for the middle part, with no new algorithms.', text: 'At the end you solve the middle part in the order fast solvers use.' },
+    { id: 'Square-1', fam: 'Square-1', grp: 'main', p: 1, first: [], next: ['Sq1-Vandenbergh', 'Square-1-algs'], line: 'A puzzle that changes its shape. First back to a cube, then the colours.', text: 'At the end you can solve this puzzle on your own.' },
+    { id: 'Sq1-Vandenbergh', fam: 'Square-1', grp: 'main', p: 2, first: ['Square-1'], next: ['Square-1-CO', 'Square-1-CS'], line: 'After the course: the same steps, each in one look.', text: 'At the end you know the order fast solvers use and which algorithm sets to learn for each step.' },
     { id: 'Clock', fam: 'Clock', grp: 'main', p: 1, first: [], next: [], line: '18 small clocks on two sides. Learn to turn every clock to 12.', text: 'At the end you can solve the Clock on your own, in about 14 turns, with no algorithms to learn.' },
   ];
   const CPATH_OF = {};
@@ -591,7 +602,7 @@
     } else if (p === 'Megaminx') {
       T.scramble = Array.from({ length: len || 7 }, () =>
         Array.from({ length: 10 }, (_, i) => (i % 2 ? 'D' : 'R') + pick(['++', '--'])).join(' ') + ' U' + pick(['', "'"])).join('\n');
-    } else T.scramble = window.Puzzles ? window.Puzzles.scramble(p, rnd) : '';
+    } else T.scramble = window.Puzzles ? window.Puzzles.scramble(p, rnd, len) : '';
     showScramble();
   }
   // Last layer only: the turns that lead to a random OLL case followed by a random PLL case (from the site's own sets), the first two layers solved
@@ -611,7 +622,7 @@
     }
     return merged.join(' ');
   }
-  const scrLens = (p) => ({ '2x2': [5, 7, 9, 11, 15], '3x3': [10, 15, 20, 25, 30], '4x4': [20, 30, 40, 50, 60], '5x5': [40, 50, 60, 70, 80], Pyraminx: [6, 9, 11, 15], Skewb: [7, 9, 11, 15], Megaminx: [3, 5, 7] }[p]);
+  const scrLens = (p) => ({ '2x2': [5, 7, 9, 11, 15], '3x3': [10, 15, 20, 25, 30], '4x4': [20, 30, 40, 50, 60], '5x5': [40, 50, 60, 70, 80], Pyraminx: [6, 9, 11, 15], Skewb: [7, 9, 11, 15], Megaminx: [3, 5, 7], 'Square-1': [8, 10, 12, 14] }[p]);
   function showScramble() {
     const text = $('scrtext'), cv = $('scrprev');
     text.textContent = T.scramble || 'Scramble this puzzle by hand.';
@@ -1305,7 +1316,7 @@
         sel.add(new Option(tr('Normal'), ''));
         for (const n of lens) sel.add(new Option(T.puzzle === 'Megaminx' ? n + ' × 11' : String(n), String(n), false, n === T.opt.len[T.puzzle]));
         sel.onchange = () => { if (sel.value) T.opt.len[T.puzzle] = +sel.value; else delete T.opt.len[T.puzzle]; sel.blur(); saveTimes(); newScramble(); };
-        l.append(T.puzzle === 'Megaminx' ? 'Scramble lines' : 'Scramble length (turns)', sel);
+        l.append(T.puzzle === 'Megaminx' ? 'Scramble lines' : T.puzzle === 'Square-1' ? 'Scramble length (slashes)' : 'Scramble length (turns)', sel);
         inner.appendChild(l);
       }
       const l = document.createElement('label'), inp = document.createElement('input');
@@ -1939,9 +1950,17 @@
     '2x2': ['R', 'L', 'U', 'D', 'F', 'B'], '4x4': ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw', '2R', '2L', '2U', '2D', '2F', '2B'],
     '5x5': ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw', '2R', '2L', '2U', '2D', '2F', '2B', '3Rw', '3Uw', '3Fw'],
     Pyraminx: ['R', 'L', 'U', 'B', 'r', 'l', 'u', 'b'], Skewb: ['R', 'U', 'L', 'B'], Megaminx: ['R', 'U', 'F', 'L', 'D'],
+    'Square-1': ['(1,0)', '(-1,0)', '(0,1)', '(0,-1)', '(3,0)', '(-3,0)', '(0,3)', '(0,-3)', '(6,0)', '(0,6)', '/'], // whole moves: no ' for the other way
   };
   const drillSize = () => parseInt(D.puz, 10) || 0; // 0 for the puzzles that are not cubes
   function describeMove(text) {
+    if (D.puz === 'Square-1') { // (top,bottom): steps of 30 degrees, the top clockwise seen from above, the bottom clockwise seen from below
+      if (text === '/') return 'The slash: the right half turns half a turn.';
+      const m = /^\((-?\d+),(-?\d+)\)$/.exec(text), x = m ? +m[1] : 0, y = m ? +m[2] : 0;
+      const n = Math.abs(x || y), way = (x || y) > 0 ? 'clockwise' : 'counter-clockwise';
+      const size = n === 1 ? 'one step (one edge wide)' : n === 3 ? 'a quarter turn' : 'a half turn';
+      return x ? 'The top layer, ' + size + ', ' + way + ' as seen from above.' : 'The bottom layer, ' + size + ', ' + way + ' as seen from below.';
+    }
     if (D.puz !== '3x3') {
       const m = /^([23]?)([RLUDFB])(w?)(['2]?)$/.exec(text);
       if (!drillSize() || !m) return 'Watch which part turns, and which way.';
@@ -1980,7 +1999,7 @@
     if (!pool.length) pool = 'RLUDFB'.split('');
     let text;
     do {
-      text = pool[Math.floor(Math.random() * pool.length)] + (other && !n ? ['', "'"] : ['', "'", '2'])[Math.floor(Math.random() * (other && !n ? 2 : 3))];
+      text = pool[Math.floor(Math.random() * pool.length)] + (D.puz === 'Square-1' ? '' : (other && !n ? ['', "'"] : ['', "'", '2'])[Math.floor(Math.random() * (other && !n ? 2 : 3))]);
     } while (text === D.text);
     D.text = text;
     D.count++;
@@ -2059,7 +2078,10 @@
   const PLAY_PAD = { // the buttons under the picture; a drag on the picture does the same
     '3x3': ['R', 'U', 'F', 'L', 'D', 'B'], '2x2': ['R', 'U', 'F', 'L', 'D', 'B'], '4x4': ['R', 'U', 'F', 'L', 'D', 'B'], '5x5': ['R', 'U', 'F', 'L', 'D', 'B'],
     Pyraminx: ['U', 'L', 'R', 'B'], Skewb: ['R', 'U', 'L', 'B'], Megaminx: ['U', 'F', 'R', 'L', 'BR', 'BL'],
+    'Square-1': ['(1,0)', '(0,1)', '(3,0)', '(0,3)', '/'],
   };
+  // a button's turn and the same turn the other way: R and R'; on the Square-1 (1,0) and (-1,0), and the slash alone (it is its own way back)
+  const padTurns = (k) => (/^\(/.test(k) ? [k, k.replace(/-?\d+/g, (d) => String(-d)).replace(/\b0\b/g, '0')] : k === '/' ? [k] : [k, k + "'"]);
   const PLAY_MORE = { '3x3': ['M', 'E', 'S'], '4x4': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw'], '5x5': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw'], Pyraminx: ['u', 'l', 'r', 'b'], Megaminx: ['D', 'DL', 'DBR', 'DBL', 'DB', 'Bo'] };
   const PLAY_MORE_LABEL = { '3x3': 'Buttons for the middle layers', '4x4': 'Buttons for wide turns', '5x5': 'Buttons for wide turns', Pyraminx: 'Buttons for the tips', Megaminx: 'Buttons for the lower faces' };
   const playSize = () => parseInt(F.puz, 10) || 0; // 0: not a cube
@@ -2071,6 +2093,7 @@
     if (n) return cubeScramble(n, { 2: 11, 3: 20, 4: 40, 5: 60 }[n]);
     if (p === 'Skewb') return simpleScramble('RLUB', 11).join(' ');
     if (p === 'Pyraminx') return simpleScramble('ULRB', 11).concat('ulrb'.split('').map((t) => pick([null, t, t + "'"])).filter(Boolean)).join(' ');
+    if (p === 'Square-1') return Z.scramble(p, rnd);
     return Array.from({ length: 7 }, () => Array.from({ length: 10 }, (_, i) => (i % 2 ? 'D' : 'R') + pick(['++', '--'])).join(' ') + ' U' + pick(['', "'"])).join(' ');
   }
   function playFresh() { // a solved puzzle, nothing done yet
@@ -2100,6 +2123,12 @@
   function playNext() {
     if (S.anim || !F.queue.length) return;
     const job = F.queue.shift();
+    if (S.model && !Z.can(S.model, job.mv)) { // Square-1: a corner sits across the cut, so the slash cannot turn
+      F.queue = [];
+      toast('Blocked: a corner sits across the cut. Turn the top or the bottom first.');
+      paintPad();
+      return;
+    }
     F.cur = job;
     S.anim = { mv: job.mv, step: 0, start: null, dur: F.queue.length ? 90 : 170, onDone: () => {
       F.cur = null;
@@ -2159,7 +2188,7 @@
   }
   function playDrag(hit, dx, dy) {
     if (playSize()) return cubeDragMove(hit, dx, dy);
-    const all = PLAY_PAD[F.puz].concat(PLAY_MORE[F.puz] || []).map((t) => [t, t + "'"]).flat();
+    const all = PLAY_PAD[F.puz].concat(PLAY_MORE[F.puz] || []).map(padTurns).flat();
     return Z.dragMove(S.model, hit.i, dx, dy, cw, ch, { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, zoom: 0.92 }, playRead(all.join(' ')));
   }
   function hitAt(list, x, y) { // the sticker under a point (the last one drawn is on top)
@@ -2200,8 +2229,8 @@
     el('button', 'btn', '⟲ Reset', act).onclick = () => { playFresh(); paintPad(); };
     const grid = el('div', 'padkeys');
     const keys = PLAY_PAD[F.puz].concat(F.more && PLAY_MORE[F.puz] ? PLAY_MORE[F.puz] : []);
-    grid.style.setProperty('--cols', PLAY_PAD[F.puz].length === 4 ? 8 : 6); // a turn and its opposite side by side
-    for (const k of keys) for (const t of [k, k + "'"]) {
+    grid.style.setProperty('--cols', F.puz === 'Square-1' ? 4 : PLAY_PAD[F.puz].length === 4 ? 8 : 6); // a turn and its opposite side by side
+    for (const k of keys) for (const t of padTurns(k)) {
       const b = el('button', 'btn notr', t, grid);
       b.title = t;
       b.onclick = () => playText(t);
@@ -2244,13 +2273,15 @@
     l2.append(c2, 'Show a clock');
     if (!TOUCH) {
       el('h2', '', 'Keys');
-      const keysText = { '3x3': 'R L U D F B M E S', '2x2': 'R L U D F B', '4x4': 'R L U D F B', '5x5': 'R L U D F B', Pyraminx: 'U L R B', Skewb: 'R U L B', Megaminx: 'U F R L D' }[F.puz];
+      const keysText = { '3x3': 'R L U D F B M E S', '2x2': 'R L U D F B', '4x4': 'R L U D F B', '5x5': 'R L U D F B', Pyraminx: 'U L R B', Skewb: 'R U L B', Megaminx: 'U F R L D', 'Square-1': 'U D /' }[F.puz];
       const p = el('p');
       p.append(el('b', 'notr', keysText), ' ');
-      el('span', '', "Press a letter to turn that side. Hold Shift for the other way ('). Backspace undoes the last turn.", p);
+      el('span', '', F.puz === 'Square-1' ? 'U turns the top one step, D the bottom one step, / is the slash. Hold Shift for the other way. Backspace undoes the last turn.'
+        : "Press a letter to turn that side. Hold Shift for the other way ('). Backspace undoes the last turn.", p);
     }
     el('h2', '', 'What the letters mean');
-    el('p', '', F.puz === '3x3' || playSize() ? "R = right, L = left, U = top, D = bottom, F = front, B = back. A letter alone turns that side clockwise, as you look at it; with ' it turns the other way." : 'Each letter turns one part of the puzzle. Step 1 of the course for this puzzle explains the letters.');
+    if (F.puz === 'Square-1') el('p', '', '(1,0) turns the top one step clockwise, as seen from above. (0,1) turns the bottom one step clockwise, as seen from below. 3 is a quarter turn, a minus sign turns the other way. / turns the right half half a turn. Step 1 of the Square-1 course shows each move.');
+    else el('p', '', F.puz === '3x3' || playSize() ? "R = right, L = left, U = top, D = bottom, F = front, B = back. A letter alone turns that side clockwise, as you look at it; with ' it turns the other way." : 'Each letter turns one part of the puzzle. Step 1 of the course for this puzzle explains the letters.');
     box.appendChild(wrap);
   }
 
@@ -3726,7 +3757,7 @@
     return true;
   };
   function gearPic(puzzle, group, catId) { // a small drawing of the puzzle in the app's style, or a neutral icon
-    const size = 48, n = /^(\d)x\1$/.exec(puzzle || ''), model = ['Pyraminx', 'Skewb', 'Megaminx'].includes(puzzle);
+    const size = 48, n = /^(\d)x\1$/.exec(puzzle || ''), model = ['Pyraminx', 'Skewb', 'Megaminx', 'Square-1'].includes(puzzle);
     if (n || model) {
       const cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1), c = cv.getContext('2d');
       cv.className = 'gpic'; cv.width = cv.height = size * dpr; cv.setAttribute('aria-hidden', 'true');
@@ -4944,6 +4975,7 @@
     return (moves.pre ? moves.pre.map((mv) => mv.text).join(' ') + ' ' : '') + moves.slice().reverse().map((mv) => {
       const t = mv.text;
       if (puz === 'Megaminx') return t.includes("'") ? t.replace("'", '') : t.replace(/^([A-Za-z]+)/, "$1'");
+      if (puz === 'Square-1') return mv.itext || t; // (x,y) -> (-x,-y); the slash undoes itself
       if (t.endsWith("'")) return t.slice(0, -1);
       if (puz === 'Pyraminx' || /^Skewb/.test(puz)) return /^[xyz]2$/.test(t) ? t : /2$/.test(t) ? t.slice(0, -1) : t + "'";
       return /2$/.test(t) && !puz ? t : t + "'";
@@ -5582,6 +5614,11 @@
       if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'SELECT') return;
       if (e.code === 'Backspace') { e.preventDefault(); playUndo(); return; }
       const m = /^Key([A-Z])$/.exec(e.code), L = m && m[1], keysOf = { '3x3': 'RLUDFBMES', '2x2': 'RLUDFB', '4x4': 'RLUDFB', '5x5': 'RLUDFB', Pyraminx: 'ULRB', Skewb: 'RULB', Megaminx: 'UFRLD' };
+      if (F.puz === 'Square-1') { // U and D turn the top and bottom one step, Shift the other way; the slash key is the slash
+        const t = e.code === 'Slash' || e.code === 'NumpadDivide' ? '/' : L === 'U' ? (e.shiftKey ? '(-1,0)' : '(1,0)') : L === 'D' ? (e.shiftKey ? '(0,-1)' : '(0,1)') : '';
+        if (t) { e.preventDefault(); playText(t); }
+        return;
+      }
       if (L && keysOf[F.puz].includes(L)) { e.preventDefault(); playText(L + (e.shiftKey ? "'" : '')); }
       return;
     }
