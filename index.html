@@ -41,7 +41,7 @@
     --text: #EEF1F8; --dim: #9AA6C0; --accent: #6BA4FF; --accent2: #4CC38A; --fill: #2A66E8;
     --sel: #1B2B52; --donebg: #232E52; --okbg: #12352B; --badbg: #3A1C22; --hover: #232E52;
     --gold: #FFD14A; --mark: #FFD14A; --bad: #FF7A72; --mute: #7D89A6; --shadow: rgba(0, 0, 0, .5);
-    --stage: #070B17; --bar: rgba(11, 16, 32, .78);
+    --stage: #070B17; --bar: #0B0F22;
   }
   html[data-theme=light] {
     color-scheme: light;
@@ -49,7 +49,7 @@
     --text: #0E1424; --dim: #5A6478; --accent: #1C58D4; --accent2: #096C4B; --fill: #1C58D4;
     --sel: #E4ECFB; --donebg: #E2E5EC; --okbg: #DCF3EA; --badbg: #FBE1DF; --hover: #E2E5EC;
     --gold: #7A5200; --mark: #F5B700; --bad: #B91C1C; --mute: #6C768C; --shadow: rgba(14, 20, 36, .2);
-    --stage: #0B1020; --bar: rgba(245, 246, 248, .82);
+    --stage: #0B1020; --bar: #F5F7F8;
   }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .card:focus-visible, .alg:focus-visible, .mv:focus-visible { outline-offset: -3px; } /* inside the box, so the edge of a scrolling list cannot cut it off */
@@ -743,10 +743,12 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
   .num, .tile b, .prog .big, .stat b { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
-  /* app shell: glass header and tab bar, hairlines only */
-  /* the blur sits on a layer behind the header: on the header itself it would trap the fixed tab bar inside it */
+  /* app shell: header and tab bar in the bar colour, hairlines only */
   header { position: relative; z-index: 20; background: none; border-bottom: 1px solid var(--line); }
-  header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bar); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+  /* --bar is the colour the glass blur used to give: nothing ever scrolls under the header or the tab bar (every list and page
+     scrolls inside its own box between them), so the blur only ever blurred the flat page colour. Safari still redid it for
+     every picture of a turning cube, which made the turns stutter on iPhones. Same colour, without the work. */
+  header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bar); }
   h1 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
   #subnav { background: var(--bg); border-bottom: 0; }
   .tab { border-radius: 12px; font-weight: 500; }
@@ -871,13 +873,12 @@
   .tact button { border-color: transparent; border-radius: 10px; }
 
   @media (max-width: 800px) {
-    #sets { background: var(--bar); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+    #sets { background: var(--bar); }
     .tab { font-weight: 500; }
     .tab.on { background: none; font-weight: 600; }
     .stage { min-height: 180px; padding: 18px; }
     .stage #hero { width: 236px; height: 236px; margin-top: -118px; right: -54px; }
   }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { header::before, #sets { background: var(--bg); } }
   /* the Me page: four parts, a summary on the stage, grouped rows */
   .me .metabs { display: flex; gap: 6px; margin: 0 0 14px; overflow-x: auto; scrollbar-width: none; }
   .me .metabs .pill { background: var(--panel); min-height: 36px; }

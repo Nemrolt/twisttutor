@@ -30,12 +30,23 @@ window.LOGO = { play(cv, o) {
   const ZOOM = o.zoom || 1; // below 1: the cube is drawn smaller inside its canvas, so the flying tiles have room
   let W = 0, S = 1;
   let started = false;
-  function size() { const r = cv.getBoundingClientRect(), d = Math.min(2.5, window.devicePixelRatio || 1), w = Math.round(r.width * d); if (w && w !== W) { W = w; cv.width = cv.height = W; S = W / 560 * ZOOM; } }
+  function size() { const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * d); if (w && w !== W) { W = w; cv.width = cv.height = W; S = W / 560 * ZOOM; } }
+
+  // the loop sleeps while the logo is off the screen or its page is hidden (it used to keep drawing behind the other pages)
+  let shown = true, queued = true;
+  const io = !still && window.IntersectionObserver && new IntersectionObserver((es) => {
+    if (!cv.isConnected) { io.disconnect(); return; }
+    shown = es[es.length - 1].isIntersecting;
+    if (shown && !queued) { queued = true; requestAnimationFrame(frame); }
+  });
+  if (io) io.observe(cv);
 
   function frame(now) {
-    if (started && !cv.isConnected) return;
+    queued = false;
+    if (started && !cv.isConnected) { if (io) io.disconnect(); return; }
+    if (started && !shown) return;
     size();
-    if (!W) { requestAnimationFrame(frame); return; } // not on the page yet
+    if (!W) { queued = true; requestAnimationFrame(frame); return; } // not on the page yet
     started = true;
     if (still) now = 3000; // one fixed, well-posed picture
     const p = still ? 0.02 : (now % LOOP) / LOOP;
@@ -191,7 +202,7 @@ window.LOGO = { play(cv, o) {
     box(0.5, 1.5, true);
     TILES.forEach((t, i) => { if (t.top && !hidden(i)) loose(i); });
     rings.forEach((o) => ring(o, true));
-    if (!still) requestAnimationFrame(frame);
+    if (!still) { queued = true; requestAnimationFrame(frame); }
   }
   requestAnimationFrame(frame);
 } };

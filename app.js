@@ -267,7 +267,8 @@
   const canvas = $('cube'), ctx = canvas.getContext('2d');
   let cw = 0, ch = 0, dirty = true;
   function resize() {
-    const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    // at most 2 canvas pixels per screen point: phones with 3 (iPhones) look the same, and each picture costs about a third less
+    const r = canvas.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
     cw = r.width; ch = r.height;
     canvas.width = Math.max(1, Math.round(cw * dpr));
     canvas.height = Math.max(1, Math.round(ch * dpr));
@@ -275,24 +276,34 @@
     dirty = true;
   }
   new ResizeObserver(resize).observe(canvas);
+  // back on the screen after scrolling away: draw at once. Safari may drop the picture of a canvas that is off the screen,
+  // and the cube only draws again when something changes, so it stayed empty for a moment.
+  if (window.IntersectionObserver) new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting) dirty = true; }).observe(canvas);
 
   const PZ_LETTERS = { '#f4f4f4': 'W', '#ffd500': 'Y', '#1faa4b': 'G', '#1565d8': 'B', '#d92b2b': 'R', '#ff8a1c': 'O', '#8e44c9': 'P', '#9aa0ac': 'Gy', '#8fd16a': 'LG', '#f48fb1': 'Pk', '#fff3b0': 'Cr', '#7ec8ff': 'LB' };
   const PAINT_CUBE = { 3: C.solved(), 2: C.solved(2), 4: C.solved(4), 5: C.solved(5) };
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  // How far a turn (or camera swing) has come, 0 to 1. It moves on by the time since the last picture, but never by more than
+  // a sixth of the turn in one picture: one slow picture on a phone (often the first one of a turn) used to eat the whole turn,
+  // so the cube jumped straight to the end. Now a turn always shows at least six in-between pictures.
+  const progress = (a, now) => {
+    if (a.start === null) { a.start = now; a.done = 0; }
+    a.done += Math.min(now - a.start, Math.max(34, a.dur / 6));
+    a.start = now;
+    return Math.min(1, a.done / a.dur);
+  };
   function frame(now) {
     let anim = null;
     if (S.cam) {
       const k = S.cam;
-      if (k.start === null) k.start = now;
-      const t = Math.min(1, (now - k.start) / k.dur), e = ease(t);
+      const t = progress(k, now), e = ease(t);
       S.yaw = k.y0 + (k.y1 - k.y0) * e; S.pitch = k.p0 + (k.p1 - k.p0) * e;
       dirty = true;
       if (t >= 1) { S.cam = null; k.then(); }
     }
     if (S.anim) {
       const a = S.anim;
-      if (a.start === null) a.start = now;
-      const t = Math.min(1, (now - a.start) / a.dur);
+      const t = progress(a, now);
       if (t >= 1) {
         S.anim = null;
         if (S.model) Z.applyMove(S.model, a.mv); else C.applyMove(S.cubies, a.mv);
