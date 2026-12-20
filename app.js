@@ -2708,14 +2708,14 @@
       const left = (X.puz ? X.pst : X.st).filter((v) => !v).length;
       $('group').classList.toggle('warn', !!X.bad);
       $('group').textContent = X.bad ? X.bad : left ? left + (X.puz ? ' stickers to go · drag the puzzle to turn it' : ' stickers to go · drag the cube to turn it') : 'All stickers set — press Solve';
-      for (const n of [3, 2, 4, 5]) { // which cube: the choice sits right under the picture
+      for (const n of FIND.set ? [] : [3, 2, 4, 5]) { // which cube: the choice sits right under the picture (not while finding a 3x3 case)
         const b = document.createElement('button');
         b.className = 'btn notr' + (!X.puz && X.size === n ? ' on' : '');
         b.textContent = n + 'x' + n;
         b.onclick = () => { X.puz = null; X.size = n; X.st = blankCube(); markManual(); X.msg = ''; X.color = 'U'; S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; showFull(); };
         $('train').appendChild(b);
       }
-      for (const name of ['Pyraminx', 'Skewb', 'Megaminx']) {
+      for (const name of FIND.set ? [] : ['Pyraminx', 'Skewb', 'Megaminx']) {
         const b = document.createElement('button');
         b.className = 'btn notr' + (X.puz === name ? ' on' : '');
         b.textContent = name;
@@ -2903,6 +2903,7 @@
       box.appendChild(wrap);
       return;
     }
+    if (FIND.set && X.size === 3) findHead(el); // Find my case: the same colour entry, opened from a set page
     for (const f of 'UFRBLD') {
       const b = document.createElement('button'), i = document.createElement('i'), n = document.createElement('small');
       b.className = 'btn edge' + (X.color === f ? ' on' : '');
@@ -2914,9 +2915,9 @@
     }
     const row = el('div', 'seg act');
     const go = document.createElement('button'), clear = document.createElement('button');
-    go.className = 'btn go'; go.textContent = 'Solve';
+    go.className = 'btn go'; go.textContent = FIND.set && X.size === 3 ? 'Find my case' : 'Solve';
     go.disabled = X.st.some((v) => !v);
-    go.onclick = fullSolve;
+    go.onclick = FIND.set && X.size === 3 ? findNow : fullSolve;
     clear.className = 'btn'; clear.textContent = 'Clear';
     clear.onclick = () => { X.st = blankCube(); markManual(); X.msg = ''; showFull(); };
     row.append(go, clear);
@@ -2944,6 +2945,133 @@
     el('p', '', 'Hold your cube like the picture: ' + colorName('U') + ' centre on top, ' + colorName('F') + ' centre facing you. Pick a colour, then tap every sticker of that colour. Drag the cube to see the other sides. Tap a sticker again to clear it.');
     el('p', '', 'Stickers that can only be one colour fill themselves in.');
     typedRow();
+    box.appendChild(wrap);
+  }
+
+  // ---------- find my case ----------
+  // On a 3x3 set page: the learner scans or enters their cube (the colour entry of the Solve tab), findcase.js names the case of
+  // this set it shows, or says why none fits. FIND.set: the set the colour entry is open for; FIND.res: the answer shown on the set page.
+  const FC = window.FindCase;
+  const FIND = { set: null, res: null, going: false };
+  const fillIn = (text, ...parts) => tr(text).replace(/\{(\d)\}/g, (m, i) => parts[i - 1]); // a sentence with changing parts, translated
+  const findOk = (set) => !!(FC && ALGSETS.includes(set) && FC.supported(set));
+  function startFind(set) {
+    FIND.set = set; FIND.res = null; FIND.going = true;
+    X.puz = null; X.size = 3; X.result = null; X.msg = '';
+    if (!X.st || X.st.length !== 54) { X.st = blankCube(); markManual(); }
+    selectSet(FULL);
+  }
+  function findHead(el) { // the top of the colour entry while it is open for a set
+    const set = FIND.set;
+    $('title').textContent = 'Find my case · ' + set.n;
+    const row = el('div', 'seg back'), back = document.createElement('button'), scan = document.createElement('button');
+    back.className = 'btn'; back.textContent = '← Back to the set';
+    back.onclick = () => { FIND.set = null; selectSet(set); };
+    scan.className = 'btn'; scan.textContent = 'Scan with the camera';
+    scan.onclick = scanStart;
+    row.append(back, scan);
+    el('p', '', tapWord('Scan your cube with the camera, or tap its colours on the picture. Then press Find my case.'));
+    if (/^Scanned\./.test(X.msg)) X.msg = tapWord('Scanned. Check every side against your cube and tap a sticker to correct it. Then press Find my case.');
+  }
+  function findNow() { // the same checks as Solve, then the answer on the set page
+    const set = FIND.set, bad = V.check(X.st);
+    if (bad) { X.msg = fullError(bad); showFull(); return; }
+    const r = V.solve(X.st);
+    if (r.error !== undefined) { X.msg = fullError(r); showFull(); return; }
+    openFind(set);
+  }
+  function openFind(set) { // show the answer for this set (also used for "Show it in" another set)
+    FIND.set = null;
+    FIND.res = { set, r: FC.explain(set, X.st.slice(), ALGSETS) };
+    selectSet(set);
+    $('list').scrollTop = 0;
+    if (isPhone()) setSheet(sheetStops()[2]);
+  }
+  const findGo = (id) => [...SETS, ...COURSES].find((x) => (x.id || 'Beginner') === id);
+  const NEED_TEXT = {
+    cross: 'This set starts when the cross is solved. Your cube is not there yet.',
+    f2l1: 'This set is for the last pair: the cross and three F2L pairs must already be solved. Your cube is not there yet.',
+    f2l: 'This set starts when the first two layers (F2L) are solved. Your cube is not there yet.',
+    eo: 'This set starts when the first two layers are solved and the edges on top face up. Your cube is not there yet.',
+    oll: 'This set starts when the first two layers are solved and the top is one colour. Your cube is not there yet.',
+    coll: 'This set starts when only the edges of the top layer are left. Your cube is not there yet.',
+    fb: 'This set starts when the first Roux block is built. Your cube is not there yet.',
+    sb: 'This set starts when both Roux blocks are built. Your cube is not there yet.',
+  };
+  const STEP_GO = { cross: 'SOLVER', f2l1: 'F2L', f2l: 'F2L', eo: '2-Look-OLL', oll: 'OLL', coll: 'COLL', fb: 'Roux', sb: 'SBLS', cmll: 'CMLL' };
+  function findBox(box) { // the answer, above the cases of the set
+    const { set, r } = FIND.res, wrap = document.createElement('div');
+    wrap.className = 'lesson findres';
+    const add = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; wrap.appendChild(e); return e; };
+    const btns = add('div', 'seg findbtns');
+    const button = (label, go, own) => { const b = document.createElement('button'); b.className = 'btn' + (own ? ' notr' : ''); b.textContent = label; b.onclick = go; btns.appendChild(b); return b; };
+    const toSet = (id, label) => { // "Go to F2L": a set with Find opens with the answer for the same cube, anything else just opens
+      const to = id === 'SOLVER' ? SOLVER : findGo(id);
+      if (!to) return;
+      button(id === 'SOLVER' ? tr('Open the cross solver') : fillIn(label, tr(to.n)), () => (findOk(to) ? openFind(to) : selectSet(to)), true);
+    };
+    const others = () => { for (const o of (r.others || []).slice(0, 3)) button(fillIn('Show it in {1}', tr(o.set.n)), () => openFind(o.set), true); };
+    wrap.insertBefore(add('h2', '', r.kind === 'found' ? (r.results.filter((x) => !x.alt).length > 1 ? 'Your cases' : 'Your case') : r.kind === 'solved' ? 'Already solved' : 'No case of this set fits'), btns);
+    if (r.kind === 'found') {
+      const main = r.results.filter((x) => !x.alt), alt = r.results.filter((x) => x.alt);
+      if (FC.CFG[set.id].slot) wrap.insertBefore(add('p', '', main.length > 1 ? 'One case for each open slot. Each one goes into the slot at the front right.' : 'The pair goes into the slot at the front right.'), btns);
+      const list = (items, to) => {
+        const grid = document.createElement('div');
+        grid.className = 'findlist';
+        for (const x of items) {
+          const row = document.createElement('div'), card = document.createElement('div'), cv = document.createElement('canvas'), how = document.createElement('p');
+          row.className = 'findrow';
+          card.className = 'card';
+          cv._kase = x.k;
+          card.append(cv, x.k.n);
+          card.onclick = () => { selectCase(x.k, x.g, card); showDetail(); };
+          how.className = 'notr';
+          how.textContent = (x.roux ? fillIn('Hold the cube with {1} at the bottom and {2} on the left.', tr(colorName(x.bottom)), tr(colorName(x.left)))
+            : fillIn('Hold the cube with {1} on top and {2} facing you.', tr(colorName(x.top)), tr(colorName(x.front))))
+            + ' ' + (x.turn ? fillIn('Then turn the top layer: {1}', x.turn) : tr('The top layer is already turned right.'));
+          row.append(card, how);
+          grid.appendChild(row);
+          observer.observe(cv);
+        }
+        to.appendChild(grid);
+      };
+      const at = document.createElement('div');
+      list(main, at);
+      wrap.insertBefore(at, btns);
+      wrap.insertBefore(add('small', '', tapWord('Tap a case to see its algorithm.')), btns);
+      if (FC.CFG[set.id].slot) { // pairs with a piece in another slot have no case here: say so
+        const open = FC.openSlots(X.st, main[0].bottom);
+        if (open > main.length) wrap.insertBefore(add('p', '', 'Some other open slots have a piece stuck in a wrong slot. Take it out to the top layer first, then scan again.'), btns);
+      }
+      if (alt.length) {
+        const fold = document.createElement('button'), more = document.createElement('div');
+        fold.className = 'fold'; fold.textContent = 'It also fits with another colour at the bottom';
+        fold.setAttribute('aria-expanded', 'false'); more.hidden = true;
+        fold.onclick = () => { more.hidden = !more.hidden; fold.setAttribute('aria-expanded', more.hidden ? 'false' : 'true'); };
+        list(alt, more);
+        wrap.insertBefore(fold, btns); wrap.insertBefore(more, btns);
+      }
+    } else if (r.kind === 'solved') {
+      wrap.insertBefore(add('p', '', 'Your cube is already solved. Scramble it, solve it up to this step and try again.'), btns);
+    } else if (r.kind === 'need') {
+      wrap.insertBefore(add('p', '', NEED_TEXT[r.need] || NEED_TEXT.f2l), btns);
+      if (r.others.length) wrap.insertBefore(add('p', '', 'Your cube fits a case in another set:'), btns);
+      others();
+      if (!r.others.length && STEP_GO[r.missing]) toSet(STEP_GO[r.missing], 'Go to {1}');
+    } else if (r.kind === 'past') {
+      wrap.insertBefore(add('p', '', 'Your cube is already past this step.'), btns);
+      const nx = r.next && findGo(r.next);
+      if (nx) { wrap.insertBefore(add('p', 'notr', fillIn('Next comes {1}.', tr(nx.n))), btns); toSet(r.next, 'Go to {1}'); }
+      others();
+    } else if (r.kind === 'other') {
+      wrap.insertBefore(add('p', '', 'This position is not in this set, but it fits another set:'), btns);
+      others();
+    } else {
+      wrap.insertBefore(add('p', '', 'No case of this set fits your cube. Check the colours. Or scramble again and solve the cube up to the step before this set.'), btns);
+    }
+    button('Change the colours', () => startFind(set));
+    button('Solve my cube', () => { FIND.res = null; X.result = null; selectSet(FULL); fullSolve(); });
+    button('Hide', () => { FIND.res = null; buildList(); });
     box.appendChild(wrap);
   }
 
@@ -5295,6 +5423,7 @@
     if (S.set === TRAIN) { buildTrainPanel(box); return; }
     if (S.set === FULL) { buildFullPanel(box); return; }
     if (S.set === GUIDE) { buildGuidePanel(box); if (isPhone() && !guideOpen) { guideOpen = true; setTimeout(() => setSheet(sheetStops()[2])); } return; }
+    if (FIND.res && FIND.res.set === S.set && !q) findBox(box); // Find my case: the answer comes first
     if (SETS.includes(S.set) && !q) { // how much of this set is learned
       const all = [].concat(...S.set.g.map((g) => g.c)), n = (v) => all.filter((k) => stat[favKey(k)] === v).length;
       const wrap = document.createElement('div'), bar = document.createElement('div'), txt = document.createElement('small');
@@ -5436,6 +5565,9 @@
   }
   function selectSet(set, caseName) {
     if (set !== TIMER && !leaveTimerOk()) return;
+    if (!FIND.going) FIND.set = null; // Find my case: the colour entry is open for a set only when the Find button opened it
+    FIND.going = false;
+    if (FIND.res && FIND.res.set !== set) FIND.res = null;
     if (set !== GUIDE) guideOpen = false;
     S.set = set;
     S.page = null;
@@ -5476,6 +5608,7 @@
     document.body.classList.toggle('timer', T.on);
     $('fav').style.visibility = P.on || D.on || T.on || X.on || F.on || A.on || set === GUIDE ? 'hidden' : '';
     $('search').style.display = P.on || D.on || T.on || Q.on || X.on || F.on || A.on || set === GUIDE || COURSES.includes(set) ? 'none' : '';
+    if ($('findcase')) $('findcase').style.display = findOk(set) ? '' : 'none';
     $('vids').style.display = T.on || F.on || A.on ? 'none' : '';
     $('stat').style.display = P.on || D.on || T.on || X.on || F.on || A.on ? 'none' : '';
     $('scanbtn').style.display = 'none';
@@ -5723,5 +5856,16 @@
 
   useFreeze(); if (bonus.lv === undefined) { bonus.lv = levelOf(xpNow()); store('tt-xp', bonus); } paintStreak();
   $('scanbtn').onclick = scanStart;
+  { // Find my case: a button next to the search field of a 3x3 set
+    const row = document.createElement('div'), b = document.createElement('button');
+    row.id = 'searchrow';
+    b.id = 'findcase'; b.className = 'btn'; b.type = 'button'; b.style.display = 'none';
+    b.title = 'Scan or enter your cube to find its case';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8.5 8.5h7v7h-7zM12 8.5v7M8.5 12h7"/></svg><span>Find my case</span>';
+    b.onclick = () => startFind(S.set);
+    $('search').before(row);
+    row.append($('search'), b);
+    b.style.display = findOk(S.set) ? '' : 'none';
+  }
   window.__tt = { scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve }; // handy for debugging in the console
 })();
