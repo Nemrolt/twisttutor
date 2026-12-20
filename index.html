@@ -870,6 +870,69 @@
     .stage #hero { width: 180px; height: 180px; margin-top: -90px; right: -22px; }
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { header::before, #sets { background: var(--bg); } }
+  /* the Me page: four parts, a summary on the stage, grouped rows */
+  .me .metabs { display: flex; gap: 6px; margin: 0 0 14px; overflow-x: auto; scrollbar-width: none; }
+  .me .metabs .pill { background: var(--panel); min-height: 36px; }
+  .me .metabs .pill.on { background: var(--text); color: var(--bg); }
+  .me h2.big { margin: 0 0 14px; font-weight: 700; }
+  .me h3 { font-size: 15px; font-weight: 600; color: var(--text); margin: 26px 4px 8px; }
+  .me small.menote { margin: 8px 4px 0; font-size: 13px; color: var(--mute); }
+  .mestage { min-height: 0; padding: 20px; gap: 0; }
+  .mestage .metop { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .mestreak { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; justify-content: start; }
+  .mestreak b { font-size: 56px; line-height: 1; font-weight: 600; letter-spacing: -.04em; color: #EEF1F8; }
+  .mestreak > span:last-child { grid-column: 1 / -1; color: #9AA6C0; font-size: 14px; margin-top: 4px; }
+  .meflame svg { width: 30px; height: 30px; fill: none; stroke: #5C6784; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .meflame.lit svg { stroke: #FFD14A; fill: rgba(255, 209, 74, .18); }
+  .meweek { display: flex; gap: 6px; }
+  .meweek span { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .meweek i { width: 16px; height: 16px; border-radius: 5px; background: rgba(255, 255, 255, .12); }
+  .meweek .on i { background: #FFD14A; }
+  .meweek .now i { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55); }
+  .meweek small { margin: 0; font-size: 11px; color: #7D89A6; line-height: 1; }
+  .mestage small.melv { display: block; margin: 0; color: #EEF1F8; font-size: 15px; font-weight: 600; }
+  .mestage .progress { margin: 10px 0 0; height: 6px; }
+  .mestage small.steps { margin: 8px 0 0; }
+  .mestats { grid-template-columns: 1fr 1fr; }
+  .mestats .tile { cursor: default; min-height: 0; gap: 6px; }
+  .megroup { background: var(--panel); border-radius: 16px; overflow: hidden; }
+  .merow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 11px 14px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; }
+  .megroup > * + *, .megroup > .mefold + .mefold { box-shadow: inset 0 1px 0 var(--line); }
+  button.merow, summary.merow { cursor: pointer; }
+  button.merow:hover, summary.merow:hover { background: var(--hover); }
+  .meic { flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--panel2); display: grid; place-items: center; }
+  .meic svg, .medal svg { width: 18px; height: 18px; fill: none; stroke: var(--dim); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .merow.done .meic { background: var(--okbg); } .merow.done .meic svg { stroke: var(--accent2); }
+  .metx { flex: 1; min-width: 0; }
+  .metx b { display: block; font-size: 16px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+  .me .metx small { display: block; margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: var(--dim); }
+  .meval { flex: none; font: 500 15px var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; }
+  .merow.done .meval { color: var(--accent2); }
+  .mego { flex: none; font-style: normal; font-size: 20px; color: var(--mute); transition: transform .15s; }
+  .mectl { flex: none; max-width: 60%; }
+  .mectl select { max-width: 100%; padding: 8px; border-radius: 10px; border: 0; background: var(--panel2); color: var(--text); font: inherit; }
+  .mectl input[type=checkbox] { width: 22px; height: 22px; display: block; accent-color: var(--fill); }
+  .merow.wrap { flex-wrap: wrap; } .merow.wrap .mectl { max-width: none; flex: 1 1 100%; margin-left: 44px; }
+  .mefold summary { list-style: none; } .mefold summary::-webkit-details-marker { display: none; }
+  .mefold[open] > summary .mego { transform: rotate(90deg); }
+  .mefoldbody { padding: 2px 16px 14px; }
+  .me .mefoldbody small { margin: 8px 0; font-size: 14px; line-height: 1.45; }
+  .mecard { background: var(--panel); border-radius: 16px; padding: 14px; }
+  .me .mecard small { margin: 0 0 12px; font-size: 14px; line-height: 1.45; }
+  .me .mecard small.warn { margin: 10px 0 0; } .me .mecard small.warn:empty { display: none; }
+  .mecard .seg .btn { min-height: 44px; }
+  .mecount { display: flex; align-items: center; gap: 14px; margin: 0 4px 4px; }
+  .mecount b { font-size: 22px; font-weight: 600; white-space: nowrap; }
+  .mecount .progress { flex: 1; margin: 0; }
+  /* badges: a cube-shaped medal, yellow once earned */
+  .medal { flex: none; width: 46px; height: 50px; display: grid; place-items: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--panel2); color: var(--mute); font: 600 15px var(--mono); letter-spacing: -.03em; }
+  .medal.sm { font-size: 12.5px; }
+  .medal svg { stroke: var(--mute); width: 20px; height: 20px; }
+  .mebadge.on .medal { background: linear-gradient(160deg, #FFE07A, #F5B700); color: #2A1E00; }
+  .mebadge.on .medal svg { stroke: #2A1E00; }
+  .mebadge:not(.on) .metx b { color: var(--dim); }
+  .megot svg { width: 22px; height: 22px; fill: none; stroke: var(--accent2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  @media (min-width: 700px) { .mestats { grid-template-columns: repeat(4, 1fr); } .mestreak b { font-size: 64px; } .meweek i { width: 20px; height: 20px; border-radius: 6px; } }
 </style>
 </head>
 <body>

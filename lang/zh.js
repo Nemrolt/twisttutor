@@ -4740,5 +4740,21 @@ window.TT_LANG = {
  "No solves in this session yet.": "本次练习还没有还原记录。",
  "Continue": "继续",
  "Start": "开始",
- "Open": "打开"
+ "Open": "打开",
+ "Overview": "概览",
+ "Help": "帮助",
+ "Today": "今天",
+ "Streak": "连续天数",
+ "days in a row": "天连续练习",
+ "day in a row": "天连续练习",
+ "Cases learned": "已学会的情况",
+ "Solves timed": "计时还原次数",
+ "Best 3x3 time": "三阶最佳成绩",
+ "Longest streak": "最长连续天数",
+ "Streak freezes": "连续保护",
+ "Move to another device": "转移到另一台设备",
+ "Save backup file": "保存备份文件",
+ "Load backup file": "载入备份文件",
+ "A new scramble comes tomorrow.": "明天会有新的打乱。",
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "漏掉一天时，连续保护会保住你的连续天数。每连续练习 7 天可获得一个。"
 };

@@ -1808,7 +1808,7 @@
     el('p', '', 'All steps of the beginner course with their algorithms on paper, to keep next to your cube.');
     el('button', 'btn', '🖨 Print the beginner sheet').onclick = printSheet;
     el('h2', '', 'Cube words explained');
-    el('button', 'btn', 'Open the word list').onclick = () => { showPage('me'); setTimeout(() => { const w = $('words'); if (w) w.scrollIntoView(); }, 300); };
+    el('button', 'btn', 'Open the word list').onclick = () => { openMe('help', 'words'); };
     box.appendChild(wrap);
   }
 
@@ -4106,7 +4106,7 @@
     p.style.fontSize = '16px';
     b.className = 'btn';
     b.textContent = 'All cube words';
-    b.onclick = () => { showPage('me'); const h = $('words'); if (h) h.scrollIntoView({ block: 'start' }); };
+    b.onclick = () => { openMe('help', 'words'); };
     body.append(p, b);
     box.appendChild(body);
   }
@@ -4476,25 +4476,25 @@
   const nSolves = () => Object.values(T.data).reduce((n, r) => n + (r.solves ? r.solves.length : r.last ? r.last.length : 0), 0);
   const best3 = () => { const r = T.data['3x3']; return r && r.solves ? Math.min(Infinity, ...r.solves.map(eff)) : Infinity; };
   const BADGES = [
-    ['🌱', 'First step', 'Mark one beginner step as learned', () => learned.size >= 1],
-    ['🎓', 'Course complete', 'Mark all 8 beginner steps as learned', () => BEGIN.g.every((g) => learned.has(g.n))],
-    ['📗', '10 cases', 'Have 10 cases marked as learned', () => nLearned() >= 10],
-    ['📘', '50 cases', 'Have 50 cases marked as learned', () => nLearned() >= 50],
-    ['📚', '100 cases', 'Have 100 cases marked as learned', () => nLearned() >= 100],
-    ['🟡', 'OLL complete', 'All 57 OLL cases learned', () => nLearned('OLL') >= setSize('OLL')],
-    ['🔀', 'PLL complete', 'All 21 PLL cases learned', () => nLearned('PLL') >= setSize('PLL')],
-    ['🧩', 'F2L complete', 'All 41 F2L cases learned', () => nLearned('F2L') >= setSize('F2L')],
-    ['🧠', '100 reviews', 'Rate 100 cases in the trainer', () => tally.rev >= 100],
-    ['🎯', 'Sharp eye', '10 quiz answers right in a row', () => tally.run >= 10],
-    ['⏱', 'First time', 'Time your first solve', () => nSolves() >= 1],
-    ['💯', '100 solves', 'Time 100 solves', () => nSolves() >= 100],
-    ['🏔', '1,000 solves', 'Time 1,000 solves', () => nSolves() >= 1000],
-    ['🥉', 'Under a minute', 'Solve the 3x3 in under 60 seconds', () => best3() < 60000],
-    ['🥈', 'Under 30', 'Solve the 3x3 in under 30 seconds', () => best3() < 30000],
-    ['🥇', 'Under 20', 'Solve the 3x3 in under 20 seconds', () => best3() < 20000],
-    ['🔥', '3 days', 'Practise 3 days in a row', () => streakBest() >= 3],
-    ['🔥', '7 days', 'Practise 7 days in a row', () => streakBest() >= 7],
-    ['🔥', '30 days', 'Practise 30 days in a row', () => streakBest() >= 30],
+    ['@flag', 'First step', 'Mark one beginner step as learned', () => learned.size >= 1, 'Learning'],
+    ['@check', 'Course complete', 'Mark all 8 beginner steps as learned', () => BEGIN.g.every((g) => learned.has(g.n)), 'Learning'],
+    ['10', '10 cases', 'Have 10 cases marked as learned', () => nLearned() >= 10, 'Learning'],
+    ['50', '50 cases', 'Have 50 cases marked as learned', () => nLearned() >= 50, 'Learning'],
+    ['100', '100 cases', 'Have 100 cases marked as learned', () => nLearned() >= 100, 'Learning'],
+    ['OLL', 'OLL complete', 'All 57 OLL cases learned', () => nLearned('OLL') >= setSize('OLL'), 'Learning'],
+    ['PLL', 'PLL complete', 'All 21 PLL cases learned', () => nLearned('PLL') >= setSize('PLL'), 'Learning'],
+    ['F2L', 'F2L complete', 'All 41 F2L cases learned', () => nLearned('F2L') >= setSize('F2L'), 'Learning'],
+    ['100', '100 reviews', 'Rate 100 cases in the trainer', () => tally.rev >= 100, 'Trainer'],
+    ['@target', 'Sharp eye', '10 quiz answers right in a row', () => tally.run >= 10, 'Trainer'],
+    ['@timer', 'First time', 'Time your first solve', () => nSolves() >= 1, 'Timer'],
+    ['100', '100 solves', 'Time 100 solves', () => nSolves() >= 100, 'Timer'],
+    ['1k', '1,000 solves', 'Time 1,000 solves', () => nSolves() >= 1000, 'Timer'],
+    ['<60', 'Under a minute', 'Solve the 3x3 in under 60 seconds', () => best3() < 60000, 'Timer'],
+    ['<30', 'Under 30', 'Solve the 3x3 in under 30 seconds', () => best3() < 30000, 'Timer'],
+    ['<20', 'Under 20', 'Solve the 3x3 in under 20 seconds', () => best3() < 20000, 'Timer'],
+    ['3', '3 days', 'Practise 3 days in a row', () => streakBest() >= 3, 'Streak'],
+    ['7', '7 days', 'Practise 7 days in a row', () => streakBest() >= 7, 'Streak'],
+    ['30', '30 days', 'Practise 30 days in a row', () => streakBest() >= 30, 'Streak'],
   ];
   const toastQueue = []; // short messages come one after the other, never on top of each other
   let toastBusy = false;
@@ -4676,128 +4676,203 @@
     const url = 'https://github.com/Nemrolt/twisttutor/issues/new?title=' + encodeURIComponent('Mistake' + (at ? ': ' + at : '')) + '&body=' + encodeURIComponent(body);
     window.open(url, '_blank', 'noopener');
   }
+  const ME_ICONS = {
+    flame: '<path d="M12 21c3.5 0 6-2.5 6-5.9 0-2.6-1.6-4.3-3-6.1-.9-1.2-1.6-2.6-1.6-4.5-2.4 1.3-3.6 3.4-3.7 5.6-.900-.600-1.5-1.5-1.8-2.600C6.7 9.3 6 11.4 6 15.1 6 18.5 8.5 21 12 21z"/>',
+    snow: '<path d="M12 3v18M4.2 7.500l15.6 9M19.8 7.500l-15.6 9"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>',
+    flag: '<path d="M6 21V4M6 5h11l-2.2 3.500L17 12H6"/>',
+    duel: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.800a3 3 0 0 1 0 5.400M17.5 14.200a5.5 5.5 0 0 1 3 4.8"/>',
+    bag: '<path d="M5.5 8h13l1 12h-15zM9 8V7a3 3 0 0 1 6 0v1"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c2.5 2.3 3.8 5.1 3.8 8.500s-1.3 6.2-3.8 8.500c-2.5-2.3-3.8-5.1-3.8-8.500s1.3-6.2 3.8-8.500z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.400M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+    letters: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 16 3.5-8 3.5 8M9.8 13.500h4.4"/>',
+    install: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.500M5 19.500h14"/>',
+    swap: '<path d="M4 8h14M14.5 4.5 18 8l-3.5 3.500M20 16H6M9.5 12.5 6 16l3.5 3.5"/>',
+    keys: '<rect x="3" y="6.5" width="18" height="11" rx="2.5"/><path d="M7 10.500h.01M11 10.500h.01M15 10.500h.01M8 14h8"/>',
+    book: '<path d="M5 4.500h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',
+    alert: '<path d="M12 4 21 19.500H3zM12 10v4.500M12 17h.01"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.500V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.500M12 7.500h.01"/>',
+  };
+  const meIcon = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ME_ICONS[name] || TILE_ICONS[name] || '') + '</svg>';
+  let meTab = 'overview', meKeep = false; // the Me page opens on its overview, unless a link asks for one of its other parts
+  function openMe(tab, id) {
+    meTab = tab; meKeep = true;
+    showPage('me');
+    if (id) setTimeout(() => { const e = $(id); if (!e) return; if (e.tagName === 'DETAILS') e.open = true; e.scrollIntoView({ block: 'start' }); }, 60);
+  }
   function buildMe(box) {
+    if (!meKeep) meTab = 'overview';
+    meKeep = false;
     const body = document.createElement('div');
-    body.className = 'vlist prog';
-    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; body.appendChild(e); return e; };
-    const done = today.d === dayKey() ? today.n : 0, n = streakNow();
-    el('div', 'big', n ? '🔥 ' + n + (n === 1 ? ' day' : ' days') : 'Your progress');
-    el('small', '', 'Days in a row with practice. Longest so far: ' + streakBest() + '. A trainer rating, a quiz answer, a timed solve or a finished course step counts.');
-    { const xp = xpNow(), lv = levelOf(xp), next = RANKS[lv + 1];
-      el('h3', '', 'Level ' + (lv + 1) + ' · ' + RANKS[lv][1]);
-      el('div', 'progress').innerHTML = '<i style="width:' + (next ? Math.round(100 * (xp - RANKS[lv][0]) / (next[0] - RANKS[lv][0])) : 100) + '%"></i>';
-      el('small', '', next ? xp + ' XP · ' + (next[0] - xp) + ' to the next level' : xp + ' XP');
-      el('h3', '', 'Daily quests');
-      for (const q of questsToday()) el('div', 'word', (q.done ? '✔ ' : '○ ') + tr(q.text) + (q.done ? '' : '  ·  ' + q.have + ' / ' + q.need)).classList.add('notr');
-      el('small', '', 'Three small tasks a day. Each gives 15 XP, all three another 30.');
-      el('small', '', 'Streak freezes: ' + freeze.have + ' of 2. A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.'); }
-    el('h3', '', "Today's goal");
-    el('div', 'progress').innerHTML = '<i style="width:' + Math.min(100, 100 * done / GOAL) + '%"></i>';
-    el('small', '', Math.min(done, GOAL) + ' of ' + GOAL + ' done' + (done >= GOAL ? ' ✔' : ''));
-    el('h3', '', 'Your puzzles');
-    for (const fam of FAMS) {
-      const course = fam === '3x3' ? BEGIN : MORE.find((m) => famOf(m) === fam);
-      const cases = [...ORIGIN.keys()].filter((k) => famOf(ORIGIN.get(k).set) === fam);
-      const known = cases.filter((k) => stat[favKey(k)] === 'learned').length, going = cases.filter((k) => stat[favKey(k)] === 'learning').length;
-      const rec = T.data[fam], ts = rec && rec.solves && rec.solves.length ? timerStats(rec) : null;
-      const b = el('button', 'choice slim'), sp = document.createElement('span'), nm = document.createElement('b'), sm = document.createElement('small'), arrow = document.createElement('i');
-      nm.className = 'notr'; nm.textContent = fam;
-      const bits = [];
-      if (course) { const st = course.g.filter((g) => learned.has(stepKey(course, g))).length; bits.push(tr('Course') + ' ' + st + '/' + course.g.length); }
-      if (known || going) bits.push(known + ' ' + tr('learned') + (going ? ', ' + going + ' ' + tr('learning') : ''));
-      if (ts && ts.best !== null) bits.push(tr('Best') + ' ' + fmtTime(ts.best));
-      sm.className = 'notr'; sm.textContent = bits.join(' · ');
-      arrow.textContent = '›';
-      sp.append(nm, sm); b.append(sp, arrow);
-      b.onclick = () => selectSet(course || SETS.find((x) => famOf(x) === fam));
+    body.className = 'vlist prog me';
+    const mk = (tag, cls, text, into) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (into || body).appendChild(e); return e; };
+    const el = (tag, cls, text) => mk(tag, cls, text);
+    const TABS = [['overview', 'Overview', 'Your progress'], ['badges', 'Badges', 'Badges'], ['settings', 'Settings', 'Settings'], ['help', 'Help', 'Help']];
+    const tabs = el('div', 'metabs');
+    tabs.setAttribute('role', 'tablist');
+    for (const [id, name] of TABS) {
+      const b = mk('button', 'pill' + (meTab === id ? ' on' : ''), name, tabs);
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', meTab === id ? 'true' : 'false');
+      b.onclick = () => { meTab = id; meKeep = true; box.textContent = ''; buildMe(box); box.scrollTop = 0; };
     }
-    if (gearData()) {
-      el('h3', '', 'Buying guide');
-      const b = el('button', 'choice slim'), sp = document.createElement('span'), nm = document.createElement('b'), sm = document.createElement('small'), arrow = document.createElement('i');
-      nm.textContent = 'Which cube should I buy?'; sm.textContent = 'Cubes, other puzzles, timers, lube and accessories'; arrow.textContent = '›';
-      sp.append(nm, sm); b.append(sp, arrow);
-      b.onclick = () => openGear('home');
+    el('h2', 'big', TABS.find((t) => t[0] === meTab)[2]);
+    // one group of rows: icon, words, and a value, a control or an arrow at the end
+    const group = () => el('div', 'megroup');
+    const row = (g, o) => {
+      const r = mk(o.go ? 'button' : o.field ? 'label' : 'div', 'merow' + (o.done ? ' done' : ''), '', g);
+      if (o.icon) mk('span', 'meic', '', r).innerHTML = meIcon(o.icon);
+      const t = mk('span', 'metx', '', r);
+      mk('b', o.plain ? 'notr' : '', o.title, t);
+      if (o.sub) mk('small', o.subplain ? 'notr' : '', o.sub, t);
+      if (o.value !== undefined) mk('span', 'meval notr', o.value, r);
+      if (o.control) { const c = mk('span', 'mectl', '', r); c.appendChild(o.control); }
+      if (o.go) { mk('i', 'mego', '›', r).setAttribute('aria-hidden', 'true'); r.onclick = o.go; }
+      return r;
+    };
+    const fold = (g, o) => { // a row that opens in place
+      const d = mk('details', 'mefold', '', g), s = mk('summary', 'merow', '', d);
+      if (o.id) d.id = o.id;
+      mk('span', 'meic', '', s).innerHTML = meIcon(o.icon);
+      mk('b', '', o.title, mk('span', 'metx', '', s));
+      mk('i', 'mego', '›', s).setAttribute('aria-hidden', 'true');
+      return mk('div', 'mefoldbody', '', d);
+    };
+
+    if (meTab === 'overview') {
+      const done = today.d === dayKey() ? today.n : 0, n = streakNow();
+      const xp = xpNow(), lv = levelOf(xp), next = RANKS[lv + 1];
+      const st = el('div', 'stage mestage');
+      const top = mk('div', 'metop', '', st), sk = mk('div', 'mestreak', '', top);
+      mk('span', 'meflame' + (n ? ' lit' : ''), '', sk).innerHTML = meIcon('flame');
+      mk('b', 'notr num', String(n), sk);
+      mk('span', '', n === 1 ? 'day in a row' : 'days in a row', sk);
+      // the last seven days: a filled mark for every day with practice
+      const week = mk('div', 'meweek', '', top), have = new Set(days.concat(freeze.used));
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const c = mk('span', 'notr' + (have.has(dayKey(d)) ? ' on' : '') + (i === 0 ? ' now' : ''), '', week);
+        let w = ''; try { w = d.toLocaleDateString((window.i18n && window.i18n.lang) || 'en', { weekday: 'narrow' }); } catch (e) { w = ''; }
+        mk('i', '', '', c); mk('small', '', w, c);
+      }
+      mk('small', 'melv', 'Level ' + (lv + 1) + ' · ' + RANKS[lv][1], st);
+      mk('div', 'progress', '', st).innerHTML = '<i style="width:' + (next ? Math.round(100 * (xp - RANKS[lv][0]) / (next[0] - RANKS[lv][0])) : 100) + '%"></i>';
+      mk('small', 'steps', next ? xp + ' XP · ' + (next[0] - xp) + ' to the next level' : xp + ' XP', st);
+
+      const tiles = el('div', 'tilegrid mestats'), b3 = best3();
+      const statTile = (icon, value, label) => { const d = mk('div', 'tile val', '', tiles); d.innerHTML = meIcon(icon); mk('b', 'notr', value, d); mk('small', '', label, d); };
+      statTile('check', String(nLearned()), 'Cases learned');
+      statTile('timer', String(nSolves()), 'Solves timed');
+      statTile('chart', b3 < Infinity ? fmtTime(b3) : '–', 'Best 3x3 time');
+      statTile('flame', String(streakBest()), 'Longest streak');
+
+      el('h3', '', 'Today');
+      let g = group();
+      row(g, { icon: 'target', title: "Today's goal", value: Math.min(done, GOAL) + ' / ' + GOAL, done: done >= GOAL });
+      for (const q of questsToday()) row(g, { icon: 'check', title: q.text, value: q.done ? '✓' : q.have + ' / ' + q.need, done: q.done });
+      row(g, { icon: 'snow', title: 'Streak freezes', sub: 'A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.', value: freeze.have + ' / 2' });
+      el('small', 'menote', 'Three small tasks a day. Each gives 15 XP, all three another 30.');
+
+      el('h3', '', 'Your puzzles');
+      g = group();
+      for (const fam of FAMS) {
+        const course = fam === '3x3' ? BEGIN : MORE.find((m) => famOf(m) === fam);
+        const cases = [...ORIGIN.keys()].filter((k) => famOf(ORIGIN.get(k).set) === fam);
+        const known = cases.filter((k) => stat[favKey(k)] === 'learned').length, going = cases.filter((k) => stat[favKey(k)] === 'learning').length;
+        const rec = T.data[fam], ts = rec && rec.solves && rec.solves.length ? timerStats(rec) : null;
+        const bits = [];
+        if (course) { const sn = course.g.filter((x) => learned.has(stepKey(course, x))).length; bits.push(tr('Course') + ' ' + sn + '/' + course.g.length); }
+        if (known || going) bits.push(known + ' ' + tr('learned') + (going ? ', ' + going + ' ' + tr('learning') : ''));
+        if (ts && ts.best !== null) bits.push(tr('Best') + ' ' + fmtTime(ts.best));
+        row(g, { title: fam, plain: true, sub: bits.join(' · '), subplain: true, go: () => selectSet(course || SETS.find((x) => famOf(x) === fam)) });
+      }
+
+      el('h3', '', 'More');
+      g = group();
+      const mine = daily[dayKey()];
+      row(g, { icon: 'day', title: "Today's scramble", sub: mine ? 'A new scramble comes tomorrow.' : 'One 3x3 scramble per day, the same for everyone who uses TwistMentor.', value: mine ? fmtTime(mine) : undefined, go: startDaily });
+      row(g, { icon: 'duel', title: 'Challenge a friend', sub: 'Solve a scramble, then send the link. Your friend gets the same scramble and sees your time to beat. No account needed.', go: () => startDuel(1 + Math.floor(Math.random() * 1e9)) });
+      if (gearData()) row(g, { icon: 'bag', title: 'Which cube should I buy?', sub: 'Cubes, other puzzles, timers, lube and accessories', go: () => openGear('home') });
     }
-    el('h3', '', "Today's scramble");
-    const mine = daily[dayKey()];
-    el('small', '', mine ? 'Your time today: ' + fmtTime(mine) + '. A new scramble comes tomorrow.' : 'One 3x3 scramble per day, the same for everyone who uses TwistMentor.');
-    const go = el('button', 'btn', mine ? 'Try it again' : "Solve today's scramble");
-    go.onclick = startDaily;
-    el('h3', '', 'Challenge a friend');
-    el('small', '', 'Solve a scramble, then send the link. Your friend gets the same scramble and sees your time to beat. No account needed.');
-    el('button', 'btn', '⚔ Start a challenge').onclick = () => startDuel(1 + Math.floor(Math.random() * 1e9));
-    el('h3', '', 'Badges · ' + BADGES.filter((b) => b[3]()).length + ' of ' + BADGES.length);
-    const grid = el('div', 'badges');
-    for (const [icon, name, how, test] of BADGES) {
-      const b = document.createElement('div'), i = document.createElement('i'), t = document.createElement('b'), s = document.createElement('small');
-      b.className = 'badge' + (test() ? ' on' : '');
-      i.textContent = icon; t.textContent = name; s.textContent = how;
-      b.append(i, t, s);
-      grid.appendChild(b);
+
+    if (meTab === 'badges') {
+      const got = BADGES.filter((b) => b[3]()).length;
+      const head = el('div', 'mecount');
+      mk('b', 'notr num', got + ' / ' + BADGES.length, head);
+      mk('div', 'progress', '', head).innerHTML = '<i style="width:' + Math.round(100 * got / BADGES.length) + '%"></i>';
+      for (const grp of ['Learning', 'Trainer', 'Timer', 'Streak']) {
+        el('h3', '', grp);
+        const g = group();
+        for (const [glyph, name, how, test, where] of BADGES) {
+          if (where !== grp) continue;
+          const on = test(), r = mk('div', 'merow mebadge' + (on ? ' on' : ''), '', g), m = mk('span', 'medal notr', '', r);
+          if (glyph[0] === '@') m.innerHTML = meIcon(glyph.slice(1)); else { m.textContent = glyph; if (glyph.length > 2) m.classList.add('sm'); }
+          const t = mk('span', 'metx', '', r);
+          mk('b', '', name, t); mk('small', '', how, t);
+          if (on) mk('span', 'megot', '', r).innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg>';
+        }
+      }
     }
-    el('h3', '', 'Settings');
-    const setrow = (label, control) => { // a field gets a real <label>, so the words name it for screen readers and a tap on them works too
-      const field = /^(INPUT|SELECT)$/.test(control.tagName), r = el(field ? 'label' : 'div', 'setrow'), sp = document.createElement('span');
-      sp.textContent = label;
-      if (!field) { control.setAttribute('role', 'group'); control.setAttribute('aria-label', label); }
-      r.append(sp, control); return r; };
-    if (window.i18n) setrow('Language', langSelect());
-    const look = document.createElement('div');
-    look.className = 'seg';
-    for (const [v, name] of [['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']]) {
-      const b = document.createElement('button');
-      b.className = 'btn' + (theme === v ? ' on' : '');
-      b.textContent = name;
-      b.onclick = () => { theme = v; keep('tt-theme', v); applyTheme(); dirty = true; look.querySelectorAll('.btn').forEach((x) => x.classList.toggle('on', x === b)); };
-      look.appendChild(b);
+
+    if (meTab === 'settings') {
+      let g = group();
+      if (window.i18n) row(g, { icon: 'globe', title: 'Language', control: langSelect(), field: true });
+      const look = document.createElement('div');
+      look.className = 'seg';
+      look.setAttribute('role', 'group'); look.setAttribute('aria-label', 'Look');
+      for (const [v, name] of [['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']]) {
+        const b = mk('button', 'btn' + (theme === v ? ' on' : ''), name, look);
+        b.onclick = () => { theme = v; keep('tt-theme', v); applyTheme(); dirty = true; look.querySelectorAll('.btn').forEach((x) => x.classList.toggle('on', x === b)); };
+      }
+      row(g, { icon: 'sun', title: 'Look', control: look }).classList.add('wrap');
+      const letters = document.createElement('input');
+      letters.type = 'checkbox';
+      letters.checked = cb;
+      letters.onchange = () => { cb = letters.checked; keep('tt-cb', cb ? '1' : ''); dirty = true; };
+      row(g, { icon: 'letters', title: 'Letters on the stickers (helps if colours are hard to tell apart)', control: letters, field: true });
+
+      el('h3', '', 'Move to another device');
+      const card = el('div', 'mecard');
+      mk('small', '', 'Everything is stored on this device only. Save a backup file, send it to your other device (mail, cloud, cable) and load it there. Loading replaces what is on that device.', card);
+      const two = mk('div', 'seg', '', card);
+      const save = mk('button', 'btn', 'Save backup file', two), loadB = mk('button', 'btn', 'Load backup file', two), inp = mk('input', '', '', two);
+      inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';
+      const msg = mk('small', 'warn', '', card);
+      save.onclick = backupSave;
+      loadB.onclick = () => inp.click();
+      inp.onchange = () => { if (inp.files[0]) backupLoad(inp.files[0], msg); };
+
+      if (!standalone()) {
+        el('h3', '', 'Install as an app');
+        const c2 = el('div', 'mecard');
+        mk('small', '', 'Put TwistMentor on your home screen. It then opens like an app, works without internet and keeps your progress safe.', c2);
+        if (installEvt) mk('button', 'btn', 'Install', c2).onclick = () => { installEvt.prompt(); installEvt = null; };
+        else if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) mk('small', '', 'On iPhone or iPad: open this page in Safari, tap the Share button, then “Add to Home Screen”.', c2);
+        else mk('small', '', 'In your browser menu, choose “Install app” or “Add to Home Screen”.', c2);
+      }
     }
-    setrow('Look', look);
-    const letters = document.createElement('input');
-    letters.type = 'checkbox';
-    letters.checked = cb;
-    letters.onchange = () => { cb = letters.checked; keep('tt-cb', cb ? '1' : ''); dirty = true; };
-    setrow('Letters on the stickers (helps if colours are hard to tell apart)', letters);
-    if (!standalone()) {
-      el('h3', '', 'Install as an app');
-      el('small', '', 'Put TwistMentor on your home screen. It then opens like an app, works without internet and keeps your progress safe.');
-      if (installEvt) {
-        el('button', 'btn', 'Install').onclick = () => { installEvt.prompt(); installEvt = null; };
-      } else if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-        el('small', '', 'On iPhone or iPad: open this page in Safari, tap the Share button, then “Add to Home Screen”.');
-      } else el('small', '', 'In your browser menu, choose “Install app” or “Add to Home Screen”.');
+
+    if (meTab === 'help') {
+      let g = group();
+      const words = fold(g, { icon: 'book', title: 'Cube words explained', id: 'words' });
+      for (const [w, d] of WORDS) { const r = mk('div', 'word', '', words); mk('b', '', w, r); mk('span', '', d, r); }
+      if (!TOUCH) { // keyboard shortcuts, listed where a keyboard user can find them
+        const keys = fold(g, { icon: 'keys', title: 'Keyboard shortcuts', id: 'keys' });
+        for (const [k, d] of KEYS) { const r = mk('div', 'word', '', keys); mk('b', 'notr', k, r); mk('span', '', d, r); }
+      }
+      row(g, { icon: 'alert', title: 'Report a mistake', sub: 'Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.', go: () => reportMistake() });
+      el('h3', '', 'About');
+      g = group();
+      const pv = fold(g, { icon: 'lock', title: 'Privacy', id: 'privacy' });
+      mk('small', '', 'TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.', pv);
+      mk('small', '', 'The camera scan works on your device. Pictures are not saved and not sent anywhere.', pv);
+      mk('small', '', 'The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.', pv);
+      mk('small', '', tapWord('Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.'), pv);
+      mk('small', '', 'Reporting a mistake opens GitHub, where you need a free account. What you write there is public.', pv);
+      if (SITE_NOTICE.length) { const sn = fold(g, { icon: 'info', title: 'Site notice', id: 'notice' }); for (const line of SITE_NOTICE) mk('small', 'notr', line, sn); }
+      el('small', 'menote', 'Free. No account. No ads. Works offline.');
+      el('small', 'menote', 'Your progress is saved on this device only.');
     }
-    if (!TOUCH) { // keyboard shortcuts, listed where a keyboard user can find them
-      el('h3', '', 'Keyboard shortcuts').id = 'keys';
-      for (const [k, d] of KEYS) { const r = el('div', 'word'), b = document.createElement('b'), sp = document.createElement('span'); b.textContent = k; b.className = 'notr'; sp.textContent = d; r.append(b, sp); }
-    }
-    el('h3', '', 'Cube words explained').id = 'words';
-    for (const [w, d] of WORDS) { const r = el('div', 'word'), b = document.createElement('b'), sp = document.createElement('span'); b.textContent = w; sp.textContent = d; r.append(b, sp); }
-    el('h3', '', 'Backup and transfer');
-    el('small', '', 'Everything is stored on this device only. Save a backup file, send it to your other device (mail, cloud, cable) and load it there. Loading replaces what is on that device.');
-    const row = el('div', 'seg');
-    const save = document.createElement('button'), loadB = document.createElement('button'), inp = document.createElement('input');
-    save.className = loadB.className = 'btn';
-    save.textContent = '⬇ Save backup file';
-    loadB.textContent = '⬆ Load backup file';
-    inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';
-    const msg = el('small', 'warn', '');
-    save.onclick = backupSave;
-    loadB.onclick = () => inp.click();
-    inp.onchange = () => { if (inp.files[0]) backupLoad(inp.files[0], msg); };
-    row.append(save, loadB, inp);
-    el('h3', '', 'Found a mistake?');
-    el('small', '', 'Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.');
-    el('button', 'btn', 'Report a mistake').onclick = () => reportMistake();
-    el('h3', '', 'About');
-    el('small', '', 'Free. No account. No ads. Works offline.');
-    el('small', '', 'Your progress is saved on this device only.');
-    el('h3', '', 'Privacy').id = 'privacy';
-    el('small', '', 'TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.');
-    el('small', '', 'The camera scan works on your device. Pictures are not saved and not sent anywhere.');
-    el('small', '', 'The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.');
-    el('small', '', tapWord('Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.'));
-    el('small', '', 'Reporting a mistake opens GitHub, where you need a free account. What you write there is public.');
-    if (SITE_NOTICE.length) { el('h3', '', 'Site notice').id = 'notice'; for (const line of SITE_NOTICE) el('small', 'notr', line); }
     box.appendChild(body);
   }
 
@@ -5440,7 +5515,7 @@
     if (e.target.id === 'search' || e.target.id === 'q') { if (e.code === 'Escape') closeVideo(); return; }
     if ($('video')) { if (e.code === 'Escape') closeVideo(); return; }
     if (e.key === '/') { e.preventDefault(); openSearch(); return; }
-    if (e.key === '?' && !TOUCH && !(T.on && T.state !== 'idle')) { e.preventDefault(); showPage('me'); setTimeout(() => { const k = $('keys'); if (k) k.scrollIntoView({ block: 'start' }); }, 50); return; }
+    if (e.key === '?' && !TOUCH && !(T.on && T.state !== 'idle')) { e.preventDefault(); openMe('help', 'keys'); return; }
     if (S.page) return;
     if (T.on) {
       if (e.target.tagName === 'SELECT') return;

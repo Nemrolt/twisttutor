@@ -4740,5 +4740,21 @@ window.TT_LANG = {
  "No solves in this session yet.": "Phiên này chưa có lần giải nào.",
  "Continue": "Tiếp tục",
  "Start": "Bắt đầu",
- "Open": "Mở"
+ "Open": "Mở",
+ "Overview": "Tổng quan",
+ "Help": "Trợ giúp",
+ "Today": "Hôm nay",
+ "Streak": "Chuỗi ngày",
+ "days in a row": "ngày liên tiếp",
+ "day in a row": "ngày liên tiếp",
+ "Cases learned": "Số trường hợp đã học",
+ "Solves timed": "Số lần giải đã bấm giờ",
+ "Best 3x3 time": "Thời gian 3x3 tốt nhất",
+ "Longest streak": "Chuỗi dài nhất",
+ "Streak freezes": "Lượt giữ chuỗi",
+ "Move to another device": "Chuyển sang thiết bị khác",
+ "Save backup file": "Lưu tệp sao lưu",
+ "Load backup file": "Tải tệp sao lưu",
+ "A new scramble comes tomorrow.": "Ngày mai sẽ có công thức xáo mới.",
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "Một lượt giữ chuỗi cứu chuỗi ngày của bạn khi bạn bỏ lỡ một ngày. Cứ 7 ngày liên tiếp bạn nhận được một lượt."
 };

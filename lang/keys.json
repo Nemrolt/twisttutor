@@ -4740,5 +4740,21 @@
  "No solves in this session yet.",
  "Continue",
  "Start",
- "Open"
+ "Open",
+ "Overview",
+ "Help",
+ "Today",
+ "Streak",
+ "days in a row",
+ "day in a row",
+ "Cases learned",
+ "Solves timed",
+ "Best 3x3 time",
+ "Longest streak",
+ "Streak freezes",
+ "Move to another device",
+ "Save backup file",
+ "Load backup file",
+ "A new scramble comes tomorrow.",
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row."
 ]

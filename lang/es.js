@@ -4740,5 +4740,21 @@ window.TT_LANG = {
  "No solves in this session yet.": "Aún no hay resoluciones en esta sesión.",
  "Continue": "Continuar",
  "Start": "Empezar",
- "Open": "Abrir"
+ "Open": "Abrir",
+ "Overview": "Resumen",
+ "Help": "Ayuda",
+ "Today": "Hoy",
+ "Streak": "Racha",
+ "days in a row": "días seguidos",
+ "day in a row": "día seguido",
+ "Cases learned": "Casos aprendidos",
+ "Solves timed": "Resoluciones cronometradas",
+ "Best 3x3 time": "Mejor tiempo en 3x3",
+ "Longest streak": "Racha más larga",
+ "Streak freezes": "Protectores de racha",
+ "Move to another device": "Pasar a otro dispositivo",
+ "Save backup file": "Guardar copia de seguridad",
+ "Load backup file": "Cargar copia de seguridad",
+ "A new scramble comes tomorrow.": "Mañana habrá una mezcla nueva.",
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "Un protector salva tu racha cuando fallas un día. Ganas uno por cada 7 días seguidos."
 };

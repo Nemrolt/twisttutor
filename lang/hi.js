@@ -4740,5 +4740,21 @@ window.TT_LANG = {
  "No solves in this session yet.": "इस सेशन में अभी कोई सॉल्व नहीं है।",
  "Continue": "जारी रखें",
  "Start": "शुरू करें",
- "Open": "खोलें"
+ "Open": "खोलें",
+ "Overview": "सारांश",
+ "Help": "मदद",
+ "Today": "आज",
+ "Streak": "लगातार दिन",
+ "days in a row": "दिन लगातार",
+ "day in a row": "दिन लगातार",
+ "Cases learned": "सीखे गए केस",
+ "Solves timed": "समय के साथ किए गए सॉल्व",
+ "Best 3x3 time": "3x3 का सबसे अच्छा समय",
+ "Longest streak": "सबसे लंबा सिलसिला",
+ "Streak freezes": "सिलसिला बचाने वाले फ़्रीज़",
+ "Move to another device": "दूसरे डिवाइस पर ले जाएँ",
+ "Save backup file": "बैकअप फ़ाइल सहेजें",
+ "Load backup file": "बैकअप फ़ाइल लोड करें",
+ "A new scramble comes tomorrow.": "कल नया स्क्रैम्बल आएगा।",
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "जब आप एक दिन चूक जाते हैं, तो फ़्रीज़ आपका सिलसिला बचाता है। हर लगातार 7 दिनों पर आपको एक मिलता है।"
 };

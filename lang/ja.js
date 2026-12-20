@@ -4740,5 +4740,21 @@ window.TT_LANG = {
  "No solves in this session yet.": "今回はまだ解いていません。",
  "Continue": "続ける",
  "Start": "はじめる",
- "Open": "開く"
+ "Open": "開く",
+ "Overview": "概要",
+ "Help": "ヘルプ",
+ "Today": "今日",
+ "Streak": "連続日数",
+ "days in a row": "日連続",
+ "day in a row": "日連続",
+ "Cases learned": "覚えたケース",
+ "Solves timed": "計測したソルブ数",
+ "Best 3x3 time": "3x3のベストタイム",
+ "Longest streak": "最長の連続日数",
+ "Streak freezes": "連続記録の保護",
+ "Move to another device": "別の端末に移す",
+ "Save backup file": "バックアップファイルを保存",
+ "Load backup file": "バックアップファイルを読み込む",
+ "A new scramble comes tomorrow.": "明日は新しいスクランブルになります。",
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "1日休んでも、保護が連続記録を守ります。7日連続するごとに1つもらえます。"
 };
