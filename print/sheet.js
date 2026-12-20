@@ -435,11 +435,18 @@
   const ICON = '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>';
   E.ICON = ICON;
   // on a narrow screen the pages are shown smaller; printing always uses the real size
+  // (the whole finished sheet is scaled as one picture: iPhone Safari does not shrink text with "zoom", which made text run out of its page)
   function fit() {
     const root = document.getElementById('sheet'), p = root.querySelector('.page');
     if (!p) return;
-    const w = p.offsetWidth + 24, s = Math.min(1, window.innerWidth / w);
-    root.style.zoom = s < 1 ? String(Math.floor(s * 1000) / 1000) : '';
+    const st = root.style, vw = document.documentElement.clientWidth;
+    st.zoom = ''; st.transform = ''; st.width = ''; st.height = '';
+    const pw = p.offsetWidth, s = Math.min(1, (vw - 12) / pw);
+    if (s >= 1) { document.documentElement.style.overflowX = ''; return; }
+    const h = root.offsetHeight;
+    st.width = pw + 'px'; st.height = Math.ceil(h * s) + 'px'; st.transformOrigin = '0 0';
+    st.transform = 'translateX(' + Math.round((vw - pw * s) / 2) + 'px) scale(' + s + ')';
+    document.documentElement.style.overflowX = 'hidden';
   }
 
   window.addEventListener('load', () => {

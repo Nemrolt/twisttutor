@@ -19,7 +19,7 @@
 :lang(zh), :lang(ja) { line-break: strict; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-synthesis: none; -webkit-text-size-adjust: 100%; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-synthesis: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { font-family: var(--font-ui); color: var(--ink); background: #E9EBEF; line-height: var(--lh); hyphens: auto; overflow-wrap: break-word; }
 @media print { body { background: none; } }
 @media screen { #sheet { padding: 6mm 0 12mm; } .page { margin: 0 auto 8mm; box-shadow: 0 1px 2px rgba(14,20,36,.08), 0 8px 24px -8px rgba(14,20,36,.18); } }
@@ -143,4 +143,4 @@ body { font-family: var(--font-ui); color: var(--ink); background: #E9EBEF; line
 .bar .go { display: flex; align-items: center; gap: 8px; font: 600 14px/1 var(--font-ui); color: #fff; background: var(--accent); border: 0; border-radius: 9px; padding: 0 14px; min-height: 40px; cursor: pointer; }
 .bar .go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .missing { padding: 40px 20px; text-align: center; }
-@media print { .bar { display: none !important; } #sheet { zoom: 1 !important; padding: 0 !important; } }
+@media print { .bar { display: none !important; } #sheet { zoom: 1 !important; transform: none !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; } html { overflow: visible !important; } }
