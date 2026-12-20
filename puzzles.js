@@ -57,6 +57,8 @@
       }
     }
     const read = (t) => {
+      const w = /^Dw(['2]?)$/.exec(t); // Dw: everything below the top layer (the bottom face and its corner pieces), turned clockwise as seen from below
+      if (w) return { text: t, axis: V.U, ang: (w[1] ? -120 : 120) * DEG, sel: (d) => d < 1 / 9, q: 1 };
       const m = /^([ULRBulrb])(['2]?)$/.exec(t); // a double turn is the same as a turn the other way
       if (!m) return null;
       const cut = m[1] !== m[1].toUpperCase() ? 5 / 9 : 1 / 9; // small letter = only the tip
