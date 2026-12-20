@@ -4773,5 +4773,6 @@ window.TT_LANG = {
  "Share my last solve": "मेरा पिछला सॉल्व साझा करें",
  "My last solve": "मेरा पिछला सॉल्व",
  "Watch this step": "यह चरण देखें",
- "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "वीडियो में वही चरण हैं। कुछ बातें वहाँ थोड़ी अलग तरह से की जाती हैं। दोनों तरीके काम करते हैं, एक चुन लें।"
+ "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "वीडियो में वही चरण हैं। कुछ बातें वहाँ थोड़ी अलग तरह से की जाती हैं। दोनों तरीके काम करते हैं, एक चुन लें।",
+ "Playing a video connects to YouTube.": "वीडियो चलाने पर YouTube से कनेक्शन बनता है।"
 };

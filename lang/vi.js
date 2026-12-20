@@ -4773,5 +4773,6 @@ window.TT_LANG = {
  "Share my last solve": "Chia sẻ lần giải gần nhất của tôi",
  "My last solve": "Lần giải gần nhất của tôi",
  "Watch this step": "Xem bước này",
- "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "Video dạy cùng các bước. Một vài chi tiết được làm hơi khác. Cả hai cách đều được, hãy chọn một."
+ "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "Video dạy cùng các bước. Một vài chi tiết được làm hơi khác. Cả hai cách đều được, hãy chọn một.",
+ "Playing a video connects to YouTube.": "Khi phát video, trang sẽ kết nối với YouTube."
 };

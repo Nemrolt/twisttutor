@@ -4321,6 +4321,7 @@
       b.onclick = () => playVideo(v, back);
       box.appendChild(b);
     }
+    if (list.length && !box.querySelector('.ytnote')) { const n = document.createElement('small'); n.className = 'ytnote'; n.textContent = 'Playing a video connects to YouTube.'; box.appendChild(n); } // said before the tap, not after
   }
   // the "Videos" button next to the title: tutorials for this section + a YouTube search for the current case
   function openVideos() {
