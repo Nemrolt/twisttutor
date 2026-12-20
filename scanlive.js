@@ -1,0 +1,161 @@
+// The camera scan window of the 3x3, without a grid: hold any side to the camera, it is captured once it is held still,
+// sides in any order and any turn. When the cube is decided (often after five sides) the result goes to the colour entry,
+// where uncertain stickers carry a ring. Uses scan.js (CubeModel, Detect, Scanner). Pictures never leave the device.
+(function (root) {
+  'use strict';
+  const M = root.CubeModel, D = root.Detect, Sc = root.Scanner;
+  const SIZE = 480; // the camera picture is read as a square of this size, the same square the learner sees
+
+  // The scan without a screen: one picture in, what to tell the learner out. Tests drive it with generated pictures.
+  function Flow(schemeName) {
+    const scheme = M.SCHEMES[schemeName] || M.SCHEMES.yellow;
+    let session = Sc.Session(), pending = null, result = null;
+    const finish = (r, how) => { result = { st: r.st.slice(), check: r.check.slice(), how, valid: M.validate(r.st) }; return result; };
+    function afterCapture() {
+      const n = session.sides.length;
+      if (n === 5) {
+        const r = Sc.resolve(session.sides, scheme);
+        if (!r.ask && !r.needSixth && !r.check.length) return finish(r, 'five');
+        pending = r; // keep scanning for the sixth side, or answer one question about one sticker
+        return null;
+      }
+      if (n >= 6) return finish(Sc.resolve(session.sides, scheme), 'six');
+      return null;
+    }
+    function feed(img) {
+      if (result) return { status: '', done: result };
+      const det = D.detect(img);
+      let sum = 0; for (let i = 0; i < img.data.length; i += 64) sum += img.data[i] + img.data[i + 1] + img.data[i + 2];
+      const dark = sum / (img.data.length / 64) / 3 < 45;
+      const out = session.onFrame(det), n = session.sides.length, last = pending ? 'Nearly done. Show the last side' : 'Show a side you have not scanned yet';
+      let status = '', hint = '';
+      if (out.state === 'searching') status = n ? last : 'Hold any side of the cube to the camera';
+      else if (out.state === 'steady') status = out.progress ? 'Hold still' : 'Hold the side a little closer and straighter';
+      else if (out.state === 'duplicate') status = 'You scanned this side already. Show another side';
+      else status = pending ? last : 'Side scanned. Turn the cube to another side';
+      if (dark) hint = 'It is quite dark. More light helps.';
+      else if (det && det.found < 7 && det.info.some((s) => s.glare > 0.3)) hint = 'A bright reflection is on the cube. Tilt it a little.';
+      else if (!det && !n) hint = 'Show the whole side, filling about a third of the picture.';
+      let done = null;
+      if (out.captured) done = afterCapture();
+      return { det, out, status, hint, captured: !!out.captured, done, ask: pending && pending.ask };
+    }
+    // The answer to the one question: the cube that has this colour on the asked sticker.
+    function answer(letter) {
+      if (!pending || !pending.ask) return null;
+      const st = pending.ask.cands.find((c) => c[pending.ask.tile] === letter);
+      return st ? finish(Object.assign({}, pending, { st }), 'answer') : null;
+    }
+    function undo() { session.undo(); pending = null; result = null; }
+    return { feed, answer, undo, get sides() { return session.sides; }, get pending() { return pending; }, get result() { return result; } };
+  }
+
+  // The window. ctx: { box, scheme, name(letter) -> colour word, hex(letter) -> colour, alive() -> window still open,
+  //   setStream(stream), done(st, check), byHand(), grid() }
+  function open(ctx) {
+    const flow = Flow(ctx.scheme), mk = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+    const stat = mk('p', 'scanstat', '', ctx.box), frame = mk('div', 'scanbox', '', ctx.box);
+    const video = mk('video', '', '', frame), over = mk('canvas', '', '', frame), hint = mk('small', 'scanhint', '', ctx.box);
+    const row = mk('div', 'scanrow', '', ctx.box), done = mk('div', 'scandone', '', row), count = mk('span', 'scancount', '', row);
+    const ask = mk('div', 'scanask', '', ctx.box), seg = mk('div', 'seg scanbtns', '', ctx.box);
+    mk('small', 'scannote', 'Use even light without glare. The pictures stay on your device; nothing is sent anywhere.', ctx.box);
+    video.playsInline = true; video.muted = true; video.autoplay = true; video.setAttribute('playsinline', '');
+    over.width = over.height = SIZE;
+    const grab = document.createElement('canvas'); grab.width = grab.height = SIZE;
+    const gctx = grab.getContext('2d', { willReadFrequently: true }), octx = over.getContext('2d');
+    for (let i = 0; i < 6; i++) { const s = mk('span', 'scanwait', '', done); for (let j = 0; j < 9; j++) mk('b', '', '', s); }
+    const icon = (path) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
+    const btn = (text, path, fn) => { const b = mk('button', 'btn', '', seg); b.innerHTML = icon(path); mk('span', '', text, b); b.onclick = fn; return b; };
+    const undo = btn('Undo last side', '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', () => { flow.undo(); paint(); setStat('Show a side you have not scanned yet', ''); });
+    btn('Enter the colours by hand', '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>', () => { stop(); ctx.byHand(); });
+    btn('Scan with the grid instead', '<path d="M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>', () => { stop(); ctx.grid(); });
+    let running = true, flash = 0, lastStat = '', lastHint = '';
+    function setStat(s, h) { if (s !== lastStat) { stat.textContent = s; lastStat = s; } if (h !== lastHint) { hint.textContent = h; lastHint = h; } }
+    function paint() {
+      const sides = flow.sides;
+      [...done.children].forEach((s, i) => {
+        const side = sides[i];
+        s.className = side ? '' : 'scanwait';
+        [...s.children].forEach((b, j) => { b.style.background = side ? 'rgb(' + side.rgb[j].map(Math.round).join(',') + ')' : ''; });
+      });
+      count.textContent = sides.length + ' of 6 sides scanned';
+      undo.disabled = !sides.length;
+      paintAsk();
+    }
+    function paintAsk() {
+      const p = flow.pending, a = p && p.ask;
+      ask.textContent = '';
+      ask.style.display = a ? '' : 'none';
+      if (!a) return;
+      const up = { U: 'B', D: 'F' }[a.side] || 'U'; // the same way up as the side is drawn (CubeModel.GRID)
+      mk('b', '', 'Or answer one question instead of showing the last side', ask);
+      const inner = mk('div', 'scanq', '', ask), face = mk('div', 'scanface', '', inner);
+      M.GRID[a.side].forEach((loc) => {
+        const t = mk('b', '', '', face), same = a.cands.every((c) => c[loc] === a.cands[0][loc]);
+        if (loc === a.tile) t.className = 'scanmark';
+        else if (same) t.style.background = ctx.hex(a.cands[0][loc]);
+      });
+      mk('p', '', 'Turn the cube so that the ' + ctx.name(a.side) + ' centre faces you and the ' + ctx.name(up) + ' centre is on top. What colour is the sticker with the ring?', inner);
+      const chips = mk('div', 'seg scanchips', '', ask);
+      setTimeout(() => { if (ask.isConnected && ask.scrollIntoView) ask.scrollIntoView({ block: 'nearest' }); }, 0); // on a phone the question would sit below the screen
+      for (const l of a.choices) {
+        const b = mk('button', 'btn', '', chips), sw = mk('i', '', '', b);
+        sw.style.background = ctx.hex(l); mk('span', '', ctx.name(l), b);
+        b.onclick = () => { const r = flow.answer(l); if (r) end(r); };
+      }
+    }
+    function drawOver(f) {
+      octx.clearRect(0, 0, SIZE, SIZE);
+      const det = f && f.det, now = Date.now();
+      if (!det) return;
+      const good = det.found >= 7, cap = now < flash;
+      octx.lineJoin = 'round';
+      octx.lineWidth = 4; octx.strokeStyle = cap ? '#4CC38A' : good ? '#ffffff' : 'rgba(255,255,255,.45)';
+      octx.beginPath(); det.quad.forEach(([x, y], i) => (i ? octx.lineTo(x, y) : octx.moveTo(x, y))); octx.closePath(); octx.stroke();
+      det.cells.forEach(([x, y], j) => { octx.beginPath(); octx.arc(x, y, 7, 0, 7); octx.fillStyle = 'rgb(' + det.colours[j].map(Math.round).join(',') + ')'; octx.fill(); octx.lineWidth = 2; octx.strokeStyle = 'rgba(11,16,32,.85)'; octx.stroke(); });
+      if (f.out && f.out.state === 'steady' && f.out.progress) { // a ring round the centre that closes while the side is held still
+        const c = det.cells[4]; octx.beginPath(); octx.arc(c[0], c[1], 20, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * f.out.progress);
+        octx.lineWidth = 5; octx.strokeStyle = '#6BA4FF'; octx.stroke();
+      }
+    }
+    function step(img) { // one picture, from the camera or from a test
+      if (!running) return null;
+      const f = flow.feed(img);
+      if (f.captured) { flash = Date.now() + 500; if (navigator.vibrate) navigator.vibrate(40); paint(); }
+      drawOver(f);
+      if (f.done) { end(f.done); return f; }
+      setStat(f.status, f.hint);
+      return f;
+    }
+    function end(r) { stop(); ctx.done(r.st, r.check, r.how); }
+    let stream = null;
+    function stop() { running = false; if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } }
+    function tick() {
+      if (!running) return;
+      if (!ctx.alive()) { stop(); return; }
+      const vw = video.videoWidth, vh = video.videoHeight;
+      if (vw && vh && !video.paused) {
+        const s = Math.min(vw, vh);
+        gctx.drawImage(video, (vw - s) / 2, (vh - s) / 2, s, s, 0, 0, SIZE, SIZE);
+        step(gctx.getImageData(0, 0, SIZE, SIZE));
+      }
+      setTimeout(() => (video.requestVideoFrameCallback ? video.requestVideoFrameCallback(tick) : requestAnimationFrame(tick)), 60); // about 10 pictures a second
+    }
+    paint();
+    setStat('Hold any side of the cube to the camera', '');
+    const noCamera = () => { // only the two ways out are left
+      setStat('The camera cannot be used here (no permission, or no camera).', 'Enter the colours by hand, or use photos with the grid scan.');
+      frame.style.display = row.style.display = undo.style.display = 'none';
+    };
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) noCamera();
+    else navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }).then((s) => {
+      if (!running || !ctx.alive()) { s.getTracks().forEach((t) => t.stop()); return; } // closed in the meantime
+      stream = s; ctx.setStream(s); video.srcObject = s;
+      const go = video.play(); if (go && go.catch) go.catch(() => {});
+      tick();
+    }).catch(() => { if (running) noCamera(); });
+    return { feed: step, flow, stop };
+  }
+
+  root.ScanLive = { Flow, open, SIZE };
+})(typeof window !== "undefined" ? window : globalThis);

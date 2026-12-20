@@ -350,7 +350,7 @@
       hits = picking || painting || F.on ? [] : null;
       if (S.model && !picking && !painting) Z.render(ctx, cw, ch, S.model, { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, anim, zoom: 0.92, letters: cb && PZ_LETTERS, hits: F.on ? hits : null });
       else if (painting && X.puz) Z.render(ctx, cw, ch, paintedModel(X.puz, X.pst), { yaw: S.yaw - DEFAULT_VIEW.yaw - 0.45, pitch: S.pitch - DEFAULT_VIEW.pitch + 0.45, zoom: 0.92, hits, letters: cb && PZ_LETTERS });
-      else if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, letters: cb, zoom: X.size === 5 ? 1.15 : 1 }); // 150 stickers: a bigger picture, so each one is easier to tap
+      else if (painting) C.draw3D(ctx, cw, ch, PAINT_CUBE[X.size], { yaw: S.yaw, pitch: S.pitch, hits, paint: paintColor, ring: ringAt, letters: cb, zoom: X.size === 5 ? 1.15 : 1 }); // 150 stickers: a bigger picture, so each one is easier to tap
       else
       C.draw3D(ctx, cw, ch, picking ? C.crossPickState(P.placements) : S.cubies,
         { yaw: S.yaw, pitch: S.pitch, scheme: Q.on && Q.neutral && Q.kase && C.SCHEMES.any ? 'any' : S.scheme, mask: mask(), anim, hits, letters: cb, marks: picking ? null : marks });
@@ -1570,6 +1570,28 @@
       scanStream = stream; video.srcObject = stream;
     }).catch(() => { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; });
   }
+  // The 3x3 scan without a grid (scan.js, scanlive.js): any side, any order, captured when held still. The grid scan above stays as a fallback.
+  const RING_MSG = 'Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and tap a sticker to correct it. Then press Solve.';
+  const RING_FIND = 'Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and tap a sticker to correct it. Then press Find my case.';
+  let scanLiveNow = null; // the open window, so that tests can feed it pictures
+  function scanLive() {
+    const box = videoModal('Scan with the camera');
+    box.classList.add('scanlive');
+    scanLiveNow = window.ScanLive.open({
+      box, scheme: S.scheme, name: colorName, hex: (f) => C.SCHEMES[S.scheme][f],
+      alive: () => box.isConnected, setStream: (s) => { scanStream = s; },
+      done: (st, check) => {
+        X.st = st.slice(); markManual();
+        X.check = check.length ? { locs: new Set(check), st: st.slice() } : null;
+        X.msg = tapWord(check.length ? RING_MSG : 'Scanned. Check every side against your cube and tap a sticker to correct it. Then press Solve.');
+        scanLiveNow = null; closeVideo(); showFull();
+      },
+      byHand: () => { scanLiveNow = null; closeVideo(); showFull(); },
+      grid: () => { scanLiveNow = null; scanCube(); },
+    });
+  }
+  // a ring on the stickers the scan was unsure about, until they are tapped or changed
+  const ringAt = (pos, d) => { if (!X.check || X.puz || X.size !== 3) return false; const i = xLoc(pos, d); return X.check.locs.has(i) && X.st[i] === X.check.st[i]; };
 
   // ---------- camera scan for every other puzzle: one picture per side, the outline on the camera picture has the shape of that side ----------
   const v3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
@@ -1733,7 +1755,7 @@
       scanStream = stream; video.srcObject = stream;
     }).catch(() => { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; });
   }
-  const scanStart = () => (X.puz || X.size !== 3 ? scanPuzzle() : scanCube());
+  const scanStart = () => (X.puz || X.size !== 3 ? scanPuzzle() : window.ScanLive ? scanLive() : scanCube());
 
   // ---------- guides: what to learn next, play any algorithm, competitions, print sheet ----------
   const TOKEN = /^(?:[RLUDFBMESrludfbxyz]|[RLUDFB]w)(?:2|'|2')?$/;
@@ -2604,6 +2626,7 @@
         if (X.bad) { X.st[i] = was[0]; X.man[i] = was[1]; }
       }
     }
+    if (!X.bad && X.check) X.check.locs.delete(i);
     autoFill();
     X.msg = '';
     const used = (f) => X.st.filter((v) => v === f).length;
@@ -2976,7 +2999,7 @@
     scan.onclick = scanStart;
     row.append(back, scan);
     el('p', '', tapWord('Scan your cube with the camera, or tap its colours on the picture. Then press Find my case.'));
-    if (/^Scanned\./.test(X.msg)) X.msg = tapWord('Scanned. Check every side against your cube and tap a sticker to correct it. Then press Find my case.');
+    if (/^Scanned\./.test(X.msg)) X.msg = tapWord(/ring/.test(X.msg) ? RING_FIND : 'Scanned. Check every side against your cube and tap a sticker to correct it. Then press Find my case.');
   }
   function findNow() { // the same checks as Solve, then the answer on the set page
     const set = FIND.set, bad = V.check(X.st);
@@ -5873,5 +5896,5 @@
     row.append($('search'), b);
     b.style.display = findOk(S.set) ? '' : 'none';
   }
-  window.__tt = { scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve }; // handy for debugging in the console
+  window.__tt = { scanLive: () => scanLiveNow, scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve }; // handy for debugging in the console
 })();

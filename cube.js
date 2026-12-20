@@ -347,6 +347,11 @@
         ctx.lineWidth = Math.max(0.5, focal / dist * 0.09 * sc);
         ctx.fill();
         ctx.stroke();
+        if (opts.ring && opts.ring(c.pos, d)) { // a sticker to check (camera scan): a white ring with a dark edge, seen on every colour
+          const u = focal / dist * sc;
+          path(quad(0.47)); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, u * 0.09); ctx.stroke();
+          path(quad(0.36)); ctx.strokeStyle = BODY; ctx.lineWidth = Math.max(1, u * 0.035); ctx.stroke();
+        }
         if (opts.letters && LETTER[col]) {
           ctx.font = '700 ' + Math.round(focal / dist * 0.42 * sc) + 'px sans-serif';
           ctx.textAlign = 'center';
