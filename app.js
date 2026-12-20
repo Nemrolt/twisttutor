@@ -4357,6 +4357,7 @@
   function addHint(box) {
     const id = S.set.id === 'Patterns' ? 'Patterns' : ALGSETS.includes(S.set) ? 'ALGS' : S.set.id, text = HINT[id];
     if (!text || seen.includes(id)) return;
+    if (window.TTGuide && window.TTGuide.busy()) return; // the first-visit guide is speaking: this tip waits for the next visit to this place
     const done = () => { seen.push(id); store('tt-hints', seen); };
     if (id === 'TIMER' && $('thint')) box = $('thint'); // the timer's hint sits in the main area, under the big time, in both views and on a phone
     else if (isPhone() && !document.body.classList.contains('lists')) { // the panel is too small for a card
@@ -5118,6 +5119,7 @@
         const keys = fold(g, { icon: 'keys', title: 'Keyboard shortcuts', id: 'keys' });
         for (const [k, d] of KEYS) { const r = mk('div', 'word', '', keys); mk('b', 'notr', k, r); mk('span', '', d, r); }
       }
+      if (window.TTGuide) row(g, { icon: 'info', title: 'Show the guide again', sub: 'The short tips about the tabs come back, once each.', go: () => window.TTGuide.again() });
       row(g, { icon: 'alert', title: 'Report a mistake', sub: 'Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.', go: () => reportMistake() });
       el('h3', '', 'About');
       g = group();
