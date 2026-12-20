@@ -4756,5 +4756,18 @@ window.TT_LANG = {
  "Save backup file": "बैकअप फ़ाइल सहेजें",
  "Load backup file": "बैकअप फ़ाइल लोड करें",
  "A new scramble comes tomorrow.": "कल नया स्क्रैम्बल आएगा।",
- "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "जब आप एक दिन चूक जाते हैं, तो फ़्रीज़ आपका सिलसिला बचाता है। हर लगातार 7 दिनों पर आपको एक मिलता है।"
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "जब आप एक दिन चूक जाते हैं, तो फ़्रीज़ आपका सिलसिला बचाता है। हर लगातार 7 दिनों पर आपको एक मिलता है।",
+ "Profile": "प्रोफ़ाइल",
+ "Statistics": "आँकड़े",
+ "Latest badges": "नए बैज",
+ "Show all": "सभी देखें",
+ "Friends": "दोस्त",
+ "Share my best time": "मेरा सबसे अच्छा समय साझा करें",
+ "Share my progress": "मेरी प्रगति साझा करें",
+ "Invite a friend": "किसी दोस्त को बुलाएँ",
+ "My best 3x3 time": "मेरा 3x3 का सबसे अच्छा समय",
+ "Can you beat it?": "क्या आप इसे हरा सकते हैं?",
+ "Open the timer": "टाइमर खोलें",
+ "Your name": "आपका नाम",
+ "Change colour": "रंग बदलें"
 };

@@ -4756,5 +4756,18 @@ window.TT_LANG = {
  "Save backup file": "バックアップファイルを保存",
  "Load backup file": "バックアップファイルを読み込む",
  "A new scramble comes tomorrow.": "明日は新しいスクランブルになります。",
- "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "1日休んでも、保護が連続記録を守ります。7日連続するごとに1つもらえます。"
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "1日休んでも、保護が連続記録を守ります。7日連続するごとに1つもらえます。",
+ "Profile": "プロフィール",
+ "Statistics": "統計",
+ "Latest badges": "最新のバッジ",
+ "Show all": "すべて表示",
+ "Friends": "友だち",
+ "Share my best time": "ベストタイムをシェア",
+ "Share my progress": "進み具合をシェア",
+ "Invite a friend": "友だちを招待",
+ "My best 3x3 time": "私の3x3ベストタイム",
+ "Can you beat it?": "超えられる？",
+ "Open the timer": "タイマーを開く",
+ "Your name": "あなたの名前",
+ "Change colour": "色を変える"
 };

@@ -4756,5 +4756,18 @@ window.TT_LANG = {
  "Save backup file": "Lưu tệp sao lưu",
  "Load backup file": "Tải tệp sao lưu",
  "A new scramble comes tomorrow.": "Ngày mai sẽ có công thức xáo mới.",
- "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "Một lượt giữ chuỗi cứu chuỗi ngày của bạn khi bạn bỏ lỡ một ngày. Cứ 7 ngày liên tiếp bạn nhận được một lượt."
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "Một lượt giữ chuỗi cứu chuỗi ngày của bạn khi bạn bỏ lỡ một ngày. Cứ 7 ngày liên tiếp bạn nhận được một lượt.",
+ "Profile": "Hồ sơ",
+ "Statistics": "Thống kê",
+ "Latest badges": "Huy hiệu mới nhất",
+ "Show all": "Xem tất cả",
+ "Friends": "Bạn bè",
+ "Share my best time": "Chia sẻ thời gian tốt nhất của tôi",
+ "Share my progress": "Chia sẻ tiến độ của tôi",
+ "Invite a friend": "Mời một người bạn",
+ "My best 3x3 time": "Thời gian 3x3 tốt nhất của tôi",
+ "Can you beat it?": "Bạn có vượt qua được không?",
+ "Open the timer": "Mở đồng hồ bấm giờ",
+ "Your name": "Tên của bạn",
+ "Change colour": "Đổi màu"
 };

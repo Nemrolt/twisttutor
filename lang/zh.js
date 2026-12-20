@@ -4756,5 +4756,18 @@ window.TT_LANG = {
  "Save backup file": "保存备份文件",
  "Load backup file": "载入备份文件",
  "A new scramble comes tomorrow.": "明天会有新的打乱。",
- "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "漏掉一天时，连续保护会保住你的连续天数。每连续练习 7 天可获得一个。"
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "漏掉一天时，连续保护会保住你的连续天数。每连续练习 7 天可获得一个。",
+ "Profile": "个人主页",
+ "Statistics": "统计",
+ "Latest badges": "最新徽章",
+ "Show all": "查看全部",
+ "Friends": "朋友",
+ "Share my best time": "分享我的最佳成绩",
+ "Share my progress": "分享我的进度",
+ "Invite a friend": "邀请朋友",
+ "My best 3x3 time": "我的三阶最佳成绩",
+ "Can you beat it?": "你能超过吗？",
+ "Open the timer": "打开计时器",
+ "Your name": "你的名字",
+ "Change colour": "更换颜色"
 };

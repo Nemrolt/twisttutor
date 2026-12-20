@@ -4756,5 +4756,18 @@ window.TT_LANG = {
  "Save backup file": "Salvar arquivo de backup",
  "Load backup file": "Carregar arquivo de backup",
  "A new scramble comes tomorrow.": "Amanhã vem um embaralhamento novo.",
- "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "Um protetor salva sua sequência quando você perde um dia. Você ganha um a cada 7 dias seguidos."
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "Um protetor salva sua sequência quando você perde um dia. Você ganha um a cada 7 dias seguidos.",
+ "Profile": "Perfil",
+ "Statistics": "Estatísticas",
+ "Latest badges": "Últimas medalhas",
+ "Show all": "Ver todas",
+ "Friends": "Amigos",
+ "Share my best time": "Compartilhar meu melhor tempo",
+ "Share my progress": "Compartilhar meu progresso",
+ "Invite a friend": "Convidar um amigo",
+ "My best 3x3 time": "Meu melhor tempo no 3x3",
+ "Can you beat it?": "Você consegue bater?",
+ "Open the timer": "Abrir o cronômetro",
+ "Your name": "Seu nome",
+ "Change colour": "Mudar a cor"
 };

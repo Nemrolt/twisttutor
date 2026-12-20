@@ -4476,8 +4476,8 @@
   const nSolves = () => Object.values(T.data).reduce((n, r) => n + (r.solves ? r.solves.length : r.last ? r.last.length : 0), 0);
   const best3 = () => { const r = T.data['3x3']; return r && r.solves ? Math.min(Infinity, ...r.solves.map(eff)) : Infinity; };
   const BADGES = [
-    ['@flag', 'First step', 'Mark one beginner step as learned', () => learned.size >= 1, 'Learning'],
-    ['@check', 'Course complete', 'Mark all 8 beginner steps as learned', () => BEGIN.g.every((g) => learned.has(g.n)), 'Learning'],
+    ['1st', 'First step', 'Mark one beginner step as learned', () => learned.size >= 1, 'Learning'],
+    ['8/8', 'Course complete', 'Mark all 8 beginner steps as learned', () => BEGIN.g.every((g) => learned.has(g.n)), 'Learning'],
     ['10', '10 cases', 'Have 10 cases marked as learned', () => nLearned() >= 10, 'Learning'],
     ['50', '50 cases', 'Have 50 cases marked as learned', () => nLearned() >= 50, 'Learning'],
     ['100', '100 cases', 'Have 100 cases marked as learned', () => nLearned() >= 100, 'Learning'],
@@ -4485,8 +4485,8 @@
     ['PLL', 'PLL complete', 'All 21 PLL cases learned', () => nLearned('PLL') >= setSize('PLL'), 'Learning'],
     ['F2L', 'F2L complete', 'All 41 F2L cases learned', () => nLearned('F2L') >= setSize('F2L'), 'Learning'],
     ['100', '100 reviews', 'Rate 100 cases in the trainer', () => tally.rev >= 100, 'Trainer'],
-    ['@target', 'Sharp eye', '10 quiz answers right in a row', () => tally.run >= 10, 'Trainer'],
-    ['@timer', 'First time', 'Time your first solve', () => nSolves() >= 1, 'Timer'],
+    ['×10', 'Sharp eye', '10 quiz answers right in a row', () => tally.run >= 10, 'Trainer'],
+    ['GO', 'First time', 'Time your first solve', () => nSolves() >= 1, 'Timer'],
     ['100', '100 solves', 'Time 100 solves', () => nSolves() >= 100, 'Timer'],
     ['1k', '1,000 solves', 'Time 1,000 solves', () => nSolves() >= 1000, 'Timer'],
     ['<60', 'Under a minute', 'Solve the 3x3 in under 60 seconds', () => best3() < 60000, 'Timer'],
@@ -4695,6 +4695,55 @@
     info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.500M12 7.500h.01"/>',
   };
   const meIcon = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ME_ICONS[name] || TILE_ICONS[name] || '') + '</svg>';
+  // small drawn pictures for the Me page: one per puzzle, a cube-shaped medal, a flame
+  function puzSvg(fam) {
+    const T = [50, 6], RT = [90, 28], RB = [90, 72], B = [50, 94], LB = [10, 72], LT = [10, 28], C = [50, 50];
+    const lerp = (a, b, t) => [+(a[0] + (b[0] - a[0]) * t).toFixed(1), +(a[1] + (b[1] - a[1]) * t).toFixed(1)];
+    const L = (a, b) => 'M' + a.join(' ') + 'L' + b.join(' ');
+    const pts = (a) => a.map((p) => p.join(',')).join(' ');
+    let fills = '', lines = '';
+    if (fam === 'Pyraminx') {
+      const a = [50, 8], b = [93, 86], c = [7, 86];
+      fills = '<polygon points="' + pts([a, b, c]) + '" fill="#2EAD4B"/>';
+      for (const i of [1, 2]) lines += L(lerp(a, b, i / 3), lerp(a, c, i / 3)) + L(lerp(b, a, i / 3), lerp(b, c, i / 3)) + L(lerp(c, a, i / 3), lerp(c, b, i / 3));
+      lines += 'M' + pts([a, b, c]).replace(/ /g, 'L') + 'Z';
+    } else if (fam === 'Megaminx') {
+      const ring = (r) => [0, 1, 2, 3, 4].map((k) => { const an = (-90 + 72 * k) * Math.PI / 180; return [+(50 + r * Math.cos(an)).toFixed(1), +(52 + r * Math.sin(an)).toFixed(1)]; });
+      const out = ring(46), inn = ring(21);
+      fills = '<clipPath id="mgclip"><polygon points="' + pts(out) + '"/></clipPath><polygon points="' + pts(out) + '" fill="#F2F4F8"/><polygon points="' + pts(inn) + '" fill="#FFD500"/>';
+      let cuts = '';
+      for (let k = 0; k < 5; k++) { const p = inn[k], q = inn[(k + 1) % 5]; cuts += L(lerp(p, q, -3), lerp(p, q, 4)); }
+      fills += '<path d="' + cuts + '" clip-path="url(#mgclip)" fill="none" stroke="#0B1020" stroke-width="3"/>';
+      lines = 'M' + pts(out).replace(/ /g, 'L') + 'Z';
+    } else {
+      const faces = [[LT, T, RT, C, '#FFD500'], [LT, C, B, LB, '#1E6BFF'], [C, RT, RB, B, '#E53935']], n = parseInt(fam, 10) || 0;
+      for (const [a, b, c, d, col] of faces) {
+        fills += '<polygon points="' + pts([a, b, c, d]) + '" fill="' + col + '"/>';
+        if (n) for (let i = 1; i < n; i++) lines += L(lerp(a, b, i / n), lerp(d, c, i / n)) + L(lerp(a, d, i / n), lerp(b, c, i / n));
+        else { const m = [lerp(a, b, .5), lerp(b, c, .5), lerp(c, d, .5), lerp(d, a, .5)]; lines += 'M' + pts(m).replace(/ /g, 'L') + 'Z'; } // Skewb: a diamond on each side
+      }
+      lines += 'M' + pts([T, RT, RB, B, LB, LT]).replace(/ /g, 'L') + 'Z' + L(C, LT) + L(C, RT) + L(C, B);
+    }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' + fills + '<path d="' + lines + '" fill="none" stroke="#0B1020" stroke-width="' + (parseInt(fam, 10) > 4 ? 2.2 : 3) + '" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+  const MEDAL_COL = { Learning: ['#7FB2FF', '#2A66E8', '#1B49B5', '#fff'], Trainer: ['#6FE0AC', '#1FA56B', '#12794D', '#fff'], Timer: ['#FFA98C', '#E5532E', '#AE391B', '#fff'], Streak: ['#FFE685', '#F5B700', '#C58B00', '#2A1E00'] };
+  function medalSvg(glyph, grp, on) { // a little cube seen from its corner; coloured once the badge is earned
+    const c = on ? MEDAL_COL[grp] : null, f = (i) => (c ? 'fill="' + c[i] + '"' : 'class="m' + i + '"');
+    const size = glyph.length <= 2 ? 34 : glyph.length === 3 ? 25 : 20;
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="10,28 50,6 90,28 50,50" ' + f(0) + '/><polygon points="10,28 50,50 50,94 10,72" ' + f(1) + '/><polygon points="50,50 90,28 90,72 50,94" ' + f(2) + '/>'
+      + '<path d="M50 6 90 28V72L50 94 10 72V28Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linejoin="round"/>'
+      + '<text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="' + size + '" ' + (c ? 'fill="' + c[3] + '"' : 'class="mt"') + '>' + glyph.replace('<', '&lt;') + '</text></svg>';
+  }
+  const flameSvg = () => '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF4B1F"/><stop offset="1" stop-color="#FFA62E"/></linearGradient></defs>'
+    + '<path class="f1" d="M32 4C36 16 50 24 50 42 50 54 42 62 32 62S14 54 14 42C14 32 20 28 23 20 25 26 28 28 30 28 28 20 29 10 32 4Z"/>'
+    + '<path class="f2" d="M32 30C35 37 41 41 41 49 41 56 37 60 32 60S23 56 23 49C23 44 26 41 28 37 29 40 30.5 41 32 41 31 37 31 33 32 30Z"/>'
+    + '<path class="f3" d="M32 44C34 48 36 50 36 54 36 57.5 34 60 32 60S28 57.5 28 54C28 50 30.5 48 32 44Z"/></svg>';
+  const AVA = ['#2A66E8', '#F5B700', '#1FA56B', '#E5532E', '#F28C1E', '#8A93A8'];
+  function shareOut(text, link) {
+    if (navigator.share) navigator.share({ title: 'TwistMentor', text, url: link }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link).then(() => toast('Link copied — paste it into a message'), () => window.prompt('', text + ' ' + link));
+    else window.prompt('', text + ' ' + link);
+  }
   let meTab = 'overview', meKeep = false; // the Me page opens on its overview, unless a link asks for one of its other parts
   function openMe(tab, id) {
     meTab = tab; meKeep = true;
@@ -4708,7 +4757,7 @@
     body.className = 'vlist prog me';
     const mk = (tag, cls, text, into) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (into || body).appendChild(e); return e; };
     const el = (tag, cls, text) => mk(tag, cls, text);
-    const TABS = [['overview', 'Overview', 'Your progress'], ['badges', 'Badges', 'Badges'], ['settings', 'Settings', 'Settings'], ['help', 'Help', 'Help']];
+    const TABS = [['overview', 'Profile', ''], ['badges', 'Badges', 'Badges'], ['settings', 'Settings', 'Settings'], ['help', 'Help', 'Help']];
     const tabs = el('div', 'metabs');
     tabs.setAttribute('role', 'tablist');
     for (const [id, name] of TABS) {
@@ -4716,12 +4765,12 @@
       b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', meTab === id ? 'true' : 'false');
       b.onclick = () => { meTab = id; meKeep = true; box.textContent = ''; buildMe(box); box.scrollTop = 0; };
     }
-    el('h2', 'big', TABS.find((t) => t[0] === meTab)[2]);
+    if (meTab !== 'overview') el('h2', 'big', TABS.find((t) => t[0] === meTab)[2]);
     // one group of rows: icon, words, and a value, a control or an arrow at the end
     const group = () => el('div', 'megroup');
     const row = (g, o) => {
       const r = mk(o.go ? 'button' : o.field ? 'label' : 'div', 'merow' + (o.done ? ' done' : ''), '', g);
-      if (o.icon) mk('span', 'meic', '', r).innerHTML = meIcon(o.icon);
+      if (o.icon) mk('span', 'meic' + (o.tint ? ' t-' + o.tint : ''), '', r).innerHTML = meIcon(o.icon);
       const t = mk('span', 'metx', '', r);
       mk('b', o.plain ? 'notr' : '', o.title, t);
       if (o.sub) mk('small', o.subplain ? 'notr' : '', o.sub, t);
@@ -4733,7 +4782,7 @@
     const fold = (g, o) => { // a row that opens in place
       const d = mk('details', 'mefold', '', g), s = mk('summary', 'merow', '', d);
       if (o.id) d.id = o.id;
-      mk('span', 'meic', '', s).innerHTML = meIcon(o.icon);
+      mk('span', 'meic' + (o.tint ? ' t-' + o.tint : ''), '', s).innerHTML = meIcon(o.icon);
       mk('b', '', o.title, mk('span', 'metx', '', s));
       mk('i', 'mego', '›', s).setAttribute('aria-hidden', 'true');
       return mk('div', 'mefoldbody', '', d);
@@ -4742,57 +4791,102 @@
     if (meTab === 'overview') {
       const done = today.d === dayKey() ? today.n : 0, n = streakNow();
       const xp = xpNow(), lv = levelOf(xp), next = RANKS[lv + 1];
+      const redo = () => { meKeep = true; box.textContent = ''; buildMe(box); };
+      // the profile card: picture, name, level, streak
       const st = el('div', 'stage mestage');
-      const top = mk('div', 'metop', '', st), sk = mk('div', 'mestreak', '', top);
-      mk('span', 'meflame' + (n ? ' lit' : ''), '', sk).innerHTML = meIcon('flame');
+      const top = mk('div', 'metop', '', st);
+      const name = raw('tt-name'), ava = mk('button', 'meava notr', (name || tr('Cuber')).trim().slice(0, 1).toUpperCase(), top);
+      ava.style.background = AVA[(+raw('tt-ava') || 0) % AVA.length];
+      ava.title = 'Change colour';
+      ava.onclick = () => { keep('tt-ava', String(((+raw('tt-ava') || 0) + 1) % AVA.length)); redo(); };
+      const who = mk('div', 'mewho', '', top);
+      const nb = mk('button', 'mename' + (name ? ' notr' : ''), name || 'Cuber', who);
+      nb.title = 'Your name';
+      nb.onclick = () => { const v = window.prompt(tr('Your name'), name); if (v === null) return; keep('tt-name', v.trim().slice(0, 24)); redo(); };
+      mk('small', '', 'Level ' + (lv + 1) + ' · ' + RANKS[lv][1], who);
+      const sk = mk('div', 'mestreak' + (n ? ' lit' : ''), '', top);
+      mk('span', 'meflame', '', sk).innerHTML = flameSvg();
       mk('b', 'notr num', String(n), sk);
-      mk('span', '', n === 1 ? 'day in a row' : 'days in a row', sk);
+      mk('div', 'progress', '', st).innerHTML = '<i style="width:' + (next ? Math.round(100 * (xp - RANKS[lv][0]) / (next[0] - RANKS[lv][0])) : 100) + '%"></i>';
+      mk('small', 'steps', next ? xp + ' XP · ' + (next[0] - xp) + ' to the next level' : xp + ' XP', st);
       // the last seven days: a filled mark for every day with practice
-      const week = mk('div', 'meweek', '', top), have = new Set(days.concat(freeze.used));
+      const wk = mk('div', 'meweekrow', '', st);
+      mk('span', '', n === 1 ? 'day in a row' : 'days in a row', wk);
+      const week = mk('div', 'meweek', '', wk), have = new Set(days.concat(freeze.used));
       for (let i = 6; i >= 0; i--) {
         const d = new Date(); d.setDate(d.getDate() - i);
         const c = mk('span', 'notr' + (have.has(dayKey(d)) ? ' on' : '') + (i === 0 ? ' now' : ''), '', week);
         let w = ''; try { w = d.toLocaleDateString((window.i18n && window.i18n.lang) || 'en', { weekday: 'narrow' }); } catch (e) { w = ''; }
         mk('i', '', '', c); mk('small', '', w, c);
       }
-      mk('small', 'melv', 'Level ' + (lv + 1) + ' · ' + RANKS[lv][1], st);
-      mk('div', 'progress', '', st).innerHTML = '<i style="width:' + (next ? Math.round(100 * (xp - RANKS[lv][0]) / (next[0] - RANKS[lv][0])) : 100) + '%"></i>';
-      mk('small', 'steps', next ? xp + ' XP · ' + (next[0] - xp) + ' to the next level' : xp + ' XP', st);
 
+      // statistics: four numbers and the latest times as a graph
+      el('h3', '', 'Statistics');
       const tiles = el('div', 'tilegrid mestats'), b3 = best3();
-      const statTile = (icon, value, label) => { const d = mk('div', 'tile val', '', tiles); d.innerHTML = meIcon(icon); mk('b', 'notr', value, d); mk('small', '', label, d); };
-      statTile('check', String(nLearned()), 'Cases learned');
-      statTile('timer', String(nSolves()), 'Solves timed');
-      statTile('chart', b3 < Infinity ? fmtTime(b3) : '–', 'Best 3x3 time');
-      statTile('flame', String(streakBest()), 'Longest streak');
+      const statTile = (value, label) => { const d = mk('div', 'tile val', '', tiles); mk('b', 'notr', value, d); mk('small', '', label, d); };
+      statTile(String(nLearned()), 'Cases learned');
+      statTile(String(nSolves()), 'Solves timed');
+      statTile(b3 < Infinity ? fmtTime(b3) : '–', 'Best 3x3 time');
+      statTile(String(streakBest()), 'Longest streak');
+      { let fam = '3x3', most = 0;
+        for (const f of FAMS) { const r = T.data[f], c = r && r.solves ? r.solves.length : 0; if (c > most) { most = c; fam = f; } }
+        const rec = T.data[fam], ts = rec && rec.solves ? rec.solves.map(eff).filter((v) => v < Infinity).slice(-50) : [];
+        const card = el('div', 'mecard megraph'), head = mk('div', 'megraphhead', '', card);
+        mk('b', '', 'Your times', head); mk('span', 'notr', fam, head);
+        if (ts.length < 2) {
+          mk('small', '', 'No times yet. Your times will show up here after your first solve.', card);
+          mk('button', 'btn', 'Open the timer', card).onclick = () => selectSet(TIMER);
+        } else {
+          const lo = Math.min(...ts), hi = Math.max(...ts), W = 320, H = 110, pad = 8, span = hi - lo || 1;
+          const X = (i) => +(pad + i * (W - 2 * pad) / (ts.length - 1)).toFixed(1), yy = (v) => +(pad + (H - 2 * pad) * (v - lo) / span).toFixed(1); // fast times sit high
+          const line = ts.map((v, i) => X(i) + ',' + yy(v)).join(' ');
+          mk('div', 'megraphsvg', '', card).innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><polygon class="ga" points="' + X(0) + ',' + H + ' ' + line + ' ' + X(ts.length - 1) + ',' + H + '"/>'
+            + '<path class="gb" d="M0 ' + yy(lo) + 'H' + W + '"/><polyline class="gl" points="' + line + '"/></svg>';
+          const foot = mk('div', 'megraphfoot', '', card);
+          const pair = (label, v) => { const s = mk('span', '', '', foot); mk('small', '', label, s); mk('b', 'notr', v, s); };
+          pair('Best', fmtTime(lo)); pair('Mean', fmtTime(ts.reduce((a, b) => a + b, 0) / ts.length)); pair('Solves', String(ts.length));
+        }
+      }
+
+      // badges: the latest ones, or the next ones to earn
+      { const got = (earned || []).slice().reverse().map((id) => BADGES.find((b) => b[1] + '|' + b[2] === id)).filter((b) => b && b[3]());
+        const show = got.concat(BADGES.filter((b) => !b[3]())).slice(0, 4);
+        const h = el('h3', 'mehead', ''); mk('span', '', got.length ? 'Latest badges' : 'Badges', h);
+        mk('button', 'melink', 'Show all', h).onclick = () => { meTab = 'badges'; redo(); box.scrollTop = 0; };
+        const strip = el('div', 'mecard medalstrip');
+        for (const b of show) { const on = b[3](), d = mk('div', 'medalcell' + (on ? ' on' : ''), '', strip); mk('span', 'medal notr', '', d).innerHTML = medalSvg(b[0], b[4], on); mk('small', '', b[1], d); }
+      }
 
       el('h3', '', 'Today');
       let g = group();
-      row(g, { icon: 'target', title: "Today's goal", value: Math.min(done, GOAL) + ' / ' + GOAL, done: done >= GOAL });
-      for (const q of questsToday()) row(g, { icon: 'check', title: q.text, value: q.done ? '✓' : q.have + ' / ' + q.need, done: q.done });
-      row(g, { icon: 'snow', title: 'Streak freezes', sub: 'A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.', value: freeze.have + ' / 2' });
-      el('small', 'menote', 'Three small tasks a day. Each gives 15 XP, all three another 30.');
+      row(g, { icon: 'target', tint: 'b', title: "Today's goal", value: Math.min(done, GOAL) + ' / ' + GOAL, done: done >= GOAL });
+      for (const q of questsToday()) row(g, { icon: 'check', tint: 'g', title: q.text, value: q.done ? '✓' : q.have + ' / ' + q.need, done: q.done });
+      row(g, { icon: 'snow', tint: 'n', title: 'Streak freezes', sub: 'A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.', value: freeze.have + ' / 2' });
 
       el('h3', '', 'Your puzzles');
-      g = group();
+      const pg = el('div', 'mepuz');
       for (const fam of FAMS) {
         const course = fam === '3x3' ? BEGIN : MORE.find((m) => famOf(m) === fam);
-        const cases = [...ORIGIN.keys()].filter((k) => famOf(ORIGIN.get(k).set) === fam);
-        const known = cases.filter((k) => stat[favKey(k)] === 'learned').length, going = cases.filter((k) => stat[favKey(k)] === 'learning').length;
-        const rec = T.data[fam], ts = rec && rec.solves && rec.solves.length ? timerStats(rec) : null;
-        const bits = [];
-        if (course) { const sn = course.g.filter((x) => learned.has(stepKey(course, x))).length; bits.push(tr('Course') + ' ' + sn + '/' + course.g.length); }
-        if (known || going) bits.push(known + ' ' + tr('learned') + (going ? ', ' + going + ' ' + tr('learning') : ''));
-        if (ts && ts.best !== null) bits.push(tr('Best') + ' ' + fmtTime(ts.best));
-        row(g, { title: fam, plain: true, sub: bits.join(' · '), subplain: true, go: () => selectSet(course || SETS.find((x) => famOf(x) === fam)) });
+        const b = mk('button', 'mepuzcell', '', pg);
+        mk('span', 'mepuzpic', '', b).innerHTML = puzSvg(fam);
+        mk('b', 'notr', fam, b);
+        if (course) { const sn = course.g.filter((x) => learned.has(stepKey(course, x))).length; mk('small', 'notr', sn + ' / ' + course.g.length, b); }
+        b.onclick = () => selectSet(course || SETS.find((x) => famOf(x) === fam));
       }
+
+      el('h3', '', 'Friends');
+      g = group();
+      const site = location.origin + location.pathname;
+      row(g, { icon: 'duel', tint: 'r', title: 'Challenge a friend', sub: 'Solve a scramble, then send the link. Your friend gets the same scramble and sees your time to beat. No account needed.', go: () => startDuel(1 + Math.floor(Math.random() * 1e9)) });
+      if (b3 < Infinity) row(g, { icon: 'timer', tint: 'o', title: 'Share my best time', value: fmtTime(b3), go: () => shareOut(tr('My best 3x3 time') + ': ' + fmtTime(b3) + '. ' + tr('Can you beat it?'), site) });
+      row(g, { icon: 'chart', tint: 'b', title: 'Share my progress', go: () => shareOut(tr('Level ' + (lv + 1) + ' · ' + RANKS[lv][1]) + ' · ' + n + ' ' + tr(n === 1 ? 'day in a row' : 'days in a row') + ' · ' + tr('Cases learned') + ': ' + nLearned(), site) });
+      row(g, { icon: 'flag', tint: 'g', title: 'Invite a friend', go: () => shareOut(tr('Free. No account. No ads. Works offline.'), site) });
 
       el('h3', '', 'More');
       g = group();
       const mine = daily[dayKey()];
-      row(g, { icon: 'day', title: "Today's scramble", sub: mine ? 'A new scramble comes tomorrow.' : 'One 3x3 scramble per day, the same for everyone who uses TwistMentor.', value: mine ? fmtTime(mine) : undefined, go: startDaily });
-      row(g, { icon: 'duel', title: 'Challenge a friend', sub: 'Solve a scramble, then send the link. Your friend gets the same scramble and sees your time to beat. No account needed.', go: () => startDuel(1 + Math.floor(Math.random() * 1e9)) });
-      if (gearData()) row(g, { icon: 'bag', title: 'Which cube should I buy?', sub: 'Cubes, other puzzles, timers, lube and accessories', go: () => openGear('home') });
+      row(g, { icon: 'day', tint: 'y', title: "Today's scramble", sub: mine ? 'A new scramble comes tomorrow.' : 'One 3x3 scramble per day, the same for everyone who uses TwistMentor.', value: mine ? fmtTime(mine) : undefined, go: startDaily });
+      if (gearData()) row(g, { icon: 'bag', tint: 'n', title: 'Which cube should I buy?', sub: 'Cubes, other puzzles, timers, lube and accessories', go: () => openGear('home') });
     }
 
     if (meTab === 'badges') {
@@ -4802,21 +4896,19 @@
       mk('div', 'progress', '', head).innerHTML = '<i style="width:' + Math.round(100 * got / BADGES.length) + '%"></i>';
       for (const grp of ['Learning', 'Trainer', 'Timer', 'Streak']) {
         el('h3', '', grp);
-        const g = group();
+        const g = el('div', 'mecard medalgrid');
         for (const [glyph, name, how, test, where] of BADGES) {
           if (where !== grp) continue;
-          const on = test(), r = mk('div', 'merow mebadge' + (on ? ' on' : ''), '', g), m = mk('span', 'medal notr', '', r);
-          if (glyph[0] === '@') m.innerHTML = meIcon(glyph.slice(1)); else { m.textContent = glyph; if (glyph.length > 2) m.classList.add('sm'); }
-          const t = mk('span', 'metx', '', r);
-          mk('b', '', name, t); mk('small', '', how, t);
-          if (on) mk('span', 'megot', '', r).innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg>';
+          const on = test(), d = mk('div', 'medalcell' + (on ? ' on' : ''), '', g);
+          mk('span', 'medal notr', '', d).innerHTML = medalSvg(glyph, where, on);
+          mk('b', '', name, d); mk('small', '', how, d);
         }
       }
     }
 
     if (meTab === 'settings') {
       let g = group();
-      if (window.i18n) row(g, { icon: 'globe', title: 'Language', control: langSelect(), field: true });
+      if (window.i18n) row(g, { icon: 'globe', tint: 'b', title: 'Language', control: langSelect(), field: true });
       const look = document.createElement('div');
       look.className = 'seg';
       look.setAttribute('role', 'group'); look.setAttribute('aria-label', 'Look');
@@ -4824,12 +4916,12 @@
         const b = mk('button', 'btn' + (theme === v ? ' on' : ''), name, look);
         b.onclick = () => { theme = v; keep('tt-theme', v); applyTheme(); dirty = true; look.querySelectorAll('.btn').forEach((x) => x.classList.toggle('on', x === b)); };
       }
-      row(g, { icon: 'sun', title: 'Look', control: look }).classList.add('wrap');
+      row(g, { icon: 'sun', tint: 'y', title: 'Look', control: look }).classList.add('wrap');
       const letters = document.createElement('input');
       letters.type = 'checkbox';
       letters.checked = cb;
       letters.onchange = () => { cb = letters.checked; keep('tt-cb', cb ? '1' : ''); dirty = true; };
-      row(g, { icon: 'letters', title: 'Letters on the stickers (helps if colours are hard to tell apart)', control: letters, field: true });
+      row(g, { icon: 'letters', tint: 'g', title: 'Letters on the stickers (helps if colours are hard to tell apart)', control: letters, field: true });
 
       el('h3', '', 'Move to another device');
       const card = el('div', 'mecard');
@@ -4854,22 +4946,22 @@
 
     if (meTab === 'help') {
       let g = group();
-      const words = fold(g, { icon: 'book', title: 'Cube words explained', id: 'words' });
+      const words = fold(g, { icon: 'book', tint: 'b', title: 'Cube words explained', id: 'words' });
       for (const [w, d] of WORDS) { const r = mk('div', 'word', '', words); mk('b', '', w, r); mk('span', '', d, r); }
       if (!TOUCH) { // keyboard shortcuts, listed where a keyboard user can find them
-        const keys = fold(g, { icon: 'keys', title: 'Keyboard shortcuts', id: 'keys' });
+        const keys = fold(g, { icon: 'keys', tint: 'n', title: 'Keyboard shortcuts', id: 'keys' });
         for (const [k, d] of KEYS) { const r = mk('div', 'word', '', keys); mk('b', 'notr', k, r); mk('span', '', d, r); }
       }
-      row(g, { icon: 'alert', title: 'Report a mistake', sub: 'Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.', go: () => reportMistake() });
+      row(g, { icon: 'alert', tint: 'o', title: 'Report a mistake', sub: 'Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.', go: () => reportMistake() });
       el('h3', '', 'About');
       g = group();
-      const pv = fold(g, { icon: 'lock', title: 'Privacy', id: 'privacy' });
+      const pv = fold(g, { icon: 'lock', tint: 'g', title: 'Privacy', id: 'privacy' });
       mk('small', '', 'TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.', pv);
       mk('small', '', 'The camera scan works on your device. Pictures are not saved and not sent anywhere.', pv);
       mk('small', '', 'The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.', pv);
       mk('small', '', tapWord('Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.'), pv);
       mk('small', '', 'Reporting a mistake opens GitHub, where you need a free account. What you write there is public.', pv);
-      if (SITE_NOTICE.length) { const sn = fold(g, { icon: 'info', title: 'Site notice', id: 'notice' }); for (const line of SITE_NOTICE) mk('small', 'notr', line, sn); }
+      if (SITE_NOTICE.length) { const sn = fold(g, { icon: 'info', tint: 'n', title: 'Site notice', id: 'notice' }); for (const line of SITE_NOTICE) mk('small', 'notr', line, sn); }
       el('small', 'menote', 'Free. No account. No ads. Works offline.');
       el('small', 'menote', 'Your progress is saved on this device only.');
     }

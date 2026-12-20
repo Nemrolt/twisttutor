@@ -4756,5 +4756,18 @@ window.TT_LANG = {
  "Save backup file": "Guardar copia de seguridad",
  "Load backup file": "Cargar copia de seguridad",
  "A new scramble comes tomorrow.": "Mañana habrá una mezcla nueva.",
- "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "Un protector salva tu racha cuando fallas un día. Ganas uno por cada 7 días seguidos."
+ "A freeze saves your streak when you miss one day. You earn one for every 7 days in a row.": "Un protector salva tu racha cuando fallas un día. Ganas uno por cada 7 días seguidos.",
+ "Profile": "Perfil",
+ "Statistics": "Estadísticas",
+ "Latest badges": "Últimas insignias",
+ "Show all": "Ver todas",
+ "Friends": "Amigos",
+ "Share my best time": "Compartir mi mejor tiempo",
+ "Share my progress": "Compartir mi progreso",
+ "Invite a friend": "Invitar a un amigo",
+ "My best 3x3 time": "Mi mejor tiempo en 3x3",
+ "Can you beat it?": "¿Puedes superarlo?",
+ "Open the timer": "Abrir el cronómetro",
+ "Your name": "Tu nombre",
+ "Change colour": "Cambiar el color"
 };
