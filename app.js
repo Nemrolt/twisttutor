@@ -3425,6 +3425,7 @@
       if (TOUCH && navigator.share) { navigator.share({ title: 'TwistMentor · ' + name, url: link }).catch(() => {}); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => toast('Link copied'), () => window.prompt(tr('Copy this link'), link)); else window.prompt(tr('Copy this link'), link);
     };
+    if (window.TTPrint) window.TTPrint.add(head, share, { kind: COURSES.includes(S.set) ? 'course' : 'set', id: S.set.id || 'Beginner', text: r ? r.text : '' }); // print/button.js: the cheat sheet
     if (!r) return;
     const box = el('div', 'setinfo'), course = COURSES.includes(S.set);
     // a course keeps its first screen for learning: "Next" and the report link wait at the end of the course

@@ -121,6 +121,10 @@
   .pickhead { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 2px 0; }
   #list .pickhead h2.picktitle { flex: 1 1 0; min-width: 0; margin: 0; }
   .sharebtn { flex: none; font-size: 13px; padding: 6px 10px; }
+  .headbtns { flex: none; display: flex; gap: 6px; align-items: stretch; align-self: flex-start; }
+  .printbtn { display: inline-flex; align-items: center; gap: 5px; }
+  @media (max-width: 600px) { .printbtn span { display: none; } .printbtn { padding: 6px 9px; } .pickhead .picktitle { min-width: 0; } }
+  .printbtn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .backbar b { flex: none; color: var(--accent); }
   .backbar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); font-size: 14px; }
   #list h2.picktitle { flex-basis: 100%; margin: 12px 2px 0; font-size: 21px; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--text); overflow-wrap: anywhere; }
@@ -1046,6 +1050,7 @@
 <script src="puzzles.js"></script>
 <script src="megasolver.js"></script>
 <script src="analyze.js"></script>
+<script src="print/button.js"></script>
 <script src="app.js"></script>
 <script>
   // Offline copy (only possible when the page comes from a web address, not from a file on disk).
