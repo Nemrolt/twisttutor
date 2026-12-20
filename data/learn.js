@@ -19,7 +19,7 @@ window.LEARN_SET = {
         'Moves are written as letters: R = right side, L = left, U = top, D = bottom, F = front, B = back. A letter alone means a quarter turn clockwise (as if you look at that side); with \' it goes the other way; with 2 it is a half turn.',
         'Try the two little move groups below. You will use them all the time.',
       ],
-      go: [['DRILL', 'Practice reading the moves →'], ['FULL', 'Stuck with your own cube? Enter it and get the solution step by step →']],
+      go: [['DRILL', 'Practise reading the moves →'], ['FULL', 'Stuck with your own cube? Enter it and get the solution step by step →']],
       c: [
         { n: 'Right-hand trigger', mask: 'full', h: 'Four moves with the right hand. On your own cube: do it 6 times in a row and everything is back where it started — try it!', a: [{ m: "R U R' U'" }] },
         { n: 'Left-hand trigger', mask: 'full', h: 'The mirror image with the left hand.', a: [{ m: "L' U' L U" }] },

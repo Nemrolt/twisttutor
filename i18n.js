@@ -33,7 +33,7 @@
     [/^last (\d+) solves$/, 'last {1} solves'],
     [/^Clear all (.+) times$/, 'Clear all {1} times'],
     [/^Delete every saved (.+) time, including the best\? This cannot be undone\.$/, 'Delete every saved {1} time, including the best? This cannot be undone.'],
-    [/^Replace everything on this device \(favorites, progress, times\) with the backup from (.+)\?$/, 'Replace everything on this device (favorites, progress, times) with the backup from {1}?'],
+    [/^Replace everything on this device \(favourites, progress, times\) with the backup from (.+)\?$/, 'Replace everything on this device (favourites, progress, times) with the backup from {1}?'],
     [/^best (.+)$/, 'best {1}'],
     [/^slowest (.+)$/, 'slowest {1}'],
     [/^challenge — time to beat: (.+)$/, 'challenge — time to beat: {1}'],
@@ -132,7 +132,7 @@
     [/^(2|4|[A-Z]{2}) Flip$/, '{1} Flip'],
     [/^(.+) \((more cases|extra cases|extra L5C cases)\)$/, '{t1} ({t2})'],
     [/^Cases I am learning \((\d+)\)$/, 'Cases I am learning ({1})'],
-    [/^★ Favorites \((\d+)\)$/, '★ Favorites ({1})'],
+    [/^★ Favourites \((\d+)\)$/, '★ Favourites ({1})'],
   ];
   // Combinations: "A · B", "✔ A", "A (12)", "A / B" — each part is translated on its own.
   const JOINS = [
@@ -174,7 +174,9 @@
     }
     return null;
   }
-  const t = (text) => (dict ? find(String(text)) || text : text);
+  // The table is loaded right after this file, so app.js can already ask for text while the page is still being built
+  // (before DOMContentLoaded): use the table as soon as it is there, or those texts stay English.
+  const t = (text) => { if (!dict && lang !== 'en' && window.TT_LANG) dict = window.TT_LANG; return dict ? find(String(text)) || text : text; };
 
   const done = new WeakMap(); // text node -> the text we put there
   function node(n) {

@@ -122,7 +122,7 @@ window.GEAR = {
    "intro": [
     "On a 4x4, size, magnet strength and pop resistance matter most. Current models range from about 58 to 62 mm; one shop called a 62 mm 4x4 too big and says the 58 mm MoYu AoSu suits small hands. Shops say magnets help most on big cubes like this.",
     "Many 4x4s come in single, dual and triple track versions. Track is the magnet level: on the MoYu AoSu V7, single track has 96 magnets, dual track 112 plus a magnetic core, triple track 160. KewbzUK calls the triple track a bit too magnetic and prefers dual track. Reviews also say some 4x4s need tensioning or lube out of the box.",
-    "The MoYu AoSu V7 is the clear favourite in the research. Its single-track version is priced like a budget cube, so it is also the best-value 4x4 overall, not just the flagship pick. The GAN 460 M V2 is the premium alternative, and the MFJS Meilong 4x4 M is the cheapest sensible start. Older models have been replaced: the AoSu WR M by the AoSu V7, the GAN 460 M by the 460 M V2, and the YJ MGC by the MGC4 Elite."
+    "The MoYu AoSu V7 is the clear favourite among shops and reviewers. Its single-track version is priced like a budget cube, so it is also the best-value 4x4 overall, not just the flagship pick. The GAN 460 M V2 is the premium alternative, and the MFJS Meilong 4x4 M is the cheapest sensible start. Older models have been replaced: the AoSu WR M by the AoSu V7, the GAN 460 M by the 460 M V2, and the YJ MGC by the MGC4 Elite."
    ],
    "picks": [
     {
@@ -193,7 +193,7 @@ window.GEAR = {
    "group": "Cubes",
    "puzzle": "6x6",
    "intro": [
-    "Research on 6x6 cubes is thinner than for smaller cubes: most written reviews come from one shop, Cuboss. The main differences are size (from about 60.5 mm for the QiYi Warrior to 65.6 mm for the YJ MGC), magnets, and how well the cube resists pops and lockups.",
+    "There is less information on 6x6 cubes than on smaller cubes: most written reviews come from one shop, Cuboss. The main differences are size (from about 60.5 mm for the QiYi Warrior to 65.6 mm for the YJ MGC), magnets, and how well the cube resists pops and lockups.",
     "The QiYi Warrior is the cheap entry, the YJ MGC the proven mid-range choice, and the MoYu AoShi WR M is the Cuboss team's top 6x6. MoYu also released the AoShi 6x6 V4 in late 2025. It has very few reviews so far; see the AoShi WR M entry."
    ],
    "picks": [
@@ -225,7 +225,7 @@ window.GEAR = {
    "puzzle": "7x7",
    "intro": [
     "On a 7x7, size makes a big difference. The YJ MGC is large at about 67 mm, the MoYu AoFu V5 about 61.5 mm, and one shop calls a 56 mm 7x7 too small for serious speedcubing. Pieces can pop on big cubes, so stability matters.",
-    "Research on 7x7 cubes is thinner than for smaller cubes. A shop guide makes the MoYu AoFu V5 the top 7x7 and the YJ MGC the mid-price choice. Cuboss names the QiYi Warrior as its beginner pick. The older AoFu WRM has been replaced by the AoFu V5."
+    "There is less information on 7x7 cubes than on smaller cubes. A shop guide makes the MoYu AoFu V5 the top 7x7 and the YJ MGC the mid-price choice. Cuboss names the QiYi Warrior as its beginner pick. The older AoFu WRM has been replaced by the AoFu V5."
    ],
    "picks": [
     {
@@ -336,7 +336,7 @@ window.GEAR = {
      "level": "mid",
      "label": "Best value performance",
      "id": "moyu-weilong-pyraminx-m",
-     "why": "The most popular Pyraminx in the research, praised for speed, strong corner cutting and adjustable magnets."
+     "why": "The most popular Pyraminx among shops and buyers, praised for speed, strong corner cutting and adjustable magnets."
     },
     {
      "level": "flagship",
@@ -468,7 +468,7 @@ window.GEAR = {
    "puzzle": "FTO",
    "intro": [
     "FTO (Face Turning Octahedron) becomes an official WCA event on 2 January 2027, so it is now worth buying a proper one if you want to compete in it.",
-    "Newer FTOs have an anti-pop design and a magnetic ball core, which shops say make them far more stable than earlier models. The DaYan FTO is the most-reviewed and best-rated FTO in the research. Sizes are hard to compare, because shops measure FTOs in different ways."
+    "Newer FTOs have an anti-pop design and a magnetic ball core, which shops say make them far more stable than earlier models. The DaYan FTO is the most-reviewed and best-rated FTO at the shops. Sizes are hard to compare, because shops measure FTOs in different ways."
    ],
    "picks": [
     {
@@ -502,7 +502,7 @@ window.GEAR = {
    "puzzle": "Clock",
    "intro": [
     "Clock is leaving the official programme: the WCA will no longer offer it after the 2027 World Championship. It stays a fun puzzle to own and solve, so buy one for enjoyment rather than for future competitions.",
-    "The QiYi Clock (Magnetic) is the long-standing standard; KewbzUK calls it the most common choice of top solvers because of its consistent feel. The ShengShou Magnetic Clock V2 is the value choice, and the ESTAR Clock is a newer, more expensive contender with only early impressions so far. The research on clocks is thinner than for other puzzles."
+    "The QiYi Clock (Magnetic) is the long-standing standard; KewbzUK calls it the most common choice of top solvers because of its consistent feel. The ShengShou Magnetic Clock V2 is the value choice, and the ESTAR Clock is a newer, more expensive contender with only early impressions so far. There is less information on clocks than on other puzzles."
    ],
    "picks": [
     {
@@ -704,7 +704,7 @@ window.GEAR = {
    "group": "Care",
    "intro": [
     "Small extras help you look after your cubes. To clean a cube, take it apart, brush off dust and wipe the pieces with a damp cloth or cotton swab; do not soak cores, screws or springs, and let everything dry before you put it back together and re-lube. speedcube.nl advises keeping water and soap away from magnets.",
-    "Every product here was found at one shop only, so the research could not confirm it from a second source. That includes the only cubing book listed: no widely recommended book could be verified."
+    "Every product here was found at one shop only, so it could not be confirmed from a second source. That includes the only cubing book listed: no widely recommended book could be verified."
    ],
    "picks": [],
    "also": [
@@ -761,7 +761,7 @@ window.GEAR = {
    "group": "Accessories",
    "intro": [
     "At WCA competitions the scramblers cover your puzzle with a cover until your attempt starts; competitors do not need to bring their own. Some cubers buy one to copy the competition routine at home.",
-    "Covers are cheap. The research found too few reviews to name a pick, so the covers below are listed without a recommendation."
+    "Covers are cheap. There are too few reviews to name a pick, so the covers below are listed without a recommendation."
    ],
    "picks": [],
    "also": [
@@ -3523,7 +3523,7 @@ window.GEAR = {
     ],
     [
      "Finish",
-     "Matte or UV coated; gray inner plastic"
+     "Matte or UV coated; grey inner plastic"
     ],
     [
      "Released",
@@ -5465,7 +5465,7 @@ window.GEAR = {
     "Averages 4.52 out of 5 from more than 400 reviews at SpeedCubeShop"
    ],
    "bad": [
-    "Few written criticisms in the research so far"
+    "Few written criticisms so far"
    ],
    "text": [
     "The YJ MGC Beta is a mid-range 2x2. The Ball Core UV version has a magnetic ball core for stability and a UV coating, a hardened glossy layer that resists wear. The corners hold double magnet capsules.",
@@ -6315,7 +6315,7 @@ window.GEAR = {
     ],
     [
      "Magnets",
-     "Fully magnetized, with a relatively strong magnetic core"
+     "Fully magnetised, with a relatively strong magnetic core"
     ],
     [
      "Core magnets",
@@ -9766,7 +9766,7 @@ window.GEAR = {
    "text": [
     "The YJ MGC 7x7 is a mid-price 7x7 that speedcubing.org describes as fast and flexible. At about 67 mm it is large, which suits bigger hands.",
     "It is bigger and blockier than newer 7x7s such as the 61.5 mm MoYu AoFu V5, and pieces may pop.",
-    "Advice has shifted over time. A 2023 speedcubing.org text says to buy the MGC or the AoFu WRM, while its 2025 guide puts the AoFu V5 at the top and the MGC at mid-price. Most of what the research says comes from that one shop."
+    "Advice has shifted over time. A 2023 speedcubing.org text says to buy the MGC or the AoFu WRM, while its 2025 guide puts the AoFu V5 at the top and the MGC at mid-price. Most of what is written about these cubes comes from that one shop."
    ],
    "shops": [
     {
@@ -10845,7 +10845,7 @@ window.GEAR = {
    "level": "mid",
    "status": "current",
    "full": true,
-   "oneLine": "The most popular Pyraminx in the research: very fast, with strong corner cutting and adjustable magnets.",
+   "oneLine": "The most popular Pyraminx among shops and buyers: very fast, with strong corner cutting and adjustable magnets.",
    "forWho": "Improving solvers who want a fast, tunable Pyraminx at a fair price.",
    "specs": [
     [
@@ -12428,7 +12428,7 @@ window.GEAR = {
     "Only a handful of reviews, so there is almost no independent evidence of performance"
    ],
    "text": [
-    "The QiHeng S2 is QiYi's budget Megaminx and one of the cheapest in the research. It comes as a non-magnetic and a magnetic version; tension is set with screws under the centre pieces.",
+    "The QiHeng S2 is QiYi's budget Megaminx and one of the cheapest in this guide. It comes as a non-magnetic and a magnetic version; tension is set with screws under the centre pieces.",
     "Cuboss names it its beginner Megaminx pick and describes it as stable and pop-resistant, with refined ridges for grip. Its one reviewer at Cuboss praised the quality for the price.",
     "Almost all of that comes from the shop, so treat it as a sensible cheap start rather than a proven performer. The magnetic version is the better choice, because magnets help the faces line up."
    ],
@@ -13316,7 +13316,7 @@ window.GEAR = {
    "text": [
     "The QiYi Qifa is an older, non-magnetic Square-1 and one of the cheapest available. Some Cuboss buyers praise its value and smooth turning.",
     "Others report lockups and weak turning, and Cuboss detail scores put speed and feel at only about 5-6 out of 10. It averages 4.1 out of 5 from 20 reviews at Cuboss.",
-    "It has been overtaken: for anyone serious, the research points to the magnetic YuXin Little Magic Square-1 M or the YJ MGC Square-1 instead. It is still sold."
+    "It has been overtaken: for anyone serious, shops and reviewers point to the magnetic YuXin Little Magic Square-1 M or the YJ MGC Square-1 instead. It is still sold."
    ],
    "shops": [
     {
@@ -15402,7 +15402,7 @@ window.GEAR = {
     "One buyer received misplaced magnets that could not be reseated"
    ],
    "text": [
-    "The ShengShou FTO is the cheapest FTO in the research. It comes as a non-magnetic and a magnetic version; magnets help the faces settle into place, so the magnetic one is the better choice.",
+    "The ShengShou FTO is the cheapest FTO in this guide. It comes as a non-magnetic and a magnetic version; magnets help the faces settle into place, so the magnetic one is the better choice.",
     "Cuboss describes soft, easy turning that suits beginners, and a buyer agrees it is good for beginners. It also has a budget feel and pops often.",
     "Buyers report that it is too loose, slows heavily when tightened and locks up often, and one received broken packaging and misplaced magnets that could not be reseated. It is a cheap way to see whether you like FTO; anyone planning to compete should look at the DianSheng NEO or DaYan."
    ],
@@ -16245,8 +16245,8 @@ window.GEAR = {
    ],
    "text": [
     "The QiYi AI (also sold as the QiYi Smart Cube) is a 3x3 with Bluetooth sensors and 48 magnets that connects to QiYi's Smart Player Pro app. Its built-in battery is claimed to last up to 800 hours, and no charger is included. Like every smart cube, it is for practice only and is never allowed in WCA competitions.",
-    "Sources disagree on how good it is. A seller blog and the speedcubing.org guide praise it as affordable and easy to use, but the speedcubing.org author notes that other cubers criticised it significantly. Cuboss buyers list rough corner cutting (how far a face can be off before the next face still turns), weak magnets and confusing instructions.",
-    "It averages 4.67 out of 5 from 12 reviews at SpeedCubeShop and 4 out of 5 from 11 reviews at Cuboss. The research lists it as an older model that is still sold. Do not confuse it with the X-Man Tornado V4 AI, which is a different, more expensive QiYi smart cube."
+    "Sources disagree on how good it is. A seller blog and the speedcubing.org guide praise it as affordable and easy to use, but the speedcubing.org author notes that other cubers criticised it significantly. Cuboss buyers list rough corner cutting (how far a face can be off and the next face still turns), weak magnets and confusing instructions.",
+    "It averages 4.67 out of 5 from 12 reviews at SpeedCubeShop and 4 out of 5 from 11 reviews at Cuboss. It is an older model that is still sold. Do not confuse it with the X-Man Tornado V4 AI, which is a different, more expensive QiYi smart cube."
    ],
    "shops": [
     {
@@ -16452,11 +16452,11 @@ window.GEAR = {
    ],
    "bad": [
     "Not allowed in WCA competitions (Regulation 3a4), not even with the electronics switched off from 2 January 2027",
-    "Little independent information: the research found only a promotional seller blog for this exact model"
+    "Little independent information: only a promotional seller blog covers this exact model"
    ],
    "text": [
     "The GAN 356 i Carry 2 is an older GAN smart cube. A SpeedCubeShop blog presents it as the budget-friendlier option next to the GAN 12 ui, good for portability, and says it needs no external charger or dock. It tracks solves in the GAN app.",
-    "The research found no shop page for this exact model, and how it relates to the newer GAN i Carry 4 is not confirmed. Like every smart cube, it is for practice only and is not allowed in WCA competitions.",
+    "No shop has a page for this exact model, and how it relates to the newer GAN i Carry 4 is not confirmed. Like every smart cube, it is for practice only and is not allowed in WCA competitions.",
     "The cubing community's own buying guide names the GAN i Carry 2 and the newer i Carry 4 as its smart cube picks. It praises long battery life, automatic tracking of each solve, algorithm training and online battles."
    ],
    "shops": [
@@ -17023,7 +17023,7 @@ window.GEAR = {
    ],
    "bad": [
     "Not allowed in WCA competitions (Regulation 3a4), not even with the electronics switched off from 2 January 2027",
-    "Very few reviews; the research found no independent review",
+    "Very few reviews, and no independent review",
     "Battery, app and release details could not be confirmed"
    ],
    "text": [
@@ -18454,7 +18454,7 @@ window.GEAR = {
    "level": "mid",
    "status": "current",
    "full": false,
-   "oneLine": "A magnetic MeiLong set sold by SpeedCubeShop for several competition events; the research found almost no reviews or details.",
+   "oneLine": "A magnetic MeiLong set sold by SpeedCubeShop for several competition events; there are almost no reviews or details.",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -18501,7 +18501,7 @@ window.GEAR = {
    "level": "mid",
    "status": "current",
    "full": false,
-   "oneLine": "A Rubik's-branded speed set; the research could not open a shop page, so its contents and quality are unconfirmed.",
+   "oneLine": "A Rubik's-branded speed set; no shop page with details was available, so its contents and quality are unconfirmed.",
    "shops": [
     {
      "n": "Cuboss",
@@ -18606,7 +18606,7 @@ window.GEAR = {
    "level": "mid",
    "status": "current",
    "full": false,
-   "oneLine": "TheCubicle's own side-events bundle; the research could not open its page, so contents and quality are unconfirmed.",
+   "oneLine": "TheCubicle's own side-events bundle; no details about it were available, so contents and quality are unconfirmed.",
    "shops": [
     {
      "n": "TheCubicle",
@@ -19877,7 +19877,7 @@ window.GEAR = {
    "level": "budget",
    "status": "current",
    "full": false,
-   "oneLine": "A budget Bluetooth practice timer from QiYi; the research could only see search summaries of its listing, so details are unconfirmed.",
+   "oneLine": "A budget Bluetooth practice timer from QiYi; only short search summaries of its listing were available, so details are unconfirmed.",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -21977,7 +21977,7 @@ window.GEAR = {
    "level": "mid",
    "status": "current",
    "full": false,
-   "oneLine": "TheCubicle sells this Rubik's mini timer display and stand; the research found no further details.",
+   "oneLine": "TheCubicle sells this Rubik's mini timer display and stand; no further details are available.",
    "shops": [
     {
      "n": "TheCubicle",
@@ -22301,7 +22301,7 @@ window.GEAR = {
     "Averages 4.69 out of 5 from 62 reviews at TheCubicle"
    ],
    "bad": [
-    "No buyer comments were found in the research"
+    "No buyer comments yet"
    ],
    "text": [
     "TheCubicle's embroidered drawstring bag is a simple pouch in several sizes. It averages 4.69 out of 5 from 62 reviews there.",
@@ -22488,7 +22488,7 @@ window.GEAR = {
    "level": "mid",
    "status": "current",
    "full": false,
-   "oneLine": "A large MoYu case for many puzzles; review details in the research are thin.",
+   "oneLine": "A large MoYu case for many puzzles; few reviews give details.",
    "shops": [
     {
      "n": "SpeedCubeShop",
@@ -22970,7 +22970,7 @@ window.GEAR = {
     "Which puzzle shapes it holds could not be confirmed"
    ],
    "text": [
-    "SpeedCubeShop's Cube Display Stand V2 is a simple, cheap stand for showing a cube. The research could only see a search listing for it, so the puzzle shapes it holds are not confirmed.",
+    "SpeedCubeShop's Cube Display Stand V2 is a simple, cheap stand for showing a cube. Only a search listing for it was available, so the puzzle shapes it holds are not confirmed.",
     "SpeedCubeShop also sells a newer V3, which averages 4.86 out of 5 from 58 reviews. Cuboss sells a similar but not identical plastic stand."
    ],
    "shops": [

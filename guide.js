@@ -21,7 +21,7 @@
   const SUBS = {
     learn: [['Courses', 'Lessons for each puzzle, step by step. Start here if you are new.'], ['Move practice', 'Learn what letters like R and U′ mean by turning along.'], ['Guides', 'What to learn next, sheets to print, patterns and more.']],
     solve: [['Whole cube', 'Enter the colours of your cube and get every move to solve it.'], ['Cross solver', 'Only the first step: the shortest way to make the white cross.'], ['Cross cases', 'Common white-cross positions and how to solve each one.']],
-    practice: [['Algorithms', 'Look up and watch every algorithm, by puzzle and method.'], ['Trainer', 'Quizzes you on the algorithms you are learning.'], ['Timer', 'Time your solves and see yourself get faster.'], ['Free play', 'A cube on the screen to turn and try things.'], ['Favorites', 'The cases you starred, in one place.']],
+    practice: [['Algorithms', 'Look up and watch every algorithm, by puzzle and method.'], ['Trainer', 'Quizzes you on the algorithms you are learning.'], ['Timer', 'Time your solves and see yourself get faster.'], ['Free play', 'A cube on the screen to turn and try things.'], ['Favourites', 'The cases you starred, in one place.']],
     me: [['Overview', 'Your streak, learned cases and best times.'], ['Badges', 'Rewards you earn while you learn and practise.'], ['Settings', 'Language, light or dark look, and other options.'], ['Help', 'Cube words explained, and this guide again.']],
   };
   const TITLE = { learn: 'What you find in Learn', solve: 'What you find in Solve', practice: 'What you find in Practice', me: 'What you find in Me' };
@@ -138,7 +138,7 @@ html:not([data-theme=light]) .gpk-grid button { background: #FFFFFF; }
     } else {
       const on = row().querySelector('.pill.on'), cur = on ? [...row().querySelectorAll('.pill')].indexOf(on) : -1;
       ov.innerHTML = '<div class="gov-arrow" aria-hidden="true">' + CHEV + '</div><div class="gov-card"><ul>' +
-        SUBS[k].map(([n, l], i) => '<li' + (i === cur ? ' class="cur"' : '') + '><b>' + (n === 'Favorites' ? '★ ' : '') + esc(n) + '</b><span>' + esc(l) + '</span></li>').join('') + '</ul></div>';
+        SUBS[k].map(([n, l], i) => '<li' + (i === cur ? ' class="cur"' : '') + '><b>' + (n === 'Favourites' ? '★ ' : '') + esc(n) + '</b><span>' + esc(l) + '</span></li>').join('') + '</ul></div>';
     }
     ov.insertAdjacentHTML('beforeend', '<button class="gov-close" type="button">Close the tips</button>');
     back = k === 'tabs' ? tabButtons()[SECS.indexOf(current())] : row().querySelector('.pill.on');

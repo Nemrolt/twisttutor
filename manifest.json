@@ -2,7 +2,7 @@
   "id": "./",
   "name": "TwistMentor",
   "short_name": "TwistMentor",
-  "description": "Learn to solve the cube: courses, solver, algorithms, trainer and timer",
+  "description": "Learn to solve the Rubik's cube and nine other twisty puzzles: courses, solver, algorithms, trainer and timer",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

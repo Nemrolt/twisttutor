@@ -114,7 +114,7 @@
   const tapWord = (text) => (TOUCH ? text : text.replace(/\btap\b/g, 'click').replace(/\bTap\b/g, 'Click')); // say click where there is a mouse
   let favs = new Set();
   try { favs = new Set(JSON.parse(localStorage.getItem('tt-favs')) || []); } catch (e) { /* ignore */ }
-  const FAV = { id: 'FAV', n: '★ Favorites', g: [], all: [] };
+  const FAV = { id: 'FAV', n: '★ Favourites', g: [], all: [] };
   const FAMS = ['3x3', '2x2', '4x4', '5x5', '6x6', 'Pyraminx', 'Skewb', 'Megaminx', 'Square-1']; // the puzzles, always in this order
   const LEARN_FAMS = [...FAMS, 'Clock']; // the Learn page also has a Clock course; the Clock is no puzzle anywhere else (no model, no algorithm sets), so it stays out of FAMS
   function refreshFav() {
@@ -1633,8 +1633,8 @@
     }).catch(() => { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; });
   }
   // The 3x3 scan without a grid (scan.js, scanlive.js): any side, any order, captured when held still. The grid scan above stays as a fallback.
-  const RING_MSG = 'Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and tap a sticker to correct it. Then press Solve.';
-  const RING_FIND = 'Scanned. Check the stickers with a ring first: they were hard to read. Compare every side with your cube and tap a sticker to correct it. Then press Find my case.';
+  const RING_MSG = 'Scanned. Check the stickers with a ring first: the scan was unsure of them, or changed them so that the colours fit together. Compare every side with your cube and tap a sticker to correct it. Then press Solve.';
+  const RING_FIND = 'Scanned. Check the stickers with a ring first: the scan was unsure of them, or changed them so that the colours fit together. Compare every side with your cube and tap a sticker to correct it. Then press Find my case.';
   let scanLiveNow = null; // the open window, so that tests can feed it pictures
   function scanLive() {
     const box = videoModal('Scan with the camera');
@@ -3326,12 +3326,12 @@
     if (!Q.on && !bootQuiet) try { localStorage.setItem('tt-last', JSON.stringify([origin.set.id, kase.n])); } catch (e) { /* ignore */ }
   }
 
-  // ---------- favorites ----------
+  // ---------- favourites ----------
   function showFavButton() {
     const on = !!S.kase && favs.has(favKey(S.kase));
     $('fav').textContent = on ? '★' : '☆';
     $('fav').classList.toggle('on', on);
-    $('fav').title = on ? 'Remove from favorites (F)' : 'Add to favorites (F)';
+    $('fav').title = on ? 'Remove from favourites (F)' : 'Add to favourites (F)';
   }
   function toggleFav(k) {
     const key = favKey(k);
@@ -4491,7 +4491,7 @@
     add('Free play', 'Practice', () => selectSet(PLAY), 'virtual cube simulator turn play sandbox scramble online cube', true);
     add('Move practice', 'Learn', () => selectSet(DRILL), 'notation letters', true);
     add('Cross solver', 'Solve', () => selectSet(SOLVER), '', true);
-    add('★ Favorites', 'Practice', () => selectSet(FAV), 'favourites', true);
+    add('★ Favourites', 'Practice', () => selectSet(FAV), 'favourites', true);
     add('Your progress', 'Me', () => showPage('me'), 'streak overview stats', true);
     add('Settings', 'Me', () => openMe('settings'), 'backup save load restore export import file language theme dark light mode look colours colors letters install app offline', true, 0.5); // the Me tabs themselves, so "backup" or "dark" lands where the setting is
     add('Badges', 'Me', () => openMe('badges'), 'achievements awards streak', true);
@@ -4989,7 +4989,7 @@
       for (const k of all) { const c = cleanSaved(k, b.data[k]); if (c !== null) keep[k] = c; } // parts of the wrong shape are left out
       const left = all.length - Object.keys(keep).length;
       if (all.length && !Object.keys(keep).length) { msg.textContent = 'That is not a TwistMentor backup file.'; return; }
-      if (!window.confirm(tr('Replace everything on this device (favorites, progress, times) with the backup from ' + backupDate(b.saved) + '?'))) return;
+      if (!window.confirm(tr('Replace everything on this device (favourites, progress, times) with the backup from ' + backupDate(b.saved) + '?'))) return;
       for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k.startsWith('tt-')) localStorage.removeItem(k); }
       for (const k of Object.keys(keep)) localStorage.setItem(k, keep[k]);
       if (left) { msg.textContent = 'Some parts of the backup file could not be read and were left out. Everything else is loaded.'; setTimeout(() => location.reload(), 4000); return; }
@@ -5008,7 +5008,7 @@
     ['Space', 'Play or pause the algorithm'],
     ['← →', 'One move back or forward'],
     ['Home', 'Back to the start of the algorithm'],
-    ['F', 'Add to favorites or remove from them'],
+    ['F', 'Add to favourites or remove from them'],
     ['Space', 'Timer: hold, then let go to start. Any key stops the clock. Esc cancels the solve.'],
     ['Space · Enter', 'Trainer: show the answer'],
     ['1 2 3', "Trainer: rate the case (didn't know, hard, knew it)"],
@@ -5313,7 +5313,7 @@
     const pool = trainPool(), now = Date.now(), last = Q.kase;
     if (!pool.length) {
       trainIdle('Nothing to train yet', Q.src === 'slow' ? 'No times yet. Train some cases first — the trainer remembers how long each one takes you.' : Q.src === 'learning' ? 'Open a case and press "＋ Add to learning" to add it here — or choose a whole set in the panel.'
-        : Q.src === 'FAV' ? 'You have no favorites yet. Choose another source in the panel.' : 'This selection is empty.');
+        : Q.src === 'FAV' ? 'You have no favourites yet. Choose another source in the panel.' : 'This selection is empty.');
       // the choice of what to train also sits on the main screen, so nobody has to find it in the panel
       return setTimeout(() => {
         const orig = $('trainsrc'), box = $('train');
@@ -5470,7 +5470,7 @@
     const l = document.createElement('label'), sel = document.createElement('select');
     const opt = (s, value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; s.appendChild(o); };
     opt(sel, 'learning', 'Cases I am learning (' + learning + ')');
-    opt(sel, 'FAV', '★ Favorites (' + FAV.all.length + ')');
+    opt(sel, 'FAV', '★ Favourites (' + FAV.all.length + ')');
     opt(sel, 'slow', 'My slowest cases (' + Math.min(10, [...ORIGIN.keys()].filter(timeOf).length) + ')');
     const blocks = []; // one block per puzzle, the 3x3 split by method, so the list stays easy to scan
     for (const fam of FAMS) {
@@ -5650,7 +5650,7 @@
         const isFav = favs.has(favKey(k));
         star.className = 'star' + (isFav ? ' on' : '');
         star.textContent = isFav ? '★' : '☆';
-        star.title = isFav ? 'Remove from favorites' : 'Add to favorites';
+        star.title = isFav ? 'Remove from favourites' : 'Add to favourites';
         star.onclick = (e) => { e.stopPropagation(); toggleFav(k); };
         card.append(cv, k.n, star);
         if (stat[favKey(k)]) { const dot = document.createElement('span'); dot.className = 'dot ' + stat[favKey(k)]; dot.title = stat[favKey(k)] === 'learned' ? 'Learned' : 'Learning'; card.appendChild(dot); }
@@ -5712,7 +5712,7 @@
     if (S.set === FAV && !FAV.g.length) {
       const empty = document.createElement('div'), go = document.createElement('button');
       empty.className = 'empty';
-      empty.textContent = tapWord('No favorites yet. Tap the ☆ on any case to save it here.');
+      empty.textContent = tapWord('No favourites yet. Tap the ☆ on any case to save it here.');
       go.className = 'btn';
       go.textContent = 'Browse algorithms';
       go.onclick = () => selectSet(algSet);
@@ -5788,7 +5788,7 @@
       $('fav').style.visibility = 'hidden'; $('stat').style.display = 'none';
       return;
     }
-    if (!pick) { buildList(); if (S.kase) selectCase(S.kase, S.group, null); if (set !== FAV) $('list').scrollTop = 0; return; } // empty favorites: keep showing the current case
+    if (!pick) { buildList(); if (S.kase) selectCase(S.kase, S.group, null); if (set !== FAV) $('list').scrollTop = 0; return; } // empty favourites: keep showing the current case
     S.kase = pick[0];
     buildList();
     selectCase(pick[0], pick[1], document.querySelector('.card.on'));
