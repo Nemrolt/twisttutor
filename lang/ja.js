@@ -4775,5 +4775,9 @@ window.TT_LANG = {
  "Watch this step": "このステップを見る",
  "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "動画も同じステップを説明しています。細かいところは少し違うやり方です。どちらでも解けるので、好きな方を選んでください。",
  "Playing a video connects to YouTube.": "動画を再生すると YouTube に接続します。",
- "Make the video large again": "動画をもう一度大きくする"
+ "Make the video large again": "動画をもう一度大きくする",
+ "Summer Variation": "Summer Variation",
+ "Like Winter Variation, for a last pair that goes in with R U R'.": "Winter Variationと同じように、R U R'で入るさいごのペアに使います。",
+ "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers.": "Winter Variationと対になるセットです。上にもう黄色のクロスがあって、さいごのF2LのペアをR U R'で入れられるときに使います。手順でペアを入れながら、上のコーナーをぜんぶ黄色にするので、OLLを飛ばせます。Winter Variationのあとに覚えましょう。上級者むけです。",
+ "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers.": "最後の F2L のペアを R U R' で入れながら、上のコーナーを黄色にします。Winter Variation と対になるセットで、上級者向けです。"
 };

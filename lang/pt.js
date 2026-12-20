@@ -4775,5 +4775,9 @@ window.TT_LANG = {
  "Watch this step": "Ver este passo",
  "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "O vídeo mostra os mesmos passos. Alguns detalhes são feitos de um jeito um pouco diferente. Os dois jeitos funcionam, escolha um.",
  "Playing a video connects to YouTube.": "Ao reproduzir um vídeo, é feita uma conexão com o YouTube.",
- "Make the video large again": "Aumentar o vídeo de novo"
+ "Make the video large again": "Aumentar o vídeo de novo",
+ "Summer Variation": "Summer Variation",
+ "Like Winter Variation, for a last pair that goes in with R U R'.": "Como a Winter Variation, para um último par que entra com R U R'.",
+ "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers.": "A parceira da Winter Variation. Usada quando o topo já tem uma cruz amarela e o último par do F2L está pronto para entrar com R U R'. O algoritmo coloca o par e deixa todos os cantos do topo amarelos ao mesmo tempo, então o OLL é pulado. Aprenda depois da Winter Variation. Para quem já está avançado.",
+ "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers.": "Deixa os cantos de cima amarelos enquanto você coloca o último par do F2L com R U R'. A parceira da Winter Variation, para quem já é avançado."
 };

@@ -4775,5 +4775,9 @@ window.TT_LANG = {
  "Watch this step": "यह चरण देखें",
  "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "वीडियो में वही चरण हैं। कुछ बातें वहाँ थोड़ी अलग तरह से की जाती हैं। दोनों तरीके काम करते हैं, एक चुन लें।",
  "Playing a video connects to YouTube.": "वीडियो चलाने पर YouTube से कनेक्शन बनता है।",
- "Make the video large again": "वीडियो फिर से बड़ा करें"
+ "Make the video large again": "वीडियो फिर से बड़ा करें",
+ "Summer Variation": "Summer Variation",
+ "Like Winter Variation, for a last pair that goes in with R U R'.": "Winter Variation जैसा, उस आख़िरी जोड़ी के लिए जो R U R' से अंदर जाती है।",
+ "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers.": "Winter Variation का जोड़ीदार सेट। तब काम आता है जब ऊपर पहले से पीला क्रॉस हो और F2L की आख़िरी जोड़ी R U R' से अंदर जाने को तैयार हो। एल्गोरिदम जोड़ी को अंदर डालता है और ऊपर के सारे कॉर्नर साथ-साथ पीले कर देता है, इसलिए OLL छूट जाता है। इसे Winter Variation के बाद सीखें। एडवांस्ड सॉल्वर के लिए।",
+ "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers.": "आखिरी F2L जोड़ी को R U R' से लगाते हुए ऊपर के कॉर्नर पीले करता है। Winter Variation का जोड़ीदार, अनुभवी सॉल्वर के लिए।"
 };

@@ -4775,5 +4775,9 @@ window.TT_LANG = {
  "Watch this step": "观看这一步",
  "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "视频讲的是同样的步骤，有些细节做法略有不同。两种做法都可以，选一种就好。",
  "Playing a video connects to YouTube.": "播放视频时会连接到 YouTube。",
- "Make the video large again": "把视频重新放大"
+ "Make the video large again": "把视频重新放大",
+ "Summer Variation": "Summer Variation",
+ "Like Winter Variation, for a last pair that goes in with R U R'.": "和 Winter Variation 一样，用于用 R U R' 放进去的最后一对。",
+ "The partner of Winter Variation. Used when the top already has a yellow cross and the last F2L pair is ready to go in with R U R'. The algorithm puts the pair in and turns all top corners yellow at the same time, so OLL is skipped. Learn it after Winter Variation. For advanced solvers.": "Winter Variation 的姊妹套路。用在顶面已经有黄色十字、最后一对 F2L 正好可以用 R U R' 放进去的时候。公式把这一对放进去，同时把顶面所有角块转成黄色，所以可以跳过 OLL。在 Winter Variation 之后学。适合进阶玩家。",
+ "Turns the top corners yellow while you put in the last F2L pair with R U R'. The partner of Winter Variation, for advanced solvers.": "在用 R U R' 放入最后一对 F2L 的同时，把顶层的角块变成黄色。Winter Variation 的姊妹套路，适合高手。"
 };
