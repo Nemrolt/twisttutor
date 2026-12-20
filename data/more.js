@@ -204,4 +204,98 @@ window.MORE_SETS = [
       },
     ],
   },
+  // 6x6 by reduction, in the stages of J Perm's beginner video "How to Solve the 6x6x6 Rubik's Cube" (youtube.com/watch?v=SkZ9UadAOvQ,
+  // chapters: white centre, yellow centre, remaining centres, edge pairing, edge parity, 3x3 stage and parity) and of the cubelelo.com guide
+  // "How to solve a 6x6 and 7x7" (no fixed centre: keep the colour scheme, use the corners as reference; edges paired the 4x4 way).
+  // Algorithms, each as published (read 2026-12-20):
+  //   edge flip R U R' F R' F' R, OLL parity, PLL parity and the two centre swaps: J Perm, description of the video above;
+  //   PLL parity, second way 3Uw2 3Rw2 U2 3Rw2 R2 U2 3Rw2 3Uw2: cubelelo.com guide above;
+  //   "Wing Flip" 2R2 B2 U2 2L ..., "Midge Flip" 3R2 B2 U2 3L ..., "Edge Swap & Flip" 3L' U2 3L' U2 ...: kewbz.co.uk/blogs/solutions-guides/6x6-last-2-edges-parity;
+  //   the other ways of the two flips (2R' U2 2L F2 ..., 3R' U2 3L F2 ...) and the centre commutator 3L' U 3R U' 3L U 3R': cubingcheatsheet.com/algs6x.html.
+  // There 2R and 3R are single inner layers (the second and third from the right), as in this app. Every one is replayed in the tests.
+  {
+    id: '6x6', n: '6x6 course', size: 6,
+    intro: [
+      'The 6x6 is solved like the 4x4: turn it into a 3x3, then solve it like one. You need the 3x3 beginner course first. The 4x4 course helps, because the ideas are the same.',
+      'Five stages: the first two centres, the last four centres, the edges (four pieces each), the last edge, then solve it as a 3x3. Like the 4x4, the 6x6 has no fixed centre pieces, so you must build each centre in the right place. And like the 4x4, it can show parity: the last edge and the 3x3 stage each have their fixes, all in this course.',
+    ],
+    g: [
+      {
+        n: '6x6 · Step 1 · New moves and the colours',
+        t: [
+          'The 6x6 has six layers from one side to the other. A plain letter turns only the outer layer, exactly like on the 3x3.',
+          'A "w" after the letter means wide: Rw turns the two right layers together. A number in front says how many layers: 3Rw turns the three right layers, which is half the cube.',
+          'A number without "w" turns only that one layer: 2R is the second layer from the right, 3R the third layer from the right (just right of the middle).',
+          'No centre piece stays in place, so the cube does not tell you which colour goes where. Use a corner: the corner with white, blue and red shows the order. Hold it with white at the bottom and blue facing you: red is on the right. So with white at the bottom, the sides go blue (front), red (right), green (back), orange (left), and yellow is on top.',
+        ],
+        c: [
+          { n: 'Wide turn Rw', mask: 'full', h: 'The two right layers go up together.', a: [{ m: 'Rw' }] },
+          { n: 'Wide turn 3Rw', mask: 'full', h: 'The three right layers, half the cube, go up together.', a: [{ m: '3Rw' }] },
+          { n: 'Inner turn 2R', mask: 'full', h: 'Only the second layer from the right moves.', a: [{ m: '2R' }] },
+          { n: 'Inner turn 3R', mask: 'full', h: 'Only the third layer from the right moves.', a: [{ m: '3R' }] },
+        ],
+      },
+      {
+        n: '6x6 · Step 2 · The first two centres',
+        t: [
+          'Each centre has sixteen pieces: a block of four in the middle and twelve around it. Start with white. First join white pieces into bars of four, a whole row of the centre. Then bring four bars together, side by side.',
+          'The trick for every bar: line it up on another side, move it over with an inner or wide turn, turn that side so the bar does not come back, then undo the inner or wide turn.',
+          'Then hold white at the bottom and build yellow on top the same way, without breaking white: every turn that moves white pieces away must be undone. If you built yellow on the wrong side by mistake, that is no problem: it is always opposite white.',
+        ],
+        c: [
+          { n: 'Swap a column', mask: 'centres', h: 'In the third column from the left, three pieces of the top centre are at the front and three front pieces are on top. Four turns put all six where they belong; watch how 3R carries the pieces between the two centres. Some edge pieces move too, which does not matter yet.', a: [{ m: "U' 3R U 3R'" }] },
+        ],
+      },
+      {
+        n: '6x6 · Step 3 · The last four centres',
+        t: [
+          'Hold the two finished centres at the top and the bottom, or on the left and the right. Build the next centre the same way, with bars of four. Only use turns that you undo, so the finished centres stay whole.',
+          'At the very end, a single piece is often wrong on two centres. The first case swaps one piece between the front centre and the top centre and leaves the other centres as they were.',
+          'Now check the colours. With white at the bottom and blue facing you, red must be on the right, green at the back and orange on the left. If two centres are the wrong way round, swap them as whole centres: front and back with the second case, top and front with the third. These cases move edges and corners too, which does not matter yet.',
+        ],
+        c: [
+          { n: 'One piece swapped', mask: 'centres', h: 'A front piece is in the top centre and a top piece in the front centre. Three pieces move round, so both centres become whole. The top layer and some edge pieces move along, which does not matter yet.', a: [{ m: "3L' U 3R U' 3L U 3R'" }] },
+          { n: 'Swap front and back centres', mask: 'centres', h: 'The front and back centres are in each other\'s place.', a: [{ m: '3Rw2 B2 F2 3Rw2' }] },
+          { n: 'Swap top and front centres', mask: 'centres', h: 'The top and front centres are in each other\'s place.', a: [{ m: "3Rw' F2 3Rw 3Lw F2 3Lw'" }] },
+        ],
+      },
+      {
+        n: '6x6 · Step 4 · Join the edges',
+        t: [
+          'Each edge has four pieces: two outer pieces at the ends and two inner pieces in the middle. Find the pieces that show the same two colours and bring all four next to each other. There are twelve edges to join.',
+          'This works as on the 4x4. Hold an open edge at the front right and a matching piece at the front left, in the same row. A turn of the layer they are in (Uw or 3Uw at the top, Dw or 3Dw at the bottom) joins them. Then put the finished edge away and bring an open edge in its place with R U R\' F R\' F\' R. Undo the slice turn to make the centres whole again.',
+          'The sequence below is that edge flip on its own: it turns the front-right edge around in its place, and the top layer gets mixed, which does not matter yet. The picture shows the centres and edges only.',
+        ],
+        c: [
+          { n: 'Flip an edge', mask: 'reduced', h: 'The front-right edge is the wrong way round. This turns it over in its place; edges of the top layer move too.', a: [{ m: "R U R' F R' F' R" }] },
+        ],
+      },
+      {
+        n: '6x6 · Step 5 · The last edge',
+        t: [
+          'When all edges but the last one are joined, the last edge can still be wrong in a way that a 3x3 never shows: two of its pieces are swapped, so they show their colours the wrong way round next to the others. This is edge parity. Hold that edge at the top front.',
+          'Look at which pieces are wrong. The two outer pieces swapped: the first case. The two inner pieces swapped: the second case. Both pairs swapped: do one after the other.',
+          'The last case is for two open edges at the top front and the top back that each have one inner piece of the other: it swaps those two pieces. These sequences are long: keep this page open while you learn them.',
+        ],
+        c: [
+          { n: 'Outer pieces swapped', mask: 'reduced', h: 'The two outer pieces of the top-front edge are swapped. 2R and 2L are the second layers from the right and the left.', a: [{ m: "2R2 B2 U2 2L U2 2R' U2 2R U2 F2 2R F2 2L' B2 2R2" }, { m: "2R' U2 2L F2 2L' F2 2R2 U2 2R U2 2R' U2 F2 2R2 F2" }] },
+          { n: 'Inner pieces swapped', mask: 'reduced', h: 'The two inner pieces of the top-front edge are swapped. 3R and 3L are the third layers from the right and the left.', a: [{ m: "3R2 B2 U2 3L U2 3R' U2 3R U2 F2 3R F2 3L' B2 3R2" }, { m: "3R' U2 3L F2 3L' F2 3R2 U2 3R U2 3R' U2 F2 3R2 F2" }] },
+          { n: 'One inner piece in the wrong edge', mask: 'reduced', h: 'The top-front and top-back edges each have one inner piece of the other, on the right-hand side. The two change places.', a: [{ m: "3L' U2 3L' U2 F2 3L' F2 3R U2 3R' U2 3L2" }] },
+        ],
+      },
+      {
+        n: '6x6 · Step 6 · Solve it like a 3x3, with parity',
+        t: [
+          'Centres built, edges joined: your cube is now a 3x3 in disguise. From here on use only outer turns: a wide or inner turn would break your centres and edges. Solve it with the 3x3 method you know.',
+          'Like the 4x4, the 6x6 can show two things here that are impossible on a 3x3. A single flipped edge on top, so that you cannot make the yellow cross: hold the flipped edge at the top front and do the first case, then carry on with the yellow cross.',
+          'Two edges swapped at the end (the top-front and top-back edges belong in each other\'s place): do the second case. Both cases turn three layers at once, half the cube.',
+        ],
+        go: [['Beginner', 'Open the 3x3 beginner course →']],
+        c: [
+          { n: 'One flipped edge', mask: 'full', h: 'The top-front edge is the wrong way round. Two top corners move too, so do this before the top corners.', a: [{ m: "3Rw U2 x 3Rw U2 3Rw U2 3Rw' U2 3Lw U2 3Rw' U2 3Rw U2 3Rw' U2 3Rw'" }] },
+          { n: 'Two edges swapped', mask: 'full', h: 'The top-front and top-back edges change places; nothing else moves.', a: [{ m: '3Rw2 F2 U2 3Rw2 R2 U2 F2 3Rw2' }, { m: '3Uw2 3Rw2 U2 3Rw2 R2 U2 3Rw2 3Uw2' }] },
+        ],
+      },
+    ],
+  },
 ];

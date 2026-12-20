@@ -8,6 +8,7 @@
     hw2: { id: 'bCn8TajrPqc', t: "How To Solve a 2x2 Rubik's Cube | Simple Method", by: 'HowToWeekly' },
     nr4: { id: 'f9ilC-ePrg4', t: "Easiest Tutorial: How to Solve the 4x4 Rubik's Cube (The Rubik's Revenge)", by: 'Noah Richardson' },
     jp5: { id: 'd1I-jJlVwB4', t: 'Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial)', by: 'J Perm' },
+    jp6: { id: 'SkZ9UadAOvQ', t: "How to Solve the 6x6x6 Rubik's Cube [Easy Beginner Tutorial]", by: 'J Perm' },
     pxP: { id: 'sCJcd6FKWAc', t: 'How to Solve a Pyraminx (EASY Beginner Tutorial)', by: 'ParadoxCubing' },
     pxS: { id: 'LkdxkQuKzjY', t: 'How to Solve the Skewb with 1 Algorithm (EASY Beginner Tutorial)', by: 'ParadoxCubing' },
     jpM: { id: 'oVRooYDvRqg', t: 'How to Solve a Megaminx! [Beginner Tutorial]', by: 'J Perm' },
@@ -21,6 +22,7 @@
     '2x2': { v: V.hw2, steps: { 1: [V.hw2, 0], 2: [V.hw2, 185], 3: [V.hw2, 294] } },
     '4x4': { v: V.nr4, steps: { 2: [V.nr4, 42], 3: [V.nr4, 576], 4: [V.nr4, 1292], 5: [V.nr4, 1722] } },
     '5x5': { v: V.jp5, steps: { 2: [V.jp5, 0], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp5, 322], 6: [V.jp5, 425] } },
+    '6x6': { v: V.jp6, steps: { 2: [V.jp6, 0], 3: [V.jp6, 134], 4: [V.jp6, 286], 5: [V.jp6, 482], 6: [V.jp6, 537] } }, // chapters: remaining centres 2:14, basic edge pairing 4:46, edge parity 8:02, 3x3 stage and parity 8:57
     Pyraminx: { v: V.pxP, steps: { 2: [V.pxP, 13], 3: [V.pxP, 80], 4: [V.pxP, 291] } },
     Skewb: { v: V.pxS, steps: { 2: [V.pxS, 30], 3: [V.pxS, 293], 4: [V.pxS, 354], 5: [V.pxS, 384] } },
     Megaminx: { v: V.jpM, steps: { 2: [V.jpM, 0], 3: [V.jpM, 70], 4: [V.jpM, 178], 5: [V.jpM, 229] } },

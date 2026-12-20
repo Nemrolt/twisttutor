@@ -87,6 +87,8 @@
     [/^Wide turn: the two (right|left|top|bottom|front|back) layers together, (.+)\.$/, 'Wide turn: the two {t1} layers together, {t2}.'],
     [/^Wide turn: the three (right|left|top|bottom|front|back) layers together \(up to the middle\), (.+)\.$/, 'Wide turn: the three {t1} layers together (up to the middle), {t2}.'],
     [/^Only the second layer from the (right|left|top|bottom|front|back), (.+)\.$/, 'Only the second layer from the {t1}, {t2}.'],
+    [/^Wide turn: the three (right|left|top|bottom|front|back) layers together \(half the cube\), (.+)\.$/, 'Wide turn: the three {t1} layers together (half the cube), {t2}.'],
+    [/^Only the third layer from the (right|left|top|bottom|front|back), (.+)\.$/, 'Only the third layer from the {t1}, {t2}.'],
     [/^Find the corner with the colours (\w+), (\w+) and (\w+) on your 2x2\. Hold it at the bottom back left with \w+ facing down, like the coloured corner in the picture \(drag the cube to see it\)\. Then pick a colour and tap every sticker of that colour\.$/,
       'Find the corner with the colours {t1}, {t2} and {t3} on your 2x2. Hold it at the bottom back left with {t1} facing down, like the coloured corner in the picture (drag the cube to see it). Then pick a colour and tap every sticker of that colour.'],
     [/^(\w+)–(\w+)$/, '{t1}–{t2}'],

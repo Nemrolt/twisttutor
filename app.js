@@ -71,7 +71,7 @@
   let favs = new Set();
   try { favs = new Set(JSON.parse(localStorage.getItem('tt-favs')) || []); } catch (e) { /* ignore */ }
   const FAV = { id: 'FAV', n: '★ Favorites', g: [], all: [] };
-  const FAMS = ['3x3', '2x2', '4x4', '5x5', 'Pyraminx', 'Skewb', 'Megaminx', 'Square-1']; // the puzzles, always in this order
+  const FAMS = ['3x3', '2x2', '4x4', '5x5', '6x6', 'Pyraminx', 'Skewb', 'Megaminx', 'Square-1']; // the puzzles, always in this order
   const LEARN_FAMS = [...FAMS, 'Clock']; // the Learn page also has a Clock course; the Clock is no puzzle anywhere else (no model, no algorithm sets), so it stays out of FAMS
   function refreshFav() {
     // one flat list, in the order the user arranged them
@@ -89,7 +89,7 @@
   let hits = null; // clickable stickers of the last picking frame
   // Timer: stopwatch with the last 10 times and the all-time best per puzzle.
   const TIMER = { id: 'TIMER', n: 'Timer', g: [] };
-  const PUZZLES = ['3x3', '2x2', '4x4', '5x5', 'Pyraminx', 'Skewb', 'Megaminx', 'Square-1', 'Clock', '3x3 last layer', '2x2–4x4 relay'];
+  const PUZZLES = ['3x3', '2x2', '4x4', '5x5', '6x6', 'Pyraminx', 'Skewb', 'Megaminx', 'Square-1', 'Clock', '3x3 last layer', '2x2–4x4 relay'];
   const RELAY = '2x2–4x4 relay', LLONLY = '3x3 last layer'; // extra scramble types: their times are kept apart from the whole-puzzle times
   const T = { on: false, steps: +(localStorage.getItem('tt-steps') || 1) || 1, splits: [], state: 'idle', start: 0, tick: 0, holdTimer: 0, block: 0, puzzle: '3x3', data: {}, scramble: '',
     inspOn: false, inInsp: false, armInsp: false, inspStart: 0, pen: 0, shown: false, pb: false, flip: false };
@@ -200,6 +200,8 @@
     { id: '5x5-algs', m: '5x5', p: 1, lv: 1, first: ['5x5'], next: ['5x5-L2C', '5x5-L2E'], line: 'The cases of the 5x5 course.', text: 'The moves of the 5x5 course in one place: centres, edges and the edge fix for the last edge. After the centres and edges, the 5x5 is solved like a 3x3.' },
     { id: '5x5-L2C', m: '5x5', p: 2, lv: 1, first: ['5x5-algs'], next: ['5x5-L2E'], line: 'The last two centres, every case.', text: 'For the end of the centres. Hold the cube so that the two unfinished centres are at the front and on top, and build a block of six (two bars of three) on the front centre. Then one of these 18 cases is left, each solved with a short algorithm. Learn it when the course feels easy and the last two centres take you long.' },
     { id: '5x5-L2E', m: '5x5', p: 3, lv: 1, first: ['5x5-L2C'], next: [], line: 'The last two edges, every case.', text: 'For the end of the edges. Hold the cube so that the two open edges are at the top front and the top back. One algorithm joins both. The first four cases are short; the other eight also do the work of the edge fix (parity), so you need no extra step.' },
+    { id: '6x6-algs', m: '6x6', p: 1, lv: 1, first: ['6x6'], next: ['6x6-Parity'], line: 'The cases of the 6x6 course.', text: 'The moves of the 6x6 course in one place: centres, the colour check, the edge flip, the last edge and the two parities of the 3x3 stage. After the centres and edges, the 6x6 is solved like a 3x3.' },
+    { id: '6x6-Parity', m: '6x6', p: 2, lv: 1, first: ['6x6-algs'], next: [], line: 'Every parity fix of the 6x6.', text: 'The last edge can have its outer or its inner pieces swapped, and the 3x3 stage can show a flipped edge or two swapped edges, as on the 4x4. One algorithm for each, five cases in all. Practise them until you can do them without the page.' },
     { id: 'Pyraminx-algs', m: 'Pyraminx', p: 1, lv: 1, first: ['Pyraminx'], next: ['Pyraminx-Keyhole'], line: 'The cases of the Pyraminx course.', text: 'The moves of the Pyraminx course in one place: the bottom edges and the last three edges. With them you can solve the Pyraminx. Practise them here until they feel easy.' },
     { id: 'Pyraminx-Keyhole', m: 'Pyraminx', p: 2, lv: 1, first: ['Pyraminx-algs'], next: ['Pyraminx-L4E'], line: 'Fill the last gap at the bottom, then the top edges.', text: 'In the Keyhole method the bottom is solved except one edge, which leaves a gap like a keyhole. First put that last bottom edge in, then solve the last three edges. A small set and a good step after the course.' },
     { id: 'Pyraminx-L4E', m: 'Pyraminx', p: 3, lv: 2, first: ['Pyraminx-Keyhole'], next: [], line: 'The last four edges in one go.', text: 'L4E means "last four edges". The tips, the corners and two bottom edges are solved first. Then one algorithm solves the four edges that are left. For advanced solvers.' },
@@ -250,6 +252,7 @@
     { id: '4x4', fam: '4x4', grp: 'main', p: 1, first: ['Beginner'], next: ['Yau', '4x4-Parity'], line: 'Turn the 4x4 into a 3x3, then solve it like one. Learn the 3x3 first.', text: 'At the end you can solve the 4x4, also the two surprises a 3x3 never has.' },
     { id: 'Yau', fam: '4x4', grp: 'main', p: 2, first: ['4x4'], next: ['4x4-Parity'], line: 'After the course: the same pieces of work in a faster order.', text: 'At the end you solve the 4x4 in the order most fast solvers use.' },
     { id: '5x5', fam: '5x5', grp: 'main', p: 1, first: ['Beginner', '4x4'], next: ['5x5-L2C', '5x5-L2E'], line: 'Like the 4x4: build the centres, join the edges, then solve it like a 3x3. No parity at the end.', text: 'At the end you can solve the 5x5, also the one surprise of the last edge.' },
+    { id: '6x6', fam: '6x6', grp: 'main', p: 1, first: ['Beginner', '4x4'], next: ['6x6-Parity'], line: 'Like the 4x4: build the centres, join the edges, then solve it like a 3x3. With the fixes for parity.', text: 'At the end you can solve the 6x6, also the parity of the last edge and of the 3x3 stage.' },
     { id: 'Pyraminx', fam: 'Pyraminx', grp: 'main', p: 1, first: [], next: ['Pyra-1flip', 'Pyraminx-Keyhole'], line: 'Easier than the 3x3: many people solve it on their first day.', text: 'At the end you can solve this puzzle on your own.' },
     { id: 'Pyra-1flip', fam: 'Pyraminx', grp: 'main', p: 2, first: ['Pyraminx'], next: ['Pyraminx-L3C', 'Pyraminx-L4E'], line: 'After the course: a faster way that starts with the top.', text: 'At the end you solve the Pyraminx a faster way, top first.' },
     { id: 'Skewb', fam: 'Skewb', grp: 'main', p: 1, first: [], next: ['Skewb-L5C'], line: 'A cube that turns around its corners. First side, top corners, then centres.', text: 'At the end you can solve this puzzle on your own.' },
@@ -600,7 +603,7 @@
   function newScramble() {
     T.daily = '';
     T.duel = null;
-    const p = T.puzzle, len = T.opt.len[p], n = { '2x2': [2, len || 9], '3x3': [3, len || 20], '4x4': [4, len || 40], '5x5': [5, len || 60] }[p];
+    const p = T.puzzle, len = T.opt.len[p], n = { '2x2': [2, len || 9], '3x3': [3, len || 20], '4x4': [4, len || 40], '5x5': [5, len || 60], '6x6': [6, len || 80] }[p];
     if (n) T.scramble = cubeScramble(n[0], n[1]);
     else if (p === RELAY) T.scramble = '2x2: ' + cubeScramble(2, 9) + '\n3x3: ' + cubeScramble(3, 20) + '\n4x4: ' + cubeScramble(4, 40);
     else if (p === LLONLY) T.scramble = llScramble();
@@ -631,12 +634,12 @@
     }
     return merged.join(' ');
   }
-  const scrLens = (p) => ({ '2x2': [5, 7, 9, 11, 15], '3x3': [10, 15, 20, 25, 30], '4x4': [20, 30, 40, 50, 60], '5x5': [40, 50, 60, 70, 80], Pyraminx: [6, 9, 11, 15], Skewb: [7, 9, 11, 15], Megaminx: [3, 5, 7], 'Square-1': [8, 10, 12, 14] }[p]);
+  const scrLens = (p) => ({ '2x2': [5, 7, 9, 11, 15], '3x3': [10, 15, 20, 25, 30], '4x4': [20, 30, 40, 50, 60], '5x5': [40, 50, 60, 70, 80], '6x6': [60, 70, 80, 90, 100], Pyraminx: [6, 9, 11, 15], Skewb: [7, 9, 11, 15], Megaminx: [3, 5, 7], 'Square-1': [8, 10, 12, 14] }[p]);
   function showScramble() {
     const text = $('scrtext'), cv = $('scrprev');
     text.textContent = T.scramble || 'Scramble this puzzle by hand.';
     text.className = T.scramble.length > 150 ? 'long' : '';
-    const n = T.scramble && T.puzzle !== RELAY ? parseInt(T.puzzle, 10) || 0 : 0; // every cube (2x2 to 5x5) gets a picture of the scrambled state
+    const n = T.scramble && T.puzzle !== RELAY ? parseInt(T.puzzle, 10) || 0 : 0; // every cube (2x2 to 6x6) gets a picture of the scrambled state
     const other = !n && T.scramble && window.Puzzles && window.Puzzles.has(T.puzzle);
     cv.style.display = n || other ? '' : 'none';
     if (!n && !other) return;
@@ -1958,6 +1961,7 @@
   const DRILL_POOL = {
     '2x2': ['R', 'L', 'U', 'D', 'F', 'B'], '4x4': ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw', '2R', '2L', '2U', '2D', '2F', '2B'],
     '5x5': ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw', '2R', '2L', '2U', '2D', '2F', '2B', '3Rw', '3Uw', '3Fw'],
+    '6x6': ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw', '2R', '2L', '2U', '2D', '2F', '2B', '3R', '3U', '3F', '3Rw', '3Lw', '3Uw', '3Dw', '3Fw', '3Bw'],
     Pyraminx: ['R', 'L', 'U', 'B', 'r', 'l', 'u', 'b'], Skewb: ['R', 'U', 'L', 'B'], Megaminx: ['R', 'U', 'F', 'L', 'D'],
     'Square-1': ['(1,0)', '(-1,0)', '(0,1)', '(0,-1)', '(3,0)', '(-3,0)', '(0,3)', '(0,-3)', '(6,0)', '(0,6)', '/'], // whole moves: no ' for the other way
   };
@@ -1974,6 +1978,7 @@
       const m = /^([23]?)([RLUDFB])(w?)(['2]?)$/.exec(text);
       if (!drillSize() || !m) return 'Watch which part turns, and which way.';
       const how4 = m[4] === "'" ? 'a quarter turn counter-clockwise' : m[4] === '2' ? 'a half turn' : 'a quarter turn clockwise';
+      if (drillSize() === 6) return m[1] === '3' && m[3] ? 'Wide turn: the three ' + FACE_NAME[m[2]] + ' layers together (half the cube), ' + how4 + '.' : m[3] ? 'Wide turn: the two ' + FACE_NAME[m[2]] + ' layers together, ' + how4 + '.' : m[1] === '3' ? 'Only the third layer from the ' + FACE_NAME[m[2]] + ', ' + how4 + '.' : m[1] ? 'Only the second layer from the ' + FACE_NAME[m[2]] + ', ' + how4 + '.' : 'The ' + FACE_NAME[m[2]] + ' face, ' + how4 + '.';
       if (drillSize() === 5) return m[1] === '3' ? 'Wide turn: the three ' + FACE_NAME[m[2]] + ' layers together (up to the middle), ' + how4 + '.' : m[3] ? 'Wide turn: the two ' + FACE_NAME[m[2]] + ' layers together, ' + how4 + '.' : m[1] ? 'Only the second layer from the ' + FACE_NAME[m[2]] + ', ' + how4 + '.' : 'The ' + FACE_NAME[m[2]] + ' face, ' + how4 + '.';
       return m[3] ? 'Wide turn: both ' + FACE_NAME[m[2]] + ' layers together, ' + how4 + '.' : m[1] ? 'Only the inner ' + FACE_NAME[m[2]] + ' layer, ' + how4 + '.' : 'The ' + FACE_NAME[m[2]] + ' face, ' + how4 + '.';
     }
@@ -2085,21 +2090,21 @@
 
   // ---------- free play: turn a puzzle yourself ----------
   const PLAY_PAD = { // the buttons under the picture; a drag on the picture does the same
-    '3x3': ['R', 'U', 'F', 'L', 'D', 'B'], '2x2': ['R', 'U', 'F', 'L', 'D', 'B'], '4x4': ['R', 'U', 'F', 'L', 'D', 'B'], '5x5': ['R', 'U', 'F', 'L', 'D', 'B'],
+    '3x3': ['R', 'U', 'F', 'L', 'D', 'B'], '2x2': ['R', 'U', 'F', 'L', 'D', 'B'], '4x4': ['R', 'U', 'F', 'L', 'D', 'B'], '5x5': ['R', 'U', 'F', 'L', 'D', 'B'], '6x6': ['R', 'U', 'F', 'L', 'D', 'B'],
     Pyraminx: ['U', 'L', 'R', 'B'], Skewb: ['R', 'U', 'L', 'B'], Megaminx: ['U', 'F', 'R', 'L', 'BR', 'BL'],
     'Square-1': ['(1,0)', '(0,1)', '(3,0)', '(0,3)', '/'],
   };
   // a button's turn and the same turn the other way: R and R'; on the Square-1 (1,0) and (-1,0), and the slash alone (it is its own way back)
   const padTurns = (k) => (/^\(/.test(k) ? [k, k.replace(/-?\d+/g, (d) => String(-d)).replace(/\b0\b/g, '0')] : k === '/' ? [k] : [k, k + "'"]);
-  const PLAY_MORE = { '3x3': ['M', 'E', 'S'], '4x4': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw'], '5x5': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw'], Pyraminx: ['u', 'l', 'r', 'b'], Megaminx: ['D', 'DL', 'DBR', 'DBL', 'DB', 'Bo'] };
-  const PLAY_MORE_LABEL = { '3x3': 'Buttons for the middle layers', '4x4': 'Buttons for wide turns', '5x5': 'Buttons for wide turns', Pyraminx: 'Buttons for the tips', Megaminx: 'Buttons for the lower faces' };
+  const PLAY_MORE = { '3x3': ['M', 'E', 'S'], '4x4': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw'], '5x5': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw'], '6x6': ['Rw', 'Uw', 'Fw', 'Lw', 'Dw', 'Bw', '3Rw', '3Uw', '3Fw', '3Lw', '3Dw', '3Bw'], Pyraminx: ['u', 'l', 'r', 'b'], Megaminx: ['D', 'DL', 'DBR', 'DBL', 'DB', 'Bo'] };
+  const PLAY_MORE_LABEL = { '3x3': 'Buttons for the middle layers', '4x4': 'Buttons for wide turns', '5x5': 'Buttons for wide turns', '6x6': 'Buttons for wide turns', Pyraminx: 'Buttons for the tips', Megaminx: 'Buttons for the lower faces' };
   const playSize = () => parseInt(F.puz, 10) || 0; // 0: not a cube
   const playRead = (text) => (playSize() ? C.parseAlg(text, playSize()) : Z.parse(F.puz, text));
   const playInv = (mv) => (playSize() ? C.invertMove(mv) : Z.invert(mv));
   const playSolved = () => (S.model ? Z.solved(S.model) : C.looksSolved(S.cubies));
   function playScrambleText() {
     const p = F.puz, n = playSize();
-    if (n) return cubeScramble(n, { 2: 11, 3: 20, 4: 40, 5: 60 }[n]);
+    if (n) return cubeScramble(n, { 2: 11, 3: 20, 4: 40, 5: 60, 6: 80 }[n]);
     if (p === 'Skewb') return simpleScramble('RLUB', 11).join(' ');
     if (p === 'Pyraminx') return simpleScramble('ULRB', 11).concat('ulrb'.split('').map((t) => pick([null, t, t + "'"])).filter(Boolean)).join(' ');
     if (p === 'Square-1') return Z.scramble(p, rnd);
@@ -2192,7 +2197,7 @@
     let name, cw; // cw: the turn direction of the plain letter
     if (Math.abs(layer) === e) { name = layer > 0 ? plus : minus; cw = layer > 0 ? -1 : 1; }
     else if (n === 3) { name = 'MES'[axis]; cw = axis === 2 ? -1 : 1; } // M turns like L, E like D, S like F
-    else { name = (e - Math.abs(layer) + 1) + (layer >= 0 ? plus : minus); cw = layer >= 0 ? -1 : 1; } // 2R = the second layer; on a 5x5 the middle layer is 3R
+    else { name = (e - Math.abs(layer) + 1) + (layer >= 0 ? plus : minus); cw = layer >= 0 ? -1 : 1; } // 2R = the second layer; on a 5x5 the middle layer is 3R, on a 6x6 the third layer is 3R
     return playRead(name + (q === cw ? '' : "'"))[0];
   }
   function playDrag(hit, dx, dy) {
@@ -2282,7 +2287,7 @@
     l2.append(c2, 'Show a clock');
     if (!TOUCH) {
       el('h2', '', 'Keys');
-      const keysText = { '3x3': 'R L U D F B M E S', '2x2': 'R L U D F B', '4x4': 'R L U D F B', '5x5': 'R L U D F B', Pyraminx: 'U L R B', Skewb: 'R U L B', Megaminx: 'U F R L D', 'Square-1': 'U D /' }[F.puz];
+      const keysText = { '3x3': 'R L U D F B M E S', '2x2': 'R L U D F B', '4x4': 'R L U D F B', '5x5': 'R L U D F B', '6x6': 'R L U D F B', Pyraminx: 'U L R B', Skewb: 'R U L B', Megaminx: 'U F R L D', 'Square-1': 'U D /' }[F.puz];
       const p = el('p');
       p.append(el('b', 'notr', keysText), ' ');
       el('span', '', F.puz === 'Square-1' ? 'U turns the top one step, D the bottom one step, / is the slash. Hold Shift for the other way. Backspace undoes the last turn.'
@@ -5760,7 +5765,7 @@
     if (F.on) { // free play: a letter turns that side, Shift turns it the other way
       if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'SELECT') return;
       if (e.code === 'Backspace') { e.preventDefault(); playUndo(); return; }
-      const m = /^Key([A-Z])$/.exec(e.code), L = m && m[1], keysOf = { '3x3': 'RLUDFBMES', '2x2': 'RLUDFB', '4x4': 'RLUDFB', '5x5': 'RLUDFB', Pyraminx: 'ULRB', Skewb: 'RULB', Megaminx: 'UFRLD' };
+      const m = /^Key([A-Z])$/.exec(e.code), L = m && m[1], keysOf = { '3x3': 'RLUDFBMES', '2x2': 'RLUDFB', '4x4': 'RLUDFB', '5x5': 'RLUDFB', '6x6': 'RLUDFB', Pyraminx: 'ULRB', Skewb: 'RULB', Megaminx: 'UFRLD' };
       if (F.puz === 'Square-1') { // U and D turn the top and bottom one step, Shift the other way; the slash key is the slash
         const t = e.code === 'Slash' || e.code === 'NumpadDivide' ? '/' : L === 'U' ? (e.shiftKey ? '(-1,0)' : '(1,0)') : L === 'D' ? (e.shiftKey ? '(0,-1)' : '(0,1)') : '';
         if (t) { e.preventDefault(); playText(t); }
