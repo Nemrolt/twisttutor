@@ -124,7 +124,7 @@
   const ISO = { Beginner: 1, Cross: 1, F2L: 1, 'Winter-Variation': 1, 'Summer-Variation': 1, VLS: 1, VHLS: 1, ZBLS: 1, CLS: 1, ELS: 1, 'Mehta-6CO': 1, TSLE: 1, TTLL: 1, ZZ: 1, Petrus: 1, Mehta: 1, Heise: 1, FMC: 1, 'BLD-3style': 1, Patterns: 1, CMLL: 1, 'CMLL-OH': 1, '2-Look-CMLL': 1, SBLS: 1, LSE: 1, EOLR: 1, Roux: 1, CFOP2: 1, BLD: 1 };
   const MASK = { Cross: 'cross', F2L: 'f2l', 'Winter-Variation': 'oll', 'Summer-Variation': 'oll', '2-Look-OLL': 'oll', OLL: 'oll' };
   function parseFor(set, k, text) {
-    if (!set.puzzle) { const mv = C.parseAlg(text, set.size || 3); if (k.pre) mv.pre = C.parseAlg(k.pre, 3); return mv; }
+    if (!set.puzzle) { const mv = C.parseAlg(text, set.size || 3); if (k.pre) mv.pre = C.parseAlg(k.pre, 3); if (set.anchor) mv.anchor = set.anchor; return mv; }
     const name = set.model || set.puzzle, mv = Z.parse(name, text), alg = k.a.find((x) => x.m === text);
     mv.puz = name; mv.end = (alg && alg.end) || k.end || ''; mv.alt = !!set.alt;
     return mv;

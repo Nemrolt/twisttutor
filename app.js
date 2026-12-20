@@ -55,7 +55,7 @@
   const modelName = (k) => ORIGIN.get(k).set.model || puzOf(k); // a set may use its own letters for a puzzle
   function parseFor(k, text) { // the moves of an algorithm, for whatever puzzle the case belongs to
     const pz = puzOf(k);
-    if (!pz) { const mv = C.parseAlg(text, sizeOf(k)); if (k.pre) mv.pre = C.parseAlg(k.pre, 3); return mv; } // pre: the case ends in a later step, not solved
+    if (!pz) { const mv = C.parseAlg(text, sizeOf(k)); if (k.pre) mv.pre = C.parseAlg(k.pre, 3); if (ORIGIN.get(k) && ORIGIN.get(k).set.anchor) mv.anchor = ORIGIN.get(k).set.anchor; return mv; } // pre: the case ends in a later step, not solved
     const name = modelName(k), mv = Z.parse(name, text);
     const alg = k.a.find((x) => x.m === text); // an alternative may leave the puzzle held another way
     mv.puz = name; mv.end = (alg && alg.end) || k.end || ''; mv.alt = !!ORIGIN.get(k).set.alt;
@@ -190,7 +190,7 @@
     { id: '2x2-Ortega', m: '2x2', p: 2, lv: 1, first: ['2x2-algs'], next: ['2x2-CLL'], line: 'Top yellow, then both layers at once.', text: 'A faster way to solve the 2x2. Make the bottom face white (the side colours do not have to match yet), turn the top yellow with one algorithm, then put the corners of both layers in place with one more.' },
     { id: '2x2-CLL', m: '2x2', p: 3, lv: 2, first: ['2x2-Ortega'], next: ['2x2-EG1'], line: 'The whole top layer in one go.', text: 'Build the complete first layer, with the side colours matching, then one algorithm solves the whole top layer. For advanced solvers.' },
     { id: '2x2-EG1', m: '2x2', p: 4, lv: 3, first: ['2x2-CLL'], next: ['2x2-EG2'], line: 'Like CLL, when two bottom corners next to each other are swapped.', text: 'You only make the bottom face white. When two neighbouring bottom corners are swapped, one algorithm solves the rest of the cube. For experts.' },
-    { id: '2x2-EG2', m: '2x2', p: 5, lv: 3, first: ['2x2-EG1'], next: [], line: 'Like CLL, when two opposite bottom corners are swapped.', text: 'You only make the bottom face white. When two opposite bottom corners are swapped, one algorithm solves the rest of the cube. Together with CLL and EG-1 it covers every bottom face. For experts.' },
+    { id: '2x2-EG2', m: '2x2', p: 5, lv: 3, first: ['2x2-EG1'], next: [], line: 'Like CLL, when two opposite bottom corners are swapped.', text: 'You only make the bottom face white. When two opposite bottom corners are swapped, one algorithm solves the rest of the cube. If the top is already solved and only two opposite bottom corners are swapped, turn the cube upside down and use the Ortega case "Diagonal swap on top". For experts.' },
     { id: 'LEG-1', m: '2x2', p: 6, lv: 3, first: ['2x2-EG1'], next: ['TCLL'], line: 'Like EG-1, with the solved bar on the left.', text: 'You only make the bottom face white. When the two bottom corners that match sit on the left and the two on the right are swapped, one algorithm solves the rest of the cube. For experts.' },
     { id: 'TCLL', m: '2x2', p: 7, lv: 3, first: ['2x2-CLL'], next: [], line: 'Like CLL, when one bottom corner is twisted.', text: 'The first layer is solved except one corner that sits in its place but is twisted. One algorithm fixes it and solves the top layer at the same time. For experts.' },
     { id: '4x4-algs', m: '4x4', p: 1, lv: 1, first: ['4x4'], next: ['4x4-Parity'], line: 'The cases of the 4x4 course.', text: 'The moves of the 4x4 course in one place: centres, edge pairs and the two parity fixes. After the centres and edges, the 4x4 is solved like a 3x3.' },
@@ -577,17 +577,31 @@
   // ----- scrambles -----
   const pick = (list) => list[Math.floor(rnd() * list.length)];
   function cubeScramble(n, len) {
+    // 2x2: draw again if the scramble can be solved in 4 turns or fewer
+    for (let k = 0; k < 50; k++) { const s = drawCubeScramble(n, len); if (n !== 2 || !nearSolved2(s)) return s; }
+    return drawCubeScramble(n, len);
+  }
+  function drawCubeScramble(n, len) {
     const faces = n === 2 ? 'URF' : 'URFDLB', out = [];
-    const widths = n <= 3 ? [''] : n <= 5 ? ['', 'w'] : ['', 'w', '3w'];
-    let last = -1, before = -1;
+    const widths = n <= 3 ? [''] : n <= 5 ? ['', 'w'] : ['', 'w', '3w'], layers = { '': 1, w: 2, '3w': 3 };
+    let last = -1, before = -1, lastW = '';
     while (out.length < len) {
       const f = Math.floor(rnd() * faces.length);
       if (f === last || (f % 3 === last % 3 && f % 3 === before % 3)) continue; // no repeats, no three turns on one axis
-      before = last; last = f;
       const w = pick(widths);
+      if (f % 3 === last % 3 && layers[w] + layers[lastW] >= n) continue; // two opposite wide turns that together cover every layer (Rw Lw' on a 4x4) would only turn the whole cube
+      before = last; last = f; lastW = w;
       out.push((w === '3w' ? '3' + faces[f] + 'w' : faces[f] + w) + pick(['', "'", '2']));
     }
     return out.join(' ');
+  }
+  let near2 = null; // every 2x2 position at most 4 turns from solved
+  function nearSolved2(text) {
+    try {
+      if (!near2) { near2 = new Set([M2.SOLVED.join('')]); let level = [M2.SOLVED]; for (let d = 0; d < 4; d++) { const next = []; for (const st of level) for (const m of M2.MOVES) { const x = M2.apply(st, m), k = x.join(''); if (!near2.has(k)) { near2.add(k); next.push(x); } } level = next; } }
+      let st = M2.SOLVED; for (const t of text.split(/\s+/)) { const m = M2.MOVES.find((x) => x.text === t); if (!m) return false; st = M2.apply(st, m); }
+      return near2.has(st.join(''));
+    } catch (e) { return false; }
   }
   function simpleScramble(faces, len) {
     const out = [];

@@ -57,7 +57,7 @@ window.MORE_SETS.push(
       {
         n: 'Pyraminx · Step 4 · The last three edges',
         t: [
-          'Only the three edges around the top are left. Keep yellow at the bottom.',
+          'Only the three edges around the top are left. Keep yellow at the bottom. First turn the top so that its corner matches the sides.',
           'If the edges are in the wrong places, move them round. Look from above: do they have to go clockwise or the other way? If it is not right after one go, do it once more.',
           'If two edges are in the right place but flipped, hold them both on the face towards you and use the third case.',
           'That is all you need: first move the edges round, then flip. These three cases have names that every Pyraminx solver knows.',

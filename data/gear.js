@@ -693,7 +693,6 @@ window.GEAR = {
     "angstrom-dignitas",
     "cubicle-silicone-lube-weight-1-5",
     "gan-lube-i-ii-iii",
-    "lubicle-black",
     "luboss-drive",
     "qiyi-xmd-silicone-lubricant",
     "cosmic-lube-sampler"
@@ -2493,7 +2492,7 @@ window.GEAR = {
    "maker": "GAN",
    "year": 2020,
    "level": "mid",
-   "status": "superseded",
+   "status": "current",
    "full": true,
    "oneLine": "A dependable 2020 GAN that shops say lasts for years and feels close to GAN's pricier models of its time, without MagLev or core magnets.",
    "forWho": "Solvers who want a solid magnetic GAN for daily use without paying for MagLev; those wanting the newest features should look at the GAN V100.",
@@ -8574,7 +8573,7 @@ window.GEAR = {
    "maker": "MoYu",
    "year": 2024,
    "level": "flagship",
-   "status": "superseded",
+   "status": "current",
    "full": true,
    "oneLine": "The default 5x5: the top pick of shop guides and the Cuboss team, with a single track UV version for value.",
    "forWho": "Almost anyone: single track UV for improvers, dual or triple track for competitors; very big hands may find it small.",
@@ -9252,13 +9251,6 @@ window.GEAR = {
    ],
    "shops": [
     {
-     "n": "SpeedCubeShop",
-     "url": "https://speedcubeshop.com/products/moyu-aoshi-6x6-v4-double-track-magnetic-ball-core",
-     "regions": [
-      "us"
-     ]
-    },
-    {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/moyu-aoshi-wr-m-6x6/",
      "regions": [
@@ -9268,14 +9260,6 @@ window.GEAR = {
     }
    ],
    "links": [
-    {
-     "n": "SpeedCubeShop",
-     "url": "https://speedcubeshop.com/products/moyu-aoshi-6x6-v4-double-track-magnetic-ball-core",
-     "kind": "product",
-     "regions": [
-      "us"
-     ]
-    },
     {
      "n": "Cuboss",
      "url": "https://cuboss.com/shop/moyu-aoshi-wr-m-6x6/",
@@ -10288,14 +10272,6 @@ window.GEAR = {
      ]
     },
     {
-     "n": "Cuboss",
-     "url": "https://cuboss.com/shop/moyu-weilong-pyraminx-m/",
-     "regions": [
-      "eu",
-      "de"
-     ]
-    },
-    {
      "n": "speedcube.nl",
      "url": "https://www.speedcube.nl/en/speedcube/moyu-meilong-pyraminx/",
      "regions": [
@@ -10319,15 +10295,6 @@ window.GEAR = {
      "kind": "product",
      "regions": [
       "us"
-     ]
-    },
-    {
-     "n": "Cuboss",
-     "url": "https://cuboss.com/shop/moyu-weilong-pyraminx-m/",
-     "kind": "product",
-     "regions": [
-      "eu",
-      "de"
      ]
     },
     {
@@ -16879,14 +16846,6 @@ window.GEAR = {
      ]
     },
     {
-     "n": "speedcube.nl",
-     "url": "https://speedcube.nl/en/speedcube/smartcubes/gan-12-ui-maglev-powerpod",
-     "regions": [
-      "eu",
-      "de"
-     ]
-    },
-    {
      "n": "GAN",
      "url": "https://www.gancube.com/products/gan12-ui-maglev-3x3-magnetic-smart-cube",
      "regions": [
@@ -16909,15 +16868,6 @@ window.GEAR = {
      "kind": "product",
      "regions": [
       "us"
-     ]
-    },
-    {
-     "n": "speedcube.nl",
-     "url": "https://speedcube.nl/en/speedcube/smartcubes/gan-12-ui-maglev-powerpod",
-     "kind": "product",
-     "regions": [
-      "eu",
-      "de"
      ]
     },
     {
@@ -19340,53 +19290,6 @@ window.GEAR = {
    ]
   },
   {
-   "id": "lubicle-black",
-   "cat": "lube",
-   "n": "Lubicle Black",
-   "maker": "Cubicle Labs (TheCubicle)",
-   "year": null,
-   "level": "budget",
-   "status": "current",
-   "full": false,
-   "oneLine": "A Cubicle Labs core lube made for metal-to-metal and metal-to-plastic contact; European shops sell other Lubicle lubes instead.",
-   "shops": [
-    {
-     "n": "TheCubicle",
-     "url": "https://www.thecubicle.com/products/lubicle-speedy",
-     "regions": [
-      "us"
-     ]
-    },
-    {
-     "n": "Cuboss",
-     "url": "https://cuboss.com/shop/lubicle-speedy/",
-     "regions": [
-      "eu",
-      "de"
-     ]
-    }
-   ],
-   "links": [
-    {
-     "n": "TheCubicle",
-     "url": "https://www.thecubicle.com/products/lubicle-speedy",
-     "kind": "product",
-     "regions": [
-      "us"
-     ]
-    },
-    {
-     "n": "Cuboss",
-     "url": "https://cuboss.com/shop/lubicle-speedy/",
-     "kind": "product",
-     "regions": [
-      "eu",
-      "de"
-     ]
-    }
-   ]
-  },
-  {
    "id": "luboss-drive",
    "cat": "lube",
    "n": "Luboss Drive",
@@ -20467,13 +20370,6 @@ window.GEAR = {
    "oneLine": "A cheap practice timer with a poor reliability record, and a reminder that only approved timers count at competitions.",
    "shops": [
     {
-     "n": "SpeedCubeShop",
-     "url": "https://speedcubeshop.com/products/yj-pocket-cube-timer",
-     "regions": [
-      "us"
-     ]
-    },
-    {
      "n": "Cubezz",
      "url": "https://cubezz.com/Buy-5166-YuXin+Speed+Cube+Timer+New+Version+Black.html",
      "regions": [
@@ -20483,14 +20379,6 @@ window.GEAR = {
     }
    ],
    "links": [
-    {
-     "n": "SpeedCubeShop",
-     "url": "https://speedcubeshop.com/products/yj-pocket-cube-timer",
-     "kind": "product",
-     "regions": [
-      "us"
-     ]
-    },
     {
      "n": "Cubezz",
      "url": "https://cubezz.com/Buy-5166-YuXin+Speed+Cube+Timer+New+Version+Black.html",
@@ -21048,25 +20936,8 @@ window.GEAR = {
     "They have been replaced by the Speed Stacks G5 and are listed as discontinued or unavailable. From 2 January 2027 WCA competitions require 4-Pad mode, which the G3 and G4 do not have. G5 mats are not compatible with them."
    ],
    "by": "speed-stacks-g5-stackmat-pro-timer",
-   "shops": [
-    {
-     "n": "Atoutcubes",
-     "url": "https://www.atoutcubes.com/en/plus-distribue/8603-timer-moyu-speedcube-4000000002307.html",
-     "regions": [
-      "eu"
-     ]
-    }
-   ],
-   "links": [
-    {
-     "n": "Atoutcubes",
-     "url": "https://www.atoutcubes.com/en/plus-distribue/8603-timer-moyu-speedcube-4000000002307.html",
-     "kind": "product",
-     "regions": [
-      "eu"
-     ]
-    }
-   ]
+   "shops": [],
+   "links": []
   },
   {
    "id": "speed-stacks-g5-stackmat-pro-timer",

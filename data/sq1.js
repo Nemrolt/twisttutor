@@ -115,8 +115,8 @@
         n: 'Square-1 · Step 7 · Corners in place',
         t: [
           'Now put the corners of each layer in order. Start with the bottom. Look for two bottom corners side by side that are already right next to each other: their side colours match. Hold that pair at the back.',
-          'The first case swaps the two bottom corners at the front. If there is no matching pair at all, do it once from any side: then you have one. When the bottom is right, swap the layers with the second case and do the same for the other layer.',
-          'The edges move around while you do this: that is fine, they come next. At the end of a case the layers may be one step off: just turn them back into line.',
+          'The first case swaps the two bottom corners at the front. If there is no matching pair at all, do it once from any side: then you have one. When the bottom is right, swap the layers with the second case and do the same for the other layer, which is now at the bottom. Then do the second case once more to swap the layers back.',
+          'The edges move around while you do this: that is fine, they come next. At the end of a case the layers may be a few steps off: just turn them back into line.',
         ],
         c: [
           { n: 'Swap the two bottom corners at the front', a: [{ m: '/ (3,-3) / (0,3) / (-3,0) / (3,0) / (-3,0) /' }] },
@@ -138,7 +138,7 @@
         n: 'Square-1 · Step 9 · Parity',
         t: [
           'Sometimes the edges cannot be solved with the swaps of step 8: one layer would need one swap more than the other. This is called parity and it happens in about half of all solves. It is not a mistake.',
-          'Hold the puzzle so that the front and back edges of the top need to swap, as in the picture, and do this long algorithm. It swaps just those two edges. Then finish with step 8.',
+          'Hold the puzzle so that the front and back edges of the top need to swap, as in the picture, and do this long algorithm. It swaps just those two edges. Then finish with step 8. If no two edges are placed like that, do the algorithm from any position: the parity is gone all the same. Then plan step 8 again.',
           'Well done: you can solve the Square-1. Try it a few more times with the course open, then without it.',
         ],
         c: [

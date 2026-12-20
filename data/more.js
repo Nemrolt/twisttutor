@@ -14,6 +14,7 @@ window.MORE_SETS = [
           'Pick one white corner and hold it at the bottom. Now add the other three white corners next to it, one at a time.',
           'Check the sides: two corners that sit next to each other must show the same colour on the side they share. If they do not, the corner belongs somewhere else.',
           'Turn the top until the white corner is above its spot, at the front right. Then use the case that fits — the same three as in step 3 of the 3x3 course.',
+          'A white corner in the bottom layer in the wrong place or twisted? Hold it at the front right and do R U R\' once to lift it out, then solve it normally.',
         ],
         c: [
           { n: 'White facing right', mask: 'layer1', h: 'Three moves: up, away, back down.', a: [{ m: "R U R'" }] },
@@ -24,8 +25,8 @@ window.MORE_SETS = [
       {
         n: '2x2 · Step 2 · The yellow face',
         t: [
-          'Turn the cube over: white is at the bottom now. Look only at the yellow stickers of the top layer. There are seven possible pictures.',
-          'You can solve all of them with the first one alone: hold the cube so that one yellow corner is on top at the front left (or, with no yellow on top, a yellow sticker faces left at the front left) and repeat the sequence until the top is yellow.',
+          'Keep white at the bottom. Look only at the yellow stickers of the top layer. There are seven possible pictures.',
+          'You can solve all of them with the first one alone. Hold the cube so that one yellow corner is on top at the front left. With no yellow on top, turn the top until a yellow sticker faces left at the front left. With two yellow on top, turn the top until a yellow sticker faces you at the front left. Do the sequence, look again, and repeat until the top is yellow.',
           'The other six are shortcuts — each solves its picture in one go. Learn them when you want to get faster.',
         ],
         c: [
@@ -55,7 +56,7 @@ window.MORE_SETS = [
     id: '4x4', n: '4x4 course', size: 4,
     intro: [
       'The 4x4 looks scary, but the plan is simple: turn it into a 3x3, then solve it like one. You need the 3x3 beginner course first.',
-      'Three stages: build the six centres (each a 2x2 block of one colour), pair up the edges (two matching edge pieces side by side), then solve it as a 3x3. At the end one of two small surprises can appear — the last step fixes them.',
+      'Three stages: build the six centres (each a 2x2 block of one colour), pair up the edges (two matching edge pieces side by side), then solve it as a 3x3. At the end one or both of two small surprises can appear — the last step fixes them.',
     ],
     g: [
       {
@@ -87,7 +88,8 @@ window.MORE_SETS = [
         n: '4x4 · Step 3 · Pair the edges',
         t: [
           'Every edge exists twice. Find the two that show the same two colours and bring them next to each other, so they act like one edge of a 3x3. There are twelve pairs to make.',
-          'Slice, swap, slice back: a wide turn of the top (Uw) lines up two matching pieces, a few moves on the right replace the finished pair with an unfinished one, and the wide turn back repairs the centres.',
+          'Slice, swap, slice back. With outer turns, put one piece in the front right edge and its partner, the piece with the same two colours, in the front left edge. The first case swaps the upper piece of the front left edge with the lower piece of the front right edge and keeps the centres whole. So if both pieces are in the upper halves of their edges, do it: now they are together at the front right.',
+          'If both pieces are in the lower halves, turn the whole cube upside down and keep the same side facing you: then both are in the upper halves. If one is up and the other down, first flip the front right edge with R U R\' F R\' F\' R. This works for the last two pairs too; the second case is a shortcut for them when the pieces that must swap are the lower one on the left and the upper one on the right.',
           'Never leave the centres broken: every Uw must be undone by a Uw\' before you go on. The picture shows the centres and edges only.',
         ],
         c: [
@@ -108,8 +110,8 @@ window.MORE_SETS = [
         n: '4x4 · Step 5 · The two surprises (parity)',
         t: [
           'Two things can happen on a 4x4 that are impossible on a 3x3. They are called parity. Each has one sequence that fixes it.',
-          'A single flipped edge pair on top (you cannot make the yellow cross): hold the flipped pair at the front and do the first case, then carry on with the yellow cross.',
-          'Two edge pairs swapped at the very end, everything else solved: do the second case.',
+          'One or three flipped edge pairs on top (you cannot make the yellow cross): hold a flipped pair at the front and do the first case, then carry on with the yellow cross.',
+          'Two edge pairs swapped at the very end, everything else solved: do the second case. If the last step of the 3x3 never finishes, for example because two neighbouring pairs are swapped, do the second case once from any side, then finish again.',
           'These are long. You do not have to know them by heart at first — keep this page open while you solve.',
         ],
         c: [
@@ -263,7 +265,7 @@ window.MORE_SETS = [
         n: '6x6 · Step 4 · Join the edges',
         t: [
           'Each edge has four pieces: two outer pieces at the ends and two inner pieces in the middle. Find the pieces that show the same two colours and bring all four next to each other. There are twelve edges to join.',
-          'This works as on the 4x4. Hold an open edge at the front right and a matching piece at the front left, in the same row. A turn of the layer they are in (Uw or 3Uw at the top, Dw or 3Dw at the bottom) joins them. Then put the finished edge away and bring an open edge in its place with R U R\' F R\' F\' R. Undo the slice turn to make the centres whole again.',
+          'This works as on the 4x4. Hold an open edge at the front right and a matching piece at the front left. Turn the layer the left piece is in so that it moves to the right (Uw\' or 3Uw\' at the top, Dw or 3Dw at the bottom), flip the front right edge with R U R\' F R\' F\' R, and turn the layer back. The piece from the left now sits in the front right edge on the other side of the middle: from the second row from the top it goes to the second row from the bottom, and so on. The centres are whole again.',
           'The sequence below is that edge flip on its own: it turns the front-right edge around in its place, and the top layer gets mixed, which does not matter yet. The picture shows the centres and edges only.',
         ],
         c: [
@@ -287,8 +289,8 @@ window.MORE_SETS = [
         n: '6x6 · Step 6 · Solve it like a 3x3, with parity',
         t: [
           'Centres built, edges joined: your cube is now a 3x3 in disguise. From here on use only outer turns: a wide or inner turn would break your centres and edges. Solve it with the 3x3 method you know.',
-          'Like the 4x4, the 6x6 can show two things here that are impossible on a 3x3. A single flipped edge on top, so that you cannot make the yellow cross: hold the flipped edge at the top front and do the first case, then carry on with the yellow cross.',
-          'Two edges swapped at the end (the top-front and top-back edges belong in each other\'s place): do the second case. Both cases turn three layers at once, half the cube.',
+          'Like the 4x4, the 6x6 can show two things here that are impossible on a 3x3. One or three flipped edges on top, so that you cannot make the yellow cross: hold a flipped edge at the top front and do the first case, then carry on with the yellow cross. The x in it turns the whole cube, in the direction of R.',
+          'Two edges swapped at the end (the top-front and top-back edges belong in each other\'s place): do the second case. If the last step of the 3x3 never finishes, for example because two neighbouring edges are swapped, do the second case once from any side, then finish again. Both cases turn three layers at once, half the cube.',
         ],
         go: [['Beginner', 'Open the 3x3 beginner course →']],
         c: [

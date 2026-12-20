@@ -186,7 +186,9 @@
   function startState(moves, size) {
     const n = size || 3, e = (n - 1) / 2, back = invertMoves(moves);
     if (moves.pre) { const c = solved(n); applyMoves(c, moves.pre); applyMoves(c, back); return c; } // a case that does not end on a solved cube
-    const home = (cubies) => (e === 0.5
+    // anchor 'blocks' (Roux LSE/EOLR): the middle slice may be off, so hold the cube by the four bottom corners (the two side blocks), not by the centres
+    const blocks = (cubies) => cubies.every((c) => inner(c) !== 0 || c.home[1] !== -e || (c.pos.every((v, i) => v === c.home[i]) && c.rot.every((v, i) => v === (i % 4 === 0 ? 1 : 0))));
+    const home = moves.anchor === 'blocks' ? blocks : (cubies) => (e === 0.5
       ? cubies.some((c) => c.home.every((v) => v === -e) && c.pos.every((v) => v === -e) && c.rot.every((v, i) => v === (i % 4 === 0 ? 1 : 0)))
       : cubies.every((c) => inner(c) !== 2 || c.home.every((v, i) => Math.abs(v) < e || c.pos[i] === v)));
     const X = parseAlg('x', n)[0], Y = parseAlg('y', n)[0], Z = parseAlg('z', n)[0];

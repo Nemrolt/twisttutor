@@ -16,7 +16,7 @@ window.LEARN_SET = {
       t: [
         'The six centre pieces never move against each other: white is always opposite yellow, and the centre tells you the colour of its side.',
         'Edges have 2 colours, corners have 3. You never move single stickers — you move whole pieces to where their colours belong.',
-        'Moves are written as letters: R = right side, L = left, U = top, D = bottom, F = front. A letter alone means a quarter turn clockwise (as if you look at that side); with \' it goes the other way; with 2 it is a half turn.',
+        'Moves are written as letters: R = right side, L = left, U = top, D = bottom, F = front, B = back. A letter alone means a quarter turn clockwise (as if you look at that side); with \' it goes the other way; with 2 it is a half turn.',
         'Try the two little move groups below. You will use them all the time.',
       ],
       go: [['DRILL', 'Practice reading the moves →'], ['FULL', 'Stuck with your own cube? Enter it and get the solution step by step →']],
@@ -27,13 +27,13 @@ window.LEARN_SET = {
     { n: 'Step 2 · The white cross',
       t: [
         'Goal: a white plus sign on the bottom, where each white edge also matches the centre colour of its side.',
-        'Hold yellow on top. Find a white edge, bring it to the top layer, turn the top until its other colour sits above the matching centre, then turn that side twice to drop it down.',
+        'Hold yellow on top. Find a white edge, bring it to the top layer (if it is in the bottom layer in the wrong place, turn that side twice), turn the top until its other colour sits above the matching centre, then turn that side twice to drop it down.',
         'This step is solved by thinking, not by memorising. The examples show the most common situations for one edge.',
       ],
       go: [['Cross', 'More cross examples →'], ['SOLVER', 'Cross solver: mark your cube, get the solution →']],
       c: [
         { n: 'On top, white facing up', mask: 'cross', h: 'Side colour already matches its centre: just turn that side twice.', a: [{ m: 'F2' }] },
-        { n: 'In the middle ring', mask: 'cross', h: 'One turn of the front brings it down.', a: [{ m: 'F' }] },
+        { n: 'In the middle ring', mask: 'cross', h: 'When its side colour matches the front centre, one turn of the front brings it down.', a: [{ m: 'F' }] },
         { n: 'On top, white facing you', mask: 'cross', h: 'White faces the front, so F2 would put it in flipped. Go around the side instead.', a: [{ m: "U' R' F R" }] },
         { n: 'In place but flipped', mask: 'cross', h: 'It sits in the right spot with white facing the wrong way: take it out and bring it back turned around.', a: [{ m: "F D' L D" }] },
       ] },
@@ -41,7 +41,7 @@ window.LEARN_SET = {
       t: [
         'Goal: finish the white layer. Each corner goes between the three centres whose colours it has.',
         'Find a white corner in the top layer and turn the top until it sits directly above the spot it belongs to. Hold that spot at the front-right. Now look where the white sticker points and use the matching example.',
-        'A corner stuck in the bottom layer in the wrong place? Do R U R\' once to lift it out, then solve it normally.',
+        'A white corner in the bottom layer in the wrong place or twisted? Hold it at the front right and do R U R\' once to lift it out, then solve it normally.',
       ],
       c: [
         { n: 'White facing right', mask: 'layer1', h: 'Three moves: up, away, back down.', a: [{ m: "R U R'" }] },
@@ -52,7 +52,7 @@ window.LEARN_SET = {
       t: [
         'Goal: the four edges of the middle ring. These are the edges without yellow.',
         'Find a top-layer edge with no yellow. Turn the top until its front colour sits above the same-coloured centre (a little upside-down T). Its top colour tells you where it must go: to the right or to the left.',
-        'If an edge is stuck in the middle ring in the wrong spot, put any yellow edge in its place with one of these sequences — that pushes it out to the top.',
+        'If an edge is stuck in the middle ring in the wrong spot, or in its own spot the wrong way round, put any yellow edge in its place with one of these sequences — that pushes it out to the top.',
       ],
       c: [
         { n: 'Edge goes to the right', mask: 'f2l', h: 'Move the edge away from its spot, then bring corner and edge down together.', a: [{ m: "U R U' R' U' F' U F" }] },
