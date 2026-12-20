@@ -1759,7 +1759,7 @@
       scanStream = stream; video.srcObject = stream;
     }).catch(() => { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; });
   }
-  const LIVE_SIZES = [2]; // the cubes besides the 3x3 that already use the scan without a grid
+  const LIVE_SIZES = [2, 4]; // the cubes besides the 3x3 that already use the scan without a grid
   const scanStart = () => (X.puz ? scanPuzzle() : X.size === 3 ? (window.ScanLive ? scanLive() : scanCube()) : window.ScanLive && window.ScanCube && LIVE_SIZES.includes(X.size) ? scanLive() : scanPuzzle());
 
   // ---------- guides: what to learn next, play any algorithm, competitions, print sheet ----------

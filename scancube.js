@@ -226,7 +226,7 @@
   // Watches frames and captures a side once it is held still, like Scanner.Session, for any n.
   function Session(n, opts = {}) {
     const nn = n * n, centre = n % 2 ? (nn - 1) / 2 : -1;
-    const o = Object.assign({ steady: 6, minTiles: Math.ceil(nn * 0.55), move: 0.06, colour: 0.0025, same: 0.02, capTiles: Math.ceil(nn * 0.78) }, opts);
+    const o = Object.assign({ steady: 6, minTiles: Math.ceil(nn * 0.55), move: 0.06, colour: 0.0025, same: 0.02, capTiles: Math.ceil(nn * 0.78) }, opts); // 4x4, 5x5: every tile found, or a side read one row off could be taken
     const sides = []; let hist = [], waitChange = false, lostFrames = 0, dupHold = 0;
     const ID = Array.from({ length: nn }, (_, i) => i);
     const pattern = (rgb) => rgb.map(feat);
@@ -251,7 +251,7 @@
     function onFrame(det) {
       if (sides.length >= 6) return { state: 'finished', sides: 6 };
       if (!det || det.found < o.minTiles) {
-        lostFrames++;
+        lostFrames++; dupHold = 0; // the cube was turned away: a repeat must be held again from the start
         if (lostFrames > 2) { hist = []; if (waitChange && lostFrames > 4) waitChange = false; }
         return { state: 'searching', sides: sides.length };
       }
