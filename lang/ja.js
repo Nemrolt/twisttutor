@@ -4774,5 +4774,6 @@ window.TT_LANG = {
  "My last solve": "私の直近のソルブ",
  "Watch this step": "このステップを見る",
  "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "動画も同じステップを説明しています。細かいところは少し違うやり方です。どちらでも解けるので、好きな方を選んでください。",
- "Playing a video connects to YouTube.": "動画を再生すると YouTube に接続します。"
+ "Playing a video connects to YouTube.": "動画を再生すると YouTube に接続します。",
+ "Make the video large again": "動画をもう一度大きくする"
 };

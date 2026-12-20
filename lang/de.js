@@ -4774,5 +4774,6 @@ window.TT_LANG = {
  "My last solve": "Mein letzter Solve",
  "Watch this step": "Diesen Schritt ansehen",
  "The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.": "Das Video zeigt dieselben Schritte. Manche Einzelheiten macht es etwas anders. Beide Wege funktionieren, such dir einen aus.",
- "Playing a video connects to YouTube.": "Beim Abspielen eines Videos wird eine Verbindung zu YouTube hergestellt."
+ "Playing a video connects to YouTube.": "Beim Abspielen eines Videos wird eine Verbindung zu YouTube hergestellt.",
+ "Make the video large again": "Video wieder groß machen"
 };

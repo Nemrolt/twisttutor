@@ -4248,14 +4248,15 @@
 
   // ---------- video tutorials (played from YouTube, need internet) ----------
   const ytSearch = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
-  function closeVideo() {
+  function closeVideo(force) { // a video shrunk to the corner keeps playing while you move around: only its own Close button, or a new window, ends it
     stopScan();
     const m = $('video');
+    if (m && m.classList.contains('mini') && !force) return;
     if (m) m.remove();
     document.body.classList.remove('video');
   }
   function videoModal(title) {
-    closeVideo();
+    closeVideo(true);
     if (S.playing) setPlaying(false);
     if (D.on && D.running) drillToggle();
     const m = document.createElement('div'), box = document.createElement('div'), head = document.createElement('div');
@@ -4281,6 +4282,15 @@
     if (location.protocol === 'file:') { window.open(url, '_blank', 'noopener'); return; }
     const box = videoModal(v.t);
     const frame = document.createElement('div');
+    { // a tap beside the video shrinks it to the corner, where it keeps playing; the arrow button makes it large again
+      const m = $('video'), head = box.querySelector('.vhead'), big = document.createElement('button');
+      const mini = (on) => { m.classList.toggle('mini', on); document.body.classList.toggle('video', !on); };
+      m.classList.add('player');
+      m.onclick = (e) => { if (e.target === m) mini(true); };
+      big.className = 'btn vmax'; big.textContent = '⤢'; big.title = 'Make the video large again'; big.setAttribute('aria-label', 'Make the video large again');
+      big.onclick = () => mini(false);
+      head.insertBefore(big, head.lastChild);
+    }
     frame.className = 'vframe';
     if (navigator.onLine === false) {
       frame.textContent = 'Videos need an internet connection. Everything else in TwistMentor works offline.';
@@ -5532,7 +5542,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
     if (e.target.id === 'search' || e.target.id === 'q') { if (e.code === 'Escape') closeVideo(); return; }
-    if ($('video')) { if (e.code === 'Escape') closeVideo(); return; }
+    if ($('video') && !$('video').classList.contains('mini')) { if (e.code === 'Escape') closeVideo(true); return; }
     if (e.key === '/') { e.preventDefault(); openSearch(); return; }
     if (e.key === '?' && !TOUCH && !(T.on && T.state !== 'idle')) { e.preventDefault(); openMe('help', 'keys'); return; }
     if (S.page) return;
