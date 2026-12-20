@@ -1768,7 +1768,7 @@
     }).catch(() => { note.textContent = 'The camera cannot be used here (no permission, or no camera). You can still take photos one by one with "Use a photo instead".'; });
   }
   const LIVE_SIZES = [2, 4, 5]; // the cubes besides the 3x3 that already use the scan without a grid
-  const LIVE_PUZ = ['Pyraminx']; // the other puzzles keep the outline scan until theirs is reliable
+  const LIVE_PUZ = ['Pyraminx', 'Skewb']; // the other puzzles keep the outline scan until theirs is reliable
   const scanStart = () => (X.puz ? (window.ScanLive && window.ScanPuz && LIVE_PUZ.includes(X.puz) ? scanLive() : scanPuzzle()) : X.size === 3 ? (window.ScanLive ? scanLive() : scanCube()) : window.ScanLive && window.ScanCube && LIVE_SIZES.includes(X.size) ? scanLive() : scanPuzzle());
 
   // ---------- guides: what to learn next, play any algorithm, competitions, print sheet ----------

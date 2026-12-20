@@ -40,6 +40,15 @@ function wrong(got, truth) {
   }
   return best;
 }
+// right after checking the rings: the learner sets every ringed sticker to its real colour; are all the others right,
+// for some turn of the whole puzzle and some naming of the colours?
+function ringsCover(got, truth, check) {
+  const ringed = new Set(check);
+  return turns.some((map) => {
+    const nm = new Map();
+    return truth.every((y, i) => { const j = map[i]; if (ringed.has(j)) return true; const x = got[j]; if (!nm.has(x)) nm.set(x, y); return nm.get(x) === y; });
+  });
+}
 function geomOK(det, truth) { // the side's stickers sit on a side of the puzzle in the picture (the one in front or one beside it)
   if (!det) return false;
   for (const cs of [truth.cells, ...truth.others.map((x) => x.cells)]) for (const rot of M.T.rots) {
@@ -81,7 +90,7 @@ for (let level = 1; level <= 6; level++) for (const sl of [false, true]) {
     if (!r) { none++; continue; }
     const bad = wrong(r.st, st);
     if (!bad.length) exact++;
-    if (bad.every((i) => r.check.includes(i))) ringOK++;
+    if (ringsCover(r.st, st, r.check)) ringOK++;
   }
   say(`level ${level} · ${sl ? 'stickerless' : 'stickers'}: ${exact}/${done} · ${ringOK}/${done} · ${none}` + (done < NC ? ` (${NC - done} puzzles had a side never found)` : ''));
   if (level <= 4 && ringOK < done) problems++;
@@ -114,7 +123,7 @@ for (const level of [2, 4, 6]) {
       handed++;
       const bad = wrong(res.st, st);
       if (!bad.length) right++;
-      if (bad.every((i) => res.check.includes(i))) ringOK++;
+      if (ringsCover(res.st, st, res.check)) ringOK++;
     }
   }
   say(`level ${level}: ${handed}/${runs} · ${right}/${runs} · ${ringOK}/${runs} · ${dup}/${runs} · ${again}/${runs}`);

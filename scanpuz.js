@@ -38,6 +38,8 @@
     const nearest = (cs, p) => { let b = 0, bd = 1e9; cs.forEach((c, i) => { const d = Math.hypot(c[0] - p[0], c[1] - p[1]); if (d < bd) { bd = d; b = i; } }); return b; };
     T.rots = Array.from({ length: m }, (_, r) => T.c.map((c) => nearest(T.c, turn2(c, r))));
     T.sp = T.c.map((c, k) => Math.min(...T.c.map((q, j) => (j === k ? 1e9 : Math.hypot(q[0] - c[0], q[1] - c[1])))));
+    // stickers that share an edge in the layout
+    T.touch = []; T.polys.forEach((P, a) => T.polys.forEach((Q, b) => { if (b > a && P.filter((u) => Q.some((v) => Math.hypot(u[0] - v[0], u[1] - v[1]) < 1e-3)).length >= 2) T.touch.push([a, b]); }));
     T.nb = T.c.map((c, k) => T.c.map((q, j) => [j, Math.hypot(q[0] - c[0], q[1] - c[1])]).filter(([j]) => j !== k).sort((a, b) => a[1] - b[1]).slice(0, 3).map(([j]) => j));
     const seen = new Set(); T.reps = [];
     T.c.forEach((_, k) => { if (seen.has(k)) return; T.reps.push(k); T.rots.forEach((p) => seen.add(p[k])); });
@@ -93,7 +95,15 @@
     const byFace = M.faces.map((_, f) => pos.map((P, l) => l).filter((l) => pos[l].g.some((i) => faceOf[i] === f)));
     const adj = M.faces.map(() => new Set()); // sides that meet: the two sides of a piece that has two stickers... or more
     pos.forEach((P) => P.g.forEach((i) => P.g.forEach((j) => { if (faceOf[i] !== faceOf[j]) adj[faceOf[i]].add(faceOf[j]); })));
-    return (M.P = { pos, byFace, faceOf, adj });
+    // the whole puzzle turned (never mirrored): where each side goes
+    const base = Z.start(name, [], '', false), faceRots = [], key = (f) => mid(base.faces[f]);
+    const frame = (f, v) => { const o = key(f), n = unit(o), u = unit(sub(base.faces[f][v], o)); return [u, cross(n, u), n]; };
+    for (let f = 0; f < M.faces.length; f++) for (let v = 0; v < base.faces[f].length; v++) {
+      const [a1, a2, a3] = frame(0, 0), [b1, b2, b3] = frame(f, v);
+      const rho = M.faces.map((_, g) => { const h = key(g), c = [dot(h, a1), dot(h, a2), dot(h, a3)], q = add(add(mul(b1, c[0]), mul(b2, c[1])), mul(b3, c[2])); return M.faces.findIndex((_, x) => { const k = key(x); return Math.abs(k[0] - q[0]) + Math.abs(k[1] - q[1]) + Math.abs(k[2] - q[2]) < 1e-5; }); });
+      if (rho.every((x) => x >= 0) && new Set(rho).size === rho.length) faceRots.push(rho);
+    }
+    return (M.P = { pos, byFace, faceOf, adj, faceRots });
   }
 
   // ----- Finding one side in a picture
@@ -237,6 +247,26 @@
     return dark / all;
   }
 
+  // between two stickers that touch there is one dark line, not two: two mean the layout was laid one row too far out,
+  // over stickers of the next side. Counts the pairs of touching stickers with more than one dark line between them.
+  function between(img, map, T, k) {
+    const lum = (p) => { const q = map(p[0], p[1]), x = Math.round(q[0] * k + k / 2), y = Math.round(q[1] * k + k / 2); if (x < 0 || y < 0 || x >= img.width || y >= img.height) return -1; const i = (y * img.width + x) * 4; return img.data[i] + img.data[i + 1] + img.data[i + 2]; };
+    let bad = 0;
+    for (const [a, b] of T.touch) {
+      const A = T.c[a], B = T.c[b], La = lum(A), Lb = lum(B);
+      if (La <= 0 || Lb <= 0) continue;
+      let runs = 0, inDark = false;
+      for (let q = 1; q < 40; q++) {
+        const t = q / 40, L = lum([A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]);
+        const d = L >= 0 && L < 0.55 * Math.min(La, Lb);
+        if (d && !inDark) runs++;
+        inDark = d;
+      }
+      if (runs > 1) bad++;
+    }
+    return bad;
+  }
+
   function detect(img, name, opts = {}) {
     const M = model(name), T = M.T, s = D.shrink(img, opts.target || 320), mag = D.edges(s), maxSize = 0.95 * Math.min(s.w, s.h);
     let best = null;
@@ -250,6 +280,7 @@
         f.dark = frame(img, f.map, T, s.k);
         if (opts.debug) opts.debug.push({ t, cnt: f.cnt, stray: f.stray, dark: +f.dark.toFixed(2), size: +size.toFixed(0), c: f.map(0, 0).map((v) => Math.round(v * s.k)) });
         if (f.dark < (f.cnt === M.K ? 0.35 : f.cnt === M.K - 1 ? 0.45 : 0.6)) continue; // every sticker found: thin lines are enough
+        if (name === 'Skewb') { f.twice = between(img, f.map, T, s.k); if (f.twice) continue; } // the Skewb's corner stickers are easily taken from the next side
         f.val = f.cnt + 4 * f.dark - 0.7 * f.stray;
         if (!best || f.val > best.val) best = f;
       }
@@ -306,21 +337,36 @@
     const cost = F.map((x) => means.map((q) => dist2(x, q) / (2 * sig2)));
     // the groups get the solver's colours that look most like them
     const rgbMean = means.map((_, g) => { const mine = []; sides.forEach((s, f) => s.rgb.forEach((c, j) => { if (group[f * K + j] === g && !out.has(f * K + j)) mine.push(c); })); if (!mine.length) mine.push([128, 128, 128]); return [0, 1, 2].map((ch) => mine.reduce((a, c) => a + c[ch], 0) / mine.length); });
-    const name2 = SC.hungarian(rgbMean.map((c) => M.colours.map((h) => dist2(feat(c), feat(hexRGB(h))))));
+    const nameCost = rgbMean.map((c) => M.colours.map((h) => dist2(feat(c), feat(hexRGB(h)))));
+    let name2 = SC.hungarian(nameCost);
+    // Megaminx: twelve colours, some close (two greens, two blues, yellow and cream...). If the colours as named do not fit,
+    // two names swapped are tried next, the likeliest swaps first
+    const namings = [name2];
+    if (name === 'Megaminx') {
+      const sw = [];
+      for (let a = 0; a < C; a++) for (let b = a + 1; b < C; b++) sw.push([nameCost[a][name2[b]] + nameCost[b][name2[a]] - nameCost[a][name2[a]] - nameCost[b][name2[b]], a, b]);
+      sw.sort((x, y) => x[0] - y[0]).forEach(([, a, b]) => { const n2 = name2.slice(); n2[a] = name2[b]; n2[b] = name2[a]; namings.push(n2); });
+    }
     // 2. which side is which: side 0 on the first face, then face after face (each touching faces already placed),
     //    every unused side in every turn, kept only while the solver says the stickers can belong to a real puzzle
     const label = group.slice();
     let sols = [], calls = 0;
-    const LIMIT = o.limit || 4, PP = pieces(M), fixedNames = ce >= 0 && name === 'Megaminx'; // Megaminx centres never move: a side's centre names its colour
-    const perms = (() => { if (fixedNames) return null; const out = [], go = (x, rest) => { if (!rest.length) out.push(x); rest.forEach((v, i) => go(x.concat([v]), rest.filter((_, j) => j !== i))); }; go([], [...Array(C).keys()]); return out; })();
+    const deadline = Date.now() + (o.time || 6000); // a phone should not think for long: past this, what was found counts
+    const LIMIT = o.limit || (name === 'Megaminx' ? 4 : 64), PP = pieces(M), fixedNames = ce >= 0 && name === 'Megaminx'; // Megaminx centres never move: a side's centre names its colour
+    // which colour belongs to which side: first the site's own colour scheme, turned any way (not its mirror image, which can
+    // fit the same pictures); only if nothing fits that way, any scheme (a puzzle with other colours)
+    const allPerms = (() => { if (fixedNames) return null; const out = [], go = (x, rest) => { if (!rest.length) out.push(x); rest.forEach((v, i) => go(x.concat([v]), rest.filter((_, j) => j !== i))); }; go([], [...Array(C).keys()]); return out; })();
+    const schemePerms = (() => {
+      if (fixedNames) return null;
+      const homeFace = new Map(M.faces.map((f, fi) => [M.st[f.idx[0]].c, fi])), w0 = [...Array(C).keys()].map((g) => homeFace.get(M.colours[name2[g]]));
+      if (w0.some((f) => f === undefined) || new Set(w0).size !== C) return [];
+      const seen = new Set(); return PP.faceRots.map((rho) => w0.map((f) => rho[f])).filter((w) => { const k = w.join(); if (seen.has(k)) return false; seen.add(k); return true; });
+    })();
+    let perms = schemePerms;
     const paintOf = (lab) => lab.map((g) => (g < 0 ? null : M.colours[name2[g]]));
     // Megaminx: the centres never move against each other, so the colour of a side's centre says which face it is
     let faceOfSide = null;
-    if (fixedNames) {
-      const solved = sv.fromMoves(''), homeFace = new Map(M.faces.map((_, f) => [solved[M.faceMap[f][0][ce]], f]));
-      faceOfSide = sides.map((_, s) => homeFace.get(M.colours[name2[label[s * K + ce]]]));
-      if (new Set(faceOfSide).size !== C) return null;
-    }
+    const homeFace = fixedNames ? (() => { const solved = sv.fromMoves(''); return new Map(M.faces.map((_, f) => [solved[M.faceMap[f][0][ce]], f])); })() : null;
     // unknown: sticker numbers (in capture order) left open, so that a misread one cannot block the real puzzle
     function search(unknown) {
       sols = []; calls = 0;
@@ -334,7 +380,7 @@
       };
       const rec = (d, ways) => {
         if (o.debug) o.debug.depth = Math.max(o.debug.depth || 0, d), o.debug.calls = calls;
-        if (sols.length >= LIMIT || calls > (o.budget || 20000)) return;
+        if (sols.length >= LIMIT || calls > (o.budget || 20000) || Date.now() > deadline) return;
         if (d === C) { // every side placed: the solver must be able to solve it
           const paint = paintOf(lab), full = unknown.size ? fillOpen(paint) : paint;
           if (full.every(Boolean) && sv.solve(full).error) { if (o.debug) o.debug.leafFail = (o.debug.leafFail || 0) + 1, o.debug.err = sv.solve(full).error; return; }
@@ -364,9 +410,15 @@
     // the stickers most likely misread: far from their group's colour, or nearly as close to another group
     const doubt = F.map((_, i) => { const c = cost[i], mine = c[label[i]], alt = Math.min(...c.filter((_, g) => g !== label[i])); return { i, d: mine - 0.5 * (alt - mine) }; }).filter((x) => !out.has(x.i)).sort((x, y) => y.d - x.d).map((x) => x.i);
     let unknown = new Set();
-    for (let n = 0; n <= 4; n++) {
-      unknown = new Set([...out, ...doubt.slice(0, n)]);
-      search(unknown);
+    for (const set of fixedNames ? namings : [schemePerms, allPerms]) {
+      if (Date.now() > deadline) break;
+      if (fixedNames) { name2 = set; faceOfSide = sides.map((_, s) => homeFace.get(M.colours[name2[label[s * K + ce]]])); if (new Set(faceOfSide).size !== C) continue; }
+      else perms = set;
+      for (let n = 0; n <= 4; n++) {
+        unknown = new Set([...out, ...doubt.slice(0, n)]);
+        search(unknown);
+        if (sols.length) break;
+      }
       if (sols.length) break;
     }
     if (!sols.length) return null;
