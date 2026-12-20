@@ -33,7 +33,7 @@
   if (!G || typeof G !== 'object') {
     // Used the site before (anything saved by it, from before this guide existed)? Then everything counts as seen.
     let used = false;
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('tt-') && k !== KEY && k !== 'tt-lang') { used = true; break; } } } catch (e) { used = true; } // tt-lang: the language alone may be set before anything else
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('tt-') && k !== KEY && k !== 'tt-lang' && k !== 'tt-theme') { used = true; break; } } } catch (e) { used = true; } // tt-lang, tt-theme: the language, or light/dark from a news page, may be set before anything else
     G = used ? { v: 1, bar: 1, learn: 1, solve: 1, practice: 1, me: 1 } : { v: 1 };
     save();
   }

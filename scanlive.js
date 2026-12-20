@@ -52,7 +52,7 @@
       const dark = sum / (img.data.length / 64) / 3 < 45;
       const out = session.onFrame(det), n = session.sides.length, last = pending || (puz && n === total - 1) ? 'Nearly done. Show the last side' : 'Show a side you have not scanned yet';
       let status = '', hint = '';
-      if (n) misfit = false;
+      if (n >= 2) misfit = false; // the note stays until a second side is in: the side still in view is often taken again at once
       if (misfit) status = 'The colours did not fit together. Scan every side again, in even light';
       else if (out.state === 'searching') status = n ? last : 'Hold any side of the ' + thing + ' to the camera';
       else if (out.state === 'steady') status = out.progress ? 'Hold still' : 'Hold the side a little closer and straighter';
@@ -62,7 +62,7 @@
       else if (det && det.found < cap && det.info.some((s) => s.glare > 0.3)) hint = 'A bright reflection is on the ' + thing + '. Tilt it a little.';
       else if (!det && !n) hint = 'Show the whole side, filling about a third of the picture.';
       let done = null;
-      if (out.captured) done = afterCapture();
+      if (out.captured) { done = afterCapture(); if (misfit) status = 'The colours did not fit together. Scan every side again, in even light'; }
       return { det, out, status, hint, captured: !!out.captured, done, ask: pending && pending.ask };
     }
     // The answer to the one question: the cube that has this colour on the asked sticker.

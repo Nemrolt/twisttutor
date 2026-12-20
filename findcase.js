@@ -165,6 +165,7 @@
           // F2L: one answer per slot (the slot is in front on the right); other sets: one answer per case
           const key = h.k.n + '|' + h.g + (cfg.slot ? '|' + how.front + how.bottom : '');
           const r = { k: h.k, g: h.g, top: how.top, front: how.front, left: how.left, bottom: how.bottom, turn: ['', 'U', 'U2', "U'"][b], roux: cfg.fam === 'roux' };
+          Object.defineProperty(r, 'held', { value: l }); // the cube as held for this answer (for explain)
           const old = found.get(key);
           if (!old || rank(r) < rank(old)) found.set(key, r);
         }
@@ -195,27 +196,28 @@
   function stage(s, fam) {
     if (!valid(s)) return -1;
     let best = 0;
-    for (const [l] of holds(s, fam === 'roux')) {
-      let st;
-      if (fam === 'roux') {
-        const left = LEFT.every((h) => solvedPiece(l, h)), right = RIGHT.every((h) => solvedPiece(l, h));
-        st = left ? 1 : 0;
-        if (left && right) { st = 2; if ([0, 1, 2, 3].some((b) => { const t = b ? apply(l, UP[b]) : l; return LLC.every((q) => solvedPiece(t, q.home)); })) st = 3; }
-        if (l.every((x, i) => x === SOLVED[i])) st = 4;
-      } else {
-        if (!CROSS.every((h) => solvedPiece(l, h))) st = 0;
-        else {
-          const n = SLOTS.filter((p) => p.every((h) => solvedPiece(l, h))).length;
-          st = n < 3 ? 1 : n === 3 ? 2 : 3;
-          if (st === 3 && LLE.every((q) => q.idx.some((i) => V.LOCS[i].d === 2 && l[i] === 'U'))) st = 4;
-          if (st === 4 && topIdx.every((i) => l[i] === 'U')) st = 5;
-          if (st === 5 && [0, 1, 2, 3].some((b) => { const t = b ? apply(l, UP[b]) : l; return LLC.every((q) => solvedPiece(t, q.home)); })) st = 6;
-          if (l.every((x, i) => x === SOLVED[i])) st = 7;
-        }
-      }
-      if (st > best) best = st;
-    }
+    for (const [l] of holds(s, fam === 'roux')) { const st = stageHeld(l, fam); if (st > best) best = st; }
     return best;
+  }
+  function stageHeld(l, fam) { // how far the cube is, held this way
+    let st;
+    if (fam === 'roux') {
+      const left = LEFT.every((h) => solvedPiece(l, h)), right = RIGHT.every((h) => solvedPiece(l, h));
+      st = left ? 1 : 0;
+      if (left && right) { st = 2; if ([0, 1, 2, 3].some((b) => { const t = b ? apply(l, UP[b]) : l; return LLC.every((q) => solvedPiece(t, q.home)); })) st = 3; }
+      if (l.every((x, i) => x === SOLVED[i])) st = 4;
+    } else {
+      if (!CROSS.every((h) => solvedPiece(l, h))) st = 0;
+      else {
+        const n = SLOTS.filter((p) => p.every((h) => solvedPiece(l, h))).length;
+        st = n < 3 ? 1 : n === 3 ? 2 : 3;
+        if (st === 3 && LLE.every((q) => q.idx.some((i) => V.LOCS[i].d === 2 && l[i] === 'U'))) st = 4;
+        if (st === 4 && topIdx.every((i) => l[i] === 'U')) st = 5;
+        if (st === 5 && [0, 1, 2, 3].some((b) => { const t = b ? apply(l, UP[b]) : l; return LLC.every((q) => solvedPiece(t, q.home)); })) st = 6;
+        if (l.every((x, i) => x === SOLVED[i])) st = 7;
+      }
+    }
+    return st;
   }
   // F2L: how many slots are still open with this colour at the bottom (to say when a pair has no case because a piece is stuck)
   const openSlots = (s, bottom) => (valid(s) ? Math.min(...holds(s, false).filter(([, h]) => h.bottom === bottom).map(([l]) => SLOTS.filter((p) => !p.every((h) => solvedPiece(l, h))).length)) : 0);
@@ -231,9 +233,11 @@
     if (!valid(s)) return { kind: 'invalid' };
     if (isSolved(s)) return { kind: 'solved' };
     const names = STAGES[cfg.fam], st = stage(s, cfg.fam), needAt = names.indexOf(cfg.need), pastAt = names.indexOf(cfg.past);
-    // a cube already past this step stays "past", even when held another way some case would fit (an almost solved cube has
-    // a solved cross on several sides)
-    const results = st >= pastAt ? [] : match(set, s);
+    // A cube that is past this step held some way (an almost solved cube has a solved cross on several sides) is still a case of
+    // this set when a case fits held the way it was entered (the same colour at the bottom: a few corner cases look solved held
+    // another way), or held a way in which it is past the step too (some sets have cases with the slot already solved).
+    // Answers that need another bottom colour while the cube is not that far held that way don't count.
+    const results = st >= pastAt ? match(set, s).filter((r) => r.bottom === 'D' || stageHeld(r.held, cfg.fam) >= pastAt) : match(set, s);
     if (results.length) return { kind: 'found', results };
     const others = [];
     for (const o of allSets || []) {

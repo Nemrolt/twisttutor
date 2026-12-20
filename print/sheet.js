@@ -451,7 +451,16 @@
 
   window.addEventListener('load', () => {
     const t0 = performance.now(), root = document.getElementById('sheet');
-    if (!set) { root.innerHTML = '<p class="missing">' + esc(E.t('This set link does not work (any more). Here are all the sets.')) + '</p>'; document.documentElement.setAttribute('data-ready', '1'); return; }
+    { // on screen only: the way to the privacy note (and the site notice) in the app
+      const legal = h('p', 'legal notr', '<a href="./#privacy">' + esc(E.t('Privacy')) + '</a>');
+      document.body.appendChild(legal);
+    }
+    if (!set) { // a link that does not work: list every set (or course) as a working link, and a way back to the site
+      const all = course ? COURSES : SETS, nameOf = (x) => { const c = /-algs$/.test(x.id || '') && MORE.find((m) => m.id + '-algs' === x.id); return c ? T(c.n) + ' · ' + T(x.n) : T(x.n); };
+      root.innerHTML = '<div class="missing"><p>' + esc(E.t(course ? 'This course link does not work (any more). Here are all the courses.' : 'This set link does not work (any more). Here are all the sets.')) + '</p>'
+        + '<p><a href="./">' + esc(E.t('Back to Home')) + '</a></p><ul class="allsets">'
+        + all.map((x) => '<li><a href="?' + kind + '=' + encodeURIComponent(x.id || 'Beginner') + '">' + esc(nameOf(x)) + '</a></li>').join('') + '</ul></div>';
+      document.documentElement.setAttribute('data-ready', '1'); return; }
     document.title = 'TwistMentor · ' + title();
     both = !course && E.topSet(set);
     hasArrows = both && !/OLL/.test(set.id) && E.cases(set).some((k) => (k.mask || 'full') === 'full');

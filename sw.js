@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v40';
+const CACHE = 'twistmentor-v41';
 const FILES = ['./', 'index.html', 'app.js', 'cube.js', 'logo.js', 'solver.js', 'solver4.js', 'solver5.js', 'findcase.js', 'scan.js', 'scancube.js', 'scanpuz.js', 'scanlive.js', 'puzzles.js', 'megasolver.js', 'analyze.js', 'bld.js', 'data/extra.js', 'i18n.js', 'data/algs.js', 'data/learn.js', 'data/sets2.js', 'data/sets3.js', 'data/sets4.js', 'data/sets5.js', 'data/sets6.js', 'data/sets7.js', 'data/sets8.js', 'data/sets9.js', 'data/sets10.js', 'data/sets11.js', 'data/extra2.js', 'data/extra3.js', 'data/extra4.js', 'data/extra5.js', 'data/stepvideos.js', 'data/gear.js', 'data/more.js', 'data/other.js', 'data/sq1.js', 'manifest.json', 'icon.png', 'logo-mark.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'print.html', 'print/sheet.js', 'print/sheet.css', 'print/button.js', 'guide.js'];
 const OPTIONAL = ['data/gear.js']; // the buying guide: a missing file must not stop the app from working offline
 const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
@@ -42,5 +42,25 @@ self.addEventListener('fetch', (e) => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
       return res;
     })
-    .catch(() => caches.match(e.request, { ignoreSearch: true })));
+    .catch(async () => {
+      const hit = await caches.match(e.request, { ignoreSearch: true });
+      if (hit) return hit;
+      // a page that was never opened while online (a news article, the news front page): a short note and a way back to the app,
+      // instead of the browser's error page (in the installed app there is no Back button)
+      if (e.request.mode === 'navigate') return offlinePage();
+      return Response.error();
+    }));
 });
+function offlinePage() {
+  const app = new URL('./', self.registration.scope).href;
+  const html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<meta name="robots" content="noindex"><title>TwistMentor · offline</title><style>'
+    + 'body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font:17px/1.5 system-ui,sans-serif;background:#0B1020;color:#E8ECF6;padding:24px;box-sizing:border-box}'
+    + '@media (prefers-color-scheme: light){body{background:#F4F6FA;color:#141A2C}}'
+    + 'main{max-width:420px;text-align:center}h1{font-size:22px;margin:0 0 10px}p{margin:0 0 22px}'
+    + 'a{display:inline-block;background:#3B6CF6;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px}'
+    + '</style></head><body><main><h1>This page needs the internet</h1>'
+    + '<p>You are offline, and this page was not saved on your device yet. The app itself works offline.</p>'
+    + '<a href="' + app + '">Back to the app</a></main></body></html>';
+  return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}

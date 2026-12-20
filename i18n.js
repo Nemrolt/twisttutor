@@ -144,6 +144,7 @@
   ];
   let lang = 'en', dict = null;
   try { lang = localStorage.getItem('tt-lang') || ''; } catch (e) { /* ignore */ }
+  if (window.__ttNoSave) { const q = /[?&]lang=([a-z]{2})\b/.exec(location.search); if (q) lang = q[1]; } // no storage: the chosen language rides in the address
   if (!lang) lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
   if (!LANGS[lang]) lang = 'en';
 
@@ -213,7 +214,11 @@
   window.i18n = {
     LANGS, t,
     get lang() { return lang; },
-    set(code) { try { localStorage.setItem('tt-lang', code); } catch (e) { /* ignore */ } location.reload(); },
+    set(code) {
+      try { localStorage.setItem('tt-lang', code); } catch (e) { /* ignore */ }
+      if (window.__ttNoSave) { location.replace(location.pathname + '?lang=' + code + location.hash); return; } // nothing survives a reload: keep it in the address
+      location.reload();
+    },
   };
   if (lang !== 'en') {
     // the table arrives as a script so it also works when the page is opened from a file

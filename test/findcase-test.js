@@ -49,12 +49,13 @@ function casePosition(k, mix, post) { // solved, mixed, top turned after the alg
 }
 // the learner's own way: top turned, middle slice turned (Roux); entered as the colour entry wants it (whole cube turned until the
 // centres are in their places); and solved with another colour at the bottom / another side in front (the same cube, recoloured)
-const hold = (c0, roux) => {
+// keepBottom: the colour that is at the bottom in the case stays at the bottom (only another side in front)
+const hold = (c0, roux, keepBottom) => {
   const c = C.clone(c0);
   C.applyMoves(c, C.parseAlg(pick(['', ...U]) || 'U4', 3));
   if (roux) C.applyMoves(c, C.parseAlg(pick(['', ...M]) || 'M4', 3));
   C.normalize(c);
-  return FC.relabel(FC.apply(letters(c), FC.ROTS[rnd(24)]));
+  return FC.relabel(FC.apply(letters(c), FC.ROTS[rnd(keepBottom ? 4 : 24)]));
 };
 const specOf = (set, k) => { for (const G of FC._index(set)) for (const hits of G.table.values()) if (hits.some((h) => h.k === k)) return G.sp.name; return null; };
 
@@ -82,6 +83,11 @@ for (const set of supported) {
       const r = FC.match(set, s);
       if (r.some((x) => x.k === k && !x.alt)) first++;
       if (r.some((x) => x.k === k)) ok++; else fail(set.id + ' · ' + k.n + ' not found (mix: ' + (mix || '-') + ')');
+      // the whole answer the page shows, for the cube entered as the page pictures the case (the same colour at the bottom):
+      // the case must be named, never "already past this step" or "an earlier step is missing"
+      checks++;
+      const e = FC.explain(set, hold(casePosition(k, mix, t ? pick(['', ...U]) : ''), roux, true), SETS);
+      if (e.kind !== 'found' || !e.results.some((x) => x.k === k)) fail(set.id + ' · ' + k.n + ': the page says ' + e.kind + (e.next ? ' (next: ' + e.next + ')' : '') + ' (mix: ' + (mix || '-') + ')');
       for (const x of r) if (!x.alt && x.k !== k && !(FC.CFG[set.id].slot && x.front !== r.find((y) => y.k === k)?.front)) shared.add(k.n + ' = ' + x.k.n);
     }
   }
@@ -98,7 +104,9 @@ const solvedCube = () => C.solved(3);
 let reasons = 0;
 const expect = (label, setId, s, want) => {
   checks++; reasons++;
-  const r = FC.explain(byId(setId), hold(s, FC.CFG[setId].fam === 'roux' && setId !== 'SBLS' && want.kind !== 'solved'), SETS), got = [r.kind, r.missing || r.next || ''].join(' ');
+  // "past" is about the cube as entered: held another way, an almost solved cube can show a case of an earlier step (a solved
+  // cross on another side and one open slot), and then the page names that case. So those cubes are entered the right way up.
+  const r = FC.explain(byId(setId), hold(s, FC.CFG[setId].fam === 'roux' && setId !== 'SBLS' && want.kind !== 'solved', want.kind === 'past'), SETS), got = [r.kind, r.missing || r.next || ''].join(' ');
   const okk = Object.entries(want).every(([key, v]) => (key === 'others' ? v.every((id) => (r.others || []).some((o) => o.set.id === id)) : r[key] === v));
   if (!okk) fail(label + ': got ' + got + ' others ' + (r.others || []).map((o) => o.set.id).join(','));
   return okk;

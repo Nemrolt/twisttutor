@@ -5267,5 +5267,10 @@ window.TT_LANG = {
  "If an edge is stuck in the middle ring in the wrong spot, or in its own spot the wrong way round, put any yellow edge in its place with one of these sequences — that pushes it out to the top.": "エッジが真ん中の輪のまちがった場所にはまっているとき、または自分の場所で逆向きになっているときは、黄色のエッジを代わりに入れる手順をやります。そうすると上に出てきます。",
  "Hold yellow on top. Find a white edge, bring it to the top layer (if it is in the bottom layer in the wrong place, turn that side twice), turn the top until its other colour sits above the matching centre, then turn that side twice to drop it down.": "黄色を上にして持ちます。白いエッジを見つけて上の層に持ってきます（下の層のまちがった場所にあるときは、その面を2回回します）。上の層を回して、横の色を同じ色のセンターの上に合わせたら、その面を2回回して下に落とします。",
  "When its side colour matches the front centre, one turn of the front brings it down.": "横の色が前のセンターと同じなら、前の面を1回回すと下に入ります。",
- "Build the cross on the bottom right away, as in the beginner course. That way you never turn the cube over, and you can already see the pieces for the next step while you finish the cross.": "初心者コースと同じように、はじめから下にクロスを作ります。そうすればキューブをひっくり返さなくてすみますし、クロスを仕上げながら、次のステップで使うピースがもう見えています。"
+ "Build the cross on the bottom right away, as in the beginner course. That way you never turn the cube over, and you can already see the pieces for the next step while you finish the cross.": "初心者コースと同じように、はじめから下にクロスを作ります。そうすればキューブをひっくり返さなくてすみますし、クロスを仕上げながら、次のステップで使うピースがもう見えています。",
+ "Reports are collected on GitHub, where you need a free account to send one. The form opens with the place already filled in.": "報告は GitHub で受け付けています。送るには無料のアカウントが必要です。フォームには場所があらかじめ入力されています。",
+ "Open the report form": "報告フォームを開く",
+ "Copy the report text": "報告の文章をコピー",
+ "This browser does not let websites save anything. TwistMentor works, but your progress is lost when you close it.": "このブラウザはウェブサイトによる保存を許可していません。TwistMentor は使えますが、閉じると進み具合は失われます。",
+ "Some parts of the backup file could not be read and were left out. Everything else is loaded.": "バックアップファイルの一部が読み取れなかったため、除外しました。それ以外はすべて読み込みました。"
 };

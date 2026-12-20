@@ -22,6 +22,16 @@
 <meta name="twitter:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
 <meta name="mobile-web-app-capable" content="yes">
 <script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
   // light or dark before the first paint
   try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
@@ -40,7 +50,7 @@
     --bg: #0B1020; --panel: #121A30; --panel2: #1A2442; --line: rgba(255, 255, 255, .09); --edge: rgba(255, 255, 255, .34);
     --text: #EEF1F8; --dim: #9AA6C0; --accent: #6BA4FF; --accent2: #4CC38A; --fill: #2A66E8;
     --sel: #1B2B52; --donebg: #232E52; --okbg: #12352B; --badbg: #3A1C22; --hover: #232E52;
-    --gold: #FFD14A; --mark: #FFD14A; --bad: #FF7A72; --mute: #7D89A6; --shadow: rgba(0, 0, 0, .5);
+    --gold: #FFD14A; --mark: #FFD14A; --bad: #FF7A72; --mute: #8390AC; --shadow: rgba(0, 0, 0, .5);
     --stage: #070B17; --bar: #0B0F22;
   }
   html[data-theme=light] {
@@ -48,7 +58,7 @@
     --bg: #F5F6F8; --panel: #FFFFFF; --panel2: #ECEEF3; --line: rgba(14, 20, 36, .11); --edge: rgba(14, 20, 36, .48);
     --text: #0E1424; --dim: #5A6478; --accent: #1C58D4; --accent2: #096C4B; --fill: #1C58D4;
     --sel: #E4ECFB; --donebg: #E2E5EC; --okbg: #DCF3EA; --badbg: #FBE1DF; --hover: #E2E5EC;
-    --gold: #7A5200; --mark: #F5B700; --bad: #B91C1C; --mute: #6C768C; --shadow: rgba(14, 20, 36, .2);
+    --gold: #7A5200; --mark: #F5B700; --bad: #B91C1C; --mute: #606A80; --shadow: rgba(14, 20, 36, .2);
     --stage: #0B1020; --bar: #F5F7F8;
   }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -65,6 +75,7 @@
   #streak.lit { color: var(--gold); border-color: var(--gold); }
   .toast { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 90; background: var(--sel); border: 1px solid var(--accent);
     color: var(--text); padding: 10px 16px; border-radius: 12px; box-shadow: 0 8px 24px var(--shadow); font-size: 14px; max-width: 90vw; text-align: center; }
+  @media (min-width: 801px) { .toast:not(.hint) { top: auto; bottom: 28px; } } /* on a wide screen a message sits at the bottom, not over the menu at the top */
   .prog .big { font-size: 40px; font-weight: 700; text-align: center; margin: 4px 0; }
   .prog h3 { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--dim); margin: 20px 2px 6px; }
   .prog .warn { color: var(--bad); }
@@ -171,7 +182,7 @@
   .choice i { font-style: normal; font-size: 22px; opacity: .7; }
   .choice:hover, .tile:hover { border-color: var(--accent); }
   .choice.primary { background: var(--fill); border-color: var(--fill); color: #fff; }
-  .choice.primary small { color: #fff; opacity: .88; }
+  .choice.primary small { color: #fff; }
   .tilegrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; text-align: left; }
   .tile { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text);
     font: inherit; cursor: pointer; text-align: left; }
@@ -355,7 +366,8 @@
   .hintcard { display: flex; gap: 10px; align-items: flex-start; background: var(--sel); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; font-size: 14px; }
   .hintcard span { flex: 1; }
   .hintcard button { flex: none; background: none; border: 0; color: var(--dim); font-size: 16px; cursor: pointer; padding: 2px 6px; min-width: 40px; min-height: 40px; margin: -8px -8px -8px 0; }
-  .q { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--dim); font: 600 12px sans-serif; cursor: pointer; margin-left: 8px; padding: 0; }
+  .q { width: 24px; height: 24px; position: relative; flex: none; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--dim); font: 600 13px sans-serif; cursor: pointer; margin-left: 8px; padding: 0; }
+  .q::after { content: ""; position: absolute; inset: -10px; } /* the tap area is 44 px, the circle stays small */
   .q:hover { border-color: var(--accent); color: var(--accent); }
   body.asking #what { display: none; }
   #q { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 17px; }
@@ -427,6 +439,9 @@
   #clock, #scr { display: none; }
   body.timer #view { display: flex; flex-direction: column; }
   body.timer #scr { display: flex; gap: 14px; align-items: center; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  body.timer #scr { flex-wrap: wrap; }
+  #scrtag { flex: 0 0 100%; color: var(--accent); font-weight: 700; font-size: 14px; }
+  #scrtag::first-letter { text-transform: uppercase; }
   #scrtext { flex: 1; font: 600 clamp(17px, 2.1vw, 24px)/1.55 var(--mono); white-space: pre-wrap; word-spacing: .25em; }
   #scrtext.long { font-size: 13px; line-height: 1.4; }
   #scrside { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 84px; min-height: 96px; } /* same box for every puzzle, with or without a picture */
@@ -595,6 +610,7 @@
   #train .btn { flex: 1 1 30%; padding: 12px 10px; font-size: 15px; }
   body.puz #full, body.puz #white { visibility: hidden; }
   body.puz label:has(#full), body.puz label:has(#white) { visibility: hidden; }
+  #train .btn small { display: block; font-size: 12px; font-weight: 400; opacity: .8; white-space: nowrap; margin-top: 2px; }
   #train .btn.on { border-color: var(--accent); background: var(--sel); font-weight: 600; }
   #train .go { background: var(--fill); border-color: var(--fill); color: #fff; font-weight: 600; flex-basis: 100%; }
   #train .rate0 { color: var(--bad); border-color: var(--bad); }
@@ -713,6 +729,8 @@
     #controls label:first-of-type input { flex: 1; min-width: 0; }
     #scrprev { width: 84px; height: 84px; }
     body.timer #scr { padding: 8px 10px; gap: 8px; }
+    #scrtext.mega { flex-basis: 100%; font-size: 12px; word-spacing: 0; } /* Megaminx: each line of 11 moves stays on one line; the picture moves below */
+    #scr.mega #scrside { flex-direction: row; min-height: 0; width: 100%; justify-content: flex-end; }
     #status { order: 1; margin-left: 0; text-align: right; font-size: 12px; }
     /* cross solver: the four edge buttons come first, two per row, so they show in the closed panel */
     .solver { display: flex; flex-direction: column; }
@@ -893,7 +911,7 @@
   .home .choices .choice b { font-size: 17px; font-weight: 600; }
   .home .choices .choice i { color: var(--mute); font-size: 20px; opacity: 1; }
   .home .choices .choice.primary { background: var(--fill); color: #fff; }
-  .home .choices .choice.primary small, .home .choices .choice.primary i { color: #fff; opacity: .9; }
+  .home .choices .choice.primary small, .home .choices .choice.primary i { color: #fff; } /* full white: 5:1 on the blue */
   .tilegrid { gap: 12px; margin: 0 0 12px; }
   .tile { gap: 8px; padding: 14px; min-height: 84px; align-items: flex-start; }
   .tile svg { width: 22px; height: 22px; fill: none; stroke: var(--dim); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -926,7 +944,7 @@
     .stage #hero { width: 236px; height: 236px; margin-top: -118px; right: -54px; }
   }
   /* the Me page: four parts, a summary on the stage, grouped rows */
-  .me .metabs { display: flex; gap: 6px; margin: 0 0 14px; overflow-x: auto; scrollbar-width: none; }
+  .me .metabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; } /* long words (German, Vietnamese) wrap to a second row instead of hiding Help off-screen */
   .me .metabs .pill { background: var(--panel); min-height: 36px; }
   .me .metabs .pill.on { background: var(--text); color: var(--bg); }
   .me h2.big { margin: 0 0 14px; font-weight: 700; }
@@ -999,6 +1017,8 @@
   #video.mini .vmax { display: inline-flex; }
   #video.mini .vframe { aspect-ratio: 4 / 3; } /* YouTube asks for a player of at least 200 x 200 */
   @media (max-width: 800px) { #video.mini { left: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); } }
+  /* while the video plays in the corner, the lists end with room for it, so the last cards and fields can be scrolled out from under it */
+  body.vmini #list::after, body.vmini #page::after { content: ""; display: block; height: calc(var(--vmini, 270px) + 16px); }
 </style>
 </head>
 <body>
@@ -1026,7 +1046,7 @@
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
-    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
     <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
     <div id="algs"></div>
     <div id="train"></div>
@@ -1087,7 +1107,7 @@
 <script src="app.js"></script>
 <script>
   // Offline copy (only possible when the page comes from a web address, not from a file on disk).
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { /* not allowed here (storage blocked): the app works online only */ });
 </script>
 </body>
 </html>

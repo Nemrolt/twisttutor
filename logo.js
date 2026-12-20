@@ -1,6 +1,7 @@
 // The animated logo: a cube whose loose tiles fly in and click into place, the top layer turns home, the cube spins, and it starts again.
 // LOGO.play(canvas) draws it into a square canvas until the canvas leaves the page.
 // LOGO.play(canvas, { still: true, lift }) draws one fixed picture instead, for icons.
+// loops: after that many rounds the logo rests on its first picture (it costs battery); a tap or the mouse on it plays it again.
 window.LOGO = { play(cv, o) {
   o = o || {};
   const ctx = cv.getContext('2d');
@@ -37,19 +38,26 @@ window.LOGO = { play(cv, o) {
   const io = !still && window.IntersectionObserver && new IntersectionObserver((es) => {
     if (!cv.isConnected) { io.disconnect(); return; }
     shown = es[es.length - 1].isIntersecting;
-    if (shown && !queued) { queued = true; requestAnimationFrame(frame); }
+    if (shown && !queued && !resting) { queued = true; requestAnimationFrame(frame); }
   });
   if (io) io.observe(cv);
 
+  let base = null, resting = false; // base: when this run of rounds began
+  if (!still && o.loops) {
+    const wake = () => { if (!resting || !cv.isConnected) return; resting = false; base = null; if (!queued) { queued = true; requestAnimationFrame(frame); } };
+    cv.addEventListener('pointerenter', wake); cv.addEventListener('pointerdown', wake);
+  }
   function frame(now) {
     queued = false;
     if (started && !cv.isConnected) { if (io) io.disconnect(); return; }
-    if (started && !shown) return;
+    if (started && (!shown || resting)) return;
     size();
     if (!W) { queued = true; requestAnimationFrame(frame); return; } // not on the page yet
     started = true;
     if (still) now = 3000; // one fixed, well-posed picture
-    const p = still ? 0.02 : (now % LOOP) / LOOP;
+    if (base === null) base = now;
+    if (!still && o.loops && now - base >= o.loops * LOOP) { resting = true; now = base; } // rest on the picture a round starts with
+    const p = still ? 0.02 : ((now - base) % LOOP) / LOOP;
     // timeline: tiles fly in, the top layer turns home, a full spin, tiles pop out and the layer turns back
     const out = ease((p - 0.60) / 0.20); // the tiles leave while the cube spins
     // a tile rushes in, stops a hair above its place, then snaps in
@@ -202,7 +210,7 @@ window.LOGO = { play(cv, o) {
     box(0.5, 1.5, true);
     TILES.forEach((t, i) => { if (t.top && !hidden(i)) loose(i); });
     rings.forEach((o) => ring(o, true));
-    if (!still) { queued = true; requestAnimationFrame(frame); }
+    if (!still && !resting) { queued = true; requestAnimationFrame(frame); }
   }
   requestAnimationFrame(frame);
 } };

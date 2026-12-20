@@ -143,4 +143,8 @@ body { font-family: var(--font-ui); color: var(--ink); background: #E9EBEF; line
 .bar .go { display: flex; align-items: center; gap: 8px; font: 600 14px/1 var(--font-ui); color: #fff; background: var(--accent); border: 0; border-radius: 9px; padding: 0 14px; min-height: 40px; cursor: pointer; }
 .bar .go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .missing { padding: 40px 20px; text-align: center; }
-@media print { .bar { display: none !important; } #sheet { zoom: 1 !important; transform: none !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; } html { overflow: visible !important; } }
+.legal { text-align: center; font: 13px/1.4 var(--font-ui); margin: 18px 0 28px; }
+.legal a { color: #3A4A78; }
+.allsets { list-style: none; padding: 0; margin: 16px auto; max-width: 900px; columns: 16em; text-align: left; }
+.allsets li { padding: 4px 0; break-inside: avoid; }
+@media print { .bar, .legal { display: none !important; } #sheet { zoom: 1 !important; transform: none !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; } html { overflow: visible !important; } }

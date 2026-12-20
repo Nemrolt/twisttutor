@@ -5267,5 +5267,10 @@ window.TT_LANG = {
  "If an edge is stuck in the middle ring in the wrong spot, or in its own spot the wrong way round, put any yellow edge in its place with one of these sequences — that pushes it out to the top.": "如果有棱块卡在中间一圈的错误位置，或者在自己的位置上但方向反了，就用下面的一组转法把任意一个黄色棱块放到它的位置——这样就把它顶出来到顶层了。",
  "Hold yellow on top. Find a white edge, bring it to the top layer (if it is in the bottom layer in the wrong place, turn that side twice), turn the top until its other colour sits above the matching centre, then turn that side twice to drop it down.": "黄色朝上拿好。找一个白色棱块，把它带到顶层（如果它在底层的错误位置，就把那一面转两次），转动顶层让它的另一种颜色对准同色中心块，再把这一面转两次，把它放下去。",
  "When its side colour matches the front centre, one turn of the front brings it down.": "当它侧面的颜色和前面中心块一样时，转一下前面就能把它放下去。",
- "Build the cross on the bottom right away, as in the beginner course. That way you never turn the cube over, and you can already see the pieces for the next step while you finish the cross.": "一开始就在底面做十字，和新手课程一样。这样你不用翻魔方，而且在做完十字的同时，就已经能看到下一步要用的块。"
+ "Build the cross on the bottom right away, as in the beginner course. That way you never turn the cube over, and you can already see the pieces for the next step while you finish the cross.": "一开始就在底面做十字，和新手课程一样。这样你不用翻魔方，而且在做完十字的同时，就已经能看到下一步要用的块。",
+ "Reports are collected on GitHub, where you need a free account to send one. The form opens with the place already filled in.": "报告收集在 GitHub 上，发送需要一个免费账号。表单打开时已填好出错的位置。",
+ "Open the report form": "打开报告表单",
+ "Copy the report text": "复制报告文字",
+ "This browser does not let websites save anything. TwistMentor works, but your progress is lost when you close it.": "此浏览器不允许网站保存任何内容。TwistMentor 可以正常使用，但关闭后你的进度会丢失。",
+ "Some parts of the backup file could not be read and were left out. Everything else is loaded.": "备份文件的部分内容无法读取，已被略过。其余内容均已载入。"
 };

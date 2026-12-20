@@ -34,6 +34,50 @@
   for (const s of SETS) if (/^Sarah's (Advanced|Intermediate)\b/.test(s.n || '')) s.n = s.n.replace(/^Sarah's (Advanced|Intermediate)\b/, '$1 method');
   const BEGIN = window.LEARN_SET; // beginner course: steps with explanations and playable examples
   const VIDEOS = window.VIDEOS || {};
+  // Saved data of the wrong shape (a hand-edited or damaged backup file, an old bug) must not stop the app: every saved value is
+  // checked once at the start, a broken one is repaired or removed; a backup file is checked the same way before it is loaded.
+  const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const isNum = (v) => typeof v === 'number' && isFinite(v);
+  const strs = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string');
+  const objOf = (test) => (v) => isObj(v) && Object.values(v).every(test);
+  const SHAPES = { // key: a test for the parsed value, or a repair that returns the fixed value (undefined: remove it)
+    'tt-learn': strs, 'tt-favs': strs, 'tt-hints': strs, 'tt-days': strs, 'tt-badges': (v) => v === null || strs(v),
+    'tt-recent': (v) => Array.isArray(v) && v.every((x) => Array.isArray(x)), 'tt-last': Array.isArray, // [set id (null for the beginner course), case name]
+    'tt-status': objOf((x) => typeof x === 'string'), 'tt-srs': objOf((x) => isObj(x) || isNum(x)), 'tt-own': isObj, 'tt-pairs': objOf((x) => typeof x === 'string'),
+    'tt-daily': objOf(isNum), 'tt-count': objOf(isNum), 'tt-topt': isObj, 'tt-train': isObj, 'tt-guide': isObj, 'tt-print': isObj,
+    'tt-xp': (v) => isObj(v) && isNum(v.xp), 'tt-quest': isObj, 'tt-today': (v) => isObj(v) && isNum(v.n),
+    'tt-freeze': (v) => isObj(v) && isNum(v.have) && strs(v.used),
+    'tt-times': { fix: (v) => { // per puzzle: keep the readable solves, drop what cannot be read
+      if (!isObj(v)) return undefined;
+      const out = {};
+      for (const [puz, r] of Object.entries(v)) {
+        if (!isObj(r)) continue;
+        if (Array.isArray(r.last)) { if (r.last.every(isNum)) out[puz] = r; continue; } // the first timer's format, converted later
+        if (!Array.isArray(r.solves)) continue;
+        out[puz] = Object.assign({}, r, { solves: r.solves.filter((x) => isObj(x) && isNum(x.ms) && (x.s === undefined || (Array.isArray(x.s) && x.s.every(isNum)))) });
+        if (r.ss !== undefined && !(Array.isArray(r.ss) && r.ss.every(isNum))) delete out[puz].ss;
+        if (r.old !== undefined && r.old !== null && !isNum(r.old)) out[puz].old = null;
+      }
+      return out;
+    } },
+  };
+  function cleanSaved(k, text) { // the value to keep (the same text, a repaired one) or null: remove it
+    const sh = SHAPES[k];
+    if (!sh || typeof text !== 'string') return typeof text === 'string' ? text : null;
+    let v;
+    try { v = JSON.parse(text); } catch (e) { return null; }
+    if (v === null && k !== 'tt-badges') return null;
+    if (sh.fix) { const f = sh.fix(v); return f === undefined ? null : JSON.stringify(f); }
+    return sh(v) ? text : null;
+  }
+  try { // once at the start
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('tt-')) continue;
+      const t = localStorage.getItem(k), c = cleanSaved(k, t);
+      if (c === null) localStorage.removeItem(k); else if (c !== t) localStorage.setItem(k, c);
+    }
+  } catch (e) { /* storage not readable: nothing to check */ }
   let learned = new Set();
   try { learned = new Set(JSON.parse(localStorage.getItem('tt-learn')) || []); } catch (e) { /* ignore */ }
   const ORIGIN = new Map(); // case -> the set and group it belongs to
@@ -650,9 +694,13 @@
   }
   const scrLens = (p) => ({ '2x2': [5, 7, 9, 11, 15], '3x3': [10, 15, 20, 25, 30], '4x4': [20, 30, 40, 50, 60], '5x5': [40, 50, 60, 70, 80], '6x6': [60, 70, 80, 90, 100], Pyraminx: [6, 9, 11, 15], Skewb: [7, 9, 11, 15], Megaminx: [3, 5, 7], 'Square-1': [8, 10, 12, 14] }[p]);
   function showScramble() {
-    const text = $('scrtext'), cv = $('scrprev');
+    const text = $('scrtext'), cv = $('scrprev'), tag = $('scrtag');
+    tag.textContent = T.duel ? (T.duel.rival ? 'challenge — time to beat: ' + fmtTime(T.duel.rival) : 'challenge — solve it, then send the link to a friend') // the title row is hidden on the timer: say here what this scramble is
+      : T.daily && T.daily === dayKey() ? "today's scramble — the same for everyone" : '';
+    tag.style.display = tag.textContent ? '' : 'none';
     text.textContent = T.scramble || 'Scramble this puzzle by hand.';
-    text.className = T.scramble.length > 150 ? 'long' : '';
+    text.className = (T.scramble.length > 150 ? 'long' : '') + (T.puzzle === 'Megaminx' ? ' mega' : '');
+    $('scr').classList.toggle('mega', T.puzzle === 'Megaminx' && !!T.scramble);
     const n = T.scramble && T.puzzle !== RELAY ? parseInt(T.puzzle, 10) || 0 : 0; // every cube (2x2 to 6x6) gets a picture of the scrambled state
     const other = !n && T.scramble && window.Puzzles && window.Puzzles.has(T.puzzle);
     cv.style.display = n || other ? '' : 'none';
@@ -1814,7 +1862,7 @@
     selectSet(GUIDE);
     if (ok) playTyped(text, !!m[2], null);
     else toast('This algorithm link cannot be read. Type the moves under "Play any algorithm".');
-    history.replaceState(null, '', location.pathname);
+    history.replaceState(history.state, '', location.pathname);
   }
   function printSheet() {
     let p = $('print');
@@ -2392,7 +2440,7 @@
   };
   function openSolve() { // a shared link: #solve=<scramble>~<solution>~<time in hundredths>
     const m = /^#solve=([A-Za-z0-9_-]{0,800})~([A-Za-z0-9_-]{1,2000})(?:~(\d{1,7}))?$/.exec(location.hash);
-    history.replaceState(null, '', location.pathname);
+    history.replaceState(history.state, '', location.pathname);
     const dec = (t) => t.replace(/_/g, ' ').replace(/-/g, "'");
     selectSet(ANALYZE);
     if (!m) { toast('This solve link cannot be read.'); return; }
@@ -3358,9 +3406,14 @@
   const againFull = (to) => { if (to === FULL && S.set === FULL && !S.page && X.result) X.result = null; }; // a second tap on Whole cube goes from the solution back to the colours
   const sheetStops = () => [150, Math.round(window.innerHeight * 0.5), Math.round(window.innerHeight * 0.86)];
   const setSheet = (h) => document.documentElement.style.setProperty('--sheet', Math.round(h) + 'px');
+  function sheetUnderTabs() { // a tall panel on a phone that still leaves the row of tabs above it in view
+    const list = $('list').getBoundingClientRect(), row = $('subnav').getBoundingClientRect(), stops = sheetStops();
+    const room = list.height + list.top - (row.height ? row.bottom : row.top) - 6;
+    setSheet(Math.max(stops[1], Math.min(stops[2], room)));
+  }
   function collapseSheet() { if (isPhone()) { setSheet(sheetStops()[0]); $('list').scrollTop = 0; } }
   const isList = (set) => COURSES.includes(set) || SETS.includes(set) || set === FAV;
-  function showDetail() { if (isPhone() && document.body.classList.contains('lists')) document.body.classList.add('detail'); else collapseSheet(); }
+  function showDetail() { if (isPhone() && document.body.classList.contains('lists')) { document.body.classList.add('detail'); showLink(); } else collapseSheet(); }
   (function () {
     const list = $('list'), grip = $('grip');
     let d = null;
@@ -3451,13 +3504,19 @@
   const itemLink = (set) => location.origin + location.pathname + '#' + (COURSES.includes(set) ? 'course' : 'set') + '=' + encodeURIComponent(set.id || 'Beginner');
   const itemOf = (hash) => { const m = /^#(set|course)=([^&]{1,60})$/.exec(hash); if (!m) return null; let id = ''; try { id = decodeURIComponent(m[2]); } catch (e) { return null; }
     return m[1] === 'course' ? COURSES.find((c) => (c.id || 'Beginner') === id) || null : ALGSETS.find((a) => a.id === id) || null; };
-  const showLink = () => { if (!booted || location.protocol === 'file:') return; if (S.page === 'gear') { try { history.replaceState(null, '', gearHash()); } catch (e) { /* ignore */ } return; } const set = S.set, open = !S.page && !listView && (COURSES.includes(set) || ALGSETS.includes(set));
-    try { history.replaceState(null, '', open ? '#' + itemLink(set).split('#')[1] : location.pathname); } catch (e) { /* ignore */ } };
+  // Back and Forward: every screen (a page, a tab, a list, an open set, a case on phones) gets its own history entry, so Back stays inside the site
+  const navId = (set) => set.id || 'Beginner';
+  let navBack = false; // a Back/Forward step is being shown: it replaces its own entry and never adds one
+  const navState = () => { const d = !S.page && document.body.classList.contains('detail');
+    return { tt: S.page ? 'p:' + S.page + (S.page === 'gear' ? gearHash() : '') : 's:' + navId(S.set) + (listView ? ':l' : d ? ':d' : ''), page: S.page, set: navId(S.set), list: listView, d, kase: S.kase ? S.kase.n : '' }; };
+  const showLink = () => { if (!booted || location.protocol === 'file:') return; const set = S.set, open = !S.page && !listView && (COURSES.includes(set) || ALGSETS.includes(set));
+    const url = S.page === 'gear' ? gearHash() : open ? '#' + itemLink(set).split('#')[1] : location.pathname, st = navState(), now = history.state;
+    try { if (!navBack && now && now.tt && now.tt !== st.tt) history.pushState(Object.assign(st, { pushed: true }), '', url); else history.replaceState(Object.assign(st, { pushed: !!(now && now.pushed) }), '', url); } catch (e) { /* ignore */ } };
   const openLink = () => { const set = itemOf(location.hash); if (!set) return false; askList = false; askNext = false; selectSet(set); return true; };
   const badLink = () => { // a #set= or #course= link whose id does not exist: say so and show the list to choose from
     const m = /^#(set|course)=/.exec(location.hash);
     if (!m) return false;
-    try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+    try { history.replaceState(history.state, '', location.pathname); } catch (e) { /* ignore */ }
     askList = true; askNext = false;
     selectSet(m[1] === 'course' ? BEGIN : ALGSETS.find((a) => a.id === raw('tt-algpick')) || ALGSETS.find((a) => a.id === 'PLL') || ALGSETS[0]);
     toast(m[1] === 'course' ? 'This course link does not work (any more). Here are all the courses.' : 'This set link does not work (any more). Here are all the sets.');
@@ -3744,14 +3803,14 @@
     stage.className = 'stage'; sbody.className = 'stagebody';
     cv.id = 'hero'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'A turning cube');
     stage.appendChild(sbody); stage.appendChild(cv);
-    window.LOGO.play(cv, { zoom: 0.72 });
+    window.LOGO.play(cv, { zoom: 0.72, loops: 2 }); // two rounds, then it rests (a tap plays it again)
     const main = (title, sub, go, word) => { const b = choice(sbody, true, title, sub, go); b.dataset.go = tr(word); return b; };
     if (!level) { // first visit: say what this is and ask one question
       add('h2', '', "Learn to solve a Rubik's cube", sbody);
       add('p', '', 'Free. No account. No ads. Works offline.', sbody);
       wrap.appendChild(stage);
       const ch = add('div', 'choices');
-      const pick = (lv, set) => () => { level = lv; keep('tt-level', lv); askNext = true; selectSet(set); };
+      const pick = (lv, set) => () => { level = lv; keep('tt-level', lv); if (lv === 'new') keep('tt-first', set.id || 'Beginner'); askNext = true; selectSet(set); }; // tt-first: the course a new learner chose, which Home continues
       const newBtn = choice(ch, true, "I'm new", 'Teach me step by step', () => pickFirstPuzzle(newBtn, pick));
       choice(ch, false, 'I can solve it', 'I want to get faster', pick('fast', ALGSETS[0]));
       choice(ch, false, 'Solve my cube now', 'Enter the colours, get the moves', pick('new', FULL));
@@ -3764,15 +3823,16 @@
       add('h2', '', 'Welcome back');
       add('p', '', n > 1 ? n + '-day streak' : 'Free. No account. No ads. Works offline.');
       wrap.appendChild(stage);
-      const next = level === 'new' ? BEGIN.g.find((g) => !learned.has(stepKey(BEGIN, g))) : null;
+      const NC = COURSES.find((c) => (c.id || 'Beginner') === raw('tt-first')) || BEGIN; // the course picked under "I'm new" (Skewb, 2x2, ...), else the 3x3 beginner course
+      const next = level === 'new' ? NC.g.find((g) => !learned.has(stepKey(NC, g))) : null;
       let last = null;
       try { last = JSON.parse(localStorage.getItem('tt-last')); } catch (e) { /* ignore */ }
       const lastSet = last && [...COURSES, ...SETS].find((s) => s.id === last[0]);
       if (next) {
-        main(next.n, learned.size ? 'Continue the course' : 'Start the course', () => gotoStep(BEGIN, next), learned.size ? 'Continue' : 'Start');
-        const done = BEGIN.g.filter((g) => learned.has(stepKey(BEGIN, g))).length;
-        add('div', 'progress', '', sbody).innerHTML = '<i style="width:' + Math.round(100 * done / BEGIN.g.length) + '%"></i>';
-        add('small', 'steps', done + ' of ' + BEGIN.g.length + ' steps done', sbody);
+        const done = NC.g.filter((g) => learned.has(stepKey(NC, g))).length;
+        main(next.n, done ? 'Continue the course' : 'Start the course', () => gotoStep(NC, next), done ? 'Continue' : 'Start');
+        add('div', 'progress', '', sbody).innerHTML = '<i style="width:' + Math.round(100 * done / NC.g.length) + '%"></i>';
+        add('small', 'steps', done + ' of ' + NC.g.length + ' steps done', sbody);
       } else if (lastSet) main(lastSet.n + ' · ' + last[1], 'Continue where you left off', () => { selectSet(lastSet, last[1]); showDetail(); }, 'Continue');
       else main('Browse algorithms', 'F2L, OLL, PLL', () => { askNext = true; selectSet(algSet); }, 'Open');
       const grid = add('div', 'tilegrid');
@@ -3802,6 +3862,7 @@
       add('button', 'link', level === 'new' ? 'I can already solve the cube' : 'Show me the beginner course', foot).onclick = () => {
         level = level === 'new' ? 'fast' : 'new';
         keep('tt-level', level);
+        if (level === 'new') keep('tt-first', ''); // asked for the beginner course: the 3x3 one
         showPage('home');
       };
     }
@@ -3964,13 +4025,14 @@
     return true;
   };
   function gearPic(puzzle, group, catId, px) { // a small drawing of the puzzle in the app's style, or a neutral icon (px: another size than 48)
-    const size = px || 48, n = /^(\d)x\1$/.exec(puzzle || ''), model = ['Pyraminx', 'Skewb', 'Megaminx', 'Square-1'].includes(puzzle);
-    if (n || model) {
+    const size = px || 48, n = /^(\d)x\1$/.exec(puzzle || ''), model = ['Pyraminx', 'Skewb', 'Megaminx', 'Square-1'].includes(puzzle), clock = puzzle === 'Clock';
+    if (n || model || clock) {
       const cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1), c = cv.getContext('2d');
       cv.className = 'gpic'; cv.width = cv.height = size * dpr; cv.setAttribute('aria-hidden', 'true');
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       try {
         if (n) C.draw3D(c, size, size, C.solved(+n[1]), { yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: 'full', zoom: 1.05 });
+        else if (clock) Z.draw(c, size, 'Clock', '', false);
         else Z.render(c, size, size, Z.start(puzzle, [], '', false), { zoom: 0.95 });
       } catch (e) { /* an empty square is better than a broken page */ }
       return cv;
@@ -4430,7 +4492,10 @@
     add('Move practice', 'Learn', () => selectSet(DRILL), 'notation letters', true);
     add('Cross solver', 'Solve', () => selectSet(SOLVER), '', true);
     add('★ Favorites', 'Practice', () => selectSet(FAV), 'favourites', true);
-    add('Your progress', 'Me', () => showPage('me'), 'streak badges backup settings language theme dark light install keyboard shortcuts keys', true);
+    add('Your progress', 'Me', () => showPage('me'), 'streak overview stats', true);
+    add('Settings', 'Me', () => openMe('settings'), 'backup save load restore export import file language theme dark light mode look colours colors letters install app offline', true, 0.5); // the Me tabs themselves, so "backup" or "dark" lands where the setting is
+    add('Badges', 'Me', () => openMe('badges'), 'achievements awards streak', true);
+    add('Help', 'Me', () => openMe('help'), 'report mistake error bug privacy keyboard shortcuts keys', true);
     add("Today's scramble", 'Practice', startDaily, 'daily', true);
     for (const set of MORE) add(itemLabel(set), 'Learn', () => selectSet(set), famOf(set), false, famOf(set) === 'Clock' ? 1.2 : 0); // "clock" finds the Clock course before its steps
     for (const set of ALGSETS) add(set.n, 'Algorithms', () => selectSet(set), famOf(set), false, 0.6); // a whole set comes before its own cases ("vls" finds the VLS set first)
@@ -4507,8 +4572,8 @@
     stopScan();
     const m = $('video');
     if (m && m.classList.contains('mini') && !force) return;
-    if (m) m.remove();
-    document.body.classList.remove('video');
+    if (m) { const back = m.ttBack, had = m.contains(document.activeElement); m.remove(); if (had && back && back.isConnected) back.focus({ preventScroll: true }); }
+    document.body.classList.remove('video', 'vmini');
   }
   function videoModal(title) {
     closeVideo(true);
@@ -4527,8 +4592,12 @@
     box.appendChild(head);
     m.appendChild(box);
     m.onclick = (e) => { if (e.target === m) closeVideo(); };
+    m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', title);
+    const from = document.activeElement; // keyboard focus moves into the window, and back where it was when the window closes
+    m.ttBack = from && from !== document.body ? from : null;
     document.body.appendChild(m);
     document.body.classList.add('video');
+    setTimeout(() => { if (m.isConnected && !m.contains(document.activeElement)) x.focus({ preventScroll: true }); }, 0);
     return box;
   }
   function playVideo(v, back) {
@@ -4539,7 +4608,8 @@
     const frame = document.createElement('div');
     { // a tap beside the video shrinks it to the corner, where it keeps playing; the arrow button makes it large again
       const m = $('video'), head = box.querySelector('.vhead'), big = document.createElement('button');
-      const mini = (on) => { m.classList.toggle('mini', on); document.body.classList.toggle('video', !on); };
+      const mini = (on) => { m.classList.toggle('mini', on); document.body.classList.toggle('video', !on); document.body.classList.toggle('vmini', on); m.setAttribute('aria-modal', on ? 'false' : 'true');
+        if (on) document.body.style.setProperty('--vmini', m.offsetHeight + 'px'); }; // the lists keep that much room at their end
       m.classList.add('player');
       m.onclick = (e) => { if (e.target === m) mini(true); };
       big.className = 'btn vmax'; big.textContent = '⤢'; big.title = 'Make the video large again'; big.setAttribute('aria-label', 'Make the video large again');
@@ -4855,7 +4925,7 @@
     rnd = seeded(parseInt(dayKey().replace(/-/g, ''), 10));
     T.scramble = cubeScramble(3, 20);
     rnd = Math.random;
-    T.daily = dayKey();
+    T.daily = dayKey(); T.duel = null; // today's scramble is no challenge, even right after one
     showScramble();
     $('group').textContent = "3x3 · today's scramble — the same for everyone";
   }
@@ -4868,7 +4938,7 @@
     rnd = seeded(seed);
     T.scramble = cubeScramble(3, 20);
     rnd = Math.random;
-    T.duel = { seed, rival: rival || 0 };
+    T.duel = { seed, rival: rival || 0 }; T.daily = '';
     showScramble();
     $('group').textContent = '3x3 · ' + (rival ? 'challenge — time to beat: ' + fmtTime(rival) : 'challenge — solve it, then send the link to a friend');
   }
@@ -4915,10 +4985,14 @@
       let b = null;
       try { b = JSON.parse(reader.result); } catch (e) { /* handled below */ }
       if (!b || (b.app !== 'TwistMentor' && b.app !== 'Twist' + 'Tutor') || !b.data || typeof b.data !== 'object') { msg.textContent = 'That is not a TwistMentor backup file.'; return; }
-      const keys = Object.keys(b.data).filter((k) => k.startsWith('tt-') && typeof b.data[k] === 'string');
+      const all = Object.keys(b.data).filter((k) => k.startsWith('tt-')), keep = {};
+      for (const k of all) { const c = cleanSaved(k, b.data[k]); if (c !== null) keep[k] = c; } // parts of the wrong shape are left out
+      const left = all.length - Object.keys(keep).length;
+      if (all.length && !Object.keys(keep).length) { msg.textContent = 'That is not a TwistMentor backup file.'; return; }
       if (!window.confirm(tr('Replace everything on this device (favorites, progress, times) with the backup from ' + backupDate(b.saved) + '?'))) return;
       for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k.startsWith('tt-')) localStorage.removeItem(k); }
-      for (const k of keys) localStorage.setItem(k, b.data[k]);
+      for (const k of Object.keys(keep)) localStorage.setItem(k, keep[k]);
+      if (left) { msg.textContent = 'Some parts of the backup file could not be read and were left out. Everything else is loaded.'; setTimeout(() => location.reload(), 4000); return; }
       location.reload();
     };
     reader.readAsText(file);
@@ -4944,9 +5018,18 @@
   function reportMistake(where) { // opens a ready-made report form; nothing is sent by the app itself
     const at = where || (S.set && !S.page && S.set.n ? S.set.n + (S.kase && S.kase.n ? ' · ' + S.kase.n : '') : '');
     const body = 'Where (set, case or course step): ' + (at || '(please write where you saw it)') + '\n\nWhat is wrong:\n\nWhat it should be (if you know):\n\n---\nLanguage: ' + ((window.i18n && window.i18n.lang) || 'en');
-    const url = 'https://github.com/Nemrolt/twisttutor/issues/new?title=' + encodeURIComponent('Mistake' + (at ? ': ' + at : '')) + '&body=' + encodeURIComponent(body);
-    window.open(url, '_blank', 'noopener');
+    const url = REPORT_AT + '?title=' + encodeURIComponent('Mistake' + (at ? ': ' + at : '')) + '&body=' + encodeURIComponent(body);
+    const box = videoModal('Report a mistake'), wrap = document.createElement('div'), p = document.createElement('p'), go = document.createElement('button'), cp = document.createElement('button');
+    wrap.className = 'vlist prog'; // say first that the form is on GitHub and needs an account there: the site itself needs none
+    p.textContent = 'Reports are collected on GitHub, where you need a free account to send one. The form opens with the place already filled in.';
+    go.className = 'btn go'; go.textContent = 'Open the report form';
+    go.onclick = () => { window.open(url, '_blank', 'noopener'); closeVideo(); };
+    cp.className = 'btn'; cp.textContent = 'Copy the report text';
+    cp.onclick = () => copyText(body, 'Copied');
+    wrap.append(p, go, cp);
+    box.appendChild(wrap);
   }
+  const REPORT_AT = 'https://github.com/Nemrolt/twisttutor/issues/new'; // the one place reports go: change it here when the contact address for twistmentor.com is ready
   const ME_ICONS = {
     flame: '<path d="M12 21c3.5 0 6-2.5 6-5.9 0-2.6-1.6-4.3-3-6.1-.9-1.2-1.6-2.6-1.6-4.5-2.4 1.3-3.6 3.4-3.7 5.6-.900-.600-1.5-1.5-1.8-2.600C6.7 9.3 6 11.4 6 15.1 6 18.5 8.5 21 12 21z"/>',
     snow: '<path d="M12 3v18M4.2 7.500l15.6 9M19.8 7.500l-15.6 9"/>',
@@ -5046,8 +5129,9 @@
 
       el('h3', '', 'Your puzzles');
       g = group();
-      for (const fam of FAMS) {
+      for (const fam of LEARN_FAMS) { // the Clock too: it has a course and timer times, only no algorithm sets
         const course = fam === '3x3' ? BEGIN : MORE.find((m) => famOf(m) === fam);
+        if (!course && !SETS.some((x) => famOf(x) === fam)) continue;
         const cases = [...ORIGIN.keys()].filter((k) => famOf(ORIGIN.get(k).set) === fam);
         const known = cases.filter((k) => stat[favKey(k)] === 'learned').length, going = cases.filter((k) => stat[favKey(k)] === 'learning').length;
         const rec = T.data[fam], ts = rec && rec.solves && rec.solves.length ? timerStats(rec) : null;
@@ -5205,10 +5289,11 @@
     return all;
   }
   function trainBox() { const box = $('train'); box.textContent = ''; return box; }
-  function trainButton(box, label, cls, fn) {
+  function trainButton(box, label, cls, fn, sub) {
     const b = document.createElement('button');
     b.className = 'btn ' + cls;
     b.textContent = label;
+    if (sub) { const sm = document.createElement('small'); sm.textContent = sub; b.appendChild(sm); }
     b.onclick = fn;
     box.appendChild(b);
     return b;
@@ -5317,9 +5402,9 @@
     $('tip').textContent = (Q.ms === null ? '' : 'Your time: ' + fmtTime(Q.ms) + ' s') + (Q.ms !== null && old.length ? ' · your average for this case: ' + fmtTime(old.reduce((a, b) => a + b, 0) / old.length) + ' s' : '');
     setPlaying(true);
     const e = srs[favKey(Q.kase)] || { box: 0 }, box = trainBox();
-    trainButton(box, '✗ Didn\'t know · ' + span(STEPS[0]), 'rate0', () => trainRate(0));
-    trainButton(box, '~ Hard · ' + span(STEPS[e.box]), 'rate1', () => trainRate(1));
-    trainButton(box, '✓ Knew it · ' + span(STEPS[Math.min(5, e.box + 1)]), 'rate2', () => trainRate(2));
+    trainButton(box, '✗ Didn\'t know', 'rate0', () => trainRate(0), span(STEPS[0])); // the wait until it comes back goes on its own small line, so the button never breaks in the middle
+    trainButton(box, '~ Hard', 'rate1', () => trainRate(1), span(STEPS[e.box]));
+    trainButton(box, '✓ Knew it', 'rate2', () => trainRate(2), span(STEPS[Math.min(5, e.box + 1)]));
   }
   function trainRate(r) {
     if (!Q.kase || !Q.shown) return;
@@ -5494,7 +5579,7 @@
     if (S.set === ANALYZE) { buildAnalysePanel(box); return; }
     if (S.set === TRAIN) { buildTrainPanel(box); return; }
     if (S.set === FULL) { buildFullPanel(box); return; }
-    if (S.set === GUIDE) { buildGuidePanel(box); if (isPhone() && !guideOpen) { guideOpen = true; setTimeout(() => setSheet(sheetStops()[2])); } return; }
+    if (S.set === GUIDE) { buildGuidePanel(box); if (isPhone() && !guideOpen) { guideOpen = true; setTimeout(sheetUnderTabs); } return; }
     if (FIND.res && FIND.res.set === S.set && !q) findBox(box); // Find my case: the answer comes first
     if (SETS.includes(S.set) && !q) { // how much of this set is learned
       const all = [].concat(...S.set.g.map((g) => g.c)), n = (v) => all.filter((k) => stat[favKey(k)] === v).length;
@@ -5640,7 +5725,7 @@
     if (!FIND.going) FIND.set = null; // Find my case: the colour entry is open for a set only when the Find button opened it
     FIND.going = false;
     if (FIND.res && FIND.res.set !== set) FIND.res = null;
-    if (set !== GUIDE) guideOpen = false;
+    if (set !== GUIDE) { if (S.set === GUIDE && !S.page && guideOpen) collapseSheet(); guideOpen = false; } // the tall Guides panel does not follow to the next tab
     S.set = set;
     S.page = null;
     document.body.classList.remove('page', 'detail');
@@ -5696,6 +5781,13 @@
     if (P.on) { refreshSolver(); return; }
     let pick = null;
     for (const g of set.g) for (const k of g.c) if (!pick || k.n === caseName) { if (!pick || k.n === caseName) pick = [k, g.n]; }
+    if (set === GUIDE) { // Guides shows its own cube (the one "Play any algorithm" turns), not the case that was open somewhere else
+      buildList();
+      if (!S.kase || ORIGIN.get(S.kase).set !== TYPED_SET) { TYPED.a[0].m = ''; TYPED.fwd = true; }
+      selectCase(TYPED, 'Play any algorithm', null);
+      $('fav').style.visibility = 'hidden'; $('stat').style.display = 'none';
+      return;
+    }
     if (!pick) { buildList(); if (S.kase) selectCase(S.kase, S.group, null); if (set !== FAV) $('list').scrollTop = 0; return; } // empty favorites: keep showing the current case
     S.kase = pick[0];
     buildList();
@@ -5747,6 +5839,8 @@
   $('find').onclick = openSearch;
   $('what').onclick = () => { if (S.kase) showWord(WORD_OF[ORIGIN.get(S.kase).set.id]); };
   $('tolist').onclick = () => {
+    const now = history.state; // the case was opened from the list: going back to it is the same as the Back button
+    if (now && now.pushed && now.d && !S.page) { history.back(); return; }
     setPlaying(false);
     document.body.classList.remove('detail');
     const on = document.querySelector('.card.on');
@@ -5805,7 +5899,7 @@
     if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
     if (e.target.id === 'search' || e.target.id === 'q') { if (e.code === 'Escape') closeVideo(); return; }
     if ($('video') && !$('video').classList.contains('mini')) { if (e.code === 'Escape') closeVideo(true); return; }
-    if (e.key === '/') { e.preventDefault(); openSearch(); return; }
+    if (e.key === '/' && !(F.on && F.puz === 'Square-1' && !S.page)) { e.preventDefault(); openSearch(); return; } // in Square-1 free play / is the slash turn
     if (e.key === '?' && !TOUCH && !(T.on && T.state !== 'idle')) { e.preventDefault(); openMe('help', 'keys'); return; }
     if (S.page) return;
     if (T.on) {
@@ -5834,7 +5928,7 @@
       if (e.code === 'Backspace') { e.preventDefault(); playUndo(); return; }
       const m = /^Key([A-Z])$/.exec(e.code), L = m && m[1], keysOf = { '3x3': 'RLUDFBMES', '2x2': 'RLUDFB', '4x4': 'RLUDFB', '5x5': 'RLUDFB', '6x6': 'RLUDFB', Pyraminx: 'ULRB', Skewb: 'RULB', Megaminx: 'UFRLD' };
       if (F.puz === 'Square-1') { // U and D turn the top and bottom one step, Shift the other way; the slash key is the slash
-        const t = e.code === 'Slash' || e.code === 'NumpadDivide' ? '/' : L === 'U' ? (e.shiftKey ? '(-1,0)' : '(1,0)') : L === 'D' ? (e.shiftKey ? '(0,-1)' : '(0,1)') : '';
+        const t = e.key === '/' || e.code === 'Slash' || e.code === 'NumpadDivide' ? '/' : L === 'U' ? (e.shiftKey ? '(-1,0)' : '(1,0)') : L === 'D' ? (e.shiftKey ? '(0,-1)' : '(0,1)') : '';
         if (t) { e.preventDefault(); playText(t); }
         return;
       }
@@ -5911,14 +6005,45 @@
   const openDuel = () => { // a challenge link from a friend: #duel=<scramble seed>-<their time in ms>
     if (!/^#duel=/.test(location.hash)) return false;
     const m = /^#duel=(\d{1,10})(?:-(\d{1,8}))?$/.exec(location.hash);
-    history.replaceState(null, '', location.pathname);
+    history.replaceState(history.state, '', location.pathname);
     if (!m) { toast('This challenge link cannot be read. Ask your friend to send it again.'); return false; }
     startDuel(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
     return true;
   };
-  if (/^#duel=/.test(location.hash)) { if (!openDuel()) showPage('home'); } else if (/^#solve=/.test(location.hash)) openSolve(); else if (/^#alg=/.test(location.hash)) openAlg(); else if (/^#gear\b/.test(location.hash)) openGearLink(); else if (!openLink() && !badLink()) showPage('home');
+  const openAbout = () => { // #privacy or #notice (links from the news pages and the print sheet): Me > Help, that part open
+    const m = /^#(privacy|notice)$/.exec(location.hash);
+    if (!m) return false;
+    try { history.replaceState(history.state, '', location.pathname); } catch (e) { /* ignore */ }
+    openMe('help', m[1] === 'notice' && SITE_NOTICE.length ? 'notice' : 'privacy');
+    return true;
+  };
+  if (openAbout()) { /* done */ } else if (/^#duel=/.test(location.hash)) { if (!openDuel()) showPage('home'); } else if (/^#solve=/.test(location.hash)) openSolve(); else if (/^#alg=/.test(location.hash)) openAlg(); else if (/^#gear\b/.test(location.hash)) openGearLink(); else if (!openLink() && !badLink()) showPage('home');
   booted = true; showLink();
+  if (window.__ttNoSave) setTimeout(() => toast('This browser does not let websites save anything. TwistMentor works, but your progress is lost when you close it.', 9000), 800);
+  let navSkip = null; // Back/Forward between two addresses also fires hashchange: the popstate below has already shown that screen
+  const NAV_SETS = [...COURSES, ...SETS, FAV, SOLVER, TIMER, DRILL, PLAY, ANALYZE, TRAIN, GUIDE, FULL];
+  window.addEventListener('popstate', (e) => {
+    const st = e.state;
+    if (!st || !st.tt) return;
+    navSkip = location.hash; setTimeout(() => { navSkip = null; }, 300);
+    navBack = true; setTimeout(() => { navBack = false; showLink(); }, 0); // afterwards: a screen that could not be left (a running timer) gets its entry back
+    closeVideo(); // a window that is open (search, video, a word) closes first
+    if (st.page === 'gear') { if (!openGearLink()) openGear('home'); }
+    else if (st.page) showPage(st.page);
+    else {
+      const set = NAV_SETS.find((x) => navId(x) === st.set);
+      if (set && !S.page && S.set === set && listView === !!st.list) { // the same screen: only the case on a phone opens or closes
+        if (st.d) showDetail(); else { setPlaying(false); document.body.classList.remove('detail'); }
+      } else if (set) {
+        askNext = false; askList = !!st.list;
+        selectSet(set, st.kase || undefined);
+        if (st.d) showDetail();
+      }
+    }
+  });
   window.addEventListener('hashchange', () => {
+    if (navSkip !== null && location.hash === navSkip) { navSkip = null; return; }
+    if (openAbout()) return;
     if (/^#duel=/.test(location.hash)) openDuel();
     else if (/^#solve=/.test(location.hash)) openSolve();
     else if (/^#alg=/.test(location.hash)) openAlg();

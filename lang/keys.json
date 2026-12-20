@@ -5265,5 +5265,10 @@
  "If an edge is stuck in the middle ring in the wrong spot, or in its own spot the wrong way round, put any yellow edge in its place with one of these sequences — that pushes it out to the top.",
  "Hold yellow on top. Find a white edge, bring it to the top layer (if it is in the bottom layer in the wrong place, turn that side twice), turn the top until its other colour sits above the matching centre, then turn that side twice to drop it down.",
  "When its side colour matches the front centre, one turn of the front brings it down.",
- "Build the cross on the bottom right away, as in the beginner course. That way you never turn the cube over, and you can already see the pieces for the next step while you finish the cross."
+ "Build the cross on the bottom right away, as in the beginner course. That way you never turn the cube over, and you can already see the pieces for the next step while you finish the cross.",
+ "Reports are collected on GitHub, where you need a free account to send one. The form opens with the place already filled in.",
+ "Open the report form",
+ "Copy the report text",
+ "This browser does not let websites save anything. TwistMentor works, but your progress is lost when you close it.",
+ "Some parts of the backup file could not be read and were left out. Everything else is loaded."
 ]
