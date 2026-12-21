@@ -1,14 +1,15 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v60';
+const CACHE = 'twistmentor-v61';
 // The files the app needs to start come from tt-load.js (one list for the page and for this worker). Parts that only one screen uses
 // (the buying guide, the camera scan, the 4x4/5x5/Megaminx solvers) are saved the first time they are used, like the language files.
 self.window = self; self.TT_MEASURE = true; // tt-load.js then only lists its files
 importScripts('tt-load.js');
 const V = self.TT_FILE_V || {}; // file -> version (tools/build.mjs): the pages ask for app.js?v=..., so that is what is saved
 const withV = (f) => (V[f] ? f + '?v=' + V[f] : f);
-const FILES = ['./', 'index.html', 'tt-load.js', 'app.css', '404.html'].concat(self.TT_PARTS.start.map(withV), ['manifest.json', 'icon.png', 'logo-mark.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'print.html', withV('data/seo.js'), 'print/picture.js', 'print/sheet.js', 'print/sheet.css']);
+const FILES = ['./', 'index.html', 'tt-load.js', 'app.css', '404.html', 'manifest.json', 'icon.png', 'logo-mark.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'print.html', 'print/sheet.css', withV('data/seo.js')]
+  .concat(self.TT_PARTS.start.map(withV), self.TT_PARTS.print.filter((f) => self.TT_PARTS.start.indexOf(f) < 0).map(withV));
 const OPTIONAL = [];
 const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
 
@@ -25,7 +26,7 @@ self.addEventListener('install', (e) => {
       if (k === CACHE || !(k.startsWith('twisttutor-') || k.startsWith('twistmentor-'))) continue;
       const old = await caches.open(k);
       for (const req of await old.keys()) {
-        if (/\/(lang\/[a-z]+(\.gear)?\.js|data\/(gear|seo)\.js|scan(cube|puz|live)?\.js|solver[45]\.js|megasolver\.js)$/.test(new URL(req.url).pathname)) { const r = await old.match(req); if (r) await c.put(req, r); }
+        if (/\/(lang\/[a-z]+(\.gear)?\.js|data\/(gear|seo)\.js|scan(cube|puz|live)?\.js|solver[45]\.js|megasolver\.js|bundle\/(scan|solve|print)\.js)$/.test(new URL(req.url).pathname)) { const r = await old.match(req); if (r) await c.put(req, r); }
       }
     }
     if (LANGS.includes(guess) && !(await c.match(withV('lang/' + guess + '.js')))) {

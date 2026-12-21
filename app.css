@@ -1059,3 +1059,11 @@ html:not(.tt-app) body > main, html:not(.tt-app) #subnav, html:not(.tt-app) #pag
 #pre footer a { color: inherit; margin-right: 14px; display: inline-block; padding: 6px 0; }
 #pre footer p { margin: 6px 0; }
 @media (max-width: 800px) { #pre { padding-bottom: calc(110px + env(safe-area-inset-bottom)); } #pre h1 { font-size: 25px; } }
+
+/* the language hint for first-time visitors (tt-load.js): sits in the header's free space, so nothing moves and nothing is covered */
+#langhint { margin-left: auto; flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 2px; font-size: 14px; white-space: nowrap; }
+#langhint a { color: var(--accent); text-decoration: none; padding: 6px 8px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; text-overflow: ellipsis; }
+#langhint button { background: none; border: 0; color: var(--dim); font-size: 18px; padding: 4px 8px; cursor: pointer; }
+html.tt-hint #find { margin-left: 0; }
+/* long set pages (up to 300 cases): lists below the first are only drawn when they come near the screen (plan §14 S10) */
+#pre ul.cases ~ ul.cases { content-visibility: auto; contain-intrinsic-size: auto 480px; }

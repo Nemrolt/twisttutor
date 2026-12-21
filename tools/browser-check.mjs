@@ -5,6 +5,7 @@
 //   node tools/browser-check.mjs --dir dist         check the generated pages instead of the repo
 //   node tools/browser-check.mjs --shots <folder>   also save screenshots there
 //   node tools/browser-check.mjs --only <text>      only the checks whose name contains <text>
+//   node tools/browser-check.mjs --live <address>   the offline copy on the real site: first visit, second visit, offline
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -17,6 +18,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const DIR = arg('dir', '.'), SHOTS = arg('shots', ''), ONLY = arg('only', '');
 const TIMING = process.argv.includes('--timing');
+const LIVE = arg('live', ''); // e.g. https://nemrolt.github.io/twisttutor/ : check the offline copy on the real host (no local servers)
 const BROWSERS = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
 const BROWSER = arg('browser', BROWSERS.find((b) => fs.existsSync(b)));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -63,17 +65,19 @@ async function visit(c) {
   const h = (m) => {
     if (m.sessionId !== sessionId) return;
     if (m.method === 'Runtime.exceptionThrown') problems.push('script error: ' + (m.params.exceptionDetails.exception ? m.params.exceptionDetails.exception.description : m.params.exceptionDetails.text).split('\n').slice(0, 2).join(' '));
+    if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/favicon/.test(m.params.entry.url || '') && !(c.offline && /ERR_INTERNET_DISCONNECTED|net::/.test(m.params.entry.text)) && !(c.expect404 && m.params.entry.url === c.url)) problems.push('browser error: ' + m.params.entry.text.slice(0, 220));
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') problems.push('console error: ' + m.params.args.map((a) => a.value || a.description || '').join(' '));
     if (m.method === 'Network.responseReceived') { const r = m.params.response; requests.set(m.params.requestId, { url: r.url, status: r.status, type: m.params.type, bytes: 0, fromSW: r.fromServiceWorker }); if (r.status >= 400 && !c.allow404 && !(c.expect404 && r.url === c.url)) problems.push('missing file (' + r.status + '): ' + r.url); }
     if (m.method === 'Network.loadingFinished' && requests.has(m.params.requestId)) requests.get(m.params.requestId).bytes = m.params.encodedDataLength;
     if (m.method === 'Network.loadingFailed' && !/ERR_ABORTED/.test(m.params.errorText)) problems.push('failed: ' + m.params.errorText);
   };
   handlers.push(h);
-  await S('Runtime.enable'); await S('Network.enable'); await S('Page.enable');
+  await S('Runtime.enable'); await S('Network.enable'); await S('Page.enable'); await S('Log.enable');
   await S('Network.setCacheDisabled', { cacheDisabled: true });
   await S('Network.setBypassServiceWorker', { bypass: !c.useSW }); // measure what really comes over the network
   await S('Emulation.setDeviceMetricsOverride', c.phone ? PHONE : DESK);
   if (c.phone) await S('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  if (c.locale) { const ua = (await send('Browser.getVersion')).userAgent.replace('HeadlessChrome', 'Chrome'); await S('Emulation.setUserAgentOverride', { userAgent: ua, acceptLanguage: c.locale + ',en;q=0.5' }); }
   if (c.slow) await S('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 }); // "slow 4G"
   if (c.slow) await S('Emulation.setCPUThrottlingRate', { rate: 4 });
   const pre = 'try{localStorage.clear();' + Object.entries(c.storage || {}).map(([k, v]) => 'localStorage.setItem(' + JSON.stringify(k) + ',' + JSON.stringify(v) + ');').join('') + '}catch(e){}'
@@ -164,6 +168,10 @@ function cases(origin, base) {
     steps: [{ name: 'not-found text', check: "/does not exist/.test(document.getElementById('pre').innerText) || document.body.innerText.slice(0, 200)" }] });
   list.push({ name: `${base} desktop en language switch keeps the page`, url: u('algs/pll/'), storage: { 'tt-lang': 'en' }, ready: appUp,
     steps: [{ name: 'switch to German', do: "window.i18n.set('de'), true", wait: "location.pathname.endsWith('/de/algs/pll/') && document.documentElement.classList.contains('tt-ready') && document.documentElement.lang === 'de'" }] });
+  for (const phone of [false, true]) list.push({ name: `${base} ${phone ? 'phone' : 'desktop'} language hint for a German browser`, url: u('algs/pll/'), phone, locale: 'de-DE', storage: {}, ready: appUp,
+    steps: [{ name: 'hint shown', check: "(function(){var h=document.getElementById('langhint');if(!h)return 'no hint';var a=h.querySelector('a'),r=h.getBoundingClientRect(),f=document.getElementById('find').getBoundingClientRect();return /\\/de\\/algs\\/pll\\/$/.test(a.href) && r.right <= f.left + 1 && r.height <= document.querySelector('header').offsetHeight || ('href ' + a.href + ' hint ' + JSON.stringify(r) + ' find ' + JSON.stringify(f));})()" },
+      { name: 'still English', check: "document.documentElement.lang === 'en' && location.pathname.endsWith('/algs/pll/') || location.href" },
+      { name: 'x hides it for good', do: "document.querySelector('#langhint button').click(), true", check: "!document.getElementById('langhint') && localStorage.getItem('tt-langhint') === '1' || 'still there'" }] });
   list.push({ name: `${base} desktop en offline: a page never opened`, url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, offline: u('algs/oll/'),
     offlineReady: "document.documentElement.classList.contains('tt-ready') && /OLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" });
   list.push({ name: `${base} desktop en solve 4x4 (loads solvers)`, url: u(''), storage: {}, ready: appUp,
@@ -173,18 +181,36 @@ function cases(origin, base) {
     steps: [{ name: 'search', do: 'window.__tt.openSearch(), true', wait: "!!window.GEAR" }] });
   list.push({ name: `${base} desktop en print sheet`, url: u('print.html?set=PLL'), storage: {}, ready: "document.documentElement.getAttribute('data-ready') === '1'",
     steps: [{ name: 'paper size set', check: "[...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.type === 6); } catch (e) { return false; } })" }] });
-  list.push({ name: `${base} phone vi home slow 4G`, url: u('vi/'), phone: true, slow: true, storage: { 'tt-lang': 'vi' }, ready: appUp });
+  const LEGACY = process.argv.includes('--legacy'); // an old version without language folders: every language starts at the home address
+  list.push({ name: `${base} phone de home slow 4G`, url: u(LEGACY ? '' : 'de/'), phone: true, slow: true, storage: { 'tt-lang': 'de' }, ready: appUp });
+  list.push({ name: `${base} phone vi home slow 4G`, url: u(LEGACY ? '' : 'vi/'), phone: true, slow: true, storage: { 'tt-lang': 'vi' }, ready: appUp });
   list.push({ name: `${base} phone en PLL page slow 4G`, url: u('algs/pll/'), phone: true, slow: true, storage: { 'tt-lang': 'en' }, ready: appUp });
   list.push({ name: `${base} phone en home slow 4G`, url: u(''), phone: true, slow: true, storage: { 'tt-lang': 'en' }, ready: appUp });
   return list;
 }
 
+function liveCases(root) {
+  const u = (p) => root + p, sw = "navigator.serviceWorker.getRegistration().then(function(r){return !!(r && r.active) || 'no active worker'})";
+  return [
+    { name: 'live sub-page first visit (algs/pll/)', url: u('algs/pll/'), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, keep: true,
+      steps: [{ name: 'worker installed', wait: "navigator.serviceWorker.getRegistration().then(function(r){return !!(r && r.active)})", ms: 30000 }, { name: 'worker active', check: sw }] },
+    { name: 'live home second visit', url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, keep: true,
+      steps: [{ name: 'page controlled by the worker', wait: '!!navigator.serviceWorker.controller', ms: 15000 }] },
+    { name: 'live offline: a page never opened (algs/oll/)', url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, keep: true, offline: u('algs/oll/'),
+      offlineReady: "document.documentElement.classList.contains('tt-ready') && /OLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" },
+    { name: 'live offline: a page opened before (algs/pll/)', url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, keep: true, offline: u('algs/pll/'),
+      offlineReady: "document.documentElement.classList.contains('tt-ready') && /PLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" },
+    { name: 'live offline: German course (never opened)', url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, keep: true, offline: u('de/3x3/beginner/'),
+      offlineReady: "document.documentElement.classList.contains('tt-ready') && document.querySelectorAll('#cases h2').length > 3" },
+  ];
+}
+
 (async () => {
-  serve(8181, '/'); serve(8182, '/twisttutor/');
+  if (!LIVE) { serve(8181, '/'); serve(8182, '/twisttutor/'); }
   await startBrowser();
   await sleep(300);
   let bad = 0;
-  const all = cases('http://localhost:8181', '/').concat(cases('http://localhost:8182', '/twisttutor/')).filter((c) => !ONLY || c.name.includes(ONLY));
+  const all = (LIVE ? liveCases(LIVE.replace(/\/?$/, '/')) : cases('http://localhost:8181', '/').concat(cases('http://localhost:8182', '/twisttutor/'))).filter((c) => !ONLY || c.name.includes(ONLY));
   for (const c of all) {
     let r;
     try { r = await visit(c); } catch (e) { r = { info: { name: c.name }, problems: ['check failed: ' + e.message] }; }

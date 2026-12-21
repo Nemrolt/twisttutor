@@ -21,11 +21,23 @@
     solve: ['solver4.js', 'solver5.js', 'megasolver.js'], // "solve my puzzle" for the 4x4, 5x5 and Megaminx
     seo: ['data/seo.js'], // page titles in 8 languages: only needed when the app changes the screen (the pre-made page already has its own)
   };
+  // Bundles (tools/build.mjs): the files of a part joined into one file, so a visitor downloads 3 files instead of 38.
+  // The source files stay as they are for editing and for the tests; add ?tt-dev to an address to load them one by one.
+  var B = /*B*/{"start":[{"file":"bundle/data.js","files":["data/algs.js","data/sets2.js","data/sets3.js","data/sets4.js","data/sets5.js","data/sets6.js","data/sets7.js","data/sets8.js","data/sets9.js","data/sets10.js","data/sets11.js","data/extra.js","data/extra2.js","data/learn.js","data/more.js","data/other.js","data/sq1.js","data/extra3.js","data/extra4.js","data/extra5.js","data/stepvideos.js","data/site.js"]},{"file":"bundle/app.js","files":["routes.js","cube.js","logo.js","bld.js","solver.js","findcase.js","puzzles.js","analyze.js","print/button.js","guide.js","duel.js","app.js"]}],"print":[{"file":"bundle/data.js","files":["data/algs.js","data/sets2.js","data/sets3.js","data/sets4.js","data/sets5.js","data/sets6.js","data/sets7.js","data/sets8.js","data/sets9.js","data/sets10.js","data/sets11.js","data/extra.js","data/extra2.js","data/learn.js","data/more.js","data/other.js","data/sq1.js","data/extra3.js","data/extra4.js","data/extra5.js","data/stepvideos.js","data/site.js"]},{"file":"bundle/print.js","files":["cube.js","puzzles.js","print/picture.js","print/sheet.js"]}],"scan":[{"file":"bundle/scan.js","files":["scan.js","scancube.js","scanpuz.js","scanlive.js"]}],"solve":[{"file":"bundle/solve.js","files":["solver4.js","solver5.js","megasolver.js"]}]}/*B*/;
+  window.TT_SRC_PARTS = JSON.parse(JSON.stringify(PARTS));
+  var dev = /[?&]tt-dev\b/.test(String(location.search || ''));
+  if (!dev) Object.keys(B).forEach(function (k) {
+    B[k].forEach(function (b) {
+      var list = [], put = false;
+      PARTS[k].forEach(function (f) { if (b.files.indexOf(f) < 0) list.push(f); else if (!put) { list.push(b.file); put = true; } });
+      PARTS[k] = list;
+    });
+  });
   // which parts each kind of screen fetches when it opens (read by tools/measure.mjs; the app asks with TT.need)
-  window.TT_PARTS = { start: PARTS.start.filter(function (f) { return f.charAt(0) !== '{'; }), views: { home: [], course: [], set: [], timer: [], scan: PARTS.scan.concat(PARTS.solve), gear: PARTS.gear.filter(function (f) { return f.charAt(0) !== '{'; }) } };
+  window.TT_PARTS = { start: PARTS.start.filter(function (f) { return f.charAt(0) !== '{'; }), print: PARTS.print.filter(function (f) { return f.charAt(0) !== '{'; }), views: { home: [], course: [], set: [], timer: [], scan: PARTS.scan.concat(PARTS.solve), gear: PARTS.gear.filter(function (f) { return f.charAt(0) !== '{'; }) } };
   // file -> version (a short hash of its content), written here by tools/build.mjs: a changed file gets a new address,
   // so browsers and the offline copy may keep the old one without asking the server again
-  var V = /*V*/{"analyze.js":"f9da063e","app.js":"ab0192b0","bld.js":"70361fe2","cube.js":"7f80d972","data/algs.js":"b130fd9e","data/extra.js":"ff66e4eb","data/extra2.js":"c588d1bb","data/extra3.js":"e65c8602","data/extra4.js":"fd17decb","data/extra5.js":"58d20eb2","data/gear.js":"89a99578","data/learn.js":"73651491","data/more.js":"4e30e9ff","data/other.js":"610b74d4","data/seo.js":"88f8a4a1","data/sets10.js":"16cab8aa","data/sets11.js":"1610b73e","data/sets2.js":"756580c9","data/sets3.js":"809cf308","data/sets4.js":"d2a8afed","data/sets5.js":"6ac56f71","data/sets6.js":"27e018e1","data/sets7.js":"ed1cbc04","data/sets8.js":"6d259b4b","data/sets9.js":"4ea45b46","data/site.js":"78d6d7e3","data/sq1.js":"96662164","data/stepvideos.js":"42693e1f","duel.js":"2013576d","findcase.js":"23e94d06","guide.js":"8c35d423","i18n.js":"03535645","lang/de.gear.js":"e4571620","lang/de.js":"72ae8f39","lang/es.gear.js":"13924df6","lang/es.js":"d482b57e","lang/hi.gear.js":"282aca53","lang/hi.js":"751db701","lang/ja.gear.js":"252910f7","lang/ja.js":"33157e94","lang/pt.gear.js":"45ac9785","lang/pt.js":"fee32ac2","lang/vi.gear.js":"7ef202a2","lang/vi.js":"fd89ba1c","lang/zh.gear.js":"495a6470","lang/zh.js":"ddd018c8","logo.js":"276d66e7","megasolver.js":"7018843c","print/button.js":"20e36ce5","print/picture.js":"51d4ba4e","print/sheet.js":"9446d767","puzzles.js":"1268a6e9","routes.js":"ae090650","scan.js":"4cdd82d9","scancube.js":"78f37355","scanlive.js":"a889519c","scanpuz.js":"71056b7f","solver.js":"f8c4eebd","solver4.js":"31e1d487","solver5.js":"e26d2814"}/*V*/;
+  var V = /*V*/{"analyze.js":"f9da063e","app.js":"ab0192b0","bld.js":"70361fe2","bundle/app.js":"d5dc5d1e","bundle/data.js":"429a4123","bundle/print.js":"4e935f18","bundle/scan.js":"bad6da15","bundle/solve.js":"a24a4fcd","cube.js":"7f80d972","data/algs.js":"b130fd9e","data/extra.js":"ff66e4eb","data/extra2.js":"c588d1bb","data/extra3.js":"e65c8602","data/extra4.js":"fd17decb","data/extra5.js":"58d20eb2","data/gear.js":"89a99578","data/learn.js":"73651491","data/more.js":"4e30e9ff","data/other.js":"610b74d4","data/seo.js":"3463a502","data/sets10.js":"16cab8aa","data/sets11.js":"1610b73e","data/sets2.js":"756580c9","data/sets3.js":"809cf308","data/sets4.js":"d2a8afed","data/sets5.js":"6ac56f71","data/sets6.js":"27e018e1","data/sets7.js":"ed1cbc04","data/sets8.js":"6d259b4b","data/sets9.js":"4ea45b46","data/site.js":"d8bfc214","data/sq1.js":"96662164","data/stepvideos.js":"42693e1f","duel.js":"2013576d","findcase.js":"23e94d06","guide.js":"8c35d423","i18n.js":"03535645","lang/de.gear.js":"e4571620","lang/de.js":"fe424c6d","lang/es.gear.js":"13924df6","lang/es.js":"6946ef54","lang/hi.gear.js":"282aca53","lang/hi.js":"5974467b","lang/ja.gear.js":"252910f7","lang/ja.js":"9d4f7f8c","lang/pt.gear.js":"45ac9785","lang/pt.js":"c097ea07","lang/vi.gear.js":"7ef202a2","lang/vi.js":"b6fd14dc","lang/zh.gear.js":"495a6470","lang/zh.js":"7eee690d","logo.js":"276d66e7","megasolver.js":"7018843c","print/button.js":"20e36ce5","print/picture.js":"51d4ba4e","print/sheet.js":"9446d767","puzzles.js":"1268a6e9","routes.js":"ae090650","scan.js":"4cdd82d9","scancube.js":"78f37355","scanlive.js":"a889519c","scanpuz.js":"71056b7f","solver.js":"f8c4eebd","solver4.js":"31e1d487","solver5.js":"e26d2814"}/*V*/;
   window.TT_FILE_V = V;
   if (window.TT_MEASURE) return;
 
@@ -62,6 +74,28 @@
     }
   }
   window.TT_LANG_CODE = lang;
+  // A first-time visitor on an English page whose browser prefers another of the site's languages: a small hint in the header
+  // ("Auf Deutsch weiter"). One tap opens the same page in that language; nothing switches by itself (Google's advice), and the
+  // hint never covers the page. × hides it for good (tt-langhint).
+  var HINT = { de: 'Auf Deutsch weiter', es: 'Continuar en español', pt: 'Continuar em português', vi: 'Xem bằng tiếng Việt', hi: 'हिन्दी में देखें', zh: '使用中文浏览', ja: '日本語で見る' };
+  var hinted = '';
+  try { hinted = localStorage.getItem('tt-langhint') || ''; } catch (e) { hinted = '1'; }
+  if (part === 'start' && !inPath && !saved && !hinted && document.documentElement.hasAttribute('data-tt-page')) {
+    var pref = '';
+    [].concat(navigator.languages || [], navigator.language || []).some(function (l) { var c = String(l).slice(0, 2).toLowerCase(); if (LANGS.indexOf(c) >= 0) { pref = c; return true; } return false; });
+    var head = document.querySelector('header'), find = document.getElementById('find');
+    if (pref && pref !== 'en' && head && find) {
+      var box = document.createElement('span'), go = document.createElement('a'), no = document.createElement('button');
+      box.id = 'langhint'; box.className = 'notr'; box.lang = pref;
+      go.href = BASE + pref + '/' + rel.replace(/^index\.html$/, '') + location.hash; go.textContent = '🌐 ' + HINT[pref];
+      go.onclick = function () { try { localStorage.setItem('tt-lang', pref); } catch (e) { /* blocked */ } };
+      no.type = 'button'; no.textContent = '×'; no.setAttribute('aria-label', 'English');
+      no.onclick = function () { try { localStorage.setItem('tt-langhint', '1'); } catch (e) { /* blocked */ } box.remove(); document.documentElement.classList.remove('tt-hint'); };
+      box.appendChild(go); box.appendChild(no);
+      head.insertBefore(box, find);
+      document.documentElement.classList.add('tt-hint');
+    }
+  }
   var fill = function (list) {
     var out = [];
     list.forEach(function (f) {

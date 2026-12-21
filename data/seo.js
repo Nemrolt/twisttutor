@@ -323,7 +323,10 @@
   };
   const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => (v[k] === undefined ? '' : v[k]));
   const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; const cut = s.slice(0, n + 1), dot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('。'), cut.lastIndexOf('। ')); return dot > n * 0.5 ? cut.slice(0, dot + 1) : cut.slice(0, cut.lastIndexOf(' ') > n * 0.6 ? cut.lastIndexOf(' ') : n).replace(/[,;:]$/, '') + '…'; };
-  const withBrand = (t) => t.indexOf(BRAND) === 0 ? t : t + ' - ' + BRAND;
+  // search results show about 60 characters of a title (about 30 in Chinese and Japanese, whose signs are twice as wide):
+  // the " - TwistMentor" ending is left off a title that would be longer than that, so the words that matter stay visible
+  const width = (t) => { let w = 0; for (const ch of t) w += /[\u2E80-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/.test(ch) ? 2 : 1; return w; };
+  const withBrand = (t) => t.indexOf(BRAND) === 0 || width(t + ' - ' + BRAND) > 65 ? t : t + ' - ' + BRAND;
   const countAlgs = (site) => site.ALGSETS.reduce((a, s) => a + s.g.reduce((b, g) => b + g.c.length, 0), 0);
   const stripParen = (s) => String(s).replace(/\s*\([^)]*\)\s*$/, '');
 
@@ -366,7 +369,7 @@
       }
       case 'set': {
         const s = r.set, N = s.g.reduce((a, g) => a + g.c.length, 0), X = setName(s, site, t), pr = site.PATH_OF[s.id];
-        title = fill(w.set, { X, N }); d = (pr ? tr(pr.line) + ' ' : '') + fill(w.setD, { N, X, P: P(r.puzzle) });
+        title = fill(w.set, { X, N }); if (lang === 'en' && title.length > 60) title = title.replace(' with Pictures', ''); d = (pr ? tr(pr.line) + ' ' : '') + fill(w.setD, { N, X, P: P(r.puzzle) });
         if (s.id === 'Patterns') { title = t(s.n) + ': ' + N + ' ' + (lang === 'en' ? 'Patterns to Make on a Rubik’s Cube' : t('Pattern gallery')); }
         break;
       }
@@ -387,7 +390,7 @@
         const g = ctx.gear;
         if (r.view === 'home' || !g) { title = w.gear; d = w.gearD; break; }
         if (r.view === 'rules') { title = w.gearRules; d = tr(((g.rules || [])[0] || {}).t ? g.rules[0].t[0] : (g.rules || [])[0]) || w.gearD; break; }
-        if (r.view === 'cat') { const c = (g.cats || []).find((x) => x.id === r.id) || {}; title = fill(w.gearCat, { X: tr(c.n) }); d = tr((c.intro || c.t || [])[0] || c.line || '') || w.gearD; break; }
+        if (r.view === 'cat') { const c = (g.cats || []).find((x) => x.id === r.id) || {}; title = fill(w.gearCat, { X: tr(c.n) }); if (lang === 'en' && title.length > 60) title = title.replace(/ for [^:]*$/, ''); d = tr((c.intro || c.t || [])[0] || c.line || '') || w.gearD; break; }
         if (r.view === 'guide') { const c = (g.guide || []).find((x) => x.id === r.id) || {}; title = fill(w.gearGuide, { X: tr(c.n) }); d = tr((c.t || c.p || [])[0] || ''); break; }
         break;
       }
