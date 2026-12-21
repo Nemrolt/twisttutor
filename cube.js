@@ -343,7 +343,8 @@
         const hd = homeDirIndex(c, d);
         if (hd < 0) continue;
         if (opts.hits && !anim) opts.hits.push({ pts: quad(0.5), pos: c.pos.slice(), d });
-        const col = opts.paint ? opts.paint(c.pos, d) || GREY : stickerShown(c, hd, mask) ? colors[FACE_OF_DIR[hd]] : GREY;
+        const dim = opts.lit && opts.lit.layers.indexOf(c.pos[opts.lit.axis]) < 0; // a turn picture: only the layer that turns keeps its colours
+        const col = opts.paint ? opts.paint(c.pos, d) || GREY : !dim && stickerShown(c, hd, mask) ? colors[FACE_OF_DIR[hd]] : GREY;
         const pts = quad(0.4);
         path(pts);
         ctx.fillStyle = col;
@@ -365,10 +366,56 @@
         }
       }
     }
+    if (opts.turn) drawTurnArrow(ctx, turnArrow(opts.turn, cubies[0].e, cam), (p) => project(view(p)), focal / dist * sc);
     if (opts.marks && opts.marks.alpha > 0.01) drawMarks(ctx, opts.marks, {
       unit: focal / dist * sc, cam, project, view, cubies,
       spin: (pos) => (anim && anim.layers.indexOf(pos[ax]) >= 0 ? spin : null),
     });
+  }
+
+  // Where the camera of draw3D sits, in the cube's own units (e = the outer layer, 1 on a 3x3).
+  function camAt(yaw, pitch, e) {
+    const sc = 3 / (2 * e + 1), dist = 11;
+    return [-dist * Math.cos(pitch) * Math.sin(yaw) / sc, dist * Math.sin(pitch) / sc, dist * Math.cos(pitch) * Math.cos(yaw) / sc];
+  }
+  // The big arrow of a turn picture: a band that runs round the turning layer, just outside the cube, over the two sides
+  // of that layer the camera sees, in the true direction of the turn. A quarter turn covers about a quarter of the way round,
+  // a half turn about half of it. Returns the points (cube units) from the tail to the tip.
+  function turnArrow(mv, e, cam) {
+    const a = mv.axis, a1 = (a + 1) % 3, a2 = (a + 2) % 3, L = mv.layers.reduce((x, y) => x + y, 0) / mv.layers.length;
+    const H = e + 0.5 + 0.2, sgn = mv.q > 0 ? 1 : -1, half = Math.abs(mv.q) % 4 === 2;
+    const seen = [cam[a1] > e + 0.5, cam[a2] > e + 0.5, cam[a1] < -(e + 0.5), cam[a2] < -(e + 0.5)]; // ring sides at 0, 90, 180, 270 degrees
+    let mid = null;
+    for (let k = 0; k < 4; k++) if (seen[k] && seen[(k + 1) % 4]) mid = (45 + 90 * k) * Math.PI / 180; // the edge between two seen sides
+    if (mid === null) { const k = Math.max(0, seen.indexOf(true)); mid = 90 * k * Math.PI / 180; }
+    const span = (half ? 84 : 50) * Math.PI / 180, pts = [];
+    for (let i = 0; i <= 40; i++) {
+      const phi = mid + sgn * span * (2 * i / 40 - 1), c = Math.cos(phi), s = Math.sin(phi);
+      const r = H / Math.pow(Math.pow(Math.abs(c), 8) + Math.pow(Math.abs(s), 8), 1 / 8); // a square with round corners
+      const p = [0, 0, 0]; p[a] = L; p[a1] = r * c; p[a2] = r * s;
+      pts.push(p);
+    }
+    pts.half = half;
+    return pts;
+  }
+  // A half turn (pts.half) gets a second arrow head half way: two quarter turns.
+  function drawTurnArrow(ctx, pts, toScreen, unit) {
+    const sp = pts.map(toScreen), n = sp.length, head = unit * 0.85, wide = unit * 0.62;
+    const dirAt = (i) => { const a = sp[i], b = sp[Math.max(0, i - 3)], dx = a[0] - b[0], dy = a[1] - b[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
+    const tips = [n - 1].concat(pts.half ? [Math.round((n - 1) / 2) + 2] : []);
+    const [ux, uy] = dirAt(n - 1), base = [sp[n - 1][0] - ux * head, sp[n - 1][1] - uy * head];
+    const line = () => { ctx.beginPath(); ctx.moveTo(sp[0][0], sp[0][1]); for (let i = 1; i < n - 3; i++) ctx.lineTo(sp[i][0], sp[i][1]); ctx.lineTo(base[0], base[1]); };
+    const tip = (i) => {
+      const [vx, vy] = dirAt(i), e = sp[i], b = [e[0] - vx * head, e[1] - vy * head];
+      ctx.beginPath(); ctx.moveTo(e[0] + vx * unit * 0.12, e[1] + vy * unit * 0.12); ctx.lineTo(b[0] - vy * wide, b[1] + vx * wide); ctx.lineTo(b[0] + vy * wide, b[1] - vx * wide); ctx.closePath();
+    };
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    line(); ctx.strokeStyle = CASING; ctx.lineWidth = Math.max(3, unit * 0.42); ctx.stroke();
+    for (const i of tips) { tip(i); ctx.fillStyle = CASING; ctx.strokeStyle = CASING; ctx.lineWidth = Math.max(2, unit * 0.26); ctx.fill(); ctx.stroke(); }
+    line(); ctx.strokeStyle = CORE; ctx.lineWidth = Math.max(1.5, unit * 0.2); ctx.stroke();
+    for (const i of tips) { tip(i); ctx.fillStyle = CORE; ctx.fill(); }
+    ctx.restore();
   }
 
   // "Show what moves": a bright outline round the pieces the case is about, a dashed outline where they go, and an arrow.
@@ -691,7 +738,14 @@
     if (fr.lit) { const keep = fr.lit.map((n) => namedPos(n, 1).join()); for (const x of c) if (!keep.includes(x.pos.join())) x.hidden = true; }
     if (fr.top === 'net') { drawNet(ctx, w, h, c, { scheme, mask, ring: fr.ring }); return c; }
     if (fr.top) { drawTop(ctx, w, h, c, { scheme, mask }); return c; }
-    const o = { yaw: fr.side === 'L' ? 0.6 : -0.6, pitch: fr.under ? -0.5 : 0.5, scheme, mask, zoom: 1.0 };
+    const o = { yaw: fr.side === 'L' ? 0.6 : fr.side === 'B' ? -2.54 : -0.6, pitch: fr.under ? -0.5 : 0.5, scheme, mask, zoom: 1.0 };
+    if (fr.turn) { // one turn: the layer lit, the rest grey (unless full), and one big arrow round that layer
+      const mv = parseAlg(fr.turn, 3)[0];
+      o.turn = mv; if (!fr.full) o.lit = mv;
+      c.turn = { mv, cam: camAt(o.yaw, o.pitch, 1), pts: turnArrow(mv, 1, camAt(o.yaw, o.pitch, 1)) };
+      draw3D(ctx, w, h, c, o);
+      return c;
+    }
     let pieces = [];
     if (fr.arrow) pieces = movingPieces(c, parseAlg(fr.arrow, 3), mask).filter((p) => { const x = c.find((y) => eq(y.home, p.home)); return x && !x.hidden; });
     if (pieces.length > 3) { // a whole layer turns: outline it, but draw one arrow only, on a piece whose move is easy to see
@@ -707,7 +761,7 @@
   }
 
   const api = {
-    picState, drawPic,
+    picState, drawPic, turnArrow, camAt,
     crossPickState, crossPlacements, solveCross,
     parseAlg, invertMove, invertMoves, solved, clone, applyMove, applyMoves, facelet,
     isSolvedOriented, looksSolved, normalize, startState, draw3D, drawTop, SCHEMES, movingPieces,

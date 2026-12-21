@@ -637,6 +637,14 @@
   .lpics figcaption { font-size: 12px; line-height: 1.25; color: var(--dim); text-align: center; overflow-wrap: break-word; max-width: 84px; }
   .lpics.seq figure + figure { position: relative; }
   .lpics.seq figure + figure::before { content: '→'; position: absolute; left: -9px; top: 30px; color: var(--dim); font-size: 13px; }
+  .lpics.big figure { width: 106px; }
+  .lpics.big figcaption { max-width: 106px; }
+  .lanim { margin: 4px 0 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .lanim canvas { display: block; border-radius: 12px; background: var(--panel2); }
+  .lanimmoves { display: flex; gap: 6px; font: 600 16px/1 ui-monospace, Menlo, Consolas, monospace; }
+  .lanimmoves span { padding: 5px 8px; border-radius: 6px; color: var(--dim); }
+  .lanimmoves span.on { background: var(--fill); color: #fff; }
+  .lanimbtn { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--edge); background: var(--panel); color: var(--text); cursor: pointer; }
   .backbar.coursebar { width: 100%; margin: 0 0 10px; }
   #coursefloat { position: fixed; z-index: 40; left: 16px; top: 120px; width: auto; max-width: min(420px, calc(100vw - 32px)); margin: 0; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
   @media (max-width: 800px) { #coursefloat { top: auto; bottom: calc(68px + env(safe-area-inset-bottom)); left: 10px; } }
@@ -932,6 +940,10 @@
   .tile svg { width: 22px; height: 22px; fill: none; stroke: var(--dim); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .tile b { font-size: 26px; line-height: 1; font-weight: 600; letter-spacing: -.02em; color: var(--text); margin-top: auto; }
   .tile small { color: var(--text); font-size: 15px; font-weight: 600; line-height: 1.25; }
+  .tile.off { cursor: default; background: var(--panel2); border-color: transparent; }
+  .tile.off small { color: var(--dim); }
+  .tile.off svg { opacity: .7; }
+  .tile.off:hover { background: var(--panel2); border-color: transparent; }
   .tile.val small { color: var(--dim); font-weight: 400; font-size: 13.5px; }
   .home .foot { text-align: center; }
   .home .goal { display: block; color: var(--dim); font-size: 13px; margin-top: 4px; }

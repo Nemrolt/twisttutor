@@ -93,7 +93,9 @@
   // videos for single steps: each step gets the part of a video that teaches it; a course without its own videos gets the whole video on top
   for (const c of COURSES) { const sv = (window.STEP_VIDEOS || {})[c.id || 'Beginner']; if (!sv) continue;
     if (sv.v && !c.v) { c.v = [sv.v]; c.vnote = 'The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.'; }
-    for (const g of c.g) { const m = /Step (\d+)/.exec(g.n), e = sv.steps[m ? m[1] : 0]; if (e) g.v = [Object.assign({}, e[0], { s: e[1] })]; } } // 0: a first step without a number
+    for (const g of c.g) { const m = /Step (\d+)/.exec(g.n), e = sv.steps[m ? m[1] : 0], t = (sv.tops || {})[m ? m[1] : 0];
+      if (e) g.v = [Object.assign({}, e[0], { s: e[1], label: e[2] })];
+      if (t) g.vtop = [Object.assign({}, t[0], { s: t[1], label: t[2] })]; } } // 0: a first step without a number; tops: a video part shown above the text
   for (const m of MORE) if (!m.nocases) SETS.push({ id: m.id + '-algs', n: 'Course cases', size: m.size, puzzle: m.puzzle, model: m.model, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
   { const first = SETS[0], rest = SETS.slice(1), isCourse = (x) => /-algs$/.test(x.id);
     SETS.splice(0, SETS.length, first, ...rest.filter((x) => !x.size && !x.puzzle), ...rest.filter((x) => (x.size || x.puzzle) && isCourse(x)), ...rest.filter((x) => (x.size || x.puzzle) && !isCourse(x))); }
@@ -2046,28 +2048,47 @@
 
   // ---------- move practice ----------
   const FACE_NAME = { R: 'right', L: 'left', U: 'top', D: 'bottom', F: 'front', B: 'back' };
-  const DRILL_GROUPS = [
-    ['basic', 'Face turns  R L U D F B', 'RLUDFB'],
-    ['wide', 'Wide turns  r l u d f b', 'rludfb'],
-    ['slice', 'Middle slices  M E S', 'MES'],
-    ['rot', 'Whole-cube turns  x y z', 'xyz'],
-  ];
-  const NOTATION = [
-    ['R L U D F B', 'Turn that face a quarter turn clockwise, as if you were looking straight at it (Right, Left, Up, Down, Front, Back).'],
-    ["'", 'Same turn the other way (counter-clockwise).'],
-    ['2', 'Half turn (twice).'],
-    ['r l u d f b', 'Small letter = wide turn: the face plus the middle layer next to it, together.'],
-    ['M', 'Middle layer between left and right, turning like L.'],
-    ['E', 'Middle layer between top and bottom, turning like D.'],
-    ['S', 'Middle layer between front and back, turning like F.'],
-    ['x y z', 'Turn the whole cube: x like R, y like U, z like F.'],
-  ];
-  const DRILL_POOL = {
-    '2x2': ['R', 'L', 'U', 'D', 'F', 'B'], '4x4': ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw', '2R', '2L', '2U', '2D', '2F', '2B'],
-    '5x5': ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw', '2R', '2L', '2U', '2D', '2F', '2B', '3Rw', '3Uw', '3Fw'],
-    '6x6': ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw', '2R', '2L', '2U', '2D', '2F', '2B', '3R', '3U', '3F', '3Rw', '3Lw', '3Uw', '3Dw', '3Fw', '3Bw'],
-    Pyraminx: ['R', 'L', 'U', 'B', 'r', 'l', 'u', 'b'], Skewb: ['R', 'U', 'L', 'B'], Megaminx: ['R', 'U', 'F', 'L', 'D'],
-    'Square-1': ['(1,0)', '(-1,0)', '(0,1)', '(0,-1)', '(3,0)', '(-3,0)', '(0,3)', '(0,-3)', '(6,0)', '(0,6)', '/'], // whole moves: no ' for the other way
+  // The kinds of moves in each puzzle's standard notation: one tick box each in Move practice (a puzzle with one kind gets no boxes).
+  // [key, label of the box, the moves]
+  const FACES6 = ['R', 'L', 'U', 'D', 'F', 'B'], ROT = ['rot', 'Whole-cube turns  x y z', ['x', 'y', 'z']];
+  const DRILL_KINDS = {
+    '3x3': [['basic', 'Face turns  R L U D F B', FACES6], ['wide', 'Wide turns  r l u d f b', ['r', 'l', 'u', 'd', 'f', 'b']], ['slice', 'Middle slices  M E S', ['M', 'E', 'S']], ROT],
+    '2x2': [['basic', 'Face turns  R L U D F B', FACES6], ROT],
+    '4x4': [['basic', 'Face turns  R L U D F B', FACES6], ['wide', 'Wide turns  Rw Lw Uw Dw Fw Bw', FACES6.map((f) => f + 'w')], ['inner', 'Inner layers  2R 2L 2U 2D 2F 2B', FACES6.map((f) => '2' + f)], ROT],
+    '5x5': [['basic', 'Face turns  R L U D F B', FACES6], ['wide', 'Wide turns  Rw … 3Rw …', [...FACES6.map((f) => f + 'w'), '3Rw', '3Uw', '3Fw']], ['inner', 'Inner layers  2R … M E S', [...FACES6.map((f) => '2' + f), 'M', 'E', 'S']], ROT],
+    '6x6': [['basic', 'Face turns  R L U D F B', FACES6], ['wide', 'Wide turns  Rw … 3Rw …', [...FACES6.map((f) => f + 'w'), ...FACES6.map((f) => '3' + f + 'w')]], ['inner', 'Inner layers  2R … 3R …', [...FACES6.map((f) => '2' + f), '3R', '3U', '3F']], ROT],
+    Pyraminx: [['basic', 'Big turns  U L R B', ['U', 'L', 'R', 'B']], ['tips', 'Tips  u l r b', ['u', 'l', 'r', 'b']]],
+    Megaminx: [['basic', 'Face turns  U F R L D', ['U', 'F', 'R', 'L', 'D']], ['scr', 'Scramble moves  R++ R-- D++ D--', ['R++', 'R--', 'D++', 'D--']]],
+    Skewb: [['basic', '', ['R', 'U', 'L', 'B']]],
+    'Square-1': [['basic', '', ['(1,0)', '(-1,0)', '(0,1)', '(0,-1)', '(3,0)', '(-3,0)', '(0,3)', '(0,-3)', '(6,0)', '(0,6)', '/']]], // whole moves: no ' for the other way
+  };
+  const kindOn = (puz, key) => (puz === '3x3' ? D.groups[key] : (D.kinds || {})[puz + '|' + key] !== false);
+  // The cheat sheet of each puzzle: its letters and what they do. [letters, meaning]
+  const SAME_BACK = ["'", 'Same turn the other way (counter-clockwise).'], HALF = ['2', 'Half turn (twice).'];
+  const FACE_ROW = ['R L U D F B', 'Turn that face a quarter turn clockwise, as if you were looking straight at it (Right, Left, Up, Down, Front, Back).'];
+  const ROT_ROW = ['x y z', 'Turn the whole cube: x like R, y like U, z like F.'];
+  const WIDE2 = ['Rw Lw Uw Dw Fw Bw', 'Wide turn: the two layers on that side together.'], INNER2 = ['2R 2L 2U 2D 2F 2B', 'Only the second layer from that side, without the outer one.'];
+  const PYRA = { U: 'The top corner with the layer under it.', L: 'The left corner with the layer behind it.', R: 'The right corner with the layer behind it.', B: 'The back corner with the layer behind it.',
+    u: 'Only the tip of the top corner.', l: 'Only the tip of the left corner.', r: 'Only the tip of the right corner.', b: 'Only the tip of the back corner.' };
+  const SKEWB = { R: 'The corner at the bottom right back, with half of the Skewb.', U: 'The corner at the top left back, with half of the Skewb.', L: 'The corner at the bottom left front, with half of the Skewb.', B: 'The corner at the bottom left back, with half of the Skewb.' };
+  const MEGA = { U: 'The top face.', F: 'The face towards you.', R: 'The face at the upper right.', L: 'The face at the upper left.', D: 'The face at the lower right, below R.',
+    'R++': 'Everything except the left face, two fifths of a turn, clockwise as seen from the right.', 'R--': 'Everything except the left face, two fifths of a turn, counter-clockwise as seen from the right.',
+    'D++': 'Everything except the top face, two fifths of a turn, clockwise as seen from below.', 'D--': 'Everything except the top face, two fifths of a turn, counter-clockwise as seen from below.' };
+  const NOTATION = {
+    '3x3': [FACE_ROW, SAME_BACK, HALF, ['r l u d f b', 'Small letter = wide turn: the face plus the middle layer next to it, together.'],
+      ['M', 'Middle layer between left and right, turning like L.'], ['E', 'Middle layer between top and bottom, turning like D.'], ['S', 'Middle layer between front and back, turning like F.'], ROT_ROW],
+    '2x2': [FACE_ROW, SAME_BACK, HALF, ROT_ROW],
+    '4x4': [FACE_ROW, SAME_BACK, HALF, WIDE2, INNER2, ROT_ROW],
+    '5x5': [FACE_ROW, SAME_BACK, HALF, WIDE2, ['3Rw 3Uw 3Fw', 'The three layers on that side together, up to and including the middle one.'], INNER2,
+      ['M', 'Middle layer between left and right, turning like L.'], ['E', 'Middle layer between top and bottom, turning like D.'], ['S', 'Middle layer between front and back, turning like F.'], ROT_ROW],
+    '6x6': [FACE_ROW, SAME_BACK, HALF, WIDE2, ['3Rw 3Lw 3Uw 3Dw 3Fw 3Bw', 'The three layers on that side together: half the cube.'], INNER2, ['3R 3U 3F', 'Only the third layer from that side, just next to the middle.'], ROT_ROW],
+    Pyraminx: [['U L R B', 'A corner with the layer behind it (U top, L left, R right, B back). A third of a turn, clockwise as seen from that corner.'], SAME_BACK, ['u l r b', 'Only the little tip of that corner.']],
+    Skewb: [['R U L B', 'A corner with half of the Skewb. A third of a turn, clockwise as seen from that corner.'], ['R', SKEWB.R], ['U', SKEWB.U], ['L', SKEWB.L], ['B', SKEWB.B], SAME_BACK],
+    Megaminx: [['U F R L D', 'U the top face, F the face towards you, R upper right, L upper left, D lower right (below R). A fifth of a turn, clockwise as seen from that face.'], SAME_BACK,
+      ['R++ R--', 'Scramble moves: everything except the left face, two fifths of a turn. ++ clockwise, -- the other way, as seen from the right.'],
+      ['D++ D--', 'Scramble moves: everything except the top face, two fifths of a turn. ++ clockwise, -- the other way, as seen from below.']],
+    'Square-1': [['(1,0)', 'The top, one step clockwise, as seen from above. One step is one small piece wide.'], ['(0,1)', 'The bottom, one step clockwise, as seen from below.'],
+      ['(3,0) (6,0)', '3 steps are a quarter turn, 6 steps a half turn.'], ['(-1,0)', 'A minus turns the other way.'], ['/', 'The slash: the right half turns half a turn.']],
   };
   const drillSize = () => parseInt(D.puz, 10) || 0; // 0 for the puzzles that are not cubes
   function describeMove(text) {
@@ -2078,7 +2099,20 @@
       const size = n === 1 ? 'one step (one edge wide)' : n === 3 ? 'a quarter turn' : 'a half turn';
       return x ? 'The top layer, ' + size + ', ' + way + ' as seen from above.' : 'The bottom layer, ' + size + ', ' + way + ' as seen from below.';
     }
+    if (D.puz === 'Megaminx' && MEGA[text]) return MEGA[text];
+    if (D.puz === 'Pyraminx' || D.puz === 'Skewb' || D.puz === 'Megaminx') { // a sentence for the part that turns, then one for the way
+      const base = text.replace("'", ''), part = (D.puz === 'Pyraminx' ? PYRA : D.puz === 'Skewb' ? SKEWB : MEGA)[base];
+      if (!part) return 'Watch which part turns, and which way.';
+      const back = text.endsWith("'"), fifth = D.puz === 'Megaminx';
+      return [part, (fifth ? (back ? 'A fifth of a turn, counter-clockwise as seen from that face.' : 'A fifth of a turn, clockwise as seen from that face.')
+        : (back ? 'A third of a turn, counter-clockwise as seen from that corner.' : 'A third of a turn, clockwise as seen from that corner.'))]; // two sentences, each translated by itself
+    }
     if (D.puz !== '3x3') {
+      const rot = /^([xyz])(['2]?)$/.exec(text);
+      if (rot) return 'The whole cube, ' + (rot[2] === "'" ? 'a quarter turn counter-clockwise' : rot[2] === '2' ? 'a half turn' : 'a quarter turn clockwise') + ' in the direction of ' + { x: 'R', y: 'U', z: 'F' }[rot[1]] + '.';
+      const mid = /^([MES])(['2]?)$/.exec(text);
+      if (mid) { const how = mid[2] === "'" ? 'a quarter turn counter-clockwise' : mid[2] === '2' ? 'a half turn' : 'a quarter turn clockwise';
+        return mid[1] === 'M' ? 'The middle layer between left and right, ' + how + ' as seen from the left (like L).' : mid[1] === 'E' ? 'The middle layer between top and bottom, ' + how + ' as seen from below (like D).' : 'The middle layer between front and back, ' + how + ' as seen from the front (like F).'; }
       const m = /^([23]?)([RLUDFB])(w?)(['2]?)$/.exec(text);
       if (!drillSize() || !m) return 'Watch which part turns, and which way.';
       const how4 = m[4] === "'" ? 'a quarter turn counter-clockwise' : m[4] === '2' ? 'a half turn' : 'a quarter turn clockwise';
@@ -2102,7 +2136,7 @@
     const row = document.createElement('div');
     row.className = 'alg on';
     const small = document.createElement('small');
-    small.textContent = note;
+    [].concat(note).forEach((x, i) => { const t = document.createElement('span'); t.textContent = x; if (i) small.append(' '); small.appendChild(t); });
     row.append(text, small);
     box.appendChild(row);
   }
@@ -2113,11 +2147,14 @@
     S.cubies = C.solved(n || 3); S.model = other && !n ? Z.start(D.puz, [], '', D.puz === 'Megaminx') : null;
     document.body.classList.toggle('puz', !!S.model);
     dirty = true;
-    let pool = other ? DRILL_POOL[D.puz] : DRILL_GROUPS.filter((g) => D.groups[g[0]]).map((g) => g[2]).join('').split('');
-    if (!pool.length) pool = 'RLUDFB'.split('');
+    const kinds = DRILL_KINDS[D.puz] || DRILL_KINDS['3x3'];
+    let pool = [].concat(...kinds.filter((g) => kindOn(D.puz, g[0])).map((g) => g[2]));
+    if (!pool.length) pool = kinds[0][2]; // every box off: the plain turns
+    const whole = (t) => /[(/+-]/.test(t); // Square-1 moves and the Megaminx scramble moves already say their way
     let text;
     do {
-      text = pool[Math.floor(Math.random() * pool.length)] + (D.puz === 'Square-1' ? '' : (other && !n ? ['', "'"] : ['', "'", '2'])[Math.floor(Math.random() * (other && !n ? 2 : 3))]);
+      const t = pool[Math.floor(Math.random() * pool.length)];
+      text = t + (whole(t) ? '' : (other && !n ? ['', "'"] : ['', "'", '2'])[Math.floor(Math.random() * (other && !n ? 2 : 3))]);
     } while (text === D.text);
     D.text = text;
     D.count++;
@@ -2165,11 +2202,12 @@
       pick.appendChild(b);
     }
     wrap.appendChild(pick);
-    if (D.puz === '3x3') for (const [key, label] of DRILL_GROUPS) {
+    const kinds = DRILL_KINDS[D.puz] || [];
+    if (kinds.length > 1) for (const [key, label] of kinds) {
       const l = document.createElement('label'), c = document.createElement('input');
       c.type = 'checkbox';
-      c.checked = D.groups[key];
-      c.onchange = () => { D.groups[key] = c.checked; };
+      c.checked = kindOn(D.puz, key);
+      c.onchange = () => { if (D.puz === '3x3') D.groups[key] = c.checked; else (D.kinds = D.kinds || {})[D.puz + '|' + key] = c.checked; };
       l.append(c, label);
       wrap.appendChild(l);
     }
@@ -2179,11 +2217,10 @@
     r.oninput = () => { D.wait = parseFloat(r.value); out.textContent = D.wait + ' s'; };
     l.append('Thinking time', r, out);
     wrap.appendChild(l);
-    if (D.puz !== '3x3') { box.appendChild(wrap); return; } // the other puzzles explain their letters in step 1 of their course
     const h = document.createElement('h2');
     h.textContent = 'Cheat sheet';
     const table = document.createElement('table');
-    for (const [a, b] of NOTATION) {
+    for (const [a, b] of NOTATION[D.puz] || []) {
       const tr = table.insertRow();
       tr.insertCell().textContent = a;
       tr.insertCell().textContent = b;
@@ -3843,15 +3880,15 @@
       } else if (lastSet) main(lastSet.n + ' · ' + last[1], 'Continue where you left off', () => { selectSet(lastSet, last[1]); showDetail(); }, 'Continue');
       else main('Browse algorithms', 'F2L, OLL, PLL', () => { askNext = true; selectSet(algSet); }, 'Open');
       const grid = add('div', 'tilegrid');
-      const tile = (icon, big, label, go) => { // a drawn icon, a label, and a number when there is one
-        const b = add('button', 'tile' + (big ? ' val' : ''), '', grid);
+      const tile = (icon, big, label, go) => { // a drawn icon, a label, and a number when there is one; no go: shown, but greyed out and not clickable
+        const b = add('button', 'tile' + (big ? ' val' : '') + (go ? '' : ' off'), '', grid);
         b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true">' + TILE_ICONS[icon] + '</svg>');
         add('small', '', label, b);
         if (big) add('b', 'notr', big, b);
-        b.onclick = go;
+        if (go) b.onclick = go; else b.setAttribute('aria-disabled', 'true'); // stays in the tab order, so a screen reader still finds it and says it is unavailable
       };
       const due = dueCount(), mine = daily[dayKey()];
-      tile(due ? 'review' : 'check', due ? String(due) : '', due ? 'Reviews due' : 'Nothing to review', () => selectSet(TRAIN));
+      tile(due ? 'review' : 'check', due ? String(due) : '', due ? 'Reviews due' : 'Nothing to review', due ? () => selectSet(TRAIN) : null);
       tile('day', mine ? fmtTime(mine) : '', "Today's scramble", startDaily);
       tile('cube', '', 'Solve my cube', () => selectSet(FULL));
       if (level === 'new') tile('turn', '', 'Move practice', () => selectSet(DRILL)); else tile('timer', '', 'Timer', () => selectSet(TIMER));
@@ -4440,7 +4477,7 @@
 
   // One short hint the first time a tool is opened. It never comes back once closed.
   const HINT = {
-    Beginner: 'Read a step, watch it on the cube, then try it on your own cube. Tick the step when it works.',
+    Beginner: 'Read a step, watch it on the 3D cube, then try it on your own cube. Tick the step when it works.',
     ALGS: tapWord('Tap a case to watch it. Press ＋ Add to learning on the ones you want to remember. The Trainer will then quiz you on them.'),
     TRAIN: 'The Trainer shows a case. Solve it from memory, then rate yourself. Hard cases come back sooner.',
     TIMER: tapWord('Scramble your cube. Hold the big time (or the space bar), let go and solve. Tap anywhere to stop.'),
@@ -5567,22 +5604,75 @@
   }
   // Small pictures inside the text of a course step: g.pics = [{ at: <sentence index>, seq: true (a row read left to right), f: [frames] }].
   // Each frame is a real cube position (see cube.js drawPic); the caption says what to look at.
-  const PIC = 76;
+  const PIC = 76, PIC_BIG = 100;
   function drawLessonPic(cv) {
-    const dpr = window.devicePixelRatio || 1;
-    cv.width = cv.height = Math.round(PIC * dpr);
+    const dpr = window.devicePixelRatio || 1, px = cv._px || PIC;
+    cv.width = cv.height = Math.round(px * dpr);
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    try { C.drawPic(c, PIC, PIC, cv._fr, S.scheme); } catch (e) { /* a picture that cannot be drawn stays empty */ }
+    try { C.drawPic(c, px, px, cv._fr, S.scheme); } catch (e) { /* a picture that cannot be drawn stays empty */ }
+  }
+  // A looping 3D animation inside a step's text (a g.pics entry with play: the moves). Each move first shows its arrow, then turns
+  // slowly; at the end it waits and starts again. It runs only while it is on screen, and not with the "reduce motion" setting
+  // (then it shows a still with a play button). The print sheet uses the still pictures of the same entry (f).
+  const ANIM = 210;
+  const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function lessonAnim(pic, to) {
+    const fig = document.createElement('figure'), cv = document.createElement('canvas'), line = document.createElement('div'), btn = document.createElement('button');
+    fig.className = 'lanim';
+    cv.style.width = cv.style.height = ANIM + 'px';
+    cv.setAttribute('role', 'img');
+    cv.setAttribute('aria-label', pic.play);
+    line.className = 'lanimmoves notr';
+    const moves = C.parseAlg(pic.play, 3), spans = pic.play.split(' ').map((w) => { const x = document.createElement('span'); x.textContent = w; line.appendChild(x); return x; });
+    btn.type = 'button';
+    btn.className = 'lanimbtn';
+    const LOOK = 450, TURN = 1000, STEP = LOOK + TURN, END = 1700, TOTAL = moves.length * STEP + END;
+    const st = { playing: !reduceMotion(), seen: false, at: 0, t0: 0, raf: 0 };
+    const ease = (f) => (f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2);
+    function paint(t) {
+      const dpr = window.devicePixelRatio || 1, px = Math.round(ANIM * dpr);
+      if (cv.width !== px) cv.width = cv.height = px;
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, ANIM, ANIM);
+      const cubies = C.solved(3), i = Math.min(moves.length, Math.floor(t / STEP)), k = t - i * STEP;
+      C.applyMoves(cubies, moves.slice(0, i));
+      let anim = null, turn = null;
+      if (i < moves.length) {
+        turn = moves[i];
+        if (k > LOOK) { const mv = moves[i]; anim = { axis: mv.axis, layers: mv.layers, angle: mv.q * Math.PI / 2 * ease(Math.min(1, (k - LOOK) / TURN)) }; }
+      }
+      spans.forEach((x, j) => x.classList.toggle('on', j === i));
+      try { C.draw3D(ctx, ANIM, ANIM, cubies, { yaw: pic.side === 'L' ? 0.6 : -0.6, pitch: 0.5, scheme: S.scheme, mask: 'full', zoom: 0.92, anim, turn: anim && Math.abs(anim.angle) > 0.9 * Math.PI / 2 * Math.abs(turn.q) ? null : turn }); } catch (e) { /* nothing to draw */ }
+    }
+    function tick(now) {
+      st.raf = 0;
+      if (!cv.isConnected || !st.playing || !st.seen) return;
+      st.at = (now - st.t0) % TOTAL;
+      paint(st.at);
+      st.raf = requestAnimationFrame(tick);
+    }
+    function run() { if (st.raf || !st.playing || !st.seen) return; st.t0 = performance.now() - st.at; st.raf = requestAnimationFrame(tick); }
+    function label() { btn.textContent = st.playing ? '⏸ Pause' : '▶ Play'; btn.setAttribute('aria-pressed', st.playing ? 'true' : 'false'); }
+    btn.onclick = () => { st.playing = !st.playing; label(); if (st.playing) run(); else { cancelAnimationFrame(st.raf); st.raf = 0; } };
+    label();
+    fig.append(cv, line, btn);
+    to.appendChild(fig);
+    paint(0);
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { for (const e of es) { st.seen = e.isIntersecting; if (st.seen) run(); } }).observe(cv);
+    else { st.seen = true; run(); }
   }
   function lessonPics(g, i, to) {
     for (const pic of (g.pics || []).filter((x) => x.at === i)) {
+      if (pic.play) { lessonAnim(pic, to); continue; }
       const row = document.createElement('div');
-      row.className = 'lpics' + (pic.seq ? ' seq' : '');
+      const big = !pic.seq && pic.f.every((fr) => fr.turn); // pictures of single turns are drawn bigger, so the arrow is easy to follow
+      row.className = 'lpics' + (pic.seq ? ' seq' : '') + (big ? ' big' : '');
       for (const fr of pic.f) {
         const fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption');
-        cv._fr = fr;
-        cv.style.width = cv.style.height = PIC + 'px';
+        cv._fr = fr; cv._px = big ? PIC_BIG : PIC;
+        cv.style.width = cv.style.height = cv._px + 'px';
         cap.textContent = fr.cap;
         fig.append(cv, cap);
         row.appendChild(fig);
@@ -5703,8 +5793,9 @@
       grid.className = 'grid';
       const text = document.createElement('div');
       text.className = 'lesson';
+      if (course && g.vtop) videoButtons(text, g.vtop, null, g.vtop[0].label || 'Watch this step'); // a second video part, before the first sentence
       (g.t || []).forEach((t, i) => { const p = document.createElement('p'); p.textContent = t; text.appendChild(p); lessonPics(g, i, text); });
-      if (course && g.v) videoButtons(text, g.v, null, 'Watch this step');
+      if (course && g.v) videoButtons(text, g.v, null, g.v[0].label || 'Watch this step');
       for (const k of cases) {
         const card = document.createElement('div');
         card.className = 'card' + (k === S.kase ? ' on' : '');

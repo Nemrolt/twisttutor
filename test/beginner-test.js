@@ -264,6 +264,15 @@ for (const [n, at, face, end] of [['White faces right', 'UFR', 'R', 'done'], ['W
     check(layer1(a) && col(a, 'UF', 'F') === ctr(a, 'F') && col(a, 'UF', 'U') === ctr(a, side), n + ': the upside-down T at the front, top colour = ' + side + ' centre');
     check(mixed(a, C4('U')) >= 2, n + ': top mixed');
     const t = clone(b); C.normalize(t); check(twoLayers(t) && !C.looksSolved(t), n + ': ends with two layers done, top still mixed');
+    // what the text says the learner sees after each part
+    const R = side === 'R', pair = [ctr(a, 'F'), ctr(a, side)].sort().join(), away = R ? 'UL' : 'UR', corner = R ? 'UFR' : 'UFL';
+    const s1 = apply(clone(a), R ? 'U' : "U'");
+    check(colours(s1, away).sort().join() === pair, n + ': after the quarter turn of the top the edge is at the other side, away from its place');
+    const s2 = apply(clone(s1), R ? R4 : "L' U' L U");
+    check(colours(s2, corner).includes(W) && colours(s2, away).sort().join() === pair, n + ': after the 4 moves the white corner is on top at the front ' + (R ? 'right' : 'left') + ', the edge still on top');
+    const s3 = apply(clone(s2), R ? "y L' U' L U" : "y' R U R' U'"); C.normalize(s3);
+    const slot = R ? 'FR' : 'FL';
+    check(ok(s3, slot) && layer1(s3), n + ': at the end the edge sits in its place and the white corner is back');
   }
   const k = K(3, 'Edge stuck in the middle'); if (k) { const a = cardStart(k), b = cardEnd(k); const t = clone(b); C.normalize(t);
     const stuckCols = colours(a, 'FR').sort().join();
@@ -337,6 +346,8 @@ for (const g of COURSE.g) for (const p of g.pics || []) {
     if (cap === 'upside-down T') check(col(c, 'UF', 'F') === ctr(c, 'F') && !has(c, 'UF', Yc), 'picture "upside-down T"');
     if (cap === 'goes right') check(col(c, 'UF', 'U') === ctr(c, 'R') && col(c, 'UF', 'F') === ctr(c, 'F'), 'picture "goes right"');
     if (cap === 'goes left') check(col(c, 'UF', 'U') === ctr(c, 'L') && col(c, 'UF', 'F') === ctr(c, 'F'), 'picture "goes left"');
+    if (cap === 'away: to the left') check(colours(c, 'UL').sort().join() === [ctr(c, 'F'), ctr(c, 'R')].sort().join() && !has(c, 'UL', Yc), 'picture "away: to the left"');
+    if (cap === 'away: to the right') check(colours(c, 'UR').sort().join() === [ctr(c, 'F'), ctr(c, 'L')].sort().join() && !has(c, 'UR', Yc), 'picture "away: to the right"');
     if (cap === 'stuck' && g === step(3)) check(!ok(c, 'FR') && !has(c, 'FR', Yc), 'picture "stuck" (step 3)');
     if (cap === 'matching: back and right') { const m = match(c); check(!m[0] && m[1] && m[2] && !m[3], 'picture "matching: back and right"'); }
     if (cap === 'matching: across') { const m = match(c); check(m[0] && m[2] && !m[1] && !m[3], 'picture "matching: across"'); }
@@ -350,5 +361,43 @@ for (const g of COURSE.g) for (const p of g.pics || []) {
     if (cap === '1 corner turned: impossible') check(!ok(c, 'DFR') && inPlace(c, 'DFR') && CORNERS.filter((x) => !ok(c, x)).length === 1, 'picture "1 corner turned"');
   }
 }
-console.log(`${checks} checks, ${pics} pictures: ${bad} problems`);
+// pictures of one turn (turn: 'R'): the turning layer is the letter's layer, the big arrow lies on sides the camera sees,
+// runs the true way of the turn (checked by turning its tail with the engine's own move) and matches the words of the step
+const fakeCtx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
+const WORDS = { // what the text says: on which side the arrow is seen, and which way it goes there
+  R: ['F', [0, 1, 0]], "R'": ['F', [0, -1, 0]], L: ['F', [0, -1, 0]], U: ['F', [-1, 0, 0]], D: ['F', [1, 0, 0]], F: ['U', [1, 0, 0]], B: ['U', [-1, 0, 0]],
+  "L'": ['F', [0, 1, 0]], "U'": ['F', [1, 0, 0]],
+};
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const sideOf = (p, axis) => { let k = -1; for (let i = 0; i < 3; i++) if (i !== axis && (k < 0 || Math.abs(p[i]) > Math.abs(p[k]))) k = i; const n = [0, 0, 0]; n[k] = Math.sign(p[k]); return n; };
+let turns = 0;
+for (const g of COURSE.g) for (const p of g.pics || []) for (const fr of p.f) {
+  if (!fr.turn) continue;
+  turns++;
+  const name = g.n + ' · ' + fr.cap, c = C.drawPic(fakeCtx, 100, 100, fr, 'yellow'), t = c.turn, mv = P(fr.turn)[0];
+  check(t && t.mv.axis === mv.axis && t.mv.layers.join() === mv.layers.join() && t.mv.q === mv.q, name + ': the lit layer is not the layer of ' + fr.turn);
+  check(fr.cap.split(' ')[0] === fr.turn, name + ': the caption does not name the turn ' + fr.turn);
+  if (!t) continue;
+  const pts = t.pts, a = pts[0], z = pts[pts.length - 1];
+  check(pts.every((q) => { const n = sideOf(q, mv.axis); return dot(n, [t.cam[0] - q[0], t.cam[1] - q[1], t.cam[2] - q[2]]) > 0 && dot(n, t.cam) > 1.5; }), name + ': the arrow runs over a side the picture does not show');
+  const turned = (q, sign) => { const x = [{ home: [0, 0, 0], pos: q.slice(), rot: [1, 0, 0, 0, 1, 0, 0, 0, 1], e: 1 }]; C.applyMove(x, { axis: mv.axis, layers: [q[mv.axis]], q: sign }); return x[0].pos; };
+  const ang = (u, v) => { const i = (mv.axis + 1) % 3, j = (mv.axis + 2) % 3; return Math.acos(Math.max(-1, Math.min(1, (u[i] * v[i] + u[j] * v[j]) / Math.hypot(u[i], u[j]) / Math.hypot(v[i], v[j])))) * 180 / Math.PI; };
+  const half = Math.abs(mv.q) === 2, sign = mv.q > 0 ? 1 : -1;
+  if (!half) check(ang(turned(a, sign), z) < 20 && ang(turned(a, -sign), z) > 150, name + ': the arrow does not run the way the engine turns ' + fr.turn);
+  check(half ? ang(a, z) > 150 : ang(a, z) > 80 && ang(a, z) < 120, name + ': the arrow is not ' + (half ? 'a half' : 'a quarter') + ' of the way round');
+  const w = WORDS[fr.turn];
+  if (w) { const n = DV[w[0]]; let seen = 0, right = 0;
+    for (let i = 1; i < pts.length; i++) { const q = pts[i]; if (sideOf(q, mv.axis).join() !== n.join()) continue; seen++; const d = [q[0] - pts[i - 1][0], q[1] - pts[i - 1][1], q[2] - pts[i - 1][2]]; if (dot(d, w[1]) > 0) right++; }
+    check(seen >= 5 && right === seen, name + ': the arrow does not go the way the text says (' + w[0] + ')'); }
+}
+// the looping animations play the moves the sentence names, and their still pictures (for the print sheet) are the same moves one by one
+for (const g of COURSE.g) for (const p of g.pics || []) {
+  if (!p.play) continue;
+  check(g.t[p.at].includes(p.play), g.n + ': the animation ' + p.play + ' is not the moves of its sentence');
+  const seq = p.f.filter((fr) => fr.turn).map((fr) => fr.turn).join(' ');
+  check(seq === p.play && p.f.every((fr, i) => (fr.s || '') === p.play.split(' ').slice(0, i).join(' ')), g.n + ': the still pictures of ' + p.play + ' are not its moves one by one');
+  const c = st(''); for (let i = 0; i < 6; i++) apply(c, p.play); check(C.looksSolved(c), g.n + ': ' + p.play + ' 6 times is not back to the start');
+}
+check(turns >= 19, 'the turn pictures are missing (' + turns + ')');
+console.log(`${checks} checks, ${pics} pictures (${turns} of one turn): ${bad} problems`);
 process.exitCode = bad ? 1 : 0;
