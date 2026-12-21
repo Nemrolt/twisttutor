@@ -89,10 +89,11 @@ function measure() {
     const docWriteLang = /document\.write\([^)]*lang\//.test(fs.readFileSync(path.join(ROOT, 'i18n.js'), 'utf8'));
     for (const lang of LANGS) {
       const langFile = lang === 'en' ? [] : ['lang/' + lang + '.js'];
-      const startList = parts ? parts.start.slice() : [];
+      const startList = parts ? ['tt-load.js'].concat(parts.start) : [];
       const first = [...new Set(blocking.concat(deferred, startList, langFile))];
       const block = docWriteLang ? blocking.concat(langFile) : blocking.slice();
-      const open = parts && parts.views && parts.views[pt.view] ? parts.views[pt.view].filter((f) => !first.includes(f)) : [];
+      let open = parts && parts.views && parts.views[pt.view] ? parts.views[pt.view].filter((f) => !first.includes(f)) : [];
+      if (pt.view === 'gear' && parts && lang !== 'en') open = open.concat('lang/' + lang + '.gear.js'); // the guide's translations come with it
       rows.push({ type: pt.type, lang, blocking: sum(block), first: sum(first), open: sum(open), inlineBytes });
     }
   }
@@ -106,7 +107,8 @@ if (process.argv.includes('--json')) {
 } else {
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const cache = (/CACHE = '([^']+)'/.exec(sw) || [])[1];
-  const pre = (/const (?:FILES|SHELL) = \[([^\]]*)\]/.exec(sw) || [, ''])[1].split(',').filter((x) => x.trim()).length;
+  let pre = 0; // how many files the service worker saves at install
+  try { const c = { importScripts: (f) => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), c), addEventListener() {}, caches: {}, registration: {} }; c.self = c; vm.createContext(c); vm.runInContext(sw.replace(/^const (FILES)/m, 'var $1'), c); pre = c.FILES.length; } catch (e) { pre = '?'; }
   console.log('TwistMentor speed measure · ' + new Date().toISOString().slice(0, 10) + ' · cache ' + cache + ' · service worker stores ' + pre + ' files on the first visit');
   console.log('page type              lang | blocking: files     raw    gzip | before first screen: files     raw    gzip | on open: files    gzip');
   for (const r of rows) {

@@ -1,6 +1,9 @@
 (function () {
   'use strict';
-  const SETS = window.ALG_SETS, C = window.Cube, V = window.Solver, V4 = window.Solver4, V5 = window.Solver5;
+  const SETS = window.ALG_SETS, C = window.Cube, V = window.Solver;
+  let V4 = window.Solver4, V5 = window.Solver5; // solver4.js / solver5.js load when a 4x4 or 5x5 is chosen in Solve (tt-load.js, part 'solve')
+  // a part of the app that is fetched only when a screen needs it (tt-load.js); a page without the loader has every file already
+  const need = (part) => (window.TT ? window.TT.need(part) : Promise.resolve()).then(() => { V4 = window.Solver4; V5 = window.Solver5; });
   const tr = (text) => (window.i18n ? window.i18n.t(text) : text); // for text the page cannot swap by itself (canvas, dialogs)
   const $ = (id) => document.getElementById(id);
   // The cross is normally solved by feel, so this is a small home-made set: one white edge into the front-bottom spot.
@@ -1932,7 +1935,8 @@
   }
   const LIVE_SIZES = [2, 4, 5]; // the cubes besides the 3x3 that already use the scan without a grid
   const LIVE_PUZ = ['Pyraminx', 'Skewb']; // the other puzzles keep the outline scan until theirs is reliable
-  const scanStart = () => (X.puz ? (window.ScanLive && window.ScanPuz && LIVE_PUZ.includes(X.puz) ? scanLive() : scanPuzzle()) : X.size === 3 ? (window.ScanLive ? scanLive() : scanCube()) : window.ScanLive && window.ScanCube && LIVE_SIZES.includes(X.size) ? scanLive() : scanPuzzle());
+  const scanNow = () => (X.puz ? (window.ScanLive && window.ScanPuz && LIVE_PUZ.includes(X.puz) ? scanLive() : scanPuzzle()) : X.size === 3 ? (window.ScanLive ? scanLive() : scanCube()) : window.ScanLive && window.ScanCube && LIVE_SIZES.includes(X.size) ? scanLive() : scanPuzzle());
+  const scanStart = () => need('scan').then(scanNow, () => toast('The camera scan could not be loaded. Check your internet connection and try again.')); // scan*.js load when the camera is first used
 
   // ---------- guides: what to learn next, play any algorithm, competitions, print sheet ----------
   const TOKEN = /^(?:[RLUDFBMESrludfbxyz]|[RLUDFB]w)(?:2|'|2')?$/;
@@ -2024,7 +2028,7 @@
     el('h2', '', 'Pattern gallery');
     el('p', '', 'Twenty pretty patterns you can make from a solved cube.');
     el('button', 'btn', 'Open the pattern gallery').onclick = () => selectSet(SETS.find((x) => x.id === 'Patterns'));
-    if (gearData()) {
+    if (gearOn()) {
       el('h2', '', 'Which cube should I buy?');
       el('p', '', 'A research-based buying guide: the best first cube, faster cubes, other puzzles, timers and lube.');
       el('button', 'btn', 'Open the buying guide').onclick = () => openGear('home');
@@ -2942,6 +2946,7 @@
     showFull();
   }
   function showFull() {
+    if (window.TT && !window.Solver4) window.TT.need('solve').catch(() => { /* fetched again when a 4x4 or 5x5 is chosen */ });
     const freshResult = !!X.result && !X.hadResult; X.hadResult = !!X.result;
     if (freshResult && isPhone()) setSheet(sheetStops()[0]); // a new solution: the panel goes down so the steps and the buttons have room
     setPlaying(false);
@@ -2964,14 +2969,14 @@
         const b = document.createElement('button');
         b.className = 'btn notr' + (!X.puz && X.size === n ? ' on' : '');
         b.textContent = n + 'x' + n;
-        b.onclick = () => { X.puz = null; X.size = n; X.st = blankCube(); markManual(); X.msg = ''; X.color = 'U'; S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; showFull(); };
+        b.onclick = () => need(n > 3 ? 'solve' : 'none').then(() => { X.puz = null; X.size = n; X.st = blankCube(); markManual(); X.msg = ''; X.color = 'U'; S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; showFull(); }, () => toast('This part could not be loaded. Check your internet connection and try again.'));
         $('train').appendChild(b);
       }
       for (const name of FIND.set ? [] : ['Pyraminx', 'Skewb', 'Megaminx']) {
         const b = document.createElement('button');
         b.className = 'btn notr' + (X.puz === name ? ' on' : '');
         b.textContent = name;
-        b.onclick = () => { X.puz = name; resetPaint(); X.msg = ''; S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; showFull(); };
+        b.onclick = () => need(name === 'Megaminx' ? 'solve' : 'none').then(() => { X.puz = name; resetPaint(); X.msg = ''; S.yaw = DEFAULT_VIEW.yaw; S.pitch = DEFAULT_VIEW.pitch; showFull(); }, () => toast('This part could not be loaded. Check your internet connection and try again.'));
         $('train').appendChild(b);
       }
       dirty = true;
@@ -3989,7 +3994,7 @@
       const newBtn = choice(ch, true, "I'm new", 'Teach me step by step', () => pickFirstPuzzle(newBtn, pick));
       choice(ch, false, 'I can solve it', 'I want to get faster', pick('fast', ALGSETS[0]));
       choice(ch, false, 'Solve my cube now', 'Enter the colours, get the moves', pick('new', FULL));
-      if (gearData()) choice(ch, false, 'Which cube should I buy?', 'A buying guide for beginners and parents', () => openGear('home')).classList.add('slim');
+      if (gearOn()) choice(ch, false, 'Which cube should I buy?', 'A buying guide for beginners and parents', () => openGear('home')).classList.add('slim');
       choice(ch, false, 'Cubing news', 'Competitions, records and new puzzles', () => { location.href = 'news/'; }).classList.add('slim');
       if (window.i18n) { const row = add('label', 'setrow'); add('span', '', '🌐', row).style.flex = 'none'; add('span', '', 'Language', row); row.appendChild(langSelect()); }
       add('p', 'foot', 'Your progress is saved on this device only.');
@@ -4025,7 +4030,7 @@
       if (level === 'new') tile('turn', '', 'Move practice', () => selectSet(DRILL)); else tile('timer', '', 'Timer', () => selectSet(TIMER));
       tile('play', '', 'Free play', () => selectSet(PLAY));
       if (level === 'new') tile('timer', '', 'Timer', () => selectSet(TIMER)); else tile('chart', '', 'Solve analysis', () => selectSet(ANALYZE));
-      if (gearData()) choice(add('div', 'choices'), false, 'Which cube should I buy?', 'Cubes, timers and more, for every level', () => openGear('home')).classList.add('slim', 'gearhome');
+      if (gearOn()) choice(add('div', 'choices'), false, 'Which cube should I buy?', 'Cubes, timers and more, for every level', () => openGear('home')).classList.add('slim', 'gearhome');
       choice(add('div', 'choices'), false, 'Cubing news', 'Competitions, records and new puzzles', () => { location.href = 'news/'; }).classList.add('slim', 'gearhome');
       if (days.length) {
         const done = today.d === dayKey() ? today.n : 0;
@@ -4163,6 +4168,10 @@
   const GEAR_LEVEL = { budget: ['Budget', 1], mid: ['Mid-range', 2], flagship: ['Flagship', 3] };
   const G = { view: 'home', id: '' }; // what the guide shows: home | cat | product | guide | rules
   const gearData = () => { const g = window.GEAR; return g && typeof g === 'object' ? g : null; };
+  // data/gear.js (600 KB) and its translations load only when the guide (or a search) needs them (tt-load.js, part 'gear')
+  let gearFailed = false;
+  const gearOn = () => !!(gearData() || (window.TT && !gearFailed)); // the guide can be offered
+  const loadGear = () => need('gear').catch(() => { gearFailed = !navigator.onLine ? false : true; throw new Error('gear'); });
   const gearList = (v) => (Array.isArray(v) ? v.filter((x) => x !== null && x !== undefined && x !== '') : []);
   const gearCat = (id) => { const g = gearData(); return (g && gearList(g.cats).find((c) => c.id === id)) || null; };
   const gearProd = (id) => { const g = gearData(); return (g && gearList(g.products).find((p) => p.id === id)) || null; };
@@ -4183,9 +4192,15 @@
     return '#gear';
   }
   function openGear(view, id) { G.view = view || 'home'; G.id = id || ''; showPage('gear'); }
-  const openGearLink = () => { // #gear, #gear=<product id>, #gear=cat:<id>, #gear=guide:<id>, #gear=rules
-    const m = /^#gear(?:=([^&]{0,80}))?$/.exec(location.hash);
+  const openGearLink = (hash) => { // #gear, #gear=<product id>, #gear=cat:<id>, #gear=guide:<id>, #gear=rules
+    hash = hash === undefined ? location.hash : hash;
+    const m = /^#gear(?:=([^&]{0,80}))?$/.exec(hash);
     if (!m) return false;
+    if (!gearData() && window.TT && !gearFailed) { // the guide's data comes with the first visit to the guide: show it loading, then open the link
+      openGear('home');
+      loadGear().then(() => { if (S.page === 'gear') { navBack = true; openGearLink(hash); setTimeout(() => { navBack = false; }, 0); } }, () => { /* buildGear says so */ }); // the same history entry, not a new one
+      return true;
+    }
     let v = '';
     try { v = decodeURIComponent(m[1] || ''); } catch (e) { v = '\u0000'; }
     const k = /^(cat|guide):(.*)$/.exec(v), g = gearData();
@@ -4244,6 +4259,12 @@
   }
   const gearCatBy = (test) => { const g = gearData(); return (g && gearList(g.cats).find(test)) || null; };
   function buildGear(box) {
+    if (!gearData() && window.TT) { // still loading: a quiet line, then the guide draws itself when its data has arrived
+      const w = document.createElement('div'); w.className = 'gear gearwait'; const p = document.createElement('p'); p.textContent = 'Loading the buying guide…'; w.appendChild(p); box.appendChild(w);
+      loadGear().then(() => { if (S.page === 'gear' && box.querySelector('.gearwait')) { box.textContent = ''; buildGear(box); showLink(); } },
+        () => { p.textContent = 'The buying guide could not be loaded. Check your internet connection and try again.'; });
+      return;
+    }
     const g = gearData(), wrap = document.createElement('div');
     wrap.className = 'gear';
     const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null && text !== '') e.textContent = String(text); (to || wrap).appendChild(e); return e; };
@@ -4688,6 +4709,7 @@
     return out;
   }
   function openSearch() {
+    if (!gearData() && window.TT && !gearFailed) loadGear().then(() => { INDEX = null; if (typeof show === 'function' && inp.isConnected) show(); }, () => { /* the search works without the guide */ });
     const box = videoModal('Search'), body = document.createElement('div'), inp = document.createElement('input'), res = document.createElement('div');
     body.className = 'vlist';
     inp.id = 'q';
@@ -5436,7 +5458,7 @@
       g = group();
       const mine = daily[dayKey()];
       row(g, { icon: 'day', title: "Today's scramble", sub: mine ? 'A new scramble comes tomorrow.' : 'One 3x3 scramble per day, the same for everyone who uses TwistMentor.', value: mine ? fmtTime(mine) : undefined, go: startDaily });
-      if (gearData()) row(g, { icon: 'bag', title: 'Which cube should I buy?', sub: 'Cubes, other puzzles, timers, lube and accessories', go: () => openGear('home') });
+      if (gearOn()) row(g, { icon: 'bag', title: 'Which cube should I buy?', sub: 'Cubes, other puzzles, timers, lube and accessories', go: () => openGear('home') });
     }
 
     if (meTab === 'badges') {
@@ -6468,5 +6490,5 @@
     row.append($('search'), b);
     b.style.display = findOk(S.set) ? '' : 'none';
   }
-  window.__tt = { openFind, selectCase, MK, scanLive: () => scanLiveNow, scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve }; // handy for debugging in the console
+  window.__tt = { openFind, selectCase, MK, scanLive: () => scanLiveNow, scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve, FULL, TIMER, ALGSETS, COURSES, need }; // handy for debugging in the console (and for tools/browser-check.mjs)
 })();

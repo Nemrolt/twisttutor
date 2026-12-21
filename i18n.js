@@ -142,8 +142,8 @@
     [/^(.+) \((\d+)\)$/, (m, t) => t(m[1]) + ' (' + m[2] + ')'],
     [/^(.+?) \/ (.+)$/, (m, t) => t(m[1]) + ' / ' + t(m[2])],
   ];
-  let lang = 'en', dict = null;
-  try { lang = localStorage.getItem('tt-lang') || ''; } catch (e) { /* ignore */ }
+  let lang = window.TT_LANG_CODE || '', dict = null; // tt-load.js has already chosen the page's language (from the address, the saved choice or the browser)
+  if (!lang) try { lang = localStorage.getItem('tt-lang') || ''; } catch (e) { /* ignore */ }
   if (window.__ttNoSave) { const q = /[?&]lang=([a-z]{2})\b/.exec(location.search); if (q) lang = q[1]; } // no storage: the chosen language rides in the address
   if (!lang) lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
   if (!LANGS[lang]) lang = 'en';
@@ -222,9 +222,7 @@
       location.reload();
     },
   };
-  if (lang !== 'en') {
-    // the table arrives as a script so it also works when the page is opened from a file
-    document.write('<script src="lang/' + lang + '.js"><\/script>');
-    window.addEventListener('DOMContentLoaded', () => { dict = window.TT_LANG || null; if (dict) start(); });
-  }
+  // tt-load.js fetches the table (lang/<code>.js) together with the app and calls boot() once the app has drawn its first screen
+  let booted = false;
+  window.i18n.boot = () => { if (booted) return; booted = true; if (lang !== 'en') { dict = window.TT_LANG || null; if (dict) start(); } };
 })();

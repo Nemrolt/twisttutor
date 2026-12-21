@@ -71,6 +71,7 @@ check(/else if \(duel\) duelDone\(duel, solve\)/.test(app) && /const v = eff\(so
 check(/navigator\.share\(\{ title: 'TwistMentor', text, url: link \}\)/.test(app) && /copyText\(text \+ ' ' \+ link/.test(app), 'a phone opens the share sheet, a computer copies the link');
 check(/'I solved the \{p\} in \{t\}\. Can you beat me\?'/.test(app), 'the shared message says plainly what it is');
 const sw = fs.readFileSync(dir + '/sw.js', 'utf8'), html = fs.readFileSync(dir + '/index.html', 'utf8');
-check(/'duel\.js'/.test(sw) && html.indexOf('src="duel.js"') > 0 && html.indexOf('src="duel.js"') < html.indexOf('src="app.js"'), 'duel.js is loaded before app.js and kept for offline use');
+{ const load = fs.readFileSync(dir + '/tt-load.js', 'utf8'), start = (load.match(/start: \[[^\n]*/) || [''])[0];
+  check(/importScripts\('tt-load\.js'\)/.test(sw) && /TT_PARTS\.start/.test(sw) && html.indexOf('src="tt-load.js"') > 0 && start.indexOf("'duel.js'") > 0 && start.indexOf("'duel.js'") < start.indexOf("'app.js'"), 'duel.js is loaded before app.js and kept for offline use'); }
 console.log(`${checks} checks: ${bad} problems`);
 process.exitCode = bad ? 1 : 0;
