@@ -3,7 +3,8 @@
 // 1. Every cube algorithm (algs.js, the 2x2/4x4/5x5/6x6 courses in more.js, the beginner course in learn.js) starts from a position
 //    that is not solved and ends solved on the cube engine.
 // 2. Every alternative algorithm, done after a turn of the top, solves the case shown for the first algorithm (checked with the end
-//    state of that set: PLL solved, OLL top yellow, F2L first two layers...). Alternatives labelled "the other way round" are skipped.
+//    state of that set: PLL solved, OLL top yellow, F2L first two layers...; the edge cases of 2-look OLL: the yellow cross).
+//    Alternatives labelled "the other way round" are skipped.
 // 3. F2L: each alternative's label (Front Right, Front Left, Back Right, Back Left) names the slot that is open at its start.
 // 4. Square-1 (sq1.js): every algorithm can be done move by move (no piece across the cut), and ends solved on the Square-1 model.
 // 5. Courses (more.js, learn.js, sq1.js, extra5.js): every step has a name and text, and every course text, case name and hint has a
@@ -31,6 +32,8 @@ function endTest(id, size) {
   if (/COLL|OLLCP/.test(id)) return (st) => upTo(st, size, (S) => okR(S, below) && topU(S) && cornersLL(S));
   return (st) => upTo(st, size, (S, t) => C.looksSolved(t));
 }
+// the first look of 2-look OLL (cases with mask 'eoll') only has to make the yellow cross: the corners may end any way
+const crossTest = (size) => (st) => upTo(st, size, (S) => okR(S, (p) => p[1] < 1) && S.filter((x) => x.pos[1] === 1 && x.d === 2 && x.pos.some((v) => v === 0)).every((x) => x.col === 'U'));
 
 // 1 and 2
 for (const set of cubeSets) {
@@ -53,7 +56,7 @@ for (const set of cubeSets) {
       for (const r of set.id === 'F2L' ? ['', 'y', 'y2', "y'"] : ['']) { // F2L: the same case moved to the alternative's own slot
         const back = r ? { y: "y'", y2: 'y2', "y'": 'y' }[r] : '';
         const base = C.startState([...P(r, size), ...mv0, ...P(back, size)], size);
-        for (const q of ['', 'U', 'U2', "U'"]) { const t = C.clone(base); C.applyMoves(t, P(q + ' ' + a.m, size)); if (T(t)) good = true; }
+        for (const q of ['', 'U', 'U2', "U'"]) { const t = C.clone(base); C.applyMoves(t, P(q + ' ' + a.m, size)); if ((k.mask === 'eoll' ? crossTest(size) : T)(t)) good = true; }
       }
       if (!good) fail(`${set.id} · ${g.n} · ${k.n}: alternative ${i + 1} "${a.m}" does not solve the case of "${k.a[0].m}"`);
     });

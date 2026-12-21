@@ -157,13 +157,13 @@
       return { svg: ctx.svg() };
     }
     C.drawTop(ctx, size, size, state, { scheme: 'yellow', mask });
-    const a = opts.arrows && mask === 'full' ? topArrows(state, moves, size) : { svg: '' };
+    const a = opts.arrows && (mask === 'full' || mask === 'cll') ? topArrows(state, moves, size, mask) : { svg: '' };
     return { svg: ctx.svg(a.svg), mark: a.mark };
   }
   // arrows on the top view: where each top piece goes (the geometry of cube.js drawTop)
-  function topArrows(state, moves, w) {
+  function topArrows(state, moves, w, mask) {
     let pieces;
-    try { pieces = C.movingPieces(state, moves, 'full'); } catch (e) { return { svg: '' }; }
+    try { pieces = C.movingPieces(state, moves, mask || 'full'); } catch (e) { return { svg: '' }; }
     const pad = w * 0.06, strip = w * 0.1, gap = w * 0.025, cell = (w - 2 * pad - 2 * strip - 4 * gap) / 3, x0 = pad + strip + gap;
     const at = (p) => [x0 + (p[0] + 1) * (cell + gap) + cell / 2, x0 + (p[2] + 1) * (cell + gap) + cell / 2];
     const list = pieces.filter((p) => p.from[1] === 1 && p.to[1] === 1 && (p.from[0] !== p.to[0] || p.from[2] !== p.to[2])).map((p) => ({ a: at(p.from), b: at(p.to) }));
@@ -475,7 +475,7 @@
       document.documentElement.setAttribute('data-ready', '1'); return; }
     document.title = 'TwistMentor · ' + title();
     both = !course && E.topSet(set);
-    hasArrows = both && !/OLL/.test(set.id) && E.cases(set).some((k) => (k.mask || 'full') === 'full');
+    hasArrows = both && !/OLL/.test(set.id) && E.cases(set).some((k) => ['full', 'cll'].includes(k.mask || 'full'));
     document.body.insertBefore(toolbar(), root);
     // build at several sizes, largest first; keep the largest that needs no more pages than the smallest
     const make = (k) => { root.textContent = ''; root.style.setProperty('--k', k); build(root); return root.querySelectorAll('.page').length; };

@@ -65,7 +65,7 @@
     'F2L': { fam: 'cfop', need: 'cross', past: 'f2l', next: 'OLL', slot: true },
     'OLL': { fam: 'cfop', sp: 'oll', need: 'f2l', past: 'oll', next: 'PLL' },
     'OH-OLL': { fam: 'cfop', sp: 'oll', need: 'f2l', past: 'oll', next: 'OH-PLL' },
-    '2-Look-OLL': { fam: 'cfop', sp: g(/^Edges/, 'eoll', 'oll'), need: 'f2l', past: 'oll', next: '2-Look-PLL' },
+    '2-Look-OLL': { fam: 'cfop', sp: g(/edges/i, 'eoll', 'oll'), need: 'f2l', past: 'oll', next: '2-Look-PLL' },
     'OCLL': { fam: 'cfop', sp: 'oll', need: 'eo', past: 'oll', next: 'PLL' },
     'PLL': { fam: 'cfop', sp: 'all', need: 'oll', past: 'solved' },
     'OH-PLL': { fam: 'cfop', sp: 'all', need: 'oll', past: 'solved' },

@@ -127,6 +127,19 @@
     if (mask === 'layer1') return c.home[1] === -c.e || inner(c) === 2; // centres + the whole bottom layer
     if (mask === 'centres') return inner(c) === 2;
     if (mask === 'reduced') return inner(c) >= 1; // centres and edges, corners grey
+    // first look of 2-look OLL: only which way the top edges face matters; every top corner sticker is grey
+    if (mask === 'eoll' && c.home[1] === c.e) return inner(c) === 2 || (inner(c) === 1 && hd === 2);
+    // corner steps (2-look PLL corners, COLL, OLLCP): the top corners in full colour; of the top edges only the top colour (which
+    // way they face), their side colours are grey because where the edges are does not matter yet
+    if (mask === 'cll' && c.home[1] === c.e) return inner(c) !== 1 || hd === 2;
+    // first step of 2-look CMLL: the two side blocks, and of the top corners only the top colour (which way they face)
+    if (mask === 'cmllo') {
+      if (c.home[1] === c.e && inner(c) === 0) return hd === 2;
+      const zeros = (c.home[0] === 0) + (c.home[1] === 0) + (c.home[2] === 0);
+      return zeros === 0 || (c.home[0] !== 0 && !(zeros === 1 && c.home[1] === c.e));
+    }
+    // ELS: like 'oll', but the corner of the front right slot and the top corners are grey (they come in the next step)
+    if (mask === 'els' && ((c.home[0] === c.e && c.home[1] === -c.e && c.home[2] === c.e) || (c.home[1] === c.e && inner(c) === 0))) return false;
     if (mask === 'full' || c.home[1] !== c.e) return true;
     if (mask === 'f2l') return c.home[0] === 0 && c.home[2] === 0;
     if (mask === 'llcross') return inner(c) === 2 || (inner(c) === 1 && hd === 2); // beginner yellow cross: the centre and the yellow of the top edges, top corners grey
@@ -135,6 +148,7 @@
   }
 
   // Colour letter at a position/direction: face letter, '-' for masked grey, null for inner.
+  const faceletOf = (...a) => facelet(...a);
   function facelet(cubies, pos, d, mask) {
     for (const c of cubies) {
       if (c.pos[0] !== pos[0] || c.pos[1] !== pos[1] || c.pos[2] !== pos[2]) continue;
@@ -559,6 +573,7 @@
     const cell = (w - 2 * pad - 2 * strip - 4 * gap) / 3;
     const x0 = pad + strip + gap, y0 = x0;
     const fill = (letter) => (letter === '-' || !letter ? GREY : colors[letter]);
+    const facelet = opts.at || ((cs, p, d, m) => faceletOf(cs, p, d, m)); // opts.at(cubies, pos, dir): stickers from elsewhere (an entered cube)
     const rect = (x, y, rw, rh, col) => {
       const r = Math.min(rw, rh) * 0.18;
       ctx.beginPath();

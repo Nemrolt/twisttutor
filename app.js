@@ -211,7 +211,7 @@
   // A set that is missing here still shows, at the end of its puzzle's list.
   const PATH = [
     { id: 'F2L', m: 'CFOP', p: 1, lv: 1, first: ['CFOP2'], next: ['2-Look-OLL'], line: 'Pair up a corner and its edge, then put both in.', text: 'F2L means "first two layers". After the cross, you bring a bottom corner and its edge together in the top layer and put the pair into its place. Four pairs, and the bottom two layers are done. Try to solve the pairs by understanding first, then compare with these cases to find shorter ways.' },
-    { id: '2-Look-OLL', m: 'CFOP', p: 2, lv: 1, first: ['F2L'], next: ['2-Look-PLL'], line: 'Turn the top yellow in two easy steps.', text: 'OLL means turning all top stickers yellow. The two-look way does it in two steps: first a yellow cross, then the yellow corners. Each case has an algorithm: a fixed series of turns you learn by heart. Far fewer to learn than full OLL.' },
+    { id: '2-Look-OLL', m: 'CFOP', p: 2, lv: 1, first: ['F2L'], next: ['2-Look-PLL'], line: 'Turn the top yellow in two easy steps.', text: 'OLL means turning all top stickers yellow. The two-look way does it in two looks. Look 1: look only at the 4 edges on top, not at the corners. You see a dot, an L or a bar. Do that case, and you have a yellow cross. Look 2: now look only at the corners and find the picture that matches. 10 algorithms in all.' },
     { id: '2-Look-PLL', m: 'CFOP', p: 3, lv: 1, first: ['2-Look-OLL'], next: ['PLL'], line: 'Move the top pieces to their places in two steps.', text: 'PLL means moving the top pieces to their right places once the top is yellow. The two-look way does the corners first, then the edges. After it the cube is solved.' },
     { id: 'PLL', m: 'CFOP', p: 4, lv: 1, first: ['2-Look-PLL'], next: ['OLL'], line: 'All top pieces to their places in one go.', text: 'The full set: 21 cases, each solved with one algorithm, so the last step needs only one look. Learn it before full OLL, two or three new cases a week.' },
     { id: 'OLL', m: 'CFOP', p: 5, lv: 1, first: ['2-Look-OLL'], next: ['Winter-Variation', 'COLL'], line: 'The whole top yellow in one go.', text: 'The full set: 57 cases, each turning the whole top yellow with one algorithm. It is the biggest set of the main path, so take your time: two or three new cases a week, repeated every day.' },
@@ -3114,6 +3114,24 @@
   // On a 3x3 set page: the learner scans or enters their cube (the colour entry of the Solve tab), findcase.js names the case of
   // this set it shows, or says why none fits. FIND.set: the set the colour entry is open for; FIND.res: the answer shown on the set page.
   const FC = window.FindCase;
+  // Find my case: for cases whose picture greys the pieces that do not matter, one line under the answer says so and what comes next
+  const GREY_NOTE = {
+    eoll: 'Only the edges count now. The corners on your cube may look different from the picture: that is fine. Do the moves, then scan again to find your corner case.',
+    cll: 'Only the corners count now. The grey sides of the edges may look different on your cube: that is fine. Do the moves, then scan again to find your edge case.',
+    cmllo: 'Only which way the corners face counts now. Grey stickers may look different on your cube: that is fine. Do the moves, then scan again to place the corners.',
+    els: 'Grey stickers do not count now and may look different on your cube: that is fine. Do the moves, then scan again for the last corner.',
+  };
+  function ownTop(x) { // the top of the entered cube, held as the answer says (before the turn of the top), drawn like the case picture
+    const fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption'), px = 80, dpr = window.devicePixelRatio || 1;
+    fig.className = 'owntop';
+    cv.width = cv.height = Math.round(px * dpr); cv.style.width = cv.style.height = px + 'px';
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const held = x.held, V = window.Solver;
+    try { C.drawTop(c, px, px, null, { scheme: S.scheme, at: (cs, p, d) => held[V.loc(p, d)] }); } catch (e) { /* nothing to draw */ }
+    cap.textContent = 'Your cube';
+    fig.append(cv, cap);
+    return fig;
+  }
   const FIND = { set: null, res: null, going: false };
   const fillIn = (text, ...parts) => tr(text).replace(/\{(\d)\}/g, (m, i) => parts[i - 1]); // a sentence with changing parts, translated
   const findOk = (set) => !!(FC && ALGSETS.includes(set) && FC.supported(set));
@@ -3191,7 +3209,12 @@
           how.textContent = (x.roux ? fillIn('Hold the cube with {1} at the bottom and {2} on the left.', tr(colorName(x.bottom)), tr(colorName(x.left)))
             : fillIn('Hold the cube with {1} on top and {2} facing you.', tr(colorName(x.top)), tr(colorName(x.front))))
             + ' ' + (x.turn ? fillIn('Then turn the top layer: {1}', x.turn) : tr('The top layer is already turned right.'));
-          row.append(card, how);
+          row.append(card);
+          if (x.held && !x.roux && sizeOf(x.k) === 3 && !puzOf(x.k) && !ISO_THUMB[ORIGIN.get(x.k).set.id]) row.appendChild(ownTop(x)); // the top of the learner's cube beside the case
+          const words = document.createElement('div'), note = GREY_NOTE[x.k.mask || MASK[ORIGIN.get(x.k).set.id]];
+          words.appendChild(how);
+          if (note) { const p = document.createElement('p'); p.className = 'findnote'; p.textContent = note; words.appendChild(p); } // grey pieces in the picture: they may look different on the cube
+          row.appendChild(words);
           grid.appendChild(row);
           observer.observe(cv);
         }
@@ -3599,6 +3622,8 @@
     // a course keeps its first screen for learning: "Next" and the report link wait at the end of the course
     if (!course) setTimeout(() => { if (box.isConnected) reportLink(box, name); }, 0);
     el('p', '', r.text, box);
+    // sets whose pictures grey the pieces that do not matter for their step (and that do not explain it in their own group texts)
+    if (!course && !S.set.g.some((g) => g.t) && S.set.g.some((g) => g.c.some((k) => GREY_NOTE[k.mask]))) el('p', '', 'Grey stickers in the pictures do not matter for this step. On your cube they may look different, and that is fine.', box);
     itemLinks(box, 'Learn first:', r.first, fam);
     if (!course) itemLinks(box, 'Next:', r.next, fam);
   }
@@ -4432,7 +4457,7 @@
     ['F2L', 'First two layers. A corner and its edge are paired up and put in together, so the bottom two layers are finished in one go.'],
     ['OLL', 'One algorithm turns the whole top face yellow. There are 57 cases.'],
     ['PLL', 'One algorithm moves the top pieces to their places. After it the cube is solved. There are 21 cases.'],
-    ['2-Look OLL', 'Turn the top face yellow in two easier steps. Only 9 algorithms instead of 57.'],
+    ['2-Look OLL', 'Turn the top face yellow in two easier steps. Only 10 algorithms instead of 57.'],
     ['2-Look PLL', 'Move the top pieces to their places in two easier steps. Only 6 algorithms instead of 21.'],
     ['CFOP', 'The most used speed method: Cross, F2L, OLL, PLL.'],
     ['Winter Variation', 'Turns the top corners yellow while you put in the last F2L pair. For advanced solvers.'],
