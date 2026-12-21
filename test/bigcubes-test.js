@@ -251,7 +251,7 @@ function run(N) {
 
   // ---------- 4. the examples of steps 1 to 4 ----------
   // which centre pieces are wrong at the start, as the words say: [example, pieces of the top centre at the front, of the front centre on top]
-  const CENTRE = N === 5 ? [] : [['Swap a column', 3], ['One piece swapped', 1]];
+  const CENTRE = []; // the 5x5 and 6x6 examples are checked move by move in five() and six()
   for (const [n, k] of CENTRE) { const x = byName(n); if (!x) continue; const c = startOf(x);
     const on = (f, h) => C.posList(f + ':c', E).filter((p) => homeFace(at(c, p)) === h).length;
     check(on('F', 'U') === k && on('U', 'F') === k, L + n + ': ' + k + ' piece(s) of the top centre at the front and of the front centre on top');
@@ -263,19 +263,8 @@ function run(N) {
   // the edge examples
   const edgePieces = (c, e) => c.filter((x) => outer(x) === 2 && e.split('').every((f) => x.home[AX[f][0]] === AX[f][1] * E));
   const homeAt = (c, e) => C.posList(e + ':e', E).map((p) => at(c, p)); // the pieces now in that edge, in order along it
-  if (N === 6) { const x = byName('Flip an edge'); if (x) { const c = startOf(x), fr = edgePieces(c, 'FR');
-    check(fr.every((y) => y.home[0] === E && y.home[2] === E ? y.pos[0] === E && y.pos[2] === E : true) && fr.every((y) => y.rot.join() !== '1,0,0,0,1,0,0,0,1') && fr.every((y) => y.rot.join() === fr[0].rot.join()), L + 'Flip an edge: the front right edge is whole, in its place, the wrong way round');
-    check(c.every((y) => y.home[1] !== -E || outer(y) === 3 || y.pos.join() === y.home.join()), L + 'Flip an edge: the bottom edges and the bottom centre stay'); } }
   if (N === 5) five(steps, { st, apply, clone, same, at, outer, homeFace, byName, startOf, endOf, looks3, E, L });
-  if (N === 6) {
-    for (const [n, xs] of [['Outer pieces swapped', [1.5, -1.5]], ['Inner pieces swapped', [0.5, -0.5]]]) { const x = byName(n); if (!x) continue;
-      for (const m of x.a.map((a) => a.m)) { const c = apply(st(''), inv(m)), uf = homeAt(c, 'UF');
-        check(uf.every((y) => y.home[1] === E && y.home[2] === E && (xs.includes(y.pos[0]) ? y.home[0] === -y.pos[0] : y.home.join() === y.pos.join())), L + n + ' (' + m + '): only those two pieces of the top front edge are swapped');
-        check(c.filter((y) => outer(y) === 2 && !(y.home[1] === E && y.home[2] === E)).every((y) => y.pos.join() === y.home.join()), L + n + ' (' + m + '): every other edge stays'); } }
-    { const x = byName('One inner piece in the wrong edge'); if (x) { const c = startOf(x), uf = homeAt(c, 'UF'), ub = homeAt(c, 'UB');
-      const wrongF = uf.filter((y) => y.home[2] !== E), wrongB = ub.filter((y) => y.home[2] !== -E);
-      check(wrongF.length === 1 && wrongB.length === 1 && Math.abs(wrongF[0].pos[0]) === 0.5 && wrongF[0].home[2] === -E && wrongB[0].home[2] === E, L + 'One inner piece in the wrong edge: the top front and the top back edge each have one inner piece of the other'); } }
-  }
+  if (N === 6) six(steps, { st, apply, clone, same, at, outer, homeFace, byName, startOf, endOf, looks3, E, L });
 
   // ---------- 5. letters, pictures, videos, links ----------
   { const t = steps[0].t.join(' ');
@@ -505,6 +494,175 @@ function five(steps, T) {
       check(pcs(c, 'UL').every((y) => homeSlot(y) === 'UR') && pcs(c, 'UR').every((y) => homeSlot(y) === 'UL'), L + 'step 4 edge fix: it also swaps the left and the right edge on top');
       check(looks3(endOf(x)), L + 'step 4 edge fix: every edge joined after'); } }
     // the animations play the examples' own moves from the examples' starts
+    for (const p of stepOf(4).pics.filter((q) => q.play)) { const k = stepOf(4).c.find((x) => x.a[0].m === p.play); check(!!k && same(st(p.s), startOf(k)), L + 'step 4: the animation ' + p.play + ' is an example, from its start'); }
+  }
+}
+
+// ---------- the 6x6 steps 1 to 4, move by move (the words of each step and its examples) ----------
+function six(steps, T) {
+  const { st, apply, same, at, outer, homeFace, byName, startOf, endOf, looks3, E, L } = T;
+  const place = (f, i) => C.posList(f + ':c' + i, E)[0];
+  const cells = (c, f, h) => { const o = []; for (let i = 1; i <= 16; i++) if (homeFace(at(c, place(f, i))) === h) o.push(i); return o; };
+  const has = (c, f, h, list) => { const s = cells(c, f, h); return list.every((i) => s.includes(i)); };
+  const whole = (c, f) => { const h = homeFace(at(c, place(f, 1))); return cells(c, f, h).length === 16; };
+  const colourOf = (hold, f) => { const c = st(hold), n = {}; for (let i = 1; i <= 16; i++) { const h = homeFace(at(c, place(f, i))); n[h] = (n[h] || 0) + 1; } return Object.keys(n).find((h) => n[h] === 16); };
+  const COL = { '2L': [1, 5, 9, 13], '3L': [2, 6, 10, 14], '3R': [3, 7, 11, 15], '2R': [4, 8, 12, 16] }, ROW = (r) => [1, 2, 3, 4].map((i) => 4 * (r - 1) + i);
+  const stepOf = (k) => steps[k];
+  function walk(name, start, groups) { const c = st(start); let i = 0; for (const [m, fn, words] of groups) { i++; apply(c, m); check(fn(c), L + name + ', move ' + i + ' (' + m + '): ' + words); } return c; }
+  const playOf = (g, at) => (g.pics || []).filter((p) => p.play && p.at === at);
+  const inv = (m) => m.split(' ').filter(Boolean).reverse().map((t) => (t.endsWith("'") ? t.slice(0, -1) : t.endsWith('2') ? t : t + "'")).join(' ');
+  const centresWhole = (c) => ['U', 'D', 'F', 'B', 'L', 'R'].every((f) => whole(c, f));
+
+  // ----- step 1: the white centre on top -----
+  { const H = 'z2', Wc = 'D', g = stepOf(1);
+    check(colourOf(H, 'U') === Wc, L + 'step 1: the example holds white on top');
+    const M1 = ['2U', "L'", '3D', '2R', 'U2', '2D', "F'", '2R', '3U', 'F', '3R', 'U2', '3D2', "F'", '3R'];
+    const S1 = H + ' ' + inv(M1.join(' '));
+    { const c = st(S1); check(has(c, 'F', Wc, [8, 16]) && !has(c, 'F', Wc, [4]) && !has(c, 'F', Wc, [12]) && Object.values(COL).every((k) => !has(c, 'U', Wc, k)), L + 'step 1 example: at the start 2 pieces of the bar are in the right column of the front, no column of the top is white'); }
+    walk('step 1 example', S1, [
+      ['2U', (c) => has(c, 'F', Wc, [4, 8, 16]), '2U brings a piece from the right side into the right column'],
+      ["L'", (c) => cells(c, 'L', Wc).includes(12), "L' turns the left side: its piece comes into row 3, at the place 3D brings to the right column"],
+      ['3D', (c) => has(c, 'F', Wc, COL['2R']), '3D: the bar stands in the right column'],
+      ['2R', (c) => has(c, 'U', Wc, COL['2R']), '2R: the bar is in the right column of the top'],
+      ['U2', (c) => has(c, 'U', Wc, COL['2L']), 'U2: the bar is at the left side of the top'],
+      ['2D', (c) => has(c, 'F', Wc, ROW(4)) && has(c, 'U', Wc, COL['2L']), '2D brings a lying bar from the left side to the front'],
+      ["F'", (c) => has(c, 'F', Wc, COL['2R']), "F' stands it up in the right column"],
+      ['2R', (c) => has(c, 'U', Wc, COL['2L'].concat(COL['2R'])), '2R: 2 bars on top'],
+      ['3U', (c) => has(c, 'F', Wc, ROW(2)), '3U brings a bar from the right side to the front'],
+      ['F', (c) => has(c, 'F', Wc, COL['3R']), 'F stands it up just right of the middle'],
+      ['3R', (c) => has(c, 'U', Wc, COL['2L'].concat(COL['3R'], COL['2R'])), '3R: 3 bars on top'],
+      ['U2', (c) => has(c, 'U', Wc, COL['2L'].concat(COL['3L'], COL['2R'])), 'U2: the open column is just right of the middle'],
+      ['3D2', (c) => has(c, 'F', Wc, ROW(3)), '3D2 brings the last bar from the back'],
+      ["F'", (c) => has(c, 'F', Wc, COL['3R']), "F' stands it up just right of the middle"],
+      ['3R', (c) => whole(c, 'U') && colourOf(H, 'U') === Wc && cells(c, 'U', Wc).length === 16, '3R: the white centre is done'],
+    ]);
+    // general words: the row turns never touch the top, and each moves only its own row; 2R and 3R push the top's column to the back
+    for (const m of ['2U', '3U', '3D', '2D']) { const c = st(H + ' ' + m); check(whole(c, 'U') && cells(c, 'U', Wc).length === 16, L + 'step 1: ' + m + ' never touches the top');
+      const y = { '2U': 1.5, '3U': 0.5, '3D': -0.5, '2D': -1.5 }[m]; check(st(m).filter((x) => outer(x) === 1 && x.pos.join() !== x.home.join()).every((x) => x.home[1] === y), L + 'step 1: ' + m + ' moves only the centre pieces of its own row'); }
+    for (const [m, k] of [['2R', COL['2R']], ['3R', COL['3R']]]) { const c = st(H + ' ' + m); check(k.every((i) => homeFace(at(c, place('U', i))) !== Wc) && cells(c, 'B', Wc).length === 4, L + 'step 1: ' + m + ' pushes the top\'s column to the back'); }
+    check(playOf(g, 12).some((p) => p.play === M1.join(' ') && same(st(p.s), st(S1))), L + 'step 1: the animation plays the whole example');
+    for (const [n, a, b] of [['The first bar', 0, 3], ['A lying bar from the left side', 5, 8], ['A bar for the middle', 8, 11], ['The last bar', 11, 15]]) { const x = byName(n); if (!x) continue;
+      check(x.a[0].m === M1.slice(a, b).join(' ') && same(startOf(x), st(S1 + ' ' + M1.slice(0, a).join(' '))) && same(endOf(x), st(S1 + ' ' + M1.slice(0, b).join(' '))), L + 'step 1 example "' + n + '": the moves of the animation, from the same place'); } }
+
+  // ----- step 2: the yellow centre, white at the bottom -----
+  { const Y = 'U', Wc = 'D', g = stepOf(2), L2 = "2R U2 2R'", L3 = "3R U2 3R'";
+    const wOK = (c) => cells(c, 'D', Wc).length === 16;
+    // the lifts: front column <-> the top's column on the other side; nothing else among the centres
+    for (const [m, fc, uc] of [[L3, COL['3R'], COL['3L']], [L2, COL['2R'], COL['2L']]]) { const c = st(m);
+      const off = ['U', 'D', 'F', 'B', 'L', 'R'].reduce((n, f) => n + 16 - cells(c, f, f).length, 0);
+      check(off === 8 && fc.every((i) => homeFace(at(c, place('F', i))) === Y) && uc.every((i) => homeFace(at(c, place('U', i))) === 'F') && wOK(c), L + 'step 2: ' + m + ' swaps a column of the front with the column on the other side of the top; no other centre piece changes colour'); }
+    check(!wOK(st('3R')), L + 'step 2: 3R alone breaks white');
+    const M2 = ['3U', 'F', L3, '3D', "F'", 'U2', L3, '2D', '3U', L2, '2D2', "F'", 'U2', L2];
+    const S2 = inv(M2.join(' '));
+    { const c = st(S2); check(cells(c, 'U', Y).length === 0 && wOK(c), L + 'step 2 example: no yellow on top at the start, white whole'); }
+    walk('step 2 example', S2, [
+      ['3U', (c) => wOK(c) && has(c, 'F', Y, ROW(2)), '3U brings a yellow bar from the right side'],
+      ['F', (c) => wOK(c) && has(c, 'F', Y, COL['3R']), 'F stands it up just right of the middle'],
+      [L3, (c) => wOK(c) && has(c, 'U', Y, COL['3L']) && cells(c, 'U', Y).length === 4, 'the lift: the bar is on top, white whole'],
+      ['3D', (c) => wOK(c) && has(c, 'F', Y, ROW(3)), '3D brings the next bar'],
+      ["F'", (c) => wOK(c) && has(c, 'F', Y, COL['3R']), "F' stands it up"],
+      ['U2', (c) => wOK(c) && has(c, 'U', Y, COL['3R']), 'U2: the done bar is right above the new bar'],
+      [L3, (c) => wOK(c) && has(c, 'U', Y, COL['3L'].concat(COL['3R'])) && cells(c, 'U', Y).length === 8, 'the lift: both bars on top'],
+      ['2D', (c) => wOK(c) && has(c, 'F', Y, [4, 12, 16]), '2D brings a piece into the right column'],
+      ['3U', (c) => wOK(c) && has(c, 'F', Y, COL['2R']), '3U brings the last piece: a bar'],
+      [L2, (c) => wOK(c) && cells(c, 'U', Y).length === 12 && has(c, 'U', Y, COL['2L']), 'the lift with 2R: 3 bars on top'],
+      ['2D2', (c) => wOK(c) && has(c, 'F', Y, ROW(4)), '2D2 brings the last bar from the back'],
+      ["F'", (c) => wOK(c) && has(c, 'F', Y, COL['2R']), "F' stands it up in the right column"],
+      ['U2', (c) => wOK(c) && has(c, 'U', Y, COL['2R']) && !has(c, 'U', Y, COL['2L']), 'U2: a done bar right above it, the open column on the other side'],
+      [L2, (c) => wOK(c) && cells(c, 'U', Y).length === 16, 'the lift: the yellow centre is done'],
+    ]);
+    // careful: lifting without U2 first brings a yellow bar down
+    { const c = st(S2 + ' ' + M2.slice(0, 5).join(' ') + ' ' + L3); check(cells(c, 'U', Y).length === 4 && has(c, 'F', Y, COL['3R']), L + 'step 2: lifting without turning the top first brings the done bar down (the "careful" line)'); }
+    // a yellow piece stuck on top: its column down, F, the column up: white whole, the piece on the front
+    { const x = byName('A yellow piece stuck on top'); if (x) { const c = startOf(x), e = endOf(x);
+      const strays = COL['2R'].filter((i) => homeFace(at(c, place('U', i))) === Y);
+      check(x.a[0].m === "2R' F 2R" && wOK(c) && wOK(e), L + 'step 2 "stuck on top": 2R\' F 2R, white whole before and after');
+      check(strays.length === 1 && has(c, 'U', Y, COL['3L'].concat(COL['3R'])) && has(e, 'U', Y, COL['3L'].concat(COL['3R'])) && COL['2R'].every((i) => homeFace(at(e, place('U', i))) !== Y) && cells(e, 'F', Y).length === cells(c, 'F', Y).length + 1, L + 'step 2 "stuck on top": one yellow piece alone in the right column of the top goes to the front; the done bars stay'); } }
+    check(playOf(g, 11).some((p) => p.play === M2.join(' ') && same(st(p.s), st(S2))), L + 'step 2: the animation plays the whole example');
+    for (const [n, a, b] of [['The lift', 2, 3], ['A bar under a done bar', 5, 7], ['Two pieces into a bar', 7, 10], ['The last yellow bar', 10, 14]]) { const x = byName(n); if (!x) continue;
+      check(x.a[0].m === M2.slice(a, b).join(' ') && same(startOf(x), st(S2 + ' ' + M2.slice(0, a).join(' '))), L + 'step 2 example "' + n + '": the moves of the animation, from the same place'); } }
+
+  // ----- step 3: the last four centres, white on the left, yellow on the right -----
+  { const H = 'z', HL = 'z x x';
+    check(colourOf(H, 'L') === 'D' && colourOf(H, 'R') === 'U', L + 'step 3: white on the left, yellow on the right');
+    check(colourOf(H, 'F') === 'F' && colourOf(H, 'U') === 'L' && colourOf(H, 'B') === 'B' && colourOf(H, 'D') === 'R', L + 'step 3: going up from the front over the top: blue, orange, green, red');
+    { const c = st(H), k = c.find((x) => x.pos.join() === [-E, E, E].join()); const sides = ['L', 'R', 'U', 'D', 'F', 'B'].filter((f) => k.home[AX[f][0]] === AX[f][1] * E).sort().join('');
+      check(sides === 'DFL', L + 'step 3: the corner at the front top left is white, blue and orange'); }
+    const wy = (c) => whole(c, 'L') && whole(c, 'R') && colourOf(H, 'L') === 'D';
+    for (const m of ['U', 'F', 'D', 'B', 'R', 'L', "2R U2 2R'", "3R U2 3R'"]) check(wy(st(H + ' ' + m)), L + 'step 3: ' + m + ' keeps white and yellow whole');
+    for (const m of ['2U', '3U', '3D', '2D']) check(!(whole(st(H + ' ' + m), 'L') && whole(st(H + ' ' + m), 'R')), L + 'step 3: ' + m + ' breaks white and yellow');
+    check(colourOf(H + ' x', 'B') === colourOf(H, 'U') && colourOf(H + ' x x', 'D') === colourOf(H, 'U') && colourOf(H + ' x x', 'B') === colourOf(H + ' x', 'U'), L + 'step 3: x takes the done top to the back; after x again the 2 done centres are at the back and at the bottom');
+    // the trick: 4 versions, one for each kind of centre piece
+    const TR = [["2R' F 2L F' 2R F 2L'", 16, 'The trick: bottom right corner'], ["2R' F 3R' F' 2R F 3R", 8, 'The trick: second from the top'], ["2R' F 3L F' 2R F 3L'", 12, 'The trick: third from the top'], ["3R' F 3L F' 3R F 3L'", 11, 'The trick: in the middle 4']];
+    const top = colourOf(HL, 'U'), fr = colourOf(HL, 'F');
+    for (const [m, k, n] of TR) {
+      check(['B', 'D', 'L', 'R'].every((f) => whole(st(HL + ' ' + m), f)), L + 'step 3: ' + m + ' keeps the 4 done centres whole');
+      const c = st(HL + ' ' + inv(m));
+      check(cells(c, 'U', fr).join() === String(k) && cells(c, 'F', top).join() === String(k), L + 'step 3 trick (' + n + '): the front misses place ' + k + ', the top holds its piece at the same place');
+      check(centresWhole(apply(st(HL + ' ' + inv(m)), m)), L + 'step 3 trick (' + n + '): ' + m + ' brings it in, all centres whole');
+      const x = byName(n); check(!!x && x.a[0].m === m && same(startOf(x), st(HL + ' ' + inv(m))), L + 'step 3 trick (' + n + '): the example card is this case'); }
+    // following the words solves the last 2 centres: many mixed cases, by the rule of the step
+    { const ORB = [[1, 4, 13, 16], [2, 8, 15, 9], [3, 12, 14, 5], [6, 7, 11, 10]], TGT = [16, 8, 12, 11], ALG = [TR[0][0], TR[1][0], TR[2][0], TR[3][0]];
+      let seed = 11; const rnd = (n) => { seed = (seed * 16807) % 2147483647; return seed % n; };
+      const all = ALG.concat(ALG.map(inv), ['U', 'F']);
+      let ok = 0, most = 0; const NN = 300;
+      for (let t = 0; t < NN; t++) { const mix = []; for (let i = 0; i < 40; i++) mix.push(all[rnd(all.length)]); const c = st(HL + ' ' + mix.join(' '));
+        let n = 0, guard = 0;
+        while (cells(c, 'F', fr).length < 16 && guard++ < 60) {
+          const wrong = []; for (let i = 1; i <= 16; i++) if (homeFace(at(c, place('F', i))) !== fr) wrong.push(i);
+          const o = ORB.findIndex((r) => r.includes(wrong[0])), k = TGT[o];
+          let g2 = 0; while (homeFace(at(c, place('F', k))) === fr && g2++ < 4) apply(c, 'F');
+          g2 = 0; while (homeFace(at(c, place('U', k))) !== fr && g2++ < 4) apply(c, 'U');
+          if (homeFace(at(c, place('F', k))) === fr || homeFace(at(c, place('U', k))) !== fr) break;
+          apply(c, ALG[o]); n++; }
+        if (centresWhole(c)) { ok++; most = Math.max(most, n); } }
+      check(ok === NN, L + 'step 3: following the step\'s words (a wrong place, line both up, the trick for that place) solves ' + ok + ' of ' + NN + ' mixed last-two-centres cases');
+      console.log(L + 'step 3: the trick rule solved ' + ok + ' of ' + NN + ' mixed last-two-centres cases, at most ' + most + ' tricks'); }
+    // the 2 centre swaps
+    for (const [n, m, a, b] of [['Swap front and back centres', '3Rw2 B2 F2 3Rw2', 'F', 'B'], ['Swap top and front centres', "3Rw' F2 3Rw 3Lw F2 3Lw'", 'U', 'F']]) { const x = byName(n); if (!x) continue; const c = startOf(x);
+      check(x.a[0].m === m && cells(c, a, b).length === 16 && cells(c, b, a).length === 16 && centresWhole(endOf(x)), L + 'step 3 "' + n + '": the 2 centres are in each other\'s places; after ' + m + ' all whole'); } }
+
+  // ----- step 4: the edges -----
+  { const FLIP = "R U R' F R' F' R";
+    const SL = ['UF', 'UR', 'UB', 'UL', 'DF', 'DR', 'DB', 'DL', 'FR', 'FL', 'BR', 'BL'];
+    const inEdge = (s) => C.posList(s + ':e', E).map((p) => p.join());
+    const homeSlot = (y) => SL.find((s) => inEdge(s).includes(y.home.join()));
+    const pcs = (c, s) => [1, 2, 3, 4].map((i) => at(c, C.posList(s + ':e' + i, E)[0]));
+    const fits = (a, b) => homeSlot(a) === homeSlot(b) && a.rot.join() === b.rot.join();
+    const joined = (c, s) => { const p = pcs(c, s); return p.every((y) => fits(y, p[0])); };
+    const open = (c) => SL.filter((s) => !joined(c, s));
+    check(C.posList('FR:e1', E)[0][1] === 1.5 && C.posList('FR:e4', E)[0][1] === -1.5 && C.posList('UF:e1', E)[0][0] === -1.5, L + 'step 4: FR:e1 is the top piece, FR:e4 the bottom piece; UF:e1 the left piece');
+    // the flip turns the front right edge upside down: row r goes to row 5 - r; the front left edge and the centres stay
+    { const c = st(FLIP), fr = pcs(c, 'FR'); check([0, 1, 2, 3].every((i) => fr[i].home.join() === C.posList('FR:e' + (4 - i), E)[0].join()) && pcs(c, 'FL').every((y) => y.pos.join() === y.home.join()) && centresWhole(c), L + 'step 4: the flip turns the front right edge upside down (the gap moves to the other end)'); }
+    // each row turn moves only its own row of the middle edges
+    for (const [m, r] of [["2U'", 1], ["3U'", 2], ['3D', 3], ['2D', 4]]) { const c = st(m); const fl = C.posList('FL:e' + r, E)[0].join(); check(at(c, C.posList('FR:e' + r, E)[0]).home.join() === fl && [1, 2, 3, 4].filter((i) => i !== r).every((i) => pcs(c, 'FR')[i - 1].home.join() === C.posList('FR:e' + i, E)[0].join()), L + 'step 4: ' + m + ' brings the piece of row ' + r + ' from the front left to the front right, the other rows stay'); }
+    { const x = byName('Join, put away, undo'); if (x) { const c = startOf(x), fr = pcs(c, 'FR'), fl = pcs(c, 'FL');
+      check(x.a[0].m === "3U' R U R' 3U", L + 'step 4 "Join": the moves');
+      check(centresWhole(c) && fits(fr[0], fr[2]) && fits(fr[2], fr[3]) && !fits(fr[1], fr[0]) && homeSlot(fl[1]) === homeSlot(fr[0]), L + 'step 4 "Join": the front right edge has a gap in row 2, the piece is at the front left in row 2');
+      const c1 = apply(startOf(x), "3U'"); check(joined(c1, 'FR') && !joined(c1, 'UB'), L + "step 4 \"Join\": 3U' joins; the edge at the back of the top is open");
+      const c2 = apply(c1, "R U R'"); check(joined(c2, 'UF') && homeSlot(pcs(c2, 'UF')[0]) === homeSlot(fr[0]) && !joined(c2, 'FR'), L + "step 4 \"Join\": R U R' puts the joined edge up and brings an open edge down");
+      const c3 = apply(c2, '3U'); check(centresWhole(c3) && joined(c3, 'UF') && same(c3, endOf(x)), L + 'step 4 "Join": 3U makes the centres whole, the joined edge stays on top'); } }
+    { const x = byName('Gap at the top: flip first'); if (x) { const c = startOf(x), fr = pcs(c, 'FR'), fl = pcs(c, 'FL');
+      check(x.a[0].m === FLIP + " 2D R U R' 2D'", L + 'step 4 "flip first": the moves');
+      check(centresWhole(c) && fits(fr[1], fr[2]) && fits(fr[2], fr[3]) && !fits(fr[0], fr[1]) && homeSlot(fl[3]) === homeSlot(fr[1]), L + 'step 4 "flip first": the gap is in the top row, the piece at the front left in the bottom row');
+      check(["2U'", "3U'", '3D', '2D', '2U', '3U', "3D'", "2D'"].every((m) => !joined(apply(startOf(x), m), 'FR')), L + 'step 4 "flip first": no row turn joins before the flip');
+      const c1 = apply(startOf(x), FLIP), f1 = pcs(c1, 'FR'); check(fits(f1[0], f1[1]) && fits(f1[1], f1[2]) && !fits(f1[2], f1[3]), L + 'step 4 "flip first": after the flip the gap is in the bottom row');
+      const c2 = apply(c1, '2D'); check(joined(c2, 'FR') && !joined(c2, 'UB'), L + 'step 4 "flip first": 2D joins; an open edge is at the back of the top');
+      const c3 = apply(c2, "R U R' 2D'"); check(centresWhole(c3) && joined(c3, 'UF') && !joined(c3, 'FR'), L + 'step 4 "flip first": put away, centres whole'); } }
+    { const x = byName('The last 2 edges: slice, flip, slice'); if (x) { const c = startOf(x);
+      check(x.a[0].m === "3U' " + FLIP + ' 3U', L + 'step 4 slice-flip-slice: the moves');
+      check(centresWhole(c) && open(c).join() === 'FR,FL', L + 'step 4 slice-flip-slice: only the front right and the front left edge are open');
+      check(looks3(endOf(x)), L + 'step 4 slice-flip-slice: every edge joined after'); } }
+    { const PAR = "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 4Rw' U2 Rw U2 Rw' U2 Rw'", x = byName('The edge fix'); if (x) { const c = startOf(x), uf = pcs(c, 'UF');
+      check(x.a[0].m === PAR, L + 'step 4: the edge fix as written in the video\'s description');
+      check(open(c).join() === 'UF' && centresWhole(c) && uf.every((y) => homeSlot(y) === 'UF') && uf[1].home.join() === uf[1].pos.join() && uf[2].home.join() === uf[2].pos.join() && uf[0].home[0] === -uf[0].pos[0] && uf[3].home[0] === -uf[3].pos[0], L + 'step 4 edge fix: only the top front edge is open, its 2 outer pieces the other way round, the inner pieces in place');
+      check(pcs(c, 'UL').every((y) => homeSlot(y) === 'UR') && pcs(c, 'UR').every((y) => homeSlot(y) === 'UL'), L + 'step 4 edge fix: it also swaps the left and the right edge on top');
+      check(looks3(endOf(x)), L + 'step 4 edge fix: every edge joined after');
+      // the 2 inner pieces the other way round instead: the same moves make all 4 show the same colours (the edge looks like a 3x3 edge)
+      const OLLP = "3Rw U2 x 3Rw U2 3Rw U2 3Rw' U2 3Lw U2 3Rw' U2 3Rw U2 3Rw' U2 3Rw'";
+      const ci = st(inv(OLLP + ' ' + PAR)), ui = pcs(ci, 'UF');
+      check(open(ci).join() === 'UF' && ui[0].home.join() === ui[0].pos.join() && ui[3].home.join() === ui[3].pos.join() && ui[1].home[0] === -ui[1].pos[0], L + 'step 4 edge fix: a case with only the 2 inner pieces the other way round');
+      check(looks3(apply(ci, PAR)), L + 'step 4 edge fix: in that case the same moves make every edge whole'); } }
     for (const p of stepOf(4).pics.filter((q) => q.play)) { const k = stepOf(4).c.find((x) => x.a[0].m === p.play); check(!!k && same(st(p.s), startOf(k)), L + 'step 4: the animation ' + p.play + ' is an example, from its start'); }
   }
 }

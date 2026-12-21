@@ -723,7 +723,7 @@
   // 'F:c3' = one of them (counted from the top left as you look at that side, row by row), [x, y, z] = one place. Else as namedPos.
   function posList(name, e) {
     if (Array.isArray(name)) return [name];
-    const m = /^([RLUDFB]+):([ce])(\d?)$/.exec(name);
+    const m = /^([RLUDFB]+):([ce])(\d{0,2})$/.exec(name);
     if (!m) return [namedPos(name, e)];
     const fixed = m[1].split('').map((ch) => NAMEDIR[ch]), out = [], inn = [];
     for (let v = -e + 1; v <= e - 1; v++) inn.push(v);

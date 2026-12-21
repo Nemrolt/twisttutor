@@ -36,7 +36,7 @@
     // On the 6x6, steps 8 and 10 hold the two parity fixes: they show the 6x6 video's chapter "3x3 stage and parity" (8:57); where inside it
     // each fix starts is not marked (not confirmed).
     '5x5': { v: V.jp5, steps: { 1: [V.jp5, 0], 2: [V.jp5, 35], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp3, 345], 9: [V.jp3, 388], 10: [V.jp3, 438], 11: [V.jp3, 501] } },
-    '6x6': { v: V.jp6, steps: { 1: [V.jp6, 0], 2: [V.jp6, 134], 3: [V.jp6, 286], 4: [V.jp6, 482], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp6, 537], 9: [V.jp3, 388], 10: [V.jp6, 537], 11: [V.jp3, 501] } }, // chapters: remaining centres 2:14, basic edge pairing 4:46, edge parity 8:02, 3x3 stage and parity 8:57
+    '6x6': { v: V.jp6, steps: { 1: [V.jp6, 0], 2: [V.jp6, 47], 3: [V.jp6, 134], 4: [V.jp6, 286], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp6, 557], 9: [V.jp3, 388], 10: [V.jp6, 595], 11: [V.jp3, 501] } }, // chapters (read 2026-12-21): white centre 0:00, yellow centre 0:47, remaining centres 2:14, basic edge pairing 4:46, edge parity 8:02, 3x3 stage and parity 8:57; inside that chapter, from the transcript: the flipped edge 9:17, the corner case 9:55
     Pyraminx: { v: V.pxP, steps: { 2: [V.pxP, 13], 3: [V.pxP, 80], 4: [V.pxP, 291] } },
     Skewb: { v: V.pxS, steps: { 2: [V.pxS, 30], 3: [V.pxS, 293], 4: [V.pxS, 354], 5: [V.pxS, 384] } },
     Megaminx: { v: V.jpM, steps: { 2: [V.jpM, 0], 3: [V.jpM, 70], 4: [V.jpM, 178], 5: [V.jpM, 229] } },

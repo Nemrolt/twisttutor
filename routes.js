@@ -144,11 +144,15 @@
     '5x5/beginner/3-join-the-edges/': '5x5/beginner/4-edges/',
     '5x5/beginner/4-last-edges/': '5x5/beginner/4-edges/',
     // 6x6, v60 and v61
-    '6x6/beginner/2-first-two-centres/': '6x6/beginner/1-first-two-centres/',
-    '6x6/beginner/3-last-four-centres/': '6x6/beginner/2-last-four-centres/',
-    '6x6/beginner/4-join-the-edges/': '6x6/beginner/3-join-the-edges/',
-    '6x6/beginner/5-last-edge/': '6x6/beginner/4-last-edge/',
+    '6x6/beginner/2-first-two-centres/': '6x6/beginner/1-white-centre/',
+    '6x6/beginner/4-join-the-edges/': '6x6/beginner/4-edges/',
+    '6x6/beginner/5-last-edge/': '6x6/beginner/4-edges/',
     '6x6/beginner/6-solve-it-like-a-3x3-with-parity/': '6x6/beginner/5-white-cross/',
+    // 6x6 steps of v62 (renamed in v64)
+    '6x6/beginner/1-first-two-centres/': '6x6/beginner/1-white-centre/',
+    '6x6/beginner/2-last-four-centres/': '6x6/beginner/3-last-four-centres/',
+    '6x6/beginner/3-join-the-edges/': '6x6/beginner/4-edges/',
+    '6x6/beginner/4-last-edge/': '6x6/beginner/4-edges/',
   };
   // an old address ('de/5x5/beginner/2-first-two-centres/') -> its new address in the same language, or null
   function moved(rel) {

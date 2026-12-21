@@ -117,11 +117,14 @@ const MOVED = {
 '5x5/beginner/2-last-four-centres/': '5x5/beginner/3-last-four-centres/',
 '5x5/beginner/3-join-the-edges/': '5x5/beginner/4-edges/',
 '5x5/beginner/4-last-edges/': '5x5/beginner/4-edges/',
-'6x6/beginner/2-first-two-centres/': '6x6/beginner/1-first-two-centres/',
-'6x6/beginner/3-last-four-centres/': '6x6/beginner/2-last-four-centres/',
-'6x6/beginner/4-join-the-edges/': '6x6/beginner/3-join-the-edges/',
-'6x6/beginner/5-last-edge/': '6x6/beginner/4-last-edge/',
+'6x6/beginner/2-first-two-centres/': '6x6/beginner/1-white-centre/',
+'6x6/beginner/4-join-the-edges/': '6x6/beginner/4-edges/',
+'6x6/beginner/5-last-edge/': '6x6/beginner/4-edges/',
 '6x6/beginner/6-solve-it-like-a-3x3-with-parity/': '6x6/beginner/5-white-cross/',
+'6x6/beginner/1-first-two-centres/': '6x6/beginner/1-white-centre/',
+'6x6/beginner/2-last-four-centres/': '6x6/beginner/3-last-four-centres/',
+'6x6/beginner/3-join-the-edges/': '6x6/beginner/4-edges/',
+'6x6/beginner/4-last-edge/': '6x6/beginner/4-edges/',
 };
 function moved(rel) {
 const r = split(rel); let p = r.path;
@@ -772,7 +775,7 @@ const NAMEDIR = { R: [0, 1], L: [0, -1], U: [1, 1], D: [1, -1], F: [2, 1], B: [2
 function namedPos(name, e) { if (Array.isArray(name)) return name; const p = [0, 0, 0]; for (const ch of name) { const a = NAMEDIR[ch]; if (a) p[a[0]] = a[1] * e; } return p; }
 function posList(name, e) {
 if (Array.isArray(name)) return [name];
-const m = /^([RLUDFB]+):([ce])(\d?)$/.exec(name);
+const m = /^([RLUDFB]+):([ce])(\d{0,2})$/.exec(name);
 if (!m) return [namedPos(name, e)];
 const fixed = m[1].split('').map((ch) => NAMEDIR[ch]), out = [], inn = [];
 for (let v = -e + 1; v <= e - 1; v++) inn.push(v);

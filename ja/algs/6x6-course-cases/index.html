@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1020">
-<meta name="description" content="6x6コースのパターンです。 6x6の6x6 コースのパターン全41パターンを図と最良の手順で。無料のトレーナーで練習できます。">
+<meta name="description" content="6x6コースのパターンです。 6x6の6x6 コースのパターン全52パターンを図と最良の手順で。無料のトレーナーで練習できます。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/algs/6x6-course-cases/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TwistMentor">
-<meta property="og:title" content="6x6 コースのパターン 手順一覧：全41パターン図解 - TwistMentor">
-<meta property="og:description" content="6x6コースのパターンです。 6x6の6x6 コースのパターン全41パターンを図と最良の手順で。無料のトレーナーで練習できます。">
+<meta property="og:title" content="6x6 コースのパターン 手順一覧：全52パターン図解 - TwistMentor">
+<meta property="og:description" content="6x6コースのパターンです。 6x6の6x6 コースのパターン全52パターンを図と最良の手順で。無料のトレーナーで練習できます。">
 <meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/algs/6x6-course-cases/">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TwistMentor">
 <meta name="twitter:card" content="summary_large_image">
-<title>6x6 コースのパターン 手順一覧：全41パターン図解 - TwistMentor</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"6x6","item":"https://nemrolt.github.io/twisttutor/ja/6x6/"},{"@type":"ListItem","position":3,"name":"手順","item":"https://nemrolt.github.io/twisttutor/ja/algs/"},{"@type":"ListItem","position":4,"name":"6x6 コースのパターン 手順一覧：全41パターン図解","item":"https://nemrolt.github.io/twisttutor/ja/algs/6x6-course-cases/"}]}</script>
+<title>6x6 コースのパターン 手順一覧：全52パターン図解 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"6x6","item":"https://nemrolt.github.io/twisttutor/ja/6x6/"},{"@type":"ListItem","position":3,"name":"手順","item":"https://nemrolt.github.io/twisttutor/ja/algs/"},{"@type":"ListItem","position":4,"name":"6x6 コースのパターン 手順一覧：全52パターン図解","item":"https://nemrolt.github.io/twisttutor/ja/algs/6x6-course-cases/"}]}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <script>
   // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
@@ -41,12 +41,12 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=e31a6e1a" defer></script>
+<script src="../../../tt-load.js?v=5598d7a1" defer></script>
 <link rel="stylesheet" href="../../../app.css?v=d7235c26">
 <link rel="preload" as="script" href="../../../i18n.js?v=03535645">
-<link rel="preload" as="script" href="../../../lang/ja.js?v=641af44d">
-<link rel="preload" as="script" href="../../../bundle/data.js?v=ddea2104">
-<link rel="preload" as="script" href="../../../bundle/app.js?v=67cb9a45">
+<link rel="preload" as="script" href="../../../lang/ja.js?v=42d711c3">
+<link rel="preload" as="script" href="../../../bundle/data.js?v=5fc933a7">
+<link rel="preload" as="script" href="../../../bundle/app.js?v=5a565128">
 </head>
 <body>
 <noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
@@ -56,17 +56,17 @@
   <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
   <button id="streak" class="btn" title="Your progress">🔥 0</button>
 </header>
-<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/6x6/">6x6</a> › <a href="../../../ja/algs/">手順</a> › <span aria-current="page">6x6 コースのパターン 手順一覧：全41パターン図解</span></nav><h1>6x6 コースのパターン 手順一覧：全41パターン図解</h1><p class="lead">6x6コースのパターンです。</p><p>6x6コースの回し方を1か所にまとめました。センター、色のチェック、エッジを返す動き、さいごのエッジ、3x3の段階の2つのパリティです。センターとエッジのあとは、6x6 を3x3と同じようにそろえます。</p>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/6x6/">6x6</a> › <a href="../../../ja/algs/">手順</a> › <span aria-current="page">6x6 コースのパターン 手順一覧：全52パターン図解</span></nav><h1>6x6 コースのパターン 手順一覧：全52パターン図解</h1><p class="lead">6x6コースのパターンです。</p><p>6x6コースの回し方を1か所にまとめました。センター、色のチェック、エッジを返す動き、さいごのエッジ、3x3の段階の2つのパリティです。センターとエッジのあとは、6x6 を3x3と同じようにそろえます。</p>
 <h2>6x6・はじめる前に・文字と4手</h2>
 <ul class="cases"><li><img src="../../../pics/6x6-course-cases/right-4-moves.svg" alt="右手の4手の図" width="96" height="96" loading="lazy" decoding="async"><b>右手の4手</b><br><code class="notr">R U R' U'</code></li><li><img src="../../../pics/6x6-course-cases/left-4-moves.svg" alt="左手の4手の図" width="96" height="96" loading="lazy" decoding="async"><b>左手の4手</b><br><code class="notr">L' U' L U</code></li><li><img src="../../../pics/6x6-course-cases/wide-turn-rw.svg" alt="ワイドターン Rwの図" width="96" height="96" loading="lazy" decoding="async"><b>ワイドターン Rw</b><br><code class="notr">Rw</code></li><li><img src="../../../pics/6x6-course-cases/wide-turn-uw.svg" alt="ワイドターン Uwの図" width="96" height="96" loading="lazy" decoding="async"><b>ワイドターン Uw</b><br><code class="notr">Uw</code></li><li><img src="../../../pics/6x6-course-cases/wide-turn-lw.svg" alt="ワイドターン Lwの図" width="96" height="96" loading="lazy" decoding="async"><b>ワイドターン Lw</b><br><code class="notr">Lw</code></li><li><img src="../../../pics/6x6-course-cases/inner-turn-2r.svg" alt="内側のターン 2Rの図" width="96" height="96" loading="lazy" decoding="async"><b>内側のターン 2R</b><br><code class="notr">2R</code></li><li><img src="../../../pics/6x6-course-cases/wide-turn-3rw.svg" alt="ワイドターン 3Rwの図" width="96" height="96" loading="lazy" decoding="async"><b>ワイドターン 3Rw</b><br><code class="notr">3Rw</code></li><li><img src="../../../pics/6x6-course-cases/inner-turn-3r.svg" alt="内側のターン 3Rの図" width="96" height="96" loading="lazy" decoding="async"><b>内側のターン 3R</b><br><code class="notr">3R</code></li><li><img src="../../../pics/6x6-course-cases/whole-cube-x.svg" alt="キューブ全体の回転 xの図" width="96" height="96" loading="lazy" decoding="async"><b>キューブ全体の回転 x</b><br><code class="notr">x</code></li></ul>
-<h2>6x6・ステップ1・さいしょの2つのセンター</h2>
-<ul class="cases"><li><img src="../../../pics/6x6-course-cases/swap-a-column.svg" alt="1列を入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>1列を入れかえる</b><br><code class="notr">U' 3R U 3R'</code></li></ul>
-<h2>6x6・ステップ2・のこり4つのセンター</h2>
-<ul class="cases"><li><img src="../../../pics/6x6-course-cases/one-piece-swapped.svg" alt="ピース1つを入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>ピース1つを入れかえる</b><br><code class="notr">3L' U 3R U' 3L U 3R'</code></li><li><img src="../../../pics/6x6-course-cases/swap-front-and-back-centres.svg" alt="前とうしろのセンターを入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>前とうしろのセンターを入れかえる</b><br><code class="notr">3Rw2 B2 F2 3Rw2</code></li><li><img src="../../../pics/6x6-course-cases/swap-top-and-front-centres.svg" alt="上と前のセンターを入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>上と前のセンターを入れかえる</b><br><code class="notr">3Rw' F2 3Rw 3Lw F2 3Lw'</code></li></ul>
-<h2>6x6・ステップ3・エッジをつなぐ</h2>
-<ul class="cases"><li><img src="../../../pics/6x6-course-cases/flip-an-edge.svg" alt="エッジをひっくり返すの図" width="96" height="96" loading="lazy" decoding="async"><b>エッジをひっくり返す</b><br><code class="notr">R U R' F R' F' R</code></li></ul>
-<h2>6x6・ステップ4・さいごのエッジ</h2>
-<ul class="cases"><li><img src="../../../pics/6x6-course-cases/outer-pieces-swapped.svg" alt="外側のピースが入れかわるの図" width="96" height="96" loading="lazy" decoding="async"><b>外側のピースが入れかわる</b><br><code class="notr">2R2 B2 U2 2L U2 2R' U2 2R U2 F2 2R F2 2L' B2 2R2</code></li><li><img src="../../../pics/6x6-course-cases/inner-pieces-swapped.svg" alt="内側のピースが入れかわるの図" width="96" height="96" loading="lazy" decoding="async"><b>内側のピースが入れかわる</b><br><code class="notr">3R2 B2 U2 3L U2 3R' U2 3R U2 F2 3R F2 3L' B2 3R2</code></li><li><img src="../../../pics/6x6-course-cases/one-inner-piece-in-the-wrong-edge.svg" alt="内側のピース1つがちがうエッジにあるの図" width="96" height="96" loading="lazy" decoding="async"><b>内側のピース1つがちがうエッジにある</b><br><code class="notr">3L' U2 3L' U2 F2 3L' F2 3R U2 3R' U2 3L2</code></li></ul>
+<h2>6x6・ステップ1・白のセンター</h2>
+<ul class="cases"><li><img src="../../../pics/6x6-course-cases/the-first-bar.svg" alt="さいしょのバーの図" width="96" height="96" loading="lazy" decoding="async"><b>さいしょのバー</b><br><code class="notr">2U L' 3D</code></li><li><img src="../../../pics/6x6-course-cases/a-lying-bar-from-the-left-side.svg" alt="左の面からねているバーの図" width="96" height="96" loading="lazy" decoding="async"><b>左の面からねているバー</b><br><code class="notr">2D F' 2R</code></li><li><img src="../../../pics/6x6-course-cases/a-bar-for-the-middle.svg" alt="まん中のバーの図" width="96" height="96" loading="lazy" decoding="async"><b>まん中のバー</b><br><code class="notr">3U F 3R</code></li><li><img src="../../../pics/6x6-course-cases/the-last-bar.svg" alt="さいごのバーの図" width="96" height="96" loading="lazy" decoding="async"><b>さいごのバー</b><br><code class="notr">U2 3D2 F' 3R</code></li></ul>
+<h2>6x6・ステップ2・黄色のセンター</h2>
+<ul class="cases"><li><img src="../../../pics/6x6-course-cases/the-lift.svg" alt="エレベーターの図" width="96" height="96" loading="lazy" decoding="async"><b>エレベーター</b><br><code class="notr">3R U2 3R'</code></li><li><img src="../../../pics/6x6-course-cases/a-bar-under-a-done-bar.svg" alt="できたバーの下にバーの図" width="96" height="96" loading="lazy" decoding="async"><b>できたバーの下にバー</b><br><code class="notr">U2 3R U2 3R'</code></li><li><img src="../../../pics/6x6-course-cases/two-pieces-into-a-bar.svg" alt="ピース2つでバーを作るの図" width="96" height="96" loading="lazy" decoding="async"><b>ピース2つでバーを作る</b><br><code class="notr">2D 3U 2R U2 2R'</code></li><li><img src="../../../pics/6x6-course-cases/the-last-yellow-bar.svg" alt="さいごの黄色いバーの図" width="96" height="96" loading="lazy" decoding="async"><b>さいごの黄色いバー</b><br><code class="notr">2D2 F' U2 2R U2 2R'</code></li><li><img src="../../../pics/6x6-course-cases/a-yellow-piece-stuck-on-top.svg" alt="上に入りこんだ黄色いピースの図" width="96" height="96" loading="lazy" decoding="async"><b>上に入りこんだ黄色いピース</b><br><code class="notr">2R' F 2R</code></li></ul>
+<h2>6x6・ステップ3・のこり4つのセンター</h2>
+<ul class="cases"><li><img src="../../../pics/6x6-course-cases/the-trick-bottom-right-corner.svg" alt="わざ：右下の角の図" width="96" height="96" loading="lazy" decoding="async"><b>わざ：右下の角</b><br><code class="notr">2R' F 2L F' 2R F 2L'</code></li><li><img src="../../../pics/6x6-course-cases/the-trick-second-from-the-top.svg" alt="わざ：上から2番目の図" width="96" height="96" loading="lazy" decoding="async"><b>わざ：上から2番目</b><br><code class="notr">2R' F 3R' F' 2R F 3R</code></li><li><img src="../../../pics/6x6-course-cases/the-trick-third-from-the-top.svg" alt="わざ：上から3番目の図" width="96" height="96" loading="lazy" decoding="async"><b>わざ：上から3番目</b><br><code class="notr">2R' F 3L F' 2R F 3L'</code></li><li><img src="../../../pics/6x6-course-cases/the-trick-in-the-middle-4.svg" alt="わざ：まん中の4つの図" width="96" height="96" loading="lazy" decoding="async"><b>わざ：まん中の4つ</b><br><code class="notr">3R' F 3L F' 3R F 3L'</code></li><li><img src="../../../pics/6x6-course-cases/swap-front-and-back-centres.svg" alt="前とうしろのセンターを入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>前とうしろのセンターを入れかえる</b><br><code class="notr">3Rw2 B2 F2 3Rw2</code></li><li><img src="../../../pics/6x6-course-cases/swap-top-and-front-centres.svg" alt="上と前のセンターを入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>上と前のセンターを入れかえる</b><br><code class="notr">3Rw' F2 3Rw 3Lw F2 3Lw'</code></li></ul>
+<h2>6x6・ステップ4・エッジ</h2>
+<ul class="cases"><li><img src="../../../pics/6x6-course-cases/join-put-away-undo.svg" alt="つなぐ、しまう、もどすの図" width="96" height="96" loading="lazy" decoding="async"><b>つなぐ、しまう、もどす</b><br><code class="notr">3U' R U R' 3U</code></li><li><img src="../../../pics/6x6-course-cases/gap-at-the-top-flip-first.svg" alt="すき間が上：さきにうら返すの図" width="96" height="96" loading="lazy" decoding="async"><b>すき間が上：さきにうら返す</b><br><code class="notr">R U R' F R' F' R 2D R U R' 2D'</code></li><li><img src="../../../pics/6x6-course-cases/the-last-2-edges-slice-flip-slice.svg" alt="さいごの2本のエッジ：スライス、うら返し、スライスの図" width="96" height="96" loading="lazy" decoding="async"><b>さいごの2本のエッジ：スライス、うら返し、スライス</b><br><code class="notr">3U' R U R' F R' F' R 3U</code></li><li><img src="../../../pics/6x6-course-cases/the-edge-fix.svg" alt="エッジ直しの図" width="96" height="96" loading="lazy" decoding="async"><b>エッジ直し</b><br><code class="notr">Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 4Rw' U2 Rw U2 Rw' U2 Rw'</code></li></ul>
 <h2>6x6・ステップ5・白のクロス</h2>
 <ul class="cases"><li><img src="../../../pics/6x6-course-cases/edge-in-the-bottom.svg" alt="エッジが下にあるの図" width="96" height="96" loading="lazy" decoding="async"><b>エッジが下にある</b><br><code class="notr">D' F2</code></li><li><img src="../../../pics/6x6-course-cases/it-came-up-flipped.svg" alt="うら返しで上がったの図" width="96" height="96" loading="lazy" decoding="async"><b>うら返しで上がった</b><br><code class="notr">F U' R U</code></li><li><img src="../../../pics/6x6-course-cases/edge-in-the-middle-layer.svg" alt="エッジが真ん中の層にあるの図" width="96" height="96" loading="lazy" decoding="async"><b>エッジが真ん中の層にある</b><br><code class="notr">R' D' R</code></li><li><img src="../../../pics/6x6-course-cases/on-top-wrong-place.svg" alt="上にあるけど、場所がちがうの図" width="96" height="96" loading="lazy" decoding="async"><b>上にあるけど、場所がちがう</b><br><code class="notr">R2</code></li></ul>
 <h2>6x6・ステップ6・白のコーナー</h2>
