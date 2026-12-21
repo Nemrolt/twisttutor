@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/3x3/roux/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="まず両がわに2つのブロック、そのあと上の層。CFOPよりターンが少なく、キューブ全体はほとんど回しません。 6ステップでRouxの解き方を最後まで。上のコーナーは、まず簡単な方法で、2回に分けて見ます。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/3x3/roux/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="ルー法（Roux）：ルービックキューブのステップごとのコース - TwistMentor">
+<meta property="og:description" content="まず両がわに2つのブロック、そのあと上の層。CFOPよりターンが少なく、キューブ全体はほとんど回しません。 6ステップでRouxの解き方を最後まで。上のコーナーは、まず簡単な方法で、2回に分けて見ます。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/3x3/roux/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>ルー法（Roux）：ルービックキューブのステップごとのコース - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"ルービックキューブ（3x3）","item":"https://nemrolt.github.io/twisttutor/ja/3x3/"},{"@type":"ListItem","position":3,"name":"ルー法（Roux）：ルービックキューブのステップごとのコース","item":"https://nemrolt.github.io/twisttutor/ja/3x3/roux/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">ルー法（Roux）：ルービックキューブのステップごとのコース</span></nav><h1>ルー法（Roux）：ルービックキューブのステップごとのコース</h1><p class="lead">まず両がわに2つのブロック、そのあと上の層。CFOPよりターンが少なく、キューブ全体はほとんど回しません。 6ステップでRouxの解き方を最後まで。上のコーナーは、まず簡単な方法で、2回に分けて見ます。</p>
+<p>RouxメソッドはCFOPの次に大きいスピード用の方法です。左と右に2つのブロックを作って、上のコーナーを解き、最後の6つのエッジを2種類の回しだけで仕上げます。CFOPより手数が少なく、キューブ全体を回すこともほとんどありません。</p><p>回す記号はもう知っているはずです。M（中層）と r（右のワイドターン）も含みます。「回し方の練習」で覚えられます。</p>
+<p><a class="start" href="#step-1-first-block">コースを始める</a></p>
+<h2>ステップ</h2><ol><li><a href="#step-1-first-block">The first block</a></li><li><a href="#step-2-second-block">The second block</a></li><li><a href="#step-3-top-corners-in-two-looks">The top corners in two looks</a></li><li><a href="#step-4-centres-and-the-two-bottom-edges">Centres and the two bottom edges</a></li><li><a href="#step-5-turn-the-top-edges">Turn the top edges</a></li><li><a href="#step-6-put-the-top-edges-in-place">Put the top edges in place</a></li></ol>
+<section id="step-1-first-block"><h2>Roux・ステップ1・最初のブロック</h2>
+<p>左側に1 x 2 x 3のブロックを作ります。左のセンター、その下半分のまわりの3つのエッジ、下の2つのコーナーです。左の下2層にできます。</p><p>このステップに決まった手順はありません。左下のエッジをセンターの下に置くところから始めて、うしろとまえにコーナーとエッジのペアを1つずつ足します。あわてずに、短い方法をさがしましょう。Rouxの人がいちばん手数を減らせるのが、このステップです。</p><p>ここでは、まだ何もそろっていないので、キューブのどの面を使ってもかまいません。</p>
+
+</section>
+<section id="step-2-second-block"><h2>Roux・ステップ2・2つ目のブロック</h2>
+<p>右がわにも同じブロックをつくります。最初のブロックは動かせないので、これからは右の面（R）、右のワイドターン（r）、上の面（U）、中層（M）だけを回します。</p><p>またペアで進めます。上の層でコーナーとそのエッジをくっつけて、右のブロックにおろします。</p><p>このステップがおわると、上の層をのぞいて、両側ができています。真ん中の帯と上の層は、まだ混ざったままです。</p>
+
+</section>
+<section id="step-3-top-corners-in-two-looks"><h2>Roux・ステップ3・上のコーナーを2-Lookで</h2>
+<p>つぎは、上の4つのコーナーを解きます。上の層のエッジと真ん中の帯はまだ気にしないので、図では灰色になっています。</p><p>1回目のルック：4つのコーナーぜんぶの上が黄色になるように回します。下の図から自分のパターンを見つけて、同じ向きにキューブを持って回します。</p><p>2回目のルック：コーナーを正しい場所に入れます。すでに正しい場所にあるとなり合う2つのコーナーが左に来るまで上を回し、下の1つ目の入れかえで右の2つを入れかえます。正しい2つがなければ、対角の入れかえをします。</p><p>あとで、コーナーを1ルックで解く42パターンぜんぶを覚えられます。そのセットはCMLLといいます。</p>
+
+<ul><li><b>黄色のシール2枚が左を向いている</b>: <code class="notr">F R U R' U' F'</code></li><li><b>側面に黄色のシールが2組</b>: <code class="notr">F R U R' U' R U R' U' R U R' U' F'</code></li><li><b>前、うしろ、片側に黄色のシール</b>: <code class="notr">F R U R' U' R U R' U' F'</code></li><li><b>上に黄色のコーナーが1つ (Sune)</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>上に黄色のコーナーが1つ、反対向き (Antisune)</b>: <code class="notr">R' U' R U' R' U2 R</code></li><li><b>上に黄色のコーナーが2つ、ななめ</b>: <code class="notr">F R U' R' U' R U R' F'</code></li><li><b>上に黄色のコーナーが2つ、となり合い</b>: <code class="notr">R U R' U' R' F R F'</code></li><li><b>となり合う2つのコーナーを入れかえる</b>: <code class="notr">R U R' F' R U R' U' R' F R2 U' R'</code></li><li><b>ななめの2つのコーナーを入れかえる</b>: <code class="notr">F R U' R' U' R U R' F' R U R' U' R' F R F'</code></li></ul>
+</section>
+<section id="step-4-centres-and-the-two-bottom-edges"><h2>Roux・ステップ4・センターと下の2つのエッジ</h2>
+<p>エッジ6つとセンター4つがのこっています。上の4つのエッジと、真ん中の帯の下にある2つのエッジです。ここからは、MとUの回しだけで大丈夫です。</p><p>まず、黄色のセンターが上に来るまで中層を回します（白を上にして始めた場合は、下に来るまで）。つぎに、真ん中の列の下の2つのエッジを1つずつ正しい場所に入れます。エッジが上の前（下の前に入れる場合）か上の後ろ（下の後ろに入れる場合）に来るまで上を回します。</p><p>白いシールが上を向いていたら、M' U2 M（前）または M U2 M'（後ろ）で下ろします。白いシールが横を向いていたら、かわりに U M' U' M（前）または U M U' M'（後ろ）を使います。そうすると正しい向きで入ります。白を上にして持っている場合は、白を黄色と読みかえてください。</p><p>もう下にあるのに場所がちがう、または向きが逆のエッジは、先に出します。M' U2 M（前）または M U2 M'（後ろ）は、上のエッジとその下のエッジを入れかえます。</p>
+
+</section>
+<section id="step-5-turn-the-top-edges"><h2>Roux・ステップ5・上のエッジをひっくり返す</h2>
+<p>上の4つのエッジを見ましょう。どれも上が黄色のはずです。側面が黄色のエッジは、ひっくり返っています。</p><p>ひっくり返ったエッジは、いつも2つか、4つぜんぶです。合うパターンを使います。4つひっくり返っているときは、どれか1つのパターンを1回やります。2つがのこるので、それから合うパターンをやります。</p>
+
+<ul><li><b>上のエッジ2つがひっくり返っている：前とうしろ</b>: <code class="notr">R U R' U' M' U R U' r'</code></li><li><b>上のエッジ2つがひっくり返っている：前と右</b>: <code class="notr">r U R' U' M U R U' R'</code></li></ul>
+</section>
+<section id="step-6-put-the-top-edges-in-place"><h2>Roux・ステップ6・上のエッジを正しい場所へ</h2>
+<p>のこりはこれだけ。上の4つのエッジが、まちがった側にあります。コーナーが横の色と合うまで上を回します。合っているエッジが1つあれば、そのエッジがうしろにくるようにキューブ全体を回します。前のエッジが右に行くなら時計回りのパターン、左に行くなら反時計回りのパターンをします。合っているエッジがなければ、2組が入れかわっています。隣り合うエッジの入れかえでは、前のエッジが左に行くようにキューブ全体を回します。</p><p>この4つのパターンは、CFOPの最後のステップと同じものを、中層で行うものです。これでキューブが完成します。</p><p>ステップ4〜6は、はじめのうちの簡単なやり方です。速い Roux の人は、最後の6つのエッジを別の順番でそろえます。まず6つのエッジをすべて正しい向きにし、次に左と右のエッジを入れ、最後に中央の帯を仕上げます。簡単なやり方に慣れたら、LSE のセットでその順番を覚えましょう。その次は EOLR で、はじめの2つをまとめて行います。</p>
+
+<ul><li><b>3つのエッジが回る、時計回り</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>3つのエッジが回る、反時計回り</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>向かい合うエッジを入れかえる</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>となりのエッジを入れかえる</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/2-look-cmll/">2-Look CMLL</a></li><li><a href="../../../ja/algs/cmll/">CMLL</a></li><li><a href="../../../ja/algs/lse/">LSE</a></li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../3x3/roux/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/roux/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/roux/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/roux/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/roux/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/roux/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/roux/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/3x3/petrus/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="ブロックを作って大きくしていくので、どのターンも無駄になりません。手順はとても少なく、考えることが多めです。 6ステップでPetrusの解き方を最後まで。ビギナーコースより手順が少なくてすみます。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/3x3/petrus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="ペトルス法：ルービックキューブのステップごとのコース - TwistMentor">
+<meta property="og:description" content="ブロックを作って大きくしていくので、どのターンも無駄になりません。手順はとても少なく、考えることが多めです。 6ステップでPetrusの解き方を最後まで。ビギナーコースより手順が少なくてすみます。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/3x3/petrus/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>ペトルス法：ルービックキューブのステップごとのコース - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"ルービックキューブ（3x3）","item":"https://nemrolt.github.io/twisttutor/ja/3x3/"},{"@type":"ListItem","position":3,"name":"ペトルス法：ルービックキューブのステップごとのコース","item":"https://nemrolt.github.io/twisttutor/ja/3x3/petrus/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">ペトルス法：ルービックキューブのステップごとのコース</span></nav><h1>ペトルス法：ルービックキューブのステップごとのコース</h1><p class="lead">ブロックを作って大きくしていくので、どのターンも無駄になりません。手順はとても少なく、考えることが多めです。 6ステップでPetrusの解き方を最後まで。ビギナーコースより手順が少なくてすみます。</p>
+<p>Petrus メソッドは、これを考えたキューバーの名前からついています。その人は1981年にこの方法でスウェーデンの大会で優勝しました。むかしはスピードキューブで2番めによく使われた方法でした。今は CFOP、Roux、ZZ のほうが人気ですが、ブロックを作るやり方は今も使われています。たとえば、はじめにクロス以上を作る CFOP の人たちです。</p><p>考え方はこうです。初心者は先に1層目をそろえますが、ほかのことをするたびに、それをこわしてしまいます。Petrus はしっかりしたブロックを作って大きくしていくので、どの回しも役に立ちます。スピード重視の解き方は55〜60手くらい、手数を少なくしようとすると40〜45手くらいです。</p><p>Petrus に必要な手順はとても少なく、初心者の方法よりも少ないくらいです。そのかわり、たくさん考える必要があります。始める前に、回し方の文字を知っておきましょう。</p>
+<p><a class="start" href="#step-1-plan">コースを始める</a></p>
+<h2>ステップ</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-2-x-2-x-2-block">The 2 x 2 x 2 block</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Grow it to 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Fix the bad edges</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">The first two layers with R and U</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<section id="step-1-plan"><h2>Petrus・ステップ1・計画</h2>
+<p>ステップはこうです。2 x 2 x 2 のブロックを作る、2 x 2 x 3 に大きくする、悪いエッジを直す、2つの面だけで最初の2層を終える、さいごの層をそろえる。</p><p>解いている途中でエッジを直すのが、Petrus のとくべつなところです。このステップのあとは2つの面だけを回せば、上のエッジはひとりでに正しい向きになります。</p><p>よわい点もあります。ブロックを上手に作るのは覚えるのがむずかしく、ブロックを作る回しはいつもなめらかとはかぎりません。それに、エッジのステップのあとは、らくに終わらせるために、キューブ全体を1回まわす必要があります。</p>
+
+</section>
+<section id="step-2-2-x-2-x-2-block"><h2>Petrus・ステップ2・2 x 2 x 2 ブロック</h2>
+<p>1つのコーナーと、その3つのエッジ、まわりの3つのセンターでブロックを作ります。動く20個のピースのうち4個です。</p><p>はじめは、いつも同じコーナーから始めると、どのピースが必要かわかります。そのコーナーと、3つのエッジを見つけます。次に、コーナーとエッジ1つをペアにします。もう1つのエッジを、そのセンターとペアにします。2つのペアをつないで、2 x 2 x 1 のブロックにします。さいごのエッジを、2つのセンターとつなぎます。さいごの回しで、ぜんぶを組み合わせます。</p><p>このステップに手順はありません。まだ何もそろっていないので、どの面を回してもかまいません。慣れたら、観察のときに8つのコーナーぜんぶを見て、いちばんかんたんなものから始めましょう。上手な人は、始める前にブロックぜんぶを計画します。</p>
+
+</section>
+<section id="step-3-grow-it-to-2-x-2-x-3"><h2>Petrus・ステップ3・2 x 2 x 3 に大きくする</h2>
+<p>これで、ブロックをこわさずに回せる面が3つあります。コーナー1つとそのエッジ2つを足して、2 x 2 x 3 のブロックにします。これで20個のうち7個がそろいます。</p><p>大きくする方向は3つあります。いちばんかんたんなものを選びます。むずかしいのは、ピースが場所にあるのに、向きがねじれているときです。そのときは、別の方向に大きくします。</p><p>やり方はステップ2と同じです。コーナーとエッジ1つをつなげて、のこりを足します。ブロックがどこにあるか、いつも覚えておきましょう。そうしないと、うっかりこわしてしまいます。</p>
+
+</section>
+<section id="step-4-fix-the-bad-edges"><h2>Petrus・ステップ4・悪いエッジを直す</h2>
+<p>2 x 2 x 3 のブロックが左下にくるようにキューブを持ちます。自由に回せるのは、上（U）と右（R）だけです。この2つの面だけでぜんぶをそろえる計画です。でも、ひっくり返っているエッジは、それではそろえられません。これが悪いエッジです。ZZ の悪いエッジと同じ考え方です。</p><p>見つけ方：自由な7つのエッジから1つをとって、U と R だけで、そのエッジの2つのセンターの間へ動かします。ひっくり返っていたら、悪いエッジです。答えを覚えて、次のエッジを調べます。前に調べたエッジを、そのままにしておく必要はありません。</p><p>悪いエッジの数はいつも偶数で、2つずつ直します。いちばんかんたんな方法：U と R で、悪いエッジを1つ前の右に、もう1つを上の左にもってきます。それから F' U' F をします。F' で前の右のエッジを上に上げ、U' でそれをどかして上の左のエッジを前にもってきて、F でそれを前の右に下ろします。とちゅうで2つのエッジがひっくり返るので、これで2つとも良いエッジになり、ブロックももとにもどります。</p><p>例では、悪いエッジが2つと4つのとき、いくつかの位置でいちばん速い直し方を見せています。直すたびに、エッジが本当に良くなったか確かめましょう。</p>
+
+<ul><li><b>悪いエッジが2つ：左上、右前</b>: <code class="notr">F' U' F</code></li><li><b>悪いエッジが2つ：前上、右上</b>: <code class="notr">F R' F'</code></li><li><b>悪いエッジが2つ：前上、右後ろ</b>: <code class="notr">B U2 B'</code></li><li><b>悪いエッジが2つ：左上、右上</b>: <code class="notr">R B U B'</code></li><li><b>悪いエッジが2つ：前上、左上</b>: <code class="notr">U' F R' F'</code></li><li><b>悪いエッジが4つ：前上、後ろ上、右前、右後ろ</b>: <code class="notr">F' U2 F2 R2 F'</code></li><li><b>悪いエッジが4つ：前上、左上、右前、右後ろ</b>: <code class="notr">F' U' F2 R2 F'</code></li><li><b>悪いエッジが4つ：前上、左上、後ろ上、右上</b>: <code class="notr">R' F' U2 F2 R' F'</code></li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-and-u"><h2>Petrus・ステップ5・R と U で最初の2層</h2>
+<p>いちばんむずかしいステップです。R と U だけで、コーナー2つとエッジ3つを足して、最初の2層を終えます。片手でブロックをしっかり持って、まちがって回してしまわないようにします。</p><p>気をつけて。最初のコーナーとそのエッジが入ると、キューブには2つ目の 2 x 2 x 3 ブロックができます。これまでと同じ2つの面を回しつづけます。もう1つのブロックのほうに切りかえると、悪いエッジがもどってきます。</p><p>2つに分けます。まず、コーナー1つとそのエッジ2つを入れます。次にさいごのコーナーとエッジです。上の層でつなげて、そのペアを入れます。ここは選べる回しが少ないので、手数は少なくて、きゅうくつです。</p><p>いい知らせもあります。2つの面だけなので、持ちかえずにとても速く回せます。さいごのコーナーとエッジがとなりにあるのに合わないときは、Sune（ステップ6）でほぐすほうが速いことも多いです。</p>
+
+<ul><li><b>さいごのコーナーとエッジ、例1</b>: <code class="notr">U' R' U' R</code></li><li><b>さいごのコーナーとエッジ、例2</b>: <code class="notr">U2 R' U' R U2 R' U R</code></li><li><b>のこりはさいごのエッジだけ</b>: <code class="notr">R U R U R U' R' U' R'</code></li><li><b>のこりはさいごのコーナーだけ</b>: <code class="notr">R2 U R2 U R2 U2 R2</code></li><li><b>さいごのコーナーとエッジ、例3</b>: <code class="notr">R' U2 R2 U R2 U R</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>Petrus・ステップ6・さいごの層</h2>
+<p>のこりは上の層だけで、そのエッジはもう正しい向きです。もとの Petrus のやり方には、短いステップが3つあります。まず、コーナーを場所に入れます。となり合う2つのコーナーが合うまで上を回し、その2つを左にして持ち、右の2つを入れかえます。6回に1回は、コーナーがもう合っています。ななめの2つのコーナーを入れかえるときは、2回入れかえます。</p><p>次に、Sune かそのミラーでコーナーをねじります。Sune 2回でいつも足ります。さいごに、下の4つのエッジのパターンのどれかで、エッジを場所に入れます。3つのエッジが回るパターンでは、もう合っている1つのエッジを後ろにして持ちます。</p><p>上のエッジはいつも良いエッジなので、CFOP や ZZ のさいごの層のやり方もここで使えます。コーナーを回して（7パターン）PLL、COLL とエッジの入れかえ、または ZBLL で一気に。</p>
+
+<ul><li><b>上のコーナー2つを入れかえる</b>: <code class="notr">L U' R' U L' U' R U2</code> · 上のエッジは正しい向きのままです。ここで大事なのはコーナーの場所だけで、ねじれ具合は関係ありません。</li><li><b>上のコーナー3つをねじる（Sune）</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>上のコーナー3つをねじる、ミラー</b>: <code class="notr">L' U' L U' L' U2 L</code></li><li><b>3つのエッジが時計まわりにまわる（Ua）</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>3つのエッジが反時計まわりにまわる（Ub）</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>向かいあうエッジを入れかえる（H）</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>となりあうエッジを入れかえる（Z）</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../ja/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../3x3/petrus/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/petrus/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/petrus/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/petrus/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/petrus/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/petrus/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/petrus/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

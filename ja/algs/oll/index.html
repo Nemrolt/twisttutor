@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/algs/oll/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="上ぜんぶの黄色を、1回でそろえます。 ルービックキューブのOLL全57パターンを図と最良の手順で。無料のトレーナーで練習できます。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/algs/oll/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="OLL 手順一覧：全57パターン図解 - TwistMentor">
+<meta property="og:description" content="上ぜんぶの黄色を、1回でそろえます。 ルービックキューブのOLL全57パターンを図と最良の手順で。無料のトレーナーで練習できます。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/algs/oll/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>OLL 手順一覧：全57パターン図解 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"ルービックキューブ（3x3）","item":"https://nemrolt.github.io/twisttutor/ja/3x3/"},{"@type":"ListItem","position":3,"name":"手順","item":"https://nemrolt.github.io/twisttutor/ja/algs/"},{"@type":"ListItem","position":4,"name":"OLL 手順一覧：全57パターン図解","item":"https://nemrolt.github.io/twisttutor/ja/algs/oll/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <a href="../../../ja/algs/">手順</a> › <span aria-current="page">OLL 手順一覧：全57パターン図解</span></nav><h1>OLL 手順一覧：全57パターン図解</h1><p class="lead">上ぜんぶの黄色を、1回でそろえます。</p><p>フルセット：57パターンで、どれも1つの手順で上ぜんぶを黄色にします。メインコースでいちばん大きいセットなので、ゆっくりやりましょう。1週間に2〜3パターンずつ、毎日くりかえします。</p>
+<h2>エッジの向きがそろった</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-21/"><img src="../../../pics/oll/oll-21.svg" alt="OLL 21の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 21</b><br><code class="notr">R U R' U R U' R' U R U2 R'</code></a></li><li><a href="../../../ja/algs/oll/oll-22/"><img src="../../../pics/oll/oll-22.svg" alt="OLL 22の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 22</b><br><code class="notr">R U2 R2 U' R2 U' R2 U2 R</code></a></li><li><a href="../../../ja/algs/oll/oll-23/"><img src="../../../pics/oll/oll-23.svg" alt="OLL 23の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 23</b><br><code class="notr">R2 D R' U2 R D' R' U2 R'</code></a></li><li><a href="../../../ja/algs/oll/oll-24/"><img src="../../../pics/oll/oll-24.svg" alt="OLL 24の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 24</b><br><code class="notr">r U R' U' r' F R F'</code></a></li><li><a href="../../../ja/algs/oll/oll-25/"><img src="../../../pics/oll/oll-25.svg" alt="OLL 25の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 25</b><br><code class="notr">F' r U R' U' r' F R</code></a></li><li><a href="../../../ja/algs/oll/oll-26/"><img src="../../../pics/oll/oll-26.svg" alt="OLL 26の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 26</b><br><code class="notr">R U2 R' U' R U' R'</code></a></li><li><a href="../../../ja/algs/oll/oll-27/"><img src="../../../pics/oll/oll-27.svg" alt="OLL 27の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 27</b><br><code class="notr">R U R' U R U2 R'</code></a></li></ul>
+<h2>コーナーの向きがそろった</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-28/"><img src="../../../pics/oll/oll-28.svg" alt="OLL 28の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 28</b><br><code class="notr">R' F R S R' F' R S'</code></a></li><li><a href="../../../ja/algs/oll/oll-57/"><img src="../../../pics/oll/oll-57.svg" alt="OLL 57の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 57</b><br><code class="notr">S R' F R S' R' F' R</code></a></li></ul>
+<h2>点</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-1/"><img src="../../../pics/oll/oll-1.svg" alt="OLL 1の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 1</b><br><code class="notr">R U2 R2 F R F' U2 R' F R F'</code></a></li><li><a href="../../../ja/algs/oll/oll-2/"><img src="../../../pics/oll/oll-2.svg" alt="OLL 2の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 2</b><br><code class="notr">(r U r') U2 (R U2 R') U2 (r U' r')</code></a></li><li><a href="../../../ja/algs/oll/oll-3/"><img src="../../../pics/oll/oll-3.svg" alt="OLL 3の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 3</b><br><code class="notr">R' F2 R2 U2 R' F R U2 R2 F2 R</code></a></li><li><a href="../../../ja/algs/oll/oll-4/"><img src="../../../pics/oll/oll-4.svg" alt="OLL 4の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 4</b><br><code class="notr">R' F2 R2 U2 R' F' R U2 R2 F2 R</code></a></li><li><a href="../../../ja/algs/oll/oll-17/"><img src="../../../pics/oll/oll-17.svg" alt="OLL 17の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 17</b><br><code class="notr">F R' F' R U S' R U' R' S</code></a></li><li><a href="../../../ja/algs/oll/oll-18/"><img src="../../../pics/oll/oll-18.svg" alt="OLL 18の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 18</b><br><code class="notr">R U2 R2 F R F' U2 M' U R U' r'</code></a></li><li><a href="../../../ja/algs/oll/oll-19/"><img src="../../../pics/oll/oll-19.svg" alt="OLL 19の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 19</b><br><code class="notr">S' R U R' S U' R' F R F'</code></a></li><li><a href="../../../ja/algs/oll/oll-20/"><img src="../../../pics/oll/oll-20.svg" alt="OLL 20の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 20</b><br><code class="notr">S R' U' R U R U R U' R' S'</code></a></li></ul>
+<h2>スクエア</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-5/"><img src="../../../pics/oll/oll-5.svg" alt="OLL 5の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 5</b><br><code class="notr">r' U2 R U R' U r</code></a></li><li><a href="../../../ja/algs/oll/oll-6/"><img src="../../../pics/oll/oll-6.svg" alt="OLL 6の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 6</b><br><code class="notr">r U2 R' U' R U' r'</code></a></li></ul>
+<h2>線</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-51/"><img src="../../../pics/oll/oll-51.svg" alt="OLL 51の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 51</b><br><code class="notr">F (U R U' R') (U R U' R') F'</code></a></li><li><a href="../../../ja/algs/oll/oll-52/"><img src="../../../pics/oll/oll-52.svg" alt="OLL 52の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 52</b><br><code class="notr">R' F' U' F U' R U R' U R</code></a></li><li><a href="../../../ja/algs/oll/oll-55/"><img src="../../../pics/oll/oll-55.svg" alt="OLL 55の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 55</b><br><code class="notr">R' F U R U' R2 F' R2 U R' U' R</code></a></li><li><a href="../../../ja/algs/oll/oll-56/"><img src="../../../pics/oll/oll-56.svg" alt="OLL 56の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 56</b><br><code class="notr">r U r' U R U' R' U R U' R' r U' r'</code></a></li></ul>
+<h2>フィッシュ</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-9/"><img src="../../../pics/oll/oll-9.svg" alt="OLL 9の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 9</b><br><code class="notr">(R U R' U') R' F R2 U R' U' F'</code></a></li><li><a href="../../../ja/algs/oll/oll-10/"><img src="../../../pics/oll/oll-10.svg" alt="OLL 10の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 10</b><br><code class="notr">R U R' U R' F R F' R U2 R'</code></a></li><li><a href="../../../ja/algs/oll/oll-35/"><img src="../../../pics/oll/oll-35.svg" alt="OLL 35の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 35</b><br><code class="notr">R U2 R2 F R F' R U2 R'</code></a></li><li><a href="../../../ja/algs/oll/oll-37/"><img src="../../../pics/oll/oll-37.svg" alt="OLL 37の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 37</b><br><code class="notr">F R U' R' U' R U R' F'</code></a></li></ul>
+<h2>ライトニング</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-7/"><img src="../../../pics/oll/oll-7.svg" alt="OLL 7の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 7</b><br><code class="notr">r U R' U R U2 r'</code></a></li><li><a href="../../../ja/algs/oll/oll-8/"><img src="../../../pics/oll/oll-8.svg" alt="OLL 8の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 8</b><br><code class="notr">r' U' R U' R' U2 r</code></a></li><li><a href="../../../ja/algs/oll/oll-11/"><img src="../../../pics/oll/oll-11.svg" alt="OLL 11の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 11</b><br><code class="notr">S R U R' U R U2 R' U2 S'</code></a></li><li><a href="../../../ja/algs/oll/oll-12/"><img src="../../../pics/oll/oll-12.svg" alt="OLL 12の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 12</b><br><code class="notr">S R' U' R U' R' U2 R U2 S'</code></a></li><li><a href="../../../ja/algs/oll/oll-39/"><img src="../../../pics/oll/oll-39.svg" alt="OLL 39の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 39</b><br><code class="notr">f' r U r' U' r' F r S</code></a></li><li><a href="../../../ja/algs/oll/oll-40/"><img src="../../../pics/oll/oll-40.svg" alt="OLL 40の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 40</b><br><code class="notr">R' F R U R' U' F' U R</code></a></li></ul>
+<h2>ナイト</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-13/"><img src="../../../pics/oll/oll-13.svg" alt="OLL 13の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 13</b><br><code class="notr">F U R U' R2 F' R U R U' R'</code></a></li><li><a href="../../../ja/algs/oll/oll-14/"><img src="../../../pics/oll/oll-14.svg" alt="OLL 14の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 14</b><br><code class="notr">(R' F R) U (R' F' R) (F U' F')</code></a></li><li><a href="../../../ja/algs/oll/oll-15/"><img src="../../../pics/oll/oll-15.svg" alt="OLL 15の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 15</b><br><code class="notr">l' U' l L' U' L U l' U l</code></a></li><li><a href="../../../ja/algs/oll/oll-16/"><img src="../../../pics/oll/oll-16.svg" alt="OLL 16の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 16</b><br><code class="notr">r U r' R U R' U' r U' r'</code></a></li></ul>
+<h2>オークワード</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-29/"><img src="../../../pics/oll/oll-29.svg" alt="OLL 29の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 29</b><br><code class="notr">r2 D' r U r' D r2 U' r' U' r</code></a></li><li><a href="../../../ja/algs/oll/oll-30/"><img src="../../../pics/oll/oll-30.svg" alt="OLL 30の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 30</b><br><code class="notr">r' D' r U' r' D r2 U' r' U r U r'</code></a></li><li><a href="../../../ja/algs/oll/oll-41/"><img src="../../../pics/oll/oll-41.svg" alt="OLL 41の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 41</b><br><code class="notr">R U R' U R U2 R' F R U R' U' F'</code></a></li><li><a href="../../../ja/algs/oll/oll-42/"><img src="../../../pics/oll/oll-42.svg" alt="OLL 42の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 42</b><br><code class="notr">R' U' R U' R' U2 R F R U R' U' F'</code></a></li></ul>
+<h2>P字</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-31/"><img src="../../../pics/oll/oll-31.svg" alt="OLL 31の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 31</b><br><code class="notr">R' U' F U R U' R' F' R</code></a></li><li><a href="../../../ja/algs/oll/oll-32/"><img src="../../../pics/oll/oll-32.svg" alt="OLL 32の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 32</b><br><code class="notr">S R U R' U' R' F R f'</code></a></li><li><a href="../../../ja/algs/oll/oll-43/"><img src="../../../pics/oll/oll-43.svg" alt="OLL 43の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 43</b><br><code class="notr">R' U' F' U F R</code></a></li><li><a href="../../../ja/algs/oll/oll-44/"><img src="../../../pics/oll/oll-44.svg" alt="OLL 44の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 44</b><br><code class="notr">F U R U' R' F'</code></a></li></ul>
+<h2>T字</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-33/"><img src="../../../pics/oll/oll-33.svg" alt="OLL 33の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 33</b><br><code class="notr">(R U R' U') (R' F R F')</code></a></li><li><a href="../../../ja/algs/oll/oll-45/"><img src="../../../pics/oll/oll-45.svg" alt="OLL 45の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 45</b><br><code class="notr">F R U R' U' F'</code></a></li></ul>
+<h2>C字</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-34/"><img src="../../../pics/oll/oll-34.svg" alt="OLL 34の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 34</b><br><code class="notr">f R f' U' r' U' R U M'</code></a></li><li><a href="../../../ja/algs/oll/oll-46/"><img src="../../../pics/oll/oll-46.svg" alt="OLL 46の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 46</b><br><code class="notr">R' U' R' F R F' U R</code></a></li></ul>
+<h2>L字</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-47/"><img src="../../../pics/oll/oll-47.svg" alt="OLL 47の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 47</b><br><code class="notr">F' (L' U' L U) (L' U' L U) F</code></a></li><li><a href="../../../ja/algs/oll/oll-48/"><img src="../../../pics/oll/oll-48.svg" alt="OLL 48の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 48</b><br><code class="notr">F (R U R' U') (R U R' U') F'</code></a></li><li><a href="../../../ja/algs/oll/oll-49/"><img src="../../../pics/oll/oll-49.svg" alt="OLL 49の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 49</b><br><code class="notr">r U' r2 U r2 U r2 U' r</code></a></li><li><a href="../../../ja/algs/oll/oll-50/"><img src="../../../pics/oll/oll-50.svg" alt="OLL 50の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 50</b><br><code class="notr">r' U r2 U' r2 U' r2 U r'</code></a></li><li><a href="../../../ja/algs/oll/oll-53/"><img src="../../../pics/oll/oll-53.svg" alt="OLL 53の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 53</b><br><code class="notr">r' U' R U' R' U R U' R' U2 r</code></a></li><li><a href="../../../ja/algs/oll/oll-54/"><img src="../../../pics/oll/oll-54.svg" alt="OLL 54の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 54</b><br><code class="notr">r U R' U R U' R' U R U2 r'</code></a></li></ul>
+<h2>W字</h2>
+<ul class="cases"><li><a href="../../../ja/algs/oll/oll-36/"><img src="../../../pics/oll/oll-36.svg" alt="OLL 36の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 36</b><br><code class="notr">R U R' F' R U R' U' R' F R U' R' F R F'</code></a></li><li><a href="../../../ja/algs/oll/oll-38/"><img src="../../../pics/oll/oll-38.svg" alt="OLL 38の図" width="96" height="96" loading="lazy" decoding="async"><b>OLL 38</b><br><code class="notr">R U R' U R U' R' U' R' F R F'</code></a></li></ul>
+<p><a href="../../../ja/trainer/">トレーナーで練習</a></p>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/winter-variation/">Winter Variation</a> <small>(27 パターン)</small> · さいごのペアを入れながら、上のコーナーを黄色にします。</li><li><a href="../../../ja/algs/coll/">COLL</a> <small>(40 パターン)</small> · 上のコーナーを、1回で完全にそろえます。</li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../algs/oll/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/oll/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/oll/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/oll/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/oll/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/oll/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/oll/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

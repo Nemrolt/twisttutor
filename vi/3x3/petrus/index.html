@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" data-tt-page data-tt-path="vi/3x3/petrus/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Xây một block rồi mở rộng nó, để lần xoay nào cũng có ích. Rất ít công thức, nghĩ nhiều hơn.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/vi/3x3/petrus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Phương pháp Petrus: khóa học từng bước cho rubik 3x3 - TwistMentor">
+<meta property="og:description" content="Xây một block rồi mở rộng nó, để lần xoay nào cũng có ích. Rất ít công thức, nghĩ nhiều hơn.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/vi/3x3/petrus/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Phương pháp Petrus: khóa học từng bước cho rubik 3x3 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://nemrolt.github.io/twisttutor/vi/"},{"@type":"ListItem","position":2,"name":"Rubik 3x3","item":"https://nemrolt.github.io/twisttutor/vi/3x3/"},{"@type":"ListItem","position":3,"name":"Phương pháp Petrus: khóa học từng bước cho rubik 3x3","item":"https://nemrolt.github.io/twisttutor/vi/3x3/petrus/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../vi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../../vi/">Trang chủ</a> › <a href="../../../vi/3x3/">Rubik 3x3</a> › <span aria-current="page">Phương pháp Petrus: khóa học từng bước cho rubik 3x3</span></nav><h1>Phương pháp Petrus: khóa học từng bước cho rubik 3x3</h1><p class="lead">Xây một block rồi mở rộng nó, để lần xoay nào cũng có ích. Rất ít công thức, nghĩ nhiều hơn.</p>
+<p>Phương pháp Petrus được đặt theo tên người chơi cube đã nghĩ ra nó. Ông đã giành chức vô địch Thụy Điển bằng phương pháp này năm 1981. Từng có thời nó là phương pháp giải nhanh được dùng nhiều thứ hai. Ngày nay CFOP, Roux và ZZ phổ biến hơn, nhưng cách xây block của nó vẫn được dùng, ví dụ bởi những người chơi CFOP xây nhiều hơn chữ thập ngay từ đầu.</p><p>Ý tưởng: người mới giải tầng đầu rồi phải phá nó hết lần này đến lần khác để làm được phần còn lại. Petrus xây một block chắc và làm nó lớn dần, để mỗi lần xoay đều có ích. Một lần giải nhanh mất khoảng 55 đến 60 nước; khi bạn cố giải bằng ít nước, là 40 đến 45.</p><p>Petrus cần rất ít công thức, thậm chí ít hơn phương pháp cho người mới. Đổi lại nó cần suy nghĩ nhiều hơn. Bạn nên biết các chữ cái xoay trước khi bắt đầu.</p>
+<p><a class="start" href="#step-1-plan">Bắt đầu khóa học</a></p>
+<h2>Các bước</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-2-x-2-x-2-block">The 2 x 2 x 2 block</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Grow it to 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Fix the bad edges</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">The first two layers with R and U</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<section id="step-1-plan"><h2>Petrus · Bước 1 · Kế hoạch</h2>
+<p>Các bước: xây một block 2 x 2 x 2, mở rộng nó thành 2 x 2 x 3, sửa các cạnh xấu, hoàn thành hai tầng đầu chỉ với hai mặt, và giải tầng cuối.</p><p>Sửa các cạnh ở giữa lần giải là điều làm Petrus đặc biệt. Sau bước đó bạn chỉ xoay hai mặt, và các cạnh trên tự động ra đúng hướng.</p><p>Những điểm yếu: xây block cho tốt thì khó học, các lần xoay khi xây block không phải lúc nào cũng liền mạch, và sau bước cạnh bạn cần xoay cả khối một lần để hoàn thành cho thoải mái.</p>
+
+</section>
+<section id="step-2-2-x-2-x-2-block"><h2>Petrus · Bước 2 · Block 2 x 2 x 2</h2>
+<p>Xây một block gồm một góc, ba cạnh của nó và ba tâm xung quanh. Đó là 4 trong số 20 viên di chuyển.</p><p>Lúc đầu, hãy luôn bắt đầu với cùng một góc, để bạn biết cần những viên nào. Tìm góc và ba cạnh của nó. Rồi: ghép góc với một cạnh. Ghép một cạnh khác với tâm của nó. Nối hai cặp thành một block 2 x 2 x 1. Nối cạnh cuối với hai tâm của nó. Ghép tất cả lại bằng lần xoay cuối.</p><p>Bước này không có công thức. Bạn có thể xoay mọi mặt, vì chưa có gì được giải. Về sau, hãy nhìn cả 8 góc khi quan sát và bắt đầu với góc dễ nhất. Người giải giỏi lên kế hoạch cho cả block trước khi bắt đầu.</p>
+
+</section>
+<section id="step-3-grow-it-to-2-x-2-x-3"><h2>Petrus · Bước 3 · Mở rộng thành 2 x 2 x 3</h2>
+<p>Bây giờ bạn có ba mặt tự do có thể xoay mà không phá block. Thêm một góc và hai cạnh của nó để thành block 2 x 2 x 3. Khi đó 7 trong số 20 viên đã xong.</p><p>Bạn có thể mở rộng theo ba hướng. Hãy chọn hướng dễ nhất. Vị trí khó nhất là một viên ở đúng chỗ nhưng bị xoắn sai hướng: khi đó cứ mở rộng theo hướng khác.</p><p>Làm như ở bước 2: nối góc với một cạnh, rồi thêm phần còn lại. Luôn biết block của bạn ở đâu, nếu không bạn sẽ vô tình phá nó.</p>
+
+</section>
+<section id="step-4-fix-the-bad-edges"><h2>Petrus · Bước 4 · Sửa các cạnh xấu</h2>
+<p>Hãy cầm khối với block 2 x 2 x 3 ở dưới bên trái. Chỉ mặt trên (U) và mặt phải (R) là tự do. Kế hoạch là hoàn thành mọi thứ chỉ với hai mặt này. Nhưng một số cạnh không thể giải như vậy vì chúng bị lật: đó là các cạnh xấu. Ý tưởng này giống các cạnh xấu của ZZ.</p><p>Cách tìm chúng: lấy một trong 7 cạnh tự do và, chỉ với U và R, đưa nó vào giữa hai tâm của nó. Nếu nó bị lật thì đó là cạnh xấu. Hãy nhớ kết quả và kiểm tra cạnh tiếp theo. Bạn không cần giữ các cạnh trước đó ở yên chỗ.</p><p>Luôn có một số chẵn cạnh xấu, và bạn sửa chúng mỗi lần hai cạnh. Cách đơn giản nhất: dùng U và R đưa một cạnh xấu đến phía trước bên phải và một cạnh xấu khác lên trên bên trái. Rồi làm F' U' F: F' nâng cạnh phía trước bên phải lên trên, U' đưa nó đi chỗ khác và đưa cạnh trên bên trái ra phía trước, và F hạ cạnh đó xuống phía trước bên phải. Cả hai cạnh bị lật trên đường đi, nên giờ cả hai đã tốt, và block lại nguyên vẹn.</p><p>Các ví dụ cho thấy cách sửa nhanh nhất cho nhiều vị trí với hai và bốn cạnh xấu. Sau mỗi lần sửa hãy kiểm tra xem các cạnh có thật sự đã tốt không.</p>
+
+<ul><li><b>2 cạnh xấu: trên bên trái, trước bên phải</b>: <code class="notr">F' U' F</code></li><li><b>2 cạnh xấu: trên phía trước, trên bên phải</b>: <code class="notr">F R' F'</code></li><li><b>2 cạnh xấu: trên phía trước, sau bên phải</b>: <code class="notr">B U2 B'</code></li><li><b>2 cạnh xấu: trên bên trái, trên bên phải</b>: <code class="notr">R B U B'</code></li><li><b>2 cạnh xấu: trên phía trước, trên bên trái</b>: <code class="notr">U' F R' F'</code></li><li><b>4 cạnh xấu: trên phía trước, trên phía sau, trước bên phải, sau bên phải</b>: <code class="notr">F' U2 F2 R2 F'</code></li><li><b>4 cạnh xấu: trên phía trước, trên bên trái, trước bên phải, sau bên phải</b>: <code class="notr">F' U' F2 R2 F'</code></li><li><b>4 cạnh xấu: trên phía trước, trên bên trái, trên phía sau, trên bên phải</b>: <code class="notr">R' F' U2 F2 R' F'</code></li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-and-u"><h2>Petrus · Bước 5 · Hai tầng đầu với R và U</h2>
+<p>Đây là bước khó nhất: thêm 2 góc và 3 cạnh để hoàn thành hai tầng đầu, chỉ dùng R và U. Hãy giữ chắc khối bằng một tay để không bao giờ xoay nó nhầm.</p><p>Cẩn thận: khi góc đầu tiên và các cạnh của nó đã vào, khối có thêm một block 2 x 2 x 3 thứ hai. Hãy tiếp tục xoay hai mặt như trước. Nếu bạn chuyển sang block kia, các cạnh xấu sẽ quay lại.</p><p>Chia nó làm hai. Trước tiên đặt một góc và hai cạnh của nó vào chỗ. Rồi đến góc và cạnh cuối: ghép chúng ở tầng trên và đưa cặp vào. Ở đây bạn ít lựa chọn, nên các lần xoay ít nhưng chặt chẽ.</p><p>Tin tốt: chỉ với hai mặt, bạn có thể xoay rất nhanh mà không đổi cách cầm. Khi góc và cạnh cuối nằm cạnh nhau nhưng không khớp, một Sune (bước 6) thường gỡ chúng nhanh hơn.</p>
+
+<ul><li><b>Góc và cạnh cuối, ví dụ 1</b>: <code class="notr">U' R' U' R</code></li><li><b>Góc và cạnh cuối, ví dụ 2</b>: <code class="notr">U2 R' U' R U2 R' U R</code></li><li><b>Chỉ còn thiếu cạnh cuối</b>: <code class="notr">R U R U R U' R' U' R'</code></li><li><b>Chỉ còn thiếu góc cuối</b>: <code class="notr">R2 U R2 U R2 U2 R2</code></li><li><b>Góc và cạnh cuối, ví dụ 3</b>: <code class="notr">R' U2 R2 U R2 U R</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>Petrus · Bước 6 · Tầng cuối</h2>
+<p>Bây giờ chỉ còn tầng trên, và các cạnh của nó đã đúng hướng sẵn. Cách Petrus gốc cần ba bước ngắn. Trước tiên đưa các góc về đúng chỗ: xoay mặt trên cho đến khi hai góc kề nhau đã đúng, cầm chúng ở bên trái và hoán đổi hai góc bên phải. Cứ 6 lần thì có 1 lần các góc đã đúng sẵn; nếu hai góc chéo nhau phải hoán đổi, hãy hoán đổi hai lần.</p><p>Sau đó xoắn các góc bằng Sune hoặc bản đối xứng của nó. Hai lần Sune luôn là đủ. Cuối cùng, đặt các cạnh vào chỗ bằng một trong bốn trường hợp cạnh bên dưới. Với các trường hợp ba cạnh xoay vòng, hãy cầm cạnh duy nhất đã đúng ở phía sau.</p><p>Vì các cạnh trên luôn tốt, tầng cuối của CFOP và ZZ cũng dùng được ở đây: xoay các góc (7 trường hợp) rồi PLL, hoặc COLL và một hoán đổi cạnh, hoặc ZBLL trong một lần.</p>
+
+<ul><li><b>Hoán đổi hai góc trên</b>: <code class="notr">L U' R' U L' U' R U2</code> · Các cạnh trên vẫn đúng hướng. Ở đây chỉ vị trí của các góc là quan trọng, không phải việc chúng bị xoắn thế nào.</li><li><b>Xoắn ba góc trên (Sune)</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Xoắn ba góc trên, bản đối xứng</b>: <code class="notr">L' U' L U' L' U2 L</code></li><li><b>Ba cạnh đi vòng, theo chiều kim đồng hồ (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>Ba cạnh đi vòng, ngược chiều kim đồng hồ (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>Các cạnh đối diện hoán đổi (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>Các cạnh kề nhau hoán đổi (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>Nên học gì tiếp theo</h2><ul class="links"><li><a href="../../../vi/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../vi/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../vi/about/">Giới thiệu</a><a href="../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../vi/contact/">Liên hệ</a><a href="../../../vi/privacy/">Quyền riêng tư</a><a href="../../../vi/site-notice/">Thông tin pháp lý</a><a href="../../../news/">Tin tức rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../../3x3/petrus/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/petrus/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/petrus/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/petrus/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../../hi/3x3/petrus/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/petrus/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/petrus/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

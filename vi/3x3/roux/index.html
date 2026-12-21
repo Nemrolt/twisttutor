@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" data-tt-page data-tt-path="vi/3x3/roux/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Hai block ở hai bên, rồi đến tầng trên. Ít lần xoay hơn CFOP và gần như không phải xoay cả khối. Một lần giải Roux đầy đủ trong sáu bước.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/vi/3x3/roux/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Phương pháp Roux: khóa học từng bước cho rubik 3x3 - TwistMentor">
+<meta property="og:description" content="Hai block ở hai bên, rồi đến tầng trên. Ít lần xoay hơn CFOP và gần như không phải xoay cả khối. Một lần giải Roux đầy đủ trong sáu bước.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/vi/3x3/roux/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Phương pháp Roux: khóa học từng bước cho rubik 3x3 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://nemrolt.github.io/twisttutor/vi/"},{"@type":"ListItem","position":2,"name":"Rubik 3x3","item":"https://nemrolt.github.io/twisttutor/vi/3x3/"},{"@type":"ListItem","position":3,"name":"Phương pháp Roux: khóa học từng bước cho rubik 3x3","item":"https://nemrolt.github.io/twisttutor/vi/3x3/roux/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../vi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../../vi/">Trang chủ</a> › <a href="../../../vi/3x3/">Rubik 3x3</a> › <span aria-current="page">Phương pháp Roux: khóa học từng bước cho rubik 3x3</span></nav><h1>Phương pháp Roux: khóa học từng bước cho rubik 3x3</h1><p class="lead">Hai block ở hai bên, rồi đến tầng trên. Ít lần xoay hơn CFOP và gần như không phải xoay cả khối. Một lần giải Roux đầy đủ trong sáu bước.</p>
+<p>Phương pháp Roux là phương pháp tốc độ lớn thứ hai bên cạnh CFOP. Bạn xây hai block ở bên trái và bên phải, giải các góc trên, rồi hoàn thành sáu cạnh cuối chỉ với hai loại xoay. Nó cần ít lần xoay hơn CFOP và gần như không phải xoay cả khối.</p><p>Bạn nên biết sẵn các chữ cái xoay, kể cả M (tầng giữa) và r (xoay rộng bên phải). Phần Luyện nước đi sẽ dạy bạn những chữ này.</p>
+<p><a class="start" href="#step-1-first-block">Bắt đầu khóa học</a></p>
+<h2>Các bước</h2><ol><li><a href="#step-1-first-block">The first block</a></li><li><a href="#step-2-second-block">The second block</a></li><li><a href="#step-3-top-corners-in-two-looks">The top corners in two looks</a></li><li><a href="#step-4-centres-and-the-two-bottom-edges">Centres and the two bottom edges</a></li><li><a href="#step-5-turn-the-top-edges">Turn the top edges</a></li><li><a href="#step-6-put-the-top-edges-in-place">Put the top edges in place</a></li></ol>
+<section id="step-1-first-block"><h2>Roux · Bước 1 · Block đầu tiên</h2>
+<p>Xây một block 1 x 2 x 3 viên ở bên trái: tâm trái, ba cạnh quanh nửa dưới của nó và hai góc dưới. Nó nằm trong hai tầng dưới ở bên trái.</p><p>Bước này không có công thức cố định. Hãy bắt đầu với cạnh dưới trái nằm dưới tâm của nó, rồi thêm một cặp góc-cạnh ở phía sau và một cặp ở phía trước. Cứ từ từ và tìm các cách ngắn: ở bước này người chơi Roux tiết kiệm được nhiều lần xoay nhất.</p><p>Ở đây bạn được dùng mọi mặt của khối, vì chưa có gì được giải.</p>
+
+</section>
+<section id="step-2-second-block"><h2>Roux · Bước 2 · Block thứ hai</h2>
+<p>Hãy xây block tương tự ở bên phải. Block đầu tiên phải ở yên chỗ cũ, nên từ giờ bạn chỉ xoay mặt phải (R), mặt phải xoay rộng (r), mặt trên (U) và tầng giữa (M).</p><p>Lại làm theo cặp: đưa một góc và cạnh của nó lại với nhau ở tầng trên, rồi hạ chúng xuống block bên phải.</p><p>Sau bước này cả hai bên đã xong, trừ tầng trên. Dải giữa và tầng trên vẫn còn lẫn lộn.</p>
+
+</section>
+<section id="step-3-top-corners-in-two-looks"><h2>Roux · Bước 3 · Các góc trên trong hai lần nhìn</h2>
+<p>Bây giờ giải bốn góc trên. Các cạnh tầng trên và dải giữa chưa quan trọng, nên chúng có màu xám trong hình.</p><p>Lần nhìn đầu: xoay các góc sao cho cả bốn đều có mặt vàng ở trên. Tìm hình của bạn bên dưới, cầm khối giống như hình và làm các lần xoay.</p><p>Lần nhìn thứ hai: đưa các góc vào chỗ. Xoay tầng trên đến khi hai góc đã đúng, kề nhau, ở bên trái, rồi đổi chỗ hai góc bên phải bằng cách đổi chỗ đầu tiên bên dưới. Nếu không có hai góc nào đúng, hãy đổi chéo.</p><p>Sau này bạn có thể học cả 42 trường hợp, giải các góc chỉ trong một lần nhìn. Bộ đó gọi là CMLL.</p>
+
+<ul><li><b>Hai ô vàng hướng sang trái</b>: <code class="notr">F R U R' U' F'</code></li><li><b>Hai cặp ô vàng ở các bên</b>: <code class="notr">F R U R' U' R U R' U' R U R' U' F'</code></li><li><b>Ô vàng ở phía trước, phía sau và một bên</b>: <code class="notr">F R U R' U' R U R' U' F'</code></li><li><b>Một góc vàng ở trên (Sune)</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Một góc vàng ở trên, theo chiều ngược lại (Antisune)</b>: <code class="notr">R' U' R U' R' U2 R</code></li><li><b>Hai góc vàng ở trên, nằm chéo</b>: <code class="notr">F R U' R' U' R U R' F'</code></li><li><b>Hai góc vàng ở trên, nằm cạnh nhau</b>: <code class="notr">R U R' U' R' F R F'</code></li><li><b>Hai góc kề nhau phải đổi chỗ</b>: <code class="notr">R U R' F' R U R' U' R' F R2 U' R'</code></li><li><b>Hai góc chéo nhau phải đổi chỗ</b>: <code class="notr">F R U' R' U' R U R' F' R U R' U' R' F R F'</code></li></ul>
+</section>
+<section id="step-4-centres-and-the-two-bottom-edges"><h2>Roux · Bước 4 · Các tâm và hai cạnh dưới</h2>
+<p>Còn lại sáu cạnh và bốn tâm: bốn cạnh trên và hai cạnh ở dưới của dải giữa. Từ đây bạn chỉ cần các lần xoay M và U.</p><p>Trước tiên hãy xoay tầng giữa cho đến khi tâm màu vàng ở trên (hoặc ở dưới, với màu trắng ở trên, nếu bạn bắt đầu theo cách đó). Sau đó lần lượt đưa hai cạnh dưới của dải giữa về đúng chỗ: xoay tầng trên đến khi cạnh ở phía trên trước (cho chỗ dưới trước) hoặc trên sau (cho chỗ dưới sau).</p><p>Nếu ô trắng của nó hướng lên, hạ xuống bằng M' U2 M (trước) hoặc M U2 M' (sau). Nếu ô trắng hướng sang bên, hãy dùng U M' U' M (trước) hoặc U M U' M' (sau); khi đó nó vào đúng chiều. Nếu bạn cầm màu trắng ở trên, hãy hiểu là màu vàng thay cho màu trắng.</p><p>Một cạnh đã ở dưới nhưng sai chỗ hoặc bị ngược phải được lấy ra trước: M' U2 M (trước) hoặc M U2 M' (sau) hoán đổi cạnh trên với cạnh dưới nằm bên dưới nó.</p>
+
+</section>
+<section id="step-5-turn-the-top-edges"><h2>Roux · Bước 5 · Lật các cạnh trên</h2>
+<p>Nhìn bốn cạnh trên. Mỗi cạnh phải có mặt vàng ở trên. Cạnh có mặt vàng ở bên hông là cạnh bị lật.</p><p>Các cạnh bị lật luôn đi theo cặp hai hoặc cả bốn. Dùng trường hợp phù hợp. Nếu cả bốn cạnh bị lật, hãy làm một trường hợp một lần: sẽ còn lại hai cạnh, rồi làm trường hợp phù hợp.</p>
+
+<ul><li><b>Hai cạnh trên bị lật: trước và sau</b>: <code class="notr">R U R' U' M' U R U' r'</code></li><li><b>Hai cạnh trên bị lật: trước và phải</b>: <code class="notr">r U R' U' M U R U' R'</code></li></ul>
+</section>
+<section id="step-6-put-the-top-edges-in-place"><h2>Roux · Bước 6 · Đưa các cạnh trên vào chỗ</h2>
+<p>Chỉ còn lại việc này: bốn cạnh trên đang ở sai mặt. Xoay tầng trên đến khi các góc khớp với các mặt bên. Nếu có một cạnh đúng, xoay cả khối sao cho cạnh đó ở phía sau. Làm trường hợp theo chiều kim đồng hồ nếu cạnh phía trước thuộc về bên phải, trường hợp ngược chiều kim đồng hồ nếu nó thuộc về bên trái. Nếu không cạnh nào đúng, hai cặp đổi chỗ: với trường hợp đổi hai cạnh kề nhau, xoay cả khối sao cho cạnh phía trước thuộc về bên trái.</p><p>Bốn trường hợp này giống hệt bước cuối của CFOP, nhưng làm với tầng giữa. Sau bước này khối đã được giải.</p><p>Các bước 4 đến 6 là cách dễ để bắt đầu. Người giải Roux nhanh làm sáu cạnh cuối theo thứ tự khác: trước tiên xoay cả sáu cạnh cho đúng chiều, sau đó đặt cạnh trái và cạnh phải, rồi hoàn thành dải giữa. Khi cách dễ đã chắc tay, hãy học thứ tự đó với bộ LSE. Sau đó là EOLR, bộ gộp hai phần đầu lại.</p>
+
+<ul><li><b>Ba cạnh quay vòng, theo chiều kim đồng hồ</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>Ba cạnh quay vòng, ngược chiều kim đồng hồ</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>Hai cạnh đối diện đổi chỗ</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>Hai cạnh kề nhau đổi chỗ</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>Nên học gì tiếp theo</h2><ul class="links"><li><a href="../../../vi/algs/2-look-cmll/">2-Look CMLL</a></li><li><a href="../../../vi/algs/cmll/">CMLL</a></li><li><a href="../../../vi/algs/lse/">LSE</a></li></ul><footer><p><a href="../../../vi/about/">Giới thiệu</a><a href="../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../vi/contact/">Liên hệ</a><a href="../../../vi/privacy/">Quyền riêng tư</a><a href="../../../vi/site-notice/">Thông tin pháp lý</a><a href="../../../news/">Tin tức rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../../3x3/roux/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/roux/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/roux/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/roux/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../../hi/3x3/roux/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/roux/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/roux/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

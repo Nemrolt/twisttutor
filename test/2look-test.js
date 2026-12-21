@@ -73,7 +73,7 @@ for (const k of set.g[0].c) {
 for (const k of set.g[1].c) ok(!k.mask, `${k.n}: corner case uses the set picture (top colour)`);
 
 // 5. counts
-const texts = [fs.readFileSync('app.js', 'utf8'), fs.readFileSync('data/extra.js', 'utf8')];
+const texts = [fs.readFileSync('app.js', 'utf8') + fs.readFileSync('data/site.js', 'utf8'), fs.readFileSync('data/extra.js', 'utf8')]; // the learning paths are in data/site.js
 ok(!/two easier steps\. Only 9 algorithms|two steps \(9 algorithms\)/.test(texts.join('')), 'no "9 algorithms" left for 2-look OLL');
 ok(/Only 10 algorithms instead of 57/.test(texts[0]) && /two steps \(10 algorithms\)/.test(texts[1]) && /10 algorithms in all/.test(texts[0]), 'the counts say 10');
 for (const l of ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja']) {

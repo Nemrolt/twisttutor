@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-tt-page data-tt-path="zh/3x3/heise/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="完全没有公式：每一步都要自己规划。步数很少，但很难做得快。 学完后，你可以只靠思考，用大约 40 步解开魔方。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/zh/3x3/heise/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Heise法：魔方分步教程 - TwistMentor">
+<meta property="og:description" content="完全没有公式：每一步都要自己规划。步数很少，但很难做得快。 学完后，你可以只靠思考，用大约 40 步解开魔方。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/zh/3x3/heise/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Heise法：魔方分步教程 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nemrolt.github.io/twisttutor/zh/"},{"@type":"ListItem","position":2,"name":"三阶魔方","item":"https://nemrolt.github.io/twisttutor/zh/3x3/"},{"@type":"ListItem","position":3,"name":"Heise法：魔方分步教程","item":"https://nemrolt.github.io/twisttutor/zh/3x3/heise/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/3x3/">三阶魔方</a> › <span aria-current="page">Heise法：魔方分步教程</span></nav><h1>Heise法：魔方分步教程</h1><p class="lead">完全没有公式：每一步都要自己规划。步数很少，但很难做得快。 学完后，你可以只靠思考，用大约 40 步解开魔方。</p>
+<p>Heise 方法以 2003 年发表它的魔方玩家命名。它完全没有公式：每一步都靠思考。作为回报，它需要的步数非常少，大约 40 步，甚至更少。所以它很受最少步数还原选手的喜爱，那个比赛要尽量用最少的步数还原魔方。</p><p>因为每一步都要计划，所以很难用它拿到特别快的成绩。它适合爱玩谜题、想真正弄懂魔方怎么运作的人。新手可能一开始会觉得第三步很难：慢慢来。</p><p>你应该先认识转动字母，并且会用某种方法还原魔方。</p>
+<p><a class="start" href="#step-1-plan">开始教程</a></p>
+<h2>步骤</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-four-squares">Four squares</a></li><li><a href="#step-3-join-the-squares-and-fix-the-edges">Join the squares and fix the edges</a></li><li><a href="#step-4-five-edges-and-two-corners">Five edges and two corners</a></li><li><a href="#step-5-commutators">Commutators</a></li><li><a href="#step-6-last-three-corners">The last three corners</a></li></ol>
+<section id="step-1-plan"><h2>Heise · 第 1 步 · 计划</h2>
+<p>Heise 的还原有六步，第一步是做计划。做四个方块。把方块连起来，并把空闲的棱块转到正确方向。还原最后五个棱块和两个角块。用交换子还原最后三个角块，交换子是一种短的转法，你会在这里学到。</p><p>第二步之后，魔方看起来像 CFOP 的前两层，只缺一对角块和棱块。从那以后，你每次只处理很少的块。</p>
+
+</section>
+<section id="step-2-four-squares"><h2>Heise · 第 2 步 · 四个方块</h2>
+<p>方块是一个 2 x 2 x 1 的块。把四个都做出来，一个接一个，并把每一个接在不会妨碍下一个的地方。</p><p>意外之处：这些方块现在还不需要颜色一致。这让你可以自由使用已经在一起的块，不管它们是什么颜色。之后你再把这些方块转到它们正确的位置。</p><p>有两条规则。第一，四个方块必须共用一种颜色。选一种在它们上面都没有出现的颜色，作为最后一层的颜色。第二，必须有一个方块是内部方块：两个中心块和它们之间的棱块。其他三个是外部方块：一个中心块、两个棱块和一个角块。</p><p>这里没有公式。找已经挨在一起的成对的块，把它们扩大成方块。</p>
+
+</section>
+<section id="step-3-join-the-squares-and-fix-the-edges"><h2>Heise · 第 3 步 · 连起方块并修好棱块</h2>
+<p>如果第 2 步做对了，现在你可以把每个方块转到它还原后的位置。然后魔方就显示出前两层，只缺一个角块和它的棱块。拿着魔方，让最后一层的颜色在上面，缺的那一对在右前。</p><p>现在看五个空闲的棱块：四个顶层棱块，和右前槽的那个棱块。在第 4 步，你会只用 R 和 U 来还原它们。只有在没有棱块翻着的时候才行。如果一个棱块只用 R 和 U 不能以正确的方向到达它的位置，它就是翻着的（坏棱块）。</p><p>不用转也能看出来：看棱块上顶面颜色的那张贴纸（前右棱块没有顶面颜色，就看它前面颜色的那张贴纸）。在顶层时，这张贴纸朝上就是好棱块。在前右槽位时，这张贴纸朝前就是好棱块。</p><p>修正坏棱块要用前面的四分之一转。如果前右槽位的棱块是坏的，就转顶层直到有一个坏棱块在顶右，然后做 F' U F：它交换这两个棱块，两个都变好。如果前右棱块是好的，就转顶层直到两个坏棱块在顶前和顶右，然后做 F R' F' R：它只翻转这两个。如果顶层的两个坏棱块彼此相对，就把其中一个放在顶右做 F' U F；这时前右棱块变坏了，再按上面的方法继续。坏棱块的数量总是偶数。</p><p>一开始，先连方块，再一个个修棱块。以后你会发现，连起方块的转动也会翻动棱块，你可以两件事一起做。</p>
+
+<ul><li><b>坏棱块在右上、右前</b>: <code class="notr">F' U F</code></li><li><b>坏棱块在上前、上右</b>: <code class="notr">F R' F' R</code></li></ul>
+</section>
+<section id="step-4-five-edges-and-two-corners"><h2>Heise · 第 4 步 · 五个棱块和两个角块</h2>
+<p>现在只用 R 和 U 来还原五个空闲的棱块。角块暂时不要紧。</p><p>简单的方法：先放好前右棱块。转顶层，直到这个棱块在顶后、顶左或顶前，然后做 R U R'、R U2 R' 或 R U' R'。R 把空槽抬上来，顶层的转动把棱块带到它上面，R' 把它放进去。前两层的其余部分保持不变。</p><p>然后是顶层的四个棱块。转顶层，直到正好有一个棱块和它的侧面颜色对上，拿好魔方让这个棱块在后面，然后做下面两种情况之一。如果顶层怎么转都不会正好对上一个，就从任意一边做其中一种情况，然后再看。</p><p>棱块做完后，还剩五个角块：四个顶层角块和右前下角块。用角块三循环（下一步）还原其中两个，只管这两个。最后三个角块是最后一步。</p><p>高手会把两个角块和棱块一起还原，方法是让每个角块和它的棱块连成一个长块。这很难，所以先从棱块开始。</p>
+
+<ul><li><b>三个棱块顺时针转一圈（Ua）</b>: <code class="notr">R U' R U R U R U' R' U' R2</code></li><li><b>三个棱块逆时针转一圈（Ub）</b>: <code class="notr">R2 U R U R' U' R' U' R' U R'</code></li></ul>
+</section>
+<section id="step-5-commutators"><h2>Heise · 第 5 步 · 交换子</h2>
+<p>交换子只移动三个块，别的都不动。它的形状是 X Y X' Y'。X 和 Y 是两段短的转法。X' 是把 X 倒着做，Y' 是把 Y 倒着做。</p><p>怎么为三个角块做一个：找一个恰好有两个未还原角块的面，其中一个只需要移到这个面上的另一个位置。比方说是底面。X 把那个角块从底面取出来，并把顶层正确的角块带到它的位置（3 步，像 F' U F）。Y 转底面，让另一个位置在缺口下面等着。X' 把第一个角块放回那个位置。Y' 把底面转回去。</p><p>X 只在一个角块位置碰到底面，而 Y 只转底面。所以最后只有它们交会处的三个角块动了。</p><p>如果角块不在好的位置，就先转一两个面把它们带到那里（预备转动）。做交换子，然后撤销预备转动。这叫共轭。最后的例子会演示。</p>
+
+<ul><li><b>一个角块三循环：X = F' U F，Y = D</b>: <code class="notr">F' U F D F' U' F D'</code></li><li><b>另一个三循环：X = R U R'，Y = D'</b>: <code class="notr">R U R' D' R U' R' D</code></li><li><b>用半圈：X = R U2 R'，Y = D'</b>: <code class="notr">R U2 R' D' R U2' R' D</code></li><li><b>带预备转动（共轭）：先 R2，然后一个交换子，再把 R2 转回去</b>: <code class="notr">R2' R U2 R' D' R U2' R' D R2</code> · 开头的两步 R2' 和 R 合起来是一个 R'。</li><li><b>另一个共轭：R2，带 D2 的交换子，把 R2 转回去</b>: <code class="notr">R2' R U R' D2 R U' R' D2 R2</code> · 开头的两步 R2' 和 R 合起来是一个 R'。</li></ul>
+</section>
+<section id="step-6-last-three-corners"><h2>Heise · 第 6 步 · 最后三个角块</h2>
+<p>只剩三个角块了。它们总是处于两种情况之一。</p><p>它们不在自己的位置：用一个角块三循环，需要的话加预备转动。这总是有效，因为三循环可以移动任意三个角块。</p><p>它们在自己的位置，但是扭了：用角块扭转。它也是一个交换子。X 把角块 A 就地扭转，并可能弄乱除了装着 A 和 B 的那个面以外的所有东西。Y 转那个面，让 B 到 A 的位置。X' 把 B 往另一个方向扭，Y' 把那个面转回去。两个角块总是朝相反的方向扭。如果三个都朝同一个方向扭，先扭其中两个：这样就剩两个角块，朝相反方向扭，再做一次扭转就完成了。</p><p>有了最多两步的预备转动，这些交换子能完成三个角块的所有情况。每个例子先慢慢做一遍，然后试着找出你自己的交换子。</p>
+
+<ul><li><b>扭转两个角块：X = R B' R' U' B' U，Y = F</b>: <code class="notr">R B' R' U' B' U F U' B U R B R' F'</code></li><li><b>扭转两个角块：Y = F2</b>: <code class="notr">R B' R' U' B' U F2 U' B U R B R' F2'</code></li><li><b>带预备转动扭转两个角块：先 R'，最后 R</b>: <code class="notr">R' R B' R' U' B' U F2 U' B U R B R' F2' R</code> · 预备转动 R' 和 X 的第一个 R 互相抵消，所以实际上你从 B' 开始。</li></ul>
+</section>
+<h2>接下来学什么</h2><ul class="links"><li><a href="../../../zh/3x3/fewest-moves/">最少步（FMC）</a></li></ul><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a></p><p>本页的其他语言版本: <a href="../../../3x3/heise/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/heise/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/heise/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/heise/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/heise/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/heise/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/3x3/heise/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

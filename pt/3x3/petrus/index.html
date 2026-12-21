@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tt-page data-tt-path="pt/3x3/petrus/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Monte um bloco e faça ele crescer, para que cada giro conte. Pouquíssimos algoritmos e mais raciocínio.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/pt/3x3/petrus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Método Petrus: curso passo a passo para o cubo mágico - TwistMentor">
+<meta property="og:description" content="Monte um bloco e faça ele crescer, para que cada giro conte. Pouquíssimos algoritmos e mais raciocínio.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/pt/3x3/petrus/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Método Petrus: curso passo a passo para o cubo mágico - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://nemrolt.github.io/twisttutor/pt/"},{"@type":"ListItem","position":2,"name":"Cubo mágico (3x3)","item":"https://nemrolt.github.io/twisttutor/pt/3x3/"},{"@type":"ListItem","position":3,"name":"Método Petrus: curso passo a passo para o cubo mágico","item":"https://nemrolt.github.io/twisttutor/pt/3x3/petrus/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../pt/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Você está aqui"><a href="../../../pt/">Início</a> › <a href="../../../pt/3x3/">Cubo mágico (3x3)</a> › <span aria-current="page">Método Petrus: curso passo a passo para o cubo mágico</span></nav><h1>Método Petrus: curso passo a passo para o cubo mágico</h1><p class="lead">Monte um bloco e faça ele crescer, para que cada giro conte. Pouquíssimos algoritmos e mais raciocínio.</p>
+<p>O método Petrus tem o nome do cubista que o criou. Ele ganhou o campeonato sueco com ele em 1981. Já foi o segundo método de velocidade mais usado. Hoje CFOP, Roux e ZZ são mais populares, mas o jeito de montar blocos dele ainda é usado, por exemplo por cubistas de CFOP que montam mais do que a cruz no começo.</p><p>A ideia: um iniciante resolve a primeira camada e depois precisa desmanchá-la várias vezes para conseguir fazer qualquer outra coisa. O Petrus monta um bloco firme e o faz crescer, para que cada giro sirva para algo. Uma resolução de velocidade leva uns 55 a 60 giros; se você tenta fazer poucos giros, de 40 a 45.</p><p>O Petrus precisa de pouquíssimos algoritmos, menos até que o método para iniciantes. Em troca, precisa de mais raciocínio. Você deve conhecer as letras dos giros antes de começar.</p>
+<p><a class="start" href="#step-1-plan">Começar o curso</a></p>
+<h2>Os passos</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-2-x-2-x-2-block">The 2 x 2 x 2 block</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Grow it to 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Fix the bad edges</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">The first two layers with R and U</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<section id="step-1-plan"><h2>Petrus · Passo 1 · O plano</h2>
+<p>Os passos: montar um bloco 2 x 2 x 2, fazê-lo crescer para 2 x 2 x 3, consertar as arestas ruins, terminar as duas primeiras camadas com só dois lados e resolver a última camada.</p><p>Consertar as arestas no meio da resolução é o que torna o Petrus especial. Depois desse passo você gira só dois lados, e as arestas de cima ficam do jeito certo sozinhas.</p><p>As desvantagens: montar bem os blocos é difícil de aprender, os giros da montagem de blocos nem sempre fluem e, depois do passo das arestas, você precisa de um giro do cubo inteiro para terminar com conforto.</p>
+
+</section>
+<section id="step-2-2-x-2-x-2-block"><h2>Petrus · Passo 2 · O bloco 2 x 2 x 2</h2>
+<p>Monte um bloco com um canto, as três arestas dele e os três centros ao redor. São 4 das 20 peças que se movem.</p><p>No começo, comece sempre com o mesmo canto, para saber de quais peças você precisa. Ache o canto e as três arestas dele. Depois: forme um par do canto com uma aresta. Forme outro par de outra aresta com o centro dela. Una os dois pares num bloco 2 x 2 x 1. Una a última aresta com os dois centros dela. Junte tudo com o último giro.</p><p>Este passo não tem algoritmo. Você pode girar qualquer lado, porque ainda não há nada resolvido. Mais tarde, olhe os 8 cantos na inspeção e comece pelo mais fácil. Bons cubistas planejam o bloco inteiro antes de começar.</p>
+
+</section>
+<section id="step-3-grow-it-to-2-x-2-x-3"><h2>Petrus · Passo 3 · Faça-o crescer para 2 x 2 x 3</h2>
+<p>Agora você tem três lados livres que pode girar sem quebrar o bloco. Acrescente um canto e as duas arestas dele para fazer um bloco 2 x 2 x 3. Aí 7 das 20 peças estão resolvidas.</p><p>Você pode crescer em três direções. Escolha a mais fácil. As posições mais difíceis são uma peça no lugar, mas virada do jeito errado: nesse caso, é só crescer em outra direção.</p><p>Trabalhe como no passo 2: una o canto com uma aresta e depois acrescente o resto. Saiba sempre onde está o seu bloco, ou você vai quebrá-lo sem querer.</p>
+
+</section>
+<section id="step-4-fix-the-bad-edges"><h2>Petrus · Passo 4 · Conserte as arestas ruins</h2>
+<p>Segure o cubo com o bloco 2 x 2 x 3 embaixo à esquerda. Só o topo (U) e o lado direito (R) estão livres. O plano é terminar tudo só com esses dois. Mas algumas arestas não dá para resolver assim, porque estão invertidas: essas são as arestas ruins. É a mesma ideia das arestas ruins do ZZ.</p><p>Como achá-las: pegue uma das 7 arestas livres e, só com U e R, leve-a para entre os dois centros dela. Se ela estiver invertida, é ruim. Lembre da resposta e confira a próxima aresta. Você não precisa manter as arestas anteriores no lugar.</p><p>Sempre há um número par de arestas ruins, e você as conserta de duas em duas. O jeito mais simples: com U e R, leve uma aresta ruim para a frente à direita e outra para cima à esquerda. Depois faça F' U' F: o F' sobe a aresta da frente à direita, o U' a tira dali e traz para a frente a aresta de cima à esquerda, e o F desce essa para a frente à direita. As duas arestas se invertem no caminho, então agora as duas estão boas, e o bloco está inteiro de novo.</p><p>Os exemplos mostram o conserto mais rápido para várias posições com duas e quatro arestas ruins. Confira depois de cada conserto se as arestas realmente ficaram boas.</p>
+
+<ul><li><b>2 arestas ruins: em cima à esquerda, na frente à direita</b>: <code class="notr">F' U' F</code></li><li><b>2 arestas ruins: em cima na frente, em cima à direita</b>: <code class="notr">F R' F'</code></li><li><b>2 arestas ruins: em cima na frente, atrás à direita</b>: <code class="notr">B U2 B'</code></li><li><b>2 arestas ruins: em cima à esquerda, em cima à direita</b>: <code class="notr">R B U B'</code></li><li><b>2 arestas ruins: em cima na frente, em cima à esquerda</b>: <code class="notr">U' F R' F'</code></li><li><b>4 arestas ruins: em cima na frente, em cima atrás, na frente à direita, atrás à direita</b>: <code class="notr">F' U2 F2 R2 F'</code></li><li><b>4 arestas ruins: em cima na frente, em cima à esquerda, na frente à direita, atrás à direita</b>: <code class="notr">F' U' F2 R2 F'</code></li><li><b>4 arestas ruins: em cima na frente, em cima à esquerda, em cima atrás, em cima à direita</b>: <code class="notr">R' F' U2 F2 R' F'</code></li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-and-u"><h2>Petrus · Passo 5 · As duas primeiras camadas com R e U</h2>
+<p>Este é o passo mais difícil: acrescente 2 cantos e 3 arestas para terminar as duas primeiras camadas, usando só R e U. Segure o bloco firme com uma mão para nunca girá-lo sem querer.</p><p>Cuidado: quando o primeiro canto e as arestas dele estão no lugar, o cubo tem um segundo bloco 2 x 2 x 3. Continue girando os mesmos dois lados de antes. Se você trocar para o outro bloco, as arestas ruins voltam.</p><p>Divida em duas partes. Primeiro coloque no lugar um canto e as duas arestas dele. Depois o último canto e a última aresta: una os dois na camada de cima e encaixe o par. Aqui você tem pouca escolha, então os giros são poucos, mas apertados.</p><p>A boa notícia: com só dois lados, você pode girar muito rápido sem trocar a pegada. Quando o último canto e a última aresta estão lado a lado, mas não encaixam, um Sune (passo 6) muitas vezes desfaz o nó mais rápido.</p>
+
+<ul><li><b>O último canto e a última aresta, exemplo 1</b>: <code class="notr">U' R' U' R</code></li><li><b>O último canto e a última aresta, exemplo 2</b>: <code class="notr">U2 R' U' R U2 R' U R</code></li><li><b>Só falta a última aresta</b>: <code class="notr">R U R U R U' R' U' R'</code></li><li><b>Só falta o último canto</b>: <code class="notr">R2 U R2 U R2 U2 R2</code></li><li><b>O último canto e a última aresta, exemplo 3</b>: <code class="notr">R' U2 R2 U R2 U R</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>Petrus · Passo 6 · A última camada</h2>
+<p>Agora só falta a camada de cima, e as arestas dela já estão do jeito certo. O jeito original do Petrus precisa de três passos curtos. Primeiro coloque os cantos nos lugares: gire o topo até dois cantos vizinhos estarem certos, segure-os à esquerda e troque os dois da direita. Em 1 de cada 6 vezes os cantos já estão certos; se dois cantos na diagonal precisam trocar, troque duas vezes.</p><p>Depois vire os cantos com o Sune ou o espelho dele. Dois Sunes sempre bastam. Por último, coloque as arestas no lugar com um dos quatro casos de arestas abaixo. Nos casos em que três arestas giram em círculo, segure atrás a única aresta que já está certa.</p><p>Como as arestas de cima são sempre boas, a última camada do CFOP e do ZZ também serve aqui: virar os cantos (7 casos) e depois PLL, ou COLL e uma troca de arestas, ou ZBLL de uma vez.</p>
+
+<ul><li><b>Trocar dois cantos de cima</b>: <code class="notr">L U' R' U L' U' R U2</code> · As arestas de cima continuam do jeito certo. Aqui só importam os lugares dos cantos, não como eles estão virados.</li><li><b>Virar três cantos de cima (Sune)</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Virar três cantos de cima, espelhado</b>: <code class="notr">L' U' L U' L' U2 L</code></li><li><b>Três arestas giram, sentido horário (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>Três arestas giram, sentido anti-horário (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>Arestas opostas trocam (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>Arestas vizinhas trocam (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>O que aprender depois</h2><ul class="links"><li><a href="../../../pt/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../pt/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../pt/about/">Sobre</a><a href="../../../pt/how-we-make-this/">Como fazemos o TwistMentor</a><a href="../../../pt/contact/">Contato</a><a href="../../../pt/privacy/">Privacidade</a><a href="../../../pt/site-notice/">Informações legais</a><a href="../../../news/">Notícias de cubo</a></p><p>Esta página em outros idiomas: <a href="../../../3x3/petrus/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/petrus/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/petrus/" hreflang="es" lang="es">Español</a> <b>Português</b> <a href="../../../vi/3x3/petrus/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/petrus/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/petrus/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/petrus/" hreflang="ja" lang="ja">日本語</a></p><p>Grátis. Sem cadastro. Sem anúncios. Funciona offline.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

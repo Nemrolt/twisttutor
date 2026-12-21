@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de" data-tt-page data-tt-path="de/3x3/blindfolded-3-style/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Nach dem Blindkurs: Bewege drei Teile auf einmal, um schneller zu werden. Du lernst, aus einer einfachen Idee, dem Kommutator, eigene Algorithmen zu bauen.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/de/3x3/blindfolded-3-style/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="3-Style (blind lösen): Kurs Schritt für Schritt (Zauberwürfel) - TwistMentor">
+<meta property="og:description" content="Nach dem Blindkurs: Bewege drei Teile auf einmal, um schneller zu werden. Du lernst, aus einer einfachen Idee, dem Kommutator, eigene Algorithmen zu bauen.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/de/3x3/blindfolded-3-style/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>3-Style (blind lösen): Kurs Schritt für Schritt (Zauberwürfel) - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://nemrolt.github.io/twisttutor/de/"},{"@type":"ListItem","position":2,"name":"Zauberwürfel (3x3)","item":"https://nemrolt.github.io/twisttutor/de/3x3/"},{"@type":"ListItem","position":3,"name":"3-Style (blind lösen): Kurs Schritt für Schritt (Zauberwürfel)","item":"https://nemrolt.github.io/twisttutor/de/3x3/blindfolded-3-style/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../de/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../../de/">Start</a> › <a href="../../../de/3x3/">Zauberwürfel (3x3)</a> › <span aria-current="page">3-Style (blind lösen): Kurs Schritt für Schritt (Zauberwürfel)</span></nav><h1>3-Style (blind lösen): Kurs Schritt für Schritt (Zauberwürfel)</h1><p class="lead">Nach dem Blindkurs: Bewege drei Teile auf einmal, um schneller zu werden. Du lernst, aus einer einfachen Idee, dem Kommutator, eigene Algorithmen zu bauen.</p>
+<p>3-style ist die Blindmethode, die die schnellsten Blindlöser benutzen. Im Blindkurs tauschst du immer zwei Teile, also braucht jeder Buchstabe einen Algorithmus. Beim 3-style bewegt ein Algorithmus drei Teile auf einmal und löst so zwei Buchstaben.</p><p>Diese Algorithmen baust du selbst, aus einer einfachen Idee namens Kommutator. Dieser Kurs erklärt die Idee mit echten Beispielen. Er ist keine Liste aller Fälle: Es gibt mehrere hundert, und die Löser rechnen sie aus oder schlagen sie nach.</p><p>Lerne zuerst den Blindkurs. Kommutatoren machen auch einfach so Spaß, aber für das Blindlösen brauchst du sie nur, wenn du richtig schnell werden willst.</p>
+<p><a class="start" href="#step-1-three-pieces-instead-of-two">Kurs starten</a></p>
+<h2>Die Schritte</h2><ol><li><a href="#step-1-three-pieces-instead-of-two">Three pieces instead of two</a></li><li><a href="#step-2-what-a-commutator-is">What a commutator is</a></li><li><a href="#step-3-corner-commutators">Corner commutators</a></li><li><a href="#step-4-edge-commutators">Edge commutators</a></li><li><a href="#step-5-set-up-turns">Setup-Züge</a></li><li><a href="#step-6-how-to-go-on">How to go on</a></li></ol>
+<section id="step-1-three-pieces-instead-of-two"><h2>3-style · Schritt 1 · Drei Teile statt zwei</h2>
+<p>Ein 3er-Zyklus bewegt drei Teile im Kreis: Das erste kommt an den Platz des zweiten, das zweite an den Platz des dritten und das dritte an den Platz des ersten. Alles andere bleibt, wo es ist.</p><p>Beim 3-style ist eines der drei Teile immer der Puffer, genau wie im Blindkurs. Du merkst dir weiterhin eine Kette von Buchstaben, liest sie aber jetzt zu zweit. Ein 3er-Zyklus bringt zwei Teile nach Hause.</p><p>Das ist aus zwei Gründen schneller als der Anfängerweg: Jeder Algorithmus löst zwei Teile statt einem, und ein Teil wird im selben Algorithmus richtig gedreht und nach Hause gebracht.</p>
+
+</section>
+<section id="step-2-what-a-commutator-is"><h2>3-style · Schritt 2 · Was ein Kommutator ist</h2>
+<p>Nimm zwei kurze Zugfolgen. Nenne sie A und B. Ein Kommutator ist: A machen, B machen, A rückgängig machen, B rückgängig machen. Man schreibt ihn als [A, B].</p><p>Um eine Folge rückgängig zu machen, machst du ihre Züge rückwärts, jeden in die andere Richtung. Das Rückgängig von R U R' ist R U' R'.</p><p>Wenn A und B ganz verschiedene Teile berühren, tut der Kommutator gar nichts: L R L' R' lässt den Würfel gelöst. Nur Teile, die sowohl A als auch B bewegen, können sich am Ende verändert haben. Deshalb verändert ein Kommutator nur wenige Teile.</p>
+
+</section>
+<section id="step-3-corner-commutators"><h2>3-style · Schritt 3 · Ecken-Kommutatoren</h2>
+<p>Hier ist das Rezept für drei Ecken. Zwei davon müssen in einer Schicht liegen, nennen wir sie die Arbeitsschicht. Die dritte muss außerhalb liegen.</p><p>A: drei Drehungen, die die äußere Ecke an einen der beiden Plätze in der Arbeitsschicht bringen, ohne sonst etwas in dieser Schicht zu verändern. B: eine Drehung der Arbeitsschicht, die die andere Ecke der Arbeitsschicht an diesen Platz bringt. Dann A rückgängig machen und B rückgängig machen.</p><p>Das sind acht Züge, und nur drei Ecken verändern sich. Probiere die Beispiele langsam aus und schau, welche Ecken sich bewegen.</p>
+
+<ul><li><b>Ecken-Kommutator 1</b>: <code class="notr">R U R' D' R U' R' D</code> · Bewegt drei Ecken: unten-hinten-rechts → oben-vorne-rechts → unten-vorne-rechts → unten-hinten-rechts. Alles andere bleibt, wo es ist.</li><li><b>Ecken-Kommutator 2</b>: <code class="notr">R U2 R' D' R U2' R' D</code> · Bewegt drei Ecken: oben-hinten-links → unten-vorne-rechts → unten-hinten-rechts → oben-hinten-links. Alles andere bleibt, wo es ist.</li><li><b>Ecken-Kommutator 3</b>: <code class="notr">F' U F D F' U' F D'</code> · Bewegt drei Ecken: unten-vorne-links → oben-hinten-rechts → unten-vorne-rechts → unten-vorne-links. Alles andere bleibt, wo es ist.</li><li><b>Ecken-Kommutator 4</b>: <code class="notr">R' D' R U' R' D R U</code> · Bewegt drei Ecken: oben-vorne-links → unten-vorne-rechts → oben-vorne-rechts → oben-vorne-links. Alles andere bleibt, wo es ist.</li></ul>
+</section>
+<section id="step-4-edge-commutators"><h2>3-style · Schritt 4 · Kanten-Kommutatoren</h2>
+<p>Kanten funktionieren genauso. Viele Kanten-Kommutatoren benutzen Drehungen der mittleren Schicht. M ist die Schicht zwischen links und rechts, gedreht wie L. E ist die Schicht zwischen oben und unten, gedreht wie D.</p><p>Die kürzeste Art benutzt M und U2: vier Züge, drei Kanten. Die andere Art ist wie die Ecken-Kommutatoren gebaut: acht Züge, mit einer Drehung der mittleren Schicht in einem der beiden Teile.</p>
+
+<ul><li><b>Kanten-Kommutator mit M</b>: <code class="notr">U2 M' U2 M</code> · Bewegt drei Kanten: unten-vorne → oben-vorne → oben-hinten → unten-vorne. Alles andere bleibt, wo es ist.</li><li><b>Dasselbe rückwärts</b>: <code class="notr">M' U2 M U2</code> · Bewegt drei Kanten: unten-vorne → oben-hinten → oben-vorne → unten-vorne. Alles andere bleibt, wo es ist.</li><li><b>Kanten-Kommutator mit E</b>: <code class="notr">R E R' D R E' R' D'</code> · Bewegt drei Kanten: vorne-links → unten-rechts → unten-vorne → vorne-links. Alles andere bleibt, wo es ist.</li><li><b>Ein anderer Kanten-Kommutator mit E</b>: <code class="notr">D F' E' F D' F' E F</code> · Bewegt drei Kanten: unten-links → unten-vorne → hinten-rechts → unten-links. Alles andere bleibt, wo es ist.</li></ul>
+</section>
+<section id="step-5-set-up-turns"><h2>3-style · Schritt 5 · Setup-Züge</h2>
+<p>Oft liegen die drei Teile nicht dort, wo ein Kommutator sie erreichen kann. Dann machst du zuerst Setup-Züge, die sie in Position bringen, machst den Kommutator und machst die Setup-Züge rückgängig. Dieses Gerüst heißt Konjugat.</p><p>Im Beispiel bringt eine halbe Drehung der rechten Seite die Ecken an ihren Platz, ein Kommutator bewegt sie im Kreis, und dieselbe halbe Drehung bringt alles zurück.</p>
+
+<ul><li><b>Setup-Zug, dann ein Kommutator</b>: <code class="notr">R2' R U R' D2 R U' R' D2 R2</code> · Bewegt drei Ecken: unten-hinten-links → unten-hinten-rechts → oben-hinten-rechts → unten-hinten-links. Alles andere bleibt, wo es ist. Die ersten zwei Züge, R2' und R, sind zusammen dasselbe wie ein R'.</li></ul>
+</section>
+<section id="step-6-how-to-go-on"><h2>3-style · Schritt 6 · Wie es weitergeht</h2>
+<p>Von einem Puffer aus gibt es Hunderte 3er-Zyklen: etwa 378 für Ecken und 440 für Kanten. Niemand lernt sie auf einmal. Fang mit Fällen an, bei denen die Teile nah beieinander liegen, finde den Kommutator auf einem gelösten Würfel heraus und prüfe, dass sich nur drei Teile bewegt haben.</p><p>„3-style“ bedeutet freie 3er-Zyklen: Du darfst jeden Algorithmus wählen, der die Aufgabe erledigt. Viele Löser mischen kurze Kommutatoren mit anderen Algorithmen, die sie mögen.</p><p>Es gibt Listen im Internet mit einem Algorithmus für jeden Fall. Benutze sie, um deine eigenen Ideen zu prüfen.</p>
+
+</section><footer><p><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a><a href="../../../news/">Cubing-News</a></p><p>Diese Seite in anderen Sprachen: <a href="../../../3x3/blindfolded-3-style/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../../es/3x3/blindfolded-3-style/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/blindfolded-3-style/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/blindfolded-3-style/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/blindfolded-3-style/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/blindfolded-3-style/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/blindfolded-3-style/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

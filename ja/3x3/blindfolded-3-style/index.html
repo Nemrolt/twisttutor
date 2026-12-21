@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/3x3/blindfolded-3-style/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="目隠しコースのあと：3つのピースを同時に動かして、もっと速くなります。 1つのかんたんな考え方、コミュテータから、自分で手順を作れるようになります。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/3x3/blindfolded-3-style/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="3-Style（目隠し）：ルービックキューブのステップごとのコース - TwistMentor">
+<meta property="og:description" content="目隠しコースのあと：3つのピースを同時に動かして、もっと速くなります。 1つのかんたんな考え方、コミュテータから、自分で手順を作れるようになります。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/3x3/blindfolded-3-style/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>3-Style（目隠し）：ルービックキューブのステップごとのコース - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"ルービックキューブ（3x3）","item":"https://nemrolt.github.io/twisttutor/ja/3x3/"},{"@type":"ListItem","position":3,"name":"3-Style（目隠し）：ルービックキューブのステップごとのコース","item":"https://nemrolt.github.io/twisttutor/ja/3x3/blindfolded-3-style/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">3-Style（目隠し）：ルービックキューブのステップごとのコース</span></nav><h1>3-Style（目隠し）：ルービックキューブのステップごとのコース</h1><p class="lead">目隠しコースのあと：3つのピースを同時に動かして、もっと速くなります。 1つのかんたんな考え方、コミュテータから、自分で手順を作れるようになります。</p>
+<p>3-style は、いちばん速い目隠しソルバーが使う目隠し解法です。目隠しコースでは、一度に2つのピースを入れかえるので、1文字に1つの手順が必要です。3-style では、1つの手順で3つのピースを一度に動かすので、2文字ぶんを解けます。</p><p>その手順を、コミュテータという簡単な考えから、自分でつくります。このコースは、本物の例でその考えを説明します。全パターンの一覧ではありません。パターンは数百もあって、ソルバーは自分で考え出すか、調べます。</p><p>まず目隠しコースを学びましょう。コミュテータはそれだけでもおもしろいですが、目隠しでほんとうに速くなりたいときにだけ必要です。</p>
+<p><a class="start" href="#step-1-three-pieces-instead-of-two">コースを始める</a></p>
+<h2>ステップ</h2><ol><li><a href="#step-1-three-pieces-instead-of-two">Three pieces instead of two</a></li><li><a href="#step-2-what-a-commutator-is">What a commutator is</a></li><li><a href="#step-3-corner-commutators">Corner commutators</a></li><li><a href="#step-4-edge-commutators">Edge commutators</a></li><li><a href="#step-5-set-up-turns">準備の回し</a></li><li><a href="#step-6-how-to-go-on">How to go on</a></li></ol>
+<section id="step-1-three-pieces-instead-of-two"><h2>3-style・ステップ1・2つではなく3つのピース</h2>
+<p>3循環は、3つのピースをぐるっとまわします。1つ目は2つ目の場所に、2つ目は3つ目の場所に、3つ目は1つ目の場所に行きます。ほかは何も動きません。</p><p>3-style では、3つのうちの1つがいつもバッファです。目隠しコースと同じです。文字の列を覚えるのは同じですが、今度は2つずつ読みます。1回の3循環で、2つのピースが家に帰ります。</p><p>初心者のやり方より速いのには、2つの理由があります。1つの手順で、1つではなく2つのピースが解けること。そして、1つの手順で、ピースの向きも直って、場所にも帰ることです。</p>
+
+</section>
+<section id="step-2-what-a-commutator-is"><h2>3-style・ステップ2・コミュテータとは</h2>
+<p>短いターンの列を2つ用意します。それを A と B とよびます。コミュテータは、A をして、B をして、A を元にもどして、B を元にもどすことです。[A, B] と書きます。</p><p>ターンの列を元にもどすには、ターンをうしろから、それぞれ逆向きにします。R U R' を元にもどすのは R U' R' です。</p><p>A と B がまったくちがうピースに触れるなら、コミュテータは何も変えません。L R L' R' をしても、キューブはそろったままです。変わる可能性があるのは、A と B の両方が動かすピースだけです。だから、コミュテータで変わるのは、ほんの少しのピースだけです。</p>
+
+</section>
+<section id="step-3-corner-commutators"><h2>3-style・ステップ3・コーナーのコミュテータ</h2>
+<p>3つのコーナーのレシピです。そのうちの2つは1つの層にあります。これを作業の層とよびます。3つ目は、その外になければいけません。</p><p>A：外のコーナーを、作業の層の2つの場所の1つに運ぶ、3回のターン。その層のほかは何も変えません。B：作業の層を1回まわして、もう1つの作業の層のコーナーを、その場所に持ってくること。そのあと、A を元にもどし、B を元にもどします。</p><p>これで8手になって、変わるコーナーは3つだけです。例をゆっくり試して、どのコーナーが動くか見ましょう。</p>
+
+<ul><li><b>コーナーのコミュテータ1</b>: <code class="notr">R U R' D' R U' R' D</code> · コーナーを3つ動かします。下後右 → 上前右 → 下前右 → 下後右。ほかは何も動きません。</li><li><b>コーナーのコミュテータ2</b>: <code class="notr">R U2 R' D' R U2' R' D</code> · コーナーを3つ動かします。上後左 → 下前右 → 下後右 → 上後左。ほかは何も動きません。</li><li><b>コーナーのコミュテータ3</b>: <code class="notr">F' U F D F' U' F D'</code> · コーナーを3つ動かします。下前左 → 上後右 → 下前右 → 下前左。ほかは何も動きません。</li><li><b>コーナーのコミュテータ4</b>: <code class="notr">R' D' R U' R' D R U</code> · コーナーを3つ動かします。上前左 → 下前右 → 上前右 → 上前左。ほかは何も動きません。</li></ul>
+</section>
+<section id="step-4-edge-commutators"><h2>3-style・ステップ4・エッジのコミュテータ</h2>
+<p>エッジも同じようにできます。エッジのコミュテータの多くは、中層のターンを使います。M は左と右の間の層で、L と同じ向きにまわします。E は上と下の間の層で、D と同じ向きにまわします。</p><p>いちばん短いものは M と U2 を使います。4回のターンで、エッジ3つです。もう1つのやり方は、コーナーのコミュテータと同じ形です。8回のターンで、2つの部分のどちらかに、中層のターンが入ります。</p>
+
+<ul><li><b>M を使うエッジのコミュテータ</b>: <code class="notr">U2 M' U2 M</code> · エッジを3つ動かします。下前 → 上前 → 上後 → 下前。ほかは何も動きません。</li><li><b>同じものを、逆に</b>: <code class="notr">M' U2 M U2</code> · エッジを3つ動かします。下前 → 上後 → 上前 → 下前。ほかは何も動きません。</li><li><b>E を使うエッジのコミュテータ</b>: <code class="notr">R E R' D R E' R' D'</code> · エッジを3つ動かします。前左 → 下右 → 下前 → 前左。ほかは何も動きません。</li><li><b>E を使う、もう1つのエッジのコミュテータ</b>: <code class="notr">D F' E' F D' F' E F</code> · エッジを3つ動かします。下左 → 下前 → 後右 → 下左。ほかは何も動きません。</li></ul>
+</section>
+<section id="step-5-set-up-turns"><h2>3-style・ステップ5・セットアップのターン</h2>
+<p>3つのピースが、コミュテータの届く場所にないことがよくあります。そのときは、まずセットアップのターンで位置に持ってきて、コミュテータをして、セットアップのターンを元にもどします。この形を共役（conjugate）とよびます。</p><p>例では、右側の半回転でコーナーを位置に持ってきて、コミュテータでまわして、同じ半回転ですべてをもどします。</p>
+
+<ul><li><b>セットアップのターンと、コミュテータ</b>: <code class="notr">R2' R U R' D2 R U' R' D2 R2</code> · コーナーを3つ動かします。下後左 → 下後右 → 上後右 → 下後左。ほかは何も動きません。最初の2つのターン R2' と R を合わせると、R' 1つと同じです。</li></ul>
+</section>
+<section id="step-6-how-to-go-on"><h2>3-style・ステップ6・これから先</h2>
+<p>1つのバッファからの3循環は、何百もあります。コーナーが約378、エッジが約440です。一度に全部覚える人はいません。ピースが近くにあるパターンから始めて、そろっているキューブでコミュテータを考え、動いたのが3つのピースだけか確かめましょう。</p><p>「3-style」は、フリースタイルの3循環という意味です。目的を果たす手順なら、どれを選んでもかまいません。多くのソルバーは、短いコミュテータと、好きな他の手順を混ぜて使います。</p><p>すべてのパターンの手順がのっている一覧が、ネットにあります。自分の考えを確かめるのに使いましょう。</p>
+
+</section><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../3x3/blindfolded-3-style/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/blindfolded-3-style/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/blindfolded-3-style/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/blindfolded-3-style/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/blindfolded-3-style/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/blindfolded-3-style/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/blindfolded-3-style/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

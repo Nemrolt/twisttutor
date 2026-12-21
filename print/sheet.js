@@ -13,34 +13,10 @@
   E.lang = (window.i18n && window.i18n.lang) || 'en';
   document.documentElement.lang = E.lang;
   document.documentElement.classList.add('paper-' + E.paper);
-  document.write('<style>@page{size:' + (E.paper === 'letter' ? '8.5in 11in' : '210mm 297mm') + ';margin:0}</style>');
+  { const st = document.createElement('style'); st.textContent = '@page{size:' + (E.paper === 'letter' ? '8.5in 11in' : '210mm 297mm') + ';margin:0}'; document.head.appendChild(st); } // (document.write is ignored in scripts that tt-load.js adds)
 
-  // ---------- data: the same merging the site does (app.js, top) ----------
-  const SETS = window.ALG_SETS;
-  SETS.unshift({ id: 'Cross', n: 'Cross', g: [{ n: 'One edge to the front-bottom spot', c: [
-    { n: 'On top, white up', a: [{ m: 'F2' }] }, { n: 'On top, white front', a: [{ m: "U' R' F R" }] }, { n: 'Middle right, white right', a: [{ m: 'F' }] },
-    { n: 'Middle left, white left', a: [{ m: "F'" }] }, { n: 'Middle right, white front', a: [{ m: "D R' D'" }] }, { n: 'Middle left, white front', a: [{ m: "D' L D" }] },
-    { n: 'In place but flipped', a: [{ m: "F D' L D" }] },
-  ] }] });
-  {
-    const take = (id) => { const i = SETS.findIndex((s) => s.id === id); return i < 0 ? null : SETS.splice(i, 1)[0]; };
-    const more = take('Skewb-Advanced-More'), inter = take('Skewb-Intermediate'), at = SETS.findIndex((s) => s.id === 'Skewb-Sarah');
-    take('Skewb-Advanced-More-L5C');
-    if (more && at >= 0) for (const g of more.g) { const t = SETS[at].g.find((x) => x.n === g.n); if (t) t.c.push(...g.c); else SETS[at].g.push(g); }
-    if (more && at >= 0) for (const g of SETS[at].g) g.c = g.c.filter((k) => k.n !== 'Pi + Z Perm Conjugates 2' && k.n !== 'Peanut + Wat Perm 3');
-    if (inter) SETS.splice(at < 0 ? SETS.length : at, 0, inter);
-    for (const add of SETS.filter((s) => s.into)) {
-      take(add.id);
-      const t = SETS.find((s) => s.id === add.into); if (!t) continue;
-      for (const g of add.g) { const old = t.g.find((x) => x.n === g.n); if (old) old.c.push(...g.c); else t.g.push(g); }
-      const num = (g) => { const m = /^(?:OLL|PLL) (\d+)$/.exec(g.n); return m ? +m[1] : null; };
-      if (t.g.every((g) => num(g) !== null)) t.g.sort((a, b) => num(a) - num(b));
-    }
-  }
-  for (const s of SETS) if (/^Sarah's (Advanced|Intermediate)\b/.test(s.n || '')) s.n = s.n.replace(/^Sarah's (Advanced|Intermediate)\b/, '$1 method');
-  const MORE = (window.EXTRA_COURSES || []).concat(window.MORE_SETS || []);
-  const COURSES = [window.LEARN_SET].concat(MORE);
-  for (const m of MORE) if (!m.nocases) SETS.push({ id: m.id + '-algs', n: 'Course cases', size: m.size, puzzle: m.puzzle, model: m.model, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
+  // ---------- data: the sets and courses of the site ----------
+  const { SETS, MORE, COURSES } = window.TT_SITE; // put together in data/site.js, the same as on the site
   E.find = (kind, id) => (kind === 'course' ? COURSES.find((c) => (c.id || 'Beginner') === id) : SETS.find((s) => s.id === id)) || null;
   E.cases = (set) => set.g.flatMap((g) => g.c);
 
@@ -51,143 +27,10 @@
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const h = (tag, cls, html) => { const el = document.createElement(tag); if (cls) el.className = cls; if (html !== undefined) el.innerHTML = html; return el; };
 
-  // ---------- an SVG "canvas": the site's drawing code paints into it, the result is vector ----------
-  const PRINT_FILL = { '#5d6470': '#9AA0AB', '#a3a8b3': '#9AA0AB', '#9aa0ac': '#9AA0AB', '#14161a': '#1B2030' }; // lighter "does not matter" grey, plastic
-  const PATTERN = { '#1565d8': 'dots', '#1faa4b': 'lines', '#ff8a1c': 'ring' }; // blue, green, orange get a texture so they differ in greyscale
-  let uid = 0;
-  const f2 = (v) => (Math.round(v * 100) / 100).toString();
-  function SvgCtx(w, h) {
-    this.w = w; this.h = h; this.out = []; this.d = ''; this.stack = [];
-    this.fillStyle = '#000'; this.strokeStyle = '#000'; this.lineWidth = 1; this.lineJoin = 'miter'; this.lineCap = 'butt';
-    this.globalAlpha = 1; this.dash = []; this.font = ''; this.textAlign = 'left'; this.textBaseline = 'alphabetic'; this.id = 'p' + (++uid);
-  }
-  SvgCtx.prototype = {
-    beginPath() { this.d = ''; this.bb = [1e9, 1e9, -1e9, -1e9]; },
-    pt(x, y) { const b = this.bb || (this.bb = [1e9, 1e9, -1e9, -1e9]); b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); },
-    moveTo(x, y) { this.pt(x, y); this.d += 'M' + f2(x) + ' ' + f2(y); }, lineTo(x, y) { this.pt(x, y); this.d += 'L' + f2(x) + ' ' + f2(y); },
-    closePath() { this.d += 'Z'; },
-    rect(x, y, w, h) { this.pt(x, y); this.pt(x + w, y + h); this.d += 'M' + f2(x) + ' ' + f2(y) + 'h' + f2(w) + 'v' + f2(h) + 'h' + f2(-w) + 'Z'; },
-    roundRect(x, y, w, h, r) {
-      this.pt(x, y); this.pt(x + w, y + h); r = Math.min(Array.isArray(r) ? r[0] : r, w / 2, h / 2);
-      const A = (ex, ey) => 'A' + f2(r) + ' ' + f2(r) + ' 0 0 1 ' + f2(ex) + ' ' + f2(ey);
-      this.d += 'M' + f2(x + r) + ' ' + f2(y) + 'H' + f2(x + w - r) + A(x + w, y + r) + 'V' + f2(y + h - r) + A(x + w - r, y + h) + 'H' + f2(x + r) + A(x, y + h - r) + 'V' + f2(y + r) + A(x + r, y) + 'Z';
-    },
-    arc(x, y, r, a0, a1) {
-      this.pt(x - r, y - r); this.pt(x + r, y + r);
-      if (Math.abs(a1 - a0) >= Math.PI * 2 - 1e-6) { this.d += 'M' + f2(x - r) + ' ' + f2(y) + 'a' + f2(r) + ' ' + f2(r) + ' 0 1 0 ' + f2(2 * r) + ' 0a' + f2(r) + ' ' + f2(r) + ' 0 1 0 ' + f2(-2 * r) + ' 0Z'; return; }
-      const sx = x + r * Math.cos(a0), sy = y + r * Math.sin(a0), ex = x + r * Math.cos(a1), ey = y + r * Math.sin(a1);
-      this.d += (this.d ? 'L' : 'M') + f2(sx) + ' ' + f2(sy) + 'A' + f2(r) + ' ' + f2(r) + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + f2(ex) + ' ' + f2(ey);
-    },
-    setLineDash(a) { this.dash = a || []; },
-    save() { this.stack.push([this.fillStyle, this.strokeStyle, this.lineWidth, this.globalAlpha, this.dash, this.lineJoin, this.lineCap]); },
-    restore() { const s = this.stack.pop(); if (s) [this.fillStyle, this.strokeStyle, this.lineWidth, this.globalAlpha, this.dash, this.lineJoin, this.lineCap] = s; },
-    clearRect() {}, translate() {}, scale() {}, setTransform() {}, fillText() {},
-    col(c) { c = String(c).toLowerCase(); return PRINT_FILL[c] || c; },
-    alpha() { return this.globalAlpha < 0.999 ? ' opacity="' + f2(this.globalAlpha) + '"' : ''; },
-    fill() {
-      if (!this.d) return;
-      const raw = String(this.fillStyle).toLowerCase();
-      this.lastFill = this.d; this.lastCol = raw;
-      this.out.push('<path d="' + this.d + '" fill="' + this.col(raw) + '"' + this.alpha() + '/>');
-      if (PATTERN[raw] && this.bb) this.out.push(this.texture(PATTERN[raw]));
-    },
-    // textures as plain vector shapes clipped to the sticker (an SVG <pattern> prints as a blurry tile in Chrome's PDF)
-    texture(kind) {
-      const s = this.w / 100, b = this.bb, id = this.id + 'c' + (this.nc = (this.nc || 0) + 1), parts = [];
-      const clip = '<clipPath id="' + id + '"><path d="' + this.d + '"/></clipPath>';
-      if (kind === 'dots') {
-        const g = 3.2 * s, r = 0.9 * s;
-        for (let y = Math.floor(b[1] / g) * g + g / 2; y < b[3]; y += g) for (let x = Math.floor(b[0] / g) * g + g / 2; x < b[2]; x += g) parts.push('M' + f2(x - r) + ' ' + f2(y) + 'a' + f2(r) + ' ' + f2(r) + ' 0 1 0 ' + f2(2 * r) + ' 0a' + f2(r) + ' ' + f2(r) + ' 0 1 0 ' + f2(-2 * r) + ' 0Z');
-        return clip + '<path clip-path="url(#' + id + ')" fill="#fff" fill-opacity=".82" d="' + parts.join('') + '"/>';
-      }
-      if (kind === 'lines') {
-        const g = 3 * s, hh = 1.1 * s;
-        for (let y = Math.floor(b[1] / g) * g + 0.95 * s; y < b[3]; y += g) parts.push('M' + f2(b[0]) + ' ' + f2(y) + 'H' + f2(b[2]) + 'v' + f2(hh) + 'H' + f2(b[0]) + 'Z');
-        return clip + '<path clip-path="url(#' + id + ')" fill="#fff" fill-opacity=".78" d="' + parts.join('') + '"/>';
-      }
-      const g = 4 * s, span = (b[2] - b[0]) + (b[3] - b[1]);
-      for (let t = Math.floor((b[0] + b[1]) / g) * g; t < b[0] + b[1] + span + g; t += g) parts.push('M' + f2(t - b[3]) + ' ' + f2(b[3]) + 'L' + f2(t - b[1]) + ' ' + f2(b[1]));
-      return clip + '<path clip-path="url(#' + id + ')" fill="none" stroke="#6a3000" stroke-opacity=".6" stroke-width="' + f2(0.75 * s) + '" d="' + parts.join('') + '"/>';
-    },
-    stroke() {
-      if (!this.d) return;
-      const raw = String(this.strokeStyle).toLowerCase();
-      if (this.d === this.lastFill && raw === this.lastCol && raw !== '#14161a') return; // a sticker's own edge, drawn to hide gaps on screen: not needed on paper
-      this.out.push('<path d="' + this.d + '" fill="none" stroke="' + this.col(raw) + '" stroke-width="' + f2(this.lineWidth) + '" stroke-linejoin="' + this.lineJoin + '" stroke-linecap="' + this.lineCap + '"' +
-        (this.dash.length ? ' stroke-dasharray="' + this.dash.map(f2).join(' ') + '"' : '') + this.alpha() + '/>');
-    },
-    svg(extra) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + this.w + ' ' + this.h + '">' + this.out.join('') + (extra || '') + '</svg>'; },
-  };
-
-  // ---------- case pictures, chosen the way the site chooses its thumbnails (app.js drawThumb) ----------
-  const C = window.Cube, Z = window.Puzzles;
-  const ISO = { Beginner: 1, Cross: 1, F2L: 1, 'Winter-Variation': 1, 'Summer-Variation': 1, VLS: 1, VHLS: 1, ZBLS: 1, CLS: 1, ELS: 1, 'Mehta-6CO': 1, TSLE: 1, TTLL: 1, ZZ: 1, Petrus: 1, Mehta: 1, Heise: 1, FMC: 1, 'BLD-3style': 1, Patterns: 1, CMLL: 1, 'CMLL-OH': 1, '2-Look-CMLL': 1, SBLS: 1, LSE: 1, EOLR: 1, Roux: 1, CFOP2: 1, BLD: 1 };
-  const MASK = { Cross: 'cross', F2L: 'f2l', 'Winter-Variation': 'oll', 'Summer-Variation': 'oll', '2-Look-OLL': 'oll', OLL: 'oll' };
-  function parseFor(set, k, text) {
-    if (!set.puzzle) { const mv = C.parseAlg(text, set.size || 3); if (k.pre) mv.pre = C.parseAlg(k.pre, set.size || 3); if (set.anchor) mv.anchor = set.anchor; return mv; }
-    const name = set.model || set.puzzle, mv = Z.parse(name, text), alg = k.a.find((x) => x.m === text);
-    mv.puz = name; mv.end = (alg && alg.end) || k.end || ''; mv.alt = !!set.alt;
-    return mv;
-  }
-  const cache = new WeakMap();
+  // ---------- the case pictures (print/picture.js) ----------
+  const P = window.TT_PICTURE, SvgCtx = P.SvgCtx, ISO = P.ISO, C = window.Cube;
+  E.picture = (set, k, opts) => { const svg = P.picture(set, k, opts); E.arrowMark = P.arrowMark; return svg; };
   E.arrowMark = null;
-  // opts: { size (drawing units), view: 'iso' | 'top', marks: what moves (3D, up to 3 pieces), arrows: PLL-style arrows on the top view }
-  E.picture = function (set, k, opts) {
-    opts = opts || {};
-    const key = [opts.size, opts.view, !!opts.marks, !!opts.arrows].join('|'), m = cache.get(k) || new Map();
-    cache.set(k, m);
-    if (!m.has(key)) m.set(key, draw(set, k, opts));
-    const r = m.get(key);
-    E.arrowMark = r.mark;
-    return r.svg;
-  };
-  function draw(set, k, opts) {
-    const size = opts.size || 100, ctx = new SvgCtx(size, size), id = set.id || 'Beginner';
-    if (set.puzzle === 'Clock') { const mv = k.a[0].m; Z.draw(ctx, size, 'Clock', mv, false); return { svg: ctx.svg() }; }
-    if (set.puzzle) { const mv = parseFor(set, k, k.a[0].m); Z.render(ctx, size, size, Z.start(mv.puz, mv, mv.end, mv.alt), { zoom: 1.2 }); return { svg: ctx.svg() }; }
-    const moves = parseFor(set, k, k.a[0].m), n = set.size || 3;
-    const state = k.fwd ? C.solved(3) : C.startState(moves, n);
-    if (k.fwd) C.applyMoves(state, C.parseAlg(k.a[0].m, 3));
-    const mask = k.mask || MASK[id] || 'full';
-    const iso = opts.view === 'iso' || (opts.view !== 'top' && ((ISO[id] && !k.top) || n !== 3));
-    if (iso) {
-      const o = { yaw: -0.6, pitch: 0.5, scheme: 'yellow', mask, zoom: 1.05 };
-      if (opts.marks && !k.fwd && n === 3) { try { const p = C.movingPieces(state, moves, mask); if (p.length && p.length <= 3) o.marks = { pieces: p, alpha: 1, arrows: true, dest: true }; } catch (e) { /* no marks */ } }
-      C.draw3D(ctx, size, size, state, o);
-      return { svg: ctx.svg() };
-    }
-    C.drawTop(ctx, size, size, state, { scheme: 'yellow', mask });
-    const a = opts.arrows && (mask === 'full' || mask === 'cll') ? topArrows(state, moves, size, mask) : { svg: '' };
-    return { svg: ctx.svg(a.svg), mark: a.mark };
-  }
-  // arrows on the top view: where each top piece goes (the geometry of cube.js drawTop)
-  function topArrows(state, moves, w, mask) {
-    let pieces;
-    try { pieces = C.movingPieces(state, moves, mask || 'full'); } catch (e) { return { svg: '' }; }
-    const pad = w * 0.06, strip = w * 0.1, gap = w * 0.025, cell = (w - 2 * pad - 2 * strip - 4 * gap) / 3, x0 = pad + strip + gap;
-    const at = (p) => [x0 + (p[0] + 1) * (cell + gap) + cell / 2, x0 + (p[2] + 1) * (cell + gap) + cell / 2];
-    const list = pieces.filter((p) => p.from[1] === 1 && p.to[1] === 1 && (p.from[0] !== p.to[0] || p.from[2] !== p.to[2])).map((p) => ({ a: at(p.from), b: at(p.to) }));
-    const key = (p) => p.join(), seen = new Set(), arrows = [];
-    for (const x of list) {
-      const k1 = key(x.a) + '>' + key(x.b), k2 = key(x.b) + '>' + key(x.a);
-      if (seen.has(k2)) { arrows.find((y) => y.k === k2).both = true; continue; }
-      seen.add(k1); arrows.push({ k: k1, a: x.a, b: x.b, both: false });
-    }
-    const core = w * 0.022, casing = w * 0.05, head = w * 0.075, out = [];
-    let mark = null;
-    if (arrows[0]) { const r = arrows[0], mx = (r.a[0] + r.b[0]) / 2, my = (r.a[1] + r.b[1]) / 2, dx = r.b[0] - r.a[0], dy = r.b[1] - r.a[1], l = Math.hypot(dx, dy); mark = [(mx - dy / l * w * 0.09) / w * 100, (my + dx / l * w * 0.09) / w * 100]; }
-    for (const r of arrows) {
-      const dx = r.b[0] - r.a[0], dy = r.b[1] - r.a[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, cut = cell * 0.22;
-      const A = [r.a[0] + ux * cut, r.a[1] + uy * cut], B = [r.b[0] - ux * cut, r.b[1] - uy * cut];
-      const tip = (P, sx, sy) => 'M' + f2(P[0]) + ' ' + f2(P[1]) + 'L' + f2(P[0] - sx * head - sy * head * 0.55) + ' ' + f2(P[1] - sy * head + sx * head * 0.55) + 'L' + f2(P[0] - sx * head + sy * head * 0.55) + ' ' + f2(P[1] - sy * head - sx * head * 0.55) + 'Z';
-      const sA = r.both ? [A[0] + ux * head * 0.8, A[1] + uy * head * 0.8] : A, sB = [B[0] - ux * head * 0.8, B[1] - uy * head * 0.8];
-      out.push({ line: 'M' + f2(sA[0]) + ' ' + f2(sA[1]) + 'L' + f2(sB[0]) + ' ' + f2(sB[1]), heads: tip(B, ux, uy) + (r.both ? tip(A, -ux, -uy) : '') });
-    }
-    // a white casing under all arrows, then the dark cores, so crossing arrows stay readable
-    const svg = out.map((o) => '<path d="' + o.line + '" stroke="#fff" stroke-width="' + f2(casing) + '" stroke-linecap="round"/><path d="' + o.heads + '" fill="#fff" stroke="#fff" stroke-width="' + f2(casing - core) + '" stroke-linejoin="round"/>').join('') +
-      out.map((o) => '<path d="' + o.line + '" stroke="#141A2B" stroke-width="' + f2(core) + '" stroke-linecap="round"/><path d="' + o.heads + '" fill="#141A2B"/>').join('');
-    return { svg, mark };
-  }
   E.isTopView = (set, k) => !set.puzzle && (set.size || 3) === 3 && !(ISO[set.id || 'Beginner'] && !k.top);
   E.topSet = (set) => E.cases(set).length > 0 && E.cases(set).every((k) => E.isTopView(set, k));
 

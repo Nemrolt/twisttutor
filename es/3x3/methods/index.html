@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" data-tt-page data-tt-path="es/3x3/methods/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Las formas de resolver el cubo de Rubik más rápido, comparadas: qué hace cada método, para qué sirve y qué curso seguir.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/es/3x3/methods/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="CFOP, Roux o ZZ: ¿qué método aprender? - TwistMentor">
+<meta property="og:description" content="Las formas de resolver el cubo de Rubik más rápido, comparadas: qué hace cada método, para qué sirve y qué curso seguir.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/es/3x3/methods/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>CFOP, Roux o ZZ: ¿qué método aprender? - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://nemrolt.github.io/twisttutor/es/"},{"@type":"ListItem","position":2,"name":"CFOP, Roux o ZZ: ¿qué método aprender?","item":"https://nemrolt.github.io/twisttutor/es/3x3/methods/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <span aria-current="page">CFOP, Roux o ZZ: ¿qué método aprender?</span></nav><h1>CFOP, Roux o ZZ: ¿qué método aprender?</h1><p class="lead">Las formas de resolver el cubo de Rubik más rápido, comparadas: qué hace cada método, para qué sirve y qué curso seguir.</p>
+<h2>CFOP</h2><p>La forma más usada de resolver: una cruz, luego las dos primeras capas en pares y después la capa de arriba. La elección habitual para principiantes.</p>
+<ul class="links"><li><a href="../../../es/3x3/cfop/">Método CFOP</a> · ¿Ya sabes resolverlo y quieres ser más rápido? Este es el siguiente paso habitual.</li><li><a href="../../../es/algs/f2l/">F2L</a> <small>(41 casos)</small> · Junta una esquina con su arista y coloca las dos.</li><li><a href="../../../es/algs/2-look-oll/">2-Look OLL</a> <small>(10 casos)</small> · Pon amarilla la parte de arriba en dos pasos fáciles.</li><li><a href="../../../es/algs/2-look-pll/">2-Look PLL</a> <small>(6 casos)</small> · Lleva las piezas de arriba a su sitio en dos pasos.</li><li><a href="../../../es/algs/pll/">PLL</a> <small>(21 casos)</small> · Todas las piezas de arriba a su sitio de una vez.</li><li><a href="../../../es/algs/oll/">OLL</a> <small>(57 casos)</small> · Toda la parte de arriba amarilla de una vez.</li><li><a href="../../../es/algs/winter-variation/">Winter Variation</a> <small>(27 casos)</small> · Último par dentro y esquinas de arriba amarillas a la vez.</li><li><a href="../../../es/algs/summer-variation/">Summer Variation</a> <small>(27 casos)</small> · Como Winter Variation, para un último par que entra con R U R'.</li><li><a href="../../../es/algs/coll/">COLL</a> <small>(40 casos)</small> · Las esquinas de arriba totalmente resueltas de una vez.</li><li><a href="../../../es/algs/vhls/">VHLS</a> <small>(32 casos)</small> · Último par dentro y aristas de arriba amarillas a la vez.</li><li><a href="../../../es/algs/vls/">VLS</a> <small>(189 casos)</small> · Último par dentro y toda la parte de arriba amarilla, incluso con aristas volteadas.</li><li><a href="../../../es/algs/ollcp/">OLLCP</a> <small>(342 casos)</small> · Arriba amarillo y esquinas en su sitio de una vez.</li><li><a href="../../../es/algs/zbll/">ZBLL</a> <small>(472 casos)</small> · Toda la capa de arriba de una vez después de una cruz amarilla.</li><li><a href="../../../es/algs/zbls/">ZBLS</a> <small>(302 casos)</small> · Último par colocado y aristas de arriba amarillas, desde cualquier posición del par.</li><li><a href="../../../es/algs/cls/">CLS</a> <small>(104 casos)</small> · Última esquina colocada y esquinas de arriba amarillas al mismo tiempo.</li><li><a href="../../../es/algs/ell/">ELL</a> <small>(29 casos)</small> · Las cuatro aristas de arriba de una vez, cuando las esquinas ya están hechas.</li><li><a href="../../../es/algs/tsle/">TSLE</a> <small>(104 casos)</small> · Primera parte del final de ZZ-CT.</li><li><a href="../../../es/algs/ttll/">TTLL</a> <small>(72 casos)</small> · Segunda parte del final de ZZ-CT.</li><li><a href="../../../es/algs/2gll/">2GLL</a> <small>(80 casos)</small> · Toda la capa de arriba solo con giros R y U.</li><li><a href="../../../es/algs/els/">ELS</a> <small>(21 casos)</small> · Última arista colocada y aristas de arriba amarillas al mismo tiempo.</li><li><a href="../../../es/algs/oellcp/">OELLCP</a> <small>(13 casos)</small> · Aristas de arriba amarillas y esquinas en su sitio, cuando las esquinas ya son amarillas.</li><li><a href="../../../es/algs/ocll/">OCLL</a> <small>(7 casos)</small> · Las esquinas de arriba amarillas, para quienes usan ZZ.</li><li><a href="../../../es/algs/mehta-6co/">Mehta 6CO</a> <small>(7 casos)</small> · Las últimas seis esquinas bien orientadas, para quienes usan Mehta.</li></ul>
+<h2>Roux</h2><p>Construye un bloque a la izquierda y otro a la derecha, luego las esquinas de arriba y por último las seis últimas aristas. Menos algoritmos, más resolver a ojo.</p>
+<ul class="links"><li><a href="../../../es/3x3/roux/">Método Roux</a> · Dos bloques a los lados y luego la capa de arriba. Menos giros que CFOP y casi sin girar el cubo entero.</li><li><a href="../../../es/algs/2-look-cmll/">2-Look CMLL</a> <small>(9 casos)</small> · Las cuatro esquinas de arriba en dos pasos fáciles.</li><li><a href="../../../es/algs/cmll/">CMLL</a> <small>(42 casos)</small> · Las cuatro esquinas de arriba de una vez.</li><li><a href="../../../es/algs/lse/">LSE</a> <small>(17 casos)</small> · Las últimas seis aristas, la forma rápida.</li><li><a href="../../../es/algs/eolr/">EOLR</a> <small>(56 casos)</small> · Las dos primeras partes de LSE unidas en una.</li><li><a href="../../../es/algs/sbls/">SBLS</a> <small>(65 casos)</small> · La última esquina y la última arista del bloque derecho.</li><li><a href="../../../es/algs/cmll-oh/">CMLL a una mano</a> <small>(42 casos)</small> · CMLL con algoritmos para una mano.</li></ul>
+<h2>A una mano</h2><p>Los sets de la capa de arriba de CFOP con algoritmos para una mano. Para cuando ya resuelves con dos.</p>
+<ul class="links"><li><a href="../../../es/algs/oh-pll/">PLL a una mano</a> <small>(21 casos)</small> · PLL con algoritmos para una mano.</li><li><a href="../../../es/algs/oh-oll/">OLL a una mano</a> <small>(57 casos)</small> · OLL con algoritmos para una mano.</li><li><a href="../../../es/algs/coll-oh/">COLL a una mano</a> <small>(40 casos)</small> · COLL con algoritmos para una mano.</li></ul>
+<h2>Patrones</h2><p>Dibujos bonitos para hacer en un cubo resuelto. Solo por diversión.</p>
+<ul class="links"><li><a href="../../../es/algs/patterns/">Galería de patrones</a> <small>(20 casos)</small> · Dibujos bonitos hechos desde un cubo resuelto.</li></ul>
+<h2>Cursos</h2><ul class="links"><li><a href="../../../es/3x3/zz/">Método ZZ</a> · Primero pon cada arista del lado correcto y luego resuelve solo con giros a la derecha, arriba e izquierda.</li><li><a href="../../../es/3x3/petrus/">Método Petrus</a> · Construye un bloque y hazlo crecer, para que cada giro cuente. Muy pocos algoritmos y más pensar.</li><li><a href="../../../es/3x3/mehta/">Método Mehta</a> · Casi todo son algoritmos: piensa menos y gira más. Nunca giras el cubo entero.</li><li><a href="../../../es/3x3/heise/">Método Heise</a> · Sin algoritmos: planeas cada giro. Muy pocos giros, pero difícil de hacer rápido.</li><li><a href="../../../es/3x3/blindfolded/">Resolver a ciegas</a> · Mira el cubo una vez, memorízalo y luego resuélvelo con los ojos cerrados.</li><li><a href="../../../es/3x3/blindfolded-3-style/">3-Style a ciegas</a> · Después del curso a ciegas: mueve tres piezas a la vez para ir más rápido.</li><li><a href="../../../es/3x3/fewest-moves/">Menos movimientos (FMC)</a> · Sin reloj: encuentra la solución más corta que puedas. Un puzle para pensadores.</li></ul><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a></p><p>Esta página en otros idiomas: <a href="../../../3x3/methods/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/methods/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/3x3/methods/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/methods/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/methods/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/methods/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/methods/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

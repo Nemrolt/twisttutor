@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-tt-page data-tt-path="zh/3x3/mehta/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="大多靠公式：少想，多转。你完全不用转动整个魔方。 学完后，你可以用新手的方式完成一次完整的 Mehta 解法，大约要用 20 个短公式。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/zh/3x3/mehta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Mehta法：魔方分步教程 - TwistMentor">
+<meta property="og:description" content="大多靠公式：少想，多转。你完全不用转动整个魔方。 学完后，你可以用新手的方式完成一次完整的 Mehta 解法，大约要用 20 个短公式。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/zh/3x3/mehta/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Mehta法：魔方分步教程 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nemrolt.github.io/twisttutor/zh/"},{"@type":"ListItem","position":2,"name":"三阶魔方","item":"https://nemrolt.github.io/twisttutor/zh/3x3/"},{"@type":"ListItem","position":3,"name":"Mehta法：魔方分步教程","item":"https://nemrolt.github.io/twisttutor/zh/3x3/mehta/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/3x3/">三阶魔方</a> › <span aria-current="page">Mehta法：魔方分步教程</span></nav><h1>Mehta法：魔方分步教程</h1><p class="lead">大多靠公式：少想，多转。你完全不用转动整个魔方。 学完后，你可以用新手的方式完成一次完整的 Mehta 解法，大约要用 20 个短公式。</p>
+<p>Mehta 是一种 2020 年的速拧方法，以发明它的魔方玩家命名。解法大部分靠公式。公式可以背下来，转得很快，所以这个想法是：少想，多转。</p><p>它需要的步数和 Roux 差不多少（45 到 50 步），比 CFOP 少。还原时你从来不需要转整个魔方。</p><p>完整的方法有一百多个公式。这个课程教的是新手的做法，大约 20 个短公式。其中很多和 CFOP 最后一层的公式一样，所以如果你会一点 CFOP，你已经学会一半了。开始前你应该先认识转动字母。</p>
+<p><a class="start" href="#step-1-plan">开始教程</a></p>
+<h2>步骤</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-first-block">The first block</a></li><li><a href="#step-3-belt">The belt</a></li><li><a href="#step-4-turn-all-edges-the-right-way">Turn all edges the right way</a></li><li><a href="#step-5-last-two-bottom-corners">The last two bottom corners</a></li><li><a href="#step-6-top-corners">The top corners</a></li><li><a href="#step-7-bottom-right-edge">The bottom right edge</a></li><li><a href="#step-8-top-edges">The top edges</a></li></ol>
+<section id="step-1-plan"><h2>Mehta · 第 1 步 · 计划</h2>
+<p>Mehta 的还原是这样的。先在左下方做一个 1 x 2 x 3 的块。然后做中间层的四个棱块，叫做腰带（belt）。然后把所有棱块都翻到正确的方向。之后是最后两个底层角块、顶层角块、最后一个底层棱块和顶层棱块。</p><p>前两步靠思考完成，就像 Roux 一样。从第三步开始，几乎都用公式。</p><p>保持一种拿魔方的方式：块在左下方。你从来不需要把魔方翻过来。</p>
+
+</section>
+<section id="step-2-first-block"><h2>Mehta · 第 2 步 · 第一个块</h2>
+<p>在底层左边做一个 1 x 2 x 3 的块。它由底部中心块、下前、下左、下后的三个棱块，和左边的两个底层角块组成。</p><p>它和 Roux 的第一个块是同一个块，只是躺在底下，而不是立在左边。大多数时候你可以只用右面（R）、上面（U）、下面（D）和前面（F）来做。</p><p>这一步没有公式。先从已经挨在一起的一个棱块和一个角块开始，再一个一个地加上其他块。厉害的选手在 15 秒观察时间里就把整个块计划好了。</p>
+
+</section>
+<section id="step-3-belt"><h2>Mehta · 第 3 步 · 腰带</h2>
+<p>现在把中间层的四个棱块放进去：前左、后左、前右和后右。每个棱块都必须和它旁边的两个中心块相配。</p><p>用 R 和 U 把棱块放进右边的槽。要放进左边的槽，用 u：上面两层一起转。它把左边的槽转到右边，这样 R 和 U 就能把它填上。然后 u' 把它转回去。</p><p>因为 u 也会转中间层，做完后腰带可能和底层错开了。没关系。腰带只需要和它自己的中心块相配。你在整个还原的最后再把它对齐。</p><p>这里也没有公式。先放最容易的棱块：常常有一个已经在位了。</p>
+
+</section>
+<section id="step-4-turn-all-edges-the-right-way"><h2>Mehta · 第 4 步 · 把所有棱块转到正确方向</h2>
+<p>还有五个棱块没还原：四个顶层棱块和右下的那个棱块。现在你把这五个都转到正确的方向，而不改变它们之后要去的位置。</p><p>一个棱块可能是翻着的：就算在它自己的位置上，颜色也是反的。这样的棱块叫坏棱块（bad）。检查这五个中的每一个：如果它在顶面（右下的那个棱块则是在底面）的贴纸，颜色是顶面或底面中心块的颜色，它就是好棱块（good）。如果那张贴纸是左边或右边中心块的颜色，它就是坏棱块。如果是前面或后面中心块的颜色，就看它的另一张贴纸：那一张是顶面或底面的颜色时，这个棱块是坏棱块，否则是好棱块。</p><p>坏棱块总是有 0 个、2 个或 4 个。在下面找到你的情况，先转顶层，直到坏棱块的位置和图上一样。f 是前面两层一起转。S 是前后之间的中间层，转的方向和 F 一样。</p><p>所有这些公式都会保持第一个块和腰带不动。</p>
+
+<ul><li><b>两个坏棱块：上前、上后</b>: <code class="notr">F R U R' U' F'</code></li><li><b>两个坏棱块：上前、上右</b>: <code class="notr">F U R U' R' F'</code></li><li><b>两个坏棱块：上左、上后</b>: <code class="notr">f R U R' U' f'</code></li><li><b>两个坏棱块：上前、下右</b>: <code class="notr">R' F R2 F' R'</code></li><li><b>四个坏棱块：上前、上后、上右、下右</b>: <code class="notr">S' U S</code></li><li><b>四个坏棱块：上前、上左、上后、上右</b>: <code class="notr">R2 U2 R2 S' U S</code></li></ul>
+</section>
+<section id="step-5-last-two-bottom-corners"><h2>Mehta · 第 5 步 · 最后两个底层角块</h2>
+<p>现在完成底层：放入右下前和右下后的角块。右下的棱块暂时不用管。</p><p>分四步来想。先转底层（D'），让空的后角位置转到右前。然后把右后的角块放进那个位置，就当它在那里已经还原。你做这一步时，腰带的右前棱块可能会掉出来：不用管它。</p><p>把底层转回去（D）。后角块现在归位了。最后，把右前的角块和顶层的右前棱块配成一对，就像在 CFOP 里配对那样，然后把这一对放进去。这里只用 R、U 和 D 的转动：前面或后面的四分之一转会再次翻转棱块。</p><p>这一步没有公式。如果你还不会放入一对，F2L 的情况里有演示。</p>
+
+</section>
+<section id="step-6-top-corners"><h2>Mehta · 第 6 步 · 顶层角块</h2>
+<p>现在分两次看来还原四个顶层角块。顶层的棱块和右下的棱块还没还原，但这些公式会保持魔方其他部分不变，也不会翻任何棱块。</p><p>第一次看：转动角块，让四个都显示顶面颜色。这就是 2-look OLL 的 7 种角块情况。转顶层，直到你的图案对上。</p><p>第二次看：把角块放到它们的位置。看顶层角块的侧面贴纸。如果两个相邻的角块在一侧显示同样的颜色，就转顶层，让那一侧在左边，然后做 Jb perm（这里只有角块要紧）。如果没有哪一侧有两个相配的角块，就做 Y perm。然后转顶层，直到角块都对上。</p>
+
+<ul><li><b>扭转角块：Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>扭转角块：Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>扭转角块：H</b>: <code class="notr">U R U R' U R U' R' U R U2 R'</code></li><li><b>扭转角块：T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>扭转角块：L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>扭转角块：Pi</b>: <code class="notr">R U2 R2' U' R2 U' R2' U2' R</code></li><li><b>扭转角块：U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>交换并排的两个角块（Jb perm）</b>: <code class="notr">R U R' F' R U R' U' R' F R2 U' R'</code></li><li><b>交换对角的两个角块（Y perm）</b>: <code class="notr">F R U' R' U' R U R' F' R U R' U' R' F R F'</code></li></ul>
+</section>
+<section id="step-7-bottom-right-edge"><h2>Mehta · 第 7 步 · 右下的棱块</h2>
+<p>找到带有底面颜色，以及右下两个角块颜色的那个棱块。如果它已经在右下，就还原好了：继续下一步。</p><p>如果它在顶层，就转顶层，直到它在左上，然后做 S R2 S' R2。它会以正确的方向下到自己的位置。顶层角块会随着顶层一起动，所以把顶层转回去，直到它们又对上。</p>
+
+<ul><li><b>右下棱块在左上等着</b>: <code class="notr">S R2 S' R2</code></li></ul>
+</section>
+<section id="step-8-top-edges"><h2>Mehta · 第 8 步 · 顶层棱块</h2>
+<p>只剩四个顶层棱块了，也许腰带还错开着。看看顶层棱块，用 PLL 的四种棱块情况之一。对于三个棱块转一圈的情况，拿着魔方，让已经正确的那个棱块在后面。腰带还错开时，顶层棱块要和顶层角块对上，而不是和侧面中心对上。</p><p>最后，把中间层和底层对齐：做 u U'（或 u' U），直到对上。这就是整个还原。</p><p>以后你可以学完整的方法。它的主要路线是用公式还原底层角块（DCAL），一次看完顶层角块（CDRLL，像 COLL），再用一个公式还原最后五个棱块（L5EP），一共大约 140 个公式。</p>
+
+<ul><li><b>三个棱块顺时针转一圈（Ua）</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>三个棱块逆时针转一圈（Ub）</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>对面的棱块交换（H）</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>相邻的棱块交换（Z）</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li><li><b>中间层差了四分之一圈</b>: <code class="notr">u U'</code> · u 转顶层的两层，U' 把顶层转回来。合起来就只转了中间层。</li></ul>
+</section>
+<h2>接下来学什么</h2><ul class="links"><li><a href="../../../zh/algs/mehta-6co/">Mehta 6CO</a></li></ul><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a></p><p>本页的其他语言版本: <a href="../../../3x3/mehta/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/mehta/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/mehta/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/mehta/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/mehta/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/mehta/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/3x3/mehta/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

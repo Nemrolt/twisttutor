@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-tt-page data-tt-path="3x3/petrus/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Build a block and grow it, so every turn counts. Very few algorithms, more thinking.">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/3x3/petrus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Petrus Method: Step-by-Step Course for the Rubik's Cube - TwistMentor">
+<meta property="og:description" content="Build a block and grow it, so every turn counts. Very few algorithms, more thinking.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/3x3/petrus/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Petrus Method: Step-by-Step Course for the Rubik's Cube - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nemrolt.github.io/twisttutor/"},{"@type":"ListItem","position":2,"name":"Rubik's Cube (3x3)","item":"https://nemrolt.github.io/twisttutor/3x3/"},{"@type":"ListItem","position":3,"name":"Petrus Method: Step-by-Step Course for the Rubik's Cube","item":"https://nemrolt.github.io/twisttutor/3x3/petrus/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../manifest.json">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="icon" href="../../icon.png">
+<script src="../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../">Home</a> › <a href="../../3x3/">Rubik's Cube (3x3)</a> › <span aria-current="page">Petrus Method: Step-by-Step Course for the Rubik's Cube</span></nav><h1>Petrus Method: Step-by-Step Course for the Rubik's Cube</h1><p class="lead">Build a block and grow it, so every turn counts. Very few algorithms, more thinking.</p>
+<p>The Petrus method is named after the cuber who made it. He won the Swedish championship with it in 1981. It was once the second most used speed method. Today CFOP, Roux and ZZ are more popular, but its way of building blocks is still used, for example by CFOP solvers who build more than the cross at the start.</p><p>The idea: a beginner solves the first layer and then has to break it again and again to get anything else done. Petrus builds a solid block and grows it, so that every turn does something useful. A solve for speed takes about 55 to 60 turns; when you try for few turns, 40 to 45.</p><p>Petrus needs very few algorithms, fewer even than the beginner method. In return it needs more thinking. You should know the turn letters before you start.</p>
+<p><a class="start" href="#step-1-plan">Start the course</a></p>
+<h2>The steps</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-2-x-2-x-2-block">The 2 x 2 x 2 block</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Grow it to 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Fix the bad edges</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">The first two layers with R and U</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<section id="step-1-plan"><h2>Petrus · Step 1 · The plan</h2>
+<p>The steps: build a 2 x 2 x 2 block, grow it to 2 x 2 x 3, fix the bad edges, finish the first two layers with only two sides, and solve the last layer.</p><p>Fixing the edges in the middle of the solve is what makes Petrus special. After that step you only turn two sides, and the top edges come out the right way round by themselves.</p><p>The downsides: building blocks well is hard to learn, the turns of block building do not always flow, and after the edge step you need one turn of the whole cube to finish comfortably.</p>
+
+</section>
+<section id="step-2-2-x-2-x-2-block"><h2>Petrus · Step 2 · The 2 x 2 x 2 block</h2>
+<p>Build a block of one corner, its three edges and the three centres around it. That is 4 of the 20 moving pieces.</p><p>At first, always start with the same corner, so that you know which pieces you need. Find the corner and its three edges. Then: pair the corner with one edge. Pair another edge with its centre. Join the two pairs into a 2 x 2 x 1 block. Join the last edge with its two centres. Put it all together with the last turn.</p><p>This step has no algorithm. You may turn every side, because nothing is solved yet. Later, look at all 8 corners during inspection and start with the easiest one. Good solvers plan the whole block before they start.</p>
+
+</section>
+<section id="step-3-grow-it-to-2-x-2-x-3"><h2>Petrus · Step 3 · Grow it to 2 x 2 x 3</h2>
+<p>Now you have three free sides that you can turn without breaking the block. Add one corner and its two edges to make a block of 2 x 2 x 3. Then 7 of the 20 pieces are solved.</p><p>You can grow in three directions. Pick the easiest one. The hardest positions are a piece in its place but twisted the wrong way: then simply grow in another direction.</p><p>Work like in step 2: join the corner with one edge, then add the rest. Always know where your block is, or you will break it by accident.</p>
+
+</section>
+<section id="step-4-fix-the-bad-edges"><h2>Petrus · Step 4 · Fix the bad edges</h2>
+<p>Hold the cube with the 2 x 2 x 3 block at the bottom left. Only the top (U) and the right side (R) are free. The plan is to finish everything with just these two. But some edges cannot be solved like that, because they are flipped: these are the bad edges. It is the same idea as the bad edges of ZZ.</p><p>How to find them: take one of the 7 free edges and, with only U and R, move it between its two centres. If it is flipped, it is bad. Remember the answer and check the next edge. You do not need to keep the earlier edges in place.</p><p>There is always an even number of bad edges, and you fix them two at a time. The simplest way: with U and R, bring one bad edge to the front right and another to the top left. Then do F' U' F: the F' lifts the front right edge to the top, the U' moves it away and brings the top left edge to the front, and the F puts that one down at the front right. Both edges flip on the way, so both are good now, and the block is whole again.</p><p>The examples show the fastest fix for several positions with two and four bad edges. Check after each fix that the edges really became good.</p>
+
+<ul><li><b>2 bad edges: top left, front right</b>: <code class="notr">F' U' F</code></li><li><b>2 bad edges: top front, top right</b>: <code class="notr">F R' F'</code></li><li><b>2 bad edges: top front, back right</b>: <code class="notr">B U2 B'</code></li><li><b>2 bad edges: top left, top right</b>: <code class="notr">R B U B'</code></li><li><b>2 bad edges: top front, top left</b>: <code class="notr">U' F R' F'</code></li><li><b>4 bad edges: top front, top back, front right, back right</b>: <code class="notr">F' U2 F2 R2 F'</code></li><li><b>4 bad edges: top front, top left, front right, back right</b>: <code class="notr">F' U' F2 R2 F'</code></li><li><b>4 bad edges: top front, top left, top back, top right</b>: <code class="notr">R' F' U2 F2 R' F'</code></li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-and-u"><h2>Petrus · Step 5 · The first two layers with R and U</h2>
+<p>This is the hardest step: add 2 corners and 3 edges to finish the first two layers, using only R and U. Hold the block firmly with one hand so that you never turn it by mistake.</p><p>Careful: once the first corner and its edges are in, the cube has a second 2 x 2 x 3 block. Keep turning the same two sides as before. If you switch to the other block, bad edges come back.</p><p>Split it in two. First put one corner and its two edges in place. Then the last corner and edge: join them in the top layer and put the pair in. You have little choice here, so the turns are few but tight.</p><p>The good news: with only two sides, you can turn very fast without changing your grip. When the last corner and edge are next to each other but do not fit, a Sune (step 6) often untangles them faster.</p>
+
+<ul><li><b>The last corner and edge, example 1</b>: <code class="notr">U' R' U' R</code></li><li><b>The last corner and edge, example 2</b>: <code class="notr">U2 R' U' R U2 R' U R</code></li><li><b>Only the last edge is missing</b>: <code class="notr">R U R U R U' R' U' R'</code></li><li><b>Only the last corner is missing</b>: <code class="notr">R2 U R2 U R2 U2 R2</code></li><li><b>The last corner and edge, example 3</b>: <code class="notr">R' U2 R2 U R2 U R</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>Petrus · Step 6 · The last layer</h2>
+<p>Now only the top layer is left, and its edges are already the right way round. The original Petrus way needs three short steps. First put the corners in their places: turn the top until two corners next to each other are right, hold them on the left and swap the two on the right. One time in 6 the corners are already right; if two diagonal corners must swap, swap twice.</p><p>Then twist the corners with Sune or its mirror. Two Sunes are always enough. Last, put the edges in place with one of the four edge cases below. For the cases where three edges go round, hold the one edge that is already right at the back.</p><p>Because the top edges are always good, the last layer of CFOP and ZZ fits here too: turn the corners (7 cases) and then PLL, or COLL and an edge swap, or ZBLL in one go.</p>
+
+<ul><li><b>Swap two top corners</b>: <code class="notr">L U' R' U L' U' R U2</code> · The top edges stay the right way round. Only the places of the corners matter here, not how they are twisted.</li><li><b>Twist three top corners (Sune)</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Twist three top corners, mirrored</b>: <code class="notr">L' U' L U' L' U2 L</code></li><li><b>Three edges go round, clockwise (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>Three edges go round, counter-clockwise (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>Opposite edges swap (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>Neighbouring edges swap (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>What to learn next</h2><ul class="links"><li><a href="../../algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a><a href="../../news/">Cubing news</a></p><p>This page in other languages: <b>English</b> <a href="../../de/3x3/petrus/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/3x3/petrus/" hreflang="es" lang="es">Español</a> <a href="../../pt/3x3/petrus/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/3x3/petrus/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/3x3/petrus/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/3x3/petrus/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/3x3/petrus/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

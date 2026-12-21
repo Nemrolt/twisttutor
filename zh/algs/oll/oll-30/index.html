@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-tt-page data-tt-path="zh/algs/oll/oll-30/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="OLL 30是魔方的一种OLL情况。最佳公式：r' D' r U' r' D r2 U' r' U r U r'（9步）。在免费训练器里练习。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/zh/algs/oll/oll-30/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="OLL 30公式（OLL）附图 - TwistMentor">
+<meta property="og:description" content="OLL 30是魔方的一种OLL情况。最佳公式：r' D' r U' r' D r2 U' r' U r U r'（9步）。在免费训练器里练习。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/zh/algs/oll/oll-30/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>OLL 30公式（OLL）附图 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nemrolt.github.io/twisttutor/zh/"},{"@type":"ListItem","position":2,"name":"三阶魔方","item":"https://nemrolt.github.io/twisttutor/zh/3x3/"},{"@type":"ListItem","position":3,"name":"公式","item":"https://nemrolt.github.io/twisttutor/zh/algs/"},{"@type":"ListItem","position":4,"name":"OLL","item":"https://nemrolt.github.io/twisttutor/zh/algs/oll/"},{"@type":"ListItem","position":5,"name":"OLL 30公式（OLL）附图","item":"https://nemrolt.github.io/twisttutor/zh/algs/oll/oll-30/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../../icon-180.png">
+<link rel="icon" href="../../../../icon.png">
+<script src="../../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../../zh/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../../zh/">首页</a> › <a href="../../../../zh/3x3/">三阶魔方</a> › <a href="../../../../zh/algs/">公式</a> › <a href="../../../../zh/algs/oll/">OLL</a> › <span aria-current="page">OLL 30公式（OLL）附图</span></nav><h1>OLL 30公式（OLL）附图</h1><figure><img src="../../../../pics/oll/oll-30.svg" alt="OLL 30的图片" width="96" height="96" loading="lazy" decoding="async"><figcaption>OLL 30 · 组: 别扭形</figcaption></figure>
+<h2>这种情况的公式</h2><ol><li><code class="notr">r' D' r U' r' D r2 U' r' U r U r'</code> <small>(9 步)</small></li><li><code class="notr">(U') F R' F R2 U' R' U' R U R' F2</code> <small>(8 步)</small></li><li><code class="notr">(U') F U R U2 R' U' R U2 R' U' F'</code> <small>(6 步)</small></li></ol>
+<p>‹ <a href="../../../../zh/algs/oll/oll-29/">OLL 29</a> · <a href="../../../../zh/algs/oll/oll-41/">OLL 41</a> ›</p><p><a href="../../../../zh/algs/oll/">全部OLL情况</a> · <a href="../../../../zh/trainer/">在训练器里练习</a></p><footer><p><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a><a href="../../../../news/">魔方新闻</a></p><p>本页的其他语言版本: <a href="../../../../algs/oll/oll-30/" hreflang="en" lang="en">English</a> <a href="../../../../de/algs/oll/oll-30/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/algs/oll/oll-30/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/algs/oll/oll-30/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/algs/oll/oll-30/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/algs/oll/oll-30/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../../ja/algs/oll/oll-30/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

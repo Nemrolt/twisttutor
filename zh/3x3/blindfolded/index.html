@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-tt-page data-tt-path="zh/3x3/blindfolded/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="看一眼魔方，把它记住，然后闭上眼睛把它解开。 学完后，你可以不看魔方就解开它，只需三个公式和帮助记忆的图片。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/zh/3x3/blindfolded/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="盲拧：魔方分步教程 - TwistMentor">
+<meta property="og:description" content="看一眼魔方，把它记住，然后闭上眼睛把它解开。 学完后，你可以不看魔方就解开它，只需三个公式和帮助记忆的图片。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/zh/3x3/blindfolded/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>盲拧：魔方分步教程 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nemrolt.github.io/twisttutor/zh/"},{"@type":"ListItem","position":2,"name":"三阶魔方","item":"https://nemrolt.github.io/twisttutor/zh/3x3/"},{"@type":"ListItem","position":3,"name":"盲拧：魔方分步教程","item":"https://nemrolt.github.io/twisttutor/zh/3x3/blindfolded/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/3x3/">三阶魔方</a> › <span aria-current="page">盲拧：魔方分步教程</span></nav><h1>盲拧：魔方分步教程</h1><p class="lead">看一眼魔方，把它记住，然后闭上眼睛把它解开。 学完后，你可以不看魔方就解开它，只需三个公式和帮助记忆的图片。</p>
+<p>闭着眼睛还原魔方看起来像魔术，但新手方法只需要三个公式。真正的功夫在记忆：你看一次魔方，记住一串字母，闭上眼睛，然后还原。</p><p>你应该会正常还原魔方，并且认识转动字母。始终用同样的方式拿魔方：白色在上，绿色在前。</p>
+<p><a class="start" href="#step-1-idea">开始教程</a></p>
+<h2>步骤</h2><ol><li><a href="#step-1-idea">The idea</a></li><li><a href="#step-2-a-letter-for-every-sticker">A letter for every sticker</a></li><li><a href="#step-3-remember-the-edges">Remember the edges</a></li><li><a href="#step-4-solve-the-edges">Solve the edges</a></li><li><a href="#step-5-an-odd-number-of-letters">An odd number of letters</a></li><li><a href="#step-6-corners">The corners</a></li><li><a href="#step-7-letters-become-pictures">Letters become pictures</a></li><li><a href="#step-8-check-your-memory">Check your memory</a></li></ol>
+<section id="step-1-idea"><h2>盲拧 · 第 1 步 · 基本思路</h2>
+<p>你从不一层一层地还原魔方。而是每次交换两个块，而且总是通过同一个位置，叫做缓冲块。一个公式交换两个棱块，另一个公式交换两个角块。其他一切保持不动。</p><p>对每个块，你先用几步准备转动把它的目标位置带到交换位置，做交换公式，再还原准备转动。一个块接一个块，全都归位。</p><p>你先做完所有棱块，再做所有角块。所以你要记两串字母。</p>
+
+</section>
+<section id="step-2-a-letter-for-every-sticker"><h2>盲拧 · 第 2 步 · 每个贴纸一个字母</h2>
+<p>每个贴纸有一个从 A 到 X 的字母。按这个顺序走过各个面：上、左、前、右、后、下。每一面都从左上角开始，顺时针走。</p><p>棱块和角块用同样的字母，但你要分开处理。图中显示了两者的字母：一个面的角上的字母属于角块贴纸，一个面边线中间的字母属于棱块贴纸。</p><p>先学字母，别的都放后面。你必须不用想就知道它们。</p>
+
+</section>
+<section id="step-3-remember-the-edges"><h2>盲拧 · 第 3 步 · 记住棱块</h2>
+<p>棱块的缓冲块是右上方的棱块（字母 B 和 M）。看看位于 B 的贴纸，它应该属于哪里？那个位置有一个字母：这就是你的第一个字母。</p><p>现在看看位于那个位置的贴纸。它应该属于哪里？那就是你的第二个字母。就这样继续下去，直到回到缓冲块。</p><p>如果之后还有块是错的，就开始新的一轮：选任意一个错误的块，取它的一个字母，从那里继续，直到回到它自己。这个块会被说两次，在这一轮的开头和结尾。</p><p>一个在自己位置上但被翻转的块自成一轮：先说它的一个贴纸，再说另一个。</p>
+
+</section>
+<section id="step-4-solve-the-edges"><h2>盲拧 · 第 4 步 · 还原棱块</h2>
+<p>棱块的交换公式把缓冲块（右上）和左上的棱块交换。对你字母串中的每个字母：做把这个贴纸带到左上的准备转动，做交换，再还原准备转动。</p><p>准备转动从不碰缓冲块和右上的两个角块。表格列出了每个字母对应的转动。</p>
+
+<ul><li><b>棱块交换</b>: <code class="notr">R U R' U' R' F R2 U' R' U' R U R' F'</code> · 交换右上和左上的棱块。它也会交换右边的两个角块：下次再做时会被还原。</li></ul>
+</section>
+<section id="step-5-an-odd-number-of-letters"><h2>盲拧 · 第 5 步 · 字母个数是奇数</h2>
+<p>每次棱块交换也会交换两个角块。偶数次交换之后它们就回到原位了。如果你的棱块字母串字母个数是奇数，就在做完棱块之后、角块之前做一次这个公式。这样你的角块字母串的字母个数也会是奇数。</p>
+
+<ul><li><b>棱块字母个数为奇数之后</b>: <code class="notr">R U' R' U' R U R D R' U' R D' R' U2 R' U'</code> · 在棱块和角块之间做一次。</li></ul>
+</section>
+<section id="step-6-corners"><h2>盲拧 · 第 6 步 · 角块</h2>
+<p>角块的缓冲块是左上后方的角块（字母 A、E 和 R）。记角块的方法和记棱块一样：看看位于 A 的贴纸，找出它属于哪里，依此类推。</p><p>角块的交换公式把缓冲块和前右下的角块交换。用准备转动把每个贴纸带到那里，交换，还原。</p>
+
+<ul><li><b>角块交换</b>: <code class="notr">R U' R' U' R U R' F' R U R' U' R' F R</code> · 交换左后上的角块和前右下的角块。</li></ul>
+</section>
+<section id="step-7-letters-become-pictures"><h2>盲拧 · 第 7 步 · 字母变成图像</h2>
+<p>连续二十个字母很难记。图像却很容易。把字母两个两个地取，把每一对变成一个词或一幅画面：C 和 T 变成一只猫 (cat)，B 和 L 变成一个球 (ball)。把这些画面连成一个小故事。</p><p>每个人用自己的词。在这里收集你的词：训练器显示一对字母，你输入脑中冒出的第一个画面，之后它会再问你。</p>
+
+</section>
+<section id="step-8-check-your-memory"><h2>盲拧 · 第 8 步 · 检查你的记忆</h2>
+<p>按图所示打乱你的魔方（白色在上，绿色在前），算出你的字母，并输入。检查器会告诉你这些字母是否真的能还原魔方。可能有不止一个正确答案，因为新一轮从哪里开始是由你选的。</p><p>当你的字母正确时，闭上眼睛还原。</p>
+
+</section>
+<h2>接下来学什么</h2><ul class="links"><li><a href="../../../zh/3x3/blindfolded-3-style/">三循环盲拧（3-Style）</a></li></ul><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a></p><p>本页的其他语言版本: <a href="../../../3x3/blindfolded/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/blindfolded/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/blindfolded/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/blindfolded/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/blindfolded/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/blindfolded/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/3x3/blindfolded/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

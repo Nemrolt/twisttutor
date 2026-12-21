@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/3x3/mehta/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="ほとんど手順：考えるのは少なめ、回すのは多め。キューブ全体は回しません。 おわりには、ビギナーのやり方で、約20個の短い手順を使ってMehtaの解き方を最後までできます。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/3x3/mehta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Mehta法：ルービックキューブのステップごとのコース - TwistMentor">
+<meta property="og:description" content="ほとんど手順：考えるのは少なめ、回すのは多め。キューブ全体は回しません。 おわりには、ビギナーのやり方で、約20個の短い手順を使ってMehtaの解き方を最後までできます。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/3x3/mehta/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Mehta法：ルービックキューブのステップごとのコース - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"ルービックキューブ（3x3）","item":"https://nemrolt.github.io/twisttutor/ja/3x3/"},{"@type":"ListItem","position":3,"name":"Mehta法：ルービックキューブのステップごとのコース","item":"https://nemrolt.github.io/twisttutor/ja/3x3/mehta/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">Mehta法：ルービックキューブのステップごとのコース</span></nav><h1>Mehta法：ルービックキューブのステップごとのコース</h1><p class="lead">ほとんど手順：考えるのは少なめ、回すのは多め。キューブ全体は回しません。 おわりには、ビギナーのやり方で、約20個の短い手順を使ってMehtaの解き方を最後までできます。</p>
+<p>Mehta は2020年にできたスピード解法で、考えた人の名前がついています。解くほとんどの部分で手順を使います。手順は覚えられて、とても速くまわせるので、考えるのを減らして、まわすのを増やす、という考え方です。</p><p>ターン数は Roux と同じくらい少なく（45〜50手）、CFOP より少なくなります。解いている間、キューブ全体をまわす必要はありません。</p><p>完全な方法には、100をこえる手順があります。このコースでは、約20個の短い手順で、初心者向けのやり方を教えます。その多くは CFOP の最後の層と同じなので、CFOP を少し知っていれば、もう半分できています。始める前に、ターンの文字を知っておきましょう。</p>
+<p><a class="start" href="#step-1-plan">コースを始める</a></p>
+<h2>ステップ</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-first-block">The first block</a></li><li><a href="#step-3-belt">The belt</a></li><li><a href="#step-4-turn-all-edges-the-right-way">Turn all edges the right way</a></li><li><a href="#step-5-last-two-bottom-corners">The last two bottom corners</a></li><li><a href="#step-6-top-corners">The top corners</a></li><li><a href="#step-7-bottom-right-edge">The bottom right edge</a></li><li><a href="#step-8-top-edges">The top edges</a></li></ol>
+<section id="step-1-plan"><h2>Mehta・ステップ1・計画</h2>
+<p>Mehta の解き方はこうです。まず、左下に 1 x 2 x 3 ピースのブロック。次に、中層の4つのエッジ、ベルトとよびます。次に、すべてのエッジを正しい向きにします。そのあと、下の最後の2つのコーナー、上のコーナー、下の最後のエッジ、上のエッジの順です。</p><p>最初の2ステップは、Roux のように考えて進めます。3ステップ目からは、ほとんど手順で進めます。</p><p>キューブの持ち方は1つに決めておきます。ブロックは左下です。キューブをひっくり返す必要は、一度もありません。</p>
+
+</section>
+<section id="step-2-first-block"><h2>Mehta・ステップ2・最初のブロック</h2>
+<p>下の層の左に、1 x 2 x 3 ピースのブロックをつくります。下のセンター、下前・下左・下後の3つのエッジ、左にある下の2つのコーナーでできています。</p><p>これは Roux の最初のブロックと同じブロックで、左に立っているかわりに、下に寝ているだけです。たいていは、右（R）、上（U）、下（D）、前（F）だけでつくれます。</p><p>このステップに手順はありません。もうとなりあっているエッジとコーナーから始めて、ほかのピースを1つずつ足します。上手な人は、15秒の観察時間のうちに、ブロック全体を計画します。</p>
+
+</section>
+<section id="step-3-belt"><h2>Mehta・ステップ3・ベルト</h2>
+<p>次に、中層の4つのエッジを入れます。前左、後左、前右、後右です。それぞれのエッジは、となりの2つのセンターに合わなければいけません。</p><p>右のスロットにエッジを入れるには、R と U を使います。左のスロットには u を使います。上の2層をいっしょにまわすターンです。左のスロットが右側にきて、R と U で埋められます。そのあと u' でもどします。</p><p>u は中層もまわすので、終わったときに、ベルトが下の層とずれていることがあります。それでだいじょうぶです。ベルトは、自分のセンターに合っていればいいのです。解き終わりのいちばん最後に、そろえます。</p><p>ここにも手順はありません。いちばん簡単なエッジから始めましょう。1つはもう位置にあることがよくあります。</p>
+
+</section>
+<section id="step-4-turn-all-edges-the-right-way"><h2>Mehta・ステップ4・すべてのエッジを正しい向きに</h2>
+<p>まだ解けていないエッジが5つあります。上の4つのエッジと、右下のエッジです。この5つを全部、正しい向きにします。あとで行く場所は変えません。</p><p>エッジは、ひっくり返っていることがあります。自分の場所にあっても、色が逆になっている状態です。このようなエッジを悪いエッジ（bad）とよびます。5つをそれぞれ調べます。上のシール（右下のエッジなら下のシール）が、上か下のセンターの色なら、よいエッジ（good）です。そのシールが左か右のセンターの色なら、悪いエッジです。前か後ろのセンターの色なら、もう1つのシールを見ます。そのシールが上か下の色なら悪いエッジ、そうでなければよいエッジです。</p><p>悪いエッジは、いつも 0個、2個、4個のどれかです。下から自分のパターンを探して、絵のとおりに悪いエッジがくるまで、先に上の層をまわします。f は、前の2層をいっしょにまわすターンです。S は前と後ろの間の中層で、F と同じ向きにまわします。</p><p>これらの手順は、すべて最初のブロックとベルトをそのままにします。</p>
+
+<ul><li><b>悪いエッジが2つ：上前、上後</b>: <code class="notr">F R U R' U' F'</code></li><li><b>悪いエッジが2つ：上前、上右</b>: <code class="notr">F U R U' R' F'</code></li><li><b>悪いエッジが2つ：上左、上後</b>: <code class="notr">f R U R' U' f'</code></li><li><b>悪いエッジが2つ：上前、下右</b>: <code class="notr">R' F R2 F' R'</code></li><li><b>悪いエッジが4つ：上前、上後、上右、下右</b>: <code class="notr">S' U S</code></li><li><b>悪いエッジが4つ：上前、上左、上後、上右</b>: <code class="notr">R2 U2 R2 S' U S</code></li></ul>
+</section>
+<section id="step-5-last-two-bottom-corners"><h2>Mehta・ステップ5・下の最後の2つのコーナー</h2>
+<p>次に、下の層を仕上げます。下前右と下後右のコーナーを入れます。右下のエッジは、まだ気にしません。</p><p>考えるのは4つの動きです。まず、下の層（D'）をまわして、空いている後ろのコーナーの場所を、前右にもってきます。次に、右後ろのコーナーを、そこにそろったものとして入れます。このとき、ベルトの前右のエッジが出てくることがあります。気にしません。</p><p>下の層をもとにもどします（D）。これで後ろのコーナーは正しい場所に入りました。最後に、前右のコーナーと、上の層の前右のエッジを、CFOP でペアにするのと同じようにつなげて、そのペアを入れます。このときは R、U、D だけを回します。前か後ろの面を4分の1回すと、またエッジがうら返しになります。</p><p>このステップに手順はありません。ペアの入れ方がまだわからなければ、F2L のパターンで見られます。</p>
+
+</section>
+<section id="step-6-top-corners"><h2>Mehta・ステップ6・上のコーナー</h2>
+<p>次に、上の4つのコーナーを、2回に分けて解きます。上の層のエッジと右下のエッジはまだ解けていませんが、これらの手順は、ほかの部分をそのままにして、エッジをひっくり返しません。</p><p>1回目：4つのコーナーがすべて上の色になるように、コーナーをまわします。2-Look OLL の7つのコーナーのパターンです。絵に合うまで、上の層をまわします。</p><p>2回目：コーナーを場所に入れます。上のコーナーの横のシールを見ます。となりあう2つのコーナーが、片側で同じ色なら、その側が左になるように上の層をまわして、Jb perm（ここではコーナーだけが大事）をします。どの側にも同じ色のコーナーが2つない場合は、Y permをします。そのあと、コーナーが合うまで上の層をまわします。</p>
+
+<ul><li><b>コーナーをひねる：Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>コーナーをひねる：Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>コーナーをひねる：H</b>: <code class="notr">U R U R' U R U' R' U R U2 R'</code></li><li><b>コーナーをひねる：T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>コーナーをひねる：L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>コーナーをひねる：Pi</b>: <code class="notr">R U2 R2' U' R2 U' R2' U2' R</code></li><li><b>コーナーをひねる：U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>となりあう2つのコーナーを入れかえる（Jb perm）</b>: <code class="notr">R U R' F' R U R' U' R' F R2 U' R'</code></li><li><b>対角の2つのコーナーを入れかえる（Y perm）</b>: <code class="notr">F R U' R' U' R U R' F' R U R' U' R' F R F'</code></li></ul>
+</section>
+<section id="step-7-bottom-right-edge"><h2>Mehta・ステップ7・右下のエッジ</h2>
+<p>下の色と、右下の2つのコーナーの色をもつエッジを探します。もう右下にあれば、解けています。次のステップに進みます。</p><p>上の層にあるなら、左上にくるまで上の層をまわして、S R2 S' R2 をします。正しい向きで、自分の場所に下りていきます。上のコーナーは上の層といっしょに動くので、また合うまで、上の層をもどします。</p>
+
+<ul><li><b>左上で待っている右下のエッジ</b>: <code class="notr">S R2 S' R2</code></li></ul>
+</section>
+<section id="step-8-top-edges"><h2>Mehta・ステップ8・上のエッジ</h2>
+<p>残るのは上の4つのエッジだけです。ベルトがずれているかもしれません。上のエッジを見て、PLL の4つのエッジのパターンのどれかを使います。3つのエッジがぐるっとまわるパターンでは、もう合っているエッジが後ろにくるように持ちます。ベルトがずれている間は、上のエッジは横のセンターではなく上のコーナーに合わせます。</p><p>最後に、中層を下とそろえます。合うまで u U'（または u' U）をします。これで解き終わりです。</p><p>あとで、完全な方法を学べます。主な流れは、下のコーナーを手順で解き（DCAL）、上のコーナーを1回で解き（CDRLL、COLL のようなもの）、最後の5つのエッジを1つの手順で解きます（L5EP）。全部で約140個の手順があります。</p>
+
+<ul><li><b>3つのエッジが時計まわりにまわる（Ua）</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>3つのエッジが反時計まわりにまわる（Ub）</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>向かいあうエッジを入れかえる（H）</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>となりあうエッジを入れかえる（Z）</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li><li><b>中層が4分の1回転ずれている</b>: <code class="notr">u U'</code> · u は上の2層をまわし、U' は上の層をもどします。合わせると、中層だけがまわります。</li></ul>
+</section>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/mehta-6co/">Mehta 6CO</a></li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../3x3/mehta/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/mehta/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/mehta/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/mehta/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/mehta/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/mehta/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/mehta/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

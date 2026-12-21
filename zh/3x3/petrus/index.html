@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-tt-page data-tt-path="zh/3x3/petrus/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="先搭一个块，再让它越长越大，这样每一次转动都有用。公式很少，更需要动脑。 用六步完成一次完整的 Petrus 解法，公式比新手教程更少。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/zh/3x3/petrus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Petrus法：魔方分步教程 - TwistMentor">
+<meta property="og:description" content="先搭一个块，再让它越长越大，这样每一次转动都有用。公式很少，更需要动脑。 用六步完成一次完整的 Petrus 解法，公式比新手教程更少。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/zh/3x3/petrus/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Petrus法：魔方分步教程 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nemrolt.github.io/twisttutor/zh/"},{"@type":"ListItem","position":2,"name":"三阶魔方","item":"https://nemrolt.github.io/twisttutor/zh/3x3/"},{"@type":"ListItem","position":3,"name":"Petrus法：魔方分步教程","item":"https://nemrolt.github.io/twisttutor/zh/3x3/petrus/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/3x3/">三阶魔方</a> › <span aria-current="page">Petrus法：魔方分步教程</span></nav><h1>Petrus法：魔方分步教程</h1><p class="lead">先搭一个块，再让它越长越大，这样每一次转动都有用。公式很少，更需要动脑。 用六步完成一次完整的 Petrus 解法，公式比新手教程更少。</p>
+<p>Petrus 方法以发明它的魔方玩家命名。他在 1981 年用它赢得了瑞典锦标赛冠军。它曾经是第二常用的速拧方法。现在 CFOP、Roux 和 ZZ 更流行，但它搭块的方式仍然有人用，比如一开始不只做十字的 CFOP 玩家。</p><p>想法是：初学者先还原第一层，然后为了做别的，不得不一次又一次地把它拆掉。Petrus 先搭一个坚固的块再慢慢扩大，让每一步转动都有用。速拧的一次还原大约需要 55 到 60 步；如果追求步数少，大约 40 到 45 步。</p><p>Petrus 需要的公式非常少，比初学者方法还少。作为代价，它需要更多思考。开始之前你应该先认识转动字母。</p>
+<p><a class="start" href="#step-1-plan">开始教程</a></p>
+<h2>步骤</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-2-x-2-x-2-block">The 2 x 2 x 2 block</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Grow it to 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Fix the bad edges</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">The first two layers with R and U</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<section id="step-1-plan"><h2>Petrus · 第 1 步 · 计划</h2>
+<p>步骤是：搭一个 2 x 2 x 2 的块，把它扩大成 2 x 2 x 3，修好坏棱块，只用两个面完成前两层，最后还原最后一层。</p><p>在还原的中间修好棱块，是 Petrus 的特别之处。做完这一步后你只需要转两个面，而且顶层的棱块自己就会方向正确。</p><p>缺点是：把块搭好很难学，搭块的转动并不总是顺畅，而且棱块这一步之后，你需要把整个魔方转一次才能舒服地完成。</p>
+
+</section>
+<section id="step-2-2-x-2-x-2-block"><h2>Petrus · 第 2 步 · 2 x 2 x 2 块</h2>
+<p>搭一个块：一个角块、它的三个棱块和围着它的三个中心块。这是 20 个会动的块中的 4 个。</p><p>一开始总是从同一个角块开始，这样你就知道需要哪些块。找到这个角块和它的三个棱块。然后：把角块和一个棱块配成对。把另一个棱块和它的中心块配成对。把这两对连成一个 2 x 2 x 1 的块。把最后一个棱块和它的两个中心块连起来。最后一步转动把它们全部拼在一起。</p><p>这一步没有公式。你可以转任何一个面，因为还什么都没有还原。以后，在观察时看看所有 8 个角块，从最容易的那个开始。好的玩家在开始之前就规划好整个块。</p>
+
+</section>
+<section id="step-3-grow-it-to-2-x-2-x-3"><h2>Petrus · 第 3 步 · 扩大成 2 x 2 x 3</h2>
+<p>现在有三个自由面可以转，而不会破坏这个块。加上一个角块和它的两个棱块，做成 2 x 2 x 3 的块。这时 20 个块里有 7 个已经还原。</p><p>你可以向三个方向扩大。选最容易的一个。最难的情况是某个块在自己的位置上但方向扭错了：这时直接向另一个方向扩大就行。</p><p>做法和第 2 步一样：把角块和一个棱块连起来，再加上其余的。要始终知道你的块在哪里，否则会不小心把它破坏掉。</p>
+
+</section>
+<section id="step-4-fix-the-bad-edges"><h2>Petrus · 第 4 步 · 修好坏棱块</h2>
+<p>拿好魔方，让 2 x 2 x 3 的块在左下。只有上面（U）和右面（R）是自由的。计划是只用这两个面完成所有东西。但有些棱块这样还原不了，因为它们是翻了的：这些就是坏棱块。和 ZZ 的坏棱块是同一个想法。</p><p>找法：从 7 个自由棱块里取一个，只用 U 和 R，把它移到它的两个中心块之间。如果它是翻了的，它就是坏的。记住答案，再检查下一个棱块。你不需要把前面的棱块保持在原位。</p><p>坏棱块的数量总是偶数，每次修两个。最简单的方法：用 U 和 R 把一个坏棱块转到前右，另一个转到顶左。然后做 F' U' F：F' 把前右的棱块抬到顶层，U' 把它移开并把顶左的棱块转到前面，F 再把那一个放到前右。两个棱块在途中都会翻转，所以现在两个都是好的了，块也重新完整了。</p><p>这些例子展示了两个和四个坏棱块在几种位置时最快的修法。每次修完后都要检查棱块是否真的变好了。</p>
+
+<ul><li><b>2 个坏棱块：左上、右前</b>: <code class="notr">F' U' F</code></li><li><b>2 个坏棱块：前上、右上</b>: <code class="notr">F R' F'</code></li><li><b>2 个坏棱块：前上、右后</b>: <code class="notr">B U2 B'</code></li><li><b>2 个坏棱块：左上、右上</b>: <code class="notr">R B U B'</code></li><li><b>2 个坏棱块：前上、左上</b>: <code class="notr">U' F R' F'</code></li><li><b>4 个坏棱块：前上、后上、右前、右后</b>: <code class="notr">F' U2 F2 R2 F'</code></li><li><b>4 个坏棱块：前上、左上、右前、右后</b>: <code class="notr">F' U' F2 R2 F'</code></li><li><b>4 个坏棱块：前上、左上、后上、右上</b>: <code class="notr">R' F' U2 F2 R' F'</code></li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-and-u"><h2>Petrus · 第 5 步 · 用 R 和 U 还原前两层</h2>
+<p>这是最难的一步：只用 R 和 U，加上 2 个角块和 3 个棱块，完成前两层。用一只手牢牢握住块，这样你就不会不小心转到它。</p><p>小心：第一个角块和它的棱块放好后，魔方上会出现第二个 2 x 2 x 3 的块。继续转和之前相同的两个面。如果换到另一个块那边，坏棱块会回来。</p><p>分成两部分。先把一个角块和它的两个棱块放到位。然后是最后的角块和棱块：在顶层把它们连起来，再把这一对放进去。这里你的选择很少，所以转动步数很少但很紧凑。</p><p>好消息是：只用两个面，不用换握法就能转得很快。当最后的角块和棱块挨在一起但对不上时，Sune（第 6 步）常常能更快地把它们解开。</p>
+
+<ul><li><b>最后的角块和棱块，例子 1</b>: <code class="notr">U' R' U' R</code></li><li><b>最后的角块和棱块，例子 2</b>: <code class="notr">U2 R' U' R U2 R' U R</code></li><li><b>只差最后一个棱块</b>: <code class="notr">R U R U R U' R' U' R'</code></li><li><b>只差最后一个角块</b>: <code class="notr">R2 U R2 U R2 U2 R2</code></li><li><b>最后的角块和棱块，例子 3</b>: <code class="notr">R' U2 R2 U R2 U R</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>Petrus · 第 6 步 · 最后一层</h2>
+<p>现在只剩顶层了，而它的棱块方向已经是对的。原版的 Petrus 方法需要三个短步骤。第一，把角块放到位：转顶层直到有两个相邻的角块对了，把它们放在左边，再交换右边的两个。有六分之一的情况角块本来就对了；如果两个对角的角块要交换，就交换两次。</p><p>然后用 Sune 或它的镜像来扭转角块。两次 Sune 总是够用。最后，用下面四种棱块情况之一把棱块放到位。在三个棱块轮换的情况里，把那个已经对的棱块放在后面。</p><p>因为顶层棱块总是好的，CFOP 和 ZZ 的最后一层方法在这里也适用：转角块（7 种情况）再做 PLL，或者 COLL 加一次棱块交换，或者一步到位的 ZBLL。</p>
+
+<ul><li><b>交换顶层两个角块</b>: <code class="notr">L U' R' U L' U' R U2</code> · 顶层棱块的方向保持正确。这里只看角块的位置，不看它们有没有扭转。</li><li><b>扭转顶层三个角块（Sune）</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>扭转顶层三个角块，镜像</b>: <code class="notr">L' U' L U' L' U2 L</code></li><li><b>三个棱块顺时针转一圈（Ua）</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>三个棱块逆时针转一圈（Ub）</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>对面的棱块交换（H）</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>相邻的棱块交换（Z）</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>接下来学什么</h2><ul class="links"><li><a href="../../../zh/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../zh/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a></p><p>本页的其他语言版本: <a href="../../../3x3/petrus/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/petrus/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/petrus/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/petrus/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/petrus/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/petrus/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/3x3/petrus/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

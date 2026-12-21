@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/3x3/blindfolded/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="キューブを1回見ておぼえて、目を閉じたまま解きます。 おわりには、3つの手順と、おぼえやすくなる絵を使って、見ないでキューブを解けます。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/3x3/blindfolded/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="目隠し：ルービックキューブのステップごとのコース - TwistMentor">
+<meta property="og:description" content="キューブを1回見ておぼえて、目を閉じたまま解きます。 おわりには、3つの手順と、おぼえやすくなる絵を使って、見ないでキューブを解けます。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/3x3/blindfolded/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>目隠し：ルービックキューブのステップごとのコース - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"ルービックキューブ（3x3）","item":"https://nemrolt.github.io/twisttutor/ja/3x3/"},{"@type":"ListItem","position":3,"name":"目隠し：ルービックキューブのステップごとのコース","item":"https://nemrolt.github.io/twisttutor/ja/3x3/blindfolded/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">目隠し：ルービックキューブのステップごとのコース</span></nav><h1>目隠し：ルービックキューブのステップごとのコース</h1><p class="lead">キューブを1回見ておぼえて、目を閉じたまま解きます。 おわりには、3つの手順と、おぼえやすくなる絵を使って、見ないでキューブを解けます。</p>
+<p>目をとじてキューブを解くのは魔法のように見えますが、ビギナー向けの方法に必要な手順は3つだけです。ほんとうに大変なのは記憶です。キューブを1回見て、文字の列をおぼえ、目をとじて解きます。</p><p>キューブを普通に解けて、回す文字を知っている必要があります。いつも同じ持ち方にします。白が上、緑が前です。</p>
+<p><a class="start" href="#step-1-idea">コースを始める</a></p>
+<h2>ステップ</h2><ol><li><a href="#step-1-idea">The idea</a></li><li><a href="#step-2-a-letter-for-every-sticker">A letter for every sticker</a></li><li><a href="#step-3-remember-the-edges">Remember the edges</a></li><li><a href="#step-4-solve-the-edges">Solve the edges</a></li><li><a href="#step-5-an-odd-number-of-letters">An odd number of letters</a></li><li><a href="#step-6-corners">The corners</a></li><li><a href="#step-7-letters-become-pictures">Letters become pictures</a></li><li><a href="#step-8-check-your-memory">Check your memory</a></li></ol>
+<section id="step-1-idea"><h2>目隠し・ステップ1・考え方</h2>
+<p>キューブを層ごとに解くことは、ぜったいにしません。かわりに、2つのピースずつ、いつも同じ場所を通して入れかえます。その場所をバッファといいます。1つの手順で2つのエッジを入れかえ、もう1つの手順で2つのコーナーを入れかえます。ほかはぜんぶそのままです。</p><p>ピースごとに、いくつかの準備の回しで、行き先を入れかえの場所に持ってきて、入れかえの手順をやって、準備の回しをもとにもどします。ピースを1つずつ、家に帰します。</p><p>先にエッジをぜんぶやって、そのあとコーナーをぜんぶやります。ですから、文字の列を2つおぼえることになります。</p>
+
+</section>
+<section id="step-2-a-letter-for-every-sticker"><h2>目隠し・ステップ2・シール1枚ずつに文字</h2>
+<p>どのシールにも、AからXまでの文字がつきます。面はこの順番で見ていきます。上、左、前、右、うしろ、下。どの面も、左上から時計回りに進みます。</p><p>エッジとコーナーは同じ文字を使いますが、べつべつに扱います。図には両方の文字が出ています。面のすみにある文字はコーナーのシール、面の辺の真ん中にある文字はエッジのシールのものです。</p><p>ほかのことより先に、文字をおぼえましょう。考えなくても言えるようにしておきます。</p>
+
+</section>
+<section id="step-3-remember-the-edges"><h2>目隠し・ステップ3・エッジをおぼえる</h2>
+<p>エッジのバッファは、右上のエッジです（文字は B と M）。B にあるシールを見てください。それはどこの場所のものでしょう？その場所には文字がついています。それが最初の文字です。</p><p>つぎに、その場所にあるシールを見ます。それはどこのシールですか。それが2つ目の文字です。バッファのピースにもどるまで、こうして続けます。</p><p>そのあとでもまちがったピースがのこっていたら、新しいラウンドを始めます。まちがったピースを1つ選んで、その文字の1つを取って、そこからまたその場所にもどるまで続けます。そのピースは、ラウンドのはじめとおわりで、2回名前が出ます。</p><p>場所は合っているのにひっくり返っているピースは、それだけで1つのラウンドです。そのシールの1枚めを言って、つぎにもう1枚を言います。</p>
+
+</section>
+<section id="step-4-solve-the-edges"><h2>目隠し・ステップ4・エッジを解く</h2>
+<p>エッジの入れかえの手順は、バッファ（右上）と左上のエッジを入れかえます。文字の列の1文字ごとに、そのシールを左上に持ってくる準備の回しをして、入れかえをして、準備の回しをもとにもどします。</p><p>準備の回しは、バッファや右上の2つのコーナーにはさわりません。表に、文字ごとの回しがのっています。</p>
+
+<ul><li><b>エッジの入れかえ</b>: <code class="notr">R U R' U' R' F R2 U' R' U' R U R' F'</code> · 右上と左上のエッジを入れかえます。右側の2つのコーナーも入れかわりますが、つぎにやったときにもとにもどります。</li></ul>
+</section>
+<section id="step-5-an-odd-number-of-letters"><h2>目隠し・ステップ5・文字の数が奇数のとき</h2>
+<p>エッジを1回入れかえるたびに、2つのコーナーも入れかわります。偶数回の入れかえのあとは、もとにもどります。エッジの文字の数が奇数なら、エッジのあと、コーナーの前に、この手順を1回やります。そうすると、コーナーの文字の数も奇数になります。</p>
+
+<ul><li><b>エッジの文字が奇数だったあと</b>: <code class="notr">R U' R' U' R U R D R' U' R D' R' U2 R' U'</code> · エッジとコーナーのあいだに1回やります。</li></ul>
+</section>
+<section id="step-6-corners"><h2>目隠し・ステップ6・コーナー</h2>
+<p>コーナーのバッファは、左上の後ろのコーナーです（文字は A、E、R）。コーナーもエッジと同じように覚えます。A にあるシールを見て、それがどこの場所のものか見つけ、これをくり返します。</p><p>コーナーの入れかえの手順は、バッファと右前下のコーナーを入れかえます。シールを1枚ずつ、準備の回しでそこに持ってきて、入れかえて、もとにもどします。</p>
+
+<ul><li><b>コーナーの入れかえ</b>: <code class="notr">R U' R' U' R U R' F' R U R' U' R' F R</code> · 左うしろ上のコーナーと、右前下のコーナーを入れかえます。</li></ul>
+</section>
+<section id="step-7-letters-become-pictures"><h2>目隠し・ステップ7・文字を絵にする</h2>
+<p>20文字ならべて覚えるのはむずかしいです。でも絵なら簡単です。文字を2つずつ取って、ペアごとに言葉か絵にします。CとTはねこ（cat）、BとLはボール（ball）、といった具合です。絵をつなげて小さな物語にします。</p><p>言葉はみんなそれぞれちがいます。自分の言葉をここに集めましょう。練習メニューがペアを出すので、最初に思いついた絵を入れてください。あとでまた聞かれます。</p>
+
+</section>
+<section id="step-8-check-your-memory"><h2>目隠し・ステップ8・記憶をチェックする</h2>
+<p>図のとおりにキューブをスクランブルして（白が上、緑が前）、自分の文字を考えて、入力します。チェッカーが、その文字で本当にキューブが解けるかを教えてくれます。新しいラウンドをどこから始めるかは自分で選ぶので、正しい答えは1つとはかぎりません。</p><p>文字が正しいなら、目をとじて解きます。</p>
+
+</section>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/3x3/blindfolded-3-style/">3-Style（目隠し）</a></li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../3x3/blindfolded/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/blindfolded/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/blindfolded/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/blindfolded/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/blindfolded/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/blindfolded/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/blindfolded/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

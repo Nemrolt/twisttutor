@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de" data-tt-page data-tt-path="de/3x3/petrus/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Bau einen Block und lass ihn wachsen, sodass jeder Zug zählt. Sehr wenige Algorithmen, mehr Nachdenken.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/de/3x3/petrus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Petrus-Methode: Kurs Schritt für Schritt (Zauberwürfel) - TwistMentor">
+<meta property="og:description" content="Bau einen Block und lass ihn wachsen, sodass jeder Zug zählt. Sehr wenige Algorithmen, mehr Nachdenken.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/de/3x3/petrus/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Petrus-Methode: Kurs Schritt für Schritt (Zauberwürfel) - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://nemrolt.github.io/twisttutor/de/"},{"@type":"ListItem","position":2,"name":"Zauberwürfel (3x3)","item":"https://nemrolt.github.io/twisttutor/de/3x3/"},{"@type":"ListItem","position":3,"name":"Petrus-Methode: Kurs Schritt für Schritt (Zauberwürfel)","item":"https://nemrolt.github.io/twisttutor/de/3x3/petrus/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../de/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../../de/">Start</a> › <a href="../../../de/3x3/">Zauberwürfel (3x3)</a> › <span aria-current="page">Petrus-Methode: Kurs Schritt für Schritt (Zauberwürfel)</span></nav><h1>Petrus-Methode: Kurs Schritt für Schritt (Zauberwürfel)</h1><p class="lead">Bau einen Block und lass ihn wachsen, sodass jeder Zug zählt. Sehr wenige Algorithmen, mehr Nachdenken.</p>
+<p>Die Petrus-Methode ist nach dem Cuber benannt, der sie erfunden hat. Er hat damit 1981 die schwedische Meisterschaft gewonnen. Sie war einmal die am zweithäufigsten benutzte Speedcubing-Methode. Heute sind CFOP, Roux und ZZ beliebter, aber ihre Art, Blöcke zu bauen, wird noch benutzt, zum Beispiel von CFOP-Lösern, die am Anfang mehr als das Kreuz bauen.</p><p>Die Idee: Ein Anfänger löst die erste Schicht und muss sie dann immer wieder kaputt machen, um irgendetwas anderes zu schaffen. Petrus baut einen festen Block und lässt ihn wachsen, sodass jede Drehung etwas Nützliches tut. Eine Speedlösung braucht etwa 55 bis 60 Drehungen; wenn du auf wenige Drehungen aus bist, 40 bis 45.</p><p>Petrus braucht sehr wenige Algorithmen, sogar weniger als die Anfängermethode. Dafür braucht es mehr Nachdenken. Du solltest die Drehbuchstaben kennen, bevor du anfängst.</p>
+<p><a class="start" href="#step-1-plan">Kurs starten</a></p>
+<h2>Die Schritte</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-2-x-2-x-2-block">The 2 x 2 x 2 block</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Grow it to 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Fix the bad edges</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">The first two layers with R and U</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<section id="step-1-plan"><h2>Petrus · Schritt 1 · Der Plan</h2>
+<p>Die Schritte: einen 2 x 2 x 2-Block bauen, ihn zu 2 x 2 x 3 wachsen lassen, die schlechten Kanten reparieren, die ersten zwei Schichten mit nur zwei Seiten beenden und die letzte Schicht lösen.</p><p>Die Kanten mitten in der Lösung zu reparieren, macht Petrus besonders. Nach diesem Schritt drehst du nur noch zwei Seiten, und die oberen Kanten kommen von selbst richtig herum heraus.</p><p>Die Nachteile: Blöcke gut zu bauen ist schwer zu lernen, die Drehungen beim Blockbau fließen nicht immer, und nach dem Kantenschritt brauchst du eine Drehung des ganzen Würfels, um bequem fertig zu werden.</p>
+
+</section>
+<section id="step-2-2-x-2-x-2-block"><h2>Petrus · Schritt 2 · Der 2 x 2 x 2 Block</h2>
+<p>Baue einen Block aus einer Ecke, ihren drei Kanten und den drei Mitten darum. Das sind 4 der 20 beweglichen Teile.</p><p>Fang am Anfang immer mit derselben Ecke an, damit du weißt, welche Teile du brauchst. Finde die Ecke und ihre drei Kanten. Dann: Verbinde die Ecke mit einer Kante zu einem Paar. Verbinde eine andere Kante mit ihrer Mitte. Verbinde die beiden Paare zu einem 2 x 2 x 1-Block. Verbinde die letzte Kante mit ihren zwei Mitten. Setze alles mit der letzten Drehung zusammen.</p><p>Dieser Schritt hat keinen Algorithmus. Du darfst jede Seite drehen, weil noch nichts gelöst ist. Schau später bei der Inspektion alle 8 Ecken an und fang mit der leichtesten an. Gute Löser planen den ganzen Block, bevor sie anfangen.</p>
+
+</section>
+<section id="step-3-grow-it-to-2-x-2-x-3"><h2>Petrus · Schritt 3 · Auf 2 x 2 x 3 wachsen lassen</h2>
+<p>Jetzt hast du drei freie Seiten, die du drehen kannst, ohne den Block zu zerstören. Füge eine Ecke und ihre zwei Kanten hinzu, um einen Block aus 2 x 2 x 3 zu machen. Dann sind 7 der 20 Teile gelöst.</p><p>Du kannst in drei Richtungen wachsen. Such dir die leichteste aus. Am schwersten sind Fälle, in denen ein Teil an seinem Platz sitzt, aber falsch herum gedreht ist: Wachse dann einfach in eine andere Richtung.</p><p>Arbeite wie in Schritt 2: Verbinde die Ecke mit einer Kante, dann füge den Rest hinzu. Behalte immer im Blick, wo dein Block ist, sonst zerstörst du ihn aus Versehen.</p>
+
+</section>
+<section id="step-4-fix-the-bad-edges"><h2>Petrus · Schritt 4 · Die schlechten Kanten reparieren</h2>
+<p>Halte den Würfel mit dem 2 x 2 x 3-Block unten links. Nur die Oberseite (U) und die rechte Seite (R) sind frei. Der Plan ist, alles nur mit diesen beiden zu beenden. Aber manche Kanten lassen sich so nicht lösen, weil sie umgedreht sind: Das sind die schlechten Kanten. Es ist dieselbe Idee wie bei den schlechten Kanten von ZZ.</p><p>So findest du sie: Nimm eine der 7 freien Kanten und bring sie nur mit U und R zwischen ihre zwei Mitten. Wenn sie umgedreht ist, ist sie schlecht. Merk dir die Antwort und prüfe die nächste Kante. Du musst die früheren Kanten nicht an ihrem Platz lassen.</p><p>Es gibt immer eine gerade Zahl schlechter Kanten, und du reparierst sie zu zweit. Am einfachsten so: Bring mit U und R eine schlechte Kante nach vorne rechts und eine andere nach oben links. Dann mach F' U' F: Das F' hebt die Kante vorne rechts nach oben, das U' schiebt sie weg und bringt die Kante oben links nach vorne, und das F setzt diese vorne rechts ab. Beide Kanten drehen sich dabei um, also sind jetzt beide gut, und der Block ist wieder ganz.</p><p>Die Beispiele zeigen die schnellste Reparatur für mehrere Positionen mit zwei und vier schlechten Kanten. Prüfe nach jeder Reparatur, dass die Kanten wirklich gut geworden sind.</p>
+
+<ul><li><b>2 schlechte Kanten: oben links, vorne rechts</b>: <code class="notr">F' U' F</code></li><li><b>2 schlechte Kanten: oben vorne, oben rechts</b>: <code class="notr">F R' F'</code></li><li><b>2 schlechte Kanten: oben vorne, hinten rechts</b>: <code class="notr">B U2 B'</code></li><li><b>2 schlechte Kanten: oben links, oben rechts</b>: <code class="notr">R B U B'</code></li><li><b>2 schlechte Kanten: oben vorne, oben links</b>: <code class="notr">U' F R' F'</code></li><li><b>4 schlechte Kanten: oben vorne, oben hinten, vorne rechts, hinten rechts</b>: <code class="notr">F' U2 F2 R2 F'</code></li><li><b>4 schlechte Kanten: oben vorne, oben links, vorne rechts, hinten rechts</b>: <code class="notr">F' U' F2 R2 F'</code></li><li><b>4 schlechte Kanten: oben vorne, oben links, oben hinten, oben rechts</b>: <code class="notr">R' F' U2 F2 R' F'</code></li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-and-u"><h2>Petrus · Schritt 5 · Die ersten zwei Schichten mit R und U</h2>
+<p>Das ist der schwerste Schritt: Füge 2 Ecken und 3 Kanten hinzu, um die ersten zwei Schichten zu beenden, nur mit R und U. Halte den Block mit einer Hand fest, damit du ihn nie aus Versehen drehst.</p><p>Vorsicht: Sobald die erste Ecke und ihre Kanten drin sind, hat der Würfel einen zweiten 2 x 2 x 3-Block. Dreh weiter dieselben zwei Seiten wie vorher. Wenn du zum anderen Block wechselst, kommen die schlechten Kanten zurück.</p><p>Teile es in zwei. Setze zuerst eine Ecke und ihre zwei Kanten an ihren Platz. Dann die letzte Ecke und Kante: Verbinde sie in der oberen Schicht und setze das Paar ein. Du hast hier wenig Wahl, also sind es nur wenige Drehungen, aber jede muss sitzen.</p><p>Die gute Nachricht: Mit nur zwei Seiten kannst du sehr schnell drehen, ohne den Griff zu wechseln. Wenn die letzte Ecke und Kante nebeneinander liegen, aber nicht passen, löst ein Sune (Schritt 6) sie oft schneller auf.</p>
+
+<ul><li><b>Die letzte Ecke und Kante, Beispiel 1</b>: <code class="notr">U' R' U' R</code></li><li><b>Die letzte Ecke und Kante, Beispiel 2</b>: <code class="notr">U2 R' U' R U2 R' U R</code></li><li><b>Nur die letzte Kante fehlt</b>: <code class="notr">R U R U R U' R' U' R'</code></li><li><b>Nur die letzte Ecke fehlt</b>: <code class="notr">R2 U R2 U R2 U2 R2</code></li><li><b>Die letzte Ecke und Kante, Beispiel 3</b>: <code class="notr">R' U2 R2 U R2 U R</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>Petrus · Schritt 6 · Die letzte Schicht</h2>
+<p>Jetzt ist nur noch die obere Schicht übrig, und ihre Kanten sind schon richtig herum. Der ursprüngliche Petrus-Weg braucht drei kurze Schritte. Zuerst setzt du die Ecken an ihre Plätze: Dreh die Oberseite, bis zwei nebeneinanderliegende Ecken stimmen, halte sie links und tausche die zwei rechten. In einem von 6 Fällen stimmen die Ecken schon; wenn zwei diagonale Ecken tauschen müssen, tausche zweimal.</p><p>Dann drehst du die Ecken mit Sune oder seinem Spiegelbild. Zwei Sunes reichen immer. Zuletzt setzt du die Kanten mit einem der vier Kantenfälle unten an ihren Platz. Bei den Fällen, in denen drei Kanten im Kreis wandern, halte die eine Kante, die schon stimmt, hinten.</p><p>Weil die oberen Kanten immer gut sind, passt auch die letzte Schicht von CFOP und ZZ hierher: die Ecken drehen (7 Fälle) und dann PLL, oder COLL und ein Kantentausch, oder ZBLL in einem Rutsch.</p>
+
+<ul><li><b>Zwei obere Ecken tauschen</b>: <code class="notr">L U' R' U L' U' R U2</code> · Die oberen Kanten bleiben richtig herum. Hier zählen nur die Plätze der Ecken, nicht, wie sie gedreht sind.</li><li><b>Drei obere Ecken drehen (Sune)</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Drei obere Ecken drehen, gespiegelt</b>: <code class="notr">L' U' L U' L' U2 L</code></li><li><b>Drei Kanten wandern im Uhrzeigersinn (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>Drei Kanten wandern gegen den Uhrzeigersinn (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>Gegenüberliegende Kanten tauschen (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>Benachbarte Kanten tauschen (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>Was du als Nächstes lernst</h2><ul class="links"><li><a href="../../../de/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../de/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a><a href="../../../news/">Cubing-News</a></p><p>Diese Seite in anderen Sprachen: <a href="../../../3x3/petrus/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../../es/3x3/petrus/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/petrus/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/petrus/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/petrus/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/petrus/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/petrus/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

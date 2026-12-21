@@ -218,6 +218,9 @@
     get lang() { return lang; },
     set(code) {
       try { localStorage.setItem('tt-lang', code); } catch (e) { /* ignore */ }
+      // the same screen in the other language: its own address (/de/..., English at the root)
+      const to = window.TT_NAV && window.TT_NAV.langUrl(code);
+      if (to) { location.href = to; return; }
       if (window.__ttNoSave) { location.replace(location.pathname + '?lang=' + code + location.hash); return; } // nothing survives a reload: keep it in the address
       location.reload();
     },

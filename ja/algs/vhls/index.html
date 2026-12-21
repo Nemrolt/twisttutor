@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/algs/vhls/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="さいごのペアを入れながら、上のエッジを黄色にします。 ルービックキューブのVHLS全32パターンを図と最良の手順で。無料のトレーナーで練習できます。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/algs/vhls/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="VHLS 手順一覧：全32パターン図解 - TwistMentor">
+<meta property="og:description" content="さいごのペアを入れながら、上のエッジを黄色にします。 ルービックキューブのVHLS全32パターンを図と最良の手順で。無料のトレーナーで練習できます。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/algs/vhls/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>VHLS 手順一覧：全32パターン図解 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"ルービックキューブ（3x3）","item":"https://nemrolt.github.io/twisttutor/ja/3x3/"},{"@type":"ListItem","position":3,"name":"手順","item":"https://nemrolt.github.io/twisttutor/ja/algs/"},{"@type":"ListItem","position":4,"name":"VHLS 手順一覧：全32パターン図解","item":"https://nemrolt.github.io/twisttutor/ja/algs/vhls/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <a href="../../../ja/algs/">手順</a> › <span aria-current="page">VHLS 手順一覧：全32パターン図解</span></nav><h1>VHLS 手順一覧：全32パターン図解</h1><p class="lead">さいごのペアを入れながら、上のエッジを黄色にします。</p><p>さいごのF2Lのペアを入れるあいだに、手順が上の4つのエッジも黄色にするので、黄色のクロスがおまけでできます。そのあとCOLLやZBLLのようなセットで上をそろえます。上級者むけです。</p>
+<h2>ペアがつながっている</h2>
+<ul class="cases"><li><img src="../../../pics/vhls/vhls-1.svg" alt="VHLS 1の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 1</b><br><code class="notr">U (R U' R')</code></li><li><img src="../../../pics/vhls/vhls-2.svg" alt="VHLS 2の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 2</b><br><code class="notr">U (F' U F) (R U' R')</code></li><li><img src="../../../pics/vhls/vhls-3.svg" alt="VHLS 3の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 3</b><br><code class="notr">U (F' U2 F) (R U' R')</code></li><li><img src="../../../pics/vhls/vhls-4.svg" alt="VHLS 4の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 4</b><br><code class="notr">U2 F R' F' R2 U2 R'</code></li><li><img src="../../../pics/vhls/vhls-5.svg" alt="VHLS 5の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 5</b><br><code class="notr">R' F R F'</code></li><li><img src="../../../pics/vhls/vhls-6.svg" alt="VHLS 6の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 6</b><br><code class="notr">U2 (R U' R') U' (R' F R F')</code></li><li><img src="../../../pics/vhls/vhls-7.svg" alt="VHLS 7の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 7</b><br><code class="notr">U (R U R') U2 (R' F R F')</code></li><li><img src="../../../pics/vhls/vhls-8.svg" alt="VHLS 8の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 8</b><br><code class="notr">d (R' U2 R) d (L U' L' U') (L' B L B')</code></li><li><img src="../../../pics/vhls/vhls-9.svg" alt="VHLS 9の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 9</b><br><code class="notr">d' (L' U L)</code></li><li><img src="../../../pics/vhls/vhls-10.svg" alt="VHLS 10の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 10</b><br><code class="notr">U' (R U' R') (F' U F)</code></li><li><img src="../../../pics/vhls/vhls-11.svg" alt="VHLS 11の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 11</b><br><code class="notr">U' (R U2 R') (F' U F)</code></li><li><img src="../../../pics/vhls/vhls-12.svg" alt="VHLS 12の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 12</b><br><code class="notr">d' U' (L' U L) (F U' F') (L' U L)</code></li><li><img src="../../../pics/vhls/vhls-13.svg" alt="VHLS 13の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 13</b><br><code class="notr">F R' F' R</code></li><li><img src="../../../pics/vhls/vhls-14.svg" alt="VHLS 14の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 14</b><br><code class="notr">d U (R' U R U) (R B' R' B)</code></li><li><img src="../../../pics/vhls/vhls-15.svg" alt="VHLS 15の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 15</b><br><code class="notr">d' (L' U' L U2) (L F' L' F)</code></li><li><img src="../../../pics/vhls/vhls-16.svg" alt="VHLS 16の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 16</b><br><code class="notr">U (R U R') (F' U F) d (R B' R' B)</code></li></ul>
+<h2>ペアがはなれている</h2>
+<ul class="cases"><li><img src="../../../pics/vhls/vhls-17.svg" alt="VHLS 17の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 17</b><br><code class="notr">R U R'</code></li><li><img src="../../../pics/vhls/vhls-18.svg" alt="VHLS 18の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 18</b><br><code class="notr">U' F' U2 F U R U' R'</code></li><li><img src="../../../pics/vhls/vhls-19.svg" alt="VHLS 19の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 19</b><br><code class="notr">(R U' R') U2 (R' F R F')</code></li><li><img src="../../../pics/vhls/vhls-20.svg" alt="VHLS 20の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 20</b><br><code class="notr">S' R U R' S</code></li><li><img src="../../../pics/vhls/vhls-21.svg" alt="VHLS 21の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 21</b><br><code class="notr">R U' R2' F R F' R U2 R'</code></li><li><img src="../../../pics/vhls/vhls-22.svg" alt="VHLS 22の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 22</b><br><code class="notr">R U2 B U' B' R'</code></li><li><img src="../../../pics/vhls/vhls-23.svg" alt="VHLS 23の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 23</b><br><code class="notr">S R U R' U' S'</code></li><li><img src="../../../pics/vhls/vhls-24.svg" alt="VHLS 24の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 24</b><br><code class="notr">R U' R2' F R F' U2 R' F R F'</code></li><li><img src="../../../pics/vhls/vhls-25.svg" alt="VHLS 25の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 25</b><br><code class="notr">y' R' U' R</code></li><li><img src="../../../pics/vhls/vhls-26.svg" alt="VHLS 26の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 26</b><br><code class="notr">U R U2 R' U' y' R' U R</code></li><li><img src="../../../pics/vhls/vhls-27.svg" alt="VHLS 27の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 27</b><br><code class="notr">y' U2 r' U r U r' U' r</code></li><li><img src="../../../pics/vhls/vhls-28.svg" alt="VHLS 28の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 28</b><br><code class="notr">U R U2 R' F R' F' R</code></li><li><img src="../../../pics/vhls/vhls-29.svg" alt="VHLS 29の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 29</b><br><code class="notr">F' U' L' U' L U F</code></li><li><img src="../../../pics/vhls/vhls-30.svg" alt="VHLS 30の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 30</b><br><code class="notr">F' U2 L' U L F</code></li><li><img src="../../../pics/vhls/vhls-31.svg" alt="VHLS 31の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 31</b><br><code class="notr">U2 F' U' L' U L U F</code></li><li><img src="../../../pics/vhls/vhls-32.svg" alt="VHLS 32の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 32</b><br><code class="notr">y' R D r' U' r D' R2 U' R</code></li></ul>
+<p><a href="../../../ja/trainer/">トレーナーで練習</a></p>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/coll/">COLL</a> <small>(40 パターン)</small> · 上のコーナーを、1回で完全にそろえます。</li><li><a href="../../../ja/algs/zbll/">ZBLL</a> <small>(472 パターン)</small> · 黄色のクロスのあと、上の層ぜんぶを1回でそろえます。</li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../algs/vhls/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/vhls/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/vhls/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/vhls/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/vhls/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/vhls/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/vhls/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

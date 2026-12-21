@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es" data-tt-page data-tt-path="es/algs/ollcp/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Arriba amarillo y esquinas en su sitio de una vez. Los 342 casos de OLLCP para el cubo de Rubik con imágenes y los mejores algoritmos.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/es/algs/ollcp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Algoritmos OLLCP: los 342 casos con imágenes - TwistMentor">
+<meta property="og:description" content="Arriba amarillo y esquinas en su sitio de una vez. Los 342 casos de OLLCP para el cubo de Rubik con imágenes y los mejores algoritmos.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/es/algs/ollcp/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Algoritmos OLLCP: los 342 casos con imágenes - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://nemrolt.github.io/twisttutor/es/"},{"@type":"ListItem","position":2,"name":"Cubo de Rubik (3x3)","item":"https://nemrolt.github.io/twisttutor/es/3x3/"},{"@type":"ListItem","position":3,"name":"Algoritmos","item":"https://nemrolt.github.io/twisttutor/es/algs/"},{"@type":"ListItem","position":4,"name":"Algoritmos OLLCP: los 342 casos con imágenes","item":"https://nemrolt.github.io/twisttutor/es/algs/ollcp/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/3x3/">Cubo de Rubik (3x3)</a> › <a href="../../../es/algs/">Algoritmos</a> › <span aria-current="page">Algoritmos OLLCP: los 342 casos con imágenes</span></nav><h1>Algoritmos OLLCP: los 342 casos con imágenes</h1><p class="lead">Arriba amarillo y esquinas en su sitio de una vez.</p><p>Como OLL, pero el algoritmo también lleva las esquinas de arriba a su sitio. Solo quedan las aristas, con uno de los cuatro casos de aristas de PLL. Cientos de casos, para expertos.</p>
+<h2>OLL 1</h2>
+<ul class="cases"><li><b>OLLCP1 1</b><br><code class="notr">R U2 R2 F R F' U2 R' F R F'</code></li><li><b>OLLCP1 2</b><br><code class="notr">U F R U R U2 R' F R2 F' R' U2 R2 U F'</code></li><li><b>OLLCP1 3</b><br><code class="notr">U2 R U2 R2 F R F' U2 R' F R F'</code></li><li><b>OLLCP1 4</b><br><code class="notr">U R U' R2 D' r U' r' D R2 U R'</code></li><li><b>OLLCP1 5</b><br><code class="notr">M R U R' U R U' R' U r U2 r' U' M'</code></li><li><b>OLLCP1 6</b><br><code class="notr">U' R U' R2 D' r U' r' D R2 U R'</code></li></ul>
+<h2>OLL 2</h2>
+<ul class="cases"><li><b>OLLCP2 1</b><br><code class="notr">U2 R U R' U F' U2 F R U' R2 F R F'</code></li><li><b>OLLCP2 2</b><br><code class="notr">r' D R2 U R' U2 R U' R2 D' r</code></li><li><b>OLLCP2 3</b><br><code class="notr">U2 F R' F' R2 U R' F' U2 F U' R U' R'</code></li><li><b>OLLCP2 4</b><br><code class="notr">U R' U R2 D r' U' r D' R2 U' R</code></li><li><b>OLLCP2 5</b><br><code class="notr">R' U2 r U' r' U2 r U r' U2 R</code></li><li><b>OLLCP2 6</b><br><code class="notr">F R' F' U2 r U R' U R2 U2 r'</code></li></ul>
+<h2>OLL 3</h2>
+<ul class="cases"><li><b>OLLCP3 1</b><br><code class="notr">U F R U R' U' F' r' U2 R U R' U r</code></li><li><b>OLLCP3 2</b><br><code class="notr">U' F' r U R' U r' F2 R U2 R' F R</code></li><li><b>OLLCP3 3</b><br><code class="notr">U R' F2 R2 U2 R' F R U2 R2 F2 R</code></li><li><b>OLLCP3 4</b><br><code class="notr">R f' U' f U R D r' U' r D' R'</code></li><li><b>OLLCP3 5</b><br><code class="notr">M R U R' U r U2 r' U M'</code></li><li><b>OLLCP3 6</b><br><code class="notr">U' r U r' U2 r U2 R' U r' F R F'</code></li></ul>
+<h2>OLL 4</h2>
+<ul class="cases"><li><b>OLLCP4 1</b><br><code class="notr">U' x' R U2 R2 F2 R U' R' F2 R2 U2 R' x</code></li><li><b>OLLCP4 2</b><br><code class="notr">U' r' U' R U' R' U2 r F U R U' R' F'</code></li><li><b>OLLCP4 3</b><br><code class="notr">U' F R' F' r U' R U2 r' U2 r U' r'</code></li><li><b>OLLCP4 4</b><br><code class="notr">U' R D r' U r D' R' U' B' R B R'</code></li><li><b>OLLCP4 5</b><br><code class="notr">U2 M U' r U2 r' U' R U' R' M'</code></li><li><b>OLLCP4 6</b><br><code class="notr">U2 f' U' L' U L f F' L F L' U' L' U L</code></li></ul>
+<h2>OLL 5</h2>
+<ul class="cases"><li><b>OLLCP5 1</b><br><code class="notr">U' r D' R2 U' R U R' U R2 D r'</code></li><li><b>OLLCP5 2</b><br><code class="notr">U2 l' U2 L F' L F L' U L' U l</code></li><li><b>OLLCP5 3</b><br><code class="notr">U F U' R2 D R' U R D' R2 U F'</code></li><li><b>OLLCP5 4</b><br><code class="notr">L F' L' F l' U' l U2 M' U' M</code></li><li><b>OLLCP5 5</b><br><code class="notr">U l' U2 L U L' U l</code></li><li><b>OLLCP5 6</b><br><code class="notr">U F' L' U L U' L' U2 L U F</code></li></ul>
+<h2>OLL 6</h2>
+<ul class="cases"><li><b>OLLCP6 1</b><br><code class="notr">U F U' R2 D R' U' R D' R2 U F'</code></li><li><b>OLLCP6 2</b><br><code class="notr">r U2 R' F R' F' R U' R U' r'</code></li><li><b>OLLCP6 3</b><br><code class="notr">U r' D R2 U R' U' R U' R2 D' r</code></li><li><b>OLLCP6 4</b><br><code class="notr">U2 R' F R F' r U r' U2 M' U M</code></li><li><b>OLLCP6 5</b><br><code class="notr">U r U2 R' U' R U' r'</code></li><li><b>OLLCP6 6</b><br><code class="notr">U F R U' R' U R U2 R' U' F'</code></li></ul>
+<h2>OLL 7</h2>
+<ul class="cases"><li><b>OLLCP7 1</b><br><code class="notr">L' U2 L U2 L F' L' F</code></li><li><b>OLLCP7 2</b><br><code class="notr">U2 L' U2 L F' L F L' U L' U L</code></li><li><b>OLLCP7 3</b><br><code class="notr">U2 R' U2 R U R' U R2 U R' U' R' F R F'</code></li><li><b>OLLCP7 4</b><br><code class="notr">R U' R' U' F' U2 F U2 R U2 R'</code></li><li><b>OLLCP7 5</b><br><code class="notr">r U R' U R U2 r'</code></li><li><b>OLLCP7 6</b><br><code class="notr">F R' F' R U2 R U2 R'</code></li></ul>
+<h2>OLL 8</h2>
+<ul class="cases"><li><b>OLLCP8 1</b><br><code class="notr">U2 r R D R' U R D' R' U R' U' R U' r'</code></li><li><b>OLLCP8 2</b><br><code class="notr">R U2 R' F R' F' R U' R U' R'</code></li><li><b>OLLCP8 3</b><br><code class="notr">U2 R U2 R' U2 R' F R F'</code></li><li><b>OLLCP8 4</b><br><code class="notr">U' M' U M U2 R' F R F' r U r'</code></li><li><b>OLLCP8 5</b><br><code class="notr">U2 l' U' L U' L' U2 l</code></li><li><b>OLLCP8 6</b><br><code class="notr">U2 F' L F L' U2 L' U2 L</code></li></ul>
+<h2>OLL 9</h2>
+<ul class="cases"><li><b>OLLCP9 1</b><br><code class="notr">U r' U' R U' R' U R' D' R U R' D R r</code></li><li><b>OLLCP9 2</b><br><code class="notr">U' r U2 R' U' R U R2 F R F' R U2 r'</code></li><li><b>OLLCP9 3</b><br><code class="notr">U2 R U R' U' R' F R2 U R' U' F'</code></li><li><b>OLLCP9 4</b><br><code class="notr">U R U' R2 F' U' F U R2 U' R' U R U R'</code></li><li><b>OLLCP9 5</b><br><code class="notr">U M R U2 R' U' R U' R' U' M'</code></li><li><b>OLLCP9 6</b><br><code class="notr">U2 R U R2 F' U' F U R U' R U' R'</code></li></ul>
+<h2>OLL 10</h2>
+<ul class="cases"><li><b>OLLCP10 1</b><br><code class="notr">U' R U R2 F' U' F R2 U' R2 U2 R</code></li><li><b>OLLCP10 2</b><br><code class="notr">U2 R U R' U R' F R F' R U2 R'</code></li><li><b>OLLCP10 3</b><br><code class="notr">r' U' F2 R U' R' U2 r' F r U' r</code></li><li><b>OLLCP10 4</b><br><code class="notr">U' F U F' R' F R U' R' F' R</code></li><li><b>OLLCP10 5</b><br><code class="notr">U' R' U2 r' R2 U R' U R U' M'</code></li><li><b>OLLCP10 6</b><br><code class="notr">r U2 R' U L' U2 l F' U L' U L</code></li></ul>
+<h2>OLL 11</h2>
+<ul class="cases"><li><b>OLLCP11 1</b><br><code class="notr">U2 r U R' U R2 D R' U2 R D' R' r'</code></li><li><b>OLLCP11 2</b><br><code class="notr">U2 r U R' U R' F R F' R U2 r'</code></li><li><b>OLLCP11 3</b><br><code class="notr">U r' U' R U' R' U2 F R F' r U R'</code></li><li><b>OLLCP11 4</b><br><code class="notr">U2 R U R' U' R' F R F' U2 F R U' R' U R U R' F'</code></li><li><b>OLLCP11 5</b><br><code class="notr">U2 S' U2 R U R' U R U2 R' S</code></li><li><b>OLLCP11 6</b><br><code class="notr">f U R U' R2 F' R U R U' R' S'</code></li></ul>
+<h2>OLL 12</h2>
+<ul class="cases"><li><b>OLLCP12 1</b><br><code class="notr">U2 F R U R' U F' U' R' F R U' R' F' R</code></li><li><b>OLLCP12 2</b><br><code class="notr">l' U' L U' L F' L' F L' U2 l</code></li><li><b>OLLCP12 3</b><br><code class="notr">U2 r' U' R U' R2 D' R U2 R' D R r</code></li><li><b>OLLCP12 4</b><br><code class="notr">U2 F R U' R' U R U R' F' U R U R' U' R' F R F'</code></li><li><b>OLLCP12 5</b><br><code class="notr">M' R' U' R U' R' U2 R U' M</code></li><li><b>OLLCP12 6</b><br><code class="notr">U' F U R U2 R' U R U R' U R U' R' F'</code></li></ul>
+<h2>OLL 13</h2>
+<ul class="cases"><li><b>OLLCP13 1</b><br><code class="notr">U2 f R U R2 U' R' U R U' f'</code></li><li><b>OLLCP13 2</b><br><code class="notr">U R' U2 R U R' F R' F' R2 U' R' U2 R</code></li><li><b>OLLCP13 3</b><br><code class="notr">R U R' U' R' F R F' R U R' U R U2 R'</code></li><li><b>OLLCP13 4</b><br><code class="notr">r U' r' U' r U r' F' U F</code></li><li><b>OLLCP13 5</b><br><code class="notr">U2 R' U' R U' r U R2 U R2 U2 r'</code></li><li><b>OLLCP13 6</b><br><code class="notr">F U R U' R2 F' R U R U' R'</code></li></ul>
+<h2>OLL 14</h2>
+<ul class="cases"><li><b>OLLCP14 1</b><br><code class="notr">U' R U R' U R U' R' y' r' U r U' r' U' r</code></li><li><b>OLLCP14 2</b><br><code class="notr">U' R U2 R' U' R U R2 F R F' R U2 R'</code></li><li><b>OLLCP14 3</b><br><code class="notr">U2 r U R' U' r' F R2 U R' U' F'</code></li><li><b>OLLCP14 4</b><br><code class="notr">U2 l' U l U l' U' l F U' F'</code></li><li><b>OLLCP14 5</b><br><code class="notr">U2 R U R' U r' U' R2 U' R2 U2 r</code></li><li><b>OLLCP14 6</b><br><code class="notr">U2 R U2 R' U2 R U' R' F' U' F R U R'</code></li></ul>
+<h2>OLL 15</h2>
+<ul class="cases"><li><b>OLLCP15 1</b><br><code class="notr">U' r U r' U' L U r U2 r' F U' L'</code></li><li><b>OLLCP15 2</b><br><code class="notr">U F R U R' U' F' R' U2 R U R' U R</code></li><li><b>OLLCP15 3</b><br><code class="notr">U r' U r U r' U' r y R U R' U' R U' R'</code></li><li><b>OLLCP15 4</b><br><code class="notr">U R U2 R' U' R U R' U' R U R' U2 R' F R F'</code></li><li><b>OLLCP15 5</b><br><code class="notr">U' r' U' M' U' R U r' U r</code></li><li><b>OLLCP15 6</b><br><code class="notr">U2 R U2 R2 U' R2 B U' B' R2 U R</code></li></ul>
+<h2>OLL 16</h2>
+<ul class="cases"><li><b>OLLCP16 1</b><br><code class="notr">U' R U2 R' U' R U' R' F R' F' R U R U' R'</code></li><li><b>OLLCP16 2</b><br><code class="notr">U' F R U R' U' F' R U2 R' U' R U' R'</code></li><li><b>OLLCP16 3</b><br><code class="notr">l' U' l U R' U' l' U2 l F' U R</code></li><li><b>OLLCP16 4</b><br><code class="notr">U L' U2 L U L' U' L U L' U' L U2 L F' L' F</code></li><li><b>OLLCP16 5</b><br><code class="notr">U r U r' R U R' U' r U' r'</code></li><li><b>OLLCP16 6</b><br><code class="notr">U' R' F R U R' U' F' R U' R' U2 R</code></li></ul>
+<h2>OLL 17</h2>
+<ul class="cases"><li><b>OLLCP17 1</b><br><code class="notr">l' U l F' U2 F' U L' U L F</code></li><li><b>OLLCP17 2</b><br><code class="notr">U2 M' U M R U2 R2 F R F' r U2 r'</code></li><li><b>OLLCP17 3</b><br><code class="notr">U' F R' F' R2 r' U R U' R' U' M'</code></li><li><b>OLLCP17 4</b><br><code class="notr">F' L F L2 l U' L' U L U M'</code></li><li><b>OLLCP17 5</b><br><code class="notr">U F' R U2 r' U F2 U' r U2 R' F</code></li><li><b>OLLCP17 6</b><br><code class="notr">U R U R' U R' F R F' U2 R' F R F'</code></li></ul>
+<h2>OLL 18</h2>
+<ul class="cases"><li><b>OLLCP18 1</b><br><code class="notr">R U2 R' F' U2 F R U' R2 F R F'</code></li><li><b>OLLCP18 2</b><br><code class="notr">U' R U2 R2 F R F' U2 M' U R U' r'</code></li><li><b>OLLCP18 3</b><br><code class="notr">U r U' r' U r U r' U' F U R U' R2 F' R</code></li><li><b>OLLCP18 4</b><br><code class="notr">U R' F R F' U' F' U r' F' r U F</code></li><li><b>OLLCP18 5</b><br><code class="notr">r' U' R U' R' U2 r2 U R' U R U2 r'</code></li><li><b>OLLCP18 6</b><br><code class="notr">F R U R' U y' R' U2 R' F R F'</code></li></ul>
+<h2>OLL 19</h2>
+<ul class="cases"><li><b>OLLCP19 1</b><br><code class="notr">U R U2 R D r' U r D' R' U' R' F' U F</code></li><li><b>OLLCP19 2</b><br><code class="notr">U' R u2 R' U' R U R' F R u2 R2 F R</code></li><li><b>OLLCP19 3</b><br><code class="notr">R U R' U' R' F R F' r' U2 R U R' U r</code></li><li><b>OLLCP19 4</b><br><code class="notr">U' S' R U R' S U' R' F R F'</code></li><li><b>OLLCP19 5</b><br><code class="notr">r U2 R' U' R U' r2 U2 R U R' U r</code></li><li><b>OLLCP19 6</b><br><code class="notr">U S r' F' r S' U r U' r' F</code></li></ul>
+<h2>OLL 20</h2>
+<ul class="cases"><li><b>OLLCP20 1</b><br><code class="notr">R U R' U' R' F R F' R U2 R2 F R F' R U2 R'</code></li><li><b>OLLCP20 2</b><br><code class="notr">R U' R' S R' F R f' R U' B U2 B' R'</code></li><li><b>OLLCP20 3</b><br><code class="notr">U2 R U R' U' R' F R F' R U2 R2 F R F' R U2 R'</code></li><li><b>OLLCP20 4</b><br><code class="notr">U R U R' U' R' F R F' R U2 R2 F R F' R U2 R'</code></li><li><b>OLLCP20 5</b><br><code class="notr">S' R U R' S U' M' U R U' r'</code></li><li><b>OLLCP20 6</b><br><code class="notr">U' R U R' U' R' F R F' R U2 R2 F R F' R U2 R'</code></li></ul>
+<h2>OLL 21</h2>
+<ul class="cases"><li><b>OLLCP21 1</b><br><code class="notr">f R2 S' U' R2 U' R2 U R2 F'</code></li><li><b>OLLCP21 2</b><br><code class="notr">U F R U R' U' R U R' U' R U R' U' F'</code></li><li><b>OLLCP21 3</b><br><code class="notr">U2 f R2 S' U' R2 U' R2 U R2 F'</code></li><li><b>OLLCP21 4</b><br><code class="notr">U2 R U R' U R U L' U R' U' L</code></li><li><b>OLLCP21 5</b><br><code class="notr">U R U2 R' U' R U R' U' R U' R'</code></li><li><b>OLLCP21 6</b><br><code class="notr">R U R' U R U L' U R' U' L</code></li></ul>
+<h2>OLL 22</h2>
+<ul class="cases"><li><b>OLLCP22 1</b><br><code class="notr">R' U' R U' R' U2 R U' L' U R U' L U R'</code></li><li><b>OLLCP22 2</b><br><code class="notr">R U D' R U R' D R2 U' R' U' R2 U2 R</code></li><li><b>OLLCP22 3</b><br><code class="notr">R U R' U' R' F R2 U R' U' R U R' U' F'</code></li><li><b>OLLCP22 4</b><br><code class="notr">U2 r' F R F' r U' R' U' R U' R'</code></li><li><b>OLLCP22 5</b><br><code class="notr">R U2 R2 U' R2 U' R2 U2 R</code></li><li><b>OLLCP22 6</b><br><code class="notr">U F U R U' R' U R U2 R' U' R U R' F'</code></li></ul>
+<h2>OLL 23</h2>
+<ul class="cases"><li><b>OLLCP23 1</b><br><code class="notr">R' F R U' R' U' R U R' F' R U R' U' R' F R F' R</code></li><li><b>OLLCP23 2</b><br><code class="notr">R' U2 R F U' R' U' R U F'</code></li><li><b>OLLCP23 3</b><br><code class="notr">F R U' R' U R U R' U R U' R' F'</code></li><li><b>OLLCP23 4</b><br><code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>OLLCP23 5</b><br><code class="notr">R' U' R U' R' U2 R2 U R' U R U2 R'</code></li><li><b>OLLCP23 6</b><br><code class="notr">R' U R U R' F' R U R' U' R' F R2 U' R' U' R</code></li></ul>
+<h2>OLL 24</h2>
+<ul class="cases"><li><b>OLLCP24 1</b><br><code class="notr">R' U L' U' L R U2 L' U' L</code></li><li><b>OLLCP24 2</b><br><code class="notr">U2 R' U' R U' R' U R U R' F' R U R' U' R' F R2</code></li><li><b>OLLCP24 3</b><br><code class="notr">U2 F R U R' U' R U' R' U' R U R' F'</code></li><li><b>OLLCP24 4</b><br><code class="notr">U' r U R' U' r' F R F'</code></li><li><b>OLLCP24 5</b><br><code class="notr">R U2 R' U' R U' R2 U2 R U R' U R</code></li><li><b>OLLCP24 6</b><br><code class="notr">U R' F' r U R U' r' F</code></li></ul>
+<h2>OLL 25</h2>
+<ul class="cases"><li><b>OLLCP25 1</b><br><code class="notr">U2 R' U2 R' D' R U2 R' D R2</code></li><li><b>OLLCP25 2</b><br><code class="notr">U' r U2 R2 F R F' R U2 r'</code></li><li><b>OLLCP25 3</b><br><code class="notr">U' F R' F' r U R U' r'</code></li><li><b>OLLCP25 4</b><br><code class="notr">F' r U R' U' r' F R</code></li><li><b>OLLCP25 5</b><br><code class="notr">U R U2 R' U' R U R' U' R U R' U' R U' R'</code></li><li><b>OLLCP25 6</b><br><code class="notr">U2 R' F' R U R' U' R' F R2 U' R' U2 R</code></li></ul>
+<h2>OLL 26</h2>
+<ul class="cases"><li><b>OLLCP26 1</b><br><code class="notr">U2 R2 D R' U R D' R' U R' U' R U' R'</code></li><li><b>OLLCP26 2</b><br><code class="notr">R U2 r' F R' F' r U' R U' R'</code></li><li><b>OLLCP26 3</b><br><code class="notr">U2 R U2 R' U2 L' U R U' R' L</code></li><li><b>OLLCP26 4</b><br><code class="notr">R' U L U' R U L'</code></li><li><b>OLLCP26 5</b><br><code class="notr">U2 L' U' L U' L' U2 L</code></li><li><b>OLLCP26 6</b><br><code class="notr">U2 R L' U' L U R' U2 L' U2 L</code></li></ul>
+<h2>OLL 27</h2>
+<ul class="cases"><li><b>OLLCP27 1</b><br><code class="notr">L' U2 L U2 R U' L' U L R'</code></li><li><b>OLLCP27 2</b><br><code class="notr">U2 R U R' U r' F R F' r U2 R'</code></li><li><b>OLLCP27 3</b><br><code class="notr">U' R U R' U R U' R D R' U' R D' R2</code></li><li><b>OLLCP27 4</b><br><code class="notr">U2 L U' R' U L' U' R</code></li><li><b>OLLCP27 5</b><br><code class="notr">U L' U2 L U L' U L</code></li><li><b>OLLCP27 6</b><br><code class="notr">L' R U R' U' L U2 R U2 R'</code></li></ul>
+<h2>OLL 28</h2>
+<ul class="cases"><li><b>OLLCP28 1</b><br><code class="notr">U r U R' F' R U R' U' R' F R2 U' r'</code></li><li><b>OLLCP28 2</b><br><code class="notr">U2 r2 D' r U' r' D r2 F' r' U r F</code></li><li><b>OLLCP28 3</b><br><code class="notr">U' x' R2 U R' F' R U R' U' R' F R2 U' R' U' R' x</code></li><li><b>OLLCP28 4</b><br><code class="notr">R2 F2 r U r' F2 R F' R</code></li><li><b>OLLCP28 5</b><br><code class="notr">R' F R S R' F' R S'</code></li><li><b>OLLCP28 6</b><br><code class="notr">U R' F R' F2 r U' r' F2 R2</code></li></ul>
+<h2>OLL 29</h2>
+<ul class="cases"><li><b>OLLCP29 1</b><br><code class="notr">U2 R' U' R U' R' U2 F R U R' U' F' U R</code></li><li><b>OLLCP29 2</b><br><code class="notr">U2 r2 D' r U r' D r2 U' r' U' r</code></li><li><b>OLLCP29 3</b><br><code class="notr">U' R U R' U' R U' R' F' U' F R U R'</code></li><li><b>OLLCP29 4</b><br><code class="notr">U' r U R' U' M r' F R F' M'</code></li><li><b>OLLCP29 5</b><br><code class="notr">U' R' F R' F r U' R U' R U' r' F</code></li><li><b>OLLCP29 6</b><br><code class="notr">U' F R U R' U' F' r' F' r U r U' r' F</code></li></ul>
+<h2>OLL 30</h2>
+<ul class="cases"><li><b>OLLCP30 1</b><br><code class="notr">F R F' r U R2 U R U2 r'</code></li><li><b>OLLCP30 2</b><br><code class="notr">U2 R2 U R' B' R U' R2 U R B R'</code></li><li><b>OLLCP30 3</b><br><code class="notr">F U R U2 R' U' R U2 R' U' F'</code></li><li><b>OLLCP30 4</b><br><code class="notr">R' F' U' F U R U R U R' U' R' F R F'</code></li><li><b>OLLCP30 5</b><br><code class="notr">F R' F R2 U' R' U' R U R' F2</code></li><li><b>OLLCP30 6</b><br><code class="notr">U' S' R' U' R f R' U R U' F'</code></li></ul>
+<h2>OLL 31</h2>
+<ul class="cases"><li><b>OLLCP31 1</b><br><code class="notr">U' r U2 R' U' R2 U' r' F R' F'</code></li><li><b>OLLCP31 2</b><br><code class="notr">U' r U2 R' U' R U R' F R' F' R2 U2 r'</code></li><li><b>OLLCP31 3</b><br><code class="notr">R U2 R' U' F' U F U R U2 R'</code></li><li><b>OLLCP31 4</b><br><code class="notr">U2 F R' F' R U R U R' U' R U' R'</code></li><li><b>OLLCP31 5</b><br><code class="notr">R U2 R' U' R U' R' U r U R' U R U2 r'</code></li><li><b>OLLCP31 6</b><br><code class="notr">U' R' U' F U R U' R' F' R</code></li></ul>
+<h2>OLL 32</h2>
+<ul class="cases"><li><b>OLLCP32 1</b><br><code class="notr">U' r' U2 R U R2 U r B' R B</code></li><li><b>OLLCP32 2</b><br><code class="notr">U' R U2 R' U' R U R' F R' F' R2 U2 R'</code></li><li><b>OLLCP32 3</b><br><code class="notr">L' U2 L U F U' F' U' L' U2 L</code></li><li><b>OLLCP32 4</b><br><code class="notr">U' S R U R' U' R' F R f'</code></li><li><b>OLLCP32 5</b><br><code class="notr">U2 R' U2 R U R' U R U' r' U' R U' R' U2 r</code></li><li><b>OLLCP32 6</b><br><code class="notr">U' f R U' R' U S' R U R' F'</code></li></ul>
+<h2>OLL 33</h2>
+<ul class="cases"><li><b>OLLCP33 1</b><br><code class="notr">U' R U2 R2 F R2 U R' U' F' U R U R'</code></li><li><b>OLLCP33 2</b><br><code class="notr">U r U' r' U' r2 D r' U r D' r2</code></li><li><b>OLLCP33 3</b><br><code class="notr">U' R U R' F' U' R U R' U' R' F R2 U' R'</code></li><li><b>OLLCP33 4</b><br><code class="notr">U' R U R' U' R' F R F'</code></li><li><b>OLLCP33 5</b><br><code class="notr">R U2 R' U' R U' R' r' U2 R U R' U r</code></li><li><b>OLLCP33 6</b><br><code class="notr">U' F R U' R' U R U R' F'</code></li></ul>
+<h2>OLL 34</h2>
+<ul class="cases"><li><b>OLLCP34 1</b><br><code class="notr">R U R' S R' F R f' U R U R'</code></li><li><b>OLLCP34 2</b><br><code class="notr">U2 R2 D' R F R U R' U' F' U R' D R2</code></li><li><b>OLLCP34 3</b><br><code class="notr">R U2 R2 F R F' R U' R' U' R' F R F'</code></li><li><b>OLLCP34 4</b><br><code class="notr">U2 F R U R' U' R' F' r U R U' r'</code></li><li><b>OLLCP34 5</b><br><code class="notr">U2 F R U R' U' R U R2 F R F' R U' R' F'</code></li><li><b>OLLCP34 6</b><br><code class="notr">U' f R f' U' r' U' R U M'</code></li></ul>
+<h2>OLL 35</h2>
+<ul class="cases"><li><b>OLLCP35 1</b><br><code class="notr">U' R U2 R' U' y' r' U r U' r' U' r</code></li><li><b>OLLCP35 2</b><br><code class="notr">U' R U2 R2 F R F' R U2 R'</code></li><li><b>OLLCP35 3</b><br><code class="notr">U2 F U R U' R2 U' R2 U' R2 U2 R U' F'</code></li><li><b>OLLCP35 4</b><br><code class="notr">U R2 D' r U' r' D r U R U' M</code></li><li><b>OLLCP35 5</b><br><code class="notr">U R' F R U r' F r y' R2 U' R' F R' F'</code></li><li><b>OLLCP35 6</b><br><code class="notr">L' U2 L U y' r U' r' U r U r'</code></li></ul>
+<h2>OLL 36</h2>
+<ul class="cases"><li><b>OLLCP36 1</b><br><code class="notr">R' U' F2 u' R U2 R' D R U' R B</code></li><li><b>OLLCP36 2</b><br><code class="notr">U' R U R' U2 F' U' F U' R U' R'</code></li><li><b>OLLCP36 3</b><br><code class="notr">U2 R U' R' U' F U R U' R' F' R U2 R'</code></li><li><b>OLLCP36 4</b><br><code class="notr">U R' F' U' F2 U R U' R' F' R</code></li><li><b>OLLCP36 5</b><br><code class="notr">U R U R' F' R U R' U' R' F R U' R' F R F'</code></li><li><b>OLLCP36 6</b><br><code class="notr">U r U' r2 D r2 U' r2 U r2 U D' r'</code></li></ul>
+<h2>OLL 37</h2>
+<ul class="cases"><li><b>OLLCP37 1</b><br><code class="notr">U' R U R' U' R' F R2 U' R' U R U R' F'</code></li><li><b>OLLCP37 2</b><br><code class="notr">U' R' U2 R U R2 F R F' U R</code></li><li><b>OLLCP37 3</b><br><code class="notr">U' F R' F' R U R U' R'</code></li><li><b>OLLCP37 4</b><br><code class="notr">U' F R U' R' U' R U R' F'</code></li><li><b>OLLCP37 5</b><br><code class="notr">r U R' U R U2 r' U R' U' R U' R' U2 R</code></li><li><b>OLLCP37 6</b><br><code class="notr">r U2 R2 D' R U' R' D R2 U' r'</code></li></ul>
+<h2>OLL 38</h2>
+<ul class="cases"><li><b>OLLCP38 1</b><br><code class="notr">U2 R' F R2 F' R2 f R2 f' U2 R</code></li><li><b>OLLCP38 2</b><br><code class="notr">R U R' U F' U F U2 R U' R'</code></li><li><b>OLLCP38 3</b><br><code class="notr">U2 R U R' U R U' R' U' R' F R F'</code></li><li><b>OLLCP38 4</b><br><code class="notr">U' F R U' R' S U' R U R' f'</code></li><li><b>OLLCP38 5</b><br><code class="notr">U' r U2 R' U' R U' r' U R' U2 R U R' U R</code></li><li><b>OLLCP38 6</b><br><code class="notr">F R U R' U' F' U R U R' U' R' F R F'</code></li></ul>
+<h2>OLL 39</h2>
+<ul class="cases"><li><b>OLLCP39 1</b><br><code class="notr">R' U' R f R f' R' U' R U R' U R</code></li><li><b>OLLCP39 2</b><br><code class="notr">R U R2 F R F' R U2 R' F' U F</code></li><li><b>OLLCP39 3</b><br><code class="notr">R U' r' U' F' U F r R'</code></li><li><b>OLLCP39 4</b><br><code class="notr">r U R U' r' F U R' U' F'</code></li><li><b>OLLCP39 5</b><br><code class="notr">U' R U2 R' U' R U R' F2 r U r' F</code></li><li><b>OLLCP39 6</b><br><code class="notr">U2 F U R2 D r' U2 r D' R' U R' F'</code></li></ul>
+<h2>OLL 40</h2>
+<ul class="cases"><li><b>OLLCP40 1</b><br><code class="notr">U' F R U R' U' F' R U' L' U R' U' L</code></li><li><b>OLLCP40 2</b><br><code class="notr">U' F R U R' U' F' R U R' U R U2 R'</code></li><li><b>OLLCP40 3</b><br><code class="notr">U F R U R' F' R' F U' F' U R</code></li><li><b>OLLCP40 4</b><br><code class="notr">U R' F R U R' U' F' U R</code></li><li><b>OLLCP40 5</b><br><code class="notr">L' U2 L U L' U x' U' R U' R' U2 r</code></li><li><b>OLLCP40 6</b><br><code class="notr">U R U R' F' U' F R U R' U' R U' R'</code></li></ul>
+<h2>OLL 41</h2>
+<ul class="cases"><li><b>OLLCP41 1</b><br><code class="notr">F U R2 D R' U' R D' R2 F'</code></li><li><b>OLLCP41 2</b><br><code class="notr">M' R' F' U' F U R U' M</code></li><li><b>OLLCP41 3</b><br><code class="notr">U2 R U' R' U' F U R U' R' F' U' R U' R'</code></li><li><b>OLLCP41 4</b><br><code class="notr">U' R U R' U R' F R F' R2 D R' U2 R D' R2</code></li><li><b>OLLCP41 5</b><br><code class="notr">F R' F R2 U R' U' F2 U2 r' F r</code></li><li><b>OLLCP41 6</b><br><code class="notr">F R' F' U2 R U R' U R U' R U' R'</code></li></ul>
+<h2>OLL 42</h2>
+<ul class="cases"><li><b>OLLCP42 1</b><br><code class="notr">U' R' F R U R' F' R F U' R U R' U' F'</code></li><li><b>OLLCP42 2</b><br><code class="notr">U2 M U F R U R' U' F' M'</code></li><li><b>OLLCP42 3</b><br><code class="notr">U' F R' F' R U2 R' U' R2 U' R2 U2 R</code></li><li><b>OLLCP42 4</b><br><code class="notr">R U' R' U F' U' F U R U' R' U' R U R'</code></li><li><b>OLLCP42 5</b><br><code class="notr">U' R' F2 r U r' F R2 U2 R' U' R U' R'</code></li><li><b>OLLCP42 6</b><br><code class="notr">U' R' U' F' U F U' R U' R2 D' R U2 R' D R2</code></li></ul>
+<h2>OLL 43</h2>
+<ul class="cases"><li><b>OLLCP43 1</b><br><code class="notr">U' L' U R U' L U2 R' F' L' U' L F</code></li><li><b>OLLCP43 2</b><br><code class="notr">U2 R' U' F' U F R</code></li><li><b>OLLCP43 3</b><br><code class="notr">R' U2 R U R' U F R U R' U' F' U R</code></li><li><b>OLLCP43 4</b><br><code class="notr">R U' R' U R U' R' U' F R' F' R2 U R'</code></li><li><b>OLLCP43 5</b><br><code class="notr">R U R' U' R' F R U' R' F R F' R U R' F'</code></li><li><b>OLLCP43 6</b><br><code class="notr">U2 R U' R' U' F' U2 F U R U' R'</code></li></ul>
+<h2>OLL 44</h2>
+<ul class="cases"><li><b>OLLCP44 1</b><br><code class="notr">U' f R2 D R' U R D' R2 U' f'</code></li><li><b>OLLCP44 2</b><br><code class="notr">U F U R U' R' F'</code></li><li><b>OLLCP44 3</b><br><code class="notr">U' r D' r' U R' U R U' r D r'</code></li><li><b>OLLCP44 4</b><br><code class="notr">U2 F R U' R' U' R U R2 F' R U R U' R'</code></li><li><b>OLLCP44 5</b><br><code class="notr">U2 R U R' U R U2 R' U r U2 R' U' R U' r'</code></li><li><b>OLLCP44 6</b><br><code class="notr">U' f R U' R D R' U2 R D' R2 U' f'</code></li></ul>
+<h2>OLL 45</h2>
+<ul class="cases"><li><b>OLLCP45 1</b><br><code class="notr">U' F R2 D R' U R D' R2 U' F'</code></li><li><b>OLLCP45 2</b><br><code class="notr">U' F R U R' U' F'</code></li><li><b>OLLCP45 3</b><br><code class="notr">R' U' R F R' U R U' R U R' U' F'</code></li><li><b>OLLCP45 4</b><br><code class="notr">U' F U R' D' R U' R' D R2 U R' U' F'</code></li><li><b>OLLCP45 5</b><br><code class="notr">U2 R U R' U R U2 R' r' U' R U' R' U2 r</code></li><li><b>OLLCP45 6</b><br><code class="notr">R U' L' U R' U' L F R U R' U' F'</code></li></ul>
+<h2>OLL 46</h2>
+<ul class="cases"><li><b>OLLCP46 1</b><br><code class="notr">U R2 D r' U' r D' R2 F' U F</code></li><li><b>OLLCP46 2</b><br><code class="notr">U R' U' R' F R F' U R</code></li><li><b>OLLCP46 3</b><br><code class="notr">R' F R U' R' U2 R U R2 F' R U R</code></li><li><b>OLLCP46 4</b><br><code class="notr">r' U r U r' U' r U f R2 f'</code></li><li><b>OLLCP46 5</b><br><code class="notr">U2 F R U R2 F R F' R U' R' U R U' R' F'</code></li><li><b>OLLCP46 6</b><br><code class="notr">U2 r U' r' U' r U r' U' F' U2 F</code></li></ul>
+<h2>OLL 47</h2>
+<ul class="cases"><li><b>OLLCP47 1</b><br><code class="notr">U F R' F' R U2 R U' R' U R U2 R'</code></li><li><b>OLLCP47 2</b><br><code class="notr">U2 F R U' R' F' r' F' r U r' F r</code></li><li><b>OLLCP47 3</b><br><code class="notr">U2 F' U' F2 R U' R' U' R U R' F' R U' R'</code></li><li><b>OLLCP47 4</b><br><code class="notr">U' R' U' R U R' U' R U2 R' U' F' U' F U' R</code></li><li><b>OLLCP47 5</b><br><code class="notr">U2 R' U' R' F R F' R' F R F' U R</code></li><li><b>OLLCP47 6</b><br><code class="notr">U R' F R U R' U' F' R' F R F' U R</code></li></ul>
+<h2>OLL 48</h2>
+<ul class="cases"><li><b>OLLCP48 1</b><br><code class="notr">U F R' F' r U2 R U' R' U R U2 r'</code></li><li><b>OLLCP48 2</b><br><code class="notr">F' r' F r F R U R' U' R U' R'</code></li><li><b>OLLCP48 3</b><br><code class="notr">R U2 R' U' R U R' U2 R' F R F'</code></li><li><b>OLLCP48 4</b><br><code class="notr">F R U R' U' R2 D R' U R D' R2 U' F'</code></li><li><b>OLLCP48 5</b><br><code class="notr">F R U R' U' R U R' U' F'</code></li><li><b>OLLCP48 6</b><br><code class="notr">F R' F' U2 R U R' U R2 U2 R'</code></li></ul>
+<h2>OLL 49</h2>
+<ul class="cases"><li><b>OLLCP49 1</b><br><code class="notr">U R U R' U R U' y R U2 R' U' R U R' F'</code></li><li><b>OLLCP49 2</b><br><code class="notr">U R' U2 R U R' U R F R U R' U' F'</code></li><li><b>OLLCP49 3</b><br><code class="notr">F R' F' U' F U' R2 U R2 U R F'</code></li><li><b>OLLCP49 4</b><br><code class="notr">R' F R' F' R2 U2 f' U f R'</code></li><li><b>OLLCP49 5</b><br><code class="notr">r U' r2 U r2 U r2 U' r</code></li><li><b>OLLCP49 6</b><br><code class="notr">U' R' F R f' U2 R' F R F2 U2 f</code></li></ul>
+<h2>OLL 50</h2>
+<ul class="cases"><li><b>OLLCP50 1</b><br><code class="notr">R U R' F R U' R' U R U R' F2 U F</code></li><li><b>OLLCP50 2</b><br><code class="notr">U' R U2 R' U' R U' R' F R U R' U' F'</code></li><li><b>OLLCP50 3</b><br><code class="notr">U' R U2 R' U2 R' F R2 U' R' U' R U2 R' U' F'</code></li><li><b>OLLCP50 4</b><br><code class="notr">R B' R B R2 U2 F R' F' R</code></li><li><b>OLLCP50 5</b><br><code class="notr">U2 l' U l2 U' l2 U' l2 U l'</code></li><li><b>OLLCP50 6</b><br><code class="notr">U2 F R' F' r U2 F R' F' R2 U2 r'</code></li></ul>
+<h2>OLL 51</h2>
+<ul class="cases"><li><b>OLLCP51 1</b><br><code class="notr">U2 L' U2 L U2 L F' L2 U' L U F</code></li><li><b>OLLCP51 2</b><br><code class="notr">U' R' U' R' F R F' R U' R' U2 R</code></li><li><b>OLLCP51 3</b><br><code class="notr">R U2 R' U2 R' F R2 U R' U' F'</code></li><li><b>OLLCP51 4</b><br><code class="notr">R U R2 F R F' R U' R' F' r' F r F</code></li><li><b>OLLCP51 5</b><br><code class="notr">f R U R' U' R U R' U' f'</code></li><li><b>OLLCP51 6</b><br><code class="notr">R' U2 R U2 F R U R' U' F' R' U R</code></li></ul>
+<h2>OLL 52</h2>
+<ul class="cases"><li><b>OLLCP52 1</b><br><code class="notr">U F U R U' R2 F' R U2 R U2 R'</code></li><li><b>OLLCP52 2</b><br><code class="notr">R' F' U' F U' R U R' U R</code></li><li><b>OLLCP52 3</b><br><code class="notr">U F' U' r' F r2 U r' U2 r' F2 r</code></li><li><b>OLLCP52 4</b><br><code class="notr">U' R U' R' F' U' F U2 R U R' U' R U R'</code></li><li><b>OLLCP52 5</b><br><code class="notr">R U2 R2 u' R U' R' U R' u R</code></li><li><b>OLLCP52 6</b><br><code class="notr">U R U R' F' U' F U R' U' R2 U' R2 U2 R</code></li></ul>
+<h2>OLL 53</h2>
+<ul class="cases"><li><b>OLLCP53 1</b><br><code class="notr">L' U R U' L U' R' U2 R' F R F'</code></li><li><b>OLLCP53 2</b><br><code class="notr">U2 R U R2 F R F' R U2 R' F R' F' R2 U' R'</code></li><li><b>OLLCP53 3</b><br><code class="notr">F R U R' U' R U' R' U R U R' F'</code></li><li><b>OLLCP53 4</b><br><code class="notr">U' R U' R2 U' R' F R U R2 U' R2 F' R2 U2 R'</code></li><li><b>OLLCP53 5</b><br><code class="notr">U' r' U2 R U R' U' R U R' U r</code></li><li><b>OLLCP53 6</b><br><code class="notr">U R' F R F' U' F R' F' R2 U' R'</code></li></ul>
+<h2>OLL 54</h2>
+<ul class="cases"><li><b>OLLCP54 1</b><br><code class="notr">U R' U' F' U F U' R' D' R U R' D R2</code></li><li><b>OLLCP54 2</b><br><code class="notr">U F R U R' U' S R U R' U' R U R' U' f'</code></li><li><b>OLLCP54 3</b><br><code class="notr">U2 R U2 R' U' F' U' F R U R' U' R U' R'</code></li><li><b>OLLCP54 4</b><br><code class="notr">R U R' U' R' F2 R F2 U2 r U' r' F</code></li><li><b>OLLCP54 5</b><br><code class="notr">U2 r U R' U R U' R' U R U2 r'</code></li><li><b>OLLCP54 6</b><br><code class="notr">U r U' r' F U2 r2 F r U' r</code></li></ul>
+<h2>OLL 55</h2>
+<ul class="cases"><li><b>OLLCP55 1</b><br><code class="notr">R U2 R2 U' R U' R' U2 F R F'</code></li><li><b>OLLCP55 2</b><br><code class="notr">U F U' R2 D R' U2 R D' R2 U F'</code></li><li><b>OLLCP55 3</b><br><code class="notr">U2 r U2 R2 F R F' U2 r' F R F'</code></li><li><b>OLLCP55 4</b><br><code class="notr">U' R' F U R U' R2 F' R2 U R' U' R</code></li><li><b>OLLCP55 5</b><br><code class="notr">U R' F R U R U' R2 F' R2 U' R' U R U R'</code></li><li><b>OLLCP55 6</b><br><code class="notr">U R' F U R U' R2 F' R2 U R' U' R</code></li></ul>
+<h2>OLL 56</h2>
+<ul class="cases"><li><b>OLLCP56 1</b><br><code class="notr">U2 F R U R' U' R F' r U R' U' r'</code></li><li><b>OLLCP56 2</b><br><code class="notr">U f U R U' R' U R U' R' S' U R U' R' F'</code></li><li><b>OLLCP56 3</b><br><code class="notr">U2 F R U R' U' F' r U R' U' r' F R F'</code></li><li><b>OLLCP56 4</b><br><code class="notr">U2 r U R' U R U r' U' r U r' F' U F</code></li><li><b>OLLCP56 5</b><br><code class="notr">r U r' U R U' R' U R U' R' r U' r'</code></li><li><b>OLLCP56 6</b><br><code class="notr">r U R' U R U r' U' r U r' F' U F</code></li></ul>
+<h2>OLL 57</h2>
+<ul class="cases"><li><b>OLLCP57 1</b><br><code class="notr">U2 R U' R' F' U F R U R2 F R F'</code></li><li><b>OLLCP57 2</b><br><code class="notr">R U' R2 F R F' R U' B U2 B' R'</code></li><li><b>OLLCP57 3</b><br><code class="notr">R U' R' F' U F R U R2 F R F'</code></li><li><b>OLLCP57 4</b><br><code class="notr">U2 R U2 R' U2 R' F R U R U2 R' U' R U R' F'</code></li><li><b>OLLCP57 5</b><br><code class="notr">R U R' U' M' U R U' r'</code></li><li><b>OLLCP57 6</b><br><code class="notr">R U R' U' M' R' F R2 U' R' U' R U R' F' M</code></li></ul>
+<p><a href="../../../es/trainer/">Practícalo en el entrenador</a></p><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a></p><p>Esta página en otros idiomas: <a href="../../../algs/ollcp/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/ollcp/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/algs/ollcp/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/ollcp/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/ollcp/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/ollcp/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/ollcp/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

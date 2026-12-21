@@ -23,7 +23,7 @@ const strings = (o) => { const s = new Set(); const walk = (v, d) => { if (typeo
 const gearTexts = strings(ctx.GEAR);
 const otherData = strings(Object.keys(ctx).filter((k) => k !== 'GEAR' && k !== 'window').map((k) => ctx[k]));
 // all code and pages outside the buying guide's data
-const code = fs.readdirSync(ROOT).filter((f) => /\.(js|html)$/.test(f)).concat(['print/button.js', 'print/sheet.js', 'news/news.js'])
+const code = fs.readdirSync(ROOT).filter((f) => /\.(js|html)$/.test(f)).concat(['print/button.js', 'print/sheet.js', 'news/news.js'], fs.readdirSync(path.join(ROOT, 'data')).filter((f) => f.endsWith('.js') && f !== 'gear.js').map((f) => 'data/' + f))
   .filter((f) => fs.existsSync(path.join(ROOT, f))).map(rd).join('\n');
 const usedElsewhere = (k) => otherData.has(k) || code.includes(k) || code.includes(JSON.stringify(k).slice(1, -1));
 

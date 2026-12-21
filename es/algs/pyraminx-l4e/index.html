@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" data-tt-page data-tt-path="es/algs/pyraminx-l4e/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Las últimas cuatro aristas de una vez. Los 37 casos de Pyraminx L4E para el Pyraminx con imágenes y los mejores algoritmos.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/es/algs/pyraminx-l4e/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Algoritmos Pyraminx L4E: los 37 casos con imágenes - TwistMentor">
+<meta property="og:description" content="Las últimas cuatro aristas de una vez. Los 37 casos de Pyraminx L4E para el Pyraminx con imágenes y los mejores algoritmos.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/es/algs/pyraminx-l4e/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Algoritmos Pyraminx L4E: los 37 casos con imágenes - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://nemrolt.github.io/twisttutor/es/"},{"@type":"ListItem","position":2,"name":"Pyraminx","item":"https://nemrolt.github.io/twisttutor/es/pyraminx/"},{"@type":"ListItem","position":3,"name":"Algoritmos","item":"https://nemrolt.github.io/twisttutor/es/algs/"},{"@type":"ListItem","position":4,"name":"Algoritmos Pyraminx L4E: los 37 casos con imágenes","item":"https://nemrolt.github.io/twisttutor/es/algs/pyraminx-l4e/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/pyraminx/">Pyraminx</a> › <a href="../../../es/algs/">Algoritmos</a> › <span aria-current="page">Algoritmos Pyraminx L4E: los 37 casos con imágenes</span></nav><h1>Algoritmos Pyraminx L4E: los 37 casos con imágenes</h1><p class="lead">Las últimas cuatro aristas de una vez.</p><p>L4E significa &quot;last four edges&quot;, las últimas cuatro aristas. Primero se resuelven las puntas, las esquinas y dos aristas de abajo. Luego un algoritmo resuelve las cuatro aristas que quedan. Para solucionadores avanzados.</p>
+<h2>Última capa</h2>
+<ul class="cases"><li><img src="../../../pics/pyraminx-l4e/sune.svg" alt="Imagen de Sune" width="96" height="96" loading="lazy" decoding="async"><b>Sune</b><br><code class="notr">R U R' U R U R'</code></li><li><img src="../../../pics/pyraminx-l4e/antisune.svg" alt="Imagen de AntiSune" width="96" height="96" loading="lazy" decoding="async"><b>AntiSune</b><br><code class="notr">R' U' R U' R' U' R</code></li><li><img src="../../../pics/pyraminx-l4e/lefty-bars.svg" alt="Imagen de Barras Lefty" width="96" height="96" loading="lazy" decoding="async"><b>Barras Lefty</b><br><code class="notr">R' U' L' U L R</code></li><li><img src="../../../pics/pyraminx-l4e/righty-bars.svg" alt="Imagen de Barras Righty" width="96" height="96" loading="lazy" decoding="async"><b>Barras Righty</b><br><code class="notr">L U R U' R' L'</code></li><li><img src="../../../pics/pyraminx-l4e/2-flip.svg" alt="Imagen de 2-flip" width="96" height="96" loading="lazy" decoding="async"><b>2-flip</b><br><code class="notr">L R' L' R U' R U R'</code></li></ul>
+<h2>Tres aristas</h2>
+<ul class="cases"><li><img src="../../../pics/pyraminx-l4e/sledge.svg" alt="Imagen de Sledge" width="96" height="96" loading="lazy" decoding="async"><b>Sledge</b><br><code class="notr">L R' L' R</code></li><li><img src="../../../pics/pyraminx-l4e/hedge.svg" alt="Imagen de Hedge" width="96" height="96" loading="lazy" decoding="async"><b>Hedge</b><br><code class="notr">R' L R L'</code></li><li><img src="../../../pics/pyraminx-l4e/clockwise.svg" alt="Imagen de Sentido horario" width="96" height="96" loading="lazy" decoding="async"><b>Sentido horario</b><br><code class="notr">L' U L U R U R'</code></li><li><img src="../../../pics/pyraminx-l4e/counterclockwise.svg" alt="Imagen de Sentido antihorario" width="96" height="96" loading="lazy" decoding="async"><b>Sentido antihorario</b><br><code class="notr">R U' R' U' L' U' L</code></li><li><img src="../../../pics/pyraminx-l4e/righty.svg" alt="Imagen de Righty" width="96" height="96" loading="lazy" decoding="async"><b>Righty</b><br><code class="notr">U' R U R'</code></li><li><img src="../../../pics/pyraminx-l4e/lefty.svg" alt="Imagen de Lefty" width="96" height="96" loading="lazy" decoding="async"><b>Lefty</b><br><code class="notr">U L' U' L</code></li><li><img src="../../../pics/pyraminx-l4e/sexy.svg" alt="Imagen de Sexy" width="96" height="96" loading="lazy" decoding="async"><b>Sexy</b><br><code class="notr">R U' R' U</code></li><li><img src="../../../pics/pyraminx-l4e/left-sexy.svg" alt="Imagen de Sexy izquierdo" width="96" height="96" loading="lazy" decoding="async"><b>Sexy izquierdo</b><br><code class="notr">L' U L U'</code></li></ul>
+<h2>Aristas volteadas</h2>
+<ul class="cases"><li><img src="../../../pics/pyraminx-l4e/dr-flip.svg" alt="Imagen de DR-flip" width="96" height="96" loading="lazy" decoding="async"><b>DR-flip</b><br><code class="notr">U' R U R' U L' U' L</code></li><li><img src="../../../pics/pyraminx-l4e/dl-flip.svg" alt="Imagen de DL-flip" width="96" height="96" loading="lazy" decoding="async"><b>DL-flip</b><br><code class="notr">U L' U' L U' R U R'</code></li><li><img src="../../../pics/pyraminx-l4e/db-flip.svg" alt="Imagen de DB-flip" width="96" height="96" loading="lazy" decoding="async"><b>DB-flip</b><br><code class="notr">U L' U L U' R U' R'</code></li><li><img src="../../../pics/pyraminx-l4e/4-flip.svg" alt="Imagen de 4-flip" width="96" height="96" loading="lazy" decoding="async"><b>4-flip</b><br><code class="notr">L' U' L R U R' L' U' L R U R'</code></li></ul>
+<h2>Polish Flip</h2>
+<ul class="cases"><li><img src="../../../pics/pyraminx-l4e/right-polish-flip.svg" alt="Imagen de Polish Flip derecho" width="96" height="96" loading="lazy" decoding="async"><b>Polish Flip derecho</b><br><code class="notr">U L' U L R U R'</code></li><li><img src="../../../pics/pyraminx-l4e/left-polish-flip.svg" alt="Imagen de Polish Flip izquierdo" width="96" height="96" loading="lazy" decoding="async"><b>Polish Flip izquierdo</b><br><code class="notr">U' R U' R' L' U' L</code></li><li><img src="../../../pics/pyraminx-l4e/sus.svg" alt="Imagen de SUS" width="96" height="96" loading="lazy" decoding="async"><b>SUS</b><br><code class="notr">U' L R' L' R U L R' L' R</code></li><li><img src="../../../pics/pyraminx-l4e/anti-sus.svg" alt="Imagen de Anti SUS" width="96" height="96" loading="lazy" decoding="async"><b>Anti SUS</b><br><code class="notr">U R' L R L' U' R' L R L'</code></li></ul>
+<h2>Barra separada</h2>
+<ul class="cases"><li><img src="../../../pics/pyraminx-l4e/good-niky.svg" alt="Imagen de Niky bueno" width="96" height="96" loading="lazy" decoding="async"><b>Niky bueno</b><br><code class="notr">L' U' L R U R'</code></li><li><img src="../../../pics/pyraminx-l4e/good-sochi.svg" alt="Imagen de Sochi bueno" width="96" height="96" loading="lazy" decoding="async"><b>Sochi bueno</b><br><code class="notr">R U R' L' U' L</code></li><li><img src="../../../pics/pyraminx-l4e/super-sledge.svg" alt="Imagen de Súper Sledge" width="96" height="96" loading="lazy" decoding="async"><b>Súper Sledge</b><br><code class="notr">U' L R' L' R2 U R'</code></li><li><img src="../../../pics/pyraminx-l4e/super-hedge.svg" alt="Imagen de Súper Hedge" width="96" height="96" loading="lazy" decoding="async"><b>Súper Hedge</b><br><code class="notr">R' U' L' U L2 R L'</code></li><li><img src="../../../pics/pyraminx-l4e/bad-niky.svg" alt="Imagen de Niky malo" width="96" height="96" loading="lazy" decoding="async"><b>Niky malo</b><br><code class="notr">U' L' U' L U R U R'</code></li><li><img src="../../../pics/pyraminx-l4e/bad-sochi.svg" alt="Imagen de Sochi malo" width="96" height="96" loading="lazy" decoding="async"><b>Sochi malo</b><br><code class="notr">U R U R' U' L' U' L</code></li></ul>
+<h2>Barra conectada</h2>
+<ul class="cases"><li><img src="../../../pics/pyraminx-l4e/right-spam.svg" alt="Imagen de Spam derecho" width="96" height="96" loading="lazy" decoding="async"><b>Spam derecho</b><br><code class="notr">R U R' L' U' L R U R' U'</code></li><li><img src="../../../pics/pyraminx-l4e/left-spam.svg" alt="Imagen de Spam izquierdo" width="96" height="96" loading="lazy" decoding="async"><b>Spam izquierdo</b><br><code class="notr">L' U' L R U R' L' U' L U</code></li><li><img src="../../../pics/pyraminx-l4e/bad-sledge.svg" alt="Imagen de Sledge malo" width="96" height="96" loading="lazy" decoding="async"><b>Sledge malo</b><br><code class="notr">U R U R' U R' L R L'</code></li><li><img src="../../../pics/pyraminx-l4e/bad-hedge.svg" alt="Imagen de Hedge malo" width="96" height="96" loading="lazy" decoding="async"><b>Hedge malo</b><br><code class="notr">U' L' U L R U R' L' U L U</code></li></ul>
+<h2>No Bar</h2>
+<ul class="cases"><li><img src="../../../pics/pyraminx-l4e/bad-sexy.svg" alt="Imagen de Sexy malo" width="96" height="96" loading="lazy" decoding="async"><b>Sexy malo</b><br><code class="notr">R U R' U L' U L</code></li><li><img src="../../../pics/pyraminx-l4e/bad-ugly.svg" alt="Imagen de Ugly malo" width="96" height="96" loading="lazy" decoding="async"><b>Ugly malo</b><br><code class="notr">L' U' L U' R U' R'</code></li><li><img src="../../../pics/pyraminx-l4e/bad-righty.svg" alt="Imagen de Righty malo" width="96" height="96" loading="lazy" decoding="async"><b>Righty malo</b><br><code class="notr">U R U' R' U L' U' L</code></li><li><img src="../../../pics/pyraminx-l4e/bad-lefty.svg" alt="Imagen de Lefty malo" width="96" height="96" loading="lazy" decoding="async"><b>Lefty malo</b><br><code class="notr">U' L' U L U' R U R'</code></li><li><img src="../../../pics/pyraminx-l4e/double-sexy.svg" alt="Imagen de Double Sexy" width="96" height="96" loading="lazy" decoding="async"><b>Double Sexy</b><br><code class="notr">U' R U' R' U R U R'</code></li><li><img src="../../../pics/pyraminx-l4e/double-ugly.svg" alt="Imagen de Double Ugly" width="96" height="96" loading="lazy" decoding="async"><b>Double Ugly</b><br><code class="notr">U L' U L U' L' U' L</code></li></ul>
+<p><a href="../../../es/trainer/">Practícalo en el entrenador</a></p><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a></p><p>Esta página en otros idiomas: <a href="../../../algs/pyraminx-l4e/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/pyraminx-l4e/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/algs/pyraminx-l4e/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/pyraminx-l4e/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/pyraminx-l4e/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/pyraminx-l4e/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/pyraminx-l4e/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

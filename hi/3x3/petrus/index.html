@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hi" data-tt-page data-tt-path="hi/3x3/petrus/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="एक ब्लॉक बनाएँ और उसे बढ़ाते जाएँ, ताकि हर चाल काम आए। बहुत कम एल्गोरिदम, ज़्यादा सोच। छह स्टेप में पूरा Petrus सॉल्व, शुरुआती कोर्स से कम एल्गोरिदम के साथ।">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/hi/3x3/petrus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Petrus तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स - TwistMentor">
+<meta property="og:description" content="एक ब्लॉक बनाएँ और उसे बढ़ाते जाएँ, ताकि हर चाल काम आए। बहुत कम एल्गोरिदम, ज़्यादा सोच। छह स्टेप में पूरा Petrus सॉल्व, शुरुआती कोर्स से कम एल्गोरिदम के साथ।">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/hi/3x3/petrus/">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Petrus तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://nemrolt.github.io/twisttutor/hi/"},{"@type":"ListItem","position":2,"name":"रूबिक क्यूब (3x3)","item":"https://nemrolt.github.io/twisttutor/hi/3x3/"},{"@type":"ListItem","position":3,"name":"Petrus तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स","item":"https://nemrolt.github.io/twisttutor/hi/3x3/petrus/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../hi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/3x3/">रूबिक क्यूब (3x3)</a> › <span aria-current="page">Petrus तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स</span></nav><h1>Petrus तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स</h1><p class="lead">एक ब्लॉक बनाएँ और उसे बढ़ाते जाएँ, ताकि हर चाल काम आए। बहुत कम एल्गोरिदम, ज़्यादा सोच। छह स्टेप में पूरा Petrus सॉल्व, शुरुआती कोर्स से कम एल्गोरिदम के साथ।</p>
+<p>Petrus मेथड का नाम उस क्यूबर के नाम पर है जिसने इसे बनाया। उसने 1981 में इससे स्वीडन की चैंपियनशिप जीती थी। यह कभी दूसरा सबसे ज़्यादा इस्तेमाल होने वाला स्पीड मेथड था। आज CFOP, Roux और ZZ ज़्यादा लोकप्रिय हैं, पर इसका ब्लॉक बनाने का तरीक़ा आज भी इस्तेमाल होता है, जैसे उन CFOP सॉल्वरों द्वारा जो शुरू में क्रॉस से ज़्यादा बनाते हैं।</p><p>विचार यह है: शुरुआती सॉल्वर पहली परत हल करता है और फिर बाक़ी काम के लिए उसे बार-बार तोड़ना पड़ता है। Petrus एक ठोस ब्लॉक बनाकर उसे बढ़ाता है, ताकि हर घुमाव कुछ काम का करे। स्पीड वाला हल लगभग 55 से 60 चालों का होता है; कम चालों की कोशिश में 40 से 45।</p><p>Petrus में बहुत कम एल्गोरिद्म चाहिए, शुरुआती मेथड से भी कम। बदले में इसमें ज़्यादा सोचना पड़ता है। शुरू करने से पहले आपको घुमाव के अक्षर आने चाहिए।</p>
+<p><a class="start" href="#step-1-plan">कोर्स शुरू करें</a></p>
+<h2>कदम</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-2-x-2-x-2-block">The 2 x 2 x 2 block</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Grow it to 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Fix the bad edges</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">The first two layers with R and U</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<section id="step-1-plan"><h2>Petrus · स्टेप 1 · योजना</h2>
+<p>स्टेप ये हैं: 2 x 2 x 2 का ब्लॉक बनाएँ, उसे 2 x 2 x 3 तक बढ़ाएँ, ख़राब एज ठीक करें, सिर्फ़ दो तरफ़ों से पहली दो परतें पूरी करें, और आख़िरी परत हल करें।</p><p>हल के बीच में एज ठीक करना ही Petrus को ख़ास बनाता है। उस स्टेप के बाद आप सिर्फ़ दो तरफ़ें घुमाते हैं, और ऊपर के एज अपने आप सही दिशा में आ जाते हैं।</p><p>कमियाँ: ब्लॉक अच्छे से बनाना सीखना मुश्किल है, ब्लॉक बनाने के घुमाव हमेशा सहज नहीं चलते, और एज वाले स्टेप के बाद आराम से पूरा करने के लिए पूरे क्यूब का एक घुमाव चाहिए।</p>
+
+</section>
+<section id="step-2-2-x-2-x-2-block"><h2>Petrus · स्टेप 2 · 2 x 2 x 2 ब्लॉक</h2>
+<p>एक कॉर्नर, उसके तीन एज और उसके चारों ओर के तीन सेंटर का ब्लॉक बनाएँ। यह 20 चलने वाले पीसों में से 4 हैं।</p><p>शुरू में हमेशा एक ही कॉर्नर से शुरू करें, ताकि आपको पता रहे कि कौन-से पीस चाहिए। कॉर्नर और उसके तीन एज ढूँढें। फिर: कॉर्नर की एक एज से जोड़ी बनाएँ। दूसरे एज की उसके सेंटर से जोड़ी बनाएँ। दोनों जोड़ियों को मिलाकर 2 x 2 x 1 ब्लॉक बनाएँ। आख़िरी एज को उसके दो सेंटर से जोड़ें। आख़िरी घुमाव से सब कुछ एक साथ कर दें।</p><p>इस स्टेप में कोई एल्गोरिद्म नहीं है। आप हर तरफ़ घुमा सकते हैं, क्योंकि अभी कुछ हल नहीं हुआ है। बाद में, इंस्पेक्शन में सभी 8 कॉर्नर देखें और सबसे आसान से शुरू करें। अच्छे सॉल्वर शुरू करने से पहले पूरे ब्लॉक की योजना बना लेते हैं।</p>
+
+</section>
+<section id="step-3-grow-it-to-2-x-2-x-3"><h2>Petrus · स्टेप 3 · 2 x 2 x 3 तक बढ़ाएँ</h2>
+<p>अब आपके पास तीन खुली तरफ़ें हैं जिन्हें आप ब्लॉक तोड़े बिना घुमा सकते हैं। एक कॉर्नर और उसके दो एज जोड़कर 2 x 2 x 3 का ब्लॉक बनाएँ। तब 20 में से 7 पीस हल हो जाते हैं।</p><p>आप तीन दिशाओं में बढ़ा सकते हैं। सबसे आसान वाली चुनें। सबसे मुश्किल स्थिति वह है जब कोई पीस अपनी जगह पर है पर ग़लत दिशा में मुड़ा हुआ है: तब बस किसी और दिशा में बढ़ाएँ।</p><p>स्टेप 2 की तरह काम करें: कॉर्नर को एक एज से जोड़ें, फिर बाक़ी जोड़ें। हमेशा जानते रहें कि आपका ब्लॉक कहाँ है, वरना आप उसे ग़लती से तोड़ देंगे।</p>
+
+</section>
+<section id="step-4-fix-the-bad-edges"><h2>Petrus · स्टेप 4 · ख़राब एज ठीक करें</h2>
+<p>क्यूब को ऐसे पकड़ें कि 2 x 2 x 3 ब्लॉक नीचे बाईं ओर हो। सिर्फ़ ऊपर (U) और दाईं तरफ़ (R) खुले हैं। योजना है कि सब कुछ इन्हीं दो से पूरा करें। पर कुछ एज ऐसे हल नहीं हो सकते, क्योंकि वे उलटे हैं: ये ख़राब एज हैं। यह वही विचार है जो ZZ के ख़राब एज का है।</p><p>उन्हें कैसे ढूँढें: 7 खुले एज में से एक लें और सिर्फ़ U और R से उसे उसके दो सेंटर के बीच ले आएँ। अगर वह उलटा है, तो ख़राब है। जवाब याद रखें और अगला एज जाँचें। पिछले एज को अपनी जगह पर रखना ज़रूरी नहीं।</p><p>ख़राब एज हमेशा सम संख्या में होते हैं, और आप उन्हें दो-दो करके ठीक करते हैं। सबसे सरल तरीक़ा: U और R से एक ख़राब एज को सामने-दाएँ और दूसरे को ऊपर-बाएँ लाएँ। फिर F' U' F करें: F' सामने-दाएँ वाले एज को ऊपर उठाता है, U' उसे हटाकर ऊपर-बाएँ वाले एज को सामने लाता है, और F उसे सामने-दाएँ नीचे रख देता है। रास्ते में दोनों एज पलट जाते हैं, इसलिए अब दोनों अच्छे हैं, और ब्लॉक फिर पूरा है।</p><p>उदाहरण दो और चार ख़राब एज वाली कई स्थितियों के लिए सबसे तेज़ सुधार दिखाते हैं। हर सुधार के बाद जाँचें कि एज सच में अच्छे हो गए हैं।</p>
+
+<ul><li><b>2 ख़राब एज: ऊपर बाएँ, सामने दाएँ</b>: <code class="notr">F' U' F</code></li><li><b>2 ख़राब एज: ऊपर सामने, ऊपर दाएँ</b>: <code class="notr">F R' F'</code></li><li><b>2 ख़राब एज: ऊपर सामने, पीछे दाएँ</b>: <code class="notr">B U2 B'</code></li><li><b>2 ख़राब एज: ऊपर बाएँ, ऊपर दाएँ</b>: <code class="notr">R B U B'</code></li><li><b>2 ख़राब एज: ऊपर सामने, ऊपर बाएँ</b>: <code class="notr">U' F R' F'</code></li><li><b>4 ख़राब एज: ऊपर सामने, ऊपर पीछे, सामने दाएँ, पीछे दाएँ</b>: <code class="notr">F' U2 F2 R2 F'</code></li><li><b>4 ख़राब एज: ऊपर सामने, ऊपर बाएँ, सामने दाएँ, पीछे दाएँ</b>: <code class="notr">F' U' F2 R2 F'</code></li><li><b>4 ख़राब एज: ऊपर सामने, ऊपर बाएँ, ऊपर पीछे, ऊपर दाएँ</b>: <code class="notr">R' F' U2 F2 R' F'</code></li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-and-u"><h2>Petrus · स्टेप 5 · R और U से पहली दो परतें</h2>
+<p>यह सबसे मुश्किल स्टेप है: सिर्फ़ R और U से 2 कॉर्नर और 3 एज जोड़कर पहली दो परतें पूरी करें। ब्लॉक को एक हाथ से मज़बूती से पकड़ें ताकि आप उसे ग़लती से कभी न घुमा दें।</p><p>सावधान: जब पहला कॉर्नर और उसके एज लग जाते हैं, तो क्यूब में दूसरा 2 x 2 x 3 ब्लॉक बन जाता है। पहले वाली ही दो तरफ़ें घुमाते रहें। अगर आप दूसरे ब्लॉक पर चले गए, तो ख़राब एज वापस आ जाएँगे।</p><p>इसे दो हिस्सों में बाँटें। पहले एक कॉर्नर और उसके दो एज अपनी जगह लगाएँ। फिर आख़िरी कॉर्नर और एज: उन्हें ऊपर की परत में जोड़ें और जोड़ी को अंदर डालें। यहाँ आपके पास विकल्प कम हैं, इसलिए चालें कम हैं पर कसी हुई हैं।</p><p>अच्छी बात: सिर्फ़ दो तरफ़ों से आप पकड़ बदले बिना बहुत तेज़ घुमा सकते हैं। जब आख़िरी कॉर्नर और एज पास-पास हों पर फ़िट न हों, तो Sune (स्टेप 6) अक्सर उन्हें जल्दी सुलझा देता है।</p>
+
+<ul><li><b>आख़िरी कॉर्नर और एज, उदाहरण 1</b>: <code class="notr">U' R' U' R</code></li><li><b>आख़िरी कॉर्नर और एज, उदाहरण 2</b>: <code class="notr">U2 R' U' R U2 R' U R</code></li><li><b>सिर्फ़ आख़िरी एज बाक़ी है</b>: <code class="notr">R U R U R U' R' U' R'</code></li><li><b>सिर्फ़ आख़िरी कॉर्नर बाक़ी है</b>: <code class="notr">R2 U R2 U R2 U2 R2</code></li><li><b>आख़िरी कॉर्नर और एज, उदाहरण 3</b>: <code class="notr">R' U2 R2 U R2 U R</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>Petrus · स्टेप 6 · आख़िरी परत</h2>
+<p>अब सिर्फ़ ऊपर की परत बची है, और उसके एज पहले से सही दिशा में हैं। असली Petrus तरीक़े में तीन छोटे स्टेप चाहिए। पहले कॉर्नर को उनकी जगह पर रखें: ऊपर को तब तक घुमाएँ जब तक बगल-बगल वाले दो कॉर्नर सही न हो जाएँ, उन्हें बाईं ओर रखें और दाईं ओर के दोनों की अदला-बदली करें। 6 में से एक बार कॉर्नर पहले से सही होते हैं; अगर दो आमने-सामने (तिरछे) कॉर्नर बदलने हों, तो दो बार अदला-बदली करें।</p><p>फिर Sune या उसके मिरर रूप से कॉर्नर को मोड़ें। दो Sune हमेशा काफ़ी होते हैं। आख़िर में नीचे दिए चार एज केस में से एक से एज को उनकी जगह पर रखें। जिन केस में तीन एज घूमते हैं, उनमें वह एक एज जो पहले से सही है, पीछे रखें।</p><p>क्योंकि ऊपर के एज हमेशा अच्छे होते हैं, CFOP और ZZ की आख़िरी परत भी यहाँ चलती है: कॉर्नर घुमाएँ (7 केस) और फिर PLL, या COLL और एक एज अदला-बदली, या ZBLL एक ही बार में।</p>
+
+<ul><li><b>ऊपर के दो कॉर्नर बदलें</b>: <code class="notr">L U' R' U L' U' R U2</code> · ऊपर के एज सही दिशा में ही रहते हैं। यहाँ सिर्फ़ कॉर्नर की जगहें मायने रखती हैं, यह नहीं कि वे कितने मुड़े हैं।</li><li><b>ऊपर के तीन कॉर्नर मोड़ें (Sune)</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>ऊपर के तीन कॉर्नर मोड़ें, मिरर रूप</b>: <code class="notr">L' U' L U' L' U2 L</code></li><li><b>तीन एज घूमते हैं, घड़ी की दिशा में (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>तीन एज घूमते हैं, घड़ी की उलटी दिशा में (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>आमने-सामने के एज बदलते हैं (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>पास-पास के एज बदलते हैं (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>आगे क्या सीखें</h2><ul class="links"><li><a href="../../../hi/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../hi/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a><a href="../../../news/">क्यूबिंग समाचार</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../3x3/petrus/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/petrus/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/petrus/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/petrus/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/petrus/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../zh/3x3/petrus/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/petrus/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

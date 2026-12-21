@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/3x3/fewest-moves/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="タイマーなし：できるだけ短い解き方をさがします。考えるのが好きな人のパズルです。 ルールと、短い解き方を見つけるのに役立つコツをおぼえます。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/3x3/fewest-moves/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="最少手数（FMC）：ルービックキューブのステップごとのコース - TwistMentor">
+<meta property="og:description" content="タイマーなし：できるだけ短い解き方をさがします。考えるのが好きな人のパズルです。 ルールと、短い解き方を見つけるのに役立つコツをおぼえます。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/3x3/fewest-moves/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>最少手数（FMC）：ルービックキューブのステップごとのコース - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"ルービックキューブ（3x3）","item":"https://nemrolt.github.io/twisttutor/ja/3x3/"},{"@type":"ListItem","position":3,"name":"最少手数（FMC）：ルービックキューブのステップごとのコース","item":"https://nemrolt.github.io/twisttutor/ja/3x3/fewest-moves/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">最少手数（FMC）：ルービックキューブのステップごとのコース</span></nav><h1>最少手数（FMC）：ルービックキューブのステップごとのコース</h1><p class="lead">タイマーなし：できるだけ短い解き方をさがします。考えるのが好きな人のパズルです。 ルールと、短い解き方を見つけるのに役立つコツをおぼえます。</p>
+<p>最少手数（FMC）では、速さは関係ありません。スクランブルをもらって、できるだけ短い解き方を見つけます。大会では、1時間と、ペンと、紙と、最大3つのキューブを使えます。</p><p>決まった方法はありません。いろいろ試して、うまくいったものを残し、すべて書きとめます。手の速さよりも、考える人のためのパズルです。</p>
+<p><a class="start" href="#step-1-rules">コースを始める</a></p>
+<h2>ステップ</h2><ol><li><a href="#step-1-rules">The rules</a></li><li><a href="#step-2-start-with-what-you-know">Start with what you know</a></li><li><a href="#step-3-blocks">Blocks</a></li><li><a href="#step-4-inverse-scramble">The inverse scramble</a></li><li><a href="#step-5-insertions">Insertions</a></li><li><a href="#step-6-tips">Tips</a></li></ol>
+<section id="step-1-rules"><h2>最少手数・ステップ1・ルール</h2>
+<p>全員が、紙に書かれた同じスクランブルをもらいます。キューブは最大3つまで使えて、ピースの目印に色つきシールもはれます。1時間たったら、解き方を紙に書きます。長さは最大80手までです。</p><p>解き方は、ほんとうにキューブをそろえるものでなければいけません。1手まちがえると、その挑戦は記録になりません。時間が切れる前に、よく見直しましょう。</p><p>スクランブルをそのまま元にもどしてはいけません。解き方のどの部分も、スクランブルからそのまま取ってはいけません。</p><p>面を1回まわすと1手です。R2 のような半回転も1手と数えます。M のような中層のターンは使えません。キューブ全体をまわすこと（x、y、z）はしてもよく、手数には数えません。</p>
+
+</section>
+<section id="step-2-start-with-what-you-know"><h2>最少手数・ステップ2・知っていることから始めよう</h2>
+<p>いちばん簡単な始め方は、いつもの方法を、できるだけていねいにやることです。ふつうのスピードソルブは約60手です。考える時間が1時間まるまるあれば、もっとずっと短くできます。</p><p>短くなるなら、ちがう色でクロスをつくってみましょう。ペアをつくる順番をいくつか試して、それぞれでどんな最後の層のパターンが残るか見ます。数手ふやしても、短い最後の層のパターンや、スキップにできるなら、たいていそのほうが得です。</p><p>試したことはすべて書きとめます。クロスとペアのターン、最後の層のパターンの小さな絵、手数です。1時間たつと、何を試したか思い出せなくなります。</p>
+
+</section>
+<section id="step-3-blocks"><h2>最少手数・ステップ3・ブロック</h2>
+<p>上手な最少手数のソルバーは、クロスをつくりません。ブロックをつくります。ブロックは、もう組み合わさっているピースのかたまりです。</p><p>まず、4つのピースの小さな四角（1x2x2）から始めます。そのエッジとセンターをつなげて、2x2x2 のブロックにします。それを 2x2x3 のブロックに大きくして、最初の2層にします。</p><p>まずスクランブルをよく見ましょう。ペアやブロックが、もうできていることがあります。そういう幸運を使うのが、このゲームの大事なところです。</p>
+
+</section>
+<section id="step-4-inverse-scramble"><h2>最少手数・ステップ4・逆スクランブル</h2>
+<p>スクランブルの逆は、スクランブルをうしろから読んで、ターンを全部逆向きにしたものです。R' U' F D の逆は D' F' U R です。</p><p>コツはこうです。そろっているキューブに逆スクランブルをして、その解き方を見つけます。次に、その解き方をうしろから読んで、ターンを全部逆向きにします。それが、ほんとうのスクランブルの解き方になります。</p><p>つまり、スクランブルが1つではなく2つになって、運のいい出だしに出会うチャンスも2回になります。ふつうのスクランブルでいい手がなければ、逆を試しましょう。</p><p>この例は、「逆」の意味を見せるだけです。キューブにはスクランブルが出ていて、その逆がそれを元にもどします。大会では、スクランブルをそのまま元にもどしてはいけません。</p>
+
+<ul><li><b>スクランブルとその逆</b>: <code class="notr">D' F' U R</code> · キューブにはスクランブル R' U' F D が出ています。その逆の D' F' U R が、それを元にもどします。スクランブルをうしろから読んで、ターンを全部逆向きにまわします。</li></ul>
+</section>
+<section id="step-5-insertions"><h2>最少手数・ステップ5・挿入</h2>
+<p>3つのピース以外が全部そろう解き方が見つかることがよくあります。こういう「ほぼ解き方」を、スケルトンとよびます。最後に残りの3つのピースを解くこともできますが、もっといい方法があります。</p><p>ピースを3つだけ動かす手順は、スケルトンの途中の、どこにでも入れられます。スケルトンを1手ずつたどって、その3つのピースがちょうどいい場所にくるところを探します。シールで印をつけておくと、追いかけられます。</p><p>いい場所では、手順のターンがスケルトンのターンと打ち消し合って、解き方全体が短くなることがよくあります。挿入は、手順を最後にたすよりも、ほとんどいつもよい方法です。</p><p>ピースを3つだけ動かす短い手順がいちばんです。例は、6手の手順（同じ考えのやり方が他に3つ）と、コーナー用の8手の手順です。こういう8手の手順を自分でつくる方法は、3-style コースで学べます。</p>
+
+<ul><li><b>6手の3循環</b>: <code class="notr">R' L F2 R L' U2</code> · エッジを3つだけ動かします。下前 → 上後 → 上前 → 下前。</li><li><b>バリエーション2</b>: <code class="notr">R' F2 R L' U2 L</code> · エッジを3つだけ動かします。下前 → 上後 → 上前 → 下前。</li><li><b>バリエーション3</b>: <code class="notr">L F2 L' R U2 R'</code> · エッジを3つだけ動かします。下前 → 上後 → 上前 → 下前。</li><li><b>バリエーション4</b>: <code class="notr">F2 R L' U2 R' L</code> · エッジを3つだけ動かします。下前 → 上後 → 上前 → 下前。</li><li><b>8手のコーナー3循環</b>: <code class="notr">R' D' R U' R' D R U</code> · コーナーを3つだけ動かします。上前左 → 下前右 → 上前右 → 上前左。</li></ul>
+</section>
+<section id="step-6-tips"><h2>最少手数・ステップ6・ヒント</h2>
+<p>いろいろなことを試し続けましょう。1ステップをスキップできる解き方が見つかっても、もっと短い解き方があるかもしれません。</p><p>キューブは全部使いましょう。あとでもどりたい状態を1つ残しておきます。</p><p>最後に時間を残して、そろっているキューブで解き方を1手ずつ確かめ、きれいに書きましょう。</p><p>楽しんでください。いちばんいい解き方のいくつかは、次のステップを楽にする、変わったターンから生まれます。</p>
+
+</section><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../3x3/fewest-moves/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/fewest-moves/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/fewest-moves/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/fewest-moves/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/fewest-moves/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/fewest-moves/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/fewest-moves/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

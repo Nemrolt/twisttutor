@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hi" data-tt-page data-tt-path="hi/3x3/blindfolded/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="क्यूब को एक बार देखें, याद करें, फिर आँखें बंद करके हल करें। अंत में आप बिना देखे क्यूब हल कर सकते हैं, तीन एल्गोरिदम और याद रखने में मदद करने वाले चित्रों के…">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/hi/3x3/blindfolded/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स - TwistMentor">
+<meta property="og:description" content="क्यूब को एक बार देखें, याद करें, फिर आँखें बंद करके हल करें। अंत में आप बिना देखे क्यूब हल कर सकते हैं, तीन एल्गोरिदम और याद रखने में मदद करने वाले चित्रों के…">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/hi/3x3/blindfolded/">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://nemrolt.github.io/twisttutor/hi/"},{"@type":"ListItem","position":2,"name":"रूबिक क्यूब (3x3)","item":"https://nemrolt.github.io/twisttutor/hi/3x3/"},{"@type":"ListItem","position":3,"name":"आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स","item":"https://nemrolt.github.io/twisttutor/hi/3x3/blindfolded/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../hi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/3x3/">रूबिक क्यूब (3x3)</a> › <span aria-current="page">आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स</span></nav><h1>आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स</h1><p class="lead">क्यूब को एक बार देखें, याद करें, फिर आँखें बंद करके हल करें। अंत में आप बिना देखे क्यूब हल कर सकते हैं, तीन एल्गोरिदम और याद रखने में मदद करने वाले चित्रों के…</p>
+<p>आँखें बंद करके क्यूब हल करना जादू जैसा लगता है, लेकिन शुरुआती तरीके में सिर्फ़ तीन एल्गोरिदम चाहिए। असली मेहनत याददाश्त की है: आप क्यूब को एक बार देखते हैं, अक्षरों की एक कड़ी याद करते हैं, आँखें बंद करते हैं और हल करते हैं।</p><p>आपको क्यूब सामान्य तरह से हल करना आना चाहिए और घुमाव के अक्षर पता होने चाहिए। क्यूब को हमेशा एक ही तरह पकड़ें: ऊपर सफ़ेद, सामने हरा।</p>
+<p><a class="start" href="#step-1-idea">कोर्स शुरू करें</a></p>
+<h2>कदम</h2><ol><li><a href="#step-1-idea">The idea</a></li><li><a href="#step-2-a-letter-for-every-sticker">A letter for every sticker</a></li><li><a href="#step-3-remember-the-edges">Remember the edges</a></li><li><a href="#step-4-solve-the-edges">Solve the edges</a></li><li><a href="#step-5-an-odd-number-of-letters">An odd number of letters</a></li><li><a href="#step-6-corners">The corners</a></li><li><a href="#step-7-letters-become-pictures">Letters become pictures</a></li><li><a href="#step-8-check-your-memory">Check your memory</a></li></ol>
+<section id="step-1-idea"><h2>ब्लाइंडफोल्ड · स्टेप 1 · विचार</h2>
+<p>आप क्यूब को परत-दर-परत कभी हल नहीं करते। इसके बजाय आप एक बार में दो पीस की अदला-बदली करते हैं, हमेशा एक ही जगह से, जिसे बफ़र कहते हैं। एक एल्गोरिदम दो एज की अदला-बदली करता है, दूसरा दो कॉर्नर की। बाकी सब वहीं रहता है।</p><p>हर पीस के लिए आप उसके लक्ष्य को कुछ सेट-अप घुमावों से अदला-बदली की जगह पर लाते हैं, अदला-बदली वाला एल्गोरिदम करते हैं, और सेट-अप घुमाव वापस पलट देते हैं। पीस-दर-पीस सब अपने घर पहुँचता है।</p><p>आप पहले सारे एज करते हैं, फिर सारे कॉर्नर। इसलिए आप अक्षरों की दो कड़ियाँ याद रखते हैं।</p>
+
+</section>
+<section id="step-2-a-letter-for-every-sticker"><h2>ब्लाइंडफोल्ड · स्टेप 2 · हर स्टिकर के लिए एक अक्षर</h2>
+<p>हर स्टिकर को A से X तक एक अक्षर मिलता है। तरफ़ों को इस क्रम में देखें: ऊपर, बाएँ, सामने, दाएँ, पीछे, नीचे। हर तरफ़ पर ऊपर-बाएँ से शुरू करके घड़ी की दिशा में चलें।</p><p>एज और कॉर्नर वही अक्षर इस्तेमाल करते हैं, लेकिन आप उन्हें अलग-अलग सँभालते हैं। चित्र दोनों के अक्षर दिखाता है: किसी तरफ़ के कोने का अक्षर कॉर्नर स्टिकर का है, तरफ़ की रेखा के बीच का अक्षर एज स्टिकर का है।</p><p>और कुछ भी करने से पहले अक्षर सीखें। आपको वे बिना सोचे पता होने चाहिए।</p>
+
+</section>
+<section id="step-3-remember-the-edges"><h2>ब्लाइंडफोल्ड · स्टेप 3 · एज याद करें</h2>
+<p>एज का बफ़र ऊपर-दाएँ वाला एज है (अक्षर B और M)। B पर जो स्टिकर है उसे देखें। वह कहाँ का है? उस जगह का एक अक्षर है: यही आपका पहला अक्षर है।</p><p>अब उस जगह बैठे स्टिकर को देखें। वह कहाँ का है? वही आपका दूसरा अक्षर है। ऐसे ही आगे बढ़ते रहें जब तक आप बफ़र वाले पीस पर वापस न आ जाएँ।</p><p>अगर इसके बाद भी पीस ग़लत हैं, तो नया चक्कर शुरू करें: कोई भी ग़लत पीस चुनें, उसका एक अक्षर लें, और वहाँ से तब तक आगे बढ़ें जब तक उसी पर वापस न आ जाएँ। वह पीस दो बार गिना जाता है, चक्कर की शुरुआत में और अंत में।</p><p>जो पीस अपनी जगह पर है लेकिन पलटा हुआ है, वह अपने आप में एक अलग चक्कर है: उसका एक स्टिकर बोलें, फिर दूसरा।</p>
+
+</section>
+<section id="step-4-solve-the-edges"><h2>ब्लाइंडफोल्ड · स्टेप 4 · एज हल करें</h2>
+<p>एज की अदला-बदली वाला एल्गोरिदम बफ़र (ऊपर-दाएँ) को ऊपर-बाएँ वाले एज से बदलता है। अपनी कड़ी के हर अक्षर के लिए: वे सेट-अप घुमाव करें जो उस स्टिकर को ऊपर-बाएँ लाते हैं, अदला-बदली करें, और सेट-अप घुमाव पलट दें।</p><p>सेट-अप घुमाव कभी बफ़र या ऊपर के दाएँ दो कॉर्नर को नहीं छूते। तालिका हर अक्षर के लिए उन्हें दिखाती है।</p>
+
+<ul><li><b>एज की अदला-बदली</b>: <code class="notr">R U R' U' R' F R2 U' R' U' R U R' F'</code> · ऊपर-दाएँ और ऊपर-बाएँ एज की अदला-बदली करता है। यह दाईं ओर के दो कॉर्नर की भी अदला-बदली करता है: अगली बार करने पर वह वापस हो जाती है।</li></ul>
+</section>
+<section id="step-5-an-odd-number-of-letters"><h2>ब्लाइंडफोल्ड · स्टेप 5 · अक्षरों की विषम संख्या</h2>
+<p>हर एज की अदला-बदली दो कॉर्नर की भी अदला-बदली करती है। सम संख्या की अदला-बदली के बाद वे वापस आ जाते हैं। अगर आपकी एज की कड़ी में अक्षरों की संख्या विषम है, तो एज के बाद, कॉर्नर से पहले, यह एल्गोरिदम एक बार करें। तब आपकी कॉर्नर की कड़ी में भी अक्षरों की संख्या विषम होगी।</p>
+
+<ul><li><b>एज के अक्षरों की विषम संख्या के बाद</b>: <code class="notr">R U' R' U' R U R D R' U' R D' R' U2 R' U'</code> · इसे एज और कॉर्नर के बीच एक बार करें।</li></ul>
+</section>
+<section id="step-6-corners"><h2>ब्लाइंडफोल्ड · स्टेप 6 · कॉर्नर</h2>
+<p>कॉर्नर का बफ़र ऊपर-बाएँ-पीछे वाला कॉर्नर है (अक्षर A, E और R)। कॉर्नर को वैसे ही याद करें जैसे एज को: A पर लगा स्टिकर देखें, पता करें वह कहाँ का है, और इसी तरह आगे बढ़ें।</p><p>कॉर्नर की अदला-बदली वाला एल्गोरिदम बफ़र को नीचे-सामने-दाएँ वाले कॉर्नर से बदलता है। हर स्टिकर को सेट-अप घुमावों से वहाँ लाएँ, अदला-बदली करें, पलट दें।</p>
+
+<ul><li><b>कॉर्नर की अदला-बदली</b>: <code class="notr">R U' R' U' R U R' F' R U R' U' R' F R</code> · ऊपर-बाएँ-पीछे वाले कॉर्नर और नीचे-सामने-दाएँ वाले कॉर्नर की अदला-बदली करता है।</li></ul>
+</section>
+<section id="step-7-letters-become-pictures"><h2>ब्लाइंडफोल्ड · स्टेप 7 · अक्षर बनते हैं चित्र</h2>
+<p>लगातार बीस अक्षर याद रखना मुश्किल है। चित्र आसानी से याद रहते हैं। अक्षरों को दो-दो करके लें और हर जोड़ी को एक शब्द या चित्र में बदलें: C और T बन जाते हैं बिल्ली (cat), B और L बन जाते हैं गेंद (ball)। चित्रों को जोड़कर एक छोटी कहानी बना लें।</p><p>हर कोई अपने शब्द इस्तेमाल करता है। अपने शब्द यहाँ इकट्ठा करें: ट्रेनर एक जोड़ी दिखाता है, आप पहला चित्र लिखते हैं जो दिमाग़ में आए, और वह आपसे बाद में फिर पूछता है।</p>
+
+</section>
+<section id="step-8-check-your-memory"><h2>ब्लाइंडफोल्ड · स्टेप 8 · अपनी याददाश्त जाँचें</h2>
+<p>अपना क्यूब चित्र जैसा स्क्रैम्बल करें (ऊपर सफ़ेद, सामने हरा), अपने अक्षर निकालें और उन्हें लिखें। चेकर बताता है कि आपके अक्षर सच में क्यूब हल करते हैं या नहीं। एक से ज़्यादा सही जवाब हो सकते हैं, क्योंकि नया चक्कर कहाँ से शुरू हो, यह आप चुनते हैं।</p><p>जब आपके अक्षर सही हों, तो आँखें बंद करें और हल करें।</p>
+
+</section>
+<h2>आगे क्या सीखें</h2><ul class="links"><li><a href="../../../hi/3x3/blindfolded-3-style/">3-Style (आँखें बंद)</a></li></ul><footer><p><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a><a href="../../../news/">क्यूबिंग समाचार</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../3x3/blindfolded/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/blindfolded/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/blindfolded/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/blindfolded/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/blindfolded/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../zh/3x3/blindfolded/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/blindfolded/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

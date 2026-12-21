@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/3x3/zz/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="まず全部のエッジを正しい向きにして、そのあとは右・上・左のターンだけで解きます。 6ステップでZZの解き方を最後まで。最初のステップは練習が必要なので、かんたんな始め方も紹介します。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/3x3/zz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="ZZ法：ルービックキューブのステップごとのコース - TwistMentor">
+<meta property="og:description" content="まず全部のエッジを正しい向きにして、そのあとは右・上・左のターンだけで解きます。 6ステップでZZの解き方を最後まで。最初のステップは練習が必要なので、かんたんな始め方も紹介します。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/3x3/zz/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>ZZ法：ルービックキューブのステップごとのコース - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"ルービックキューブ（3x3）","item":"https://nemrolt.github.io/twisttutor/ja/3x3/"},{"@type":"ListItem","position":3,"name":"ZZ法：ルービックキューブのステップごとのコース","item":"https://nemrolt.github.io/twisttutor/ja/3x3/zz/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">ZZ法：ルービックキューブのステップごとのコース</span></nav><h1>ZZ法：ルービックキューブのステップごとのコース</h1><p class="lead">まず全部のエッジを正しい向きにして、そのあとは右・上・左のターンだけで解きます。 6ステップでZZの解き方を最後まで。最初のステップは練習が必要なので、かんたんな始め方も紹介します。</p>
+<p>ZZ は2006年に生まれたスピードキューブの方法です。名前は、これを考えたポーランドのキューバーの名前の頭文字からきています。大きなアイデアは、最初にぜんぶのエッジを正しい向きにしてしまうこと。そうすると、最初の2層は3つの面、右（R）、上（U）、左（L）だけで作れます。</p><p>前や後ろを回さず、キューブ全体も回さないので、手はずっと横にあって、速く回せます。そのため ZZ は片手で解くのにも向いています。1回の解き方は、さいごの層のやり方しだいで、およそ45〜60手です。</p><p>むずかしいのは最初のステップです。15秒の観察の間にこれを計画できるようになるには、何か月も練習が必要です。それまでは2つに分けてもかまいません。コースでやり方を見せます。</p>
+<p><a class="start" href="#step-1-plan">コースを始める</a></p>
+<h2>ステップ</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-good-and-bad-edges">Good and bad edges</a></li><li><a href="#step-3-fixing-bad-edges">Fixing bad edges</a></li><li><a href="#step-4-eoline-and-eocross">EOLine and EOCross</a></li><li><a href="#step-5-first-two-layers-with-r-u-and-l">The first two layers with R, U and L</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<section id="step-1-plan"><h2>ZZ・ステップ1・計画</h2>
+<p>ZZ の解き方は3つの部分に分かれます。1つ目は EOLine。ぜんぶのエッジを正しい向きにして、下の2つのエッジ（前と後ろ）を元の場所に入れます。2つ目は最初の2層。R、U、L だけで、左と右にブロックを1つずつ作ります。3つ目は、手順でさいごの層をそろえます。</p><p>キューブの持ち方を1つ決めて、前の色と上の色も決めたら、解き終わるまで変えません。ZZ ではキューブをひっくり返すことはありません。</p><p>回し方の文字はもう知っていて、どれか1つの方法でキューブを解けるようにしておきましょう。CFOP を知っているなら、新しいのは最初のステップだけです。</p>
+
+</section>
+<section id="step-2-good-and-bad-edges"><h2>ZZ・ステップ2・良いエッジと悪いエッジ</h2>
+<p>エッジは、ひっくり返っていることがあります。自分の場所にあっても、色が逆向きに見えます。ZZ では、このエッジを悪いエッジと呼びます。正しくはこうです。L、R、U、D と、半回転の F2、B2 だけで元の場所に戻せるエッジは良いエッジ。前か後ろを4分の1回さないといけないエッジが悪いエッジです。</p><p>どこも動かさなくても見分けられます。いつもの持ち方でキューブを持って、上の層の4つのエッジ、下の層の4つ、中層の4つを見ます。上か下の層のエッジは、上か下にあるシールを見ます。中層のエッジは、前か後ろにあるシールを見ます。</p><p>そのシールが、左か右のセンターと同じ色なら、そのエッジは悪いエッジです。前か後ろのセンターと同じ色なら、そのエッジのもう1枚のシールを見ます。それが上か下のセンターと同じ色なら、やはり悪いエッジです。ほかのエッジはぜんぶ良いエッジです。</p><p>はじめは、悪いエッジを書きとめてもかまいません。練習ならOKですが、大会ではできません。悪いエッジの数は、いつも偶数です。0、2、4、そして12まで。</p>
+
+</section>
+<section id="step-3-fixing-bad-edges"><h2>ZZ・ステップ3・悪いエッジを直す</h2>
+<p>前か後ろを4分の1回すと、その面の4つのエッジがぜんぶひっくり返ります。良いエッジは悪く、悪いエッジは良くなります。ほかの回し方（R、L、U、D、F2、B2）では、エッジの向きは変わりません。コツはこれだけです。</p><p>悪いエッジが4つ：R、L、U、D、F2、B2 で、ぜんぶ前（またはぜんぶ後ろ）に集めて、その面を4分の1回します。8個や12個なら、4つずつ同じようにやります。</p><p>悪いエッジが2つ：1つを前か後ろに持ってきて、その面を1回まわします。これで悪いエッジが4つになるので、直し方はもうわかりますね。</p><p>悪いエッジが6つ：4つを直してから、2つを直せます。3つの悪いエッジを1つの面に集めて回すほうが短いことも多く、そうすると4つがのこります。悪いエッジが10個のときも同じで、4つずつと2つ、または4つと6つに分けます。</p>
+
+<ul><li><b>悪いエッジが4つ、ぜんぶ前</b>: <code class="notr">F</code></li><li><b>悪いエッジが4つ、ぜんぶ後ろ</b>: <code class="notr">B</code></li></ul>
+</section>
+<section id="step-4-eoline-and-eocross"><h2>ZZ・ステップ4・EOLine と EOCross</h2>
+<p>EOLine とは、ぜんぶのエッジが良いエッジで、下の前のエッジと下の後ろのエッジがそろっている状態です。下のセンターと合わせて1本の線になります。エッジを直しながら、あとで線を作るのではなく、この2つの線のエッジを元の場所の近くへ動かすようにしましょう。いちばん短い EOLine は平均で6手ちょっと、多くても9手です。8手くらいをめざしましょう。</p><p>線のエッジを入れるときは、前や後ろを4分の1回してはいけません。エッジがまた悪くなってしまいます。</p><p>EOCross は今ふうのやり方です。ぜんぶのエッジが良いエッジで、下の4つのエッジもぜんぶそろっています。CFOP のクロスと同じですね。最初の手数は少し増えますが、最初の2層のこりが、すっきり見やすくなります。今では両手で解く ZZ の人の多くが EOCross を使い、EOLine は主に片手のときに使います。</p><p>下の例は、実際の解き方からとったものです。まず4つの悪いエッジを探してみて、それから手順を追ってください。</p>
+
+<ul><li><b>実際の解き方での EOLine</b>: <code class="notr">R U' D F' D L' D'</code> · スクランブル：L D R U L2 B L2 U' F2 R2 F' U2 L2 U B L' D2 B2 L U、そのあとキューブをひっくり返します。悪いエッジは4つ。R、U'、D で前に集めて、F' で4つをいっぺんに直し、さいごの3手で2つの線のエッジを元の場所に入れます。</li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-u-and-l"><h2>ZZ・ステップ5・R、U、L で最初の2層</h2>
+<p>ここからは R、U、L（ワザによっては D）だけを回します。これらの回し方ではエッジの向きが変わらないので、スロットの中でひっくり返ったエッジに出会うことはありません。</p><p>EOLine のあとは、線の両がわに、1 x 2 x 3 のブロックを作ります。おすすめの順番は、まず 2 x 2 の正方形、そのあとその側のさいごのコーナーとエッジのペアです。左からでも右からでも、交ぜてもかまいません。正方形が、そのペアより先であればOKです。</p><p>EOCross のあとは、CFOP の F2L と同じ作業です。コーナーとエッジのペアを4組入れます。エッジがひっくり返ることがないので、パターンは半分ほどしかありません。</p><p>かんたんな始め方：まず左下と右下のエッジです。エッジが上の層にないときは、そのエッジのある面を回して上にもってきて、上を1回回し、面をもとにもどします。それから、エッジが自分の場所の上に来るまで上を回して、その面を2回回します（R2 か L2）。</p><p>そのあと、CFOP コースのステップ3と同じように、コーナーとエッジのペアを4つ入れます。ただし、右からの手順と、下にのせた左からのミラーだけを使います。後ろのスロットには後ろから入れます。右では R' U' R と U' R' U R、左では L U L' と U L U' L' です。あとで、そのかわりに四角やブロックを作ることを覚えましょう。手数がずっと少なくなります。</p>
+
+<ul><li><b>ペアがくっついている：右から入れる</b>: <code class="notr">R U R'</code></li><li><b>コーナーとエッジがはなれている：右から</b>: <code class="notr">U R U' R'</code></li><li><b>ペアがくっついている：左から入れる</b>: <code class="notr">L' U' L</code></li><li><b>コーナーとエッジがはなれている：左から</b>: <code class="notr">U' L' U L</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>ZZ・ステップ6・さいごの層</h2>
+<p>最初の2層ができたとき、上のエッジはもう良いエッジです。上にはいつも十字ができています。だから OLL のエッジの部分は、まったくいりません。</p><p>まず2回に分けて見ます。1回目は、上のコーナーを回して、上の面を1色にします（7パターン、下に出ています）。2回目は PLL でぜんぶのピースを入れます（21パターン）。ぜんぶで28個の手順です。少なく始めてもOKです。コーナーには Sune、そして 2-Look PLL のコーナーの入れかえとエッジの入れかえを使います。</p><p>もう1つの方法は COLL です。エッジをこわさずに、上のコーナーを一度にそろえます（42パターン。そのうち40パターンはここにあり、のこりはほかのセットにあります）。そのあとはエッジだけがのこり、4つあるエッジの入れかえのどれかを使います。</p><p>いちばん強いのは ZBLL です。さいごの層をまるごと1つの手順でそろえます。493パターンあり、そのうち472パターンはここに、のこりは PLL のセットにあります。まず COLL と PLL ぜんぶを覚えましょう。さいごのペアを入れながら上のコーナーも回す人もいます。Winter Variation は、そういう手順のセットです。</p>
+
+<ul><li><b>Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>H</b>: <code class="notr">R U R' U R U' R' U R U2 R'</code></li><li><b>Pi</b>: <code class="notr">R U2 R2 U' R2 U' R2 U2 R</code></li></ul>
+</section>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/ocll/">OCLL</a></li><li><a href="../../../ja/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../ja/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../3x3/zz/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/zz/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/zz/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/zz/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/zz/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/zz/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/zz/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

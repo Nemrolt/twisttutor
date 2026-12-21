@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" data-tt-page data-tt-path="es/3x3/fewest-moves/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Sin reloj: encuentra la solución más corta que puedas. Un puzle para pensadores. Aprendes las reglas y los trucos que te ayudan a encontrar soluciones cortas.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/es/3x3/fewest-moves/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Menos movimientos (FMC): curso paso a paso para el cubo de Rubik - TwistMentor">
+<meta property="og:description" content="Sin reloj: encuentra la solución más corta que puedas. Un puzle para pensadores. Aprendes las reglas y los trucos que te ayudan a encontrar soluciones cortas.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/es/3x3/fewest-moves/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Menos movimientos (FMC): curso paso a paso para el cubo de Rubik - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://nemrolt.github.io/twisttutor/es/"},{"@type":"ListItem","position":2,"name":"Cubo de Rubik (3x3)","item":"https://nemrolt.github.io/twisttutor/es/3x3/"},{"@type":"ListItem","position":3,"name":"Menos movimientos (FMC): curso paso a paso para el cubo de Rubik","item":"https://nemrolt.github.io/twisttutor/es/3x3/fewest-moves/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/3x3/">Cubo de Rubik (3x3)</a> › <span aria-current="page">Menos movimientos (FMC): curso paso a paso para el cubo de Rubik</span></nav><h1>Menos movimientos (FMC): curso paso a paso para el cubo de Rubik</h1><p class="lead">Sin reloj: encuentra la solución más corta que puedas. Un puzle para pensadores. Aprendes las reglas y los trucos que te ayudan a encontrar soluciones cortas.</p>
+<p>En la resolución con menos movimientos no importa lo rápido que seas. Recibes una mezcla e intentas encontrar la solución más corta que puedas. En una competición tienes una hora, un bolígrafo, papel y hasta tres cubos.</p><p>No hay un método fijo. Pruebas cosas, te quedas con las que funcionan y lo apuntas todo. Eso lo convierte en un rompecabezas para pensadores más que para manos rápidas.</p>
+<p><a class="start" href="#step-1-rules">Empezar el curso</a></p>
+<h2>Los pasos</h2><ol><li><a href="#step-1-rules">The rules</a></li><li><a href="#step-2-start-with-what-you-know">Start with what you know</a></li><li><a href="#step-3-blocks">Blocks</a></li><li><a href="#step-4-inverse-scramble">The inverse scramble</a></li><li><a href="#step-5-insertions">Insertions</a></li><li><a href="#step-6-tips">Tips</a></li></ol>
+<section id="step-1-rules"><h2>Menos movimientos · Paso 1 · Las reglas</h2>
+<p>Todos reciben la misma mezcla en una hoja de papel. Puedes usar hasta tres cubos y pegatinas de colores para marcar piezas. Pasada una hora, escribes tu solución en la hoja. Puede tener como máximo 80 movimientos.</p><p>Tu solución tiene que resolver el cubo de verdad. Un solo movimiento mal y el intento no cuenta, así que compruébala con cuidado antes de que se acabe el tiempo.</p><p>No puedes simplemente deshacer la mezcla, y ninguna parte de tu solución puede salir de la mezcla.</p><p>Cada giro de una cara cuenta como un movimiento, y una media vuelta como R2 también cuenta como uno. Los giros de la capa del medio como M no están permitidos. Girar todo el cubo (x, y, z) está permitido y no cuenta como movimiento.</p>
+
+</section>
+<section id="step-2-start-with-what-you-know"><h2>Menos movimientos · Paso 2 · Empieza con lo que sabes</h2>
+<p>Lo más fácil es empezar con tu método normal, hecho con el mayor cuidado posible. Una resolución rápida normal necesita unos 60 movimientos. Con una hora entera para pensar puedes hacerlo mucho mejor.</p><p>Prueba otro color para la cruz si sale más corto. Prueba varios órdenes para las parejas y mira qué caso de la última capa te deja cada uno. Sacrificar unos pocos movimientos a cambio de un caso corto de la última capa, o incluso un salto, suele valer la pena.</p><p>Apunta cada intento: los giros de la cruz y las parejas, un dibujito del caso de la última capa y el número de movimientos. Pasada una hora no te acordarás de lo que probaste.</p>
+
+</section>
+<section id="step-3-blocks"><h2>Menos movimientos · Paso 3 · Bloques</h2>
+<p>Los buenos solucionadores de menos movimientos no hacen una cruz. Construyen bloques: grupos de piezas que ya encajan entre sí.</p><p>Empieza con un cuadradito de cuatro piezas (1x2x2). Únelo con su arista y su centro para formar un bloque de 2x2x2. Hazlo crecer hasta un bloque de 2x2x3 y luego hasta las dos primeras capas.</p><p>Mira primero la mezcla: a veces ya hay una pareja o un bloque hecho. Aprovechar esa suerte es una parte importante del juego.</p>
+
+</section>
+<section id="step-4-inverse-scramble"><h2>Menos movimientos · Paso 4 · La mezcla inversa</h2>
+<p>La inversa de una mezcla es la mezcla leída al revés, con cada giro invertido. La inversa de R' U' F D es D' F' U R.</p><p>Aquí está el truco. Haz la mezcla inversa en un cubo resuelto y busca una solución para eso. Luego lee tu solución al revés, con cada giro invertido: esa es una solución para la mezcla real.</p><p>Así tienes dos mezclas en vez de una, y dos oportunidades de tener un buen comienzo. Si la mezcla normal no te da nada bueno, prueba la inversa.</p><p>El ejemplo solo muestra lo que significa “inversa”: el cubo muestra la mezcla, y su inversa la deshace. En una competición no puedes simplemente deshacer la mezcla.</p>
+
+<ul><li><b>La mezcla y su inversa</b>: <code class="notr">D' F' U R</code> · El cubo muestra la mezcla R' U' F D. Su inversa D' F' U R la deshace: lee la mezcla al revés y gira cada movimiento en el otro sentido.</li></ul>
+</section>
+<section id="step-5-insertions"><h2>Menos movimientos · Paso 5 · Inserciones</h2>
+<p>A menudo consigues una solución que resuelve todo menos tres piezas. Una casi-solución así se llama esqueleto. Podrías resolver las tres últimas piezas al final, pero hay algo mejor.</p><p>Un algoritmo que mueve solo tres piezas se puede meter en medio de tu esqueleto, en cualquier punto. Recorre el esqueleto giro a giro y busca el punto donde las tres piezas están justo bien. Márcalas con pegatinas para poder seguirlas.</p><p>En el punto adecuado, los giros del algoritmo suelen cancelarse con giros del esqueleto, y toda la solución se acorta. Las inserciones casi siempre son mejores que añadir el algoritmo al final.</p><p>Los algoritmos cortos que mueven solo tres piezas funcionan mejor. Los ejemplos son uno de seis movimientos con otras tres formas de hacer la misma idea, y uno de ocho movimientos para esquinas. Aprenderás a construir tú mismo esos algoritmos de ocho movimientos en el curso de 3-style.</p>
+
+<ul><li><b>Un ciclo de 3 de seis movimientos</b>: <code class="notr">R' L F2 R L' U2</code> · Mueve solo tres aristas: abajo-frente → arriba-atrás → arriba-frente → abajo-frente.</li><li><b>Variante 2</b>: <code class="notr">R' F2 R L' U2 L</code> · Mueve solo tres aristas: abajo-frente → arriba-atrás → arriba-frente → abajo-frente.</li><li><b>Variante 3</b>: <code class="notr">L F2 L' R U2 R'</code> · Mueve solo tres aristas: abajo-frente → arriba-atrás → arriba-frente → abajo-frente.</li><li><b>Variante 4</b>: <code class="notr">F2 R L' U2 R' L</code> · Mueve solo tres aristas: abajo-frente → arriba-atrás → arriba-frente → abajo-frente.</li><li><b>Ciclo de 3 de esquinas de ocho movimientos</b>: <code class="notr">R' D' R U' R' D R U</code> · Mueve solo tres esquinas: arriba-frente-izquierda → abajo-frente-derecha → arriba-frente-derecha → arriba-frente-izquierda.</li></ul>
+</section>
+<section id="step-6-tips"><h2>Menos movimientos · Paso 6 · Consejos</h2>
+<p>Sigue probando cosas distintas. Aunque encuentres un salto de paso, puede que haya algo más corto.</p><p>Usa todos tus cubos: deja uno en una posición a la que quieras volver.</p><p>Deja tiempo al final para comprobar tu solución en un cubo resuelto, giro a giro, y para escribirla con claridad.</p><p>Diviértete. Algunas de las mejores soluciones salen de giros raros que hacen más fácil el paso siguiente.</p>
+
+</section><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a></p><p>Esta página en otros idiomas: <a href="../../../3x3/fewest-moves/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/fewest-moves/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/3x3/fewest-moves/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/fewest-moves/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/fewest-moves/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/fewest-moves/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/fewest-moves/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

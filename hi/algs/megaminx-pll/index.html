@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hi" data-tt-page data-tt-path="hi/algs/megaminx-pll/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="चार में से आख़िरी दो स्टेप एक ही बार में। Megaminx के सभी 151 Megaminx PLL केस चित्रों और सबसे अच्छे एल्गोरिदम के साथ। मुफ़्त ट्रेनर में अभ्यास करें।">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/hi/algs/megaminx-pll/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Megaminx PLL फार्मूले: सभी 151 केस चित्रों के साथ - TwistMentor">
+<meta property="og:description" content="चार में से आख़िरी दो स्टेप एक ही बार में। Megaminx के सभी 151 Megaminx PLL केस चित्रों और सबसे अच्छे एल्गोरिदम के साथ। मुफ़्त ट्रेनर में अभ्यास करें।">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/hi/algs/megaminx-pll/">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Megaminx PLL फार्मूले: सभी 151 केस चित्रों के साथ - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://nemrolt.github.io/twisttutor/hi/"},{"@type":"ListItem","position":2,"name":"Megaminx","item":"https://nemrolt.github.io/twisttutor/hi/megaminx/"},{"@type":"ListItem","position":3,"name":"एल्गोरिदम","item":"https://nemrolt.github.io/twisttutor/hi/algs/"},{"@type":"ListItem","position":4,"name":"Megaminx PLL फार्मूले: सभी 151 केस चित्रों के साथ","item":"https://nemrolt.github.io/twisttutor/hi/algs/megaminx-pll/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../hi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/megaminx/">Megaminx</a> › <a href="../../../hi/algs/">एल्गोरिदम</a> › <span aria-current="page">Megaminx PLL फार्मूले: सभी 151 केस चित्रों के साथ</span></nav><h1>Megaminx PLL फार्मूले: सभी 151 केस चित्रों के साथ</h1><p class="lead">चार में से आख़िरी दो स्टेप एक ही बार में।</p><p>एक एल्गोरिदम आख़िरी फेस के सारे पीस को उनकी जगह पर पहुँचा देता है, पहले एज और फिर कॉर्नर करने की जगह। बहुत बड़ा सेट, एक्सपर्ट के लिए।</p>
+<h2>PLL A</h2>
+<ul class="cases"><li><b>A1-</b><br><code class="notr">R' F' R U R U' R2' F R U R' F' R F U'</code></li><li><b>A1+</b><br><code class="notr">F' R' F R U' R' F' R2 U R' U' R' F R</code></li><li><b>A2-</b><br><code class="notr">BR' R2' U L U' R U L' U' R BR</code></li><li><b>A2+</b><br><code class="notr">BR' R' U L U' R' U L' U' R2 BR</code></li></ul>
+<h2>PLL B</h2>
+<ul class="cases"><li><b>B1-</b><br><code class="notr">R' U' R U R U2 R' U' R' U R2 U2' R'</code></li><li><b>B1+</b><br><code class="notr">R U R' U' R' U2' R U R U' R2' U2 R</code></li><li><b>B2-</b><br><code class="notr">R2' U' R2 U2' R' U2 R' U' R U R' U R2 U2' R' U' R</code></li><li><b>B2+</b><br><code class="notr">R2 U R2' U2 R U2' R U R' U' R U' R2' U2 R U R'</code></li></ul>
+<h2>PLL C</h2>
+<ul class="cases"><li><b>C1-</b><br><code class="notr">R' U2' R U R' U2 R U' R' U' R2 U R' U R' U' R2 U' R'</code></li><li><b>C1+</b><br><code class="notr">R U2 R' U' R U2' R' U R U R2' U' R U' R U R2' U R</code></li><li><b>C2-</b><br><code class="notr">R U R' U R' U2' R2 U R2' U R2 U2 R' U' R U2' R'</code></li><li><b>C2+</b><br><code class="notr">R' U' R U' R U2 R2' U' R2 U' R2' U2' R U R' U2 R</code></li><li><b>C3-</b><br><code class="notr">R2 U2' R2' U' R2 U R2' U2 R2 U R2' U2' R2 U2 R2'</code></li><li><b>C3+</b><br><code class="notr">R2' U2 R2 U R2' U' R2 U2' R2' U' R2 U2 R2' U2' R2</code></li><li><b>C4-</b><br><code class="notr">R2' U2 R2 U R2' U2 R2 U R2' U2' R2 U' R2' U2' R2</code></li><li><b>C4+</b><br><code class="notr">R2' U2' R2 U' R2' U2' R2 U' R2' U2 R2 U R2' U2 R2</code></li><li><b>C5-</b><br><code class="notr">R' U2' R U2' R' U2' R' U2' R U' R U R2' U2 R U R</code></li><li><b>C5+</b><br><code class="notr">R U2 R' U2 R U2 R U2 R' U R' U' R2 U2' R' U' R'</code></li><li><b>C6-</b><br><code class="notr">R' U R U2' R2' U' R U2' R' U R U R' U R U R</code></li><li><b>C6+</b><br><code class="notr">R U' R' U2 R2 U R' U2 R U' R' U' R U' R' U' R'</code></li></ul>
+<h2>PLL D</h2>
+<ul class="cases"><li><b>D-</b><br><code class="notr">R' U2' R U R' U' R U' R' U2 R U2' R' U2' R</code></li><li><b>D+</b><br><code class="notr">R U2 R' U' R U R' U R U2' R' U2 R U2 R'</code></li></ul>
+<h2>PLL E</h2>
+<ul class="cases"><li><b>E1</b><br><code class="notr">R U R' U R' U' R F' R U R' U' R' F R2 U' R2' U R</code></li><li><b>E2</b><br><code class="notr">y' R2 U R' U' y R U R' U' R U R' U' R U R' F U' F2'</code></li><li><b>E3</b><br><code class="notr">L' R U2 R' U' R U R' U' R U R' U' R U' R' L</code></li></ul>
+<h2>PLL F</h2>
+<ul class="cases"><li><b>F1-</b><br><code class="notr">R2 U2' R2' U' R2 U2' R2'</code></li><li><b>F1+</b><br><code class="notr">R2 U2 R2' U R2 U2 R2'</code></li><li><b>F2-</b><br><code class="notr">R' U' R U2' R U2 R2' U R U' R U2' R'</code></li><li><b>F2+</b><br><code class="notr">R U R' U2 R' U2' R2 U' R' U R' U2 R</code></li><li><b>F3-</b><br><code class="notr">R U2 R' U R' U' R2 U2' R' U2 R' U R</code></li><li><b>F3+</b><br><code class="notr">R' U2' R U' R U R2' U2 R U2' R U' R'</code></li><li><b>F4-</b><br><code class="notr">R' U' R U' R2' U2 R2 U2 R' U2' R' U2' R U2 R</code></li><li><b>F4+</b><br><code class="notr">R U R' U R2 U2' R2' U2' R U2 R U2 R' U2' R'</code></li><li><b>F5-</b><br><code class="notr">R' U2' R' U2 R U2 R U2' R2' U2' R2 U R' U R</code></li><li><b>F5+</b><br><code class="notr">R U2 R U2' R' U2' R' U2 R2 U2 R2' U' R U' R'</code></li></ul>
+<h2>PLL G</h2>
+<ul class="cases"><li><b>G1-</b><br><code class="notr">R U2' R2' U2 R U2' R U' R' U2' R U' R2' U2' R2 U2 R'</code></li><li><b>G1+</b><br><code class="notr">R' U2 R2 U2' R' U2 R' U R U2 R' U R2 U2 R2' U2' R</code></li><li><b>G2-</b><br><code class="notr">F U2' R' U' R F' R' U' R F U' R' U2' R U2 F'</code></li><li><b>G2+</b><br><code class="notr">R U2' R' U' R U2' R2' U2 L U' R U L' R' U2' R</code></li></ul>
+<h2>PLL H</h2>
+<ul class="cases"><li><b>H1-</b><br><code class="notr">R U R' U R' U' R2 U' R' U R' U R U R U R' U R' U' R2 U' R' U R' U R</code></li><li><b>H1+</b><br><code class="notr">F R U2 R' U' R U' R' F' R' F' U' F U' F' U2 F R</code></li><li><b>H2-</b><br><code class="notr">R2' U2' R2 U R2' U R2 y R2 U R2' U R2 U2' R2'</code></li><li><b>H2+</b><br><code class="notr">R2 U2 R2' U' R2 U' R2' y' R2' U' R2 U' R2' U2 R2</code></li></ul>
+<h2>PLL I</h2>
+<ul class="cases"><li><b>I1-</b><br><code class="notr">R2 U2' R2' U' R2 BR2' U R2' U' R2 U' BR2 U' R2'</code></li><li><b>I1+</b><br><code class="notr">R2' U2 R2 U R2' F2 U' R2 U R2' U F2' U R2</code></li><li><b>I2-</b><br><code class="notr">R2 U BR2' U R2' U R2 U' BR2 R2' U R2 U2 R2'</code></li><li><b>I2+</b><br><code class="notr">R2' U' F2 U' R2 U' R2' U F2' R2 U' R2' U2' R2</code></li><li><b>I3-</b><br><code class="notr">R U2' R2' U2' R U2 R U2 R' U2' R' U' R U2 R' U R</code></li><li><b>I3+</b><br><code class="notr">R' U2 R2 U2 R' U2' R' U2' R U2 R U R' U2' R U' R'</code></li><li><b>I4-</b><br><code class="notr">R' U2 R U R' U R' U2' R U R' U R2 U' R' U2 R</code></li><li><b>I4+</b><br><code class="notr">R' U' R' U2' F' R U R U' R' F R' U2 R U R</code></li><li><b>I5-</b><br><code class="notr">R' U2' R U R2' U' R U' R' U2 R U' R U' R' U2' R</code></li><li><b>I5+</b><br><code class="notr">R' U' R' U2' R F' R U R' U' R' F U2 R U R</code></li><li><b>I6-</b><br><code class="notr">R2' F2 R2 U' R2' F2' R2 U2 R2' F2 R2 U' R2' F2' R2</code></li><li><b>I6+</b><br><code class="notr">R2 BR2' R2' U' R2 BR2 R2' U2 R2 BR2' R2' U' R2 BR2 R2'</code></li></ul>
+<h2>PLL J</h2>
+<ul class="cases"><li><b>J1-</b><br><code class="notr">F U' R' F R2 U' R' U' R U R' F' R U R' F'</code></li><li><b>J1+</b><br><code class="notr">R U R' F' R U R' U' R' F R2 U' R'</code></li><li><b>J2-</b><br><code class="notr">R U2 R' U2' R U' R' U' R' U2' R U R' U R2 U R'</code></li><li><b>J2+</b><br><code class="notr">R' U2' R U2 R' U R U R U2 R' U' R U' R2' U' R</code></li><li><b>J3-</b><br><code class="notr">F U F' R2' F U' F U' R2 U R2' U F2' R2</code></li><li><b>J3+</b><br><code class="notr">R U R' U' R' U2' R U R U R2' U R2 U2 R2' U2' R</code></li></ul>
+<h2>PLL K</h2>
+<ul class="cases"><li><b>K1-</b><br><code class="notr">R2 U2' R2' U' R2 U R2' U' R2 U R2' U' R2 U2' R2'</code></li><li><b>K1+</b><br><code class="notr">R2' U2 R2 U R2' U' R2 U R2' U' R2 U R2' U2 R2</code></li><li><b>K2-</b><br><code class="notr">R2 U2' R2' U' R2 U2' R' U R' U' R' F R2 U' R' U' R U R' F'</code></li><li><b>K2+</b><br><code class="notr">R' U2 R U' R' U2 R U2' R' U' R U2' R' U R U2' R' U R</code></li></ul>
+<h2>PLL L</h2>
+<ul class="cases"><li><b>L1</b><br><code class="notr">R' U2 R U R' U R U' R' U2 R U' R U R' U R U2' R'</code></li><li><b>L2</b><br><code class="notr">R U2 R' U R U' R' U' R U' R2' U' R U' R' U' R U R' U2 R</code></li><li><b>L3-</b><br><code class="notr">R U R' U' R' U2 R U R U R2' U R U' R U R' U' R U2' R'</code></li><li><b>L3+</b><br><code class="notr">F U2' F' U2' R F R' U' R F' U2' R' U' R U2' R'</code></li><li><b>L4-</b><br><code class="notr">R U2' R' U R U2 R U2 R' U R' U' R U' R U' R' U' R'</code></li><li><b>L4+</b><br><code class="notr">R U R U R' U R' U R U' R U2' R' U2' R' U' R U2 R'</code></li><li><b>L5-</b><br><code class="notr">R U2 R' U' R U' R2' U2 R U R' U' R U2 R' U R</code></li><li><b>L5+</b><br><code class="notr">R' U2' R U R' U R2 U2' R' U' R U R' U2' R U' R'</code></li><li><b>L6-</b><br><code class="notr">R' U' R U2' R' U R U' R' U2' R2 U R' U R U2' R'</code></li><li><b>L6+</b><br><code class="notr">R U R' U2 R U' R' U R U2 R2' U' R U' R' U2 R</code></li></ul>
+<h2>PLL M</h2>
+<ul class="cases"><li><b>M</b><br><code class="notr">R U R' U2' R' U2' R U R' U R2 U' R' U2 R U' R' U R U' R'</code></li></ul>
+<h2>PLL N</h2>
+<ul class="cases"><li><b>N1-</b><br><code class="notr">R' U2 R' U2' R U' R' U2' R U2 R</code></li><li><b>N1+</b><br><code class="notr">y2' R U2 R U2' R' U' R U2' R' U2 R'</code></li><li><b>N2-</b><br><code class="notr">R' L' U2' R U' L R' U L' U2' R U2' L</code></li><li><b>N2-</b><br><code class="notr">R L U2 L' U R' L U' R U2 L' U2 R'</code></li></ul>
+<h2>PLL P</h2>
+<ul class="cases"><li><b>P1-</b><br><code class="notr">R' U' R' F R U R U' R' y' R2' U' R U' R' U2 R BR</code></li><li><b>P1+</b><br><code class="notr">R' F R2 U R' U R U2' R' U R' F' R F U' F'</code></li><li><b>P2-</b><br><code class="notr">BR' R' U2' R U R' U R2 BR BL' BR' R' BR BL</code></li><li><b>P2+</b><br><code class="notr">F U F' R' F R U' R U2 R' U' R U' R2' F' R</code></li><li><b>P3-</b><br><code class="notr">R' U' R2 U' R2' U2 R U R U2' R U R2' U R2 U2' R2'</code></li><li><b>P3+</b><br><code class="notr">R U R2' U R2 U2' R' U' R' U2 R' U' R2 U' R2' U2 R2</code></li><li><b>P4-</b><br><code class="notr">R2 U2 R2' U' R2 U' R' U2 R' U' R' U2' R2 U R2' U R</code></li><li><b>P4+</b><br><code class="notr">R2' U2' R2 U R2' U R U2' R U R U2 R2' U' R2 U' R'</code></li></ul>
+<h2>PLL Q</h2>
+<ul class="cases"><li><b>Q1-</b><br><code class="notr">R2 U2' R2' U' R2 U2' R2' U R2 U2' R2' U' R2 U2' R2'</code></li><li><b>Q1+</b><br><code class="notr">R2' U2 R2 U R2' U2 R2 U' R2' U2 R2 U R2' U2 R2</code></li><li><b>Q2-</b><br><code class="notr">R U2 R' U R U2 R2' U2 R U R' U2 R</code></li><li><b>Q2+</b><br><code class="notr">R' U2' R U' R' U2' R2 U2' R' U' R U2' R'</code></li></ul>
+<h2>PLL R</h2>
+<ul class="cases"><li><b>R1-</b><br><code class="notr">R U2' R' U R2 U2' R2' U' R U R U2 R' U R'</code></li><li><b>R1+</b><br><code class="notr">R' U2 R U' R2' U2 R2 U R' U' R' U2' R U' R</code></li><li><b>R2-</b><br><code class="notr">R U' R U2' R' U' R' U R2 U2 R2' U' R U2 R'</code></li><li><b>R2+</b><br><code class="notr">R' U R' U2 R U R U' R2' U2' R2 U R' U2' R</code></li><li><b>R3-</b><br><code class="notr">R' U' R2 U' R' U' R' U R U R' U R2 U R' U R U' R'</code></li><li><b>R3+</b><br><code class="notr">R U R2' U R U R U' R' U' R U' R2' U' R U' R' U R</code></li><li><b>R4-</b><br><code class="notr">R U R' U' R U' R2' U' R U' R' U' R U R U R2' U R</code></li><li><b>R4+</b><br><code class="notr">R' U' R U R' U R2 U R' U R U R' U' R' U' R2 U' R'</code></li></ul>
+<h2>PLL S</h2>
+<ul class="cases"><li><b>S1-</b><br><code class="notr">R' U' R U2' R' U2' R U R U R' U R U2' R'</code></li><li><b>S1+</b><br><code class="notr">R U R' U2 R U2 R' U' R' U' R U' R' U2 R</code></li><li><b>S2-</b><br><code class="notr">R2' U2 R2 U2 R2' U R U2' R U R U2 R2' U' R2 U' R'</code></li><li><b>S2+</b><br><code class="notr">R2 U2' R2' U2' R2 U' R' U2 R' U' R' U2' R2 U R2' U R</code></li><li><b>S3-</b><br><code class="notr">R U R2' U R2 U2' R' U' R' U2 R' U' R2 U2' R2' U2' R2</code></li><li><b>S3+</b><br><code class="notr">R' U' R2 U' R2' U2 R U R U2' R U R2' U2 R2 U2 R2'</code></li><li><b>S4-</b><br><code class="notr">R2' U2 R2 U R2' U2 R2 U' R2' U2' R2 U' R2' U2' R2</code></li><li><b>S4+</b><br><code class="notr">R2' U2' R2 U' R2' U2' R2 U R2' U2 R2 U R2' U2 R2</code></li><li><b>S5-</b><br><code class="notr">R' U' R' U2' R2 U' R' U R' U2 R U2 R U2 R' U2 R</code></li><li><b>S5+</b><br><code class="notr">R U R U2 R2' U R U' R U2' R' U2' R' U2' R U2' R'</code></li><li><b>S6-</b><br><code class="notr">R' U' R' U' R U' R' U' R U2 R' U R2 U2 R' U' R</code></li><li><b>S6+</b><br><code class="notr">R U R U R' U R U R' U2' R U' R2' U2' R U R'</code></li></ul>
+<h2>PLL T</h2>
+<ul class="cases"><li><b>T1</b><br><code class="notr">R U R' U' R' F R2 U' R' U' R U R' F'</code></li><li><b>T2-</b><br><code class="notr">R2' F R U R U' R' F' R U2' R' U2 R</code></li><li><b>T2+</b><br><code class="notr">R' U2' R U2 R' F R U R' U' R' F' R2</code></li><li><b>T3-</b><br><code class="notr">R2 U2' R2' U' R2 U R2' U' R2 U2' R2'</code></li><li><b>T3+</b><br><code class="notr">R2' U2 R2 U R2' U' R2 U R2' U2 R2</code></li><li><b>T4-</b><br><code class="notr">R' U' R U2' R2' U2' R2 U' R2' U2' R2 U R' U R</code></li><li><b>T4+</b><br><code class="notr">R U R' F' R U R' U' R' F R U' R' F R2 U' R' U' R U R' F'</code></li></ul>
+<h2>PLL U</h2>
+<ul class="cases"><li><b>U1-</b><br><code class="notr">R U R' U R' U' R2 U' R' U R' U R</code></li><li><b>U1+</b><br><code class="notr">R' U' R U' R U R2' U R U' R U' R'</code></li><li><b>U2-</b><br><code class="notr">R U2 R' U R' U' R2 U' R' U R' U R U2' R U' R'</code></li><li><b>U2+</b><br><code class="notr">R U R' U2 R' U' R U' R U R2' U R U' R U2' R'</code></li></ul>
+<h2>PLL V</h2>
+<ul class="cases"><li><b>V1-</b><br><code class="notr">R U2 R2' F R F' R U' R' F' U F R U' R'</code></li><li><b>V2-</b><br><code class="notr">R U' R' F U R U' R' F' R U R' F' U' F R U R'</code></li><li><b>V3-</b><br><code class="notr">R' U' R2' U R U R' U' R U R U' R2 U' R' U R'</code></li><li><b>V3+</b><br><code class="notr">R U R2 U' R' U' R U R' U' R' U R2' U R U' R</code></li><li><b>V4-</b><br><code class="notr">R U' R U R2' U R' U' R' U R U' R' U' R2 U R</code></li><li><b>V4+</b><br><code class="notr">R' U R' U' R2 U' R U R U' R' U R U R2' U' R'</code></li><li><b>V1+</b><br><code class="notr">R' U2 R U2' R U2' R' U2' R U' R' U R' U2 R</code></li><li><b>V2+</b><br><code class="notr">R' U2' R U' R U R' U2 R U2 R' U2 R' U2' R</code></li></ul>
+<h2>PLL W</h2>
+<ul class="cases"><li><b>W</b><br><code class="notr">R' U2' R' U2 R U2 R U' R2' U2 R2 U2 R' U R</code></li></ul>
+<h2>PLL X</h2>
+<ul class="cases"><li><b>X1</b><br><code class="notr">F U2 R U2' R' U R U R' U2' F' R' U' R U2' R' U2' R</code></li><li><b>X2</b><br><code class="notr">F R U R' F U R' U' F' U R2 U2' R' F'</code></li><li><b>X3</b><br><code class="notr">R' U' R U' R' U2 R2 U R' U2 R' U2' R2 U' R' U2 R' U R</code></li><li><b>X4</b><br><code class="notr">R' U' R2 U' R' U R U' R2' U' R2 U R' U' R U R2' U2 R</code></li><li><b>X5-</b><br><code class="notr">R2' U' R U2' R' U R U R' U R2 U' R' U2' R U2' R' U' R</code></li><li><b>X5+</b><br><code class="notr">R' U R U2 R' U2 R U R2' U' R U' R' U' R U2 R' U R2</code></li><li><b>X6-</b><br><code class="notr">R U2' R U R2' U R U R' U' R U' R U' R2' U R U2 R'</code></li><li><b>X6+</b><br><code class="notr">R' U2 R' U' R2 U' R' U' R U R' U R' U R2 U' R' U2' R</code></li><li><b>X7-</b><br><code class="notr">R U R2' F' R U2' R U' R' U2' R' F R U R U R' U2' R U' R'</code></li><li><b>X7+</b><br><code class="notr">R U R' U' F' U' F U R U R' U R U2' F R' F' R U R U' R2'</code></li></ul>
+<h2>PLL Y</h2>
+<ul class="cases"><li><b>Y1-</b><br><code class="notr">F R' F' R U R U' R' F R U' R' U R U R' F'</code></li><li><b>Y1+</b><br><code class="notr">F R U' R' U' R U R' F' R U R' U' R' F R F'</code></li><li><b>Y2-</b><br><code class="notr">R2' U2 R2 U2' R2' U R2 U2' R2' U2 R2</code></li><li><b>Y2+</b><br><code class="notr">R2 U2' R2' U2 R2 U' R2' U2 R2 U2' R2'</code></li><li><b>Y3-</b><br><code class="notr">R2' U' R2 U' R2' U2 R2 U2' R2' U' R2 U' R2' U2 R2</code></li><li><b>Y3+</b><br><code class="notr">y R2 U R2' U R2 U2' R2' U2 R2 U R2' U R2 U2' R2'</code></li></ul>
+<h2>PLL Z</h2>
+<ul class="cases"><li><b>Z1</b><br><code class="notr">R' U' F R U' R' U' R U2 R' F' R F U' F' R' U2 R</code></li><li><b>Z2</b><br><code class="notr">R' U2' R' U' R F R' F' U R F' U' F U2' R</code></li><li><b>Z3</b><br><code class="notr">R' L' U2 L U R BR F U2' BR' U' F'</code></li></ul>
+<p><a href="../../../hi/trainer/">ट्रेनर में अभ्यास करें</a></p><footer><p><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a><a href="../../../news/">क्यूबिंग समाचार</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../algs/megaminx-pll/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/megaminx-pll/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/megaminx-pll/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/megaminx-pll/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/megaminx-pll/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../zh/algs/megaminx-pll/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/megaminx-pll/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

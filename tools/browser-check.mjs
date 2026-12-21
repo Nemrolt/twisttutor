@@ -10,10 +10,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as CFG from './site.mjs';
+const SITE_PATH = new URL(CFG.SITE.replace(/\/+$/, '') + '/').pathname; // the 404 page is made for this folder
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const DIR = arg('dir', '.'), SHOTS = arg('shots', ''), ONLY = arg('only', '');
+const TIMING = process.argv.includes('--timing');
 const BROWSERS = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
 const BROWSER = arg('browser', BROWSERS.find((b) => fs.existsSync(b)));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -61,7 +64,7 @@ async function visit(c) {
     if (m.sessionId !== sessionId) return;
     if (m.method === 'Runtime.exceptionThrown') problems.push('script error: ' + (m.params.exceptionDetails.exception ? m.params.exceptionDetails.exception.description : m.params.exceptionDetails.text).split('\n').slice(0, 2).join(' '));
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') problems.push('console error: ' + m.params.args.map((a) => a.value || a.description || '').join(' '));
-    if (m.method === 'Network.responseReceived') { const r = m.params.response; requests.set(m.params.requestId, { url: r.url, status: r.status, type: m.params.type, bytes: 0, fromSW: r.fromServiceWorker }); if (r.status >= 400 && !c.allow404) problems.push('missing file (' + r.status + '): ' + r.url); }
+    if (m.method === 'Network.responseReceived') { const r = m.params.response; requests.set(m.params.requestId, { url: r.url, status: r.status, type: m.params.type, bytes: 0, fromSW: r.fromServiceWorker }); if (r.status >= 400 && !c.allow404 && !(c.expect404 && r.url === c.url)) problems.push('missing file (' + r.status + '): ' + r.url); }
     if (m.method === 'Network.loadingFinished' && requests.has(m.params.requestId)) requests.get(m.params.requestId).bytes = m.params.encodedDataLength;
     if (m.method === 'Network.loadingFailed' && !/ERR_ABORTED/.test(m.params.errorText)) problems.push('failed: ' + m.params.errorText);
   };
@@ -86,10 +89,21 @@ async function visit(c) {
   await sleep(400);
   const perf = await ev("(function(){var p=performance.getEntriesByType('paint').find(function(e){return e.name==='first-contentful-paint'});var l=0;try{l=performance.getEntriesByType('largest-contentful-paint').pop().startTime}catch(e){}return {fcp:p?Math.round(p.startTime):null,cls:Math.round(window.__cls*1000)/1000}})()").catch(() => ({}));
   const info = { name: c.name, ready: tReady, fcp: perf.fcp, cls: perf.cls };
+  if (TIMING) info.timing = await ev("(function(){var r=performance.getEntriesByType('resource'),s=r.filter(function(e){return e.initiatorType==='script'}),css=r.filter(function(e){return /\\.css/.test(e.name)}),m=performance.getEntriesByName('tt-ready')[0],n=performance.getEntriesByType('navigation')[0];return 'html '+Math.round(n.responseEnd)+' · domready '+Math.round(n.domContentLoadedEventStart)+' · css '+(css[0]?Math.round(css[0].responseEnd):'-')+' · scripts '+s.length+' first start '+(s[0]?Math.round(s[0].startTime):'-')+' last end '+Math.round(Math.max.apply(null,s.map(function(e){return e.responseEnd}).concat([0])))+' · tt-ready '+(m?Math.round(m.startTime):'-')})()").catch((e) => e.message);
   if (perf.cls > 0.05) { const sh = await ev('window.__shifts || []').catch(() => []); sh.slice(0, 6).forEach((x) => problems.push('layout shift ' + x)); }
   for (const st of c.steps || []) {
     try { if (st.do) await ev(st.do); if (st.wait && !(await until(st.wait, st.ms || 15000))) problems.push('step "' + st.name + '": not reached'); else if (st.check) { const v = await ev(st.check); if (v !== true) problems.push('step "' + st.name + '": ' + JSON.stringify(v)); } }
     catch (e) { problems.push('step "' + st.name + '": ' + e.message.split('\n')[0]); }
+  }
+  if (c.offline) { // the offline copy: wait until the worker has saved the app, reload under its control, go offline, open a page never opened
+    const okSW = await until("navigator.serviceWorker && navigator.serviceWorker.ready.then(function(r){return !!r.active}) && caches.keys().then(function(k){return k.some(function(x){return /^twistmentor-v/.test(x)})})", 30000);
+    if (!okSW) problems.push('offline copy not saved');
+    await S('Page.reload', {}); await until("!!navigator.serviceWorker.controller && document.documentElement.classList.contains('tt-ready')", 20000);
+    await S('Network.setCacheDisabled', { cacheDisabled: false });
+    await S('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+    await S('Page.navigate', { url: c.offline });
+    if (!(await until(c.offlineReady, 20000))) problems.push('offline page did not open: ' + (await ev('document.body.innerText.slice(0, 160)').catch(() => '?')));
+    await S('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   }
   await sleep(300);
   const scripts = [...requests.values()].filter((r) => r.type === 'Script');
@@ -102,7 +116,7 @@ async function visit(c) {
 }
 
 // ---- what is checked ----
-const appUp = "document.readyState !== 'loading' && (document.documentElement.classList.contains('tt-ready') || !document.querySelector('script[src$=\"tt-load.js\"]')) && document.querySelector('#page, #cases') && document.body.innerText.length > 200";
+const appUp = "document.readyState !== 'loading' && (document.documentElement.classList.contains('tt-ready') || !document.querySelector('script[src*=\"tt-load.js\"]')) && document.querySelector('#page, #cases') && document.body.innerText.length > 200";
 function cases(origin, base) {
   const u = (p) => origin + base + p;
   const list = [];
@@ -111,21 +125,56 @@ function cases(origin, base) {
     list.push({ name: `${base} ${dev} ${lang} home`, url: u(''), phone, storage: st, ready: appUp,
       steps: [{ name: 'language', check: lang === 'de' ? "document.documentElement.lang === 'de' && /Zauberwürfel|Würfel|Lernen/.test(document.body.innerText) || document.body.innerText.slice(0,300)" : "document.documentElement.lang === 'en' || document.documentElement.lang" }] });
     list.push({ name: `${base} ${dev} ${lang} PLL set (old # link)`, url: u('#set=PLL'), phone, storage: st, ready: appUp,
-      steps: [{ name: 'PLL open', wait: "/PLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" }] });
+      steps: [{ name: 'PLL open', wait: "/PLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" }, { name: 'new address', check: "location.pathname.endsWith('/algs/pll/') || location.href" }] });
     list.push({ name: `${base} ${dev} ${lang} beginner course (old # link)`, url: u('#course=Beginner'), phone, storage: st, ready: appUp,
       steps: [{ name: 'course open', wait: "document.querySelectorAll('#cases h2').length > 3" }] });
     list.push({ name: `${base} ${dev} ${lang} buying guide (old # link)`, url: u('#gear=cat:3x3'), phone, storage: st, ready: appUp,
       steps: [{ name: 'guide loaded', wait: "window.GEAR && document.querySelector('.gear') && !document.querySelector('.gearwait') && /3x3/.test(document.body.innerText)" },
         { name: 'guide translated', check: lang === 'de' ? "!!window.TT_LANG_GEAR && Object.keys(window.TT_LANG_GEAR).length > 100" : 'true' },
-        { name: 'address kept', check: "location.hash === '#gear=cat:3x3' || location.hash" }] });
+        { name: 'new address', check: "location.pathname.endsWith('/buying-guide/3x3/') || location.href" }] });
   }
+  // real addresses (pre-made pages, tools/build.mjs)
+  const shown = "(function(){var p=document.getElementById('pre');return !!p && p.offsetHeight > 0 && getComputedStyle(document.querySelector('body > main')).display === 'none' || 'pre hidden or app shown';})()";
+  const hidden = "(function(){var p=document.getElementById('pre');return !p || p.offsetHeight === 0 || 'pre still shown';})()";
+  for (const phone of [false, true]) {
+    const dev = phone ? 'phone' : 'desktop', st = { 'tt-lang': 'en' };
+    list.push({ name: `${base} ${dev} en address algs/pll/`, url: u('algs/pll/'), phone, storage: st, ready: appUp,
+      steps: [{ name: 'PLL open', wait: "/PLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" }, { name: 'pre-made text hidden', check: hidden },
+        { name: 'title', check: "/^PLL Algorithms/.test(document.title) || document.title" }, { name: 'address kept', check: "location.pathname.endsWith('/algs/pll/') || location.href" }] });
+    list.push({ name: `${base} ${dev} en address 3x3/beginner/`, url: u('3x3/beginner/'), phone, storage: st, ready: appUp,
+      steps: [{ name: 'course open', wait: "document.querySelectorAll('#cases h2').length > 3" }, { name: 'pre-made text hidden', check: hidden }] });
+    list.push({ name: `${base} ${dev} en address algs/ (pre-made page only)`, url: u('algs/'), phone, storage: st, ready: "document.documentElement.classList.contains('tt-ready')",
+      steps: [{ name: 'pre-made text shown', check: shown }, { name: 'tap a set opens the app', do: "document.querySelector('#pre a[href$=\"/oll/\"]').click(), true", wait: "location.pathname.endsWith('/algs/oll/') && /OLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" },
+        { name: 'Back shows the page again', do: 'history.back(), true', wait: "location.pathname.endsWith('/algs/') && document.getElementById('pre').offsetHeight > 0" }] });
+  }
+  list.push({ name: `${base} desktop de address de/algs/pll/`, url: u('de/algs/pll/'), storage: {}, ready: appUp,
+    steps: [{ name: 'German', check: "document.documentElement.lang === 'de' && /Algorithmen/.test(document.title) || document.documentElement.lang + ' ' + document.title" },
+      { name: 'PLL open', wait: "document.querySelectorAll('#cases *').length > 20" }] });
+  list.push({ name: `${base} desktop en case page algs/pll/t-perm/`, url: u('algs/pll/t-perm/'), storage: { 'tt-lang': 'en' }, ready: appUp,
+    steps: [{ name: 'case open', wait: "/T perm/.test(document.getElementById('title').textContent)" }, { name: 'address kept', check: "location.pathname.endsWith('/algs/pll/t-perm/') || location.href" }] });
+  list.push({ name: `${base} desktop en step page`, url: u('3x3/beginner/2-white-corners/'), storage: { 'tt-lang': 'en' }, ready: appUp,
+    steps: [{ name: 'step open', wait: "document.querySelectorAll('#cases h2').length > 3" }, { name: 'address kept', check: "location.pathname.endsWith('/3x3/beginner/2-white-corners/') || location.href" }] });
+  list.push({ name: `${base} desktop en address buying-guide/3x3/`, url: u('buying-guide/3x3/'), storage: { 'tt-lang': 'en' }, ready: appUp,
+    steps: [{ name: 'guide loaded', wait: "window.GEAR && document.querySelector('.gear') && !document.querySelector('.gearwait')" }] });
+  list.push({ name: `${base} desktop en old link #set=PLL becomes algs/pll/`, url: u('#set=PLL'), storage: { 'tt-lang': 'en' }, ready: appUp,
+    steps: [{ name: 'address', wait: "location.pathname.endsWith('/algs/pll/') && !location.hash" }] });
+  list.push({ name: `${base} desktop en old link #privacy becomes privacy/`, url: u('#privacy'), storage: { 'tt-lang': 'en' }, ready: "location.pathname.endsWith('/privacy/') && document.documentElement.classList.contains('tt-ready')",
+    steps: [{ name: 'privacy text', check: "/no cookies/.test(document.getElementById('pre').innerText) || 'no privacy text'" }] });
+  if (base === SITE_PATH) list.push({ name: `${base} desktop en page that does not exist`, url: u('no-such-page/'), expect404: true, storage: { 'tt-lang': 'en' }, ready: "document.documentElement.classList.contains('tt-ready')",
+    steps: [{ name: 'not-found text', check: "/does not exist/.test(document.getElementById('pre').innerText) || document.body.innerText.slice(0, 200)" }] });
+  list.push({ name: `${base} desktop en language switch keeps the page`, url: u('algs/pll/'), storage: { 'tt-lang': 'en' }, ready: appUp,
+    steps: [{ name: 'switch to German', do: "window.i18n.set('de'), true", wait: "location.pathname.endsWith('/de/algs/pll/') && document.documentElement.classList.contains('tt-ready') && document.documentElement.lang === 'de'" }] });
+  list.push({ name: `${base} desktop en offline: a page never opened`, url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, offline: u('algs/oll/'),
+    offlineReady: "document.documentElement.classList.contains('tt-ready') && /OLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" });
   list.push({ name: `${base} desktop en solve 4x4 (loads solvers)`, url: u(''), storage: {}, ready: appUp,
     steps: [{ name: 'open solve', do: 'window.__tt.selectSet(window.__tt.FULL), true', wait: "[...document.querySelectorAll('#train button')].some((b) => b.textContent === '4x4')" },
       { name: 'choose 4x4', do: "[...document.querySelectorAll('#train button')].find((b) => b.textContent === '4x4').click(), true", wait: "!!window.Solver4 && window.__tt.X.size === 4" }] });
   list.push({ name: `${base} desktop en search finds a product`, url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp,
     steps: [{ name: 'search', do: 'window.__tt.openSearch(), true', wait: "!!window.GEAR" }] });
-  list.push({ name: `${base} desktop en print sheet`, url: u('print.html?set=PLL'), storage: {}, ready: "document.documentElement.getAttribute('data-ready') === '1'" });
-  list.push({ name: `${base} phone vi home slow 4G`, url: u(''), phone: true, slow: true, storage: { 'tt-lang': 'vi' }, ready: appUp });
+  list.push({ name: `${base} desktop en print sheet`, url: u('print.html?set=PLL'), storage: {}, ready: "document.documentElement.getAttribute('data-ready') === '1'",
+    steps: [{ name: 'paper size set', check: "[...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.type === 6); } catch (e) { return false; } })" }] });
+  list.push({ name: `${base} phone vi home slow 4G`, url: u('vi/'), phone: true, slow: true, storage: { 'tt-lang': 'vi' }, ready: appUp });
+  list.push({ name: `${base} phone en PLL page slow 4G`, url: u('algs/pll/'), phone: true, slow: true, storage: { 'tt-lang': 'en' }, ready: appUp });
   list.push({ name: `${base} phone en home slow 4G`, url: u(''), phone: true, slow: true, storage: { 'tt-lang': 'en' }, ready: appUp });
   return list;
 }
@@ -141,6 +190,7 @@ function cases(origin, base) {
     try { r = await visit(c); } catch (e) { r = { info: { name: c.name }, problems: ['check failed: ' + e.message] }; }
     const i = r.info;
     console.log((r.problems.length ? 'PROBLEM ' : 'ok      ') + i.name + ` · ready ${i.ready} ms · first paint ${i.fcp} ms · layout shift ${i.cls} · ${i.scripts} scripts ${i.scriptKB} KB · all ${i.allKB} KB`);
+    if (i.timing) console.log('        timing: ' + i.timing);
     for (const p of r.problems) console.log('        - ' + p);
     bad += r.problems.length;
   }

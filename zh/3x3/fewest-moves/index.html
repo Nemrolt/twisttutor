@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-tt-page data-tt-path="zh/3x3/fewest-moves/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="没有计时：找出你能找到的最短解法。给爱思考的人的谜题。 你会学到规则和一些小技巧，帮你找到短解法。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/zh/3x3/fewest-moves/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="最少步（FMC）：魔方分步教程 - TwistMentor">
+<meta property="og:description" content="没有计时：找出你能找到的最短解法。给爱思考的人的谜题。 你会学到规则和一些小技巧，帮你找到短解法。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/zh/3x3/fewest-moves/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>最少步（FMC）：魔方分步教程 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nemrolt.github.io/twisttutor/zh/"},{"@type":"ListItem","position":2,"name":"三阶魔方","item":"https://nemrolt.github.io/twisttutor/zh/3x3/"},{"@type":"ListItem","position":3,"name":"最少步（FMC）：魔方分步教程","item":"https://nemrolt.github.io/twisttutor/zh/3x3/fewest-moves/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/3x3/">三阶魔方</a> › <span aria-current="page">最少步（FMC）：魔方分步教程</span></nav><h1>最少步（FMC）：魔方分步教程</h1><p class="lead">没有计时：找出你能找到的最短解法。给爱思考的人的谜题。 你会学到规则和一些小技巧，帮你找到短解法。</p>
+<p>在最少步数还原（FMC）里，速度不重要。你拿到一个打乱，然后尽量找出最短的解法。比赛时你有一小时，还有笔、纸和最多三个魔方。</p><p>没有固定的方法。你试各种做法，留下有用的，把所有内容都写下来。所以它更像是给爱动脑的人玩的谜题，而不是比手速。</p>
+<p><a class="start" href="#step-1-rules">开始教程</a></p>
+<h2>步骤</h2><ol><li><a href="#step-1-rules">The rules</a></li><li><a href="#step-2-start-with-what-you-know">Start with what you know</a></li><li><a href="#step-3-blocks">Blocks</a></li><li><a href="#step-4-inverse-scramble">The inverse scramble</a></li><li><a href="#step-5-insertions">Insertions</a></li><li><a href="#step-6-tips">Tips</a></li></ol>
+<section id="step-1-rules"><h2>最少步数 · 第 1 步 · 规则</h2>
+<p>每个人在纸上拿到同一个打乱。你最多可以用三个魔方，还可以贴彩色贴纸来标记块。一小时后，你把解法写在纸上。最多只能有 80 步。</p><p>你的解法必须真的还原魔方。错一步这次就不算，所以时间到之前要仔细检查。</p><p>你不能直接把打乱倒过来做，解法的任何一部分也不能直接取自打乱。</p><p>转动一个面算一步，像 R2 这样的半圈也只算一步。像 M 这样的中间层转动是不允许的。转整个魔方（x、y、z）是允许的，不算步数。</p>
+
+</section>
+<section id="step-2-start-with-what-you-know"><h2>最少步数 · 第 2 步 · 从你会的开始</h2>
+<p>最简单的开头，就是你平时用的方法，并且做得越仔细越好。普通的速拧大约要 60 步。有整整一小时来思考，你可以做得好得多。</p><p>如果换一种颜色做十字更短，就试试。试几种配对的顺序，看看每一种会留下什么样的最后一层情况。多花几步来换一个简单的最后一层情况，甚至直接跳过，通常很值得。</p><p>把每次尝试都写下来：十字和配对的转法、最后一层情况的小图，还有步数。一小时后你就记不住自己试过什么了。</p>
+
+</section>
+<section id="step-3-blocks"><h2>最少步数 · 第 3 步 · 块</h2>
+<p>厉害的最少步数选手不做十字。他们搭块：已经拼在一起的一组块。</p><p>先从四个块组成的小方块（1x2x2）开始。把它和它的棱块、中心块连成 2x2x2 的块。再扩大成 2x2x3 的块，然后变成前两层。</p><p>先看打乱：有时候已经有现成的一对或一个块了。利用这样的好运，是这个比赛的重要部分。</p>
+
+</section>
+<section id="step-4-inverse-scramble"><h2>最少步数 · 第 4 步 · 逆打乱</h2>
+<p>打乱的逆，就是把打乱倒着读，每一步都反过来。R' U' F D 的逆是 D' F' U R。</p><p>窍门在这里。在一个已还原的魔方上做逆打乱，然后为它找一个解法。接着把你的解法倒着读，每一步都反过来：这就是真正打乱的一个解法。</p><p>这样你有两个打乱，而不是一个，也就有两次碰到好开局的机会。如果普通的打乱没有什么好机会，就试试逆打乱。</p><p>这个例子只是为了说明“逆”是什么意思：魔方显示的是打乱，而它的逆把它还原。比赛时你不能直接把打乱倒过来做。</p>
+
+<ul><li><b>打乱和它的逆</b>: <code class="notr">D' F' U R</code> · 魔方显示的是打乱 R' U' F D。它的逆 D' F' U R 把它还原：把打乱倒着读，每一步都反着转。</li></ul>
+</section>
+<section id="step-5-insertions"><h2>最少步数 · 第 5 步 · 插入</h2>
+<p>你常常会得到一个解法，它能还原所有块，只剩三个块没还原。这样的“差不多的解法”叫骨架。你可以最后再还原这三个块，但还有更好的办法。</p><p>只移动三个块的公式，可以放进骨架的中间，放在任意位置。把骨架一步一步走一遍，找一个那三个块刚好合适的位置。用贴纸标出它们，这样你可以跟着它们走。</p><p>在合适的位置，公式的转动常常会和骨架的转动抵消，整个解法就变短了。插入几乎总比把公式加在最后更好。</p><p>只移动三个块的短公式最好用。例子有一个六步的公式（还有三种做同样想法的写法），以及一个八步的角块公式。你会在 3-style 课程里学会自己做这样的八步公式。</p>
+
+<ul><li><b>六步的三循环</b>: <code class="notr">R' L F2 R L' U2</code> · 只移动三个棱块：下前 → 上后 → 上前 → 下前。</li><li><b>变化 2</b>: <code class="notr">R' F2 R L' U2 L</code> · 只移动三个棱块：下前 → 上后 → 上前 → 下前。</li><li><b>变化 3</b>: <code class="notr">L F2 L' R U2 R'</code> · 只移动三个棱块：下前 → 上后 → 上前 → 下前。</li><li><b>变化 4</b>: <code class="notr">F2 R L' U2 R' L</code> · 只移动三个棱块：下前 → 上后 → 上前 → 下前。</li><li><b>八步角块三循环</b>: <code class="notr">R' D' R U' R' D R U</code> · 只移动三个角块：上前左 → 下前右 → 上前右 → 上前左。</li></ul>
+</section>
+<section id="step-6-tips"><h2>最少步数 · 第 6 步 · 小提示</h2>
+<p>不断试不同的做法。就算你找到了跳过一步的解法，也许还有更短的。</p><p>把你所有的魔方都用上：留一个在你想回来的位置。</p><p>在最后留出时间，在已还原的魔方上一步一步检查你的解法，并把它工整地写好。</p><p>玩得开心。有些最好的解法，来自那些让下一步变简单的奇怪转法。</p>
+
+</section><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a></p><p>本页的其他语言版本: <a href="../../../3x3/fewest-moves/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/fewest-moves/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/fewest-moves/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/fewest-moves/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/fewest-moves/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/fewest-moves/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/3x3/fewest-moves/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es" data-tt-page data-tt-path="es/3x3/blindfolded/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Mira el cubo una vez, memorízalo y luego resuélvelo con los ojos cerrados. Al final puedes resolver el cubo sin mirar, con tres algoritmos e imágenes que te…">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/es/3x3/blindfolded/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Resolver a ciegas: curso paso a paso para el cubo de Rubik - TwistMentor">
+<meta property="og:description" content="Mira el cubo una vez, memorízalo y luego resuélvelo con los ojos cerrados. Al final puedes resolver el cubo sin mirar, con tres algoritmos e imágenes que te…">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/es/3x3/blindfolded/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Resolver a ciegas: curso paso a paso para el cubo de Rubik - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://nemrolt.github.io/twisttutor/es/"},{"@type":"ListItem","position":2,"name":"Cubo de Rubik (3x3)","item":"https://nemrolt.github.io/twisttutor/es/3x3/"},{"@type":"ListItem","position":3,"name":"Resolver a ciegas: curso paso a paso para el cubo de Rubik","item":"https://nemrolt.github.io/twisttutor/es/3x3/blindfolded/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/3x3/">Cubo de Rubik (3x3)</a> › <span aria-current="page">Resolver a ciegas: curso paso a paso para el cubo de Rubik</span></nav><h1>Resolver a ciegas: curso paso a paso para el cubo de Rubik</h1><p class="lead">Mira el cubo una vez, memorízalo y luego resuélvelo con los ojos cerrados. Al final puedes resolver el cubo sin mirar, con tres algoritmos e imágenes que te…</p>
+<p>Resolver el cubo con los ojos cerrados parece magia, pero el método para principiantes solo necesita tres algoritmos. El verdadero trabajo es la memoria: miras el cubo una vez, memorizas una cadena de letras, cierras los ojos y resuelves.</p><p>Debes saber resolver el cubo normalmente y conocer las letras de giro. Sujeta siempre el cubo igual: blanco arriba, verde delante.</p>
+<p><a class="start" href="#step-1-idea">Empezar el curso</a></p>
+<h2>Los pasos</h2><ol><li><a href="#step-1-idea">The idea</a></li><li><a href="#step-2-a-letter-for-every-sticker">A letter for every sticker</a></li><li><a href="#step-3-remember-the-edges">Remember the edges</a></li><li><a href="#step-4-solve-the-edges">Solve the edges</a></li><li><a href="#step-5-an-odd-number-of-letters">An odd number of letters</a></li><li><a href="#step-6-corners">The corners</a></li><li><a href="#step-7-letters-become-pictures">Letters become pictures</a></li><li><a href="#step-8-check-your-memory">Check your memory</a></li></ol>
+<section id="step-1-idea"><h2>A ciegas · Paso 1 · La idea</h2>
+<p>Nunca resuelves el cubo capa por capa. En su lugar, intercambias dos piezas cada vez, siempre por el mismo sitio, llamado buffer. Un algoritmo intercambia dos aristas y otro intercambia dos esquinas. Todo lo demás se queda donde está.</p><p>Para cada pieza llevas su destino al sitio de intercambio con unos giros de preparación, haces el algoritmo de intercambio y deshaces los giros de preparación. Pieza tras pieza, todo vuelve a casa.</p><p>Primero haces todas las aristas y luego todas las esquinas. Así que memorizas dos cadenas de letras.</p>
+
+</section>
+<section id="step-2-a-letter-for-every-sticker"><h2>A ciegas · Paso 2 · Una letra para cada pegatina</h2>
+<p>Cada pegatina recibe una letra de la A a la X. Recorre los lados en este orden: arriba, izquierda, delante, derecha, atrás, abajo. En cada lado ve en sentido horario, empezando arriba a la izquierda.</p><p>Las aristas y las esquinas usan las mismas letras, pero las tratas por separado. El dibujo muestra las letras de ambas: la letra en una esquina de un lado pertenece a la pegatina de esquina, la letra en medio de una línea del lado pertenece a la pegatina de arista.</p><p>Aprende las letras antes que nada. Tienes que saberlas sin pensar.</p>
+
+</section>
+<section id="step-3-remember-the-edges"><h2>A ciegas · Paso 3 · Memoriza las aristas</h2>
+<p>El buffer de aristas es la arista de arriba a la derecha (letras B y M). Mira la pegatina que está en B. ¿A qué sitio corresponde? Ese lugar tiene una letra: esa es tu primera letra.</p><p>Ahora mira la pegatina que está en ese sitio. ¿A qué sitio corresponde? Esa es tu segunda letra. Sigue así hasta que vuelvas a la pieza del buffer.</p><p>Si después aún hay piezas mal, empieza una ronda nueva: elige cualquier pieza mal puesta, toma una de sus letras y sigue desde ahí hasta que vuelvas a ella. Esa pieza se nombra dos veces, al principio y al final de la ronda.</p><p>Una pieza que está en su sitio pero volteada es una ronda por sí sola: nombra una de sus pegatinas y luego la otra.</p>
+
+</section>
+<section id="step-4-solve-the-edges"><h2>A ciegas · Paso 4 · Resuelve las aristas</h2>
+<p>El algoritmo de intercambio de aristas intercambia el buffer (arriba a la derecha) con la arista de arriba a la izquierda. Para cada letra de tu cadena: haz los giros de preparación que llevan esa pegatina arriba a la izquierda, haz el intercambio y deshaz los giros de preparación.</p><p>Los giros de preparación nunca tocan el buffer ni las dos esquinas de arriba a la derecha. La tabla los muestra para cada letra.</p>
+
+<ul><li><b>El intercambio de aristas</b>: <code class="notr">R U R' U' R' F R2 U' R' U' R U R' F'</code> · Intercambia la arista de arriba a la derecha y la de arriba a la izquierda. También intercambia dos esquinas a la derecha: eso se deshace la próxima vez que lo hagas.</li></ul>
+</section>
+<section id="step-5-an-odd-number-of-letters"><h2>A ciegas · Paso 5 · Un número impar de letras</h2>
+<p>Cada intercambio de aristas también intercambia dos esquinas. Tras un número par de intercambios vuelven a su sitio. Si tu cadena de aristas tiene un número impar de letras, haz este algoritmo una vez después de las aristas, antes de las esquinas. Entonces tu cadena de esquinas también tendrá un número impar de letras.</p>
+
+<ul><li><b>Tras un número impar de letras de aristas</b>: <code class="notr">R U' R' U' R U R D R' U' R D' R' U2 R' U'</code> · Hazlo una vez entre las aristas y las esquinas.</li></ul>
+</section>
+<section id="step-6-corners"><h2>A ciegas · Paso 6 · Las esquinas</h2>
+<p>El buffer de esquinas es la esquina de arriba a la izquierda atrás (letras A, E y R). Memoriza las esquinas igual que las aristas: mira la pegatina en A, busca a qué sitio corresponde, y así sucesivamente.</p><p>El algoritmo de intercambio de esquinas intercambia el buffer con la esquina de abajo delante a la derecha. Lleva cada pegatina allí con los giros de preparación, intercambia y deshaz.</p>
+
+<ul><li><b>El intercambio de esquinas</b>: <code class="notr">R U' R' U' R U R' F' R U R' U' R' F R</code> · Intercambia la esquina de arriba a la izquierda atrás con la esquina de abajo delante a la derecha.</li></ul>
+</section>
+<section id="step-7-letters-become-pictures"><h2>A ciegas · Paso 7 · Las letras se vuelven imágenes</h2>
+<p>Veinte letras seguidas son difíciles de recordar. Las imágenes son fáciles. Toma las letras de dos en dos y convierte cada pareja en una palabra o una imagen: C y T se convierten en un gato, B y L en una pelota. Une las imágenes en una pequeña historia.</p><p>Cada persona usa sus propias palabras. Reúne las tuyas aquí: el entrenador muestra una pareja, escribes la primera imagen que te venga a la mente y te lo vuelve a preguntar más tarde.</p>
+
+</section>
+<section id="step-8-check-your-memory"><h2>A ciegas · Paso 8 · Comprueba tu memoria</h2>
+<p>Mezcla tu cubo como se muestra (blanco arriba, verde delante), averigua tus letras y escríbelas. El comprobador te dice si tus letras realmente resuelven el cubo. Puede haber más de una respuesta correcta, porque tú eliges dónde empieza una ronda nueva.</p><p>Cuando tus letras estén bien, cierra los ojos y resuelve.</p>
+
+</section>
+<h2>Qué aprender después</h2><ul class="links"><li><a href="../../../es/3x3/blindfolded-3-style/">3-Style a ciegas</a></li></ul><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a></p><p>Esta página en otros idiomas: <a href="../../../3x3/blindfolded/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/blindfolded/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/3x3/blindfolded/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/blindfolded/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/blindfolded/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/blindfolded/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/blindfolded/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

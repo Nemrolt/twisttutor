@@ -18,7 +18,7 @@ window.TTPrint = {
     b.setAttribute('aria-label', 'Print');
     b.onclick = () => {
       try { localStorage.setItem('tt-print', JSON.stringify(item)); } catch (e) { /* the sheet then has no description */ }
-      const url = 'print.html?' + item.kind + '=' + encodeURIComponent(item.id) + '&auto=1';
+      const url = (window.TT ? window.TT.BASE : '') + 'print.html?' + item.kind + '=' + encodeURIComponent(item.id) + '&auto=1' + (window.i18n && window.i18n.lang !== 'en' ? '&lang=' + window.i18n.lang : '');
       if (!window.open(url, '_blank')) location.href = url; // a blocked window: open it here instead
     };
     wrap.appendChild(b);

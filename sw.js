@@ -1,12 +1,14 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v59';
+const CACHE = 'twistmentor-v60';
 // The files the app needs to start come from tt-load.js (one list for the page and for this worker). Parts that only one screen uses
 // (the buying guide, the camera scan, the 4x4/5x5/Megaminx solvers) are saved the first time they are used, like the language files.
 self.window = self; self.TT_MEASURE = true; // tt-load.js then only lists its files
 importScripts('tt-load.js');
-const FILES = ['./', 'index.html', 'tt-load.js'].concat(self.TT_PARTS.start, ['manifest.json', 'icon.png', 'logo-mark.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'print.html', 'print/sheet.js', 'print/sheet.css']);
+const V = self.TT_FILE_V || {}; // file -> version (tools/build.mjs): the pages ask for app.js?v=..., so that is what is saved
+const withV = (f) => (V[f] ? f + '?v=' + V[f] : f);
+const FILES = ['./', 'index.html', 'tt-load.js', 'app.css', '404.html'].concat(self.TT_PARTS.start.map(withV), ['manifest.json', 'icon.png', 'logo-mark.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'print.html', withV('data/seo.js'), 'print/picture.js', 'print/sheet.js', 'print/sheet.css']);
 const OPTIONAL = [];
 const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
 
@@ -23,11 +25,11 @@ self.addEventListener('install', (e) => {
       if (k === CACHE || !(k.startsWith('twisttutor-') || k.startsWith('twistmentor-'))) continue;
       const old = await caches.open(k);
       for (const req of await old.keys()) {
-        if (/\/(lang\/[a-z]+(\.gear)?\.js|data\/gear\.js|scan(cube|puz|live)?\.js|solver[45]\.js|megasolver\.js)$/.test(new URL(req.url).pathname)) { const r = await old.match(req); if (r) await c.put(req, r); }
+        if (/\/(lang\/[a-z]+(\.gear)?\.js|data\/(gear|seo)\.js|scan(cube|puz|live)?\.js|solver[45]\.js|megasolver\.js)$/.test(new URL(req.url).pathname)) { const r = await old.match(req); if (r) await c.put(req, r); }
       }
     }
-    if (LANGS.includes(guess) && !(await c.match('lang/' + guess + '.js'))) {
-      try { await c.add('lang/' + guess + '.js'); } catch (err) { /* offline or missing: it is saved when the page asks for it */ }
+    if (LANGS.includes(guess) && !(await c.match(withV('lang/' + guess + '.js')))) {
+      try { await c.add(withV('lang/' + guess + '.js')); } catch (err) { /* offline or missing: it is saved when the page asks for it */ }
     }
     await self.skipWaiting();
   })());
@@ -37,10 +39,20 @@ self.addEventListener('activate', (e) => {
     .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
-// Online: fetch the newest version and refresh the saved copy (this is also how a language file gets saved). Offline: use the saved copy.
+// A file with ?v= in its address never changes (a new version gets a new address): the saved copy is used without asking the server.
+// Everything else (the pages, tt-load.js, app.css): online, fetch the newest version and refresh the saved copy (this is also how
+// a language file or a page gets saved); offline, use the saved copy.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  if (new URL(e.request.url).origin !== location.origin) return; // other sites (YouTube videos) are not ours to cache
+  const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return; // other sites (YouTube videos) are not ours to cache
+  if (/[?&]v=[0-9a-f]{6,}/.test(url.search)) {
+    e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+      return res;
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((old) => old || Response.error()))));
+    return;
+  }
   e.respondWith(fetch(e.request, { cache: 'no-cache' }) // always ask the server whether a file changed
     .then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
@@ -49,9 +61,14 @@ self.addEventListener('fetch', (e) => {
     .catch(async () => {
       const hit = await caches.match(e.request, { ignoreSearch: true });
       if (hit) return hit;
-      // a page that was never opened while online (a news article, the news front page): a short note and a way back to the app,
-      // instead of the browser's error page (in the installed app there is no Back button)
-      if (e.request.mode === 'navigate') return offlinePage();
+      if (e.request.mode === 'navigate') {
+        // a page of the app that was never opened while online: the saved start page opens it (the app reads the address);
+        // a news article or the news front page: a short note and a way back to the app
+        const scope = new URL(self.registration.scope);
+        const rel = url.pathname.indexOf(scope.pathname) === 0 ? url.pathname.slice(scope.pathname.length) : '';
+        if (!/^news\//.test(rel) && !/\.[a-z0-9]+$/i.test(rel)) { const shell = await caches.match('index.html') || await caches.match('./'); if (shell) return shell; }
+        return offlinePage();
+      }
       return Response.error();
     }));
 });

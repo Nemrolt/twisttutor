@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/3x3/cfop/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="解けるようになって、もっと速くなりたい？ふつうは次にこれをやります。 おわりには、速い人がどう解くか、次にどの手順の組を練習するかがわかります。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/3x3/cfop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="CFOP法：ルービックキューブのステップごとのコース - TwistMentor">
+<meta property="og:description" content="解けるようになって、もっと速くなりたい？ふつうは次にこれをやります。 おわりには、速い人がどう解くか、次にどの手順の組を練習するかがわかります。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/3x3/cfop/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>CFOP法：ルービックキューブのステップごとのコース - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"ルービックキューブ（3x3）","item":"https://nemrolt.github.io/twisttutor/ja/3x3/"},{"@type":"ListItem","position":3,"name":"CFOP法：ルービックキューブのステップごとのコース","item":"https://nemrolt.github.io/twisttutor/ja/3x3/cfop/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">CFOP法：ルービックキューブのステップごとのコース</span></nav><h1>CFOP法：ルービックキューブのステップごとのコース</h1><p class="lead">解けるようになって、もっと速くなりたい？ふつうは次にこれをやります。 おわりには、速い人がどう解くか、次にどの手順の組を練習するかがわかります。</p>
+<p>ビギナーコースでキューブが解けるようになって、もっと速くなりたい人のためのコースです。速い人が何をちがうやり方でやっているかを、くせを1つずつ紹介します。各ステップには、それを練習できるツールへのリンクがついています。</p><p>CFOP は、そろえ方の4つの部分の頭文字です。Cross（十字）、F2L（さいしょの2層）、OLL（上の面を黄色にする）、PLL（上のパーツを正しい場所に入れる）。</p>
+<p><a class="start" href="#step-1-cross-on-the-bottom">コースを始める</a></p>
+<h2>ステップ</h2><ol><li><a href="#step-1-cross-on-the-bottom">The cross on the bottom</a></li><li><a href="#step-2-plan-the-cross-before-you-start">Plan the cross before you start</a></li><li><a href="#step-3-f2l-pair-up-then-put-in">F2L: pair up, then put in</a></li><li><a href="#step-4-look-ahead">Look ahead</a></li><li><a href="#step-5-from-two-looks-to-the-full-last-layer">From two looks to the full last layer</a></li></ol>
+<section id="step-1-cross-on-the-bottom"><h2>CFOP・ステップ1・下にクロス</h2>
+<p>初心者コースと同じように、はじめから下にクロスを作ります。そうすればキューブをひっくり返さなくてすみますし、クロスを仕上げながら、次のステップで使うピースがもう見えています。</p><p>最初は目をつぶって進んでいるような気分になります。ゆっくり練習しましょう。どのクロスも8手以内で作れて、ほとんどは6手です。慣れると、クロスは5秒かからずにできます。</p>
+
+</section>
+<section id="step-2-plan-the-cross-before-you-start"><h2>CFOP・ステップ2・始める前にクロスを計画する</h2>
+<p>大会では、キューブを見る時間が15秒もらえます。その時間でクロス全部を計画しておけば、止まらず、見ないでクロスが作れます。</p><p>まずは時間を決めずに練習します。見て、4つのエッジを全部計画して、目をとじて、クロスを作ります。1つずつ解くのではなく、エッジどうしがじゃまをし合う様子を見るようにしましょう。</p><p>できるようになったら、観察の時間のうちに、最初のコーナーとエッジのペアも見つけてみましょう。そうすれば、クロスのあとに止まる時間がなくなります。</p>
+
+</section>
+<section id="step-3-f2l-pair-up-then-put-in"><h2>CFOP・ステップ3・F2L：ペアにしてから入れる</h2>
+<p>ビギナーの方法は、先に下のコーナー、あとから真ん中のエッジを入れます。F2Lは両方を同時にやります。上の層でコーナーとそのエッジをくっつけて、そのペアを場所に入れます。1回のソルブで20手くらい少なくなります。</p><p>これを手順のリストとして覚えないでください。下の2つの基本の考え方を理解して、どのペアも自分で解けるようになるまで遊んでみましょう。できたペアはそのままにして、キューブ全体は回さないようにしましょう。</p><p><a href="../../../ja/3x3/cfop/3-f2l-pair-up-then-put-in/">ステップ全体を読む ›</a></p>
+</section>
+<section id="step-4-look-ahead"><h2>CFOP・ステップ4・先を見る</h2>
+<p>速い人は、みなさんが思うほど速く回しているわけではありません。止まる時間がすくないのです。手が1つのペアを入れているあいだに、目はもう次のペアをさがしています。これをルックアヘッドといいます。</p><p>早くからむりにやらないでください。まずF2Lを練習して、考えなくても手がパターンをおぼえるまでやります。それから、わざとゆっくりにします。止まらなくてすむくらいゆっくり回して、いま解いているピースではなく、次に使うピースを見ます。</p><p>速く回すことより、なめらかに回すことのほうが大事です。よい指の使い方は、ゆっくりときれいにくり返すことで身につきます。</p>
+
+</section>
+<section id="step-5-from-two-looks-to-the-full-last-layer"><h2>CFOP・ステップ5・2-Lookから最後の層ぜんぶへ</h2>
+<p>まずは2ステップ版から始めましょう。2段階で上の面を黄色にし（10個の手順）、2段階でパーツを正しい場所に入れます（6個の手順）。</p><p>そのあと、完全なセットを学びます。まずPLL。上のピースぜんぶを一度でそれぞれの場所に入れる21パターンです。そのあとOLL。上の面ぜんぶを一度で黄色にする57パターンです。</p><p>一度にたくさん覚えないでください。1週間に2つか3つ、新しいパターンを毎日くり返すと、頭にのこります。練習メニューが、忘れる直前にそのパターンをもういちど出してくれます。</p>
+
+</section>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/f2l/">F2L</a></li><li><a href="../../../ja/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../ja/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../3x3/cfop/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/cfop/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/cfop/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/cfop/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/cfop/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/cfop/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/cfop/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

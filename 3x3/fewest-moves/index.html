@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-tt-page data-tt-path="3x3/fewest-moves/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="No clock: find the shortest solution you can. A puzzle for thinkers. You learn the rules and the tricks that help you find short solutions.">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/3x3/fewest-moves/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Fewest Moves (FMC): Step-by-Step Course for the Rubik's Cube - TwistMentor">
+<meta property="og:description" content="No clock: find the shortest solution you can. A puzzle for thinkers. You learn the rules and the tricks that help you find short solutions.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/3x3/fewest-moves/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Fewest Moves (FMC): Step-by-Step Course for the Rubik's Cube - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nemrolt.github.io/twisttutor/"},{"@type":"ListItem","position":2,"name":"Rubik's Cube (3x3)","item":"https://nemrolt.github.io/twisttutor/3x3/"},{"@type":"ListItem","position":3,"name":"Fewest Moves (FMC): Step-by-Step Course for the Rubik's Cube","item":"https://nemrolt.github.io/twisttutor/3x3/fewest-moves/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../manifest.json">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="icon" href="../../icon.png">
+<script src="../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../">Home</a> › <a href="../../3x3/">Rubik's Cube (3x3)</a> › <span aria-current="page">Fewest Moves (FMC): Step-by-Step Course for the Rubik's Cube</span></nav><h1>Fewest Moves (FMC): Step-by-Step Course for the Rubik's Cube</h1><p class="lead">No clock: find the shortest solution you can. A puzzle for thinkers. You learn the rules and the tricks that help you find short solutions.</p>
+<p>In fewest moves solving it does not matter how fast you are. You get a scramble, and you try to find the shortest solution you can. At a competition you have one hour, a pen, paper and up to three cubes.</p><p>There is no fixed method. You try things, keep the ones that work and write everything down. That makes it a puzzle for thinkers more than for fast hands.</p>
+<p><a class="start" href="#step-1-rules">Start the course</a></p>
+<h2>The steps</h2><ol><li><a href="#step-1-rules">The rules</a></li><li><a href="#step-2-start-with-what-you-know">Start with what you know</a></li><li><a href="#step-3-blocks">Blocks</a></li><li><a href="#step-4-inverse-scramble">The inverse scramble</a></li><li><a href="#step-5-insertions">Insertions</a></li><li><a href="#step-6-tips">Tips</a></li></ol>
+<section id="step-1-rules"><h2>Fewest moves · Step 1 · The rules</h2>
+<p>Everyone gets the same scramble on a sheet of paper. You may use up to three cubes and coloured stickers to mark pieces. After one hour you write your solution on the sheet. It may be at most 80 moves long.</p><p>Your solution must really solve the cube. One wrong move and the attempt does not count, so check it carefully before the time runs out.</p><p>You may not simply undo the scramble, and no part of your solution may be taken from the scramble.</p><p>Every turn of a side counts as one move, and a half turn like R2 also counts as one. Middle-layer turns like M are not allowed. Turning the whole cube (x, y, z) is allowed and counts as no move.</p>
+
+</section>
+<section id="step-2-start-with-what-you-know"><h2>Fewest moves · Step 2 · Start with what you know</h2>
+<p>The easiest start is your normal method, done as carefully as you can. A normal speedsolve takes about 60 moves. With a whole hour to think you can do much better.</p><p>Try a different colour for the cross if it is shorter. Try several orders for the pairs and look at which last-layer case each one leaves you. Giving up a few moves for a short last-layer case, or even a skip, is often worth it.</p><p>Write down every try: the turns for the cross and pairs, a little drawing of the last-layer case, and the number of moves. After an hour you will not remember what you tried.</p>
+
+</section>
+<section id="step-3-blocks"><h2>Fewest moves · Step 3 · Blocks</h2>
+<p>Good fewest moves solvers do not build a cross. They build blocks: groups of pieces that already fit together.</p><p>Start with a small square of four pieces (1x2x2). Join it with its edge and centre into a 2x2x2 block. Grow that into a 2x2x3 block, and then into the first two layers.</p><p>Look at the scramble first: sometimes a pair or a block is already there. Using that kind of luck is a big part of the game.</p>
+
+</section>
+<section id="step-4-inverse-scramble"><h2>Fewest moves · Step 4 · The inverse scramble</h2>
+<p>The inverse of a scramble is the scramble read backwards, with every turn reversed. The inverse of R' U' F D is D' F' U R.</p><p>Here is the trick. Do the inverse scramble on a solved cube and find a solution for that. Then read your solution backwards with every turn reversed: that is a solution for the real scramble.</p><p>So you get two scrambles instead of one, and two chances of a lucky start. If the normal scramble gives you nothing good, try the inverse.</p><p>The example only shows what &quot;inverse&quot; means: the cube shows the scramble, and its inverse undoes it. At a competition you may not just undo the scramble.</p>
+
+<ul><li><b>Scramble and its inverse</b>: <code class="notr">D' F' U R</code> · The cube shows the scramble R' U' F D. Its inverse D' F' U R undoes it: read the scramble backwards and turn every move the other way.</li></ul>
+</section>
+<section id="step-5-insertions"><h2>Fewest moves · Step 5 · Insertions</h2>
+<p>Often you get a solution that solves everything except three pieces. Such an almost-solution is called a skeleton. You could solve the last three pieces at the end, but there is something better.</p><p>An algorithm that moves only three pieces can be put into the middle of your skeleton, at any point. Go through the skeleton turn by turn and look for the spot where the three pieces sit just right. Mark them with stickers so you can follow them.</p><p>At the right spot, the turns of the algorithm often cancel with turns of the skeleton, and the whole solution gets shorter. Insertions are almost always better than adding the algorithm at the end.</p><p>Short algorithms that move only three pieces work best. The examples are a six-move one with three other ways of doing the same idea, and an eight-move one for corners. You will learn how to build such eight-move algorithms yourself in the 3-style course.</p>
+
+<ul><li><b>A six-move 3-cycle</b>: <code class="notr">R' L F2 R L' U2</code> · Moves three edges only: bottom-front → top-back → top-front → bottom-front.</li><li><b>Variety 2</b>: <code class="notr">R' F2 R L' U2 L</code> · Moves three edges only: bottom-front → top-back → top-front → bottom-front.</li><li><b>Variety 3</b>: <code class="notr">L F2 L' R U2 R'</code> · Moves three edges only: bottom-front → top-back → top-front → bottom-front.</li><li><b>Variety 4</b>: <code class="notr">F2 R L' U2 R' L</code> · Moves three edges only: bottom-front → top-back → top-front → bottom-front.</li><li><b>Eight-move corner 3-cycle</b>: <code class="notr">R' D' R U' R' D R U</code> · Moves three corners only: top-front-left → bottom-front-right → top-front-right → top-front-left.</li></ul>
+</section>
+<section id="step-6-tips"><h2>Fewest moves · Step 6 · Tips</h2>
+<p>Keep trying different things. Even if you find a step skip, there may be something shorter.</p><p>Use all your cubes: leave one in a position you want to come back to.</p><p>Leave time at the end to check your solution on a solved cube, turn by turn, and to write it neatly.</p><p>Have fun. Some of the best solutions come from strange turns that make the next step easier.</p>
+
+</section><footer><p><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a><a href="../../news/">Cubing news</a></p><p>This page in other languages: <b>English</b> <a href="../../de/3x3/fewest-moves/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/3x3/fewest-moves/" hreflang="es" lang="es">Español</a> <a href="../../pt/3x3/fewest-moves/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/3x3/fewest-moves/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/3x3/fewest-moves/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/3x3/fewest-moves/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/3x3/fewest-moves/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

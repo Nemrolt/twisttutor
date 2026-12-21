@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de" data-tt-page data-tt-path="de/algs/4x4-course-cases/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Die Fälle des 4x4-Kurses. Alle 48 4x4 Kurs-Fälle-Fälle für den 4x4 mit Bildern und den besten Algorithmen. Übe sie im kostenlosen Trainer.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/de/algs/4x4-course-cases/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="4x4 Kurs-Fälle Algorithmen: alle 48 Fälle mit Bildern - TwistMentor">
+<meta property="og:description" content="Die Fälle des 4x4-Kurses. Alle 48 4x4 Kurs-Fälle-Fälle für den 4x4 mit Bildern und den besten Algorithmen. Übe sie im kostenlosen Trainer.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/de/algs/4x4-course-cases/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>4x4 Kurs-Fälle Algorithmen: alle 48 Fälle mit Bildern - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://nemrolt.github.io/twisttutor/de/"},{"@type":"ListItem","position":2,"name":"4x4","item":"https://nemrolt.github.io/twisttutor/de/4x4/"},{"@type":"ListItem","position":3,"name":"Algorithmen","item":"https://nemrolt.github.io/twisttutor/de/algs/"},{"@type":"ListItem","position":4,"name":"4x4 Kurs-Fälle Algorithmen: alle 48 Fälle mit Bildern","item":"https://nemrolt.github.io/twisttutor/de/algs/4x4-course-cases/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../de/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../../de/">Start</a> › <a href="../../../de/4x4/">4x4</a> › <a href="../../../de/algs/">Algorithmen</a> › <span aria-current="page">4x4 Kurs-Fälle Algorithmen: alle 48 Fälle mit Bildern</span></nav><h1>4x4 Kurs-Fälle Algorithmen: alle 48 Fälle mit Bildern</h1><p class="lead">Die Fälle des 4x4-Kurses.</p><p>Die Züge des 4x4-Kurses an einem Ort: Mitten, Kantenpaare und die zwei Paritäts-Lösungen. Nach den Mitten und Kanten wird der 4x4 wie ein 3x3 gelöst.</p>
+<h2>4x4 · Bevor du anfängst · Buchstaben und die 4 Züge</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/right-4-moves.svg" alt="Bild von Rechte 4 Züge" width="96" height="96" loading="lazy" decoding="async"><b>Rechte 4 Züge</b><br><code class="notr">R U R' U'</code></li><li><img src="../../../pics/4x4-course-cases/left-4-moves.svg" alt="Bild von Linke 4 Züge" width="96" height="96" loading="lazy" decoding="async"><b>Linke 4 Züge</b><br><code class="notr">L' U' L U</code></li><li><img src="../../../pics/4x4-course-cases/wide-turn-rw.svg" alt="Bild von Breite Drehung Rw" width="96" height="96" loading="lazy" decoding="async"><b>Breite Drehung Rw</b><br><code class="notr">Rw</code></li><li><img src="../../../pics/4x4-course-cases/wide-turn-uw.svg" alt="Bild von Breite Drehung Uw" width="96" height="96" loading="lazy" decoding="async"><b>Breite Drehung Uw</b><br><code class="notr">Uw</code></li><li><img src="../../../pics/4x4-course-cases/wide-turn-lw.svg" alt="Bild von Breite Drehung Lw" width="96" height="96" loading="lazy" decoding="async"><b>Breite Drehung Lw</b><br><code class="notr">Lw</code></li><li><img src="../../../pics/4x4-course-cases/inner-turn-2r.svg" alt="Bild von Innere Drehung 2R" width="96" height="96" loading="lazy" decoding="async"><b>Innere Drehung 2R</b><br><code class="notr">2R</code></li><li><img src="../../../pics/4x4-course-cases/whole-cube-x.svg" alt="Bild von Ganzer Würfel x" width="96" height="96" loading="lazy" decoding="async"><b>Ganzer Würfel x</b><br><code class="notr">x</code></li></ul>
+<h2>4x4 · Schritt 1 · Die weiße Mitte</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/make-a-white-bar.svg" alt="Bild von Mach einen weißen Balken" width="96" height="96" loading="lazy" decoding="async"><b>Mach einen weißen Balken</b><br><code class="notr">R2 Uw</code></li><li><img src="../../../pics/4x4-course-cases/join-2-white-bars.svg" alt="Bild von Verbinde 2 weiße Balken" width="96" height="96" loading="lazy" decoding="async"><b>Verbinde 2 weiße Balken</b><br><code class="notr">U' F2 Rw'</code></li></ul>
+<h2>4x4 · Schritt 2 · Die gelbe Mitte</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/yellow-bar-to-the-top.svg" alt="Bild von Gelber Balken nach oben" width="96" height="96" loading="lazy" decoding="async"><b>Gelber Balken nach oben</b><br><code class="notr">Rw U2 Rw'</code></li><li><img src="../../../pics/4x4-course-cases/yellow-bar-on-the-left-half.svg" alt="Bild von Gelber Balken auf der linken Hälfte" width="96" height="96" loading="lazy" decoding="async"><b>Gelber Balken auf der linken Hälfte</b><br><code class="notr">Lw' U2 Lw</code></li><li><img src="../../../pics/4x4-course-cases/the-second-yellow-bar.svg" alt="Bild von Der zweite gelbe Balken" width="96" height="96" loading="lazy" decoding="async"><b>Der zweite gelbe Balken</b><br><code class="notr">Rw U2 Rw'</code></li><li><img src="../../../pics/4x4-course-cases/the-second-bar-on-the-left-half.svg" alt="Bild von Der zweite Balken auf der linken Hälfte" width="96" height="96" loading="lazy" decoding="async"><b>Der zweite Balken auf der linken Hälfte</b><br><code class="notr">Lw' U2 Lw</code></li><li><img src="../../../pics/4x4-course-cases/fix-the-white-square.svg" alt="Bild von Mach das weiße Quadrat heil" width="96" height="96" loading="lazy" decoding="async"><b>Mach das weiße Quadrat heil</b><br><code class="notr">Rw U' Rw'</code></li></ul>
+<h2>4x4 · Schritt 3 · 3 weiße Kanten</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/join-and-add-a-white-edge.svg" alt="Bild von Verbinden und eine weiße Kante anlegen" width="96" height="96" loading="lazy" decoding="async"><b>Verbinden und eine weiße Kante anlegen</b><br><code class="notr">Rw U</code></li><li><img src="../../../pics/4x4-course-cases/from-the-right-side-into-a-slice-layer.svg" alt="Bild von Von der rechten Seite in eine Mittelschicht" width="96" height="96" loading="lazy" decoding="async"><b>Von der rechten Seite in eine Mittelschicht</b><br><code class="notr">U Rw U</code></li><li><img src="../../../pics/4x4-course-cases/white-on-top.svg" alt="Bild von Weiß oben" width="96" height="96" loading="lazy" decoding="async"><b>Weiß oben</b><br><code class="notr">2R 2L' U'</code></li></ul>
+<h2>4x4 · Schritt 4 · Die anderen 4 Mitten</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/make-a-bar-stand-it-up.svg" alt="Bild von Mach einen Balken und stell ihn senkrecht" width="96" height="96" loading="lazy" decoding="async"><b>Mach einen Balken und stell ihn senkrecht</b><br><code class="notr">U2 Rw U</code></li><li><img src="../../../pics/4x4-course-cases/join-2-bars-the-first-centre.svg" alt="Bild von Verbinde 2 Balken: die erste Mitte" width="96" height="96" loading="lazy" decoding="async"><b>Verbinde 2 Balken: die erste Mitte</b><br><code class="notr">Rw</code></li><li><img src="../../../pics/4x4-course-cases/join-2-bars-on-the-same-side.svg" alt="Bild von Verbinde 2 Balken auf derselben Seite" width="96" height="96" loading="lazy" decoding="async"><b>Verbinde 2 Balken auf derselben Seite</b><br><code class="notr">Lw F2 Lw'</code></li></ul>
+<h2>4x4 · Schritt 5 · Die Kanten</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/out-of-the-bottom.svg" alt="Bild von Raus aus der unteren Schicht" width="96" height="96" loading="lazy" decoding="async"><b>Raus aus der unteren Schicht</b><br><code class="notr">F</code></li><li><img src="../../../pics/4x4-course-cases/lift-bring-over-put-back.svg" alt="Bild von Anheben, herüberholen, zurücklegen" width="96" height="96" loading="lazy" decoding="async"><b>Anheben, herüberholen, zurücklegen</b><br><code class="notr">R U2 R'</code></li><li><img src="../../../pics/4x4-course-cases/case-1-different-slices.svg" alt="Bild von Fall 1: verschiedene Mittelschichten" width="96" height="96" loading="lazy" decoding="async"><b>Fall 1: verschiedene Mittelschichten</b><br><code class="notr">Uw' R U' R' Uw</code></li><li><img src="../../../pics/4x4-course-cases/case-2-the-same-slice.svg" alt="Bild von Fall 2: dieselbe Mittelschicht" width="96" height="96" loading="lazy" decoding="async"><b>Fall 2: dieselbe Mittelschicht</b><br><code class="notr">Uw' R U R' F R' F' R Uw</code></li><li><img src="../../../pics/4x4-course-cases/white-edge-into-the-bottom-case-1.svg" alt="Bild von Weiße Kante nach unten (Fall 1)" width="96" height="96" loading="lazy" decoding="async"><b>Weiße Kante nach unten (Fall 1)</b><br><code class="notr">R' F R</code></li><li><img src="../../../pics/4x4-course-cases/white-edge-into-the-bottom-case-2.svg" alt="Bild von Weiße Kante nach unten (Fall 2)" width="96" height="96" loading="lazy" decoding="async"><b>Weiße Kante nach unten (Fall 2)</b><br><code class="notr">D R' D'</code></li></ul>
+<h2>4x4 · Schritt 6 · Die weißen Ecken</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/white-faces-right.svg" alt="Bild von Weiß zeigt nach rechts" width="96" height="96" loading="lazy" decoding="async"><b>Weiß zeigt nach rechts</b><br><code class="notr">R U R' U'</code></li><li><img src="../../../pics/4x4-course-cases/white-faces-up.svg" alt="Bild von Weiß zeigt nach oben" width="96" height="96" loading="lazy" decoding="async"><b>Weiß zeigt nach oben</b><br><code class="notr">(R U R' U') (R U R' U') (R U R' U')</code></li><li><img src="../../../pics/4x4-course-cases/white-faces-you.svg" alt="Bild von Weiß zeigt zu dir" width="96" height="96" loading="lazy" decoding="async"><b>Weiß zeigt zu dir</b><br><code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U') (R U R' U')</code></li><li><img src="../../../pics/4x4-course-cases/top-and-front-centres-swapped.svg" alt="Bild von Obere und vordere Mitte vertauscht" width="96" height="96" loading="lazy" decoding="async"><b>Obere und vordere Mitte vertauscht</b><br><code class="notr">Rw' F2 Rw2 U2 Rw'</code></li><li><img src="../../../pics/4x4-course-cases/top-and-bottom-centres-swapped.svg" alt="Bild von Obere und untere Mitte vertauscht" width="96" height="96" loading="lazy" decoding="async"><b>Obere und untere Mitte vertauscht</b><br><code class="notr">Rw2 U2 D2 Rw2</code></li><li><img src="../../../pics/4x4-course-cases/stuck-in-the-bottom.svg" alt="Bild von Steckt unten fest" width="96" height="96" loading="lazy" decoding="async"><b>Steckt unten fest</b><br><code class="notr">R U R' U'</code></li></ul>
+<h2>4x4 · Schritt 7 · Die mittlere Schicht</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/edge-goes-right.svg" alt="Bild von Kante kommt nach rechts" width="96" height="96" loading="lazy" decoding="async"><b>Kante kommt nach rechts</b><br><code class="notr">U R U R' U' y L' U' L U</code></li><li><img src="../../../pics/4x4-course-cases/edge-goes-left.svg" alt="Bild von Kante kommt nach links" width="96" height="96" loading="lazy" decoding="async"><b>Kante kommt nach links</b><br><code class="notr">U' L' U' L U y' R U R' U'</code></li><li><img src="../../../pics/4x4-course-cases/edge-stuck-in-the-middle.svg" alt="Bild von Kante steckt in der Mitte fest" width="96" height="96" loading="lazy" decoding="async"><b>Kante steckt in der Mitte fest</b><br><code class="notr">U R U R' U' y L' U' L U</code></li></ul>
+<h2>4x4 · Schritt 8 · Das gelbe Kreuz</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/dot.svg" alt="Bild von Punkt" width="96" height="96" loading="lazy" decoding="async"><b>Punkt</b><br><code class="notr">F R U R' U' F'</code></li><li><img src="../../../pics/4x4-course-cases/l-at-the-top-left.svg" alt="Bild von L oben links" width="96" height="96" loading="lazy" decoding="async"><b>L oben links</b><br><code class="notr">F R U R' U' F'</code></li><li><img src="../../../pics/4x4-course-cases/line-from-left-to-right.svg" alt="Bild von Linie von links nach rechts" width="96" height="96" loading="lazy" decoding="async"><b>Linie von links nach rechts</b><br><code class="notr">F R U R' U' F'</code></li><li><img src="../../../pics/4x4-course-cases/one-edge-flipped-oll-parity.svg" alt="Bild von Eine Kante umgedreht (OLL-Parität)" width="96" height="96" loading="lazy" decoding="async"><b>Eine Kante umgedreht (OLL-Parität)</b><br><code class="notr">Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'</code></li></ul>
+<h2>4x4 · Schritt 9 · Kreuzfarben passend machen</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/back-and-right-match.svg" alt="Bild von Hinten und rechts passen" width="96" height="96" loading="lazy" decoding="async"><b>Hinten und rechts passen</b><br><code class="notr">R U R' U R U2 R' U</code></li><li><img src="../../../pics/4x4-course-cases/across-from-each-other.svg" alt="Bild von Einander gegenüber" width="96" height="96" loading="lazy" decoding="async"><b>Einander gegenüber</b><br><code class="notr">R U R' U R U2 R' U</code></li></ul>
+<h2>4x4 · Schritt 10 · Gelbe Ecken an ihren Platz</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/one-corner-in-place.svg" alt="Bild von Eine Ecke am Platz" width="96" height="96" loading="lazy" decoding="async"><b>Eine Ecke am Platz</b><br><code class="notr">U R U' L' U R' U' L</code></li><li><img src="../../../pics/4x4-course-cases/no-corner-in-place.svg" alt="Bild von Keine Ecke am Platz" width="96" height="96" loading="lazy" decoding="async"><b>Keine Ecke am Platz</b><br><code class="notr">U R U' L' U R' U' L</code></li><li><img src="../../../pics/4x4-course-cases/exactly-2-corners-in-place-pll-parity.svg" alt="Bild von Genau 2 Ecken am Platz (PLL-Parität)" width="96" height="96" loading="lazy" decoding="async"><b>Genau 2 Ecken am Platz (PLL-Parität)</b><br><code class="notr">2R2 U2 2R2 Uw2 2R2 Uw2</code></li></ul>
+<h2>4x4 · Schritt 11 · Die letzten Ecken drehen</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/yellow-faces-right.svg" alt="Bild von Gelb zeigt nach rechts" width="96" height="96" loading="lazy" decoding="async"><b>Gelb zeigt nach rechts</b><br><code class="notr">(R U R' U') (R U R' U')</code></li><li><img src="../../../pics/4x4-course-cases/yellow-faces-you.svg" alt="Bild von Gelb zeigt zu dir" width="96" height="96" loading="lazy" decoding="async"><b>Gelb zeigt zu dir</b><br><code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U')</code></li><li><img src="../../../pics/4x4-course-cases/next-corner-turn-the-bottom.svg" alt="Bild von Nächste Ecke: unten drehen" width="96" height="96" loading="lazy" decoding="async"><b>Nächste Ecke: unten drehen</b><br><code class="notr">D</code></li><li><img src="../../../pics/4x4-course-cases/the-last-corner.svg" alt="Bild von Die letzte Ecke" width="96" height="96" loading="lazy" decoding="async"><b>Die letzte Ecke</b><br><code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U') D'</code></li></ul>
+<p><a href="../../../de/trainer/">Im Trainer üben</a></p>
+<h2>Was du als Nächstes lernst</h2><ul class="links"><li><a href="../../../de/algs/4x4-parity/">4x4 Parität</a> <small>(4 Fälle)</small> · Behebe die zwei Probleme, die ein 3x3 nie hat.</li></ul><footer><p><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a><a href="../../../news/">Cubing-News</a></p><p>Diese Seite in anderen Sprachen: <a href="../../../algs/4x4-course-cases/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../../es/algs/4x4-course-cases/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/4x4-course-cases/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/4x4-course-cases/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/4x4-course-cases/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/4x4-course-cases/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/4x4-course-cases/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

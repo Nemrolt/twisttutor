@@ -1,0 +1,469 @@
+// Makes the pre-made pages: one HTML file per address and language, with the page's own title, description, main heading,
+// text, pictures, links, canonical, hreflang, structured data; plus the sitemaps, robots.txt and 404.html.
+// The app starts on top of each page and shows the same words (site-plan §1, real-pages-spec §5-7).
+//   node tools/build.mjs            build everything into the project folder, then run the checks (tools/check-pages.mjs)
+//   node tools/build.mjs --no-check build only
+// Needs only the Node that is installed (no packages). The settings are in tools/site.mjs.
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import * as CFG from './site.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const SITE = CFG.SITE.replace(/\/+$/, '');
+const SITE_PATH = new URL(SITE + '/').pathname; // '/twisttutor/' on GitHub, '/' on the own domain
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const arr = (x) => (Array.isArray(x) ? x : x ? [x] : []);
+
+// ---------- the app's own data and code, run in a sandbox once per language ----------
+const LOADER = rd('tt-load.js');
+const DATA = [...new Set([...LOADER.matchAll(/'(data\/[a-z0-9]+\.js)'/g)].map((m) => m[1]))].filter((f) => f !== 'data/gear.js');
+function sandbox(lang) {
+  const store = {};
+  const c = {
+    console, TT_LANG_CODE: lang,
+    localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
+    navigator: { language: lang, languages: [lang] }, location: { href: 'https://example.invalid/', search: '', hash: '', pathname: '/' },
+    matchMedia: () => ({ matches: false }), addEventListener() {}, setTimeout, clearTimeout,
+  };
+  c.window = c; c.self = c; c.globalThis = c;
+  vm.createContext(c);
+  const run = (f) => vm.runInContext(rd(f), c, { filename: f });
+  run('i18n.js');
+  if (lang !== 'en') { run('lang/' + lang + '.js'); run('lang/' + lang + '.gear.js'); }
+  for (const f of DATA) run(f);
+  for (const f of ['data/gear.js', 'data/site.js', 'routes.js', 'data/seo.js', 'cube.js', 'puzzles.js', 'print/picture.js']) run(f);
+  c.TT_PICTURE.plain = true;
+  return c;
+}
+
+// ---------- words of the pre-made pages that the app does not have (first drafts for the other languages) ----------
+const UI = {
+  en: { home: 'Home', path: 'You are here', courses: 'Courses', algs: 'Algorithms', tools: 'Tools', gear: 'Buying guide', news: 'Cubing news', steps: 'The steps', step: 'Step', cases: 'cases', allSets: 'All algorithm sets', next: 'Next', prev: 'Previous', backCourse: 'Back to the whole course', allCases: 'All {X} cases', start: 'Start the course', openSet: 'Practise these cases', openTool: 'Open the tool', practise: 'Practise it in the trainer', moves: 'moves', algsOf: 'Algorithms for this case', more: 'Read the whole step', langs: 'This page in other languages', about: 'About', how: 'How we make this', contact: 'Contact', privacy: 'Privacy', notice: 'Site notice', nextLearn: 'What to learn next', setsOf: 'Algorithm sets', popular: 'Popular algorithm sets', group: 'Group', puzzles: 'Puzzles', products: 'Our picks', guides: 'Guides', rules: 'How we choose', methods: 'Methods', notation: 'Notation', words: 'Cube words explained', draft: 'Draft: the owner of the site writes this part.', report: 'Report a mistake', reportText: 'Reports are collected on GitHub, where you need a free account to send one.', learnMore: 'Courses for this puzzle', seeAll: 'See all', notFound: 'This page does not exist (any more). Here is where to go next:', letters: 'Letters', meaning: 'What it means', video: 'Watch the video in the app (it loads only when you tap it).', pictureOf: 'Picture of {X}' },
+  de: { home: 'Start', path: 'Du bist hier', courses: 'Kurse', algs: 'Algorithmen', tools: 'Werkzeuge', gear: 'Kaufratgeber', news: 'Cubing-News', steps: 'Die Schritte', step: 'Schritt', cases: 'Fälle', allSets: 'Alle Algorithmen-Sets', next: 'Weiter', prev: 'Zurück', backCourse: 'Zurück zum ganzen Kurs', allCases: 'Alle {X}-Fälle', start: 'Kurs starten', openSet: 'Diese Fälle üben', openTool: 'Werkzeug öffnen', practise: 'Im Trainer üben', moves: 'Züge', algsOf: 'Algorithmen für diesen Fall', more: 'Den ganzen Schritt lesen', langs: 'Diese Seite in anderen Sprachen', about: 'Über uns', how: 'So entsteht TwistMentor', contact: 'Kontakt', privacy: 'Datenschutz', notice: 'Impressum', nextLearn: 'Was du als Nächstes lernst', setsOf: 'Algorithmen-Sets', popular: 'Beliebte Algorithmen-Sets', group: 'Gruppe', puzzles: 'Puzzles', products: 'Unsere Empfehlungen', guides: 'Ratgeber', rules: 'So wählen wir aus', methods: 'Methoden', notation: 'Notation', words: 'Würfel-Wörter erklärt', draft: 'Entwurf: Diesen Teil schreibt der Betreiber der Seite.', report: 'Fehler melden', reportText: 'Meldungen werden auf GitHub gesammelt. Dafür brauchst du dort ein kostenloses Konto.', learnMore: 'Kurse für dieses Puzzle', seeAll: 'Alle ansehen', notFound: 'Diese Seite gibt es nicht (mehr). Hier geht es weiter:', letters: 'Buchstaben', meaning: 'Bedeutung', video: 'Das Video gibt es in der App (es lädt erst, wenn du es antippst).', pictureOf: 'Bild von {X}' },
+  es: { home: 'Inicio', path: 'Estás aquí', courses: 'Cursos', algs: 'Algoritmos', tools: 'Herramientas', gear: 'Guía de compra', news: 'Noticias de cubos', steps: 'Los pasos', step: 'Paso', cases: 'casos', allSets: 'Todos los sets de algoritmos', next: 'Siguiente', prev: 'Anterior', backCourse: 'Volver al curso completo', allCases: 'Todos los casos de {X}', start: 'Empezar el curso', openSet: 'Practicar estos casos', openTool: 'Abrir la herramienta', practise: 'Practícalo en el entrenador', moves: 'movimientos', algsOf: 'Algoritmos para este caso', more: 'Leer el paso completo', langs: 'Esta página en otros idiomas', about: 'Sobre nosotros', how: 'Cómo hacemos TwistMentor', contact: 'Contacto', privacy: 'Privacidad', notice: 'Aviso legal', nextLearn: 'Qué aprender después', setsOf: 'Sets de algoritmos', popular: 'Sets de algoritmos populares', group: 'Grupo', puzzles: 'Puzles', products: 'Nuestras recomendaciones', guides: 'Guías', rules: 'Cómo elegimos', methods: 'Métodos', notation: 'Notación', words: 'Palabras del cubo explicadas', draft: 'Borrador: esta parte la escribe el responsable del sitio.', report: 'Avisar de un error', reportText: 'Los avisos se recogen en GitHub, donde necesitas una cuenta gratuita para enviar uno.', learnMore: 'Cursos para este puzle', seeAll: 'Ver todo', notFound: 'Esta página no existe (ya). Puedes seguir aquí:', letters: 'Letras', meaning: 'Qué significa', video: 'El vídeo está en la app (solo se carga cuando lo tocas).', pictureOf: 'Imagen de {X}' },
+  pt: { home: 'Início', path: 'Você está aqui', courses: 'Cursos', algs: 'Algoritmos', tools: 'Ferramentas', gear: 'Guia de compra', news: 'Notícias de cubo', steps: 'Os passos', step: 'Passo', cases: 'casos', allSets: 'Todos os sets de algoritmos', next: 'Próximo', prev: 'Anterior', backCourse: 'Voltar ao curso completo', allCases: 'Todos os casos de {X}', start: 'Começar o curso', openSet: 'Praticar estes casos', openTool: 'Abrir a ferramenta', practise: 'Pratique no treinador', moves: 'movimentos', algsOf: 'Algoritmos para este caso', more: 'Ler o passo inteiro', langs: 'Esta página em outros idiomas', about: 'Sobre', how: 'Como fazemos o TwistMentor', contact: 'Contato', privacy: 'Privacidade', notice: 'Informações legais', nextLearn: 'O que aprender depois', setsOf: 'Sets de algoritmos', popular: 'Sets de algoritmos populares', group: 'Grupo', puzzles: 'Quebra-cabeças', products: 'Nossas indicações', guides: 'Guias', rules: 'Como escolhemos', methods: 'Métodos', notation: 'Notação', words: 'Palavras do cubo explicadas', draft: 'Rascunho: esta parte é escrita pelo responsável do site.', report: 'Avisar sobre um erro', reportText: 'Os avisos são reunidos no GitHub, onde você precisa de uma conta grátis para enviar um.', learnMore: 'Cursos para este quebra-cabeça', seeAll: 'Ver tudo', notFound: 'Esta página não existe (mais). Continue por aqui:', letters: 'Letras', meaning: 'O que significa', video: 'O vídeo está no app (ele só carrega quando você toca).', pictureOf: 'Imagem de {X}' },
+  vi: { home: 'Trang chủ', path: 'Bạn đang ở đây', courses: 'Khóa học', algs: 'Công thức', tools: 'Công cụ', gear: 'Hướng dẫn mua', news: 'Tin tức rubik', steps: 'Các bước', step: 'Bước', cases: 'trường hợp', allSets: 'Tất cả bộ công thức', next: 'Tiếp', prev: 'Trước', backCourse: 'Quay lại cả khóa học', allCases: 'Tất cả trường hợp {X}', start: 'Bắt đầu khóa học', openSet: 'Luyện các trường hợp này', openTool: 'Mở công cụ', practise: 'Luyện với công cụ luyện tập', moves: 'bước xoay', algsOf: 'Công thức cho trường hợp này', more: 'Đọc cả bước', langs: 'Trang này bằng ngôn ngữ khác', about: 'Giới thiệu', how: 'Cách chúng tôi làm TwistMentor', contact: 'Liên hệ', privacy: 'Quyền riêng tư', notice: 'Thông tin pháp lý', nextLearn: 'Nên học gì tiếp theo', setsOf: 'Bộ công thức', popular: 'Bộ công thức phổ biến', group: 'Nhóm', puzzles: 'Các khối xoay', products: 'Gợi ý của chúng tôi', guides: 'Hướng dẫn', rules: 'Cách chúng tôi chọn', methods: 'Phương pháp', notation: 'Ký hiệu', words: 'Giải thích từ ngữ rubik', draft: 'Bản nháp: phần này do chủ trang viết.', report: 'Báo lỗi', reportText: 'Báo lỗi được thu thập trên GitHub, bạn cần một tài khoản miễn phí ở đó để gửi.', learnMore: 'Khóa học cho khối này', seeAll: 'Xem tất cả', notFound: 'Trang này không tồn tại (nữa). Bạn có thể đi tiếp ở đây:', letters: 'Chữ', meaning: 'Ý nghĩa', video: 'Video có trong ứng dụng (chỉ tải khi bạn chạm vào).', pictureOf: 'Hình {X}' },
+  hi: { home: 'होम', path: 'आप यहाँ हैं', courses: 'कोर्स', algs: 'एल्गोरिदम', tools: 'टूल', gear: 'खरीदने की गाइड', news: 'क्यूबिंग समाचार', steps: 'कदम', step: 'कदम', cases: 'केस', allSets: 'सभी एल्गोरिदम सेट', next: 'आगे', prev: 'पीछे', backCourse: 'पूरे कोर्स पर वापस', allCases: 'सभी {X} केस', start: 'कोर्स शुरू करें', openSet: 'इन केस का अभ्यास करें', openTool: 'टूल खोलें', practise: 'ट्रेनर में अभ्यास करें', moves: 'मूव', algsOf: 'इस केस के एल्गोरिदम', more: 'पूरा कदम पढ़ें', langs: 'यह पेज दूसरी भाषाओं में', about: 'हमारे बारे में', how: 'हम TwistMentor कैसे बनाते हैं', contact: 'संपर्क', privacy: 'प्राइवेसी', notice: 'साइट जानकारी', nextLearn: 'आगे क्या सीखें', setsOf: 'एल्गोरिदम सेट', popular: 'लोकप्रिय एल्गोरिदम सेट', group: 'समूह', puzzles: 'पज़ल', products: 'हमारे सुझाव', guides: 'गाइड', rules: 'हम कैसे चुनते हैं', methods: 'तरीके', notation: 'नोटेशन', words: 'क्यूब के शब्द समझें', draft: 'ड्राफ़्ट: यह हिस्सा साइट के मालिक लिखेंगे।', report: 'गलती बताएँ', reportText: 'गलतियों की रिपोर्ट GitHub पर जमा होती है, भेजने के लिए वहाँ मुफ़्त अकाउंट चाहिए।', learnMore: 'इस पज़ल के कोर्स', seeAll: 'सब देखें', notFound: 'यह पेज मौजूद नहीं है (अब)। यहाँ से आगे बढ़ें:', letters: 'अक्षर', meaning: 'मतलब', video: 'वीडियो ऐप में है (यह तभी लोड होता है जब आप उसे टैप करें)।', pictureOf: '{X} का चित्र' },
+  zh: { home: '首页', path: '当前位置', courses: '教程', algs: '公式', tools: '工具', gear: '选购指南', news: '魔方新闻', steps: '步骤', step: '第', cases: '种情况', allSets: '全部公式集', next: '下一个', prev: '上一个', backCourse: '返回完整教程', allCases: '全部{X}情况', start: '开始教程', openSet: '练习这些情况', openTool: '打开工具', practise: '在训练器里练习', moves: '步', algsOf: '这种情况的公式', more: '阅读完整步骤', langs: '本页的其他语言版本', about: '关于', how: '我们如何制作TwistMentor', contact: '联系', privacy: '隐私', notice: '网站信息', nextLearn: '接下来学什么', setsOf: '公式集', popular: '热门公式集', group: '组', puzzles: '魔方种类', products: '我们的推荐', guides: '指南', rules: '我们如何挑选', methods: '方法', notation: '公式符号', words: '魔方术语解释', draft: '草稿：这部分由网站负责人撰写。', report: '报告错误', reportText: '错误报告收集在GitHub上，需要一个免费账号才能提交。', learnMore: '这种魔方的教程', seeAll: '查看全部', notFound: '这个页面不存在（了）。你可以从这里继续：', letters: '字母', meaning: '含义', video: '视频在应用里（点一下才会加载）。', pictureOf: '{X}的图片' },
+  ja: { home: 'ホーム', path: '現在地', courses: 'コース', algs: '手順', tools: 'ツール', gear: '選び方ガイド', news: 'キューブニュース', steps: 'ステップ', step: 'ステップ', cases: 'パターン', allSets: '全手順セット', next: '次へ', prev: '前へ', backCourse: 'コース全体に戻る', allCases: '{X}の全パターン', start: 'コースを始める', openSet: 'これらのパターンを練習', openTool: 'ツールを開く', practise: 'トレーナーで練習', moves: '手', algsOf: 'このパターンの手順', more: 'ステップ全体を読む', langs: 'このページの他の言語', about: 'TwistMentorについて', how: 'TwistMentorの作り方', contact: 'お問い合わせ', privacy: 'プライバシー', notice: '運営者情報', nextLearn: '次に学ぶこと', setsOf: '手順セット', popular: '人気の手順セット', group: 'グループ', puzzles: 'パズル', products: 'おすすめ', guides: 'ガイド', rules: '選定方法', methods: '解法', notation: '回転記号', words: 'キューブ用語の説明', draft: '下書き：この部分はサイトの運営者が書きます。', report: '間違いを報告', reportText: '報告はGitHubで集めています。送るには無料のアカウントが必要です。', learnMore: 'このパズルのコース', seeAll: 'すべて見る', notFound: 'このページは存在しません。こちらからどうぞ：', letters: '記号', meaning: '意味', video: '動画はアプリにあります（タップしたときだけ読み込まれます）。', pictureOf: '{X}の図' },
+};
+const OG_LOCALE = { en: 'en_US', de: 'de_DE', es: 'es_ES', pt: 'pt_BR', vi: 'vi_VN', hi: 'hi_IN', zh: 'zh_CN', ja: 'ja_JP' };
+const TOOL_ORDER = ['TIMER', 'FULL', 'SOLVER', 'TRAIN', 'DRILL', 'PLAY', 'ANALYZE', 'GUIDE', 'FAV'];
+const POPULAR = ['F2L', '2-Look-OLL', '2-Look-PLL', 'OLL', 'PLL', 'CLL', 'COLL', 'ZBLL'];
+const REPORT_AT = (/const REPORT_AT = '([^']+)'/.exec(rd('app.js')) || [])[1] || '';
+
+// ---------- versions of the files (content hashes) for ?v= ----------
+const hashOf = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
+function writeVersions() {
+  const c = { TT_MEASURE: true }; c.window = c; vm.createContext(c); vm.runInContext(LOADER, c);
+  const P = c.TT_PARTS, all = new Set(P.start);
+  const parts = LOADER.match(/print: \[[^\]]*\][^\n]*/)[0] + LOADER.match(/gear: \[[^\]]*\]/)[0] + LOADER.match(/scan: \[[^\]]*\]/)[0] + LOADER.match(/solve: \[[^\]]*\]/)[0] + LOADER.match(/seo: \[[^\]]*\]/)[0];
+  for (const m of parts.matchAll(/'([a-z0-9/._-]+\.js)'/g)) all.add(m[1]);
+  for (const l of ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja']) { all.add('lang/' + l + '.js'); all.add('lang/' + l + '.gear.js'); }
+  const V = {};
+  for (const f of [...all].sort()) if (fs.existsSync(path.join(ROOT, f))) V[f] = hashOf(f);
+  const next = LOADER.replace(/\/\*V\*\/[\s\S]*?\/\*V\*\//, '/*V*/' + JSON.stringify(V) + '/*V*/');
+  if (next !== LOADER) fs.writeFileSync(path.join(ROOT, 'tt-load.js'), next);
+  return { 'tt-load.js': hashOf('tt-load.js'), 'app.css': hashOf('app.css') };
+}
+
+// ---------- one page ----------
+const SHELL = rd('tools/shell.html');
+const fileOf = (p) => (p === '' ? 'index.html' : p + 'index.html');
+function relTo(from, to) { // a link from page `from` (folder path) to page `to`, relative, so it works in any folder
+  const depth = from.split('/').filter(Boolean).length;
+  return ('../'.repeat(depth) + to) || './';
+}
+
+function buildAll() {
+  const VV = writeVersions();
+  const out = new Map(); // file -> html
+  const pages = []; // { lang, path, index, title, description, canonical, alternates }
+  const ctxs = {};
+  for (const lang of CFG.INDEX_LANGS.concat(['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'])) if (!ctxs[lang]) ctxs[lang] = sandbox(lang);
+  const LANGS = ctxs.en.TT_ROUTES.LANGS;
+  const routesOf = (c) => { const RT = c.TT_ROUTES.make(c.TT_SITE); RT.gearPaths(c.GEAR); return RT; };
+  // which pages may be listed: the same rule in every language, so hreflang only names pages that are listed
+  const enRT = routesOf(ctxs.en);
+  const casePasses = (s, k) => (k.a || []).length >= CFG.CASE_BAR.minAlgs && (!CFG.CASE_BAR.needTip || !!k.h) && (!CFG.CASE_BAR.needWhy || !!k.why);
+  const indexable = (r) => {
+    if (r.kind === 'case') return casePasses(r.set, r.kase);
+    if (r.kind === 'tool') return !CFG.NOINDEX_TOOLS.includes(r.tool);
+    if (r.kind === 'page') {
+      if (CFG.NOINDEX_PAGES.includes(r.page)) return false;
+      if (['about', 'how', 'contact', 'notice'].includes(r.page)) return CFG.TRUST_PAGES_READY.includes(r.page);
+    }
+    return true;
+  };
+  const listed = (lang, r) => CFG.INDEX_LANGS.includes(lang) && indexable(r);
+
+  for (const lang of LANGS) {
+    const c = ctxs[lang], RT = routesOf(c), R = c.TT_ROUTES, S = c.TT_SITE, SEO = c.TT_SEO, G = c.GEAR, P = c.TT_PICTURE;
+    const t = (s) => (s == null || s === '' ? '' : c.i18n.t(String(s)));
+    const ui = UI[lang] || UI.en;
+    const at = (p) => R.withLang(lang, p);
+    for (const r0 of RT.all()) {
+      const r = Object.assign({ lang }, r0);
+      const own = at(r.path);
+      const link = (p, text, extra) => '<a href="' + esc(relTo(own, at(p))) + '"' + (extra || '') + '>' + esc(text) + '</a>';
+      const meta = SEO.meta(r, lang, t, { site: S, gear: G, routes: RT, casePasses });
+      const crumbs = [[ui.home, '']];
+      const body = [];
+      // pictures are image files of their own (pics/...svg), made once and shared by all languages; the page names them in its language
+      const img = (file, svg, label, size) => { if (!svg) return ''; if (!out.has(file)) out.set(file, svg); return '<img src="' + esc(relTo(own, file)) + '" alt="' + esc(label) + '" width="' + size + '" height="' + size + '" loading="lazy" decoding="async">'; };
+      const pic = (set, k, opts, label) => { let svg = ''; try { svg = P.picture(set, k, opts); } catch (e) { return ''; } return img('pics/' + RT.setSlug(set) + '/' + RT.caseSlugs(set).get(k) + '.svg', svg, label, 96); };
+      const caseCount = (s) => s.g.reduce((a, g) => a + g.c.length, 0);
+      const courseLink = (co) => link(RT.coursePath(co), SEO.courseName(co, lang, t, S));
+      const setLine = (s) => { const pr = S.PATH_OF[s.id]; return link(RT.setPath(s), SEO.setName(s, S, t)) + ' <small>(' + caseCount(s) + ' ' + esc(ui.cases) + ')</small>' + (pr && pr.line ? ' · ' + esc(t(pr.line)) : ''); };
+      const paras = (list) => arr(list).map((x) => (typeof x === 'string' ? '<p>' + esc(t(x)) + '</p>' : '')).join('');
+      const toolName = (id) => SEO.L[lang].tools[id][0].split(/[:：]/)[0].trim();
+      const puzzleCrumb = (p) => crumbs.push([p === '3x3' ? SEO.L[lang].cube3 : p, R.puzzleSlug(p) + '/']);
+      const stepPics = (g, co) => {
+        const figs = []; let n = 1; g.__co = co;
+        for (const pc of arr(g.pics)) for (const fr of arr(pc.f).slice(0, pc.seq ? 4 : 6)) {
+          try { const ctx = new P.SvgCtx(72, 72); c.Cube.drawPic(ctx, 72, 72, fr, 'yellow'); figs.push('<figure>' + img('pics/' + RT.coursePath(g.__co).replace(/\/$/, '') + '/' + RT.stepSlug(g.__co, g) + '-' + (n++) + '.svg', ctx.svg(), t(fr.cap || ''), 72) + (fr.cap ? '<figcaption>' + esc(t(fr.cap)) + '</figcaption>' : '') + '</figure>'); } catch (e) { /* a picture the drawing code cannot make here: left out */ }
+        }
+        return figs.length ? '<div class="pics">' + figs.join('') + '</div>' : '';
+      };
+      const caseList = (s, k) => '<li>' + (k.a && k.a[0] ? '<b>' + esc(t(k.n)) + '</b>: <code class="notr">' + esc(k.a[0].m) + '</code>' : esc(t(k.n))) + (k.h ? ' · ' + esc(t(k.h)) : '') + '</li>';
+
+      switch (r.kind) {
+        case 'home': {
+          body.push('<p class="lead">' + esc(meta.description) + '</p>');
+          body.push('<h2>' + esc(ui.courses) + '</h2><ul class="links">' + S.COURSE_PATH.filter((x) => x.grp === 'main' || x.p === 1).map((x) => { const co = S.COURSES.find((y) => (y.id || 'Beginner') === x.id); return co ? '<li>' + courseLink(co) + ' · ' + esc(t(x.line)) + '</li>' : ''; }).join('') + '</ul>');
+          body.push('<h2>' + esc(ui.popular) + '</h2><ul class="links">' + POPULAR.map((id) => S.ALGSETS.find((s) => s.id === id)).filter(Boolean).map((s) => '<li>' + setLine(s) + '</li>').join('') + '<li>' + link('algs/', ui.allSets) + '</li></ul>');
+          body.push('<h2>' + esc(ui.puzzles) + '</h2><ul class="links">' + RT.all().filter((x) => x.kind === 'hub').map((x) => '<li>' + link(x.path, x.puzzle === '3x3' ? SEO.L[lang].cube3 : x.puzzle) + '</li>').join('') + '</ul>');
+          body.push('<h2>' + esc(ui.tools) + '</h2><ul class="links">' + TOOL_ORDER.filter((id) => !CFG.NOINDEX_TOOLS.includes(id)).map((id) => '<li>' + link(R.TOOLS[id], toolName(id)) + ' · ' + esc(SEO.L[lang].tools[id][1].split(/(?<=[.。।])\s*/)[0]) + '</li>').join('') +
+            '<li>' + link('find-my-case/', SEO.L[lang].pages.findcase[0].split(/[:：]/)[0]) + '</li><li>' + link('challenge/', SEO.L[lang].pages.challenge[0].split(/[:：]/)[0]) + '</li><li>' + link('notation/', ui.notation) + '</li><li>' + link('3x3/methods/', ui.methods) + '</li></ul>');
+          body.push('<h2>' + esc(ui.gear) + '</h2><p>' + link('buying-guide/', SEO.L[lang].gear) + '</p>');
+          body.push('<p>' + '<a href="' + esc(relTo(own, 'news/')) + '">' + esc(ui.news) + '</a> · ' + esc(t('Competitions, records and new puzzles')) + '</p>');
+          break;
+        }
+        case 'hub': {
+          const p = r.puzzle; puzzleCrumb(p); crumbs.pop();
+          body.push('<p class="lead">' + esc(meta.description) + '</p>');
+          const cos = S.COURSES.filter((co) => RT.famC(co) === p);
+          if (cos.length) body.push('<h2>' + esc(ui.courses) + '</h2><ul class="links">' + cos.map((co) => { const cp = S.CPATH_OF[co.id || 'Beginner']; return '<li>' + courseLink(co) + (cp && cp.line ? ' · ' + esc(t(cp.line)) : '') + '</li>'; }).join('') + '</ul>');
+          const sets = S.ALGSETS.filter((s) => S.famOf(s) === p);
+          if (sets.length) body.push('<h2>' + esc(ui.setsOf) + '</h2><ul class="links">' + sets.map((s) => '<li>' + setLine(s) + '</li>').join('') + '</ul>');
+          const notes = (S.NOTE.NOTATION[p] || []);
+          if (notes.length) body.push('<h2>' + esc(ui.notation) + '</h2><p>' + link('notation/', ui.notation) + '</p>');
+          if (p === '3x3') body.push('<p>' + link('3x3/methods/', ui.methods) + '</p>');
+          body.push('<h2>' + esc(ui.tools) + '</h2><ul class="links"><li>' + link('timer/', toolName('TIMER')) + '</li><li>' + link('solver/', toolName('FULL')) + '</li><li>' + link('practice/moves/', toolName('DRILL')) + '</li></ul>');
+          break;
+        }
+        case 'course': {
+          const co = r.course, cp = S.CPATH_OF[co.id || 'Beginner']; puzzleCrumb(r.puzzle);
+          body.push('<p class="lead">' + esc(meta.description) + '</p>');
+          body.push(paras(co.intro));
+          body.push('<p><a class="start" href="#' + esc(RT.stepAnchor(co, co.g[0])) + '">' + esc(ui.start) + '</a></p>');
+          body.push('<h2>' + esc(ui.steps) + '</h2><ol>' + co.g.map((g) => '<li><a href="#' + esc(RT.stepAnchor(co, g)) + '">' + esc(SEO.stepName(g, t)) + '</a></li>').join('') + '</ol>');
+          for (const g of co.g) {
+            const own2 = RT.hasStepPage(co, g);
+            body.push('<section id="' + esc(RT.stepAnchor(co, g)) + '"><h2>' + esc(t(g.n)) + '</h2>');
+            const ts = arr(g.t);
+            if (own2) body.push(paras(ts.slice(0, 2)) + '<p>' + link(RT.stepPath(co, g), ui.more + ' ›') + '</p>');
+            else { body.push(paras(ts)); body.push(stepPics(g, co)); if (arr(g.c).length) body.push('<ul>' + g.c.map((k) => caseList(co, k)).join('') + '</ul>'); }
+            body.push('</section>');
+          }
+          if (cp && arr(cp.next).length) {
+            const nx = arr(cp.next).map((id) => S.COURSES.find((y) => (y.id || 'Beginner') === id) ? courseLink(S.COURSES.find((y) => (y.id || 'Beginner') === id)) : S.ALGSETS.find((s) => s.id === id) ? link(RT.setPath(S.ALGSETS.find((s) => s.id === id)), SEO.setName(S.ALGSETS.find((s) => s.id === id), S, t)) : R.TOOLS[id] ? link(R.TOOLS[id], toolName(id)) : '').filter(Boolean);
+            if (nx.length) body.push('<h2>' + esc(ui.nextLearn) + '</h2><ul class="links">' + nx.map((x) => '<li>' + x + '</li>').join('') + '</ul>');
+          }
+          break;
+        }
+        case 'step': {
+          const co = r.course, g = r.step, i = co.g.indexOf(g); puzzleCrumb(r.puzzle); crumbs.push([SEO.courseName(co, lang, t, S), RT.coursePath(co)]);
+          body.push(paras(g.t));
+          body.push(stepPics(g, co));
+          if (arr(g.c).length) body.push('<ul>' + g.c.map((k) => caseList(co, k)).join('') + '</ul>');
+          if (g.v && g.v.length) body.push('<p>' + esc(ui.video) + '</p>');
+          const nav = [];
+          const near = (x) => (RT.hasStepPage(co, x) ? link(RT.stepPath(co, x), SEO.stepName(x, t)) : link(RT.coursePath(co) + '#' + RT.stepAnchor(co, x), SEO.stepName(x, t)));
+          if (i > 0) nav.push('‹ ' + esc(ui.prev) + ': ' + near(co.g[i - 1]));
+          if (i < co.g.length - 1) nav.push(esc(ui.next) + ': ' + near(co.g[i + 1]) + ' ›');
+          body.push('<p>' + nav.join(' · ') + '</p><p>' + link(RT.coursePath(co), ui.backCourse) + '</p>');
+          break;
+        }
+        case 'set': {
+          const s = r.set, pr = S.PATH_OF[s.id], many = caseCount(s) > 120; puzzleCrumb(r.puzzle); crumbs.push([ui.algs, 'algs/']);
+          if (pr && pr.text) body.push('<p class="lead">' + esc(t(pr.line)) + '</p><p>' + esc(t(pr.text)) + '</p>');
+          else body.push('<p class="lead">' + esc(meta.description) + '</p>');
+          for (const g of s.g) {
+            body.push('<h2>' + esc(t(g.n)) + '</h2>' + paras(g.t));
+            body.push('<ul class="cases">' + g.c.map((k) => {
+              const name = t(k.n), a = k.a && k.a[0] ? k.a[0].m : '';
+              const inner = (many ? '' : pic(s, k, { size: 100, arrows: true }, ui.pictureOf.replace('{X}', name))) + '<b>' + esc(name) + '</b>' + (a ? '<br><code class="notr">' + esc(a) + '</code>' : '');
+              return '<li>' + (RT.hasCasePages(s) ? '<a href="' + esc(relTo(own, at(RT.casePath(s, k)))) + '">' + inner + '</a>' : inner) + '</li>';
+            }).join('') + '</ul>');
+          }
+          body.push('<p>' + link('trainer/', ui.practise) + '</p>');
+          if (pr && arr(pr.next).length) {
+            const nx = arr(pr.next).map((id) => S.ALGSETS.find((x) => x.id === id)).filter(Boolean);
+            if (nx.length) body.push('<h2>' + esc(ui.nextLearn) + '</h2><ul class="links">' + nx.map((x) => '<li>' + setLine(x) + '</li>').join('') + '</ul>');
+          }
+          break;
+        }
+        case 'case': {
+          const s = r.set, k = r.kase, name = t(k.n), list = s.g.flatMap((g) => g.c), i = list.indexOf(k);
+          puzzleCrumb(r.puzzle); crumbs.push([ui.algs, 'algs/'], [SEO.setName(s, S, t), RT.setPath(s)]);
+          body.push('<figure>' + pic(s, k, { size: 100, arrows: true }, ui.pictureOf.replace('{X}', name)) + '<figcaption>' + esc(name) + ' · ' + esc(ui.group) + ': ' + esc(t(r.group.n)) + '</figcaption></figure>');
+          body.push('<h2>' + esc(ui.algsOf) + '</h2><ol>' + arr(k.a).map((a) => '<li><code class="notr">' + esc(a.m) + '</code> <small>(' + SEO.moveCount(a.m) + ' ' + esc(ui.moves) + ')</small>' + (a.l ? ' · ' + esc(t(a.l)) : '') + '</li>').join('') + '</ol>');
+          if (k.h) body.push('<p>' + esc(t(k.h)) + '</p>');
+          const nav = [];
+          if (i > 0) nav.push('‹ ' + link(RT.casePath(s, list[i - 1]), t(list[i - 1].n)));
+          if (i < list.length - 1) nav.push(link(RT.casePath(s, list[i + 1]), t(list[i + 1].n)) + ' ›');
+          body.push('<p>' + nav.join(' · ') + '</p><p>' + link(RT.setPath(s), ui.allCases.replace('{X}', SEO.setName(s, S, t))) + ' · ' + link('trainer/', ui.practise) + '</p>');
+          break;
+        }
+        case 'tool': {
+          crumbs.push([ui.tools, '']); crumbs.pop();
+          body.push('<p class="lead">' + esc(meta.description) + '</p>');
+          if (r.tool === 'DRILL' || r.tool === 'PLAY') body.push('<p>' + link('notation/', ui.notation) + '</p>');
+          if (r.tool === 'TRAIN') body.push('<h2>' + esc(ui.popular) + '</h2><ul class="links">' + POPULAR.map((id) => S.ALGSETS.find((x) => x.id === id)).filter(Boolean).map((x) => '<li>' + setLine(x) + '</li>').join('') + '</ul>');
+          body.push('<h2>' + esc(ui.tools) + '</h2><ul class="links">' + TOOL_ORDER.filter((id) => id !== r.tool && !CFG.NOINDEX_TOOLS.includes(id)).map((id) => '<li>' + link(R.TOOLS[id], toolName(id)) + '</li>').join('') + '</ul>');
+          break;
+        }
+        case 'page': body.push(pageBody(r, { lang, t, ui, link, S, R, RT, SEO, setLine, own })); break;
+        case 'gear': {
+          if (r.view !== 'home') crumbs.push([ui.gear, 'buying-guide/']);
+          if (r.view === 'home') {
+            body.push(paras(arr(G.note).slice(0, 2)));
+            const groups = [...new Set(G.cats.map((x) => x.group))];
+            for (const gr of groups) body.push('<h2>' + esc(t(gr)) + '</h2><ul class="links">' + G.cats.filter((x) => x.group === gr).map((x) => '<li>' + link('buying-guide/' + R.slug(x.id) + '/', t(x.n)) + '</li>').join('') + '</ul>');
+            body.push('<h2>' + esc(ui.guides) + '</h2><ul class="links">' + G.guide.map((x) => '<li>' + link('buying-guide/guides/' + R.slug(x.id) + '/', t(x.n)) + '</li>').join('') + '<li>' + link('buying-guide/rules/', ui.rules) + '</li></ul>');
+          } else if (r.view === 'cat') {
+            const cat = G.cats.find((x) => x.id === r.id);
+            body.push(paras(cat.intro));
+            const ids = arr(cat.picks).concat(arr(cat.also)).map((x) => (typeof x === 'string' ? x : x && x.id)).filter(Boolean);
+            const prods = ids.map((id) => G.products.find((p) => p.id === id)).filter(Boolean).concat(G.products.filter((p) => p.cat === cat.id && !ids.includes(p.id)));
+            body.push('<h2>' + esc(ui.products) + '</h2>');
+            for (const p of prods) {
+              body.push('<section id="' + esc(R.slug(p.id)) + '"><h3 class="notr">' + esc(p.n) + '</h3><p>' + esc(t(p.oneLine)) + '</p>' + (p.forWho ? '<p>' + esc(t(p.forWho)) + '</p>' : '') +
+                (arr(p.specs).length ? '<table>' + p.specs.map((x) => '<tr><th>' + esc(t(x[0])) + '</th><td>' + esc(t(x[1])) + '</td></tr>').join('') + '</table>' : '') +
+                (arr(p.good).length ? '<ul>' + p.good.map((x) => '<li>+ ' + esc(t(x)) + '</li>').join('') + '</ul>' : '') + (arr(p.bad).length ? '<ul>' + p.bad.map((x) => '<li>− ' + esc(t(x)) + '</li>').join('') + '</ul>' : '') + '</section>');
+            }
+          } else if (r.view === 'guide') {
+            const gd = G.guide.find((x) => x.id === r.id);
+            body.push(paras(gd.t));
+            body.push('<p>' + link('buying-guide/', ui.gear) + '</p>');
+          } else if (r.view === 'rules') {
+            body.push(paras(G.rules));
+          }
+          break;
+        }
+      }
+      if (r.kind !== 'home') crumbs.push([meta.h1, r.path]);
+
+      // ---------- head ----------
+      const canonical = SITE + '/' + own;
+      const isListed = listed(lang, r);
+      const alts = isListed ? CFG.INDEX_LANGS.filter((l) => LANGS.includes(l)).map((l) => [R.HREFLANG[l], SITE + '/' + R.withLang(l, r.path)]) : [];
+      const head = [
+        '<meta name="description" content="' + esc(meta.description) + '">',
+        isListed ? '' : '<meta name="robots" content="noindex, follow">',
+        '<link rel="canonical" href="' + esc(canonical) + '">',
+        alts.length > 1 ? alts.map(([h, u]) => '<link rel="alternate" hreflang="' + h + '" href="' + esc(u) + '">').join('\n') + '\n<link rel="alternate" hreflang="x-default" href="' + esc(SITE + '/' + r.path) + '">' : '',
+        '<meta property="og:type" content="website">', '<meta property="og:site_name" content="TwistMentor">',
+        '<meta property="og:title" content="' + esc(meta.title) + '">', '<meta property="og:description" content="' + esc(meta.description) + '">',
+        '<meta property="og:url" content="' + esc(canonical) + '">', '<meta property="og:locale" content="' + OG_LOCALE[lang] + '">',
+        '<meta property="og:image" content="' + esc(SITE + '/social-card.png') + '">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="TwistMentor">', '<meta name="twitter:card" content="summary_large_image">',
+        '<title>' + esc(meta.title) + '</title>',
+        jsonLd(r, crumbs, { lang, own, canonical, meta, R }),
+      ].filter(Boolean).join('\n');
+
+      // ---------- the text ----------
+      const crumbHtml = r.kind === 'home' ? '' : '<nav class="crumbs" aria-label="' + esc(ui.path) + '">' + crumbs.map(([n, p], i) => (i === crumbs.length - 1 ? '<span aria-current="page">' + esc(n) + '</span>' : link(p, n))).join(' › ') + '</nav>';
+      const langLinks = LANGS.map((l) => (l === lang ? '<b>' + esc(R.LANG_NAMES[l]) + '</b>' : '<a href="' + esc(relTo(own, R.withLang(l, r.path))) + '" hreflang="' + R.HREFLANG[l] + '" lang="' + R.HREFLANG[l] + '">' + esc(R.LANG_NAMES[l]) + '</a>')).join(' ');
+      const foot = '<footer><p>' + [['about/', ui.about], ['how-we-make-this/', ui.how], ['contact/', ui.contact], ['privacy/', ui.privacy], ['site-notice/', ui.notice]].map(([p, n]) => link(p, n)).join('') +
+        '<a href="' + esc(relTo(own, 'news/')) + '">' + esc(ui.news) + '</a></p><p>' + esc(ui.langs) + ': ' + langLinks + '</p><p>' + esc(t('Free. No account. No ads. Works offline.')) + '</p></footer>';
+      const pre = '<div id="pre"' + (r.kind === 'page' && r.page === 'notfound' ? '' : ' class="notr"') + '>' + crumbHtml + '<h1>' + esc(meta.h1) + '</h1>' + body.join('\n') + foot + '</div>';
+      const html = fill(SHELL, { lang: R.HREFLANG[lang], R: own === '' ? '' : relTo(own, ''), home: relTo(own, at('')), head, pre, VV, path: own });
+      out.set(fileOf(own), html);
+      pages.push({ lang, path: own, file: fileOf(own), listed: isListed, title: meta.title, description: meta.description, canonical, alternates: alts, kind: r.kind });
+    }
+  }
+  // the page for addresses that do not exist: the app's shell with links onwards, never listed
+  {
+    const c = ctxs.en, R = c.TT_ROUTES, SEO = c.TT_SEO, ui = UI.en;
+    const meta = SEO.meta({ kind: 'page', page: 'notfound', lang: 'en' }, 'en', (s) => s, { site: c.TT_SITE, routes: null });
+    const abs = (p) => SITE_PATH + p;
+    const body = '<p>' + esc(ui.notFound) + '</p><ul class="links"><li><a href="' + abs('') + '">' + esc(ui.home) + '</a></li><li><a href="' + abs('3x3/beginner/') + '">' + esc(SEO.L.en.begin.replace('{P}', SEO.L.en.cube)) + '</a></li><li><a href="' + abs('algs/') + '">' + esc(ui.allSets) + '</a></li><li><a href="' + abs('timer/') + '">Timer</a></li><li><a href="' + abs('buying-guide/') + '">' + esc(ui.gear) + '</a></li></ul>';
+    const head = '<meta name="description" content="' + esc(meta.description) + '">\n<meta name="robots" content="noindex">\n<title>' + esc(meta.title) + '</title>';
+    out.set('404.html', fill(SHELL, { lang: 'en', R: SITE_PATH, home: SITE_PATH, head, pre: '<div id="pre"><h1>' + esc(meta.h1) + '</h1>' + body + '</div>', VV, path: '' }));
+  }
+  return { out, pages, LANGS };
+}
+
+function fill(shell, v) {
+  return shell.replace('{LANG}', v.lang).replace(/\{R\}/g, v.R).replace('{HOME}', v.home).replace('<!--HEAD-->', v.head).replace('<!--PRE-->', v.pre)
+    .replace(/\{V:([a-z.-]+)\}/g, (_, f) => v.VV[f] || '0').replace('data-tt-page>', 'data-tt-page data-tt-path="' + esc(v.path) + '">');
+}
+
+function jsonLd(r, crumbs, o) {
+  const items = [];
+  if (r.kind === 'home') {
+    items.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'TwistMentor', url: SITE + '/' + o.own, inLanguage: o.R.HREFLANG[o.lang] });
+    items.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'TwistMentor', url: SITE + '/', logo: SITE + '/icon-512.png' });
+  } else {
+    items.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + '/' + o.R.withLang(o.lang, p) })) });
+  }
+  return items.map((x) => '<script type="application/ld+json">' + JSON.stringify(x).replace(/</g, '\\u003c') + '</script>').join('\n');
+}
+
+// ---------- pages without an app screen: all sets, notation, methods, privacy, the trust pages ----------
+function pageBody(r, o) {
+  const { t, ui, link, S, R, RT, SEO, setLine, lang } = o;
+  const L = SEO.L[lang], b = [];
+  const lead = (s) => b.push('<p class="lead">' + esc(s) + '</p>');
+  const draft = (s) => b.push('<div class="draft"><p><b>' + esc(ui.draft) + '</b></p>' + (s ? '<p>' + esc(s) + '</p>' : '') + '</div>');
+  switch (r.page) {
+    case 'algs': {
+      lead(SEO.meta(r, lang, t, { site: S, routes: RT }).description);
+      for (const p of R.PUZZLES) {
+        const sets = S.ALGSETS.filter((s) => S.famOf(s) === p);
+        if (!sets.length) continue;
+        b.push('<h2>' + esc(p === '3x3' ? L.cube3 : p) + '</h2><ul class="links">' + sets.map((s) => '<li>' + setLine(s) + '</li>').join('') + '</ul>');
+      }
+      break;
+    }
+    case 'notation': {
+      lead(L.pages.notation[1]);
+      for (const [p, rows] of Object.entries(S.NOTE.NOTATION)) {
+        b.push('<h2>' + esc(p === '3x3' ? L.cube3 : p) + '</h2><table><tr><th>' + esc(ui.letters) + '</th><th>' + esc(ui.meaning) + '</th></tr>' + rows.map(([k, d]) => '<tr><td><code class="notr">' + esc(k) + '</code></td><td>' + esc(t(d)) + '</td></tr>').join('') + '</table>');
+      }
+      b.push('<h2>' + esc(ui.words) + '</h2><table>' + S.WORDS.map(([w, d]) => '<tr><th>' + esc(t(w)) + '</th><td>' + esc(t(d)) + '</td></tr>').join('') + '</table>');
+      b.push('<p>' + link('practice/moves/', SEO.L[lang].tools.DRILL[0].split(/[:：]/)[0]) + '</p>');
+      break;
+    }
+    case 'methods': {
+      lead(L.pages.methods[1]);
+      for (const m of S.METHOD_INFO) {
+        b.push('<h2>' + esc(t(m.n)) + '</h2><p>' + esc(t(m.text)) + '</p>');
+        const cos = S.COURSE_PATH.filter((x) => x.fam === '3x3' && S.COURSES.find((y) => (y.id || 'Beginner') === x.id) && (x.id === m.id || (m.id === 'CFOP' && x.id === 'CFOP2')));
+        const sets = S.PATH.filter((x) => x.m === m.id).map((x) => S.ALGSETS.find((s) => s.id === x.id)).filter(Boolean);
+        const li = cos.map((x) => '<li>' + link(RT.coursePath(S.COURSES.find((y) => (y.id || 'Beginner') === x.id)), SEO.courseName(S.COURSES.find((y) => (y.id || 'Beginner') === x.id), lang, t, S)) + ' · ' + esc(t(x.line)) + '</li>').concat(sets.map((s) => '<li>' + setLine(s) + '</li>'));
+        if (li.length) b.push('<ul class="links">' + li.join('') + '</ul>');
+      }
+      const alt = S.COURSE_PATH.filter((x) => x.fam === '3x3' && x.grp !== 'main' && !S.METHOD_INFO.some((m) => m.id === x.id));
+      if (alt.length) b.push('<h2>' + esc(ui.courses) + '</h2><ul class="links">' + alt.map((x) => { const co = S.COURSES.find((y) => (y.id || 'Beginner') === x.id); return co ? '<li>' + link(RT.coursePath(co), SEO.courseName(co, lang, t, S)) + ' · ' + esc(t(x.line)) + '</li>' : ''; }).join('') + '</ul>');
+      break;
+    }
+    case 'privacy': {
+      for (const line of S.PRIVACY) b.push('<p>' + esc(t(line)) + '</p>');
+      break;
+    }
+    case 'contact': {
+      lead(L.pages.contact[1]);
+      b.push('<h2>' + esc(ui.report) + '</h2><p>' + esc(ui.reportText) + '</p><p><a href="' + esc(REPORT_AT) + '" rel="nofollow">' + esc(ui.report) + '</a></p>');
+      draft('');
+      break;
+    }
+    case 'about': lead(L.pages.about[1]); b.push('<p>' + esc(t('Free. No account. No ads. Works offline.')) + '</p>'); draft('[Your own words: who you are as the maker of the site (as much or as little as you want to say), why you made it, since when.]'); break;
+    case 'how': {
+      lead(L.pages.how[1]);
+      // the one fact this page states today (test/sets-test.js, test/findcase-test.js and the course tests); English until translated
+      b.push('<h2>' + esc(ui.algs) + '</h2><p lang="en">A program turns a model cube through the algorithms of the courses and of many algorithm sets and checks that each one solves its case. These checks are run before an update is put online.</p>');
+      draft('[Your own words: who writes and checks the courses, how the translations are made and checked, where the algorithms come from in general, how mistakes are fixed.]');
+      break;
+    }
+    case 'notice': lead(L.pages.notice[1]); draft('[The legal details that your country asks of a website owner, if any. Nothing is shown here until you fill it in.]'); break;
+    default: lead(SEO.meta(r, lang, t, { site: S, routes: RT }).description);
+  }
+  return b.join('\n');
+}
+
+// ---------- sitemaps and robots.txt ----------
+function gitDate(f) { try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch (e) { return ''; } }
+function sitemaps(pages, out) {
+  const xml = (urls) => '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls.join('\n') + '\n</urlset>\n';
+  const maps = [];
+  for (const lang of CFG.INDEX_LANGS) {
+    const urls = pages.filter((p) => p.lang === lang && p.listed).map((p) => '  <url><loc>' + esc(p.canonical) + '</loc>' + (p.alternates.length > 1 ? p.alternates.map(([h, u]) => '<xhtml:link rel="alternate" hreflang="' + h + '" href="' + esc(u) + '"/>').join('') : '') + '</url>');
+    out.set('sitemaps/' + lang + '.xml', xml(urls)); maps.push('sitemaps/' + lang + '.xml');
+  }
+  const news = fs.readdirSync(path.join(ROOT, 'news')).filter((f) => f.endsWith('.html')).sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
+  out.set('sitemaps/news.xml', xml(news.map((f) => { const d = gitDate('news/' + f); return '  <url><loc>' + esc(SITE + '/news/' + (f === 'index.html' ? '' : f)) + '</loc>' + (d ? '<lastmod>' + d + '</lastmod>' : '') + '</url>'; })));
+  maps.push('sitemaps/news.xml');
+  out.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + maps.map((m) => '  <sitemap><loc>' + esc(SITE + '/' + m) + '</loc></sitemap>').join('\n') + '\n</sitemapindex>\n');
+  const AI = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'Meta-ExternalAgent'];
+  out.set('robots.txt', 'User-agent: *\nAllow: /\n' + (CFG.AI_BOTS ? '' : '\n' + AI.map((a) => 'User-agent: ' + a).join('\n') + '\nDisallow: /\n') + '\nSitemap: ' + SITE + '/sitemap.xml\n');
+}
+
+// ---------- Cloudflare files (only when HOST is 'cloudflare'): written as drafts in tools/cloudflare/ otherwise ----------
+function cloudflare(out) {
+  const headers = '# Cloudflare Pages: response headers (site-plan §14)\n' +
+    '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n' +
+    '# files with ?v= in their address never change: the version is part of the address\n' +
+    '/*.js\n  Cache-Control: public, max-age=300, stale-while-revalidate=86400\n/app.css\n  Cache-Control: public, max-age=300, stale-while-revalidate=86400\n' +
+    '/sw.js\n  Cache-Control: no-cache\n/*.png\n  Cache-Control: public, max-age=604800\n\n' +
+    '# the preview addresses (*.pages.dev) must never be listed in search: only that host gets noindex\n' +
+    'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n';
+  const redirects = '# Cloudflare Pages: old addresses -> new ones (301). Old # links are handled by the app itself.\n/index.html / 301\n';
+  if (CFG.HOST === 'cloudflare') { out.set('_headers', headers); out.set('_redirects', redirects); }
+  else { out.set('tools/cloudflare/_headers', headers); out.set('tools/cloudflare/_redirects', redirects); }
+}
+
+// the base address also lives in the news pages and their feed: the same switch changes it there
+function newsBase() {
+  const OLD = 'https://nemrolt.github.io/twisttutor/';
+  if (SITE + '/' === OLD) return 0;
+  let n = 0;
+  for (const f of fs.readdirSync(path.join(ROOT, 'news')).filter((x) => /\.(html|xml)$/.test(x))) {
+    const p = path.join(ROOT, 'news', f), s = fs.readFileSync(p, 'utf8'), next = s.split(OLD).join(SITE + '/');
+    if (next !== s) { fs.writeFileSync(p, next); n++; }
+  }
+  return n;
+}
+
+// the news articles link to the app with old # links (../#course=BLD): they get the real addresses (no redirect on the way)
+function newsLinks() {
+  const c = sandbox('en'), RT = c.TT_ROUTES.make(c.TT_SITE); RT.gearPaths(c.GEAR);
+  let n = 0;
+  for (const f of fs.readdirSync(path.join(ROOT, 'news')).filter((x) => x.endsWith('.html'))) {
+    const p = path.join(ROOT, 'news', f), s = fs.readFileSync(p, 'utf8');
+    const next = s.replace(/href="\.\.\/(?:index\.html)?(#[^"]+)"/g, (all, hash) => { const to = RT.fromHash(hash.replace(/&amp;/g, '&'), c.GEAR); return to === null || to === undefined ? all : 'href="../' + esc(to) + '"'; });
+    if (next !== s) { fs.writeFileSync(p, next); n++; }
+  }
+  return n;
+}
+
+// ---------- write, and remove pages of an earlier build that no longer exist ----------
+function write(out) {
+  const LIST = path.join(ROOT, 'tools', 'built-files.txt');
+  const before = fs.existsSync(LIST) ? fs.readFileSync(LIST, 'utf8').split('\n').filter(Boolean) : [];
+  let changed = 0;
+  for (const [f, s] of out) {
+    const p = path.join(ROOT, f);
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== s) { fs.writeFileSync(p, s); changed++; }
+  }
+  const gone = before.filter((f) => !out.has(f));
+  for (const f of gone) { // only files this script made itself (listed in built-files.txt); never anything else
+    const p = path.join(ROOT, f);
+    if (fs.existsSync(p) && /index\.html$|\.xml$|^pics\/.*\.svg$/.test(f)) { fs.unlinkSync(p); let d = path.dirname(p); while (d.startsWith(ROOT) && d !== ROOT && fs.readdirSync(d).length === 0) { fs.rmdirSync(d); d = path.dirname(d); } }
+  }
+  fs.writeFileSync(LIST, [...out.keys()].sort().join('\n') + '\n');
+  return { changed, removed: gone.length };
+}
+
+const t0 = Date.now();
+const { out, pages, LANGS } = buildAll();
+sitemaps(pages, out);
+cloudflare(out);
+const newsChanged = newsBase() + newsLinks();
+const w = write(out);
+fs.writeFileSync(path.join(ROOT, 'tools', 'pages.json'), JSON.stringify(pages.map(({ lang, path: p, listed, title, description, canonical, alternates, kind }) => ({ lang, path: p, listed, title, description, canonical, alternates, kind }))));
+const listedN = pages.filter((p) => p.listed).length;
+console.log('pages: ' + pages.length + ' (' + LANGS.length + ' languages), listed in search: ' + listedN + ', files written/changed: ' + w.changed + ', removed: ' + w.removed + (newsChanged ? ', news files updated: ' + newsChanged : '') + ', ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
+if (!process.argv.includes('--no-check')) {
+  const r = await import('./check-pages.mjs');
+  const bad = await r.check({ quiet: false });
+  if (bad) { console.error('STOP: ' + bad + ' problem(s) found. Do not upload until they are fixed.'); process.exit(1); }
+}

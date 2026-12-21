@@ -72,6 +72,6 @@ check(/navigator\.share\(\{ title: 'TwistMentor', text, url: link \}\)/.test(app
 check(/'I solved the \{p\} in \{t\}\. Can you beat me\?'/.test(app), 'the shared message says plainly what it is');
 const sw = fs.readFileSync(dir + '/sw.js', 'utf8'), html = fs.readFileSync(dir + '/index.html', 'utf8');
 { const load = fs.readFileSync(dir + '/tt-load.js', 'utf8'), start = (load.match(/start: \[[^\n]*/) || [''])[0];
-  check(/importScripts\('tt-load\.js'\)/.test(sw) && /TT_PARTS\.start/.test(sw) && html.indexOf('src="tt-load.js"') > 0 && start.indexOf("'duel.js'") > 0 && start.indexOf("'duel.js'") < start.indexOf("'app.js'"), 'duel.js is loaded before app.js and kept for offline use'); }
+  check(/importScripts\('tt-load\.js'\)/.test(sw) && /TT_PARTS\.start/.test(sw) && /src="tt-load\.js(\?v=[0-9a-f]+)?"/.test(html) && start.indexOf("'duel.js'") > 0 && start.indexOf("'duel.js'") < start.indexOf("'app.js'"), 'duel.js is loaded before app.js and kept for offline use'); }
 console.log(`${checks} checks: ${bad} problems`);
 process.exitCode = bad ? 1 : 0;

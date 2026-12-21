@@ -13,32 +13,53 @@
     'data/extra.js', 'data/extra2.js', 'data/learn.js', 'data/more.js', 'data/other.js', 'data/sq1.js', 'data/extra3.js', 'data/extra4.js', 'data/extra5.js'];
   var PARTS = {
     // the app ({lang} = the page's language file, left out for English)
-    start: ['i18n.js', '{lang}'].concat(DATA, ['data/stepvideos.js', 'cube.js', 'logo.js', 'bld.js', 'solver.js', 'findcase.js', 'puzzles.js', 'analyze.js', 'print/button.js', 'guide.js', 'duel.js', 'app.js']),
+    start: ['i18n.js', '{lang}'].concat(DATA, ['data/stepvideos.js', 'data/site.js', 'routes.js', 'cube.js', 'logo.js', 'bld.js', 'solver.js', 'findcase.js', 'puzzles.js', 'analyze.js', 'print/button.js', 'guide.js', 'duel.js', 'app.js']),
     // the printable sheet (print.html)
-    print: ['i18n.js', '{lang}'].concat(DATA, ['cube.js', 'puzzles.js', 'print/sheet.js']),
+    print: ['i18n.js', '{lang}'].concat(DATA, ['data/site.js', 'cube.js', 'puzzles.js', 'print/picture.js', 'print/sheet.js']),
     gear: ['data/gear.js', '{lang:gear}'], // the buying guide: 600 KB that only the buying guide uses
     scan: ['scan.js', 'scancube.js', 'scanpuz.js', 'scanlive.js'], // the camera scan
     solve: ['solver4.js', 'solver5.js', 'megasolver.js'], // "solve my puzzle" for the 4x4, 5x5 and Megaminx
+    seo: ['data/seo.js'], // page titles in 8 languages: only needed when the app changes the screen (the pre-made page already has its own)
   };
   // which parts each kind of screen fetches when it opens (read by tools/measure.mjs; the app asks with TT.need)
   window.TT_PARTS = { start: PARTS.start.filter(function (f) { return f.charAt(0) !== '{'; }), views: { home: [], course: [], set: [], timer: [], scan: PARTS.scan.concat(PARTS.solve), gear: PARTS.gear.filter(function (f) { return f.charAt(0) !== '{'; }) } };
+  // file -> version (a short hash of its content), written here by tools/build.mjs: a changed file gets a new address,
+  // so browsers and the offline copy may keep the old one without asking the server again
+  var V = /*V*/{"analyze.js":"f9da063e","app.js":"ab0192b0","bld.js":"70361fe2","cube.js":"7f80d972","data/algs.js":"b130fd9e","data/extra.js":"ff66e4eb","data/extra2.js":"c588d1bb","data/extra3.js":"e65c8602","data/extra4.js":"fd17decb","data/extra5.js":"58d20eb2","data/gear.js":"89a99578","data/learn.js":"73651491","data/more.js":"4e30e9ff","data/other.js":"610b74d4","data/seo.js":"88f8a4a1","data/sets10.js":"16cab8aa","data/sets11.js":"1610b73e","data/sets2.js":"756580c9","data/sets3.js":"809cf308","data/sets4.js":"d2a8afed","data/sets5.js":"6ac56f71","data/sets6.js":"27e018e1","data/sets7.js":"ed1cbc04","data/sets8.js":"6d259b4b","data/sets9.js":"4ea45b46","data/site.js":"78d6d7e3","data/sq1.js":"96662164","data/stepvideos.js":"42693e1f","duel.js":"2013576d","findcase.js":"23e94d06","guide.js":"8c35d423","i18n.js":"03535645","lang/de.gear.js":"e4571620","lang/de.js":"72ae8f39","lang/es.gear.js":"13924df6","lang/es.js":"d482b57e","lang/hi.gear.js":"282aca53","lang/hi.js":"751db701","lang/ja.gear.js":"252910f7","lang/ja.js":"33157e94","lang/pt.gear.js":"45ac9785","lang/pt.js":"fee32ac2","lang/vi.gear.js":"7ef202a2","lang/vi.js":"fd89ba1c","lang/zh.gear.js":"495a6470","lang/zh.js":"ddd018c8","logo.js":"276d66e7","megasolver.js":"7018843c","print/button.js":"20e36ce5","print/picture.js":"51d4ba4e","print/sheet.js":"9446d767","puzzles.js":"1268a6e9","routes.js":"ae090650","scan.js":"4cdd82d9","scancube.js":"78f37355","scanlive.js":"a889519c","scanpuz.js":"71056b7f","solver.js":"f8c4eebd","solver4.js":"31e1d487","solver5.js":"e26d2814"}/*V*/;
+  window.TT_FILE_V = V;
   if (window.TT_MEASURE) return;
 
-  var me = document.currentScript || document.querySelector('script[src$="tt-load.js"]');
+  var me = document.currentScript || document.querySelector('script[src*="tt-load.js"]');
   var BASE = me ? me.src.replace(/tt-load\.js(?:[?#].*)?$/, '') : new URL('./', location.href).href;
-  var V = window.TT_V || {}; // file -> version, written into the page by tools/build.mjs (an unknown file loads without one)
   var url = function (f) { return BASE + f + (V[f] ? '?v=' + V[f] : ''); };
+  // the page's own files (icon, manifest, logo) are written relative to the page; the app changes the address without loading
+  // a new page, which would make the browser look for them in the wrong folder: they get their full address now
+  [].forEach.call(document.querySelectorAll('head link[href]:not([rel=canonical]):not([rel=alternate]), #logo img'), function (e) {
+    var k = e.tagName === 'IMG' ? 'src' : 'href', v = e.getAttribute(k) || '';
+    if (v && !/^([a-z]+:|\/)/i.test(v)) e.setAttribute(k, e[k]);
+  });
 
-  // The page's language: the first folder of the address (/de/...), else the saved choice, else the browser's language.
-  var rel = location.href.indexOf(BASE) === 0 ? location.href.slice(BASE.length) : location.pathname.replace(/^\//, '');
+  // The page's language: the first folder of the address (/de/...); no folder = English.
+  // On the home page a language chosen earlier (saved as tt-lang) opens that language's home page instead.
+  var part = (me && me.getAttribute('data-part')) || 'start';
+  var rel = location.href.replace(/[?#].*$/, ''); rel = rel.indexOf(BASE) === 0 ? rel.slice(BASE.length) : location.pathname.replace(/^\//, '');
   var first = (/^([a-z]{2})(?:\/|$)/.exec(rel) || [])[1];
   var lang = first && LANGS.indexOf(first) > 0 ? first : '';
   var inPath = !!lang;
-  if (!lang) {
-    try { lang = localStorage.getItem('tt-lang') || ''; } catch (e) { /* blocked */ }
-    var q = /[?&]lang=([a-z]{2})\b/.exec(location.search); if (!lang && q) lang = q[1];
-    if (!lang) lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  var saved = '';
+  try { saved = localStorage.getItem('tt-lang') || ''; } catch (e) { /* blocked */ }
+  var q = (/[?&]lang=([a-z]{2})\b/.exec(location.search) || [])[1] || '';
+  if (!lang && part === 'print') { // the printable sheet: the language the app asked for, else the saved one, else the browser's
+    lang = q || saved || (navigator.language || 'en').slice(0, 2).toLowerCase();
     if (LANGS.indexOf(lang) < 0) lang = 'en';
+  } else if (!lang) {
+    lang = 'en';
+    var want = saved || q;
+    var made = document.documentElement.hasAttribute('data-tt-page'); // a page made by tools/build.mjs: the language folders exist
+    if (made && want && want !== 'en' && LANGS.indexOf(want) > 0 && (rel === '' || rel === 'index.html')) {
+      location.replace(BASE + want + '/' + location.hash);
+      return;
+    }
   }
   window.TT_LANG_CODE = lang;
   var fill = function (list) {
@@ -80,13 +101,13 @@
     },
     has: function (name) { return fill(PARTS[name] || []).every(function (f) { return seen[f] && seen[f].done; }); },
   };
-  var part = (me && me.getAttribute('data-part')) || 'start';
   var list = fill(PARTS[part]);
   list.forEach(function (f) { add(f).catch(function () {}); });
   // when the last start file has run: translate the page (i18n.js) and say the app is ready
   add(list[list.length - 1]).then(function () {
     if (window.i18n && window.i18n.boot) window.i18n.boot();
     document.documentElement.classList.add('tt-ready');
+    try { performance.mark('tt-ready'); } catch (e) { /* old browser */ }
     // the offline copy (only from a web address, not from a file on disk)
     if (part === 'start' && 'serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register(BASE + 'sw.js').catch(function () { /* storage blocked: online only */ });
     try { window.dispatchEvent(new Event('tt-ready')); } catch (e) { /* old browser */ }

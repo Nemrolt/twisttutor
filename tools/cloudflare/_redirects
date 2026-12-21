@@ -1,0 +1,2 @@
+# Cloudflare Pages: old addresses -> new ones (301). Old # links are handled by the app itself.
+/index.html / 301

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-tt-page data-tt-path="zh/algs/megaminx-4lll/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="分四步还原最后一面。 Megaminx全部39种Megaminx 四步完成最后一层情况，附图片和最佳公式。在免费训练器里练习。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/zh/algs/megaminx-4lll/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Megaminx 四步完成最后一层公式：全部39种情况（附图） - TwistMentor">
+<meta property="og:description" content="分四步还原最后一面。 Megaminx全部39种Megaminx 四步完成最后一层情况，附图片和最佳公式。在免费训练器里练习。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/zh/algs/megaminx-4lll/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Megaminx 四步完成最后一层公式：全部39种情况（附图） - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nemrolt.github.io/twisttutor/zh/"},{"@type":"ListItem","position":2,"name":"Megaminx","item":"https://nemrolt.github.io/twisttutor/zh/megaminx/"},{"@type":"ListItem","position":3,"name":"公式","item":"https://nemrolt.github.io/twisttutor/zh/algs/"},{"@type":"ListItem","position":4,"name":"Megaminx 四步完成最后一层公式：全部39种情况（附图）","item":"https://nemrolt.github.io/twisttutor/zh/algs/megaminx-4lll/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/megaminx/">Megaminx</a> › <a href="../../../zh/algs/">公式</a> › <span aria-current="page">Megaminx 四步完成最后一层公式：全部39种情况（附图）</span></nav><h1>Megaminx 四步完成最后一层公式：全部39种情况（附图）</h1><p class="lead">分四步还原最后一面。</p><p>分四次看来还原最后一面：把棱块转到朝上，把角块转到朝上，把棱块放到位，把角块放到位。学完教程后是不错的下一步。</p>
+<h2>1 · 把棱块翻到顶面</h2>
+<ul class="cases"><li><img src="../../../pics/megaminx-4lll/eo1.svg" alt="EO1的图片" width="96" height="96" loading="lazy" decoding="async"><b>EO1</b><br><code class="notr">F R U R' U' F'</code></li><li><img src="../../../pics/megaminx-4lll/eo2.svg" alt="EO2的图片" width="96" height="96" loading="lazy" decoding="async"><b>EO2</b><br><code class="notr">F U R U' R' F'</code></li><li><img src="../../../pics/megaminx-4lll/eo3.svg" alt="EO3的图片" width="96" height="96" loading="lazy" decoding="async"><b>EO3</b><br><code class="notr">F R U2 R2' F R F' U2' F'</code></li></ul>
+<h2>2 · 把角块翻到顶面</h2>
+<ul class="cases"><li><img src="../../../pics/megaminx-4lll/co-1.svg" alt="CO 1的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 1</b><br><code class="notr">R U R' U R U R' U2' R U' R'</code></li><li><img src="../../../pics/megaminx-4lll/co-2.svg" alt="CO 2的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 2</b><br><code class="notr">F R U2 R' U' R U' R' F'</code></li><li><img src="../../../pics/megaminx-4lll/co-3.svg" alt="CO 3的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 3</b><br><code class="notr">R U2 R' U R U2 R'</code></li><li><img src="../../../pics/megaminx-4lll/co-4.svg" alt="CO 4的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 4</b><br><code class="notr">R U R' U' R' F R U R U' R' F'</code></li><li><img src="../../../pics/megaminx-4lll/co-5.svg" alt="CO 5的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 5</b><br><code class="notr">R U R' U R U2' R'</code></li><li><img src="../../../pics/megaminx-4lll/co-6.svg" alt="CO 6的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 6</b><br><code class="notr">R' U' R U' R' U2 R</code></li><li><img src="../../../pics/megaminx-4lll/co-7.svg" alt="CO 7的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 7</b><br><code class="notr">R U2 R' U' R U' R'</code></li><li><img src="../../../pics/megaminx-4lll/co-8.svg" alt="CO 8的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 8</b><br><code class="notr">R U R' U2 R U2 R'</code></li><li><img src="../../../pics/megaminx-4lll/co-9.svg" alt="CO 9的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 9</b><br><code class="notr">R U2 R' U' R U R' U' R U' R'</code></li><li><img src="../../../pics/megaminx-4lll/co-10.svg" alt="CO 10的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 10</b><br><code class="notr">R U R' U R U' R' U R U2' R'</code></li><li><img src="../../../pics/megaminx-4lll/co-11.svg" alt="CO 11的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 11</b><br><code class="notr">R U R' U R U R' U' R U2' R'</code></li><li><img src="../../../pics/megaminx-4lll/co-12.svg" alt="CO 12的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 12</b><br><code class="notr">R U2 R' U' R U' R2' U' R U' R' U2 R</code></li><li><img src="../../../pics/megaminx-4lll/co-13.svg" alt="CO 13的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 13</b><br><code class="notr">R U2 R2' U' R2 U' R2' U2 R</code></li><li><img src="../../../pics/megaminx-4lll/co-14.svg" alt="CO 14的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 14</b><br><code class="notr">R' U2' R2 U R2' U R2 U2' R'</code></li><li><img src="../../../pics/megaminx-4lll/co-15.svg" alt="CO 15的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 15</b><br><code class="notr">R U R' U2 R U2' R' U R U2' R'</code></li><li><img src="../../../pics/megaminx-4lll/co-16.svg" alt="CO 16的图片" width="96" height="96" loading="lazy" decoding="async"><b>CO 16</b><br><code class="notr">R U2 R' U' R U2 R' U2' R U' R'</code></li></ul>
+<h2>3 · 棱块归位</h2>
+<ul class="cases"><li><img src="../../../pics/megaminx-4lll/ep-1.svg" alt="EP 1的图片" width="96" height="96" loading="lazy" decoding="async"><b>EP 1</b><br><code class="notr">R2 U2' R2' U' R2 U2' R2'</code></li><li><img src="../../../pics/megaminx-4lll/ep-2.svg" alt="EP 2的图片" width="96" height="96" loading="lazy" decoding="async"><b>EP 2</b><br><code class="notr">R2 U2 R2' U R2 U2 R2'</code></li><li><img src="../../../pics/megaminx-4lll/ep-3.svg" alt="EP 3的图片" width="96" height="96" loading="lazy" decoding="async"><b>EP 3</b><br><code class="notr">R U R' F' R U R' U' R' F R2 U' R'</code></li><li><img src="../../../pics/megaminx-4lll/ep-4.svg" alt="EP 4的图片" width="96" height="96" loading="lazy" decoding="async"><b>EP 4</b><br><code class="notr">R U R' U R' U' R2 U' R' U R' U R U2'</code></li><li><img src="../../../pics/megaminx-4lll/ep-5.svg" alt="EP 5的图片" width="96" height="96" loading="lazy" decoding="async"><b>EP 5</b><br><code class="notr">L R U2 L' U R' L U' R U2 L' U2 R'</code></li></ul>
+<h2>4 · 角块归位</h2>
+<ul class="cases"><li><img src="../../../pics/megaminx-4lll/cp-1.svg" alt="CP 1的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 1</b><br><code class="notr">R' BR' R BR R' F' R BR' R' BR F R</code></li><li><img src="../../../pics/megaminx-4lll/cp-2.svg" alt="CP 2的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 2</b><br><code class="notr">R' F' BR' R BR R' F R BR' R' BR R</code></li><li><img src="../../../pics/megaminx-4lll/cp-3.svg" alt="CP 3的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 3</b><br><code class="notr">BR' R' U L U' R' U L' U' R2 BR</code></li><li><img src="../../../pics/megaminx-4lll/cp-4.svg" alt="CP 4的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 4</b><br><code class="notr">BR' R2' U L U' R U L' U' R BR</code></li><li><img src="../../../pics/megaminx-4lll/cp-5.svg" alt="CP 5的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 5</b><br><code class="notr">L' R U2 R' U' R U R' U' R U R' U' R U' R' L</code></li><li><img src="../../../pics/megaminx-4lll/cp-6.svg" alt="CP 6的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 6</b><br><code class="notr">R U R' U R' U' R F' R U R' U' R' F R2 U' R2' U R U'</code></li><li><img src="../../../pics/megaminx-4lll/cp-7.svg" alt="CP 7的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 7</b><br><code class="notr">R2 U R' U' y R U R' U' R U R' U' R U R' y' R U' R2'</code></li><li><img src="../../../pics/megaminx-4lll/cp-8.svg" alt="CP 8的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 8</b><br><code class="notr">F R U2 R' U' R U' R' F' R' y' R' U' R U' R' U2 R BR U'</code></li><li><img src="../../../pics/megaminx-4lll/cp-9.svg" alt="CP 9的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 9</b><br><code class="notr">R U R' U R' U' R2 U' R' U R' U R U R U R' U R' U' R2 U' R' U R' U R U</code></li><li><img src="../../../pics/megaminx-4lll/cp-10.svg" alt="CP 10的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 10</b><br><code class="notr">R2 U2 R2' U' R2 U' R2' y' R2' U' R2 U' R2' U2 R2</code></li><li><img src="../../../pics/megaminx-4lll/cp-11.svg" alt="CP 11的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 11</b><br><code class="notr">R2' U2' R2 U R2' U R2 y R2 U R2' U R2 U2' R2'</code></li><li><img src="../../../pics/megaminx-4lll/cp-12.svg" alt="CP 12的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 12</b><br><code class="notr">R2 U2' R2' U' R2 U2' R' U R' U' R' F R2 U' R' U' R U R' F'</code></li><li><img src="../../../pics/megaminx-4lll/cp-13.svg" alt="CP 13的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 13</b><br><code class="notr">R' U2 R U' R' U2 R U2' R' U' R U2' R' U R U2' R' U R</code></li><li><img src="../../../pics/megaminx-4lll/cp-14.svg" alt="CP 14的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 14</b><br><code class="notr">R2 U2' R2' U' R2 U R2' U' R2 U R2' U' R2 U2' R2'</code></li><li><img src="../../../pics/megaminx-4lll/cp-15.svg" alt="CP 15的图片" width="96" height="96" loading="lazy" decoding="async"><b>CP 15</b><br><code class="notr">R2 U2 R2' U R2 U' R2' U R2 U' R2' U R2 U2 R2'</code></li></ul>
+<p><a href="../../../zh/trainer/">在训练器里练习</a></p>
+<h2>接下来学什么</h2><ul class="links"><li><a href="../../../zh/algs/megaminx-oll/">Megaminx OLL</a> <small>(259 种情况)</small> · 四个步骤里的前两步合成一步。</li></ul><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a></p><p>本页的其他语言版本: <a href="../../../algs/megaminx-4lll/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/megaminx-4lll/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/megaminx-4lll/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/megaminx-4lll/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/megaminx-4lll/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/megaminx-4lll/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/algs/megaminx-4lll/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

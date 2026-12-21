@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi" data-tt-page data-tt-path="vi/algs/pll/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Tất cả viên mặt trên về đúng chỗ trong một lần. Đủ 21 trường hợp PLL cho rubik 3x3 với hình ảnh và công thức tốt nhất.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/vi/algs/pll/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Công thức PLL: đủ 21 trường hợp có hình - TwistMentor">
+<meta property="og:description" content="Tất cả viên mặt trên về đúng chỗ trong một lần. Đủ 21 trường hợp PLL cho rubik 3x3 với hình ảnh và công thức tốt nhất.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/vi/algs/pll/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Công thức PLL: đủ 21 trường hợp có hình - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://nemrolt.github.io/twisttutor/vi/"},{"@type":"ListItem","position":2,"name":"Rubik 3x3","item":"https://nemrolt.github.io/twisttutor/vi/3x3/"},{"@type":"ListItem","position":3,"name":"Công thức","item":"https://nemrolt.github.io/twisttutor/vi/algs/"},{"@type":"ListItem","position":4,"name":"Công thức PLL: đủ 21 trường hợp có hình","item":"https://nemrolt.github.io/twisttutor/vi/algs/pll/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../vi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../../vi/">Trang chủ</a> › <a href="../../../vi/3x3/">Rubik 3x3</a> › <a href="../../../vi/algs/">Công thức</a> › <span aria-current="page">Công thức PLL: đủ 21 trường hợp có hình</span></nav><h1>Công thức PLL: đủ 21 trường hợp có hình</h1><p class="lead">Tất cả viên mặt trên về đúng chỗ trong một lần.</p><p>Bộ đầy đủ: 21 trường hợp, mỗi trường hợp giải bằng một công thức, nên bước cuối chỉ cần nhìn một lần. Hãy học nó trước OLL đầy đủ, mỗi tuần hai hoặc ba trường hợp mới.</p>
+<h2>Góc kề</h2>
+<ul class="cases"><li><a href="../../../vi/algs/pll/aa-perm/"><img src="../../../pics/pll/aa-perm.svg" alt="Hình Aa perm" width="96" height="96" loading="lazy" decoding="async"><b>Aa perm</b><br><code class="notr">x (R' U R') D2 (R U' R') D2 R2 x'</code></a></li><li><a href="../../../vi/algs/pll/ab-perm/"><img src="../../../pics/pll/ab-perm.svg" alt="Hình Ab perm" width="96" height="96" loading="lazy" decoding="async"><b>Ab perm</b><br><code class="notr">x R2' D2 (R U R') D2 (R U' R) x'</code></a></li><li><a href="../../../vi/algs/pll/f-perm/"><img src="../../../pics/pll/f-perm.svg" alt="Hình F perm" width="96" height="96" loading="lazy" decoding="async"><b>F perm</b><br><code class="notr">R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R</code></a></li><li><a href="../../../vi/algs/pll/ja-perm/"><img src="../../../pics/pll/ja-perm.svg" alt="Hình Ja perm" width="96" height="96" loading="lazy" decoding="async"><b>Ja perm</b><br><code class="notr">x R2 F R F' R U2 r' U r U2 x'</code></a></li><li><a href="../../../vi/algs/pll/jb-perm/"><img src="../../../pics/pll/jb-perm.svg" alt="Hình Jb perm" width="96" height="96" loading="lazy" decoding="async"><b>Jb perm</b><br><code class="notr">(R U R' F') (R U R' U') R' F R2 U' R' U'</code></a></li><li><a href="../../../vi/algs/pll/ra-perm/"><img src="../../../pics/pll/ra-perm.svg" alt="Hình Ra perm" width="96" height="96" loading="lazy" decoding="async"><b>Ra perm</b><br><code class="notr">(R U' R' U') R U (R D R') U' (R D' R') U2 R' U'</code></a></li><li><a href="../../../vi/algs/pll/rb-perm/"><img src="../../../pics/pll/rb-perm.svg" alt="Hình Rb perm" width="96" height="96" loading="lazy" decoding="async"><b>Rb perm</b><br><code class="notr">(R' U2 R U2) R' F (R U R' U') R' F' R2</code></a></li><li><a href="../../../vi/algs/pll/t-perm/"><img src="../../../pics/pll/t-perm.svg" alt="Hình T perm" width="96" height="96" loading="lazy" decoding="async"><b>T perm</b><br><code class="notr">(R U R' U') R' F R2 U' R' U' (R U R' F')</code></a></li></ul>
+<h2>Góc chéo</h2>
+<ul class="cases"><li><a href="../../../vi/algs/pll/e-perm/"><img src="../../../pics/pll/e-perm.svg" alt="Hình E perm" width="96" height="96" loading="lazy" decoding="async"><b>E perm</b><br><code class="notr">x' (R U' R' D) (R U R' D') (R U R' D) (R U' R' D') x</code></a></li><li><a href="../../../vi/algs/pll/na-perm/"><img src="../../../pics/pll/na-perm.svg" alt="Hình Na perm" width="96" height="96" loading="lazy" decoding="async"><b>Na perm</b><br><code class="notr">(R U R' U) (R U R' F' R U R' U' R' F R2 U' R') (U2 R U' R')</code></a></li><li><a href="../../../vi/algs/pll/nb-perm/"><img src="../../../pics/pll/nb-perm.svg" alt="Hình Nb perm" width="96" height="96" loading="lazy" decoding="async"><b>Nb perm</b><br><code class="notr">r' D' F r U' r' F' D r2 U r' U' r' F r F'</code></a></li><li><a href="../../../vi/algs/pll/v-perm/"><img src="../../../pics/pll/v-perm.svg" alt="Hình V perm" width="96" height="96" loading="lazy" decoding="async"><b>V perm</b><br><code class="notr">(R' U R' U') (R D' R' D) R' U D' R2 U' R2 D R2</code></a></li><li><a href="../../../vi/algs/pll/y-perm/"><img src="../../../pics/pll/y-perm.svg" alt="Hình Y perm" width="96" height="96" loading="lazy" decoding="async"><b>Y perm</b><br><code class="notr">F (R U' R' U') (R U R' F') (R U R' U') (R' F R F')</code></a></li></ul>
+<h2>G perm</h2>
+<ul class="cases"><li><a href="../../../vi/algs/pll/ga-perm/"><img src="../../../pics/pll/ga-perm.svg" alt="Hình Ga perm" width="96" height="96" loading="lazy" decoding="async"><b>Ga perm</b><br><code class="notr">R2 U R' U R' U' R U' R2 D U' R' U R D'</code></a></li><li><a href="../../../vi/algs/pll/gb-perm/"><img src="../../../pics/pll/gb-perm.svg" alt="Hình Gb perm" width="96" height="96" loading="lazy" decoding="async"><b>Gb perm</b><br><code class="notr">R' U' R U D' R2 U R' U R U' R U' R2 D</code></a></li><li><a href="../../../vi/algs/pll/gc-perm/"><img src="../../../pics/pll/gc-perm.svg" alt="Hình Gc perm" width="96" height="96" loading="lazy" decoding="async"><b>Gc perm</b><br><code class="notr">R2 F2 R U2 R U2 R' F R U R' U' R' F R2</code></a></li><li><a href="../../../vi/algs/pll/gd-perm/"><img src="../../../pics/pll/gd-perm.svg" alt="Hình Gd perm" width="96" height="96" loading="lazy" decoding="async"><b>Gd perm</b><br><code class="notr">R U R' U' D R2 U' R U' R' U R' U R2 D'</code></a></li></ul>
+<h2>Hoán vị cạnh</h2>
+<ul class="cases"><li><a href="../../../vi/algs/pll/h-perm/"><img src="../../../pics/pll/h-perm.svg" alt="Hình H perm" width="96" height="96" loading="lazy" decoding="async"><b>H perm</b><br><code class="notr">M2 U' M2 U2 M2 U' M2</code></a></li><li><a href="../../../vi/algs/pll/ua-perm/"><img src="../../../pics/pll/ua-perm.svg" alt="Hình Ua perm" width="96" height="96" loading="lazy" decoding="async"><b>Ua perm</b><br><code class="notr">M2 U M U2 M' U M2</code></a></li><li><a href="../../../vi/algs/pll/ub-perm/"><img src="../../../pics/pll/ub-perm.svg" alt="Hình Ub perm" width="96" height="96" loading="lazy" decoding="async"><b>Ub perm</b><br><code class="notr">M2 U' M U2 M' U' M2</code></a></li><li><a href="../../../vi/algs/pll/z-perm/"><img src="../../../pics/pll/z-perm.svg" alt="Hình Z perm" width="96" height="96" loading="lazy" decoding="async"><b>Z perm</b><br><code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></a></li></ul>
+<p><a href="../../../vi/trainer/">Luyện với công cụ luyện tập</a></p>
+<h2>Nên học gì tiếp theo</h2><ul class="links"><li><a href="../../../vi/algs/oll/">OLL</a> <small>(57 trường hợp)</small> · Cả mặt trên thành vàng trong một lần.</li></ul><footer><p><a href="../../../vi/about/">Giới thiệu</a><a href="../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../vi/contact/">Liên hệ</a><a href="../../../vi/privacy/">Quyền riêng tư</a><a href="../../../vi/site-notice/">Thông tin pháp lý</a><a href="../../../news/">Tin tức rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../../algs/pll/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/pll/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/pll/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/pll/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../../hi/algs/pll/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/pll/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/pll/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

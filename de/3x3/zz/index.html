@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de" data-tt-page data-tt-path="de/3x3/zz/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Dreh zuerst jede Kante richtig, dann löse nur mit rechten, oberen und linken Drehungen. Eine ganze ZZ-Lösung in sechs Schritten.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/de/3x3/zz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="ZZ-Methode: Kurs Schritt für Schritt (Zauberwürfel) - TwistMentor">
+<meta property="og:description" content="Dreh zuerst jede Kante richtig, dann löse nur mit rechten, oberen und linken Drehungen. Eine ganze ZZ-Lösung in sechs Schritten.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/de/3x3/zz/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>ZZ-Methode: Kurs Schritt für Schritt (Zauberwürfel) - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://nemrolt.github.io/twisttutor/de/"},{"@type":"ListItem","position":2,"name":"Zauberwürfel (3x3)","item":"https://nemrolt.github.io/twisttutor/de/3x3/"},{"@type":"ListItem","position":3,"name":"ZZ-Methode: Kurs Schritt für Schritt (Zauberwürfel)","item":"https://nemrolt.github.io/twisttutor/de/3x3/zz/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../de/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../../de/">Start</a> › <a href="../../../de/3x3/">Zauberwürfel (3x3)</a> › <span aria-current="page">ZZ-Methode: Kurs Schritt für Schritt (Zauberwürfel)</span></nav><h1>ZZ-Methode: Kurs Schritt für Schritt (Zauberwürfel)</h1><p class="lead">Dreh zuerst jede Kante richtig, dann löse nur mit rechten, oberen und linken Drehungen. Eine ganze ZZ-Lösung in sechs Schritten.</p>
+<p>ZZ ist eine Speedcubing-Methode von 2006. Ihr Name kommt von den Anfangsbuchstaben des polnischen Cubers, der sie erfunden hat. Die große Idee: Gleich am Anfang drehst du alle Kanten richtig herum. Danach brauchen die ersten zwei Schichten nur drei Seiten: rechts (R), oben (U) und links (L).</p><p>Weil du nie die Vorder- oder Rückseite drehst und nie den ganzen Würfel, bleiben deine Hände an den Seiten und können schnell drehen. Das macht ZZ auch zu einer starken Methode zum Lösen mit einer Hand. Eine ganze Lösung dauert etwa 45 bis 60 Drehungen, je nachdem, wie du die letzte Schicht beendest.</p><p>Der schwere Teil ist der erste Schritt. Ihn in den 15 Sekunden der Inspektion zu planen, braucht Monate an Übung. Bis dahin kannst du ihn in zwei Teile teilen, und der Kurs zeigt dir, wie.</p>
+<p><a class="start" href="#step-1-plan">Kurs starten</a></p>
+<h2>Die Schritte</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-good-and-bad-edges">Good and bad edges</a></li><li><a href="#step-3-fixing-bad-edges">Fixing bad edges</a></li><li><a href="#step-4-eoline-and-eocross">EOLine and EOCross</a></li><li><a href="#step-5-first-two-layers-with-r-u-and-l">The first two layers with R, U and L</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<section id="step-1-plan"><h2>ZZ · Schritt 1 · Der Plan</h2>
+<p>Eine ZZ-Lösung hat drei Teile. Erst EOLine: Alle Kanten werden richtig herum gedreht, und zwei untere Kanten kommen nach Hause (vorne und hinten). Zweitens die ersten zwei Schichten, gebaut als ein Block links und ein Block rechts, nur mit R, U und L. Drittens die letzte Schicht mit Algorithmen.</p><p>Such dir eine Art aus, den Würfel zu halten, eine Farbe vorne und eine Farbe oben, und behalte sie die ganze Lösung lang. Du drehst den Würfel bei ZZ nie um.</p><p>Du solltest die Drehbuchstaben schon kennen und den Würfel mit irgendeiner Methode lösen können. Wenn du CFOP kennst, ist für dich nur der erste Schritt neu.</p>
+
+</section>
+<section id="step-2-good-and-bad-edges"><h2>ZZ · Schritt 2 · Gute und schlechte Kanten</h2>
+<p>Eine Kante kann umgedreht sein: Selbst an ihrem eigenen Platz würde sie ihre Farben falsch herum zeigen. ZZ nennt so eine Kante schlecht. Genau gesagt: Eine Kante ist gut, wenn du sie nur mit den Drehungen L, R, U, D und den halben Drehungen F2 und B2 nach Hause bringen kannst. Eine schlechte Kante braucht eine Vierteldrehung der Vorder- oder Rückseite.</p><p>Du kannst es sehen, ohne etwas zu bewegen. Halte den Würfel auf deine Art. Schau dir die 4 Kanten der oberen Schicht an, die 4 der unteren Schicht und die 4 der mittleren Schicht. Bei einer oberen oder unteren Kante schaust du auf ihren Sticker oben oder unten. Bei einer mittleren Kante schaust du auf ihren Sticker vorne oder hinten.</p><p>Hat dieser Sticker die Farbe der linken oder rechten Mitte, ist die Kante schlecht. Hat er die Farbe der vorderen oder hinteren Mitte, schau dir den anderen Sticker der Kante an: Hat der die Farbe der oberen oder unteren Mitte, ist die Kante schlecht. Jede andere Kante ist gut.</p><p>Schreib am Anfang auf, welche Kanten schlecht sind. Das ist zum Üben in Ordnung, aber nicht bei einem Wettbewerb. Die Zahl der schlechten Kanten ist immer gerade: 0, 2, 4 und so weiter bis 12.</p>
+
+</section>
+<section id="step-3-fixing-bad-edges"><h2>ZZ · Schritt 3 · Schlechte Kanten reparieren</h2>
+<p>Eine Vierteldrehung der Vorder- oder Rückseite dreht alle vier Kanten dieser Seite um: Gute werden schlecht und schlechte werden gut. Jede andere Drehung (R, L, U, D, F2, B2) lässt alle Kanten, wie sie sind. Das ist der ganze Trick.</p><p>Vier schlechte Kanten: Bring sie alle nach vorne (oder alle nach hinten) mit R, L, U, D, F2 und B2, dann mach eine Vierteldrehung dieser Seite. Acht oder zwölf: Mach dasselbe in Vierergruppen.</p><p>Zwei schlechte Kanten: Bring eine von ihnen nach vorne oder hinten und dreh diese Seite einmal. Jetzt hast du vier schlechte Kanten, und die kannst du reparieren.</p><p>Sechs schlechte Kanten: Du kannst erst vier und dann zwei reparieren. Oft ist es kürzer, drei schlechte Kanten auf eine Seite zu bringen und sie zu drehen: Dann bleiben vier übrig. Zehn schlechte Kanten gehen genauso, als Vierergruppen und eine Zweiergruppe oder als eine Vierergruppe und eine Sechsergruppe.</p>
+
+<ul><li><b>Vier schlechte Kanten, alle vorne</b>: <code class="notr">F</code></li><li><b>Vier schlechte Kanten, alle hinten</b>: <code class="notr">B</code></li></ul>
+</section>
+<section id="step-4-eoline-and-eocross"><h2>ZZ · Schritt 4 · EOLine und EOCross</h2>
+<p>EOLine heißt: alle Kanten gut, und die Kanten unten vorne und unten hinten gelöst. Zusammen mit der unteren Mitte bilden sie eine Linie. Während du die Kanten reparierst, versuche die zwei Linienkanten schon nah an ihren Platz zu bringen, statt die Linie danach zu machen. Die kürzeste EOLine braucht im Schnitt gut 6 Drehungen und nie mehr als 9. Ziel sind etwa 8.</p><p>Um die Linienkanten zu platzieren, benutze nie Vierteldrehungen der Vorder- oder Rückseite: Sie würden Kanten wieder schlecht machen.</p><p>EOCross ist die moderne Wahl: alle Kanten gut und alle vier unteren Kanten gelöst, wie das Kreuz bei CFOP. Es kostet am Anfang ein paar Drehungen mehr, aber der Rest der ersten zwei Schichten wird flüssiger und leichter zu erkennen. Heute benutzen die meisten ZZ-Löser EOCross mit zwei Händen; EOLine wird meist mit einer Hand benutzt.</p><p>Das Beispiel unten stammt aus einer echten Lösung. Versuche zuerst, die vier schlechten Kanten zu finden, und folge dann den Drehungen.</p>
+
+<ul><li><b>Eine EOLine aus einer echten Lösung</b>: <code class="notr">R U' D F' D L' D'</code> · Scramble: L D R U L2 B L2 U' F2 R2 F' U2 L2 U B L' D2 B2 L U, dann dreh den Würfel um. Vier Kanten sind schlecht. R, U' und D sammeln sie vorne, F' repariert alle vier auf einmal, und die letzten drei Drehungen bringen die zwei Linienkanten nach Hause.</li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-u-and-l"><h2>ZZ · Schritt 5 · Die ersten zwei Schichten mit R, U und L</h2>
+<p>Ab jetzt drehst du nur noch R, U und L (und D für ein paar Tricks). Diese Drehungen lassen alle Kanten gut, also findest du nie eine umgedrehte Kante in einem Slot.</p><p>Baue nach der EOLine auf jeder Seite der Linie einen Block aus 1 x 2 x 3 Teilen. Eine gute Reihenfolge: erst ein Quadrat aus 2 x 2 Teilen, dann das letzte Paar aus Ecke und Kante dieser Seite. Du kannst erst links oder erst rechts anfangen oder beides mischen, solange jedes Quadrat vor seinem Paar kommt.</p><p>Nach der EOCross ist die Arbeit wie F2L bei CFOP: Setze vier Paare aus Ecke und Kante ein. Es gibt nur etwa halb so viele Fälle, weil nie eine Kante umgedreht ist.</p><p>Ein einfacher Einstieg: zuerst die Kanten unten links und unten rechts. Ist die Kante nicht in der oberen Schicht, dreh ihre Seite, bis sie oben ist, dreh die Oberseite einmal und dreh die Seite zurück. Dann dreh die Oberseite, bis die Kante über ihrem Platz ist, und dreh diese Seite zweimal (R2 oder L2).</p><p>Danach setzt du die vier Paare aus Ecke und Kante ein wie in Schritt 3 des CFOP-Kurses, aber nur mit den Zügen von rechts und ihren Spiegelbildern von links, unten gezeigt. Für einen hinteren Platz machst du sie von hinten: R' U' R und U' R' U R rechts, L U L' und U L U' L' links. Lerne später, stattdessen Quadrate und Blöcke zu bauen: Das spart viele Züge.</p>
+
+<ul><li><b>Das Paar ist verbunden: von rechts einsetzen</b>: <code class="notr">R U R'</code></li><li><b>Ecke und Kante sind getrennt: von rechts</b>: <code class="notr">U R U' R'</code></li><li><b>Das Paar ist verbunden: von links einsetzen</b>: <code class="notr">L' U' L</code></li><li><b>Ecke und Kante sind getrennt: von links</b>: <code class="notr">U' L' U L</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>ZZ · Schritt 6 · Die letzte Schicht</h2>
+<p>Wenn die ersten zwei Schichten fertig sind, sind die oberen Kanten schon gut: Oben ist immer ein Kreuz zu sehen. Den Kantenteil von OLL brauchst du also nie.</p><p>Fang mit zwei Looks an. Zuerst drehst du die oberen Ecken so, dass die Oberseite einfarbig ist (7 Fälle, unten gezeigt), dann setzt du alle Teile mit PLL an ihren Platz (21 Fälle). Das sind zusammen 28 Algorithmen. Du kannst auch mit weniger anfangen: Sune für die Ecken und den Ecken- und Kantentausch der 2-Look-PLL.</p><p>Ein zweiter Weg: COLL löst alle oberen Ecken auf einmal, ohne die Kanten zu stören (42 Fälle, davon stehen 40 hier und der Rest in anderen Sets). Dann bleiben nur noch die Kanten übrig, mit einem von 4 Kantentauschen.</p><p>Der stärkste Weg ist ZBLL: die ganze letzte Schicht mit einem Algorithmus. Es gibt 493 Fälle, davon stehen 472 hier und der Rest im PLL-Set, also lerne erst COLL und die volle PLL. Manche Löser drehen auch die oberen Ecken, während sie das letzte Paar einsetzen; die Winter Variation ist so ein Set.</p>
+
+<ul><li><b>Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>H</b>: <code class="notr">R U R' U R U' R' U R U2 R'</code></li><li><b>Pi</b>: <code class="notr">R U2 R2 U' R2 U' R2 U2 R</code></li></ul>
+</section>
+<h2>Was du als Nächstes lernst</h2><ul class="links"><li><a href="../../../de/algs/ocll/">OCLL</a></li><li><a href="../../../de/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../de/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a><a href="../../../news/">Cubing-News</a></p><p>Diese Seite in anderen Sprachen: <a href="../../../3x3/zz/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../../es/3x3/zz/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/zz/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/zz/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/zz/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/zz/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/zz/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -587,7 +587,7 @@ check(allCentres(pic0(4)) && crossOK(pic0(4), ['DF', 'DR', 'DB']), 'step 4 goal 
 { const t = steps[0].t.join(' ');
   for (const w of ['R', 'L', 'U', 'D', 'F', 'B', "R'", 'Rw', 'Uw', 'Lw', '2R', '2R2', 'r', 'l', 'x', 'y']) check(new RegExp('(^|[^\\w])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^\\w]|$)').test(t), 'letters: ' + w + ' is not explained');
   const used = new Set(); for (const g of steps) for (const k of g.c) for (const tk of k.a[0].m.replace(/[()]/g, '').split(' ')) used.add(tk.replace(/['2]$/, '').replace(/^2(?=[RLUDFB]$)/, '2'));
-  const app = fs.readFileSync(dir + '/app.js', 'utf8'), line = (app.match(/'4x4': \[\['basic'[^\n]*/) || [''])[0];
+  const app = fs.readFileSync(dir + '/app.js', 'utf8') + fs.readFileSync(dir + '/data/site.js', 'utf8'), line = (app.match(/'4x4': \[\['basic'[^\n]*/) || [''])[0];
   check(/Wide turns/.test(line) && /Inner layers/.test(line) && /ROT\]/.test(line), 'move practice: the 4x4 has wide turns, inner layers and whole-cube turns');
   for (const u of used) check(/^[RLUDFB]$/.test(u) || /^[RLUDFB]w$/.test(u) || /^2[RLUDFB]$/.test(u) || /^[xyz]$/.test(u), 'move practice does not cover ' + u);
   check(/target === 'DRILL' && DRILL_KINDS\[famOf\(CS\)\][^\n]*D\.puz = famOf\(CS\)/.test(app) && /const famOf = \(a\) => a\.puzzle \|\| \(a\.size && a\.size !== 3 \? a\.size \+ 'x' \+ a\.size : '3x3'\)/.test(app) && COURSE.size === 4 && !COURSE.puzzle, 'the letters button of the 4x4 course opens the 4x4 move practice (every course opens the practice of its own puzzle)');
@@ -612,7 +612,7 @@ check(COURSE.v.map((v) => v.id).join() === 'KWOZHbDdOeo,1M9DE1WyzO4', 'videos: t
 { const links = []; steps.forEach((g, i) => (g.go || []).forEach((x) => { if (/^Beginner/.test(x[0])) links.push([i, x]); }));
   check(links.length === 1 && links[0][0] === 11 && /only if you like/.test(links[0][1][1]) && links[0][1][0] === 'Beginner#2', 'only one optional link to the 3x3 course, at the end');
   check(steps[11].go[0][0] === 'TIMER', 'the last step: the timer button comes first'); }
-{ const row = (fs.readFileSync(dir + '/app.js', 'utf8').match(/\{ id: '4x4', fam: '4x4'[^\n]*/) || [''])[0]; check(/first: \[\]/.test(row) && !/Learn the 3x3/.test(row), 'the course list does not say: learn the 3x3 first'); }
+{ const row = ((fs.readFileSync(dir + '/app.js', 'utf8') + fs.readFileSync(dir + '/data/site.js', 'utf8')).match(/\{ id: '4x4', fam: '4x4'[^\n]*/) || [''])[0]; check(/first: \[\]/.test(row) && !/Learn the 3x3/.test(row), 'the course list does not say: learn the 3x3 first'); }
 const courseText = JSON.stringify(Object.assign({}, COURSE, { v: [] }));
 for (const w of ['J Perm', 'jperm', 'Noah', 'Richardson', 'Yau method', 'tutorial page']) check(!courseText.includes(w), 'no credits or names on the learning page: ' + w);
 // the short Yau guide no longer teaches the 4x4 a second way: only tips for later, pointing into this course

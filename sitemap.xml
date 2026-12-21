@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nemrolt.github.io/twisttutor/</loc></url>
-  <url><loc>https://nemrolt.github.io/twisttutor/news/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://nemrolt.github.io/twisttutor/news/competitions-holidays-germany-austria-switzerland.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://nemrolt.github.io/twisttutor/news/fto-official-clock-last-year.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://nemrolt.github.io/twisttutor/news/moyu-aolong-v6.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://nemrolt.github.io/twisttutor/news/smart-cubes-banned-even-switched-off.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://nemrolt.github.io/twisttutor/news/wc2027-last-registration-phase.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://nemrolt.github.io/twisttutor/news/wca-lead-organizer-pilot.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://nemrolt.github.io/twisttutor/news/world-record-3bld-average-13-95.html</loc><lastmod>2026-12-20</lastmod></url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://nemrolt.github.io/twisttutor/sitemaps/en.xml</loc></sitemap>
+  <sitemap><loc>https://nemrolt.github.io/twisttutor/sitemaps/news.xml</loc></sitemap>
+</sitemapindex>

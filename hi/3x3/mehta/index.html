@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi" data-tt-page data-tt-path="hi/3x3/mehta/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="ज़्यादातर एल्गोरिदम: सोचना कम, घुमाना ज़्यादा। आप पूरे क्यूब को कभी नहीं घुमाते। अंत में आप शुरुआती तरीके से लगभग 20 छोटे एल्गोरिदम के साथ पूरा Mehta सॉल्व कर…">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/hi/3x3/mehta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Mehta तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स - TwistMentor">
+<meta property="og:description" content="ज़्यादातर एल्गोरिदम: सोचना कम, घुमाना ज़्यादा। आप पूरे क्यूब को कभी नहीं घुमाते। अंत में आप शुरुआती तरीके से लगभग 20 छोटे एल्गोरिदम के साथ पूरा Mehta सॉल्व कर…">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/hi/3x3/mehta/">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Mehta तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://nemrolt.github.io/twisttutor/hi/"},{"@type":"ListItem","position":2,"name":"रूबिक क्यूब (3x3)","item":"https://nemrolt.github.io/twisttutor/hi/3x3/"},{"@type":"ListItem","position":3,"name":"Mehta तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स","item":"https://nemrolt.github.io/twisttutor/hi/3x3/mehta/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../hi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/3x3/">रूबिक क्यूब (3x3)</a> › <span aria-current="page">Mehta तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स</span></nav><h1>Mehta तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स</h1><p class="lead">ज़्यादातर एल्गोरिदम: सोचना कम, घुमाना ज़्यादा। आप पूरे क्यूब को कभी नहीं घुमाते। अंत में आप शुरुआती तरीके से लगभग 20 छोटे एल्गोरिदम के साथ पूरा Mehta सॉल्व कर…</p>
+<p>Mehta 2020 का एक स्पीड मेथड है, जिसका नाम उस क्यूबर के नाम पर है जिसने इसे बनाया। यह ज़्यादातर सॉल्व में एल्गोरिदम पर निर्भर है। एल्गोरिदम रट लिए जा सकते हैं और बहुत तेज़ घुमाए जा सकते हैं, इसलिए विचार यह है कि आप कम सोचें और ज़्यादा घुमाएँ।</p><p>इसमें Roux जितने ही कम घुमाव (45 से 50) लगते हैं और CFOP से कम। सॉल्व के दौरान आपको पूरा क्यूब कभी नहीं घुमाना पड़ता।</p><p>पूरे मेथड में 100 से कहीं ज़्यादा एल्गोरिदम हैं। यह कोर्स शुरुआती तरीका सिखाता है, लगभग 20 छोटे एल्गोरिदम के साथ। इनमें से कई CFOP की आख़िरी परत वाले ही हैं, इसलिए अगर आप कुछ CFOP जानते हैं तो आप आधे रास्ते पर हैं। शुरू करने से पहले आपको घुमाव के अक्षर आने चाहिए।</p>
+<p><a class="start" href="#step-1-plan">कोर्स शुरू करें</a></p>
+<h2>कदम</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-first-block">The first block</a></li><li><a href="#step-3-belt">The belt</a></li><li><a href="#step-4-turn-all-edges-the-right-way">Turn all edges the right way</a></li><li><a href="#step-5-last-two-bottom-corners">The last two bottom corners</a></li><li><a href="#step-6-top-corners">The top corners</a></li><li><a href="#step-7-bottom-right-edge">The bottom right edge</a></li><li><a href="#step-8-top-edges">The top edges</a></li></ol>
+<section id="step-1-plan"><h2>Mehta · स्टेप 1 · योजना</h2>
+<p>Mehta सॉल्व ऐसे चलता है। पहले नीचे बाईं तरफ़ 1 x 2 x 3 पीसों का एक ब्लॉक। फिर बीच की परत के चारों एज, जिसे बेल्ट कहते हैं। फिर सभी एज सही दिशा में घुमाए जाते हैं। उसके बाद आख़िरी दो नीचे के कॉर्नर, ऊपर के कॉर्नर, नीचे का आख़िरी एज और ऊपर के एज आते हैं।</p><p>पहले दो स्टेप Roux की तरह सोचकर किए जाते हैं। तीसरे स्टेप से लगभग सब कुछ एल्गोरिदम से होता है।</p><p>क्यूब पकड़ने का एक ही तरीका रखें: ब्लॉक नीचे बाईं तरफ़। आपको क्यूब कभी पलटना नहीं पड़ता।</p>
+
+</section>
+<section id="step-2-first-block"><h2>Mehta · स्टेप 2 · पहला ब्लॉक</h2>
+<p>नीचे की परत में बाईं तरफ़ 1 x 2 x 3 पीसों का ब्लॉक बनाएँ। यह नीचे का सेंटर, नीचे-आगे, नीचे-बाएँ और नीचे-पीछे के तीन एज, और बाईं तरफ़ के दो नीचे के कॉर्नर से बनता है।</p><p>यह वही ब्लॉक है जो Roux का पहला ब्लॉक है, बस बाईं तरफ़ खड़ा होने की जगह नीचे लेटा हुआ है। ज़्यादातर समय आप इसे दाईं तरफ़ (R), ऊपर (U), नीचे (D) और आगे (F) से बना सकते हैं।</p><p>इस स्टेप के लिए कोई एल्गोरिदम नहीं है। ऐसे एज और कॉर्नर से शुरू करें जो पहले से एक-दूसरे के पास हों, और बाकी पीस एक-एक करके जोड़ें। अच्छे सॉल्वर 15 सेकंड के इंस्पेक्शन में पूरा ब्लॉक सोच लेते हैं।</p>
+
+</section>
+<section id="step-3-belt"><h2>Mehta · स्टेप 3 · बेल्ट</h2>
+<p>अब बीच की परत के चारों एज लगाएँ: आगे-बायाँ, पीछे-बायाँ, आगे-दायाँ और पीछे-दायाँ। हर एज अपने दोनों बगल वाले सेंटर से मेल खाना चाहिए।</p><p>दाईं तरफ़ के स्लॉट में एज डालने के लिए R और U इस्तेमाल करें। बाईं तरफ़ के स्लॉट तक पहुँचने के लिए u इस्तेमाल करें: ऊपर की दो परतों का एक साथ घुमाव। यह बाएँ स्लॉट को दाईं तरफ़ ले आता है, जहाँ R और U उसे भर सकते हैं। फिर u' उसे वापस ले जाता है।</p><p>क्योंकि u बीच की परत भी घुमाता है, इसलिए आपके पूरा करने तक बेल्ट नीचे की परत से उलटी घूमी हो सकती है। कोई बात नहीं। बेल्ट को बस अपने सेंटरों से मेल खाना है। उसे आप सॉल्व के बिल्कुल अंत में सीधा करते हैं।</p><p>यहाँ भी कोई एल्गोरिदम नहीं है। सबसे आसान एज पहले लें: अक्सर कोई एक पहले से सही जगह पर होता है।</p>
+
+</section>
+<section id="step-4-turn-all-edges-the-right-way"><h2>Mehta · स्टेप 4 · सभी एज सही दिशा में घुमाएँ</h2>
+<p>पाँच एज अभी हल नहीं हुए हैं: ऊपर के चारों एज और नीचे-दाईं तरफ़ का एज। अब आप पाँचों को सही दिशा में घुमाते हैं, बिना यह बदले कि वे बाद में कहाँ जाएँगे।</p><p>एज पलटा हुआ हो सकता है: अपनी जगह पर भी उसके रंग उलटे दिखेंगे। ऐसे एज को ख़राब कहते हैं। पाँचों को जाँचें: अगर ऊपर का (या नीचे-दाएँ एज के लिए नीचे का) स्टिकर ऊपर या नीचे के सेंटर के रंग का है, तो वह अच्छा है। अगर वह स्टिकर बाएँ या दाएँ सेंटर के रंग का है, तो वह ख़राब है। अगर वह आगे या पीछे के सेंटर के रंग का है, तो उसका दूसरा स्टिकर देखें: अगर उस पर ऊपर या नीचे का रंग है तो एज ख़राब है, नहीं तो अच्छा।</p><p>ख़राब एज हमेशा 0, 2 या 4 होते हैं। नीचे अपना केस ढूँढें और ऊपर की परत तब तक घुमाएँ जब तक ख़राब एज वहाँ न आ जाएँ जहाँ चित्र दिखाता है। f आगे की दो परतों का एक साथ घुमाव है। S आगे और पीछे के बीच की परत है, जिसे F की तरह घुमाया जाता है।</p><p>ये सभी एल्गोरिदम पहले ब्लॉक और बेल्ट को अपनी जगह पर रखते हैं।</p>
+
+<ul><li><b>दो ख़राब एज: ऊपर-आगे, ऊपर-पीछे</b>: <code class="notr">F R U R' U' F'</code></li><li><b>दो ख़राब एज: ऊपर-आगे, ऊपर-दायाँ</b>: <code class="notr">F U R U' R' F'</code></li><li><b>दो ख़राब एज: ऊपर-बायाँ, ऊपर-पीछे</b>: <code class="notr">f R U R' U' f'</code></li><li><b>दो ख़राब एज: ऊपर-आगे, नीचे-दायाँ</b>: <code class="notr">R' F R2 F' R'</code></li><li><b>चार ख़राब एज: ऊपर-आगे, ऊपर-पीछे, ऊपर-दायाँ, नीचे-दायाँ</b>: <code class="notr">S' U S</code></li><li><b>चार ख़राब एज: ऊपर-आगे, ऊपर-बायाँ, ऊपर-पीछे, ऊपर-दायाँ</b>: <code class="notr">R2 U2 R2 S' U S</code></li></ul>
+</section>
+<section id="step-5-last-two-bottom-corners"><h2>Mehta · स्टेप 5 · आख़िरी दो नीचे के कॉर्नर</h2>
+<p>अब नीचे की परत पूरी करें: नीचे-आगे-दायाँ और नीचे-पीछे-दायाँ कॉर्नर लगाएँ। नीचे-दायाँ एज अभी मायने नहीं रखता।</p><p>इसे चार सोच-भरे कदमों में करें। पहले नीचे वाली परत (D') घुमाएँ ताकि पीछे की ख़ाली कॉर्नर जगह आगे-दाएँ आ जाए। फिर पीछे-दायाँ कॉर्नर उस जगह में डालें, जैसे वह वहीं हल हो। इस दौरान बेल्ट का आगे-दायाँ एज बाहर आ सकता है: उसे अनदेखा करें।</p><p>नीचे की परत वापस घुमाएँ (D)। पीछे वाला कॉर्नर अब घर पहुँच गया। आख़िर में सामने-दाएँ कॉर्नर को ऊपर की परत में सामने-दाएँ एज से जोड़ें, जैसे CFOP में जोड़ी बनाते हैं, और जोड़ी को अंदर डालें। इसके लिए सिर्फ़ R, U और D के घुमाव इस्तेमाल करें: सामने या पीछे का चौथाई घुमाव एज को फिर से पलट देगा।</p><p>इस स्टेप में कोई एल्गोरिदम नहीं है। अगर आपको अभी जोड़ी डालना नहीं आता, तो F2L के केस यह दिखाते हैं।</p>
+
+</section>
+<section id="step-6-top-corners"><h2>Mehta · स्टेप 6 · ऊपर के कॉर्नर</h2>
+<p>अब चारों ऊपर के कॉर्नर दो लुक में हल करें। ऊपर की परत के एज और नीचे-दायाँ एज अभी हल नहीं हुए हैं, पर ये एल्गोरिदम बाकी क्यूब को बचाकर रखते हैं और कोई एज नहीं पलटते।</p><p>पहला लुक: कॉर्नर को ऐसे घुमाएँ कि चारों पर ऊपर का रंग दिखे। ये 2-look OLL के 7 कॉर्नर केस हैं। ऊपर की परत तब तक घुमाएँ जब तक आपका चित्र मेल न खाए।</p><p>दूसरा लुक: कॉर्नर को उनकी जगह पर रखें। ऊपर के कॉर्नर के बगल के स्टिकर देखें। अगर दो पास-पास के कॉर्नर एक तरफ़ पर एक ही रंग दिखाते हैं, तो ऊपर की परत तब तक घुमाएँ जब तक वह तरफ़ बाईं ओर न आ जाए और Jb perm करें (यहाँ सिर्फ़ कॉर्नर मायने रखते हैं)। अगर किसी तरफ़ दो मेल खाते कॉर्नर नहीं हैं, तो Y perm करें। फिर ऊपर की परत तब तक घुमाएँ जब तक कॉर्नर सही न बैठें।</p>
+
+<ul><li><b>कॉर्नर घुमाएँ: Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>कॉर्नर घुमाएँ: Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>कॉर्नर घुमाएँ: H</b>: <code class="notr">U R U R' U R U' R' U R U2 R'</code></li><li><b>कॉर्नर घुमाएँ: T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>कॉर्नर घुमाएँ: L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>कॉर्नर घुमाएँ: Pi</b>: <code class="notr">R U2 R2' U' R2 U' R2' U2' R</code></li><li><b>कॉर्नर घुमाएँ: U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>पास-पास के दो कॉर्नर की अदला-बदली (Jb perm)</b>: <code class="notr">R U R' F' R U R' U' R' F R2 U' R'</code></li><li><b>आमने-सामने के दो कॉर्नर की अदला-बदली (Y perm)</b>: <code class="notr">F R U' R' U' R U R' F' R U R' U' R' F R F'</code></li></ul>
+</section>
+<section id="step-7-bottom-right-edge"><h2>Mehta · स्टेप 7 · नीचे-दायाँ एज</h2>
+<p>वह एज ढूँढें जिस पर नीचे का रंग और नीचे-दाएँ के दोनों कॉर्नर का रंग हो। अगर वह पहले से नीचे-दाएँ में है, तो वह हल है: अगले स्टेप पर जाएँ।</p><p>अगर वह ऊपर की परत में है, तो ऊपर की परत तब तक घुमाएँ जब तक वह ऊपर-बाएँ न आ जाए, फिर S R2 S' R2 करें। वह सही दिशा में नीचे अपनी जगह चला जाता है। ऊपर के कॉर्नर ऊपर की परत के साथ हिलते हैं, इसलिए ऊपर की परत वापस तब तक घुमाएँ जब तक वे फिर सही न बैठें।</p>
+
+<ul><li><b>नीचे-दायाँ एज ऊपर-बाएँ इंतज़ार कर रहा है</b>: <code class="notr">S R2 S' R2</code></li></ul>
+</section>
+<section id="step-8-top-edges"><h2>Mehta · स्टेप 8 · ऊपर के एज</h2>
+<p>बस ऊपर के चार एज बचे हैं, और शायद बेल्ट घूमी हुई हो। ऊपर के एज देखें और PLL के चार एज केसों में से एक इस्तेमाल करें। जिन केसों में तीन एज घूमते हैं, वहाँ क्यूब को ऐसे पकड़ें कि जो एज पहले से सही है वह पीछे हो। जब तक बेल्ट घूमी हुई है, ऊपर के एज ऊपर के कॉर्नर से मिलने चाहिए, बगल के सेंटर से नहीं।</p><p>आख़िर में बीच की परत को नीचे से मिलाएँ: u U' (या u' U) तब तक करें जब तक वह मेल न खाए। बस, पूरा सॉल्व यही है।</p><p>बाद में आप पूरा मेथड सीख सकते हैं। इसका मुख्य रास्ता नीचे के कॉर्नर एल्गोरिदम (DCAL) से, ऊपर के कॉर्नर एक लुक में (CDRLL, COLL जैसा) और आख़िरी पाँच एज एक एल्गोरिदम (L5EP) में हल करता है, कुल लगभग 140 एल्गोरिदम के साथ।</p>
+
+<ul><li><b>तीन एज घूमते हैं, घड़ी की दिशा में (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>तीन एज घूमते हैं, घड़ी की उलटी दिशा में (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>आमने-सामने के एज बदलते हैं (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>पास-पास के एज बदलते हैं (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li><li><b>बीच की परत एक चौथाई घुमाव से हटी हुई है</b>: <code class="notr">u U'</code> · u ऊपर की दो परतें घुमाता है, U' ऊपर की परत को वापस घुमाता है। साथ में वे सिर्फ़ बीच की परत घुमाते हैं।</li></ul>
+</section>
+<h2>आगे क्या सीखें</h2><ul class="links"><li><a href="../../../hi/algs/mehta-6co/">Mehta 6CO</a></li></ul><footer><p><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a><a href="../../../news/">क्यूबिंग समाचार</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../3x3/mehta/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/mehta/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/mehta/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/mehta/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/mehta/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../zh/3x3/mehta/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/mehta/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

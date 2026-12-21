@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-tt-page data-tt-path="zh/algs/4x4-course-cases/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="4x4 教程里的情况。 4x4全部48种4x4 课程案例情况，附图片和最佳公式。在免费训练器里练习。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/zh/algs/4x4-course-cases/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="4x4 课程案例公式：全部48种情况（附图） - TwistMentor">
+<meta property="og:description" content="4x4 教程里的情况。 4x4全部48种4x4 课程案例情况，附图片和最佳公式。在免费训练器里练习。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/zh/algs/4x4-course-cases/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>4x4 课程案例公式：全部48种情况（附图） - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nemrolt.github.io/twisttutor/zh/"},{"@type":"ListItem","position":2,"name":"4x4","item":"https://nemrolt.github.io/twisttutor/zh/4x4/"},{"@type":"ListItem","position":3,"name":"公式","item":"https://nemrolt.github.io/twisttutor/zh/algs/"},{"@type":"ListItem","position":4,"name":"4x4 课程案例公式：全部48种情况（附图）","item":"https://nemrolt.github.io/twisttutor/zh/algs/4x4-course-cases/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/4x4/">4x4</a> › <a href="../../../zh/algs/">公式</a> › <span aria-current="page">4x4 课程案例公式：全部48种情况（附图）</span></nav><h1>4x4 课程案例公式：全部48种情况（附图）</h1><p class="lead">4x4 教程里的情况。</p><p>4x4 教程里的转法都放在这里：中心块、棱块配对和两种奇偶修正。做完中心块和棱块后，4x4 就像 3x3 一样还原。</p>
+<h2>4x4 · 开始之前 · 字母和 4 个转动</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/right-4-moves.svg" alt="右手 4 个转动的图片" width="96" height="96" loading="lazy" decoding="async"><b>右手 4 个转动</b><br><code class="notr">R U R' U'</code></li><li><img src="../../../pics/4x4-course-cases/left-4-moves.svg" alt="左手 4 个转动的图片" width="96" height="96" loading="lazy" decoding="async"><b>左手 4 个转动</b><br><code class="notr">L' U' L U</code></li><li><img src="../../../pics/4x4-course-cases/wide-turn-rw.svg" alt="宽转 Rw的图片" width="96" height="96" loading="lazy" decoding="async"><b>宽转 Rw</b><br><code class="notr">Rw</code></li><li><img src="../../../pics/4x4-course-cases/wide-turn-uw.svg" alt="宽转 Uw的图片" width="96" height="96" loading="lazy" decoding="async"><b>宽转 Uw</b><br><code class="notr">Uw</code></li><li><img src="../../../pics/4x4-course-cases/wide-turn-lw.svg" alt="宽转 Lw的图片" width="96" height="96" loading="lazy" decoding="async"><b>宽转 Lw</b><br><code class="notr">Lw</code></li><li><img src="../../../pics/4x4-course-cases/inner-turn-2r.svg" alt="内层转 2R的图片" width="96" height="96" loading="lazy" decoding="async"><b>内层转 2R</b><br><code class="notr">2R</code></li><li><img src="../../../pics/4x4-course-cases/whole-cube-x.svg" alt="整个魔方 x的图片" width="96" height="96" loading="lazy" decoding="async"><b>整个魔方 x</b><br><code class="notr">x</code></li></ul>
+<h2>4x4 · 第 1 步 · 白色中心</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/make-a-white-bar.svg" alt="拼一根白色条的图片" width="96" height="96" loading="lazy" decoding="async"><b>拼一根白色条</b><br><code class="notr">R2 Uw</code></li><li><img src="../../../pics/4x4-course-cases/join-2-white-bars.svg" alt="拼起 2 根白色条的图片" width="96" height="96" loading="lazy" decoding="async"><b>拼起 2 根白色条</b><br><code class="notr">U' F2 Rw'</code></li></ul>
+<h2>4x4 · 第 2 步 · 黄色中心</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/yellow-bar-to-the-top.svg" alt="黄色条到顶上的图片" width="96" height="96" loading="lazy" decoding="async"><b>黄色条到顶上</b><br><code class="notr">Rw U2 Rw'</code></li><li><img src="../../../pics/4x4-course-cases/yellow-bar-on-the-left-half.svg" alt="黄色条在左半边的图片" width="96" height="96" loading="lazy" decoding="async"><b>黄色条在左半边</b><br><code class="notr">Lw' U2 Lw</code></li><li><img src="../../../pics/4x4-course-cases/the-second-yellow-bar.svg" alt="第二根黄色条的图片" width="96" height="96" loading="lazy" decoding="async"><b>第二根黄色条</b><br><code class="notr">Rw U2 Rw'</code></li><li><img src="../../../pics/4x4-course-cases/the-second-bar-on-the-left-half.svg" alt="第二根条在左半边的图片" width="96" height="96" loading="lazy" decoding="async"><b>第二根条在左半边</b><br><code class="notr">Lw' U2 Lw</code></li><li><img src="../../../pics/4x4-course-cases/fix-the-white-square.svg" alt="修好白色方块的图片" width="96" height="96" loading="lazy" decoding="async"><b>修好白色方块</b><br><code class="notr">Rw U' Rw'</code></li></ul>
+<h2>4x4 · 第 3 步 · 3 个白色棱块</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/join-and-add-a-white-edge.svg" alt="拼起来，加一个白色棱块的图片" width="96" height="96" loading="lazy" decoding="async"><b>拼起来，加一个白色棱块</b><br><code class="notr">Rw U</code></li><li><img src="../../../pics/4x4-course-cases/from-the-right-side-into-a-slice-layer.svg" alt="从右面进中间层的图片" width="96" height="96" loading="lazy" decoding="async"><b>从右面进中间层</b><br><code class="notr">U Rw U</code></li><li><img src="../../../pics/4x4-course-cases/white-on-top.svg" alt="白色在顶上的图片" width="96" height="96" loading="lazy" decoding="async"><b>白色在顶上</b><br><code class="notr">2R 2L' U'</code></li></ul>
+<h2>4x4 · 第 4 步 · 另外 4 个中心</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/make-a-bar-stand-it-up.svg" alt="拼一根条，把它竖起来的图片" width="96" height="96" loading="lazy" decoding="async"><b>拼一根条，把它竖起来</b><br><code class="notr">U2 Rw U</code></li><li><img src="../../../pics/4x4-course-cases/join-2-bars-the-first-centre.svg" alt="拼起 2 根条：第一个中心的图片" width="96" height="96" loading="lazy" decoding="async"><b>拼起 2 根条：第一个中心</b><br><code class="notr">Rw</code></li><li><img src="../../../pics/4x4-course-cases/join-2-bars-on-the-same-side.svg" alt="在同一面上拼起 2 根条的图片" width="96" height="96" loading="lazy" decoding="async"><b>在同一面上拼起 2 根条</b><br><code class="notr">Lw F2 Lw'</code></li></ul>
+<h2>4x4 · 第 5 步 · 棱块</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/out-of-the-bottom.svg" alt="离开底层的图片" width="96" height="96" loading="lazy" decoding="async"><b>离开底层</b><br><code class="notr">F</code></li><li><img src="../../../pics/4x4-course-cases/lift-bring-over-put-back.svg" alt="抬起，带过来，放回去的图片" width="96" height="96" loading="lazy" decoding="async"><b>抬起，带过来，放回去</b><br><code class="notr">R U2 R'</code></li><li><img src="../../../pics/4x4-course-cases/case-1-different-slices.svg" alt="情况 1：不同的中间层的图片" width="96" height="96" loading="lazy" decoding="async"><b>情况 1：不同的中间层</b><br><code class="notr">Uw' R U' R' Uw</code></li><li><img src="../../../pics/4x4-course-cases/case-2-the-same-slice.svg" alt="情况 2：同一个中间层的图片" width="96" height="96" loading="lazy" decoding="async"><b>情况 2：同一个中间层</b><br><code class="notr">Uw' R U R' F R' F' R Uw</code></li><li><img src="../../../pics/4x4-course-cases/white-edge-into-the-bottom-case-1.svg" alt="白色棱块放到底层（情况 1）的图片" width="96" height="96" loading="lazy" decoding="async"><b>白色棱块放到底层（情况 1）</b><br><code class="notr">R' F R</code></li><li><img src="../../../pics/4x4-course-cases/white-edge-into-the-bottom-case-2.svg" alt="白色棱块放到底层（情况 2）的图片" width="96" height="96" loading="lazy" decoding="async"><b>白色棱块放到底层（情况 2）</b><br><code class="notr">D R' D'</code></li></ul>
+<h2>4x4 · 第 6 步 · 白色角块</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/white-faces-right.svg" alt="白色朝右的图片" width="96" height="96" loading="lazy" decoding="async"><b>白色朝右</b><br><code class="notr">R U R' U'</code></li><li><img src="../../../pics/4x4-course-cases/white-faces-up.svg" alt="白色朝上的图片" width="96" height="96" loading="lazy" decoding="async"><b>白色朝上</b><br><code class="notr">(R U R' U') (R U R' U') (R U R' U')</code></li><li><img src="../../../pics/4x4-course-cases/white-faces-you.svg" alt="白色朝向你的图片" width="96" height="96" loading="lazy" decoding="async"><b>白色朝向你</b><br><code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U') (R U R' U')</code></li><li><img src="../../../pics/4x4-course-cases/top-and-front-centres-swapped.svg" alt="顶面和前面的中心互换了的图片" width="96" height="96" loading="lazy" decoding="async"><b>顶面和前面的中心互换了</b><br><code class="notr">Rw' F2 Rw2 U2 Rw'</code></li><li><img src="../../../pics/4x4-course-cases/top-and-bottom-centres-swapped.svg" alt="顶面和底面的中心互换了的图片" width="96" height="96" loading="lazy" decoding="async"><b>顶面和底面的中心互换了</b><br><code class="notr">Rw2 U2 D2 Rw2</code></li><li><img src="../../../pics/4x4-course-cases/stuck-in-the-bottom.svg" alt="卡在底层的图片" width="96" height="96" loading="lazy" decoding="async"><b>卡在底层</b><br><code class="notr">R U R' U'</code></li></ul>
+<h2>4x4 · 第 7 步 · 中间层</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/edge-goes-right.svg" alt="棱块去右边的图片" width="96" height="96" loading="lazy" decoding="async"><b>棱块去右边</b><br><code class="notr">U R U R' U' y L' U' L U</code></li><li><img src="../../../pics/4x4-course-cases/edge-goes-left.svg" alt="棱块去左边的图片" width="96" height="96" loading="lazy" decoding="async"><b>棱块去左边</b><br><code class="notr">U' L' U' L U y' R U R' U'</code></li><li><img src="../../../pics/4x4-course-cases/edge-stuck-in-the-middle.svg" alt="棱块卡在中间层的图片" width="96" height="96" loading="lazy" decoding="async"><b>棱块卡在中间层</b><br><code class="notr">U R U R' U' y L' U' L U</code></li></ul>
+<h2>4x4 · 第 8 步 · 黄色十字</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/dot.svg" alt="一个点的图片" width="96" height="96" loading="lazy" decoding="async"><b>一个点</b><br><code class="notr">F R U R' U' F'</code></li><li><img src="../../../pics/4x4-course-cases/l-at-the-top-left.svg" alt="L 在左上的图片" width="96" height="96" loading="lazy" decoding="async"><b>L 在左上</b><br><code class="notr">F R U R' U' F'</code></li><li><img src="../../../pics/4x4-course-cases/line-from-left-to-right.svg" alt="从左到右的线的图片" width="96" height="96" loading="lazy" decoding="async"><b>从左到右的线</b><br><code class="notr">F R U R' U' F'</code></li><li><img src="../../../pics/4x4-course-cases/one-edge-flipped-oll-parity.svg" alt="一个棱块翻转了（OLL 奇偶）的图片" width="96" height="96" loading="lazy" decoding="async"><b>一个棱块翻转了（OLL 奇偶）</b><br><code class="notr">Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'</code></li></ul>
+<h2>4x4 · 第 9 步 · 对齐十字的颜色</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/back-and-right-match.svg" alt="后面和右边一致的图片" width="96" height="96" loading="lazy" decoding="async"><b>后面和右边一致</b><br><code class="notr">R U R' U R U2 R' U</code></li><li><img src="../../../pics/4x4-course-cases/across-from-each-other.svg" alt="面对面的图片" width="96" height="96" loading="lazy" decoding="async"><b>面对面</b><br><code class="notr">R U R' U R U2 R' U</code></li></ul>
+<h2>4x4 · 第 10 步 · 黄色角块归位</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/one-corner-in-place.svg" alt="一个角块到位的图片" width="96" height="96" loading="lazy" decoding="async"><b>一个角块到位</b><br><code class="notr">U R U' L' U R' U' L</code></li><li><img src="../../../pics/4x4-course-cases/no-corner-in-place.svg" alt="没有角块到位的图片" width="96" height="96" loading="lazy" decoding="async"><b>没有角块到位</b><br><code class="notr">U R U' L' U R' U' L</code></li><li><img src="../../../pics/4x4-course-cases/exactly-2-corners-in-place-pll-parity.svg" alt="正好 2 个角块到位（PLL 奇偶）的图片" width="96" height="96" loading="lazy" decoding="async"><b>正好 2 个角块到位（PLL 奇偶）</b><br><code class="notr">2R2 U2 2R2 Uw2 2R2 Uw2</code></li></ul>
+<h2>4x4 · 第 11 步 · 转正最后的角块</h2>
+<ul class="cases"><li><img src="../../../pics/4x4-course-cases/yellow-faces-right.svg" alt="黄色朝右的图片" width="96" height="96" loading="lazy" decoding="async"><b>黄色朝右</b><br><code class="notr">(R U R' U') (R U R' U')</code></li><li><img src="../../../pics/4x4-course-cases/yellow-faces-you.svg" alt="黄色朝向你的图片" width="96" height="96" loading="lazy" decoding="async"><b>黄色朝向你</b><br><code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U')</code></li><li><img src="../../../pics/4x4-course-cases/next-corner-turn-the-bottom.svg" alt="下一个角块：转动底层的图片" width="96" height="96" loading="lazy" decoding="async"><b>下一个角块：转动底层</b><br><code class="notr">D</code></li><li><img src="../../../pics/4x4-course-cases/the-last-corner.svg" alt="最后一个角块的图片" width="96" height="96" loading="lazy" decoding="async"><b>最后一个角块</b><br><code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U') D'</code></li></ul>
+<p><a href="../../../zh/trainer/">在训练器里练习</a></p>
+<h2>接下来学什么</h2><ul class="links"><li><a href="../../../zh/algs/4x4-parity/">4x4 奇偶</a> <small>(4 种情况)</small> · 修正 3x3 永远不会出现的两个问题。</li></ul><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a></p><p>本页的其他语言版本: <a href="../../../algs/4x4-course-cases/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/4x4-course-cases/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/4x4-course-cases/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/4x4-course-cases/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/4x4-course-cases/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/4x4-course-cases/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/algs/4x4-course-cases/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

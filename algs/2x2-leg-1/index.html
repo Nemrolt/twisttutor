@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-tt-page data-tt-path="algs/2x2-leg-1/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Like EG-1, with the solved bar on the left. All 40 2x2 LEG-1 cases for the 2x2 with pictures and the best algorithms. Practise them in the free trainer.">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/algs/2x2-leg-1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="2x2 LEG-1 Algorithms: All 40 Cases with Pictures - TwistMentor">
+<meta property="og:description" content="Like EG-1, with the solved bar on the left. All 40 2x2 LEG-1 cases for the 2x2 with pictures and the best algorithms. Practise them in the free trainer.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/algs/2x2-leg-1/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>2x2 LEG-1 Algorithms: All 40 Cases with Pictures - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nemrolt.github.io/twisttutor/"},{"@type":"ListItem","position":2,"name":"2x2","item":"https://nemrolt.github.io/twisttutor/2x2/"},{"@type":"ListItem","position":3,"name":"Algorithms","item":"https://nemrolt.github.io/twisttutor/algs/"},{"@type":"ListItem","position":4,"name":"2x2 LEG-1 Algorithms: All 40 Cases with Pictures","item":"https://nemrolt.github.io/twisttutor/algs/2x2-leg-1/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../manifest.json">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="icon" href="../../icon.png">
+<script src="../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../">Home</a> › <a href="../../2x2/">2x2</a> › <a href="../../algs/">Algorithms</a> › <span aria-current="page">2x2 LEG-1 Algorithms: All 40 Cases with Pictures</span></nav><h1>2x2 LEG-1 Algorithms: All 40 Cases with Pictures</h1><p class="lead">Like EG-1, with the solved bar on the left.</p><p>You only make the bottom face white. When the two bottom corners that match sit on the left and the two on the right are swapped, one algorithm solves the rest of the cube. For experts.</p>
+<h2>Antisune</h2>
+<ul class="cases"><li><img src="../../pics/2x2-leg-1/leg-1-a1.svg" alt="Picture of LEG-1 A1" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 A1</b><br><code class="notr">(U2) x' R U' R2 U R2 B2 R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-a2.svg" alt="Picture of LEG-1 A2" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 A2</b><br><code class="notr">(U) R2 U R2 U' R U2 R' U' R U R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-a3.svg" alt="Picture of LEG-1 A3" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 A3</b><br><code class="notr">(U') F R2 F' R2 U R' U2 R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-a4.svg" alt="Picture of LEG-1 A4" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 A4</b><br><code class="notr">(U') F' R U2 R U2 R' F R2 U R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-a5.svg" alt="Picture of LEG-1 A5" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 A5</b><br><code class="notr">F' U2 R U R' U' R' F2 R2 F' R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-a6.svg" alt="Picture of LEG-1 A6" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 A6</b><br><code class="notr">(U2) R2 U R' U2 R2 F R F'</code></li></ul>
+<h2>H</h2>
+<ul class="cases"><li><img src="../../pics/2x2-leg-1/leg-1-h1.svg" alt="Picture of LEG-1 H1" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 H1</b><br><code class="notr">x R U2 R U' R' U F' R</code></li><li><img src="../../pics/2x2-leg-1/leg-1-h2.svg" alt="Picture of LEG-1 H2" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 H2</b><br><code class="notr">R2 U R' U R U' R U R' U R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-h3.svg" alt="Picture of LEG-1 H3" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 H3</b><br><code class="notr">(U') F' R' U' F2 R U' F R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-h4.svg" alt="Picture of LEG-1 H4" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 H4</b><br><code class="notr">R U' F R' F' R U' R2</code></li></ul>
+<h2>L</h2>
+<ul class="cases"><li><img src="../../pics/2x2-leg-1/leg-1-l1.svg" alt="Picture of LEG-1 L1" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 L1</b><br><code class="notr">R2 U R' U' F R2 F' U R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-l2.svg" alt="Picture of LEG-1 L2" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 L2</b><br><code class="notr">(U2) R U' R' U' R2 U' R2 F R F'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-l3.svg" alt="Picture of LEG-1 L3" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 L3</b><br><code class="notr">R' U R' U R2 U' R U2 R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-l4.svg" alt="Picture of LEG-1 L4" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 L4</b><br><code class="notr">(U') R' U R' U' R U R' F R2 F' R</code></li><li><img src="../../pics/2x2-leg-1/leg-1-l5.svg" alt="Picture of LEG-1 L5" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 L5</b><br><code class="notr">F' U F R U2 R U' R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-l6.svg" alt="Picture of LEG-1 L6" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 L6</b><br><code class="notr">(U) R U' R U' R2 U' F R F'</code></li></ul>
+<h2>Pi</h2>
+<ul class="cases"><li><img src="../../pics/2x2-leg-1/leg-1-p1.svg" alt="Picture of LEG-1 P1" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 P1</b><br><code class="notr">(U2) F R F' R' F R2 F' R' U2 R</code></li><li><img src="../../pics/2x2-leg-1/leg-1-p2.svg" alt="Picture of LEG-1 P2" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 P2</b><br><code class="notr">(U') R U R' U' R U2 R U' R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-p3.svg" alt="Picture of LEG-1 P3" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 P3</b><br><code class="notr">(U2) R F' U R' F2 U R F</code></li><li><img src="../../pics/2x2-leg-1/leg-1-p4.svg" alt="Picture of LEG-1 P4" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 P4</b><br><code class="notr">(U') R2 U R' F R F' U R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-p5.svg" alt="Picture of LEG-1 P5" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 P5</b><br><code class="notr">(U) R U' R' F R F' R2 U2 R</code></li><li><img src="../../pics/2x2-leg-1/leg-1-p6.svg" alt="Picture of LEG-1 P6" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 P6</b><br><code class="notr">(U) R U R' U R2 U' R2 F R2 F'</code></li></ul>
+<h2>Sune</h2>
+<ul class="cases"><li><img src="../../pics/2x2-leg-1/leg-1-s1.svg" alt="Picture of LEG-1 S1" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 S1</b><br><code class="notr">(U2) R' F R2 F' R2 U2 R</code></li><li><img src="../../pics/2x2-leg-1/leg-1-s2.svg" alt="Picture of LEG-1 S2" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 S2</b><br><code class="notr">(U') R U R2 F' U F2 R2 F'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-s3.svg" alt="Picture of LEG-1 S3" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 S3</b><br><code class="notr">(U2) F R' F' R2 U2 R U' R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-s4.svg" alt="Picture of LEG-1 S4" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 S4</b><br><code class="notr">(U) R2 U' R2 F' R U2 R' U2 R' F</code></li><li><img src="../../pics/2x2-leg-1/leg-1-s5.svg" alt="Picture of LEG-1 S5" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 S5</b><br><code class="notr">(U2) F2 R F' U R' F U' R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-s6.svg" alt="Picture of LEG-1 S6" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 S6</b><br><code class="notr">(U') R U2 R U' R2 F R2 F'</code></li></ul>
+<h2>T</h2>
+<ul class="cases"><li><img src="../../pics/2x2-leg-1/leg-1-t1.svg" alt="Picture of LEG-1 T1" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 T1</b><br><code class="notr">(U) F R' F' R2 U R2 U R U R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-t2.svg" alt="Picture of LEG-1 T2" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 T2</b><br><code class="notr">(U) R U' F R2 F' U R U' R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-t3.svg" alt="Picture of LEG-1 T3" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 T3</b><br><code class="notr">(U2) R U2 R' U R' U' R U2 R U R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-t4.svg" alt="Picture of LEG-1 T4" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 T4</b><br><code class="notr">(U) F R F' R' F R2 F' U R' U R</code></li><li><img src="../../pics/2x2-leg-1/leg-1-t5.svg" alt="Picture of LEG-1 T5" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 T5</b><br><code class="notr">R2 U' R' F R' F' R U' R U' R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-t6.svg" alt="Picture of LEG-1 T6" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 T6</b><br><code class="notr">(U') R' F R2 F' R' U2 F R F'</code></li></ul>
+<h2>U</h2>
+<ul class="cases"><li><img src="../../pics/2x2-leg-1/leg-1-u1.svg" alt="Picture of LEG-1 U1" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 U1</b><br><code class="notr">R' U R' U' R U' R' U' R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-u2.svg" alt="Picture of LEG-1 U2" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 U2</b><br><code class="notr">(U2) R2 U R2 F' R2 F' R2 F R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-u3.svg" alt="Picture of LEG-1 U3" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 U3</b><br><code class="notr">(U) R U R' F R2 F' R U' R'</code></li><li><img src="../../pics/2x2-leg-1/leg-1-u4.svg" alt="Picture of LEG-1 U4" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 U4</b><br><code class="notr">(U') R2 U R' U R' F R F' R U R2</code></li><li><img src="../../pics/2x2-leg-1/leg-1-u5.svg" alt="Picture of LEG-1 U5" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 U5</b><br><code class="notr">(U') R2 U R' U2 R' F' U' F</code></li><li><img src="../../pics/2x2-leg-1/leg-1-u6.svg" alt="Picture of LEG-1 U6" width="96" height="96" loading="lazy" decoding="async"><b>LEG-1 U6</b><br><code class="notr">(U) R2 U' R U2 R F R F'</code></li></ul>
+<p><a href="../../trainer/">Practise it in the trainer</a></p>
+<h2>What to learn next</h2><ul class="links"><li><a href="../../algs/2x2-tcll/">2x2 TCLL</a> <small>(86 cases)</small> · Like CLL, when one bottom corner is twisted.</li></ul><footer><p><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a><a href="../../news/">Cubing news</a></p><p>This page in other languages: <b>English</b> <a href="../../de/algs/2x2-leg-1/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/algs/2x2-leg-1/" hreflang="es" lang="es">Español</a> <a href="../../pt/algs/2x2-leg-1/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/algs/2x2-leg-1/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/algs/2x2-leg-1/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/algs/2x2-leg-1/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/algs/2x2-leg-1/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

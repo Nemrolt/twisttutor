@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de" data-tt-page data-tt-path="de/3x3/blindfolded/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Sieh dir den Würfel einmal an, merk ihn dir und löse ihn dann mit geschlossenen Augen.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/de/3x3/blindfolded/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Blind lösen: Kurs Schritt für Schritt (Zauberwürfel) - TwistMentor">
+<meta property="og:description" content="Sieh dir den Würfel einmal an, merk ihn dir und löse ihn dann mit geschlossenen Augen.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/de/3x3/blindfolded/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Blind lösen: Kurs Schritt für Schritt (Zauberwürfel) - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://nemrolt.github.io/twisttutor/de/"},{"@type":"ListItem","position":2,"name":"Zauberwürfel (3x3)","item":"https://nemrolt.github.io/twisttutor/de/3x3/"},{"@type":"ListItem","position":3,"name":"Blind lösen: Kurs Schritt für Schritt (Zauberwürfel)","item":"https://nemrolt.github.io/twisttutor/de/3x3/blindfolded/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../de/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../../de/">Start</a> › <a href="../../../de/3x3/">Zauberwürfel (3x3)</a> › <span aria-current="page">Blind lösen: Kurs Schritt für Schritt (Zauberwürfel)</span></nav><h1>Blind lösen: Kurs Schritt für Schritt (Zauberwürfel)</h1><p class="lead">Sieh dir den Würfel einmal an, merk ihn dir und löse ihn dann mit geschlossenen Augen.</p>
+<p>Den Würfel mit geschlossenen Augen zu lösen sieht aus wie Zauberei, aber für die Anfängermethode brauchst du nur drei Algorithmen. Die eigentliche Arbeit ist das Gedächtnis: Du schaust den Würfel einmal an, merkst dir eine Kette aus Buchstaben, machst die Augen zu und löst.</p><p>Du solltest den Würfel normal lösen können und die Drehbuchstaben kennen. Halte den Würfel immer gleich: Weiß oben, Grün vorne.</p>
+<p><a class="start" href="#step-1-idea">Kurs starten</a></p>
+<h2>Die Schritte</h2><ol><li><a href="#step-1-idea">The idea</a></li><li><a href="#step-2-a-letter-for-every-sticker">A letter for every sticker</a></li><li><a href="#step-3-remember-the-edges">Remember the edges</a></li><li><a href="#step-4-solve-the-edges">Solve the edges</a></li><li><a href="#step-5-an-odd-number-of-letters">An odd number of letters</a></li><li><a href="#step-6-corners">The corners</a></li><li><a href="#step-7-letters-become-pictures">Letters become pictures</a></li><li><a href="#step-8-check-your-memory">Check your memory</a></li></ol>
+<section id="step-1-idea"><h2>Blind · Schritt 1 · Die Idee</h2>
+<p>Du löst den Würfel nie Schicht für Schicht. Stattdessen tauschst du immer zwei Teile, und zwar immer über denselben Platz, den Puffer. Ein Algorithmus tauscht zwei Kanten, ein anderer zwei Ecken. Alles andere bleibt, wo es ist.</p><p>Für jedes Teil bringst du sein Ziel mit ein paar Vorbereitungsdrehungen auf den Tauschplatz, machst den Tausch-Algorithmus und machst die Vorbereitungsdrehungen rückgängig. Teil für Teil kommt nach Hause.</p><p>Du machst zuerst alle Kanten und dann alle Ecken. Du merkst dir also zwei Ketten aus Buchstaben.</p>
+
+</section>
+<section id="step-2-a-letter-for-every-sticker"><h2>Blind · Schritt 2 · Ein Buchstabe für jeden Sticker</h2>
+<p>Jeder Sticker bekommt einen Buchstaben von A bis X. Geh die Seiten in dieser Reihenfolge durch: oben, links, vorne, rechts, hinten, unten. Auf jeder Seite geh im Uhrzeigersinn, oben links beginnend.</p><p>Kanten und Ecken nutzen dieselben Buchstaben, aber du behandelst sie getrennt. Das Bild zeigt die Buchstaben für beide: Der Buchstabe in einer Ecke einer Seite gehört zum Eckensticker, der Buchstabe in der Mitte einer Seitenlinie gehört zum Kantensticker.</p><p>Lerne die Buchstaben vor allem anderen. Du musst sie ohne Nachdenken kennen.</p>
+
+</section>
+<section id="step-3-remember-the-edges"><h2>Blind · Schritt 3 · Die Kanten merken</h2>
+<p>Der Kanten-Puffer ist die Kante oben rechts (Buchstaben B und M). Schau dir den Sticker an, der bei B sitzt. Wohin gehört er? Dieser Platz hat einen Buchstaben: Das ist dein erster Buchstabe.</p><p>Schau jetzt auf den Sticker, der an diesem Platz sitzt. Wohin gehört er? Das ist dein zweiter Buchstabe. Mach so weiter, bis du wieder beim Puffer-Teil ankommst.</p><p>Wenn danach noch Teile falsch sind, fang eine neue Runde an: Nimm ein beliebiges falsches Teil, nimm einen seiner Buchstaben und mach von dort weiter, bis du wieder bei ihm ankommst. Dieses Teil wird zweimal genannt, am Anfang und am Ende der Runde.</p><p>Ein Teil, das an seinem Platz sitzt, aber umgedreht ist, ist eine Runde für sich: Nenne einen seiner Sticker, dann den anderen.</p>
+
+</section>
+<section id="step-4-solve-the-edges"><h2>Blind · Schritt 4 · Die Kanten lösen</h2>
+<p>Der Tausch-Algorithmus für Kanten tauscht den Puffer (oben rechts) mit der Kante oben links. Für jeden Buchstaben deiner Kette: Mach die Vorbereitungsdrehungen, die diesen Sticker nach oben links bringen, mach den Tausch und mach die Vorbereitungsdrehungen rückgängig.</p><p>Die Vorbereitungsdrehungen berühren nie den Puffer oder die zwei rechten oberen Ecken. Die Tabelle zeigt sie für jeden Buchstaben.</p>
+
+<ul><li><b>Der Kantentausch</b>: <code class="notr">R U R' U' R' F R2 U' R' U' R U R' F'</code> · Tauscht die Kante oben rechts und die Kante oben links. Dabei tauscht er auch zwei Ecken rechts: Das wird beim nächsten Mal wieder rückgängig gemacht.</li></ul>
+</section>
+<section id="step-5-an-odd-number-of-letters"><h2>Blind · Schritt 5 · Eine ungerade Zahl von Buchstaben</h2>
+<p>Jeder Kantentausch tauscht auch zwei Ecken. Nach einer geraden Zahl von Tauschen sind sie wieder zurück. Wenn deine Kantenkette eine ungerade Zahl von Buchstaben hat, mach diesen Algorithmus einmal nach den Kanten, vor den Ecken. Dann hat auch deine Eckenkette eine ungerade Zahl von Buchstaben.</p>
+
+<ul><li><b>Nach einer ungeraden Zahl von Kantenbuchstaben</b>: <code class="notr">R U' R' U' R U R D R' U' R D' R' U2 R' U'</code> · Mach ihn einmal zwischen den Kanten und den Ecken.</li></ul>
+</section>
+<section id="step-6-corners"><h2>Blind · Schritt 6 · Die Ecken</h2>
+<p>Der Ecken-Puffer ist die Ecke oben links hinten (Buchstaben A, E und R). Merke dir die Ecken genauso wie die Kanten: Schau den Sticker bei A an, finde heraus, wohin er gehört, und so weiter.</p><p>Der Tausch-Algorithmus für Ecken tauscht den Puffer mit der Ecke unten vorne rechts. Bring jeden Sticker mit den Vorbereitungsdrehungen dorthin, tausche, mach rückgängig.</p>
+
+<ul><li><b>Der Eckentausch</b>: <code class="notr">R U' R' U' R U R' F' R U R' U' R' F R</code> · Tauscht die Ecke oben links hinten mit der Ecke unten vorne rechts.</li></ul>
+</section>
+<section id="step-7-letters-become-pictures"><h2>Blind · Schritt 7 · Aus Buchstaben werden Bilder</h2>
+<p>Zwanzig Buchstaben hintereinander sind schwer zu merken. Bilder sind leicht. Nimm die Buchstaben zu zweit und mach aus jedem Paar ein Wort oder ein Bild: K und T werden zu einem Kater, B und L zu einem Ball. Verbinde die Bilder zu einer kleinen Geschichte.</p><p>Jeder nutzt seine eigenen Wörter. Sammle deine hier: Der Trainer zeigt ein Paar, du tippst das erste Bild, das dir einfällt, und er fragt dich später noch einmal.</p>
+
+</section>
+<section id="step-8-check-your-memory"><h2>Blind · Schritt 8 · Prüfe dein Gedächtnis</h2>
+<p>Verwürfle deinen Würfel wie gezeigt (Weiß oben, Grün vorne), finde deine Buchstaben heraus und tipp sie ein. Der Prüfer sagt dir, ob deine Buchstaben den Würfel wirklich lösen. Es kann mehr als eine richtige Antwort geben, weil du selbst wählst, wo eine neue Runde anfängt.</p><p>Wenn deine Buchstaben stimmen, mach die Augen zu und löse.</p>
+
+</section>
+<h2>Was du als Nächstes lernst</h2><ul class="links"><li><a href="../../../de/3x3/blindfolded-3-style/">3-Style (blind lösen)</a></li></ul><footer><p><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a><a href="../../../news/">Cubing-News</a></p><p>Diese Seite in anderen Sprachen: <a href="../../../3x3/blindfolded/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../../es/3x3/blindfolded/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/blindfolded/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/blindfolded/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/blindfolded/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/blindfolded/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/blindfolded/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

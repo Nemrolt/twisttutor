@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de" data-tt-page data-tt-path="de/algs/2-look-oll/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Die Oberseite in zwei einfachen Schritten gelb machen. Alle 10 2-Look OLL-Fälle für den Zauberwürfel mit Bildern und den besten Algorithmen.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/de/algs/2-look-oll/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="2-Look OLL Algorithmen: alle 10 Fälle mit Bildern - TwistMentor">
+<meta property="og:description" content="Die Oberseite in zwei einfachen Schritten gelb machen. Alle 10 2-Look OLL-Fälle für den Zauberwürfel mit Bildern und den besten Algorithmen.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/de/algs/2-look-oll/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>2-Look OLL Algorithmen: alle 10 Fälle mit Bildern - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://nemrolt.github.io/twisttutor/de/"},{"@type":"ListItem","position":2,"name":"Zauberwürfel (3x3)","item":"https://nemrolt.github.io/twisttutor/de/3x3/"},{"@type":"ListItem","position":3,"name":"Algorithmen","item":"https://nemrolt.github.io/twisttutor/de/algs/"},{"@type":"ListItem","position":4,"name":"2-Look OLL Algorithmen: alle 10 Fälle mit Bildern","item":"https://nemrolt.github.io/twisttutor/de/algs/2-look-oll/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../de/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../../de/">Start</a> › <a href="../../../de/3x3/">Zauberwürfel (3x3)</a> › <a href="../../../de/algs/">Algorithmen</a> › <span aria-current="page">2-Look OLL Algorithmen: alle 10 Fälle mit Bildern</span></nav><h1>2-Look OLL Algorithmen: alle 10 Fälle mit Bildern</h1><p class="lead">Die Oberseite in zwei einfachen Schritten gelb machen.</p><p>OLL heißt, alle Sticker oben gelb zu drehen. Der Zwei-Blick-Weg macht das mit zwei Blicken. Blick 1: Schau nur auf die 4 Kanten oben, nicht auf die Ecken. Du siehst einen Punkt, ein L oder einen Balken. Mach diesen Fall, und du hast ein gelbes Kreuz. Blick 2: Schau jetzt nur auf die Ecken und such das passende Bild. Insgesamt 10 Algorithmen.</p>
+<h2>Blick 1: die Kanten</h2><p>Schau nur auf die 4 Kanten oben. Schau noch nicht auf die Ecken.</p><p>Du siehst einen Punkt, ein L oder einen Balken aus Gelb. Such dieses Bild, halte deinen Würfel genauso und mach seine Züge. Jetzt hast du ein gelbes Kreuz.</p><p>Die Ecken auf deinem Würfel sehen anders aus als auf den Bildern. Das ist in Ordnung. Auf den Bildern sind die Ecken grau, weil sie noch egal sind.</p>
+<ul class="cases"><li><a href="../../../de/algs/2-look-oll/dot/"><img src="../../../pics/2-look-oll/dot.svg" alt="Bild von Punkt" width="96" height="96" loading="lazy" decoding="async"><b>Punkt</b><br><code class="notr">F R U R' U' F' f R U R' U' f'</code></a></li><li><a href="../../../de/algs/2-look-oll/bar/"><img src="../../../pics/2-look-oll/bar.svg" alt="Bild von Balken" width="96" height="96" loading="lazy" decoding="async"><b>Balken</b><br><code class="notr">F R U R' U' F'</code></a></li><li><a href="../../../de/algs/2-look-oll/l-shape/"><img src="../../../pics/2-look-oll/l-shape.svg" alt="Bild von L-Form" width="96" height="96" loading="lazy" decoding="async"><b>L-Form</b><br><code class="notr">f R U R' U' f'</code></a></li></ul>
+<h2>Blick 2: die Ecken</h2><p>Jetzt hast du ein gelbes Kreuz. Schau nur auf die Ecken.</p><p>Such das Bild, auf dem Gelb an denselben Stellen ist wie auf deinem Würfel. Dreh oben, bis es passt, und mach dann die Züge. Jetzt ist die ganze Oberseite gelb.</p>
+<ul class="cases"><li><a href="../../../de/algs/2-look-oll/h-oll/"><img src="../../../pics/2-look-oll/h-oll.svg" alt="Bild von H OLL" width="96" height="96" loading="lazy" decoding="async"><b>H OLL</b><br><code class="notr">R U R' U R U' R' U R U2 R'</code></a></li><li><a href="../../../de/algs/2-look-oll/pi-oll/"><img src="../../../pics/2-look-oll/pi-oll.svg" alt="Bild von Pi OLL" width="96" height="96" loading="lazy" decoding="async"><b>Pi OLL</b><br><code class="notr">R U2 (R2 U' R2 U' R2) U2 R</code></a></li><li><a href="../../../de/algs/2-look-oll/u-oll/"><img src="../../../pics/2-look-oll/u-oll.svg" alt="Bild von U OLL" width="96" height="96" loading="lazy" decoding="async"><b>U OLL</b><br><code class="notr">R2 D R' U2 R D' R' U2 R'</code></a></li><li><a href="../../../de/algs/2-look-oll/t-oll/"><img src="../../../pics/2-look-oll/t-oll.svg" alt="Bild von T OLL" width="96" height="96" loading="lazy" decoding="async"><b>T OLL</b><br><code class="notr">r U R' U' r' F R F'</code></a></li><li><a href="../../../de/algs/2-look-oll/l-oll/"><img src="../../../pics/2-look-oll/l-oll.svg" alt="Bild von L OLL" width="96" height="96" loading="lazy" decoding="async"><b>L OLL</b><br><code class="notr">F R' F' r U R U' r'</code></a></li><li><a href="../../../de/algs/2-look-oll/antisune/"><img src="../../../pics/2-look-oll/antisune.svg" alt="Bild von Antisune" width="96" height="96" loading="lazy" decoding="async"><b>Antisune</b><br><code class="notr">R U2 R' U' R U' R'</code></a></li><li><a href="../../../de/algs/2-look-oll/sune/"><img src="../../../pics/2-look-oll/sune.svg" alt="Bild von Sune" width="96" height="96" loading="lazy" decoding="async"><b>Sune</b><br><code class="notr">R U R' U R U2 R'</code></a></li></ul>
+<p><a href="../../../de/trainer/">Im Trainer üben</a></p>
+<h2>Was du als Nächstes lernst</h2><ul class="links"><li><a href="../../../de/algs/2-look-pll/">2-Look PLL</a> <small>(6 Fälle)</small> · Die oberen Teile in zwei Schritten an ihren Platz bringen.</li></ul><footer><p><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a><a href="../../../news/">Cubing-News</a></p><p>Diese Seite in anderen Sprachen: <a href="../../../algs/2-look-oll/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../../es/algs/2-look-oll/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/2-look-oll/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/2-look-oll/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/2-look-oll/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/2-look-oll/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/2-look-oll/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

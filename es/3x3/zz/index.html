@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" data-tt-page data-tt-path="es/3x3/zz/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Primero pon cada arista del lado correcto y luego resuelve solo con giros a la derecha, arriba e izquierda. Una resolución completa de ZZ en seis pasos.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/es/3x3/zz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Método ZZ: curso paso a paso para el cubo de Rubik - TwistMentor">
+<meta property="og:description" content="Primero pon cada arista del lado correcto y luego resuelve solo con giros a la derecha, arriba e izquierda. Una resolución completa de ZZ en seis pasos.">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/es/3x3/zz/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Método ZZ: curso paso a paso para el cubo de Rubik - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://nemrolt.github.io/twisttutor/es/"},{"@type":"ListItem","position":2,"name":"Cubo de Rubik (3x3)","item":"https://nemrolt.github.io/twisttutor/es/3x3/"},{"@type":"ListItem","position":3,"name":"Método ZZ: curso paso a paso para el cubo de Rubik","item":"https://nemrolt.github.io/twisttutor/es/3x3/zz/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/3x3/">Cubo de Rubik (3x3)</a> › <span aria-current="page">Método ZZ: curso paso a paso para el cubo de Rubik</span></nav><h1>Método ZZ: curso paso a paso para el cubo de Rubik</h1><p class="lead">Primero pon cada arista del lado correcto y luego resuelve solo con giros a la derecha, arriba e izquierda. Una resolución completa de ZZ en seis pasos.</p>
+<p>ZZ es un método de velocidad de 2006. Su nombre viene de las iniciales del cubero polaco que lo creó. Su gran idea: al principio giras todas las aristas para que queden bien orientadas. Después, las dos primeras capas solo necesitan tres lados: derecha (R), arriba (U) e izquierda (L).</p><p>Como nunca giras el frente ni la parte de atrás y nunca giras el cubo entero, tus manos se quedan en los lados y pueden girar rápido. Por eso ZZ también es un método muy bueno para resolver con una sola mano. Una resolución completa lleva unos 45 a 60 giros, según cómo termines la última capa.</p><p>Lo difícil es el primer paso. Planearlo en los 15 segundos de inspección exige meses de práctica. Hasta entonces puedes dividirlo en dos partes, y el curso te enseña cómo.</p>
+<p><a class="start" href="#step-1-plan">Empezar el curso</a></p>
+<h2>Los pasos</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-good-and-bad-edges">Good and bad edges</a></li><li><a href="#step-3-fixing-bad-edges">Fixing bad edges</a></li><li><a href="#step-4-eoline-and-eocross">EOLine and EOCross</a></li><li><a href="#step-5-first-two-layers-with-r-u-and-l">The first two layers with R, U and L</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<section id="step-1-plan"><h2>ZZ · Paso 1 · El plan</h2>
+<p>Una resolución ZZ tiene tres partes. Primero la EOLine: todas las aristas quedan bien orientadas y dos aristas de abajo van a su sitio (delante y detrás). Segundo, las dos primeras capas, construidas como un bloque a la izquierda y otro a la derecha, solo con R, U y L. Tercero, la última capa con algoritmos.</p><p>Elige una forma de sujetar el cubo, un color delante y un color arriba, y mantenla durante toda la resolución. En ZZ nunca das la vuelta al cubo.</p><p>Ya deberías conocer las letras de los giros y saber resolver el cubo con cualquier método. Si conoces CFOP, lo único nuevo para ti es el primer paso.</p>
+
+</section>
+<section id="step-2-good-and-bad-edges"><h2>ZZ · Paso 2 · Aristas buenas y malas</h2>
+<p>Una arista puede estar volteada: incluso en su propio sitio mostraría sus colores al revés. ZZ llama mala a una arista así. La definición exacta: una arista es buena si puedes llevarla a su sitio solo con los giros L, R, U, D y las medias vueltas F2 y B2. Una arista mala necesita un cuarto de vuelta del frente o de atrás.</p><p>Se ve sin mover nada. Sujeta el cubo a tu manera. Mira las 4 aristas de la capa de arriba, las 4 de la capa de abajo y las 4 de la capa del medio. En una arista de arriba o de abajo, mira su pegatina de arriba o de abajo. En una arista del medio, mira su pegatina del frente o de atrás.</p><p>Si esa pegatina tiene el color del centro izquierdo o derecho, la arista es mala. Si tiene el color del centro de delante o de atrás, mira la otra pegatina de la arista: si esa tiene el color del centro de arriba o de abajo, la arista es mala. Todas las demás aristas son buenas.</p><p>Al principio, apunta qué aristas son malas. Está bien para practicar, pero no en una competición. El número de aristas malas siempre es par: 0, 2, 4 y así hasta 12.</p>
+
+</section>
+<section id="step-3-fixing-bad-edges"><h2>ZZ · Paso 3 · Arreglar las aristas malas</h2>
+<p>Un cuarto de vuelta del frente o de atrás voltea las cuatro aristas de ese lado: las buenas pasan a ser malas y las malas pasan a ser buenas. Cualquier otro giro (R, L, U, D, F2, B2) deja todas las aristas como están. Ese es todo el truco.</p><p>Cuatro aristas malas: llévalas todas al frente (o todas atrás) con R, L, U, D, F2 y B2 y luego da un cuarto de vuelta a ese lado. Ocho o doce: haz lo mismo en grupos de cuatro.</p><p>Dos aristas malas: lleva una de ellas al frente o atrás y gira ese lado una vez. Ahora tienes cuatro aristas malas, que ya sabes arreglar.</p><p>Seis aristas malas: puedes arreglar cuatro y luego dos. A menudo es más corto llevar tres aristas malas a un lado y girarlo: así quedan cuatro. Diez aristas malas funcionan igual, como cuatros y un dos, o como un cuatro y un seis.</p>
+
+<ul><li><b>Cuatro aristas malas, todas delante</b>: <code class="notr">F</code></li><li><b>Cuatro aristas malas, todas detrás</b>: <code class="notr">B</code></li></ul>
+</section>
+<section id="step-4-eoline-and-eocross"><h2>ZZ · Paso 4 · EOLine y EOCross</h2>
+<p>EOLine significa: todas las aristas buenas y las aristas de abajo delante y de abajo detrás resueltas. Junto con el centro de abajo forman una línea. Mientras arreglas las aristas, intenta llevar las dos aristas de la línea cerca de su sitio, en vez de hacer la línea después. La EOLine más corta lleva algo más de 6 giros de media y nunca más de 9. Intenta llegar a unos 8.</p><p>Para colocar las aristas de la línea, nunca uses cuartos de vuelta del frente o de atrás: volverían a dejar aristas malas.</p><p>EOCross es la opción moderna: todas las aristas buenas y las cuatro aristas de abajo resueltas, como la cruz en CFOP. Cuesta unos giros más al principio, pero el resto de las dos primeras capas sale más fluido y es más fácil de ver. Hoy la mayoría de los solucionadores de ZZ usan EOCross con dos manos; EOLine se usa sobre todo con una mano.</p><p>El ejemplo de abajo viene de una resolución real. Intenta encontrar primero las cuatro aristas malas y luego sigue los giros.</p>
+
+<ul><li><b>Una EOLine de una resolución real</b>: <code class="notr">R U' D F' D L' D'</code> · Mezcla: L D R U L2 B L2 U' F2 R2 F' U2 L2 U B L' D2 B2 L U y luego da la vuelta al cubo. Cuatro aristas son malas. R, U' y D las juntan delante, F' arregla las cuatro de golpe y los últimos tres giros llevan las dos aristas de la línea a su sitio.</li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-u-and-l"><h2>ZZ · Paso 5 · Las dos primeras capas con R, U y L</h2>
+<p>A partir de ahora solo giras R, U y L (y D para algunos trucos). Estos giros mantienen todas las aristas buenas, así que nunca encuentras una arista volteada en un hueco.</p><p>Después de la EOLine, construye un bloque de piezas de 1 x 2 x 3 a cada lado de la línea. Un buen orden: primero un cuadrado de 2 x 2 piezas y luego la última esquina y la pareja de arista de ese lado. Puedes hacer primero el lado izquierdo o el derecho, o mezclarlos, siempre que cada cuadrado vaya antes de su pareja.</p><p>Después de la EOCross el trabajo es como F2L en CFOP: meter cuatro parejas de esquina y arista. Solo hay más o menos la mitad de casos, porque ninguna arista está nunca volteada.</p><p>Una forma fácil de empezar: primero las aristas de abajo a la izquierda y abajo a la derecha. Si la arista no está en la capa de arriba, gira su lado hasta que suba, gira la capa de arriba una vez y vuelve a girar el lado. Luego gira la capa de arriba hasta que la arista esté encima de su sitio y gira ese lado dos veces (R2 o L2).</p><p>Después coloca los cuatro pares de esquina y arista como en el paso 3 del curso de CFOP, pero solo con los movimientos desde la derecha y sus espejos desde la izquierda, que se muestran abajo. Para un hueco de atrás, hazlos desde atrás: R' U' R y U' R' U R a la derecha, L U L' y U L U' L' a la izquierda. Más adelante, aprende a construir cuadrados y bloques: así ahorras muchos giros.</p>
+
+<ul><li><b>El par está unido: colócalo desde la derecha</b>: <code class="notr">R U R'</code></li><li><b>Esquina y arista separadas: desde la derecha</b>: <code class="notr">U R U' R'</code></li><li><b>El par está unido: colócalo desde la izquierda</b>: <code class="notr">L' U' L</code></li><li><b>Esquina y arista separadas: desde la izquierda</b>: <code class="notr">U' L' U L</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>ZZ · Paso 6 · La última capa</h2>
+<p>Cuando las dos primeras capas están hechas, las aristas de arriba ya son buenas: arriba siempre se ve una cruz. Así que nunca necesitas la parte de aristas de OLL.</p><p>Empieza con dos pasos. Primero gira las esquinas de arriba para que la cara de arriba sea de un solo color (7 casos, abajo) y luego coloca todas las piezas con PLL (21 casos). Son 28 algoritmos en total. Puedes empezar con menos: Sune para las esquinas y los intercambios de esquinas y aristas de la PLL en dos pasos.</p><p>Una segunda forma: COLL resuelve todas las esquinas de arriba de una vez sin estropear las aristas (42 casos, de los cuales 40 están aquí y el resto en otros conjuntos). Entonces solo quedan las aristas, con uno de 4 intercambios de aristas.</p><p>La forma más potente es ZBLL: toda la última capa con un solo algoritmo. Hay 493 casos, de los cuales 472 están aquí y el resto en el conjunto PLL, así que aprende primero COLL y la PLL completa. Algunos cuberos también giran las esquinas de arriba mientras meten la última pareja; la Winter Variation es uno de esos conjuntos.</p>
+
+<ul><li><b>Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>H</b>: <code class="notr">R U R' U R U' R' U R U2 R'</code></li><li><b>Pi</b>: <code class="notr">R U2 R2 U' R2 U' R2 U2 R</code></li></ul>
+</section>
+<h2>Qué aprender después</h2><ul class="links"><li><a href="../../../es/algs/ocll/">OCLL</a></li><li><a href="../../../es/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../es/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a></p><p>Esta página en otros idiomas: <a href="../../../3x3/zz/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/zz/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/3x3/zz/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/zz/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/zz/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/zz/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/zz/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

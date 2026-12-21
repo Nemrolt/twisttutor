@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja" data-tt-page data-tt-path="ja/algs/square-1-course-cases/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Square-1 コースのパターン。 Square-1のSquare-1 コースのパターン全12パターンを図と最良の手順で。無料のトレーナーで練習できます。">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nemrolt.github.io/twisttutor/ja/algs/square-1-course-cases/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Square-1 コースのパターン 手順一覧：全12パターン図解 - TwistMentor">
+<meta property="og:description" content="Square-1 コースのパターン。 Square-1のSquare-1 コースのパターン全12パターンを図と最良の手順で。無料のトレーナーで練習できます。">
+<meta property="og:url" content="https://nemrolt.github.io/twisttutor/ja/algs/square-1-course-cases/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nemrolt.github.io/twisttutor/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Square-1 コースのパターン 手順一覧：全12パターン図解 - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nemrolt.github.io/twisttutor/ja/"},{"@type":"ListItem","position":2,"name":"Square-1","item":"https://nemrolt.github.io/twisttutor/ja/square-1/"},{"@type":"ListItem","position":3,"name":"手順","item":"https://nemrolt.github.io/twisttutor/ja/algs/"},{"@type":"ListItem","position":4,"name":"Square-1 コースのパターン 手順一覧：全12パターン図解","item":"https://nemrolt.github.io/twisttutor/ja/algs/square-1-course-cases/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=d5ec501c" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=51591e4b">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/square-1/">Square-1</a> › <a href="../../../ja/algs/">手順</a> › <span aria-current="page">Square-1 コースのパターン 手順一覧：全12パターン図解</span></nav><h1>Square-1 コースのパターン 手順一覧：全12パターン図解</h1><p class="lead">Square-1 コースのパターン。</p><p>Square-1 コースの手順を1か所にまとめました。キューブにもどす、中層、コーナーとエッジをそれぞれの層へ、正しい場所へ、そしてパリティです。これで Square-1 を解けます。</p>
+<h2>Square-1 · ステップ 3 · キューブの形にもどす：5つのパターン</h2>
+<ul class="cases"><li><img src="../../../pics/square-1-course-cases/corners-side-by-side-0-edges-between.svg" alt="コーナーが並んでいる（間のエッジ 0 個）の図" width="96" height="96" loading="lazy" decoding="async"><b>コーナーが並んでいる（間のエッジ 0 個）</b><br><code class="notr">/ (-2,-4) / (-1,-2) / (-3,-3) /</code></li><li><img src="../../../pics/square-1-course-cases/1-edge-between-the-corners.svg" alt="コーナーの間にエッジ 1 個の図" width="96" height="96" loading="lazy" decoding="async"><b>コーナーの間にエッジ 1 個</b><br><code class="notr">/ (2,-2) / (-3,-4) / (4,-3) / (-5,-4) / (6,-3) /</code></li><li><img src="../../../pics/square-1-course-cases/2-edges-between-the-corners.svg" alt="コーナーの間にエッジ 2 個の図" width="96" height="96" loading="lazy" decoding="async"><b>コーナーの間にエッジ 2 個</b><br><code class="notr">/ (-4,-2) / (-1,4) / (-3,0) /</code></li><li><img src="../../../pics/square-1-course-cases/3-edges-between-the-corners.svg" alt="コーナーの間にエッジ 3 個の図" width="96" height="96" loading="lazy" decoding="async"><b>コーナーの間にエッジ 3 個</b><br><code class="notr">/ (-4,0) / (5,4) / (2,-3) / (-5,-4) / (6,-3) /</code></li><li><img src="../../../pics/square-1-course-cases/corners-opposite-4-edges-between.svg" alt="コーナーが向かい合っている（間のエッジ 4 個）の図" width="96" height="96" loading="lazy" decoding="async"><b>コーナーが向かい合っている（間のエッジ 4 個）</b><br><code class="notr">/ (2,2) / (0,-1) / (3,3) /</code></li></ul>
+<h2>Square-1 · ステップ 4 · 中層</h2>
+<ul class="cases"><li><img src="../../../pics/square-1-course-cases/middle-layer-not-square.svg" alt="中層が四角ではないの図" width="96" height="96" loading="lazy" decoding="async"><b>中層が四角ではない</b><br><code class="notr">/ (6,0) / (6,0) / (6,0)</code></li></ul>
+<h2>Square-1 · ステップ 5 · コーナーをそれぞれの層へ</h2>
+<ul class="cases"><li><img src="../../../pics/square-1-course-cases/swap-a-top-corner-and-a-bottom-corner.svg" alt="上のコーナーと下のコーナーを入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>上のコーナーと下のコーナーを入れかえる</b><br><code class="notr">(0,-4) / (0,3) / (0,1)</code></li></ul>
+<h2>Square-1 · ステップ 6 · エッジをそれぞれの層へ</h2>
+<ul class="cases"><li><img src="../../../pics/square-1-course-cases/swap-a-top-edge-and-a-bottom-edge.svg" alt="上のエッジと下のエッジを入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>上のエッジと下のエッジを入れかえる</b><br><code class="notr">(1,0) / (0,-3) / (0,-3) / (-1,-1) / (1,4) / (0,3) / (-1,0)</code></li></ul>
+<h2>Square-1 · ステップ 7 · コーナーを正しい場所へ</h2>
+<ul class="cases"><li><img src="../../../pics/square-1-course-cases/swap-the-two-bottom-corners-at-the-front.svg" alt="手前の下のコーナー2つを入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>手前の下のコーナー2つを入れかえる</b><br><code class="notr">/ (3,-3) / (0,3) / (-3,0) / (3,0) / (-3,0) /</code></li><li><img src="../../../pics/square-1-course-cases/swap-the-two-layers.svg" alt="2つの層を入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>2つの層を入れかえる</b><br><code class="notr">(1,0) / (6,6) / (-1,0)</code></li></ul>
+<h2>Square-1 · ステップ 8 · エッジを正しい場所へ</h2>
+<ul class="cases"><li><img src="../../../pics/square-1-course-cases/swap-the-right-and-back-edges-top-and-bottom.svg" alt="右と後ろのエッジを、上と下で入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>右と後ろのエッジを、上と下で入れかえる</b><br><code class="notr">(-2,0) / (3,0) / (-1,-1) / (-2,1) / (2,0)</code></li></ul>
+<h2>Square-1 · ステップ 9 · パリティ</h2>
+<ul class="cases"><li><img src="../../../pics/square-1-course-cases/swap-the-front-and-back-edges-of-the-top.svg" alt="上の手前と後ろのエッジを入れかえるの図" width="96" height="96" loading="lazy" decoding="async"><b>上の手前と後ろのエッジを入れかえる</b><br><code class="notr">/ (3,3) / (1,0) / (-2,-2) / (2,0) / (2,2) / (-1,0) / (-3,-3) / (-2,0) / (3,3) / (3,0) / (-1,-1) / (-3,0) / (1,1) / (-4,-3)</code></li></ul>
+<p><a href="../../../ja/trainer/">トレーナーで練習</a></p>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/square-1-co/">Square-1 コーナーをそれぞれの層へ</a> <small>(7 パターン)</small> · すべてのコーナーを一度でそれぞれの層へ。</li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a></p><p>このページの他の言語: <a href="../../../algs/square-1-course-cases/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/square-1-course-cases/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/square-1-course-cases/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/square-1-course-cases/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/square-1-course-cases/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/square-1-course-cases/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/square-1-course-cases/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>
