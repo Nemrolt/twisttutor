@@ -5412,9 +5412,7 @@ window.TT_LANG = {
  "None? Turn the top until at least 1 is in its right place.": "1つもない？少なくとも1つが正しい場所に来るまで、上の層を回します。",
  "Only 1? Hold it at the front right.": "1つだけ？それを右の前に持ちます。",
  "Two next to each other? Turn the top until only 1 is in its right place. Hold that one at the front right.": "2つがとなり同士？正しい場所にあるのが1つだけになるまで、上の層を回します。その1つを右の前に持ちます。",
- "Two across from each other? Hold either one at the front right.": "2つがななめ向かい？どちらか1つを右の前に持ちます。",
  "An easy way to remember it: the right hand turns the top, then the right side goes up. The left hand turns the top, then the left side goes up. Then the same again, but the sides go down.": "かんたんなおぼえ方：右手で上の層を回して、右の面を上へ。左手で上の層を回して、左の面を上へ。それからもう一度同じことをしますが、今度は面を下へ。",
- "Count again. Not all 4 in their right places? Start this step again from the top.": "もう一度数えます。4つ全部が正しい場所にない？このステップをはじめからやり直します。",
  "None in its place": "正しい場所にあるのは0個",
  "Turn the top (here U). Now 1 piece is in its place: the one at the front right.": "上の層を回します（ここでは U）。これで1つが正しい場所に来ます：右の前のピースです。",
  "One in its place": "正しい場所に1つ",
@@ -5679,5 +5677,16 @@ window.TT_LANG = {
  "Yau · Step 2 · Pair three edges at once": "Yau・ステップ2・3つのエッジをいっしょにペアにする",
  "The edges in the 4x4 course →": "4x4 コースのエッジ →",
  "After the course: 2 tips to get faster with the Yau method.": "コースのあとに：Yau 法でもっと速くなるコツ2つ。",
- "Half centres, and pairing three edges at once.": "半分のセンターと、3つのエッジをいっしょにペアにすること。"
+ "Half centres, and pairing three edges at once.": "半分のセンターと、3つのエッジをいっしょにペアにすること。",
+ "Two across from each other? Then turning the top cannot give you exactly 1. Hold any piece at the front right. It does not matter which one. Do the moves below, then count again.": "2つがななめ向かい？そのときは、上の面を回しても、ちょうど1つにはできません。どのピースでもいいので、1つを右の前に持ちます。どれでもかまいません。下の手順をして、もう一度数えます。",
+ "The moves below use a new letter: L, for the left side. Here are L and L'.": "下の手順には新しい文字があります。L は左の面です。これが L と L' です。",
+ "L: the left side turns, its front goes down. L': it turns the other way, its front goes up.": "L：左の面が回り、手前のほうが下へ動きます。L'：反対に回り、手前のほうが上へ動きます。",
+ "What the moves do: the piece at the front right stays in its place. The other 3 top pieces move round to new places.": "この手順ですること：右の前のピースはその場所のままです。上のほかの3つのピースが、ぐるっと回って新しい場所へ動きます。",
+ "After the moves, look again. Are all 4 pieces in their places? Then this step is done. If not, count again and start this step again from the top.": "手順のあと、もう一度見ます。4つ全部が正しい場所にありますか？それならこのステップはおしまいです。そうでなければ、もう一度数えて、このステップをはじめからやり直します。",
+ "L front goes down": "L 手前が下へ",
+ "L' front goes up": "L' 手前が上へ",
+ "before: only the front right one is in its place": "まえ：右の前のピースだけが正しい場所",
+ "after: the other 3 moved round": "あと：ほかの3つがぐるっと回った",
+ "White outline: a top piece that is in its right place.": "白いふち：正しい場所にある上のピース。",
+ "No top piece is in its right place.": "正しい場所にある上のピースはありません。"
 };

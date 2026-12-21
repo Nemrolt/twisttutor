@@ -809,7 +809,16 @@
     return c;
   }
 
+  // The top pieces that are in their right place: a top-colour piece whose side colours match the bottom piece right under it
+  // (it may still be turned the wrong way). Used by the 2x2 course, step 2. Works however the whole cube is turned round the top.
+  function topPlaced(state, n) {
+    const e = (n - 1) / 2, near = (a, b) => Math.abs(a - b) < 0.01;
+    return state.filter((x) => near(x.pos[1], e) && near(x.home[1], e) && Math.abs(x.pos[0]) === e && Math.abs(x.pos[2]) === e &&
+      state.some((b) => near(b.pos[1], -e) && near(b.pos[0], x.pos[0]) && near(b.pos[2], x.pos[2]) && near(b.home[0], x.home[0]) && near(b.home[2], x.home[2])));
+  }
+
   const api = {
+    topPlaced,
     picState, drawPic, turnArrow, camAt, posList, stickerShown,
     crossPickState, crossPlacements, solveCross,
     parseAlg, invertMove, invertMoves, solved, clone, applyMove, applyMoves, facelet,

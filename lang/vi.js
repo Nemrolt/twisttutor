@@ -5412,9 +5412,7 @@ window.TT_LANG = {
  "None? Turn the top until at least 1 is in its right place.": "Không viên nào? Xoay tầng trên cho đến khi có ít nhất 1 viên đúng chỗ.",
  "Only 1? Hold it at the front right.": "Chỉ 1? Cầm nó ở phía trước bên phải.",
  "Two next to each other? Turn the top until only 1 is in its right place. Hold that one at the front right.": "Hai viên cạnh nhau? Xoay tầng trên cho đến khi chỉ còn 1 viên đúng chỗ. Cầm viên đó ở phía trước bên phải.",
- "Two across from each other? Hold either one at the front right.": "Hai viên chéo nhau? Cầm viên nào cũng được ở phía trước bên phải.",
  "An easy way to remember it: the right hand turns the top, then the right side goes up. The left hand turns the top, then the left side goes up. Then the same again, but the sides go down.": "Cách dễ nhớ: tay phải xoay tầng trên, rồi mặt phải đi lên. Tay trái xoay tầng trên, rồi mặt trái đi lên. Rồi làm lại như vậy, nhưng các mặt đi xuống.",
- "Count again. Not all 4 in their right places? Start this step again from the top.": "Đếm lại. Chưa đủ cả 4 đúng chỗ? Làm lại bước này từ đầu.",
  "None in its place": "Không viên nào đúng chỗ",
  "Turn the top (here U). Now 1 piece is in its place: the one at the front right.": "Xoay tầng trên (ở đây là U). Giờ có 1 viên đúng chỗ: viên ở phía trước bên phải.",
  "One in its place": "Một viên đúng chỗ",
@@ -5679,5 +5677,16 @@ window.TT_LANG = {
  "Yau · Step 2 · Pair three edges at once": "Yau · Bước 2 · Ghép ba cạnh cùng lúc",
  "The edges in the 4x4 course →": "Các cạnh trong khóa học 4x4 →",
  "After the course: 2 tips to get faster with the Yau method.": "Sau khóa học: 2 mẹo để nhanh hơn với phương pháp Yau.",
- "Half centres, and pairing three edges at once.": "Nửa tâm, và ghép ba cạnh cùng lúc."
+ "Half centres, and pairing three edges at once.": "Nửa tâm, và ghép ba cạnh cùng lúc.",
+ "Two across from each other? Then turning the top cannot give you exactly 1. Hold any piece at the front right. It does not matter which one. Do the moves below, then count again.": "Hai viên chéo nhau? Khi đó xoay mặt trên không thể có đúng 1 viên. Cầm viên nào cũng được ở phía trước bên phải. Viên nào cũng không sao. Làm các nước bên dưới, rồi đếm lại.",
+ "The moves below use a new letter: L, for the left side. Here are L and L'.": "Các nước bên dưới có một chữ mới: L, là mặt trái. Đây là L và L'.",
+ "L: the left side turns, its front goes down. L': it turns the other way, its front goes up.": "L: mặt trái xoay, phần trước của nó đi xuống. L': nó xoay ngược lại, phần trước của nó đi lên.",
+ "What the moves do: the piece at the front right stays in its place. The other 3 top pieces move round to new places.": "Các nước này làm gì: viên ở phía trước bên phải ở yên chỗ của nó. 3 viên trên kia đi vòng sang chỗ mới.",
+ "After the moves, look again. Are all 4 pieces in their places? Then this step is done. If not, count again and start this step again from the top.": "Sau các nước, nhìn lại. Cả 4 viên đều đúng chỗ chưa? Vậy là xong bước này. Nếu chưa, đếm lại và làm lại bước này từ đầu.",
+ "L front goes down": "L phía trước đi xuống",
+ "L' front goes up": "L' phía trước đi lên",
+ "before: only the front right one is in its place": "lúc đầu: chỉ viên phía trước bên phải đúng chỗ",
+ "after: the other 3 moved round": "sau đó: 3 viên kia đã đi vòng",
+ "White outline: a top piece that is in its right place.": "Viền trắng: một viên ở trên đang đúng chỗ.",
+ "No top piece is in its right place.": "Không có viên nào ở trên đúng chỗ."
 };

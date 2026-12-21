@@ -5412,9 +5412,7 @@ window.TT_LANG = {
  "None? Turn the top until at least 1 is in its right place.": "一个都没有？转动顶层，直到至少有 1 个在正确的位置。",
  "Only 1? Hold it at the front right.": "只有 1 个？把它放在右前方。",
  "Two next to each other? Turn the top until only 1 is in its right place. Hold that one at the front right.": "两个挨在一起？转动顶层，直到只有 1 个在正确的位置。把那一个放在右前方。",
- "Two across from each other? Hold either one at the front right.": "两个在对角？随便把其中一个放在右前方。",
  "An easy way to remember it: the right hand turns the top, then the right side goes up. The left hand turns the top, then the left side goes up. Then the same again, but the sides go down.": "一个好记的方法：右手转顶层，然后右面向上。左手转顶层，然后左面向上。然后再做一遍，不过这次两边向下。",
- "Count again. Not all 4 in their right places? Start this step again from the top.": "再数一次。4 个还没有都在正确的位置？从头再做一遍这一步。",
  "None in its place": "一个都不在原位",
  "Turn the top (here U). Now 1 piece is in its place: the one at the front right.": "转动顶层（这里是 U）。现在有 1 个块在原位：右前方的那个。",
  "One in its place": "一个在原位",
@@ -5679,5 +5677,16 @@ window.TT_LANG = {
  "Yau · Step 2 · Pair three edges at once": "Yau · 第 2 步 · 一次配对三个棱块",
  "The edges in the 4x4 course →": "4x4 教程里的棱块 →",
  "After the course: 2 tips to get faster with the Yau method.": "学完教程以后：用 Yau 方法变快的 2 个小窍门。",
- "Half centres, and pairing three edges at once.": "半个中心，以及一次配对三个棱块。"
+ "Half centres, and pairing three edges at once.": "半个中心，以及一次配对三个棱块。",
+ "Two across from each other? Then turning the top cannot give you exactly 1. Hold any piece at the front right. It does not matter which one. Do the moves below, then count again.": "两个在对角？这时转顶层没办法正好得到 1 个。随便把一个块放在右前方，哪一个都可以。做下面的转动，然后再数一次。",
+ "The moves below use a new letter: L, for the left side. Here are L and L'.": "下面的转动用到一个新字母：L，表示左面。这是 L 和 L'。",
+ "L: the left side turns, its front goes down. L': it turns the other way, its front goes up.": "L：左面转动，它的前边往下走。L'：它往另一边转，它的前边往上走。",
+ "What the moves do: the piece at the front right stays in its place. The other 3 top pieces move round to new places.": "这些转动的作用：右前方的块留在原位。顶层另外 3 个块转一圈，换到新的位置。",
+ "After the moves, look again. Are all 4 pieces in their places? Then this step is done. If not, count again and start this step again from the top.": "做完后再看一看。4 个块都在正确的位置了吗？那这一步就完成了。如果没有，再数一次，从头再做一遍这一步。",
+ "L front goes down": "L 前边往下",
+ "L' front goes up": "L' 前边往上",
+ "before: only the front right one is in its place": "之前：只有右前方的块在正确的位置",
+ "after: the other 3 moved round": "之后：另外 3 个转了一圈",
+ "White outline: a top piece that is in its right place.": "白色外框：在正确位置上的顶层块。",
+ "No top piece is in its right place.": "顶层没有块在正确的位置。"
 };

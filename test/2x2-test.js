@@ -274,5 +274,66 @@ for (const g of COURSE.g) for (const p of g.pics || []) {
 }
 check(turns >= 14, 'the turn pictures are missing (' + turns + ')');
 console.log('method: step 1 finished from ' + done1 + '/3000 mixed cubes, step 2 from all ' + tops.size + ' top layers (at most ' + most2 + ' rounds), step 3 from all ' + n3 + ' turns');
+// ---------- step 2: the 3D examples mark only the top pieces that are in their right place ----------
+{
+  // in place, found by colour: both side colours of the top piece match the bottom piece right under it
+  const byColour = (c) => TOP.filter((n) => { const top = colours(c, n), b = 'D' + n.slice(1); // yellow may point any way: compare the 2 other colours as a pair
+    return top.includes(Yc) && top.filter((x) => x !== Yc).sort().join() === n.slice(1).split('').map((d) => col(c, b, d)).sort().join(); }).sort();
+  const byEngine = (c) => C.topPlaced(c, 2).map((x) => nameOf(x.pos)).sort();
+  const across = (l) => l.length === 2 && l[0][1] !== l[1][1] && l[0][2] !== l[1][2];
+  const g2 = COURSE.g.find((g) => /Step 2/.test(g.n));
+  const follow = (c0) => { // do what the step says, round after round: count, turn or hold, do the moves; true when all 4 are in place
+    let c = clone(c0);
+    for (let round = 0; round < 6; round++) {
+      let l = byColour(c);
+      if (l.length === 4) return true;
+      if (l.length === 0 || (l.length === 2 && !across(l))) { const u = ['U', 'U2', "U'"].find((x) => byColour(apply(clone(c), x)).length === 1); if (!u) return false; c = apply(c, u); l = byColour(c); }
+      if (l.length === 1) { const y = ['', 'y', 'y2', "y'"].find((x) => byColour(apply(clone(c), x)).join() === 'UFR'); c = apply(c, y); }
+      c = apply(c, N6);
+    }
+    return false;
+  };
+  const want = { 'None in its place': [0, 1], 'One in its place': [1, 4], 'One in its place, again': [1, 1], 'Two next to each other': [2, 1], 'Two across': [2, 2] };
+  for (const k of g2.c) {
+    check(k.placed === true, k.n + ': the example marks the pieces in their right place');
+    const mv = P(k.a[0].m); mv.pre = P(k.pre);
+    const c0 = C.startState(mv, 2), c1 = apply(clone(c0), k.a[0].m);
+    for (const [c, when] of [[c0, 'at the start'], [c1, 'at the end']]) {
+      check(c.filter(isWhite).every((x) => x.pos[1] < 0) && whiteLayer(c), k.n + ' ' + when + ': the white layer is at the bottom and done');
+      check(byEngine(c).join() === byColour(c).join(), k.n + ' ' + when + ': the marked pieces (' + byEngine(c) + ') are not the ones in their right place (' + byColour(c) + ')');
+    }
+    const [a0, a1] = want[k.n] || [];
+    check(byColour(c0).length === a0 && byColour(c1).length === a1, k.n + ': in place at the start / end: ' + byColour(c0) + ' / ' + byColour(c1));
+    if (k.n.startsWith('One')) check(byColour(c0).join() === 'UFR', k.n + ': the one in place is at the front right');
+    if (k.n === 'None in its place') check(byColour(c1).join() === 'UFR', k.n + ': after U the one at the front right is in place, as the hint says');
+    if (k.n === 'Two next to each other') check(!across(byColour(c0)), k.n + ': the two are next to each other');
+    if (k.n === 'Two across') {
+      check(across(byColour(c0)), k.n + ': the two are across from each other');
+      check(['', 'U', 'U2', "U'"].every((u) => byColour(apply(clone(c0), u)).length !== 1), k.n + ': turning the top cannot give exactly 1 (as the text says)');
+      for (const y of ['', 'y', 'y2', "y'"]) { // "hold any piece at the front right": from every hold the moves lead on (never back to two across, never none)
+        const c = apply(apply(clone(c0), y), N6), l = byColour(c);
+        check(!across(l) && follow(c), k.n + ' held with ' + (y || 'no turn') + ': after the moves ' + (l.join() || 'none') + ' are in place, and the counting rules finish the step from there');
+      }
+    }
+  }
+  // what the moves do: the front right top piece stays in its place, the other 3 top pieces move round, the bottom layer comes back
+  for (let i = 0; i < 40; i++) {
+    const c = st(scramble(12)), d = apply(clone(c), N6);
+    check(at(d, 'UFR').home.join() === at(c, 'UFR').home.join(), 'the moves keep the front right top piece in its place');
+    check(['UFL', 'UBL', 'UBR'].every((n) => at(d, n).home.join() !== at(c, n).home.join()) && BOT.every((n) => at(d, n).home.join() === at(c, n).home.join() && sameRot(at(d, n), at(c, n))), 'the other 3 top pieces move round, the bottom stays');
+  }
+  const ba = g2.pics.find((p) => p.at === g2.t.findIndex((t) => t.startsWith('What the moves do')));
+  check(ba && ba.f.length === 2, 'the sentence about what the moves do has a before / after picture');
+  if (ba) {
+    const b = st(ba.f[0].s), af = st(ba.f[1].s);
+    check(byColour(b).join() === 'UFR' && ba.f[0].ring.join() === 'UFR', 'before: only the front right one is in its place, and it is ringed');
+    check(byColour(af).length === 4 && ba.f[1].ring.length === 4 && apply(clone(b), N6).every((x, j) => x.pos.join() === af[j].pos.join()), 'after: the moves put all 4 in place, and all 4 are ringed');
+  }
+  const app = require('fs').readFileSync(dir + '/app.js', 'utf8');
+  check(/if \(can && S\.kase\.placed\) return placedFrame\(now\);/.test(app) && /C\.topPlaced\(S\.cubies, sizeOf\(k\)\)/.test(app), 'the 3D player marks the pieces Cube.topPlaced finds, for cases with placed');
+  const iL = g2.t.findIndex((t) => t.startsWith('The moves below use a new letter: L')), iN = g2.t.findIndex((t) => t.startsWith('Do U R U'));
+  check(iL > 0 && iN === iL + 2 && g2.pics.some((p) => p.at === iL + 1 && p.f.map((f) => f.turn).join() === "L,L'"), 'the new letter L is explained, with L and L\' pictures, right before the moves');
+  check(/^After the moves, look again\. Are all 4 pieces in their places\? Then this step is done\./.test(g2.t[g2.t.length - 1]), 'the step ends with: look again after the moves');
+}
 console.log(`${checks} checks, ${pics} pictures (${turns} of one turn): ${bad} problems`);
 process.exitCode = bad ? 1 : 0;

@@ -5412,9 +5412,7 @@ window.TT_LANG = {
  "None? Turn the top until at least 1 is in its right place.": "Keins? Dreh oben, bis mindestens 1 an seinem richtigen Platz ist.",
  "Only 1? Hold it at the front right.": "Nur 1? Halte es vorne rechts.",
  "Two next to each other? Turn the top until only 1 is in its right place. Hold that one at the front right.": "Zwei nebeneinander? Dreh oben, bis nur 1 an seinem richtigen Platz ist. Halte dieses vorne rechts.",
- "Two across from each other? Hold either one at the front right.": "Zwei schräg gegenüber? Halte eins davon vorne rechts.",
  "An easy way to remember it: the right hand turns the top, then the right side goes up. The left hand turns the top, then the left side goes up. Then the same again, but the sides go down.": "So kannst du es dir leicht merken: Die rechte Hand dreht oben, dann geht die rechte Seite hoch. Die linke Hand dreht oben, dann geht die linke Seite hoch. Dann das Gleiche noch mal, aber die Seiten gehen runter.",
- "Count again. Not all 4 in their right places? Start this step again from the top.": "Zähl noch mal. Nicht alle 4 an ihrem richtigen Platz? Fang diesen Schritt noch mal von vorne an.",
  "None in its place": "Keins an seinem Platz",
  "Turn the top (here U). Now 1 piece is in its place: the one at the front right.": "Dreh oben (hier U). Jetzt ist 1 Teil an seinem Platz: das vorne rechts.",
  "One in its place": "Eins an seinem Platz",
@@ -5679,5 +5677,16 @@ window.TT_LANG = {
  "Yau · Step 2 · Pair three edges at once": "Yau · Schritt 2 · Drei Kanten auf einmal paaren",
  "The edges in the 4x4 course →": "Die Kanten im 4x4-Kurs →",
  "After the course: 2 tips to get faster with the Yau method.": "Nach dem Kurs: 2 Tipps, um mit der Yau-Methode schneller zu werden.",
- "Half centres, and pairing three edges at once.": "Halbe Mitten und drei Kanten auf einmal paaren."
+ "Half centres, and pairing three edges at once.": "Halbe Mitten und drei Kanten auf einmal paaren.",
+ "Two across from each other? Then turning the top cannot give you exactly 1. Hold any piece at the front right. It does not matter which one. Do the moves below, then count again.": "Zwei schräg gegenüber? Dann kannst du durch Drehen der oberen Schicht nicht genau 1 bekommen. Halte irgendein Teil vorne rechts. Es ist egal, welches. Mach die Züge unten und zähl dann noch mal.",
+ "The moves below use a new letter: L, for the left side. Here are L and L'.": "Die Züge unten haben einen neuen Buchstaben: L, für die linke Seite. Hier sind L und L'.",
+ "L: the left side turns, its front goes down. L': it turns the other way, its front goes up.": "L: Die linke Seite dreht sich, ihr vorderer Teil geht nach unten. L': Sie dreht sich andersherum, ihr vorderer Teil geht nach oben.",
+ "What the moves do: the piece at the front right stays in its place. The other 3 top pieces move round to new places.": "Was die Züge machen: Das Teil vorne rechts bleibt an seinem Platz. Die anderen 3 oberen Teile wandern im Kreis an neue Plätze.",
+ "After the moves, look again. Are all 4 pieces in their places? Then this step is done. If not, count again and start this step again from the top.": "Schau nach den Zügen noch mal hin. Sind alle 4 Teile an ihrem Platz? Dann ist dieser Schritt fertig. Wenn nicht, zähl noch mal und fang diesen Schritt noch mal von vorne an.",
+ "L front goes down": "L vorne geht nach unten",
+ "L' front goes up": "L' vorne geht nach oben",
+ "before: only the front right one is in its place": "vorher: nur das Teil vorne rechts ist an seinem Platz",
+ "after: the other 3 moved round": "nachher: die anderen 3 sind im Kreis gewandert",
+ "White outline: a top piece that is in its right place.": "Weißer Rand: ein oberes Teil, das an seinem richtigen Platz ist.",
+ "No top piece is in its right place.": "Kein oberes Teil ist an seinem richtigen Platz."
 };

@@ -5412,9 +5412,7 @@ window.TT_LANG = {
  "None? Turn the top until at least 1 is in its right place.": "¿Ninguna? Gira la capa de arriba hasta que al menos 1 esté en su sitio correcto.",
  "Only 1? Hold it at the front right.": "¿Solo 1? Ponla delante a la derecha.",
  "Two next to each other? Turn the top until only 1 is in its right place. Hold that one at the front right.": "¿Dos una al lado de la otra? Gira la capa de arriba hasta que solo 1 esté en su sitio correcto. Pon esa delante a la derecha.",
- "Two across from each other? Hold either one at the front right.": "¿Dos en diagonal? Pon cualquiera de las dos delante a la derecha.",
  "An easy way to remember it: the right hand turns the top, then the right side goes up. The left hand turns the top, then the left side goes up. Then the same again, but the sides go down.": "Una forma fácil de recordarlo: la mano derecha gira la capa de arriba y luego la cara derecha sube. La mano izquierda gira la capa de arriba y luego la cara izquierda sube. Después, lo mismo otra vez, pero las caras bajan.",
- "Count again. Not all 4 in their right places? Start this step again from the top.": "Cuenta otra vez. ¿No están las 4 en su sitio correcto? Empieza este paso otra vez desde el principio.",
  "None in its place": "Ninguna en su sitio",
  "Turn the top (here U). Now 1 piece is in its place: the one at the front right.": "Gira la capa de arriba (aquí U). Ahora 1 pieza está en su sitio: la de delante a la derecha.",
  "One in its place": "Una en su sitio",
@@ -5679,5 +5677,16 @@ window.TT_LANG = {
  "Yau · Step 2 · Pair three edges at once": "Yau · Paso 2 · Emparejar tres aristas a la vez",
  "The edges in the 4x4 course →": "Las aristas en el curso de 4x4 →",
  "After the course: 2 tips to get faster with the Yau method.": "Después del curso: 2 trucos para ir más rápido con el método Yau.",
- "Half centres, and pairing three edges at once.": "Medios centros, y emparejar tres aristas a la vez."
+ "Half centres, and pairing three edges at once.": "Medios centros, y emparejar tres aristas a la vez.",
+ "Two across from each other? Then turning the top cannot give you exactly 1. Hold any piece at the front right. It does not matter which one. Do the moves below, then count again.": "¿Dos en diagonal? Entonces, girando la capa de arriba no puedes conseguir exactamente 1. Pon cualquier pieza delante a la derecha. No importa cuál. Haz los movimientos de abajo y luego cuenta otra vez.",
+ "The moves below use a new letter: L, for the left side. Here are L and L'.": "Los movimientos de abajo usan una letra nueva: L, para la cara izquierda. Aquí tienes L y L'.",
+ "L: the left side turns, its front goes down. L': it turns the other way, its front goes up.": "L: gira la cara izquierda, su parte de delante va hacia abajo. L': gira hacia el otro lado, su parte de delante va hacia arriba.",
+ "What the moves do: the piece at the front right stays in its place. The other 3 top pieces move round to new places.": "Qué hacen los movimientos: la pieza de delante a la derecha se queda en su sitio. Las otras 3 piezas de arriba giran en círculo a sitios nuevos.",
+ "After the moves, look again. Are all 4 pieces in their places? Then this step is done. If not, count again and start this step again from the top.": "Después de los movimientos, mira otra vez. ¿Están las 4 piezas en su sitio? Entonces este paso está hecho. Si no, cuenta otra vez y empieza este paso otra vez desde el principio.",
+ "L front goes down": "L delante va abajo",
+ "L' front goes up": "L' delante va arriba",
+ "before: only the front right one is in its place": "antes: solo la de delante a la derecha está en su sitio",
+ "after: the other 3 moved round": "después: las otras 3 giraron en círculo",
+ "White outline: a top piece that is in its right place.": "Borde blanco: una pieza de arriba que está en su sitio correcto.",
+ "No top piece is in its right place.": "Ninguna pieza de arriba está en su sitio correcto."
 };

@@ -5412,9 +5412,7 @@ window.TT_LANG = {
  "None? Turn the top until at least 1 is in its right place.": "एक भी नहीं? ऊपर की परत तब तक घुमाएँ जब तक कम से कम 1 अपनी सही जगह पर न आ जाए।",
  "Only 1? Hold it at the front right.": "सिर्फ़ 1? उसे सामने दाईं ओर रखें।",
  "Two next to each other? Turn the top until only 1 is in its right place. Hold that one at the front right.": "दो एक-दूसरे के बगल में? ऊपर की परत तब तक घुमाएँ जब तक सिर्फ़ 1 अपनी सही जगह पर न रहे। उसे सामने दाईं ओर रखें।",
- "Two across from each other? Hold either one at the front right.": "दो तिरछे आमने-सामने? उनमें से किसी एक को सामने दाईं ओर रखें।",
  "An easy way to remember it: the right hand turns the top, then the right side goes up. The left hand turns the top, then the left side goes up. Then the same again, but the sides go down.": "याद रखने का आसान तरीका: दायाँ हाथ ऊपर की परत घुमाता है, फिर दाईं तरफ़ ऊपर जाती है। बायाँ हाथ ऊपर की परत घुमाता है, फिर बाईं तरफ़ ऊपर जाती है। फिर यही दोबारा, पर तरफ़ें नीचे जाती हैं।",
- "Count again. Not all 4 in their right places? Start this step again from the top.": "फिर से गिनें। चारों अपनी सही जगह पर नहीं हैं? यह स्टेप फिर से शुरू से करें।",
  "None in its place": "कोई भी अपनी जगह पर नहीं",
  "Turn the top (here U). Now 1 piece is in its place: the one at the front right.": "ऊपर की परत घुमाएँ (यहाँ U)। अब 1 पीस अपनी जगह पर है: सामने दाईं ओर वाला।",
  "One in its place": "एक अपनी जगह पर",
@@ -5679,5 +5677,16 @@ window.TT_LANG = {
  "Yau · Step 2 · Pair three edges at once": "Yau · स्टेप 2 · एक साथ तीन एज की जोड़ी बनाएँ",
  "The edges in the 4x4 course →": "4x4 कोर्स में एज →",
  "After the course: 2 tips to get faster with the Yau method.": "कोर्स के बाद: Yau मेथड से तेज़ होने के 2 टिप्स।",
- "Half centres, and pairing three edges at once.": "आधे सेंटर, और एक साथ तीन एज की जोड़ी बनाना।"
+ "Half centres, and pairing three edges at once.": "आधे सेंटर, और एक साथ तीन एज की जोड़ी बनाना।",
+ "Two across from each other? Then turning the top cannot give you exactly 1. Hold any piece at the front right. It does not matter which one. Do the moves below, then count again.": "दो तिरछे आमने-सामने? तब ऊपर की परत घुमाकर आप ठीक 1 नहीं पा सकते। कोई भी पीस सामने दाईं ओर रखें। कौन-सा, इससे फ़र्क नहीं पड़ता। नीचे की चालें करें, फिर से गिनें।",
+ "The moves below use a new letter: L, for the left side. Here are L and L'.": "नीचे की चालों में एक नया अक्षर है: L, बाईं तरफ़ के लिए। ये रहे L और L'।",
+ "L: the left side turns, its front goes down. L': it turns the other way, its front goes up.": "L: बाईं तरफ़ घूमती है, उसका सामने वाला हिस्सा नीचे जाता है। L': वह उल्टी तरफ़ घूमती है, उसका सामने वाला हिस्सा ऊपर जाता है।",
+ "What the moves do: the piece at the front right stays in its place. The other 3 top pieces move round to new places.": "ये चालें क्या करती हैं: सामने दाईं ओर वाला पीस अपनी जगह पर रहता है। ऊपर के बाकी 3 पीस चक्कर लगाकर नई जगहों पर जाते हैं।",
+ "After the moves, look again. Are all 4 pieces in their places? Then this step is done. If not, count again and start this step again from the top.": "चालों के बाद फिर से देखें। क्या चारों पीस अपनी जगह पर हैं? तो यह स्टेप पूरा हुआ। अगर नहीं, तो फिर से गिनें और यह स्टेप फिर से शुरू से करें।",
+ "L front goes down": "L सामने नीचे जाता है",
+ "L' front goes up": "L' सामने ऊपर जाता है",
+ "before: only the front right one is in its place": "पहले: सिर्फ़ सामने दाईं ओर वाला अपनी जगह पर है",
+ "after: the other 3 moved round": "बाद में: बाकी 3 ने चक्कर लगाया",
+ "White outline: a top piece that is in its right place.": "सफ़ेद किनारा: ऊपर का वह पीस जो अपनी सही जगह पर है।",
+ "No top piece is in its right place.": "ऊपर का कोई भी पीस अपनी सही जगह पर नहीं है।"
 };

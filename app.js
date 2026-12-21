@@ -461,6 +461,8 @@
   }
   function markFrame(now) { // called every frame: keeps the marks in step with the player; returns what draw3D should draw
     const can = markable();
+    if (can && S.kase.placed) return placedFrame(now);
+    if (MK.placed) { MK.placed = null; MK.sig = ''; }
     if (can && MK.moves !== S.moves) {
       MK.moves = S.moves; MK.pieces = [];
       MK.focus = false;
@@ -498,6 +500,27 @@
       if (now - MK.beat > 40) { MK.beat = now; dirty = true; }
     } else if (age < 7100) dirty = true; // one last still picture
     return { pieces: MK.pieces, alpha: 1, arrowAlpha: ease(MK.alpha), pulse, arrows: MK.rule === 'arrows', dest: MK.rule === 'arrows' };
+  }
+  // A case with placed: true (2x2 course, step 2) marks only one thing: the top pieces that are in their right place. They are
+  // shown before the first move and after the last one (in between the bottom layer moves too, so "in place" means nothing),
+  // and blink for a moment each time they are shown, so the reader sees which piece is in place now.
+  function placedFrame(now) {
+    const k = S.kase, still = !S.anim && (S.idx === 0 || S.idx === S.moves.length);
+    const key = still ? S.moves.length + '|' + S.idx : 'moving';
+    if (!MK.placed || MK.placed.moves !== S.moves || MK.placed.key !== key) {
+      const pieces = still ? C.topPlaced(S.cubies, sizeOf(k)).map((c) => ({ kind: 0, home: c.home.slice(), from: c.pos.slice(), to: c.pos.slice(), st: [] })) : [];
+      MK.placed = { moves: S.moves, key, pieces, t0: now };
+      MK.moves = null; dirty = true;
+      const box = $('markinfo');
+      box.textContent = still ? (pieces.length ? tr('White outline: a top piece that is in its right place.') : tr('No top piece is in its right place.')) : '';
+      box.hidden = !still; box.classList.toggle('on', still);
+      MK.sig = 'placed';
+    }
+    const P = MK.placed;
+    if (!P.pieces.length) return null;
+    const age = now - P.t0, blink = !stillMotion.matches && age < 2400;
+    if (blink || age < 2500) dirty = true;
+    return { pieces: P.pieces, alpha: 1, arrowAlpha: 1, pulse: blink ? 0.5 - 0.5 * Math.cos(age / 600 * 2 * Math.PI) : 0, arrows: false, dest: false };
   }
   $('marks').checked = markOn;
   $('marks').onchange = (e) => { markOn = e.target.checked; try { localStorage.setItem('tt-marks', markOn ? '1' : '0'); } catch (err) { /* ignore */ } dirty = true; };
@@ -6360,5 +6383,5 @@
     row.append($('search'), b);
     b.style.display = findOk(S.set) ? '' : 'none';
   }
-  window.__tt = { openFind, scanLive: () => scanLiveNow, scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve }; // handy for debugging in the console
+  window.__tt = { openFind, selectCase, MK, scanLive: () => scanLiveNow, scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve }; // handy for debugging in the console
 })();
