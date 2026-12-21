@@ -1515,79 +1515,121 @@ c: [
 })(),
 ];
 ;
+(function () {
+const RI = "R' L R L'", LI = "L R' L' R", RV = RI + " U' L' U L", LV = LI + " U R U' R'";
+const C3END = "R U R' U R U R' L R' L' R U' R U R' R U R' U R U R'"; // a case 1 position: after the case 3 card
+const I = (m) => m.split(' ').filter(Boolean).reverse().map((t) => (t.endsWith("'") ? t.slice(0, -1) : t + "'")).join(' ');
 window.MORE_SETS.push(
 {
 id: 'Pyraminx', n: 'Pyraminx course', puzzle: 'Pyraminx',
 intro: [
-'The Pyraminx is a pyramid with four corners. It looks strange, but it is easier than the 3x3 — many people solve it on their first day.',
-'It has three kinds of pieces. The 4 small tips turn on their own. The 4 big corners behind them can only twist in place. That leaves 6 edges — the only pieces that really travel.',
+'The Pyraminx is a pyramid with four faces. It is easier than it looks. You need nothing else first: no other puzzle.',
+'You learn one short move pattern, and you use it for the whole puzzle.',
 ],
 g: [
-{
-n: 'Pyraminx · Step 1 · The moves',
+{ n: 'Pyraminx · Before you start · The pieces and the moves',
 t: [
-'Hold the Pyraminx with one corner pointing up and one face towards you. The four corners are called U (up), L (left), R (right) and B (back).',
-'A capital letter turns that corner together with the layer behind it — clockwise when you look straight at the corner. With an apostrophe (U\') it turns the other way.',
-'A small letter (u) turns only the little tip.',
+'Hold the Pyraminx with one face towards you and one point at the top. The face at the bottom is yellow in our pictures.',
+'Each of the four points has a small tip. It turns on its own and moves nothing else.',
+'Under each small tip is a bigger part: the big tip. It is the small tip together with the layer under it.',
+'The pieces in the middle of the big tips are the centres. Each centre shows a colour on three faces.',
+'The pieces between them are the edges. Each edge has two colours. Only the edges really travel round the puzzle.',
+'Letters: U is the top big tip, L the left one, R the right one. A small letter (u) turns only the small tip.',
+'R\' means: the right big tip goes down (its front part moves down). R means: it goes back up.',
+'L means: the left big tip goes down. L\' means: it goes back up.',
+'The 4 moves, right version: R\' L R L\'. Right tip down, left tip down, right tip up, left tip up.',
+'The 4 moves, left version: L R\' L\' R. Left tip down, right tip down, left tip up, right tip up.',
+],
+pics: [
+{ at: 2, f: [{ pz: 'Pyraminx', s: '', mask: 'G-R-Y', ring: ['G-R-Y'], cap: 'big tip' }, { pz: 'Pyraminx', s: '', mask: 'G-Y', ring: ['G-Y'], cap: 'edge' }] },
+{ at: 6, f: [{ pz: 'Pyraminx', s: '', turn: "R'", cap: "R'" }, { pz: 'Pyraminx', s: '', turn: 'L', cap: 'L' }, { pz: 'Pyraminx', s: '', turn: 'U', cap: 'U' }] },
+{ at: 8, play: RI, pz: 'Pyraminx', s: '' },
+{ at: 9, play: LI, pz: 'Pyraminx', s: '' },
 ],
 c: [
-{ n: 'U — the top corner', a: [{ m: 'U' }] },
-{ n: 'R — the right corner', a: [{ m: 'R' }] },
-{ n: 'L — the left corner', a: [{ m: 'L' }] },
-{ n: 'B — the back corner', h: 'Drag the picture to see the back.', a: [{ m: 'B' }] },
-{ n: 'u — only the tip', a: [{ m: 'u' }] },
+{ n: 'The 4 moves, right version', h: 'Right tip down, left tip down, right tip up, left tip up.', a: [{ m: RI }] },
+{ n: 'The 4 moves, left version', h: 'Left tip down, right tip down, left tip up, right tip up.', a: [{ m: LI }] },
 ],
 },
-{
-n: 'Pyraminx · Step 2 · Tips and corners',
+{ n: 'Pyraminx · Step 1 · The small tips',
 t: [
-'Start with the easy part. Turn each small tip until it matches the three stickers behind it. That takes four twists at most.',
-'Now the big corners. Turn L, R and B until the three corner pieces on the bottom face show the same colour. Then turn U until the other faces match too.',
-'Every face now shows its colour in three places. Only the edges are left.',
+'This is the easiest part, so do it first.',
+'Look at each small tip. Turn it until its colours line up with the piece next to it on every face.',
+'Already done? Every small tip matches the colours under it. Then go on.',
+],
+pics: [
+{ at: 1, seq: true, f: [{ pz: 'Pyraminx', s: "u'", ring: ['B-G-R'], cap: 'not lined up' }, { pz: 'Pyraminx', s: '', ring: ['B-G-R'], cap: 'after u' }] },
 ],
 c: [
-{ n: 'A tip is twisted', h: 'One small turn fixes it.', a: [{ m: "u'" }] },
-{ n: 'The big corners are twisted', h: 'Look only at the corner pieces — ignore the edges for now.', a: [{ m: "L R' U" }] },
+{ n: 'A tip is turned', h: 'One small turn lines it up.', a: [{ m: 'u' }] },
+{ n: 'Two tips are turned', a: [{ m: "r l'" }] },
 ],
 },
-{
-n: 'Pyraminx · Step 3 · The bottom edges',
+{ n: 'Pyraminx · Step 2 · Choose the yellow face',
 t: [
-'Yellow is the bottom in the pictures. Three edges belong there: each has yellow and one side colour.',
-'Find a yellow edge near the top. Hold the Pyraminx so the spot where it belongs is at the bottom of the face towards you. Turn the top (U) until the edge is on that face, on its left or right side.',
-'If the side colour faces you, use the first or second case. If yellow faces you, use the third or fourth.',
-'An edge that sits at the bottom but is flipped or in the wrong spot: push any other edge in with the first case to get it out, then put it in properly.',
+'Pick one colour to start with. We use yellow; any colour works.',
+'Look at the four big tips. Three of them have yellow on them, one has none. These three show where the yellow face will be.',
+'Turn each of these three big tips until its centre shows yellow on that face. Now three yellow centres sit together: the start of the yellow face.',
+'Hold the puzzle with this face at the bottom from now on.',
+'Already done? The three yellow centres are on one face. Then go on.',
+],
+pics: [
+{ at: 2, seq: true, f: [{ pz: 'Pyraminx', s: "L' R B'", low: true, mask: 'c', cap: 'three big tips' }, { pz: 'Pyraminx', s: '', low: true, mask: 'c', cap: 'yellow centres together' }] },
 ],
 c: [
-{ n: 'Left Sexy', h: 'Edge on the right, side colour towards you', a: [{ m: "L' U L U'" }] },
-{ n: 'Sexy', h: 'Edge on the left, side colour towards you', a: [{ m: "R U' R' U" }] },
-{ n: 'Hedge', h: 'Edge on the right, yellow towards you', a: [{ m: "R' L R L'" }] },
-{ n: 'Sledge', h: 'Edge on the left, yellow towards you', a: [{ m: "L R' L' R" }] },
+{ n: 'Three centres to turn', h: 'Turn each big tip with yellow until its yellow is at the bottom.', a: [{ m: "B R' L" }] },
 ],
 },
-{
-n: 'Pyraminx · Step 4 · The last three edges',
+{ n: 'Pyraminx · Step 3 · The yellow edges',
 t: [
-'Only the three edges around the top are left. Keep yellow at the bottom. First turn the top so that its corner matches the sides.',
-'If the edges are in the wrong places, move them round. Look from above: do they have to go clockwise or the other way? If it is not right after one go, do it once more.',
-'If two edges are in the right place but flipped, hold them both on the face towards you and use the third case.',
-'That is all you need: first move the edges round, then flip. These three cases have names that every Pyraminx solver knows.',
+'Goal: the three yellow edges in the bottom layer. Then the whole yellow face is done.',
+'Where does an edge go? The centres show each face\'s colour. The yellow-blue edge goes where the yellow face and the blue face meet. That is the only place it can go.',
+'Look in the top layer for an edge with yellow. Turn the whole puzzle so that its place is at the bottom of the face towards you.',
+'Turn the top (U) until the edge is on the face towards you with its yellow facing you.',
+'Edge on the right: do the right version: R\' L R L\'. The side that holds the edge goes down first.',
+'Edge on the left: do the left version: L R\' L\' R.',
+'Does the other colour face you, not yellow? Turn the top so the edge goes to the left side. Now yellow faces you. Do the left version.',
+'Is a yellow edge in its place but flipped, or in a wrong place at the bottom? Put any other top edge into that place with the same moves. This kicks the yellow edge out into the top layer. Then put it in the right way.',
+'The yellow face is done when the bottom layer also matches the side colours all round.',
+],
+pics: [
+{ at: 3, seq: true, f: [{ pz: 'Pyraminx', s: I(RI), mask: 'Y* c', ring: ['G-Y'], cap: 'yellow faces you' }, { pz: 'Pyraminx', s: '', mask: 'Y* c', ring: ['G-Y'], cap: 'after the right version' }] },
+{ at: 4, play: RI, pz: 'Pyraminx', s: I(RI), mask: 'Y* c' },
+{ at: 5, play: LI, pz: 'Pyraminx', s: I(LI), mask: 'Y* c' },
+{ at: 6, seq: true, f: [{ pz: 'Pyraminx', s: I('U ' + LI), mask: 'Y* c', ring: ['G-Y'], cap: 'other colour faces you' }, { pz: 'Pyraminx', s: I(LI), mask: 'Y* c', ring: ['G-Y'], cap: 'after U' }] },
+{ at: 7, seq: true, f: [{ pz: 'Pyraminx', s: I(RI + " U' " + RI), mask: 'Y* c', ring: ['G-Y'], cap: 'flipped' }, { pz: 'Pyraminx', s: I(RI), mask: 'Y* c', ring: ['G-Y'], cap: 'kicked out' }] },
 ],
 c: [
-{ n: 'AntiSune', h: 'The three edges go round clockwise.', a: [{ m: "R' U' R U' R' U' R" }, { m: "R U' R' U' R U' R'" }] },
-{ n: 'Sune', h: 'The three edges go round the other way.', a: [{ m: "R U R' U R U R'" }, { m: "L U L' U L U L'" }] },
-{ n: '2 Flip', h: 'Two edges are in place but flipped. Hold them both on the face towards you.', a: [{ m: "L R' L' R U' R U R'" }, { m: "R' L R L' U L' U' L" }] },
+{ n: 'Edge on the right', h: 'Yellow faces you. Right version.', a: [{ m: RI }] },
+{ n: 'Edge on the left', h: 'Yellow faces you. Left version.', a: [{ m: LI }] },
+{ n: 'Yellow does not face you', h: 'U moves it to the left side. Then the left version.', a: [{ m: 'U ' + LI }] },
+{ n: 'Flipped in its place', h: 'The right version kicks it out. U\' brings it back to the right. The right version again.', a: [{ m: RI + " U' " + RI }] },
 ],
 },
-{
-n: 'Pyraminx · Step 5 · The two bars',
+{ n: 'Pyraminx · Step 4 · The last three edges',
 t: [
-'Two more pictures can be solved in one go. They are called bars, because one edge already forms a bar with its neighbour.',
-'Turn the whole Pyraminx (yellow stays down) until your picture matches. With these two and the three cases from step 4 you know the complete set that speedsolvers call L3E.',
+'Keep yellow at the bottom. First turn the top (U) so its centres line up with the side colours.',
+'Only the three top edges are left. Look at each one: how many of its two colours match the faces?',
+'All match: the Pyraminx is solved!',
+'Case 1: one edge matches nothing, the other two match one colour each. Hold the edge that matches nothing at the back.',
+'Now look at the face towards you. One of its two edges is wrong on this face: on the right or on the left.',
+'Wrong one on the right: do the right version (R\' L R L\'). It takes a yellow edge out. Now turn the top so this edge goes to the other side (U\'). Bring the yellow centre up to it (L\'), turn the top back (U), and bring the centre down again (L). Solved.',
+'Wrong one on the left: the mirror. Left version (L R\' L\' R), then U, R, U\', R\'. Solved.',
+'Case 2: one edge is solved, the other two only need to be flipped. Hold the solved edge and one wrong edge at the front. Wrong one on the right: right moves of case 1. On the left: left moves. Now you have case 1: solve it.',
+'Case 3: no edge matches anything. The three edges must go round. Do the right moves of case 1 once. Now you have case 1 (sometimes case 2 first). Solve it.',
+'You never need more than 3 of these move groups in this step.',
+],
+pics: [
+{ at: 3, f: [{ pz: 'Pyraminx', s: I(RV), mask: 'all', ring: ['B-R'], cap: 'case 1' }] },
+{ at: 5, play: RV, pz: 'Pyraminx', s: I(RV) },
+{ at: 6, play: LV, pz: 'Pyraminx', s: I(LV) },
 ],
 c: [
-{ n: 'Lefty Bars', a: [{ m: "R' U' L' U L R" }] },
-{ n: 'Righty Bars', a: [{ m: "L U R U' R' L'" }] },
+{ n: 'Line up the top', h: 'Turn the top until its centres match the sides.', a: [{ m: 'U' }] },
+{ n: 'Case 1, right', h: 'Wrong one on the right of the front.', a: [{ m: RV }] },
+{ n: 'Case 1, left', h: 'Wrong one on the left of the front.', a: [{ m: LV }] },
+{ n: 'Case 2', h: 'Solved edge on the right, wrong one on the left: left moves, then case 1 right.', a: [{ m: LV + ' ' + RV }] },
+{ n: 'Case 3', h: 'The right moves of case 1 once. Now it is case 1.', end: C3END, a: [{ m: RV }] },
 ],
 },
 ],
@@ -1662,6 +1704,7 @@ c: [
 ],
 },
 );
+})();
 (function () {
 const WD = "x' x'"; // white at the bottom, blue at the front, red at the right
 const YD = "x x y' x y'"; // yellow at the bottom, grey on top, orange at the front, light green at the right
@@ -2124,7 +2167,7 @@ Beginner: { tops: { 0: [V.jpN, 0, 'Watch this step: the letters'] }, steps: { 0:
 '4x4': { steps: { 1: [V.jp4, 0], 2: [V.jp4, 27], 3: [V.jp4, 65], 4: [V.jp4, 204], 5: [V.jp4, 298], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp4, 501], 9: [V.jp3, 388], 10: [V.jp4, 543], 11: [V.jp3, 501] } },
 '5x5': { v: V.jp5, steps: { 1: [V.jp5, 0], 2: [V.jp5, 35], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp3, 345], 9: [V.jp3, 388], 10: [V.jp3, 438], 11: [V.jp3, 501] } },
 '6x6': { v: V.jp6, steps: { 1: [V.jp6, 0], 2: [V.jp6, 47], 3: [V.jp6, 134], 4: [V.jp6, 286], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp6, 557], 9: [V.jp3, 388], 10: [V.jp6, 595], 11: [V.jp3, 501] } }, // chapters (read 2026-12-21): white centre 0:00, yellow centre 0:47, remaining centres 2:14, basic edge pairing 4:46, edge parity 8:02, 3x3 stage and parity 8:57; inside that chapter, from the transcript: the flipped edge 9:17, the corner case 9:55
-Pyraminx: { v: V.pxP, steps: { 2: [V.pxP, 13], 3: [V.pxP, 80], 4: [V.pxP, 291] } },
+Pyraminx: { v: V.pxP, steps: { 1: [V.pxP, 14], 2: [V.pxP, 22], 3: [V.pxP, 85], 4: [V.pxP, 287] } }, // from the transcript (2026-12-22): small tips 0:14, choose the face 0:22 (centres 0:47), yellow edges 1:25, last layer 4:47 (case 1 5:03, left 6:42, case 2 7:31, case 3 8:28)
 Skewb: { v: V.pxS, steps: { 2: [V.pxS, 30], 3: [V.pxS, 293], 4: [V.pxS, 354], 5: [V.pxS, 384] } },
 Megaminx: { v: V.jpM, steps: { 1: [V.jpM, 0], 2: [V.jpM, 28], 3: [V.jpM, 69], 4: [V.jpM, 179], 5: [V.jpM, 228], 6: [V.jpM, 306], 7: [V.jpM, 356] } }, // from the transcript (2026-12-22): white star 0:00, white corners and edges 0:28, face by face 1:09 (the last face 2:02), grey star 2:59, line up the star 3:48, turn the grey corners 5:06, corners to their places 5:56
 'Square-1': { v: V.blQ, steps: { 1: [V.blQ, 27], 2: [V.blQ, 175], 3: [V.blQ, 175], 5: [V.blQ, 336], 6: [V.blQ, 409], 7: [V.blQ, 490], 8: [V.blQ, 559], 9: [V.blQ, 646] } },

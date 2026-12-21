@@ -129,6 +129,8 @@ const MOVED = {
 'megaminx/beginner/3-edges-from-the-top/': 'megaminx/beginner/3-one-face-after-another/',
 'megaminx/beginner/4-star-on-top/': 'megaminx/beginner/4-grey-star/',
 'megaminx/beginner/5-top-edges-in-place/': 'megaminx/beginner/5-line-up-the-star/',
+'pyraminx/beginner/2-tips-and-corners/': 'pyraminx/beginner/', // steps 1 and 2 are short: no own page
+'pyraminx/beginner/3-bottom-edges/': 'pyraminx/beginner/3-yellow-edges/',
 };
 function moved(rel) {
 const r = split(rel); let p = r.path;
@@ -1804,7 +1806,9 @@ const ids = new Map(), of = sig.map((k) => { if (!ids.has(k)) ids.set(k, ids.siz
 const list = [...ids.keys()].map(() => []);
 of.forEach((pc, i) => list[pc].push(i));
 const cols = list.map((l) => l.map((i) => LETTER[m.st[i].c]));
-return (PIECES[name] = { of, list, cols, home, name: cols.map((c) => [...new Set(c)].sort().join('-')) });
+const out = { of, list, cols, home, name: cols.map((c) => [...new Set(c)].sort().join('-')) };
+if (name === 'Pyraminx') { const tipMv = ['u', 'l', 'r', 'b'].map((t) => m.read(t)); out.cent = (pc) => list[pc].length === 3 && !tipMv.some((mv) => partOf(mv, home[list[pc][0]])); } // a centre: the big corner's piece that a tip turn does not move
+return (PIECES[name] = out);
 }
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
 function pieceTest(name, rules) { // which pieces a mask shows in colour
@@ -1820,6 +1824,11 @@ return sameSet(c, r.split('-'));
 }
 function pieceAt(name, label) { const P = pieces(name), want = label.split('-'); return P.list.findIndex((l, pc) => sameSet([...new Set(P.cols[pc])], want)); }
 function cornerCam(m, side, low) { // low: look from a little below, so the bottom faces show
+if (!m.read('F')) { // Pyraminx: look at the front face (U, L and R corners), from a little above (or below)
+const up = [0, 1, 0], nF = unit([0, 1 / 3, 2 * Math.SQRT2 / 3]), turn = side === 'L' ? -0.55 : 0.55; // a little from the right (side 'L': from the left), so two faces show
+const eye = unit(add(add(nF, mul([1, 0, 0], turn)), mul(up, low ? -0.45 : 0.35)));
+return { eye, up: unit(sub(up, mul(eye, dot(up, eye)))) };
+}
 const read = (t) => m.read(t).axis, nU = read('U'), nA = side === 'L' ? read('L') : read('F'), nB = side === 'L' ? read('F') : read('R');
 let up = unit(cross(nA, nB)); if (dot(up, nU) < 0) up = mul(up, -1);
 const eye = unit(add(add(nA, nB), mul(up, low ? -0.75 : 0.55)));

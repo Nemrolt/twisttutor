@@ -37,7 +37,7 @@
     // each fix starts is not marked (not confirmed).
     '5x5': { v: V.jp5, steps: { 1: [V.jp5, 0], 2: [V.jp5, 35], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp3, 345], 9: [V.jp3, 388], 10: [V.jp3, 438], 11: [V.jp3, 501] } },
     '6x6': { v: V.jp6, steps: { 1: [V.jp6, 0], 2: [V.jp6, 47], 3: [V.jp6, 134], 4: [V.jp6, 286], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp6, 557], 9: [V.jp3, 388], 10: [V.jp6, 595], 11: [V.jp3, 501] } }, // chapters (read 2026-12-21): white centre 0:00, yellow centre 0:47, remaining centres 2:14, basic edge pairing 4:46, edge parity 8:02, 3x3 stage and parity 8:57; inside that chapter, from the transcript: the flipped edge 9:17, the corner case 9:55
-    Pyraminx: { v: V.pxP, steps: { 2: [V.pxP, 13], 3: [V.pxP, 80], 4: [V.pxP, 291] } },
+    Pyraminx: { v: V.pxP, steps: { 1: [V.pxP, 14], 2: [V.pxP, 22], 3: [V.pxP, 85], 4: [V.pxP, 287] } }, // from the transcript (2026-12-22): small tips 0:14, choose the face 0:22 (centres 0:47), yellow edges 1:25, last layer 4:47 (case 1 5:03, left 6:42, case 2 7:31, case 3 8:28)
     Skewb: { v: V.pxS, steps: { 2: [V.pxS, 30], 3: [V.pxS, 293], 4: [V.pxS, 354], 5: [V.pxS, 384] } },
     Megaminx: { v: V.jpM, steps: { 1: [V.jpM, 0], 2: [V.jpM, 28], 3: [V.jpM, 69], 4: [V.jpM, 179], 5: [V.jpM, 228], 6: [V.jpM, 306], 7: [V.jpM, 356] } }, // from the transcript (2026-12-22): white star 0:00, white corners and edges 0:28, face by face 1:09 (the last face 2:02), grey star 2:59, line up the star 3:48, turn the grey corners 5:06, corners to their places 5:56
     'Square-1': { v: V.blQ, steps: { 1: [V.blQ, 27], 2: [V.blQ, 175], 3: [V.blQ, 175], 5: [V.blQ, 336], 6: [V.blQ, 409], 7: [V.blQ, 490], 8: [V.blQ, 559], 9: [V.blQ, 646] } },

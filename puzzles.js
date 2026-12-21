@@ -338,7 +338,9 @@
     const list = [...ids.keys()].map(() => []);
     of.forEach((pc, i) => list[pc].push(i));
     const cols = list.map((l) => l.map((i) => LETTER[m.st[i].c]));
-    return (PIECES[name] = { of, list, cols, home, name: cols.map((c) => [...new Set(c)].sort().join('-')) });
+    const out = { of, list, cols, home, name: cols.map((c) => [...new Set(c)].sort().join('-')) };
+    if (name === 'Pyraminx') { const tipMv = ['u', 'l', 'r', 'b'].map((t) => m.read(t)); out.cent = (pc) => list[pc].length === 3 && !tipMv.some((mv) => partOf(mv, home[list[pc][0]])); } // a centre: the big corner's piece that a tip turn does not move
+    return (PIECES[name] = out);
   }
   const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
   function pieceTest(name, rules) { // which pieces a mask shows in colour
@@ -356,6 +358,11 @@
   // the corner the eye looks at: F on its left, R on its right (side 'L': L on its left, F on its right), U on top; the edge between the
   // two side faces stands upright, like the front right edge of a cube
   function cornerCam(m, side, low) { // low: look from a little below, so the bottom faces show
+    if (!m.read('F')) { // Pyraminx: look at the front face (U, L and R corners), from a little above (or below)
+      const up = [0, 1, 0], nF = unit([0, 1 / 3, 2 * Math.SQRT2 / 3]), turn = side === 'L' ? -0.55 : 0.55; // a little from the right (side 'L': from the left), so two faces show
+      const eye = unit(add(add(nF, mul([1, 0, 0], turn)), mul(up, low ? -0.45 : 0.35)));
+      return { eye, up: unit(sub(up, mul(eye, dot(up, eye)))) };
+    }
     const read = (t) => m.read(t).axis, nU = read('U'), nA = side === 'L' ? read('L') : read('F'), nB = side === 'L' ? read('F') : read('R');
     let up = unit(cross(nA, nB)); if (dot(up, nU) < 0) up = mul(up, -1);
     const eye = unit(add(add(nA, nB), mul(up, low ? -0.75 : 0.55)));
