@@ -410,7 +410,7 @@
         blocks.push(block(stepHead(g), { head: true, start: true, group: g.n }));
         (g.t || []).forEach((t, i) => {
           blocks.push(block(h('p', 'para', esc(T(t))), { group: g.n, cont }));
-          for (const pic of (g.pics || []).filter((x) => x.at === i)) blocks.push(block(lessonPics(pic), { group: g.n, cont })); // the small pictures after their sentence
+          for (const pic of (g.pics || []).filter((x) => x.at === i && (x.f || []).length)) blocks.push(block(lessonPics(pic), { group: g.n, cont })); // the small pictures after their sentence
         });
         if (g.c.length) blocks.push(block(h('h3', 'exh', esc(E.t('Examples'))), { head: true, group: g.n }));
         for (const k of g.c) blocks.push(block(kase(k, false), { group: g.n, cont }));

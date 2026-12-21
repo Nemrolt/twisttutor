@@ -114,8 +114,22 @@
   }
 
   // mask: 'cross' (only centres + bottom edges) | 'full' | 'f2l' (last-layer pieces grey) | 'oll' (last-layer pieces show only their top colour)
+  // 'only:cD cU eDF k' (big cubes): only these pieces in colour, named by where they belong when solved. c = all centres, cD = the
+  // centre pieces of D, e = all edges, eD = the edge pieces next to D, eDF = the edge pieces between D and F, k = all corners.
+  const ONLY = new Map(), FACEAX = { R: [0, 1], L: [0, -1], U: [1, 1], D: [1, -1], F: [2, 1], B: [2, -1] };
+  function onlyTest(mask) {
+    if (ONLY.has(mask)) return ONLY.get(mask);
+    const tests = mask.slice(5).trim().split(/\s+/).map((t) => {
+      const kind = t[0], faces = t.slice(1).split('').map((f) => FACEAX[f]), want = { c: 2, e: 1, k: 0 }[kind];
+      return (c) => inner(c) === want && faces.every(([a, s]) => c.home[a] === s * c.e);
+    });
+    const f = (c) => tests.some((t) => t(c));
+    ONLY.set(mask, f);
+    return f;
+  }
   function stickerShown(c, hd, mask) {
     if (c.hidden) return false;
+    if (typeof mask === 'string' && mask.startsWith('only:')) return onlyTest(mask)(c);
     if (mask === 'cross') {
       const zeros = (c.home[0] === 0) + (c.home[1] === 0) + (c.home[2] === 0);
       return zeros === 2 || (zeros === 1 && c.home[1] === -1);
@@ -449,7 +463,8 @@
       return { facing, mid: at(fc), out: at([fc[0] + n[0] * 1.1, fc[1] + n[1] * 1.1, fc[2] + n[2] * 1.1]), quad };
     };
     const outline = (pts) => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < 4; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); };
-    const wide = Math.max(3.5, u * 0.17), thin = Math.max(1.8, u * 0.08);
+    const small = g.cubies && g.cubies[0] && g.cubies[0].e > 1; // 4x4 and bigger: the pieces are small, so a thinner outline keeps their colour visible
+    const wide = Math.max(small ? 2 : 3.5, u * 0.17), thin = Math.max(small ? 1 : 1.8, u * 0.08);
     const pieces = marks.pieces, srcKeys = new Set();
     for (const p of pieces) for (const s of p.st) srcKeys.add(s.from.pos.join() + '|' + s.from.d);
     ctx.save();
@@ -702,7 +717,26 @@
   // arrow: 'U' (outline and arrow for the pieces that move), ring: ['UF'] (outline only), flip: 'UF', twist: 'UFR', swap: ['UF', 'UR'],
   // side: 'L' (seen from the front left), under: true (seen from below) }
   const NAMEDIR = { R: [0, 1], L: [0, -1], U: [1, 1], D: [1, -1], F: [2, 1], B: [2, -1] };
-  function namedPos(name, e) { const p = [0, 0, 0]; for (const ch of name) { const a = NAMEDIR[ch]; if (a) p[a[0]] = a[1] * e; } return p; }
+  function namedPos(name, e) { if (Array.isArray(name)) return name; const p = [0, 0, 0]; for (const ch of name) { const a = NAMEDIR[ch]; if (a) p[a[0]] = a[1] * e; } return p; }
+  // A name for a group of places (big cubes): 'F:c' = the centre pieces of the front, 'UF:e' = the edge pieces between top and front,
+  // 'F:c3' = one of them (counted from the top left as you look at that side, row by row), [x, y, z] = one place. Else as namedPos.
+  function posList(name, e) {
+    if (Array.isArray(name)) return [name];
+    const m = /^([RLUDFB]+):([ce])(\d?)$/.exec(name);
+    if (!m) return [namedPos(name, e)];
+    const fixed = m[1].split('').map((ch) => NAMEDIR[ch]), out = [], inn = [];
+    for (let v = -e + 1; v <= e - 1; v++) inn.push(v);
+    const free = [0, 1, 2].filter((a) => !fixed.some((f) => f[0] === a));
+    const rec = (i, p) => { if (i === free.length) { out.push(p.slice()); return; } for (const v of inn) { p[free[i]] = v; rec(i + 1, p); } };
+    const p0 = [0, 0, 0]; for (const [a, s] of fixed) p0[a] = s * e;
+    if ((m[2] === 'c' && fixed.length !== 1) || (m[2] === 'e' && fixed.length !== 2)) return [];
+    rec(0, p0);
+    if (!m[3]) return out;
+    // reading order on that side: rows from the top, left to right, as seen looking straight at it (top and bottom: front row at the bottom of U, at the top of D)
+    const [a, s] = fixed[0], view = { 0: s > 0 ? [[1, -1], [2, -1]] : [[1, -1], [2, 1]], 1: s > 0 ? [[2, 1], [0, 1]] : [[2, -1], [0, 1]], 2: s > 0 ? [[1, -1], [0, 1]] : [[1, -1], [0, -1]] }[a];
+    out.sort((P, Q) => (P[view[0][0]] * view[0][1] - Q[view[0][0]] * view[0][1]) || (P[view[1][0]] * view[1][1] - Q[view[1][0]] * view[1][1]));
+    return out[+m[3] - 1] ? [out[+m[3] - 1]] : [];
+  }
   function picState(fr) { // fr.n: the cube size (default 3)
     const n = fr.n || 3, e = (n - 1) / 2, c = solved(n);
     if (fr.s) applyMoves(c, parseAlg(fr.s, n));
@@ -750,7 +784,7 @@
   }
   function drawPic(ctx, w, h, fr, scheme) {
     const c = picState(fr), mask = fr.mask || 'full', size = fr.n || 3, e = (size - 1) / 2;
-    if (fr.lit) { const keep = fr.lit.map((n) => namedPos(n, e).join()); for (const x of c) if (!keep.includes(x.pos.join())) x.hidden = true; }
+    if (fr.lit) { const keep = [].concat(...fr.lit.map((n) => posList(n, e))).map((p) => p.join()); for (const x of c) if (!keep.includes(x.pos.join())) x.hidden = true; }
     if (fr.top === 'net') { drawNet(ctx, w, h, c, { scheme, mask, ring: fr.ring }); return c; }
     if (fr.top) { drawTop(ctx, w, h, c, { scheme, mask }); return c; }
     const o = { yaw: fr.side === 'L' ? 0.6 : fr.side === 'B' ? -2.54 : -0.6, pitch: fr.under ? -0.5 : 0.5, scheme, mask, zoom: 1.0 };
@@ -769,14 +803,14 @@
       pieces = [pieces.reduce((a, p) => (score(p) > score(a) ? p : a))];
       pieces.layer = true;
     }
-    if (fr.ring) for (const n of fr.ring) { const x = c.find((y) => eq(y.pos, namedPos(n, e))); if (x) pieces.push({ home: x.home, st: [] }); }
+    if (fr.ring) for (const p of [].concat(...fr.ring.map((n) => posList(n, e)))) { const x = c.find((y) => eq(y.pos, p)); if (x) pieces.push({ home: x.home, st: [] }); }
     if (pieces.length) o.marks = { pieces, alpha: 1, arrows: !!fr.arrow, dest: !!fr.arrow && !pieces.layer, plain: !!pieces.layer };
     draw3D(ctx, w, h, c, o);
     return c;
   }
 
   const api = {
-    picState, drawPic, turnArrow, camAt,
+    picState, drawPic, turnArrow, camAt, posList, stickerShown,
     crossPickState, crossPlacements, solveCross,
     parseAlg, invertMove, invertMoves, solved, clone, applyMove, applyMoves, facelet,
     isSolvedOriented, looksSolved, normalize, startState, draw3D, drawTop, SCHEMES, movingPieces,

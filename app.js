@@ -307,7 +307,7 @@
     { id: 'FMC', fam: '3x3', grp: 'goal', p: 3, first: ['Beginner'], next: [], line: 'No clock: find the shortest solution you can. A puzzle for thinkers.', text: 'You learn the rules and the tricks that help you find short solutions.' },
     { id: '2x2', fam: '2x2', grp: 'main', p: 1, first: ['Beginner'], next: ['2x2-algs', '2x2-Ortega'], line: 'Solve the 2x2 in three steps. Easy if you know the 3x3 beginner course.', text: 'At the end you can solve this puzzle on your own.' },
     { id: '4x4', fam: '4x4', grp: 'main', p: 1, first: ['Beginner'], next: ['Yau', '4x4-Parity'], line: 'Turn the 4x4 into a 3x3, then solve it like one. Learn the 3x3 first.', text: 'At the end you can solve the 4x4, also the two surprises a 3x3 never has.' },
-    { id: 'Yau', fam: '4x4', grp: 'main', p: 2, first: ['4x4'], next: ['4x4-Parity'], line: 'After the course: the same pieces of work in a faster order.', text: 'At the end you solve the 4x4 in the order most fast solvers use.' },
+    { id: 'Yau', fam: '4x4', grp: 'main', p: 2, first: ['4x4'], next: ['4x4-Parity'], line: 'After the course: 2 tips to get faster with the Yau method.', text: 'Half centres, and pairing three edges at once.' },
     { id: '5x5', fam: '5x5', grp: 'main', p: 1, first: ['Beginner', '4x4'], next: ['5x5-L2C', '5x5-L2E'], line: 'Like the 4x4: build the centres, join the edges, then solve it like a 3x3. No parity at the end.', text: 'At the end you can solve the 5x5, also the one surprise of the last edge.' },
     { id: '6x6', fam: '6x6', grp: 'main', p: 1, first: ['Beginner', '4x4'], next: ['6x6-Parity'], line: 'Like the 4x4: build the centres, join the edges, then solve it like a 3x3. With the fixes for parity.', text: 'At the end you can solve the 6x6, also the parity of the last edge and of the 3x3 stage.' },
     { id: 'Pyraminx', fam: 'Pyraminx', grp: 'main', p: 1, first: [], next: ['Pyra-1flip', 'Pyraminx-Keyhole'], line: 'Easier than the 3x3: many people solve it on their first day.', text: 'At the end you can solve this puzzle on your own.' },
@@ -3227,6 +3227,8 @@
     FIND.set = null;
     FIND.res = { set, r: FC.explain(set, X.st.slice(), ALGSETS) };
     selectSet(set);
+    const r = FIND.res.r, first = r.kind === 'found' && r.results.find((x) => !x.alt); // the big cube shows the case that was found, not the first case of the set
+    if (first) { const cv = [...document.querySelectorAll('.findrow canvas')].find((x) => x._kase === first.k); selectCase(first.k, first.g, cv ? cv.parentNode : null); }
     $('list').scrollTop = 0;
     if (isPhone()) setSheet(sheetStops()[2]);
   }
@@ -5750,7 +5752,7 @@
     cv.setAttribute('role', 'img');
     cv.setAttribute('aria-label', pic.play);
     line.className = 'lanimmoves notr';
-    const size = pic.n || 3, moves = C.parseAlg(pic.play, size), spans = pic.play.split(' ').map((w) => { const x = document.createElement('span'); x.textContent = w; line.appendChild(x); return x; });
+    const size = pic.n || 3, moves = C.parseAlg(pic.play, size), pre = pic.s ? C.parseAlg(pic.s, size) : null, spans = pic.play.split(' ').map((w) => { const x = document.createElement('span'); x.textContent = w; line.appendChild(x); return x; });
     btn.type = 'button';
     btn.className = 'lanimbtn';
     const LOOK = 450, TURN = 1000, STEP = LOOK + TURN, END = 1700, TOTAL = moves.length * STEP + END;
@@ -5763,6 +5765,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, ANIM, ANIM);
       const cubies = C.solved(size), i = Math.min(moves.length, Math.floor(t / STEP)), k = t - i * STEP;
+      if (pre) C.applyMoves(cubies, pre); // pic.s: the position the moves start from
       C.applyMoves(cubies, moves.slice(0, i));
       let anim = null, turn = null;
       if (i < moves.length) {
@@ -5770,7 +5773,7 @@
         if (k > LOOK) { const mv = moves[i]; anim = { axis: mv.axis, layers: mv.layers, angle: mv.q * Math.PI / 2 * ease(Math.min(1, (k - LOOK) / TURN)) }; }
       }
       spans.forEach((x, j) => x.classList.toggle('on', j === i));
-      try { C.draw3D(ctx, ANIM, ANIM, cubies, { yaw: pic.side === 'L' ? 0.6 : -0.6, pitch: 0.5, scheme: S.scheme, mask: 'full', zoom: 0.92, anim, turn: anim && Math.abs(anim.angle) > 0.9 * Math.PI / 2 * Math.abs(turn.q) ? null : turn }); } catch (e) { /* nothing to draw */ }
+      try { C.draw3D(ctx, ANIM, ANIM, cubies, { yaw: pic.side === 'L' ? 0.6 : -0.6, pitch: 0.5, scheme: S.scheme, mask: pic.mask || 'full', zoom: 0.92, anim, turn: anim && Math.abs(anim.angle) > 0.9 * Math.PI / 2 * Math.abs(turn.q) ? null : turn }); } catch (e) { /* nothing to draw */ }
     }
     function tick(now) {
       st.raf = 0;
@@ -5793,7 +5796,7 @@
     for (const pic of (g.pics || []).filter((x) => x.at === i)) {
       if (pic.play) { lessonAnim(pic, to); continue; }
       const row = document.createElement('div');
-      const big = !pic.seq && pic.f.every((fr) => fr.turn || fr.top === 'net'); // pictures of single turns and top views are drawn bigger, so the arrow and the colours are easy to see
+      const big = (!pic.seq && pic.f.every((fr) => fr.turn || fr.top === 'net')) || pic.f.some((fr) => fr.n === 4); // pictures of single turns and top views are drawn bigger, so the arrow and the colours are easy to see; so are 4x4 pictures, whose pieces are small
       row.className = 'lpics' + (pic.seq ? ' seq' : '') + (big ? ' big' : '');
       for (const fr of pic.f) {
         const fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption');
@@ -5951,11 +5954,14 @@
         b.textContent = label;
         b.onclick = () => {
           if (target === 'TIMER' && famOf(CS) === 'Clock' && T.puzzle !== 'Clock' && S.set !== TIMER) { T.puzzle = 'Clock'; saveTimes(); } // the Clock course times the Clock
-          const to = { DRILL, SOLVER, TIMER, FULL, TRAIN, Cross: SETS[0], Beginner: BEGIN }[target] || [...COURSES, ...SETS].find((x) => x.id === target);
+          if (target === 'DRILL' && CS.id === '4x4') { D.puz = '4x4'; D.text = ''; } // the 4x4 course practises the 4x4 letters (wide and inner turns)
+          const [tid, sn] = target.split('#'); // 'Beginner#2': that course, at its step with this number (group index)
+          const to = { DRILL, SOLVER, TIMER, FULL, TRAIN, Cross: SETS[0], Beginner: BEGIN }[tid] || [...COURSES, ...SETS].find((x) => x.id === tid);
           if (!to) return;
           const was = history.state && history.state.tt;
           RET = { set: CS, to, step: g.n, top: $('list').scrollTop, kase: S.kase && ORIGIN.get(S.kase) && ORIGIN.get(S.kase).set === CS ? S.kase.n : undefined, tt: null, back: false };
           selectSet(to);
+          if (sn && to.g && to.g[+sn]) { const h = [...document.querySelectorAll('#cases h2')].find((el) => el._g === to.g[+sn]); if (h) h.scrollIntoView({ block: 'start' }); }
           const now = history.state;
           if (RET && now && now.tt && now.tt !== was && now.pushed) { RET.tt = now.tt; RET.back = true; } // Back leads to the course
         };
@@ -6354,5 +6360,5 @@
     row.append($('search'), b);
     b.style.display = findOk(S.set) ? '' : 'none';
   }
-  window.__tt = { scanLive: () => scanLiveNow, scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve }; // handy for debugging in the console
+  window.__tt = { openFind, scanLive: () => scanLiveNow, scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve }; // handy for debugging in the console
 })();

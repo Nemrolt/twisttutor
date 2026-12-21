@@ -128,75 +128,227 @@ window.MORE_SETS = [
       ],
     };
   })(),
-  {
-    id: '4x4', n: '4x4 course', size: 4,
-    intro: [
-      'The 4x4 looks scary, but the plan is simple: turn it into a 3x3, then solve it like one. You need the 3x3 beginner course first.',
-      'Three stages: build the six centres (each a 2x2 block of one colour), pair up the edges (two matching edge pieces side by side), then solve it as a 3x3. At the end one or both of two small surprises can appear — the last step fixes them.',
-    ],
-    g: [
-      {
-        n: '4x4 · Step 1 · New moves',
-        t: [
-          'The 4x4 has two layers on each side. A plain letter turns only the outer layer, exactly like on the 3x3.',
-          'A "w" after the letter means wide: turn the two layers on that side together. Rw is the right two layers, Uw the top two layers.',
-          'A "2" before the letter means only the inner layer: 2R is the second layer from the right, without the outer one.',
-        ],
-        c: [
-          { n: 'Wide turn Rw', mask: 'full', h: 'Both right layers go up together.', a: [{ m: 'Rw' }] },
-          { n: 'Wide turn Uw', mask: 'full', h: 'Both top layers turn together.', a: [{ m: 'Uw' }] },
-          { n: 'Inner turn 2R', mask: 'full', h: 'Only the inner right layer moves.', a: [{ m: '2R' }] },
-        ],
-      },
-      {
-        n: '4x4 · Step 2 · The centres',
-        t: [
-          'Each centre is four pieces. On the 4x4 the centres are not fixed, so you must build them in the right places: white opposite yellow, and around white going clockwise: blue, red, green, orange (seen with white at the bottom: blue front, red right).',
-          'Build a centre from two bars: join two pieces of one colour into a bar of two, then bring two bars together. Start with white, then yellow opposite, then the four sides.',
-          'The trick for every centre: move a bar away with a wide turn, turn the top, and bring the wide turn back. The picture shows only the centres.',
-        ],
-        c: [
-          { n: 'Swap two bars', mask: 'centres', h: 'A bar of the front centre and a bar of the top centre change places. This finishes the last two centres.', a: [{ m: "Rw U2 Rw'" }] },
-          { n: 'Move one piece', mask: 'centres', h: 'One piece goes from the front centre to the top centre, and one comes back.', a: [{ m: "Rw U Rw'" }] },
-        ],
-      },
-      {
-        n: '4x4 · Step 3 · Pair the edges',
-        t: [
-          'Every edge exists twice. Find the two that show the same two colours and bring them next to each other, so they act like one edge of a 3x3. There are twelve pairs to make.',
-          'Slice, swap, slice back. With outer turns, put one piece in the front right edge and its partner, the piece with the same two colours, in the front left edge. The first case swaps the upper piece of the front left edge with the lower piece of the front right edge and keeps the centres whole. So if both pieces are in the upper halves of their edges, do it: now they are together at the front right.',
-          'If both pieces are in the lower halves, turn the whole cube upside down and keep the same side facing you: then both are in the upper halves. If one is up and the other down, first flip the front right edge with R U R\' F R\' F\' R. This works for the last two pairs too; the second case is a shortcut for them when the pieces that must swap are the lower one on the left and the upper one on the right.',
-          'Never leave the centres broken: every Uw must be undone by a Uw\' before you go on. The picture shows the centres and edges only.',
-        ],
-        c: [
-          { n: 'Pair up, store, slice back', mask: 'reduced', h: 'Used while several pairs are still open.', a: [{ m: "Uw' R U R' F R' F' R Uw" }] },
-          { n: 'The last two pairs', mask: 'reduced', h: 'Both open pairs at the front, left and right. One sequence finishes both.', a: [{ m: "Dw R F' U R' F Dw'" }] },
-        ],
-      },
-      {
-        n: '4x4 · Step 4 · Solve it like a 3x3',
-        t: [
-          'Centres built, edges paired: your cube is now a 3x3 in disguise. Each centre block is one big centre, each edge pair is one edge.',
-          'From here on use only outer turns — a wide or inner turn would break your centres and pairs. Solve it with the 3x3 method you know.',
-        ],
-        go: [['Beginner', 'Open the 3x3 beginner course →']],
-        c: [],
-      },
-      {
-        n: '4x4 · Step 5 · The two surprises (parity)',
-        t: [
-          'Two things can happen on a 4x4 that are impossible on a 3x3. They are called parity. Each has one sequence that fixes it.',
-          'One or three flipped edge pairs on top (you cannot make the yellow cross): hold a flipped pair at the front and do the first case, then carry on with the yellow cross.',
-          'Two edge pairs swapped at the very end, everything else solved: do the second case. If the last step of the 3x3 never finishes, for example because two neighbouring pairs are swapped, do the second case once from any side, then finish again.',
-          'These are long. You do not have to know them by heart at first — keep this page open while you solve.',
-        ],
-        c: [
-          { n: 'One flipped edge pair', mask: 'full', h: 'The pair at the top front is flipped. 2R and 2L are inner turns.', a: [{ m: "2R2 B2 U2 2L U2 2R' U2 2R U2 F2 2R F2 2L' B2 2R2" }] },
-          { n: 'Two edge pairs swapped', mask: 'full', h: 'The front and back pairs of the top change places.', a: [{ m: '2R2 U2 2R2 Uw2 2R2 Uw2 U2' }] },
-        ],
-      },
-    ],
-  },
+  // The 4x4 course follows the written 4x4 tutorial of the video linked below (the Yau method), step by step, with the same moves.
+  // Its example positions are the tutorial's own, held the way its text says (white on the left in steps 3 and 4, where the
+  // tutorial draws its pictures mirrored). test/4x4-test.js proves every step, example and picture.
+  (function () {
+    const four = (pics, side) => pics.map((p) => Object.assign({}, p, side ? { side } : {}, { n: 4, f: (p.f || []).map((fr) => Object.assign({ n: 4 }, side ? { side } : {}, fr)) })); // side 'L': seen from the front left // pictures of a 4x4 (an animation alone has no still pictures)
+    const W = 'only:cD', WY = 'only:cD cU'; // only the white centre; the white and the yellow centre
+    const H3 = 'x z y'; // steps 3 and 4: white centre on the left, the open place for the 4th white edge at the top left
+    const X3 = 'only:cD cU eDF eDR eDB', X4 = 'only:c eDF eDR eDB'; // the 3 white edges (and the 2 or all 6 centres)
+    const C1 = 'only:cD cU cL eDF eDR eDB', C2 = 'only:cD cU cL cF eDF eDR eDB'; // one or two more centres
+    const B1 = "Rw B2 Rw' Lw F2 Lw'", B2 = "Lw F2 Lw'", B3 = "Rw B2 Rw' Lw F' Lw' F' U"; // step 2: yellow bars
+    const S0 = "F' Uw R U R' Uw' U D R' D' U", S4 = S0 + " F R U2 R'", T0 = "F' Uw R U R' Uw' U D R' D' F"; // step 5: the last white edge
+    const FLIP = "R U R' F R' F' R";
+    const OLLP = "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'", PLLP = '2R2 U2 2R2 Uw2 2R2 Uw2';
+    const P6 = PLLP + " U R U R' U' R' F R2 U' R' U' R U R' F' R U2 R' U' R U' R' L' U2 L U L' U L U"; // the tutorial's "step 6 impossible" example
+    const SWAP_UF = "Rw' F2 Rw2 U2 Rw'", SWAP_UD = 'Rw2 U2 D2 Rw2';
+    const inv = (m) => m.split(' ').reverse().map((t) => (t.endsWith("'") ? t.slice(0, -1) : t.endsWith('2') ? t : t + "'")).join(' ');
+    const RED = 'only:c eD'; // step 5: the centres and the white edges
+    return {
+      id: '4x4', n: '4x4 course', size: 4,
+      intro: [
+        'The 4x4 has 4 layers on every side. It looks hard, but the plan is easy: first make it look like a 3x3, then solve it like a 3x3.',
+        'You must be able to solve a 3x3 first. Our 3x3 beginner course teaches you how.',
+        'There are 6 steps: the white centre, the yellow centre, 3 white edges, the other 4 centres, the edges, and then you solve it like a 3x3. Before step 1 you learn the new letters.',
+        'Each step has short rules, small pictures and examples. Tap an example and press Play. The big cube shows you the moves. Do the same on your own cube.',
+      ],
+      v: [
+        { id: 'KWOZHbDdOeo', t: 'Learn How to Solve a 4x4 in 10 Minutes (Full Yau Method Tutorial)', by: 'J Perm' },
+        { id: '1M9DE1WyzO4', t: '4x4 Yau Method | Beginner Example Solve', by: 'J Perm' },
+      ],
+      g: [
+        { n: '4x4 · Before you start · The new letters',
+          t: [
+            'Do you know the letters of the 3x3 (R, U, F, L, D, B, the dash and the 2)? You need them here too. If not, learn them first in the 3x3 course.',
+            'Do you already know Rw, Uw, 2R and x? Then go on to step 1.',
+            'The 4x4 has 4 layers from left to right, 4 from top to bottom and 4 from front to back.',
+            'A letter alone turns only the outer layer, like on the 3x3. R turns the right side. U turns the top.',
+            'A w after the letter means wide: turn 2 layers together, the outer layer and the layer next to it. Rw is the right side and the layer next to it.',
+            'Uw is the top 2 layers. Lw is the left 2 layers. Dw, Fw and Bw work the same way.',
+            'A 2 in front of the letter means: only the second layer from that side. 2R is the layer next to the right side, without the right side itself.',
+            'The dash and the 2 at the end work like on the 3x3. Rw\' is Rw the other way. 2R2 means: the second layer from the right, 2 times.',
+            'x turns the whole cube the way R turns. y turns the whole cube the way U turns.',
+            'Wide turns and inner turns move centre pieces. You need them for the centres and the edges. In the last step you turn only the outer layers.',
+          ],
+          pics: four([
+            { at: 2, f: [{ cap: '4 layers each way' }] },
+            { at: 3, f: [{ turn: 'R', cap: 'R' }, { turn: 'U', cap: 'U' }] },
+            { at: 4, f: [{ turn: 'Rw', cap: 'Rw' }, { turn: "Rw'", cap: "Rw'" }] },
+            { at: 5, f: [{ turn: 'Uw', cap: 'Uw' }, { side: 'L', turn: 'Lw', cap: 'Lw' }] },
+            { at: 6, f: [{ turn: '2R', cap: '2R' }, { turn: '2R2', cap: '2R2' }] },
+            { at: 8, f: [{ turn: 'x', cap: 'x' }, { turn: 'y', cap: 'y' }] },
+          ]),
+          go: [['DRILL', 'Practise the letters →']],
+          c: [
+            { n: 'Wide turn Rw', mask: 'full', h: 'The right side and the layer next to it turn together. Their front goes up.', a: [{ m: 'Rw' }] },
+            { n: 'Wide turn Uw', mask: 'full', h: 'The top 2 layers turn together. Their front goes to the left.', a: [{ m: 'Uw' }] },
+            { n: 'Wide turn Lw', mask: 'full', h: 'The left side and the layer next to it turn together. Their front goes down.', a: [{ m: 'Lw' }] },
+            { n: 'Inner turn 2R', mask: 'full', h: 'Only the layer next to the right side turns. Its front goes up.', a: [{ m: '2R' }] },
+            { n: 'Whole cube x', mask: 'full', h: 'The whole cube turns the way R turns.', a: [{ m: 'x' }] },
+          ] },
+        { n: '4x4 · Step 1 · The white centre',
+          t: [
+            'Goal: the 4 white centre pieces sit together. They make one white square.',
+            'Look first: is there a white square of 4 already? Then this step is already done.',
+            'The centre pieces are the 4 pieces in the middle of each side. On the 4x4 they can move to other sides. That is new.',
+            'Find 2 white centre pieces. Put them next to each other on one side. Now you have a white bar of 2.',
+            'Make a second white bar somewhere else on the cube. Then join the 2 bars. Now you have the white square.',
+            'There are no fixed moves for this step. Try turns and watch where the white pieces go. The 2 examples below show one way.',
+          ],
+          pics: four([
+            { at: 0, f: [{ s: 'x2', mask: W, cap: 'goal: a white square' }] },
+            { at: 2, f: [{ ring: ['F:c'], cap: 'the 4 centre pieces' }] },
+            { at: 3, seq: true, f: [{ s: "x' Rw2 Uw' R2", mask: W, cap: 'before' }, { s: "x' Rw2", mask: W, ring: ['F:c2', 'F:c4'], cap: 'a white bar' }] },
+            { at: 4, seq: true, f: [{ s: 'x Rw F2 U', mask: W, ring: ['U:c3', 'U:c4', 'F:c2', 'F:c4'], cap: '2 bars' }, { s: 'x', mask: W, ring: ['F:c'], cap: 'joined' }] },
+          ]),
+          c: [
+            { n: 'Make a white bar', mask: W, pre: "x' Rw2", h: 'R2 brings a white piece to the right place. Uw puts it next to the other one. Now the front has a white bar.', a: [{ m: 'R2 Uw' }] },
+            { n: 'Join 2 white bars', mask: W, pre: 'x', h: 'U\' and F2 put the bars side by side. Rw\' joins them. The white square is on the front.', a: [{ m: "U' F2 Rw'" }] },
+          ] },
+        { n: '4x4 · Step 2 · The yellow centre',
+          t: [
+            'Goal: a yellow square on top, and the white square at the bottom.',
+            'Look first: is the yellow square on top already done? Then this step is already done.',
+            'Hold the cube with the white square at the bottom. Keep it there the whole time.',
+            'Make a yellow bar of 2 anywhere on the cube, the same way as the white bars.',
+            'Is the yellow bar not on top? Hold it at the front, on the right half, standing up. Then do 3 moves: Rw (the bar goes up), U2 (the top turns, the bar moves away), Rw\' (the white square comes back).',
+            'Make a second yellow bar. Turn the top so the first bar is on the right half of the top. Put the second bar at the front, on the right half, standing up, right under it.',
+            'Then do the same 3 moves: Rw, U2, Rw\'. Now both yellow bars are on top. The yellow square is done.',
+            'Did a move break the white square? Always fix it again. In the example, Rw makes a yellow bar on top but breaks the white square. U\' moves the bar away. Rw\' fixes the white square.',
+            'Harder cases are shown in the 2 videos of this course.',
+          ],
+          pics: four([
+            { at: 0, f: [{ mask: WY, cap: 'goal' }] },
+            { at: 4, seq: true, f: [{ s: B1, mask: WY, ring: ['F:c2', 'F:c4'], cap: 'a yellow bar' }, { s: B1 + ' Rw', mask: WY, ring: ['U:c2', 'U:c4'], cap: 'Rw: the bar goes up' }, { s: B1 + ' Rw U2', mask: WY, ring: ['U:c1', 'U:c3'], cap: 'U2: the bar moves away' }, { s: B1 + " Rw U2 Rw'", mask: WY, ring: ['U:c1', 'U:c3'], cap: "Rw': white is back" }] },
+            { at: 4, play: "Rw U2 Rw'", s: B1, mask: WY },
+            { at: 5, seq: true, f: [{ s: B2, mask: WY, ring: ['U:c2', 'U:c4', 'F:c2', 'F:c4'], cap: 'the second bar under the first' }, { s: B2 + " Rw U2 Rw'", mask: WY, ring: ['U:c'], cap: 'after Rw U2 Rw\'' }] },
+            { at: 7, seq: true, f: [{ s: B3, mask: WY, cap: 'before' }, { s: B3 + ' Rw', mask: WY, ring: ['U:c1', 'U:c2'], cap: 'Rw: a bar, but white is broken' }, { s: B3 + " Rw U'", mask: WY, ring: ['U:c1', 'U:c3'], cap: "U': the bar moves away" }, { s: B3 + " Rw U' Rw'", mask: WY, ring: ['U:c1', 'U:c3'], cap: "Rw': white is fixed" }] },
+          ]),
+          c: [
+            { n: 'Yellow bar to the top', mask: WY, pre: B1 + " Rw U2 Rw'", h: 'The yellow bar at the front goes up. Rw: up. U2: away. Rw\': the white square is back.', a: [{ m: "Rw U2 Rw'" }] },
+            { n: 'The second yellow bar', mask: WY, pre: B2 + " Rw U2 Rw'", h: 'The second bar is at the front, under the first bar. The same 3 moves finish the yellow square.', a: [{ m: "Rw U2 Rw'" }] },
+            { n: 'Fix the white square', mask: WY, pre: B3 + " Rw U' Rw'", h: 'Rw makes a yellow bar on top, but breaks the white square. U\' moves the bar away. Rw\' fixes the white square.', a: [{ m: "Rw U' Rw'" }] },
+          ] },
+        { n: '4x4 · Step 3 · 3 white edges',
+          t: [
+            'Goal: 3 of the 4 white edges are done, next to the white centre. Only 3, not 4.',
+            'An edge of the 4x4 is 2 pieces side by side. Each edge piece has 2 colours. 2 pieces with the same 2 colours belong together.',
+            'Look first: are 3 white edges already done, in the right order of colours? Then this step is already done.',
+            'Hold the cube with the white centre on the left. Now yellow is on the right.',
+            'The white edges go round the white centre in this order, going up: blue, orange, green, red. For example blue at the front, orange on top, green at the back, red at the bottom.',
+            'Find 2 edge pieces with white and the same other colour.',
+            'The 2 layers in the middle, between left and right, are the slice layers. Put one piece in the left slice layer and the other piece in the right slice layer.',
+            'Join them with one turn of the right side. Then turn the top to put the new white edge next to the white centre.',
+            'Do this for 3 white edges. Keep the order of the colours.',
+            'Be careful: do not break the white edges you have made, and do not break the 2 centres.',
+          ],
+          pics: four([
+            { at: 0, f: [{ s: H3, mask: X3, cap: 'goal: 3 white edges' }] },
+            { at: 1, f: [{ ring: ['UF:e'], cap: 'one edge: 2 pieces' }] },
+            { at: 4, f: [{ s: H3, mask: 'only:cD eDF', cap: 'blue at the front' }, { s: H3, mask: 'only:cD eDL', cap: 'orange on top' }, { s: H3, side: 'B', mask: 'only:cD eDB', cap: 'green at the back' }, { s: H3, under: true, mask: 'only:cD eDR', cap: 'red at the bottom' }] },
+            { at: 7, seq: true, f: [{ s: H3 + " F' Lw'", mask: 'only:cD cU eDF', ring: [[-0.5, 1.5, 1.5], [0.5, -1.5, 1.5]], cap: 'one in each slice' }, { s: H3 + " F' Lw' Rw", mask: 'only:cD cU eDF', ring: ['UF:e'], cap: 'Rw: joined' }, { s: H3 + " F' Lw' Rw U", mask: 'only:cD cU eDF', ring: ['UL:e'], cap: 'U: next to white' }] },
+          ], 'L'),
+          c: [
+            { n: 'Join and add a white edge', mask: 'only:cD cU eDF', pre: H3 + " F' Lw' Rw U", h: 'One piece is in the left slice layer, one in the right slice layer. Rw joins them. U puts the white edge next to the white centre.', a: [{ m: 'Rw U' }] },
+          ] },
+        { n: '4x4 · Step 4 · The other 4 centres',
+          t: [
+            'Goal: all 6 centres are done. The 3 white edges are still in their places.',
+            'Look first: are all 6 centres done? Then this step is already done.',
+            'Hold the cube as in step 3: white on the left, yellow on the right. The free place for the 4th white edge is on top.',
+            'Each centre belongs next to the white edge with its colour. Look at the colour order in step 3.',
+            'Make a bar of 2 of any colour. Turn it so it stands up and down.',
+            'Do not break the 3 white edges. The video shows tips for this.',
+            'Did you already finish one of these centres? Then fix it every time you break it, like the white square in step 2.',
+            'Make a second bar of the same colour. Is this the first of the 4 centres? Then just join the 2 bars.',
+            'Are other centres already done? Then put the 2 bars on the same side first, and join them there. In the example: Lw, F2, Lw\'.',
+            'Make the other centres the same way. The last 2 centres can be tricky. The example solve video shows such cases.',
+          ],
+          pics: four([
+            { at: 0, f: [{ s: H3, mask: X4, cap: 'goal: all 6 centres' }] },
+            { at: 4, seq: true, f: [{ s: H3 + " Rw Lw F' Lw' U2", mask: C1, cap: 'before' }, { s: H3 + " Rw Lw F' Lw' U2 U2 Rw", mask: C1, ring: ['U:c3', 'U:c4'], cap: 'U2 Rw: a bar' }, { s: H3 + " Rw Lw F' Lw' U2 U2 Rw U", mask: C1, ring: ['U:c1', 'U:c3'], cap: 'U: standing up' }] },
+            { at: 7, seq: true, f: [{ s: H3 + " Rw'", mask: C1, ring: ['U:c1', 'U:c3', 'F:c2', 'F:c4'], cap: '2 bars' }, { s: H3, mask: C1, ring: ['U:c'], cap: 'Rw: joined' }] },
+            { at: 8, seq: true, f: [{ s: H3 + " 3Rw' Rw U2 Rw'", mask: C2, ring: ['U:c1', 'U:c3', 'F:c1', 'F:c3'], cap: '2 bars' }, { s: H3 + " 3Rw' Rw U2 Rw' Lw", mask: C2, ring: ['F:c1', 'F:c3'], cap: 'Lw' }, { s: H3 + " 3Rw' Rw U2 Rw' Lw F2", mask: C2, ring: ['F:c2', 'F:c4'], cap: 'F2' }, { s: H3 + " 3Rw' Rw U2 Rw' Lw F2 Lw'", mask: C2, ring: ['F:c'], cap: "Lw': joined" }] },
+            { at: 8, play: "Lw F2 Lw'", s: H3 + " 3Rw' Rw U2 Rw'", mask: C2 },
+          ], 'L'),
+          c: [
+            { n: 'Make a bar, stand it up', mask: C1, pre: H3 + " Rw Lw F' Lw' U2 U2 Rw U", h: 'U2 and Rw make an orange bar on top. U turns it so it stands up and down.', a: [{ m: 'U2 Rw U' }] },
+            { n: 'Join 2 bars: the first centre', mask: C1, pre: H3, h: 'One orange bar is on top, one at the front. Rw joins them.', a: [{ m: 'Rw' }] },
+            { n: 'Join 2 bars on the same side', mask: C2, pre: H3 + " 3Rw' Rw U2 Rw' Lw F2 Lw'", h: 'Lw brings the bar from the top to the front. F2 moves it to the other half of the front. Lw\' brings the second bar back next to it.', a: [{ m: "Lw F2 Lw'" }] },
+          ] },
+        { n: '4x4 · Step 5 · The edges',
+          t: [
+            'Goal: every edge is 2 matching pieces side by side, and the white cross at the bottom is done.',
+            'Look first: are all edges already in pairs? Then this step is already done.',
+            'Hold the cube with the 3 white edges at the bottom. The free place for the 4th white edge is at the front.',
+            'Find the last 2 white edge pieces. Is one of them in the bottom layer? Turn the front so it is not.',
+            'Put one white piece at the front left and one at the front right. Do not break the 3 white edges. In the example, R lifts a white edge up, U2 brings the white piece over, and R\' puts the white edge back.',
+            'Each of the 2 pieces is in the upper slice layer or in the lower slice layer (the 2 middle layers between top and bottom).',
+            'Case 1: the pieces are in different slice layers. 1. Join them (in the example: Uw\'). 2. Swap the new pair with an edge that is not paired yet: R U\' R\'. 3. Fix the centres (in the example: Uw).',
+            'The edge that comes down must be one that is not paired yet.',
+            'Case 2: the pieces are in the same slice layer. 1. Move piece 1 towards piece 2 (in the example: Uw\'). 2. Flip piece 1 with the flip moves R U R\' F R\' F\' R. 3. Fix the centres (in the example: Uw).',
+            'For the flip moves, hold the piece you want to flip at the front right.',
+            'Then put the white edge into the bottom layer. The white cross is done.',
+            'Pair all the other edges one at a time, in the same way. The example solve video shows the whole way.',
+            'Are all edges in the top layer already paired, and you have case 1? Then you can only use case 2. Flip one of the 2 pieces with the flip moves first. Now you have case 2.',
+          ],
+          pics: four([
+            { at: 0, f: [{ s: "x2 F D' L2 U' B2 D' L2 U2 R2 B2 L2 U2 R U R' B D' B R2 B' F U R2 U2 B' U x2 R U' R2 U' R U'", mask: 'reduced', cap: 'goal: all edges in pairs' }] },
+            { at: 2, f: [{ s: S0 + ' F', mask: RED, cap: 'white edges at the bottom' }] },
+            { at: 3, seq: true, f: [{ s: S0, mask: RED, arrow: 'F', ring: [[-0.5, -1.5, 1.5]], cap: 'one piece at the bottom' }, { s: S0 + ' F', mask: RED, ring: [[-1.5, 0.5, 1.5]], cap: 'F: out of the bottom' }] },
+            { at: 4, seq: true, f: [{ s: S0 + ' F', mask: RED, arrow: 'R', cap: 'R: lift' }, { s: S0 + ' F R', mask: RED, arrow: 'U2', cap: 'U2: bring over' }, { s: S0 + ' F R U2', mask: RED, arrow: "R'", cap: "R': put back" }, { s: S4, mask: RED, ring: [[-1.5, 0.5, 1.5], [1.5, -0.5, 1.5]], cap: 'front left and front right' }] },
+            { at: 6, seq: true, f: [{ s: S4, mask: RED, ring: [[-1.5, 0.5, 1.5], [1.5, -0.5, 1.5]], cap: 'different slices' }, { s: S4 + " Uw'", mask: RED, ring: ['FR:e'], cap: "Uw': joined" }, { s: S4 + " Uw' R U' R'", mask: RED, cap: "R U' R': swapped" }, { s: S4 + " Uw' R U' R' Uw", mask: RED, ring: ['UR:e'], cap: 'Uw: centres fixed' }] },
+            { at: 6, play: "Uw' R U' R' Uw", s: S4, mask: RED },
+            { at: 8, seq: true, f: [{ s: T0, mask: RED, ring: [[-1.5, 0.5, 1.5], [1.5, 0.5, 1.5]], cap: 'the same slice' }, { s: T0 + " Uw'", mask: RED, ring: [[1.5, 0.5, 1.5]], cap: "Uw': piece 1 moves over" }, { s: T0 + " Uw' " + FLIP, mask: RED, ring: [[1.5, -0.5, 1.5]], cap: 'flip moves: flipped' }, { s: T0 + " Uw' " + FLIP + ' Uw', mask: RED, ring: ['FR:e'], cap: 'Uw: joined' }] },
+            { at: 8, play: "Uw' " + FLIP + ' Uw', s: T0, mask: RED },
+          ]),
+          c: [
+            { n: 'Out of the bottom', mask: RED, pre: S0 + ' F', h: 'A white piece is in the bottom layer. F turns it out, to the front left.', a: [{ m: 'F' }] },
+            { n: 'Lift, bring over, put back', mask: RED, pre: S4, h: 'R lifts a white edge up. U2 brings the other white piece over. R\' puts the white edge back. Now the 2 pieces are at the front left and the front right.', a: [{ m: "R U2 R'" }] },
+            { n: 'Case 1: different slices', mask: RED, pre: S4 + " Uw' R U' R' Uw", h: 'Uw\' joins the pieces. R U\' R\' swaps the new pair with an edge that is not paired. Uw fixes the centres.', a: [{ m: "Uw' R U' R' Uw" }] },
+            { n: 'Case 2: the same slice', mask: RED, pre: T0 + " Uw' " + FLIP + ' Uw', h: 'Uw\' moves piece 1 towards piece 2. The flip moves flip piece 1. Uw fixes the centres and joins the pieces.', a: [{ m: "Uw' " + FLIP + ' Uw' }] },
+          ] },
+        { n: '4x4 · Step 6 · Solve it like a 3x3',
+          t: [
+            'Goal: the whole cube is solved.',
+            'Look first: is your cube already solved? Then you are done.',
+            'Now your cube works like a 3x3: big centres, edges of 2 pieces, and corners. Turn only the outer layers, like R, U and F. Never use wide or inner turns now.',
+            'Solve it with the steps of the 3x3 course. Your white cross is already done, so go on with step 2 of the 3x3 course. The buttons below open each step.',
+            'Two things can happen that are impossible on a 3x3. They are called parity. Each one happens in about half of all solves. Each one has its own fix.',
+            'Problem 1: one edge on top is flipped, and that is impossible on a 3x3. You see it at the yellow cross: 1 or 3 edges have yellow on top, never 0, 2 or 4.',
+            'Fix: hold the flipped edge at the top front. Then do Rw U2 x Rw U2 Rw U2 Rw\' U2 Lw U2 Rw\' U2 Rw U2 Rw\' U2 Rw\'. Then go on with the 3x3 steps.',
+            'Problem 2: 2 pieces are swapped, and that is impossible on a 3x3. It can be 2 corners or 2 edges.',
+            'Fix: do 2R2 U2 2R2 Uw2 2R2 Uw2 one time. 2R2 means: the second layer from the right, 2 times.',
+            'This often does not solve your cube right away. But after it, you can solve it like a 3x3. In the first example you must do step 5 of the 3x3 course again.',
+            'Wrong centres make strange positions like this one. Your cube may also have other colours than this one. Look at any corner: its colours show which centres belong next to each other.',
+            'Top and front centres in the wrong places: Rw\' F2 Rw2 U2 Rw\'. Top and bottom centres in the wrong places: Rw2 U2 D2 Rw2.',
+            'That is the whole 4x4. Well done! The Timer shows you how fast you are.',
+          ],
+          pics: four([
+            { at: 0, seq: true, f: [{ s: "x2 F D' L2 U' B2 D' L2 U2 R2 B2 L2 U2 R U R' B D' B R2 B' F U R2 U2 B' U x2 R U' R2 U' R U'", mask: 'reduced', cap: 'before' }, { cap: 'solved' }] },
+            { at: 5, f: [{ s: OLLP, mask: 'llcross', ring: ['UF:e'], cap: 'one edge flipped' }] },
+            { at: 6, seq: true, f: [{ s: OLLP, mask: 'llcross', ring: ['UF:e'], cap: 'the flipped edge at the top front' }, { s: OLLP + ' ' + OLLP, mask: 'llcross', ring: ['UF:e'], cap: 'after the fix' }] },
+            { at: 7, f: [{ s: P6, cap: 'step 6 cannot work' }, { s: PLLP + ' U2', cap: '2 edges swapped' }] },
+            { at: 9, seq: true, f: [{ s: P6, cap: 'step 6 cannot work' }, { s: P6 + ' ' + PLLP, ring: ['UL:e', 'UR:e'], cap: 'after the fix: back to step 5' }] },
+            { at: 10, f: [{ s: "z Rw2 U2 D2 Rw2 z' R2 L2 L U' L' U' F U F' y' z2 y' z2 y'", mask: 'layer1', ring: ['F:c', 'R:c'], cap: 'wrong centres' }] },
+            { at: 11, f: [{ s: inv(SWAP_UF), ring: ['U:c', 'F:c'], cap: 'top and front' }, { s: inv(SWAP_UD), ring: ['U:c'], cap: 'top and bottom' }] },
+          ]),
+          go: [
+            ['Beginner#2', '3x3 course, step 2: the white corners →'], ['Beginner#3', '3x3 course, step 3: the middle layer →'], ['Beginner#4', '3x3 course, step 4: the yellow cross →'],
+            ['Beginner#5', '3x3 course, step 5: match the cross colours →'], ['Beginner#6', '3x3 course, step 6: yellow corners to their places →'], ['Beginner#7', '3x3 course, step 7: turn the last corners →'],
+            ['TIMER', 'Time your solves →'],
+          ],
+          c: [
+            { n: 'One edge flipped (OLL parity)', mask: 'llcross', pre: OLLP + ' ' + OLLP, h: 'The edge at the top front is flipped. After the moves it is right. 2 top corners move too. That is fine: the next 3x3 steps solve them.', a: [{ m: OLLP }] },
+            { n: 'Step 6 cannot work (PLL parity)', mask: 'full', pre: P6 + ' ' + PLLP, h: 'Step 6 of the 3x3 course cannot work here. After the moves, 2 edges on top are swapped: do step 5 of the 3x3 course again, then go on.', a: [{ m: PLLP }] },
+            { n: '2 edges swapped (PLL parity)', mask: 'full', pre: PLLP + ' U2 ' + PLLP, h: 'The front and back edges on top are swapped. After the moves only the top needs one more turn: U2.', a: [{ m: PLLP }] },
+            { n: 'Top and front centres swapped', mask: 'full', pre: '', h: 'The yellow and the blue centre are in each other\'s places. After the moves the cube is solved.', a: [{ m: SWAP_UF }] },
+            { n: 'Top and bottom centres swapped', mask: 'full', pre: '', h: 'The yellow and the white centre are in each other\'s places. After the moves the cube is solved.', a: [{ m: SWAP_UD }] },
+          ] },
+      ],
+    };
+  })(),
   // 5x5 by reduction, in the five steps published on jperm.net/5x5 (first centre, opposite centre, last four centres, edges, 3x3 stage)
   // and in ruwix.com's big-cube guide. The edge flip R U R' F R' F' R and the last-edge fix are written as on jperm.net/5x5;
   // the centre and last-two-edges cases are cases of the published sets in sets2.js (sarah.cubing.net/5x5x5/l2c and /l2e).
