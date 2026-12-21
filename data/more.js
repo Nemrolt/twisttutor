@@ -1,57 +1,133 @@
 // Courses for other cube sizes. Same shape as the beginner course in learn.js, plus `size`.
 // Every algorithm here was checked with the cube engine (see the project's test notes).
 window.MORE_SETS = [
-  {
-    id: '2x2', n: '2x2 course', size: 2,
-    intro: [
-      'The 2x2 has only corners — eight of them. If you can solve the 3x3 with the beginner course, you already know almost everything you need.',
-      'There are no centres, so no colour is fixed in place. Start with white, as on the 3x3: first the white layer, then the yellow face, then the last corners.',
-    ],
-    g: [
-      {
-        n: '2x2 · Step 1 · The white layer',
-        t: [
-          'Pick one white corner and hold it at the bottom. Now add the other three white corners next to it, one at a time.',
-          'Check the sides: two corners that sit next to each other must show the same colour on the side they share. If they do not, the corner belongs somewhere else.',
-          'Turn the top until the white corner is above its spot, at the front right. Then use the case that fits — the same three as in step 3 of the 3x3 course.',
-          'A white corner in the bottom layer in the wrong place or twisted? Hold it at the front right and do R U R\' once to lift it out, then solve it normally.',
-        ],
-        c: [
-          { n: 'White facing right', mask: 'layer1', h: 'Three moves: up, away, back down.', a: [{ m: "R U R'" }] },
-          { n: 'White facing you', mask: 'layer1', h: 'The mirror: the front side does the work.', a: [{ m: "F' U' F" }] },
-          { n: 'White facing up', mask: 'layer1', h: 'First turn the white to the side, then it becomes the easy case.', a: [{ m: "R U2 R' U' R U R'" }] },
-        ],
-      },
-      {
-        n: '2x2 · Step 2 · The yellow face',
-        t: [
-          'Keep white at the bottom. Look only at the yellow stickers of the top layer. There are seven possible pictures.',
-          'You can solve all of them with the first one alone. Hold the cube so that one yellow corner is on top at the front left. With no yellow on top, turn the top until a yellow sticker faces left at the front left. With two yellow on top, turn the top until a yellow sticker faces you at the front left. Do the sequence, look again, and repeat until the top is yellow.',
-          'The other six are shortcuts — each solves its picture in one go. Learn them when you want to get faster.',
-        ],
-        c: [
-          { n: 'The "fish"', mask: 'oll', h: 'One yellow corner on top, at the front-left. This sequence is called Sune.', a: [{ m: "R U R' U R U2 R'" }] },
-          { n: 'The other fish', mask: 'oll', h: 'One yellow corner on top, at the back right. This one is called Antisune.', a: [{ m: "R U2 R' U' R U' R'" }] },
-          { n: 'No yellow on top, two pairs', mask: 'oll', h: 'Yellow stickers face the front and the back.', a: [{ m: "R2 U2 R U2 R2" }] },
-          { n: 'No yellow on top, one pair', mask: 'oll', h: 'Hold the pair of yellow stickers on the left.', a: [{ m: "F R U R' U' R U R' U' F'" }] },
-          { n: 'Two on top, the others side by side', mask: 'oll', h: 'Yellow on top on the right; the other two face left.', a: [{ m: "F R U R' U' F'" }] },
-          { n: 'Two on top, the others apart', mask: 'oll', h: 'Yellow on top on the right; the other two face the front and the back.', a: [{ m: "R U R' U' R' F R F'" }] },
-          { n: 'Two yellow, diagonal', mask: 'oll', h: 'Yellow on top at the back left and the front right.', a: [{ m: "F R' F' R U R U' R'" }] },
-        ],
-      },
-      {
-        n: '2x2 · Step 3 · Corners into place',
-        t: [
-          'The top is yellow. Now look at the sides of the top layer. Two corners that show the same colour next to each other are called "headlights".',
-          'Headlights on one side: hold them at the back and do the first case. No headlights anywhere: use the second case. Finish with a turn of the top.',
-        ],
-        c: [
-          { n: 'Headlights at the back', mask: 'full', h: 'Three corners swap places; the yellow top stays yellow.', a: [{ m: "R' F R' B2 R F' R' B2 R2" }] },
-          { n: 'No headlights', mask: 'full', h: 'Two corners swap across the top.', a: [{ m: "F R U' R' U' R U R' F' R U R' U' R' F R F'" }] },
-        ],
-      },
-    ],
-  },
+  // The 2x2 course follows the written 2x2 beginner tutorial of the video linked below, step by step, with the same moves.
+  // Positions are built from real moves (see test/2x2-test.js, which proves every step, example and picture).
+  (function () {
+    const R4 = "R U R' U'", N6 = "U R U' L' U R' U' L";
+    const times = (m, n) => Array(n).fill('(' + m + ')').join(' ');
+    const E = "B U B' U' B2 U B"; // step 1: the first piece (front left) and the piece next to it (front right) at the bottom, the rest mixed
+    const SC = "R U' F2 R' U F' R2 U2"; // a mixed cube
+    const TW = "z2 R U R' U' R U R' U' D R U R' U' R U R' U' R U R' U' R U R' U' D' z2"; // turns two top pieces in place
+    const X6 = TW + ' U ' + TW + " U' y " + TW + " y' U2 " + TW + ' U2'; // white layer done, every yellow piece in its place but turned wrong
+    const S7 = X6 + ' z2 D D'; // step 3: a piece with yellow facing right at the front right of the bottom layer
+    const two = (pics) => pics.map((p) => Object.assign({}, p, { n: 2, f: p.f.map((fr) => Object.assign({ n: 2 }, fr)) })); // pictures of a 2x2
+    return {
+      id: '2x2', n: '2x2 course', size: 2,
+      intro: [
+        'The 2x2 is the small cube. It has 8 pieces, and every piece is a corner. You do not need to know the big cube first. This course is all you need.',
+        'There are 3 steps: the white layer, then the yellow pieces to their places, then turn the yellow pieces. You use one short pattern again and again: the 4 moves.',
+        'Each step has short rules, small pictures and examples. Tap an example and press Play. The big cube shows you the moves. Do the same on your own cube.',
+      ],
+      v: [{ id: 'GANnG5a19kg', t: 'Learn How to Solve a 2x2 Rubik\'s Cube (Beginner Tutorial)', by: 'J Perm' }],
+      g: [
+        { n: '2x2 · Step 1 · The white layer',
+          t: [
+            'Goal: all 4 white pieces at the bottom, with white facing down. The colours on the sides of the bottom layer match too.',
+            'Look first: are all 4 white pieces already at the bottom, white facing down, with matching side colours? Then this step is already done.',
+            'Every piece of the 2x2 is a corner. It has 3 colours.',
+            'First learn the 4 moves. You need them in step 1 and in step 3.',
+            'Every side has a letter. R is the right side. U is the top (up). A letter alone means: turn that side a quarter turn.',
+            'Which way? Look straight at that side. Turn it the way the hands of a clock go.',
+            'R (right): the right side turns. Its front goes up.',
+            'U (up): the top turns. Its front goes to the left.',
+            'A dash (\') means: turn the other way. Say "prime". R\' is "R prime".',
+            'Right 4 moves: R U R\' U\'. Right side up, top to the left, right side down, top to the right.',
+            'Do the right 4 moves 6 times in a row: your cube looks like before again. Practise until your hands know the moves.',
+            'Now the white layer. Find any white piece. Hold the cube so its white faces down. This piece is now solved. It is your first piece.',
+            'Keep this first piece at the bottom the whole time. Find another white piece in the top layer.',
+            'Where does it go? Look at its 2 other colours, and at the 2 other colours of your first piece.',
+            'Do they share a colour? Then the new piece goes next to the first piece, on the side with that colour.',
+            'Do they share no colour? Then the new piece goes across from the first piece, to the corner far away.',
+            'Turn the top until the new piece is right above its place. Then hold the cube so the new piece is at the front right, at the top.',
+            'Do the right 4 moves again and again, until the new piece is in its place with white facing down. It takes 1, 3 or 5 times.',
+            'Is a white piece already in its place, with white facing down and matching colours? Leave it there.',
+            'Do the same for every white piece, until all 4 are done.',
+            'Is a white piece stuck in the bottom layer, in the wrong place or turned wrong? Hold it at the front right and do the 4 moves once. Now it is in the top layer. Go on as above.',
+          ],
+          pics: two([
+            { at: 2, f: [{ lit: ['UFR'], ring: ['UFR'], cap: 'a corner: 3 colours' }] },
+            { at: 7, f: [{ turn: 'R', cap: 'R right' }, { turn: 'U', cap: 'U top' }] },
+            { at: 8, f: [{ turn: "R'", cap: "R'" }, { turn: "U'", cap: "U'" }] },
+            { at: 9, seq: true, play: R4, f: [{ turn: 'R', full: true, cap: 'R' }, { s: 'R', turn: 'U', full: true, cap: 'U' }, { s: 'R U', turn: "R'", full: true, cap: "R'" }, { s: "R U R'", turn: "U'", full: true, cap: "U'" }, { s: R4, cap: 'done' }] },
+            { at: 11, seq: true, f: [{ s: SC, ring: ['UFR'], cap: 'a white piece' }, { s: SC + ' z y', ring: ['DFL'], cap: 'white down: your first piece' }] },
+            { at: 14, seq: true, f: [{ s: E + " U R U' R'", lit: ['DFL', 'UFR'], ring: ['DFL', 'UFR'], cap: 'they share a colour' }, { s: E, lit: ['DFL', 'DFR'], ring: ['DFR'], cap: 'next to it' }] },
+            { at: 15, seq: true, f: [{ s: "R' U", lit: ['DFL', 'UFR'], ring: ['DFL', 'UFR'], cap: 'no colour shared' }, { lit: ['DFL', 'DBR'], ring: ['DBR'], cap: 'across' }] },
+            { at: 16, seq: true, f: [{ s: E + " U R U' R' U", mask: 'layer1', arrow: "U'", cap: 'turn the top' }, { s: E + " U R U' R'", mask: 'layer1', ring: ['UFR'], cap: 'above its place' }] },
+            { at: 17, f: [{ s: E + " U R U' R'", mask: 'layer1', ring: ['UFR'], cap: 'white right: 1 time' }, { s: E + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'white up: 3 times' }, { s: E + ' ' + R4, mask: 'layer1', ring: ['UFR'], cap: 'white front: 5 times' }] },
+            { at: 20, seq: true, f: [{ s: E + ' ' + times(R4, 2), mask: 'layer1', ring: ['DFR'], cap: 'stuck' }, { s: E + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'now on top' }] },
+          ]),
+          go: [['DRILL', 'Practise the letters →']],
+          c: [
+            { n: 'Right 4 moves', mask: 'full', pre: R4, h: 'R U R\' U\'. Do it 6 times and the cube is back to the start.', a: [{ m: R4 }] },
+            { n: 'White faces right', mask: 'layer1', focus: 'UFR', pre: E, h: '1 time the 4 moves.', a: [{ m: R4 }] },
+            { n: 'White faces up', mask: 'layer1', focus: 'UFR', pre: E, h: '3 times the 4 moves.', a: [{ m: times(R4, 3) }] },
+            { n: 'White faces you', mask: 'layer1', focus: 'UFR', pre: E, h: '5 times the 4 moves.', a: [{ m: times(R4, 5) }] },
+            { n: 'Stuck in the bottom', mask: 'layer1', focus: 'DFR', pre: E + ' ' + times(R4, 3), h: '1 time the 4 moves brings it up. Then turn the top until it is above its place and go on.', a: [{ m: R4 }] },
+          ] },
+        { n: '2x2 · Step 2 · Yellow pieces to their places',
+          t: [
+            'Goal: every yellow piece is in its right place. It may still be turned the wrong way. That is fine for now.',
+            'Keep white at the bottom. Yellow is on top now.',
+            'A top piece is in its right place when its 2 side colours match the colours of the bottom layer right under it. Yellow may point any way.',
+            'Count how many top pieces are in their right place.',
+            'All 4? Then this step is already done. Go to the next step.',
+            'None? Turn the top until at least 1 is in its right place.',
+            'Only 1? Hold it at the front right.',
+            'Two next to each other? Turn the top until only 1 is in its right place. Hold that one at the front right.',
+            'Two across from each other? Hold either one at the front right.',
+            'L (left): the left side turns. Its front goes down.',
+            'Do U R U\' L\' U R\' U\' L. That means: top left, right side up. Top right, left side up. Top left, right side down. Top right, left side down.',
+            'An easy way to remember it: the right hand turns the top, then the right side goes up. The left hand turns the top, then the left side goes up. Then the same again, but the sides go down.',
+            'Count again. Not all 4 in their right places? Start this step again from the top.',
+          ],
+          pics: two([
+            { at: 2, f: [{ s: TW, ring: ['UFR', 'DFR'], cap: 'in its place, only turned' }, { side: 'L', s: N6, ring: ['UFL', 'DFL'], cap: 'not in its place' }] },
+            { at: 9, f: [{ side: 'L', turn: 'L', cap: 'L' }, { side: 'L', turn: "L'", cap: "L'" }] },
+            { at: 10, seq: true, play: N6, f: [{ turn: 'U', full: true, cap: 'U' }, { s: 'U', turn: 'R', full: true, cap: 'R' }, { s: 'U R', turn: "U'", full: true, cap: "U'" }, { side: 'L', s: "U R U'", turn: "L'", full: true, cap: "L'" }, { s: "U R U' L'", turn: 'U', full: true, cap: 'U' }, { s: "U R U' L' U", turn: "R'", full: true, cap: "R'" }, { s: "U R U' L' U R'", turn: "U'", full: true, cap: "U'" }, { side: 'L', s: "U R U' L' U R' U'", turn: 'L', full: true, cap: 'L' }, { s: N6, cap: 'done' }] },
+          ]),
+          c: [
+            { n: 'None in its place', mask: 'full', pre: X6 + ' ' + N6 + " U' U", h: 'Turn the top (here U). Now 1 piece is in its place: the one at the front right.', a: [{ m: 'U' }] },
+            { n: 'One in its place', mask: 'full', pre: X6 + ' y ' + N6 + " y' U2 " + N6, h: 'It stays at the front right. The other 3 move round. After the moves all 4 are in their places.', a: [{ m: N6 }] },
+            { n: 'One in its place, again', mask: 'full', pre: X6 + ' ' + N6 + ' ' + N6, h: 'After the moves still only 1 is in its place. Do the moves once more.', a: [{ m: N6 }] },
+            { n: 'Two next to each other', mask: 'full', pre: X6 + " U L U' R' U L' U' R U U", h: 'Turn the top (here U). Now only 1 is in its place. Hold it at the front right.', a: [{ m: 'U' }] },
+            { n: 'Two across', mask: 'full', pre: X6 + ' U y ' + N6 + " y' " + N6 + ' ' + N6, h: 'After the moves 2 next to each other are in their places. Turn the top until only 1 is, and go on.', a: [{ m: N6 }] },
+          ] },
+        { n: '2x2 · Step 3 · Turn the yellow pieces',
+          t: [
+            'Read this whole step before you start. It is easy to make a mistake here.',
+            'Goal: turn every piece until yellow is on top. Then the cube is solved.',
+            'Do all 4 pieces already have yellow on top? Then your cube is already solved. Well done!',
+            'Turn the whole cube upside down, so yellow is at the bottom. Keep the same side facing you.',
+            'Now the pieces that are not done are in the bottom layer. There can be 2, 3 or 4 of them.',
+            'Find a bottom piece where the yellow does not point down, but to the side. Hold that piece at the front right, in the bottom layer.',
+            'Do the right 4 moves again and again, until that piece has yellow facing down. It takes 2 or 4 times.',
+            'The rest of the cube now looks broken. That is normal. Do not stop.',
+            'D (down): the bottom turns. Its front goes to the right.',
+            'Now turn only the bottom layer, not the whole cube. Stop when the next piece whose yellow points to the side is at the front right.',
+            'Do the 4 moves again until this piece has yellow facing down. Do this for every piece.',
+            'At the end, turn the bottom layer until all colours match. Your cube is solved!',
+            'Mistake 1: turning the whole cube to get to the next piece. Turn only the bottom layer.',
+            'Mistake 2: stopping in the middle of the 4 moves because the piece looks done after 3 moves. Always finish all 4.',
+            'Only 1 piece is turned wrong and everything else is solved? Or you did everything right and it still does not work? Then the cube was put together wrong. It must be taken apart and put together again.',
+            'That is the whole 2x2. Well done! The Timer shows you how fast you are.',
+          ],
+          pics: two([
+            { at: 3, seq: true, f: [{ s: X6, cap: 'yellow on top' }, { s: X6 + ' z2', cap: 'upside down' }] },
+            { at: 6, f: [{ s: S7, under: true, ring: ['DFR'], cap: 'yellow right: 2 times' }, { s: X6 + ' z2', under: true, ring: ['DFR'], cap: 'yellow front: 4 times' }, { s: S7 + ' ' + times(R4, 2), under: true, ring: ['DFR'], cap: 'yellow down: done' }] },
+            { at: 9, f: [{ s: S7 + ' ' + times(R4, 2), under: true, arrow: 'D', cap: 'only the bottom (D)' }] },
+            { at: 14, f: [{ s: 'z2', twist: 'DFR', under: true, ring: ['DFR'], cap: '1 piece turned: impossible' }] },
+          ]),
+          go: [['TIMER', 'Time your solves →']],
+          c: [
+            { n: 'Yellow faces right', mask: 'full', focus: 'DFR', pre: S7 + ' ' + times(R4, 2), h: '2 times the 4 moves.', a: [{ m: times(R4, 2) }] },
+            { n: 'Yellow faces you', mask: 'full', focus: 'DFR', pre: X6 + ' z2 ' + times(R4, 4), h: '4 times the 4 moves.', a: [{ m: times(R4, 4) }] },
+            { n: 'Next piece: turn the bottom', mask: 'full', focus: 'DFR', focusEnd: true, pre: S7 + ' ' + times(R4, 2) + ' D', h: 'Turn only the bottom layer (D). Now the next piece is at the front right.', a: [{ m: 'D' }] },
+            { n: 'The last piece', mask: 'full', focus: 'DFR', pre: 'z2', h: '4 times the 4 moves, then turn the bottom (D\'). Solved!', a: [{ m: times(R4, 4) + " D'" }] },
+          ] },
+      ],
+    };
+  })(),
   {
     id: '4x4', n: '4x4 course', size: 4,
     intro: [

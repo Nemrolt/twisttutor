@@ -86,6 +86,10 @@
     const had = [...learned].filter((k) => RENAMED[k] || /^Step [678] · /.test(k));
     if (had.length) { const keep = new Set([...learned].filter((k) => !had.includes(k))); for (const k of had) if (RENAMED[k]) keep.add(RENAMED[k]); learned = keep; try { localStorage.setItem('tt-learn', JSON.stringify([...learned])); } catch (e) { /* ignore */ } }
   }
+  { // the 2x2 course was rebuilt to follow its tutorial: steps 2 and 3 teach something else now, so their old ticks go
+    const GONE = ['2x2|2x2 · Step 2 · The yellow face', '2x2|2x2 · Step 3 · Corners into place'];
+    if (GONE.some((k) => learned.has(k))) { for (const k of GONE) learned.delete(k); try { localStorage.setItem('tt-learn', JSON.stringify([...learned])); } catch (e) { /* ignore */ } }
+  }
   const ORIGIN = new Map(); // case -> the set and group it belongs to
   const EXTRA = window.EXTRA_COURSES || []; // more 3x3 courses: faster CFOP, Roux, blindfolded
   const MORE = EXTRA.concat(window.MORE_SETS || []); // then the courses for other puzzles
@@ -107,7 +111,7 @@
   const modelName = (k) => ORIGIN.get(k).set.model || puzOf(k); // a set may use its own letters for a puzzle
   function parseFor(k, text) { // the moves of an algorithm, for whatever puzzle the case belongs to
     const pz = puzOf(k);
-    if (!pz) { const mv = C.parseAlg(text, sizeOf(k)); if (k.pre) mv.pre = C.parseAlg(k.pre, 3); if (ORIGIN.get(k) && ORIGIN.get(k).set.anchor) mv.anchor = ORIGIN.get(k).set.anchor; return mv; } // pre: the case ends in a later step, not solved
+    if (!pz) { const mv = C.parseAlg(text, sizeOf(k)); if (k.pre) mv.pre = C.parseAlg(k.pre, sizeOf(k)); if (ORIGIN.get(k) && ORIGIN.get(k).set.anchor) mv.anchor = ORIGIN.get(k).set.anchor; return mv; } // pre: the case ends in a later step, not solved
     const name = modelName(k), mv = Z.parse(name, text);
     const alg = k.a.find((x) => x.m === text); // an alternative may leave the puzzle held another way
     mv.puz = name; mv.end = (alg && alg.end) || k.end || ''; mv.alt = !!ORIGIN.get(k).set.alt;
@@ -461,7 +465,7 @@
       MK.focus = false;
       try { const k = S.kase, start = C.startState(S.moves, sizeOf(k));
         if (k.focus) { // a case about one piece (beginner step 7: the corner being turned): outline only that piece, for the whole example
-          const at = [0, 0, 0]; for (const ch of k.focus) { const i = 'RLUDFB'.indexOf(ch); at[i >> 1] = i & 1 ? -1 : 1; }
+          const e = (sizeOf(k) - 1) / 2, at = [0, 0, 0]; for (const ch of k.focus) { const i = 'RLUDFB'.indexOf(ch); at[i >> 1] = i & 1 ? -e : e; }
           let state = start; if (k.focusEnd) { state = C.clone(start); C.applyMoves(state, S.moves); } // the piece that ends there (it comes into place)
           const c = state.find((x) => x.pos.join() === at.join());
           MK.pieces = c ? [{ kind: 0, home: c.home, from: c.pos.slice(), to: c.pos.slice(), st: [] }] : [];
@@ -4770,7 +4774,7 @@
     try { moves = C.parseAlg(text, sz); } catch (e) { return 'I cannot read that. Use letters like R U R\' U2, separated by spaces.'; }
     if (!moves.length) return 'Type the moves first.';
     const st = C.startState(parseFor(k, k.a[0].m), sz), ref = C.solved(sz), m = k.mask || MASK[ORIGIN.get(k).set.id] || 'full';
-    if (k.pre) C.applyMoves(ref, C.parseAlg(k.pre, 3));
+    if (k.pre) C.applyMoves(ref, C.parseAlg(k.pre, sz));
     C.applyMoves(st, moves);
     if (!k.pre) C.normalize(st); // a case that ends mid-solve may leave the middle centres turned on purpose
     const same = () => {
@@ -5634,7 +5638,7 @@
     cv.setAttribute('role', 'img');
     cv.setAttribute('aria-label', pic.play);
     line.className = 'lanimmoves notr';
-    const moves = C.parseAlg(pic.play, 3), spans = pic.play.split(' ').map((w) => { const x = document.createElement('span'); x.textContent = w; line.appendChild(x); return x; });
+    const size = pic.n || 3, moves = C.parseAlg(pic.play, size), spans = pic.play.split(' ').map((w) => { const x = document.createElement('span'); x.textContent = w; line.appendChild(x); return x; });
     btn.type = 'button';
     btn.className = 'lanimbtn';
     const LOOK = 450, TURN = 1000, STEP = LOOK + TURN, END = 1700, TOTAL = moves.length * STEP + END;
@@ -5646,7 +5650,7 @@
       const ctx = cv.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, ANIM, ANIM);
-      const cubies = C.solved(3), i = Math.min(moves.length, Math.floor(t / STEP)), k = t - i * STEP;
+      const cubies = C.solved(size), i = Math.min(moves.length, Math.floor(t / STEP)), k = t - i * STEP;
       C.applyMoves(cubies, moves.slice(0, i));
       let anim = null, turn = null;
       if (i < moves.length) {

@@ -688,15 +688,15 @@
   // side: 'L' (seen from the front left), under: true (seen from below) }
   const NAMEDIR = { R: [0, 1], L: [0, -1], U: [1, 1], D: [1, -1], F: [2, 1], B: [2, -1] };
   function namedPos(name, e) { const p = [0, 0, 0]; for (const ch of name) { const a = NAMEDIR[ch]; if (a) p[a[0]] = a[1] * e; } return p; }
-  function picState(fr) {
-    const c = solved(3);
-    if (fr.s) applyMoves(c, parseAlg(fr.s, 3));
-    const at = (name) => { const p = namedPos(name, 1); return c.find((x) => eq(x.pos, p)); };
+  function picState(fr) { // fr.n: the cube size (default 3)
+    const n = fr.n || 3, e = (n - 1) / 2, c = solved(n);
+    if (fr.s) applyMoves(c, parseAlg(fr.s, n));
+    const at = (name) => { const p = namedPos(name, e); return c.find((x) => eq(x.pos, p)); };
     const turnAbout = (x, axisDir, times) => { // turn one piece in place about the line from the cube centre through it
       const n = axisDir.map((v) => v / Math.hypot(axisDir[0], axisDir[1], axisDir[2]));
       // the 120 degree turn about a body diagonal (corner) or the 180 degree flip of an edge, as a matrix
       let M;
-      if (x.pos.every((v) => v !== 0)) { const [a, b, d] = x.pos; M = [0, 0, 0, 0, 0, 0, 0, 0, 0]; // cyclic permutation of the axes, with signs
+      if (x.pos.every((v) => v !== 0)) { const [a, b, d] = x.pos.map(Math.sign); M = [0, 0, 0, 0, 0, 0, 0, 0, 0]; // cyclic permutation of the axes, with signs
         M[0 * 3 + 2] = a * d; M[1 * 3 + 0] = b * a; M[2 * 3 + 1] = d * b; }
       else { M = [0, 0, 0, 0, 0, 0, 0, 0, 0]; const ax = x.pos.map((v) => (v ? 1 : 0)); // swap the two non-zero axes
         const i = ax.indexOf(1), j = ax.lastIndexOf(1), k = 3 - i - j; M[k * 3 + k] = -1; M[i * 3 + j] = x.pos[i] * x.pos[j]; M[j * 3 + i] = x.pos[i] * x.pos[j]; }
@@ -705,8 +705,8 @@
     if (fr.flip) { const x = at(fr.flip); if (x) turnAbout(x, x.pos, 1); }
     if (fr.twist) { const x = at(fr.twist); if (x) turnAbout(x, x.pos, 1); }
     if (fr.swap) { const a = at(fr.swap[0]), b = at(fr.swap[1]); if (a && b) { // two pieces change places, each keeps its colours facing the same way relative to the cube
-      const pa = a.pos, pb = b.pos, ra = a.rot, rb = b.rot; a.pos = pb; b.pos = pa;
-      const R = ROTS.filter((m) => eq(mulMV(m, pa), pb)).sort((m, n) => (n[4] * 9 + n[0] + n[8]) - (m[4] * 9 + m[0] + m[8]))[0]; // keep the top on top: a turn about the up-down line first
+      const pa = a.pos, pb = b.pos, ra = a.rot, rb = b.rot; a.pos = pb; b.pos = pa; const sa = pa.map(Math.sign), sb = pb.map(Math.sign);
+      const R = ROTS.filter((m) => eq(mulMV(m, sa), sb)).sort((m, n) => (n[4] * 9 + n[0] + n[8]) - (m[4] * 9 + m[0] + m[8]))[0]; // keep the top on top: a turn about the up-down line first
       a.rot = mulMM(R, ra).map((v) => v + 0);
       const Ri = transpose(R); b.rot = mulMM(Ri, rb).map((v) => v + 0); } }
     return c;
@@ -734,27 +734,27 @@
     }
   }
   function drawPic(ctx, w, h, fr, scheme) {
-    const c = picState(fr), mask = fr.mask || 'full';
-    if (fr.lit) { const keep = fr.lit.map((n) => namedPos(n, 1).join()); for (const x of c) if (!keep.includes(x.pos.join())) x.hidden = true; }
+    const c = picState(fr), mask = fr.mask || 'full', size = fr.n || 3, e = (size - 1) / 2;
+    if (fr.lit) { const keep = fr.lit.map((n) => namedPos(n, e).join()); for (const x of c) if (!keep.includes(x.pos.join())) x.hidden = true; }
     if (fr.top === 'net') { drawNet(ctx, w, h, c, { scheme, mask, ring: fr.ring }); return c; }
     if (fr.top) { drawTop(ctx, w, h, c, { scheme, mask }); return c; }
     const o = { yaw: fr.side === 'L' ? 0.6 : fr.side === 'B' ? -2.54 : -0.6, pitch: fr.under ? -0.5 : 0.5, scheme, mask, zoom: 1.0 };
     if (fr.turn) { // one turn: the layer lit, the rest grey (unless full), and one big arrow round that layer
-      const mv = parseAlg(fr.turn, 3)[0];
+      const mv = parseAlg(fr.turn, size)[0];
       o.turn = mv; if (!fr.full) o.lit = mv;
-      c.turn = { mv, cam: camAt(o.yaw, o.pitch, 1), pts: turnArrow(mv, 1, camAt(o.yaw, o.pitch, 1)) };
+      c.turn = { mv, cam: camAt(o.yaw, o.pitch, e), pts: turnArrow(mv, e, camAt(o.yaw, o.pitch, e)) };
       draw3D(ctx, w, h, c, o);
       return c;
     }
     let pieces = [];
-    if (fr.arrow) pieces = movingPieces(c, parseAlg(fr.arrow, 3), mask).filter((p) => { const x = c.find((y) => eq(y.home, p.home)); return x && !x.hidden; });
+    if (fr.arrow) pieces = movingPieces(c, parseAlg(fr.arrow, size), mask).filter((p) => { const x = c.find((y) => eq(y.home, p.home)); return x && !x.hidden; });
     if (pieces.length > 3) { // a whole layer turns: outline it, but draw one arrow only, on a piece whose move is easy to see
       const seen = fr.side === 'L' ? [1, 2, 4] : fr.under ? [0, 3, 4] : [0, 2, 4];
       const score = (p) => Math.max(...p.st.map((x) => (seen.includes(x.from.d) ? 2 : 0) + (seen.includes(x.to.d) ? 2 : 0) + (x.from.d !== x.to.d ? 1 : 0))) + (p.kind === 1 ? 0.5 : 0);
       pieces = [pieces.reduce((a, p) => (score(p) > score(a) ? p : a))];
       pieces.layer = true;
     }
-    if (fr.ring) for (const n of fr.ring) { const x = c.find((y) => eq(y.pos, namedPos(n, 1))); if (x) pieces.push({ home: x.home, st: [] }); }
+    if (fr.ring) for (const n of fr.ring) { const x = c.find((y) => eq(y.pos, namedPos(n, e))); if (x) pieces.push({ home: x.home, st: [] }); }
     if (pieces.length) o.marks = { pieces, alpha: 1, arrows: !!fr.arrow, dest: !!fr.arrow && !pieces.layer, plain: !!pieces.layer };
     draw3D(ctx, w, h, c, o);
     return c;

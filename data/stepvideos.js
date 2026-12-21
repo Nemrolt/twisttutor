@@ -5,7 +5,7 @@
   const V = {
     jp3: { id: '7Ron6MN45LY', t: "Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial)", by: 'J Perm' },
     jpN: { id: '24eHm4ri8WM', t: "Rubik's Cube: How to Read Algorithms (Full Notation Guide)", by: 'J Perm' },
-    hw2: { id: 'bCn8TajrPqc', t: "How To Solve a 2x2 Rubik's Cube | Simple Method", by: 'HowToWeekly' },
+    jp2: { id: 'GANnG5a19kg', t: "Learn How to Solve a 2x2 Rubik's Cube (Beginner Tutorial)", by: 'J Perm' },
     nr4: { id: 'f9ilC-ePrg4', t: "Easiest Tutorial: How to Solve the 4x4 Rubik's Cube (The Rubik's Revenge)", by: 'Noah Richardson' },
     jp5: { id: 'd1I-jJlVwB4', t: 'Learn How to Solve a 5x5 in 8 Minutes (Beginner Tutorial)', by: 'J Perm' },
     jp6: { id: 'SkZ9UadAOvQ', t: "How to Solve the 6x6x6 Rubik's Cube [Easy Beginner Tutorial]", by: 'J Perm' },
@@ -21,7 +21,7 @@
     // Before you start: the letters from the notation video's first chapter ("Introduction to Notation", 0:00), and the 4 moves
     // where the beginner video starts the white corners (1:44), the chapter in which it first teaches them.
     Beginner: { tops: { 0: [V.jpN, 0, 'Watch this step: the letters'] }, steps: { 0: [V.jp3, 104, 'Watch this step: the 4 moves'], 1: [V.jp3, 20], 2: [V.jp3, 104], 3: [V.jp3, 240], 4: [V.jp3, 345], 5: [V.jp3, 388], 6: [V.jp3, 438], 7: [V.jp3, 501] } }, // the video's own chapters; 0: the step before Step 1
-    '2x2': { v: V.hw2, steps: { 1: [V.hw2, 0], 2: [V.hw2, 185], 3: [V.hw2, 294] } },
+    '2x2': { v: V.jp2, steps: { 1: [V.jp2, 0], 2: [V.jp2, 180], 3: [V.jp2, 287] } }, // the video's chapters: first layer 0:00, aligning the top corners 3:00, orienting them 4:47 (read 2026-12-21)
     '4x4': { v: V.nr4, steps: { 2: [V.nr4, 42], 3: [V.nr4, 576], 4: [V.nr4, 1292], 5: [V.nr4, 1722] } },
     '5x5': { v: V.jp5, steps: { 2: [V.jp5, 0], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp5, 322], 6: [V.jp5, 425] } },
     '6x6': { v: V.jp6, steps: { 2: [V.jp6, 0], 3: [V.jp6, 134], 4: [V.jp6, 286], 5: [V.jp6, 482], 6: [V.jp6, 537] } }, // chapters: remaining centres 2:14, basic edge pairing 4:46, edge parity 8:02, 3x3 stage and parity 8:57
