@@ -343,7 +343,7 @@ check(allCentres(pic0(4)) && crossOK(pic0(4), ['DF', 'DR', 'DB']), 'step 4 goal 
   const app = fs.readFileSync(dir + '/app.js', 'utf8'), line = (app.match(/'4x4': \[\['basic'[^\n]*/) || [''])[0];
   check(/Wide turns/.test(line) && /Inner layers/.test(line) && /ROT\]/.test(line), 'move practice: the 4x4 has wide turns, inner layers and whole-cube turns');
   for (const u of used) check(/^[RLUDFB]$/.test(u) || /^[RLUDFB]w$/.test(u) || /^2[RLUDFB]$/.test(u) || /^[xyz]$/.test(u), 'move practice does not cover ' + u);
-  check(/target === 'DRILL' && CS\.id === '4x4'/.test(app), 'the letters button of the 4x4 course opens the 4x4 move practice');
+  check(/target === 'DRILL' && DRILL_KINDS\[famOf\(CS\)\][^\n]*D\.puz = famOf\(CS\)/.test(app) && /const famOf = \(a\) => a\.puzzle \|\| \(a\.size && a\.size !== 3 \? a\.size \+ 'x' \+ a\.size : '3x3'\)/.test(app) && COURSE.size === 4 && !COURSE.puzzle, 'the letters button of the 4x4 course opens the 4x4 move practice (every course opens the practice of its own puzzle)');
   check(steps[0].go.some((x) => x[0] === 'DRILL'), 'letters: a button to the move practice'); }
 check(COURSE.v.map((v) => v.id).join() === 'KWOZHbDdOeo,1M9DE1WyzO4', 'videos: the 2 videos the tutorial page embeds');
 { const sv = window.STEP_VIDEOS['4x4'];

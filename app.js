@@ -5954,7 +5954,7 @@
         b.textContent = label;
         b.onclick = () => {
           if (target === 'TIMER' && famOf(CS) === 'Clock' && T.puzzle !== 'Clock' && S.set !== TIMER) { T.puzzle = 'Clock'; saveTimes(); } // the Clock course times the Clock
-          if (target === 'DRILL' && CS.id === '4x4') { D.puz = '4x4'; D.text = ''; } // the 4x4 course practises the 4x4 letters (wide and inner turns)
+          if (target === 'DRILL' && DRILL_KINDS[famOf(CS)] && D.puz !== famOf(CS)) { D.puz = famOf(CS); D.text = ''; } // every course practises the letters of its own puzzle (the 2x2 course the 2x2, the 4x4 course the 4x4 with wide and inner turns)
           const [tid, sn] = target.split('#'); // 'Beginner#2': that course, at its step with this number (group index)
           const to = { DRILL, SOLVER, TIMER, FULL, TRAIN, Cross: SETS[0], Beginner: BEGIN }[tid] || [...COURSES, ...SETS].find((x) => x.id === tid);
           if (!to) return;

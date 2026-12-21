@@ -21,7 +21,7 @@
     // Before you start: the letters from the notation video's first chapter ("Introduction to Notation", 0:00), and the 4 moves
     // where the beginner video starts the white corners (1:44), the chapter in which it first teaches them.
     Beginner: { tops: { 0: [V.jpN, 0, 'Watch this step: the letters'] }, steps: { 0: [V.jp3, 104, 'Watch this step: the 4 moves'], 1: [V.jp3, 20], 2: [V.jp3, 104], 3: [V.jp3, 240], 4: [V.jp3, 345], 5: [V.jp3, 388], 6: [V.jp3, 438], 7: [V.jp3, 501] } }, // the video's own chapters; 0: the step before Step 1
-    '2x2': { v: V.jp2, steps: { 1: [V.jp2, 0], 2: [V.jp2, 180], 3: [V.jp2, 287] } }, // the video's chapters: first layer 0:00, aligning the top corners 3:00, orienting them 4:47 (read 2026-12-21)
+    '2x2': { v: V.jp2, steps: { 1: [V.jp2, 60], 2: [V.jp2, 180], 3: [V.jp2, 287] } }, // the video's chapters: step 1 starts at the 1:00 mark (the owner checked: the white layer starts there, 2026-12-21), aligning the top corners 3:00, orienting them 4:47 (read 2026-12-21)
     // the video's chapters (read 2026-12-21): first centers 0:00 (white and yellow centre; where the yellow centre starts inside it is not marked),
     // white edge pairing 1:09, last four centers 3:24, edge pairing basics 4:58 (final two edges 7:22), solve and parity 8:09
     '4x4': { steps: { 1: [V.jp4, 0], 2: [V.jp4, 0], 3: [V.jp4, 69], 4: [V.jp4, 204], 5: [V.jp4, 298], 6: [V.jp4, 489] } },

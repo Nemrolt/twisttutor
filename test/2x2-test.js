@@ -148,7 +148,7 @@ check(COURSE.g.length === 3, 'the course has the 3 steps of the tutorial');
 COURSE.g.forEach((g, i) => check(new RegExp('^2x2 · Step ' + (i + 1) + ' · ').test(g.n), 'step names: ' + g.n));
 check(!COURSE.vnote && COURSE.v && COURSE.v[0].id === 'GANnG5a19kg', 'the course links the video of its tutorial, without the note that it differs');
 const sv = window.STEP_VIDEOS['2x2'];
-check(sv && sv.steps[1][1] === 0 && sv.steps[2][1] === 180 && sv.steps[3][1] === 287 && [1, 2, 3].every((i) => sv.steps[i][0].id === 'GANnG5a19kg'), 'the steps open the video at its chapters');
+check(sv && sv.steps[1][1] === 60 && sv.steps[2][1] === 180 && sv.steps[3][1] === 287 && [1, 2, 3].every((i) => sv.steps[i][0].id === 'GANnG5a19kg'), 'the steps open the video at its chapters');
 check(!COURSE.intro.some((t) => /3x3|big cube first|beginner course/i.test(t)) || COURSE.intro.some((t) => /do not need/.test(t)), 'the course does not send the learner to the 3x3 first');
 for (const g of COURSE.g) for (const k of g.c) {
   check(typeof k.pre === 'string' && k.pre.length > 0, g.n + ' · ' + k.n + ': no start position');
