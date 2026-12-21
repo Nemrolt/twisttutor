@@ -741,7 +741,7 @@
   const scrLens = (p) => ({ '2x2': [5, 7, 9, 11, 15], '3x3': [10, 15, 20, 25, 30], '4x4': [20, 30, 40, 50, 60], '5x5': [40, 50, 60, 70, 80], '6x6': [60, 70, 80, 90, 100], Pyraminx: [6, 9, 11, 15], Skewb: [7, 9, 11, 15], Megaminx: [3, 5, 7], 'Square-1': [8, 10, 12, 14] }[p]);
   function showScramble() {
     const text = $('scrtext'), cv = $('scrprev'), tag = $('scrtag');
-    tag.textContent = T.duel ? (T.duel.rival ? 'challenge — time to beat: ' + fmtTime(T.duel.rival) : 'challenge · 1. Mix your cube with this scramble. 2. Start, solve, stop. 3. Send the link.') // the title row is hidden on the timer: say here what this scramble is
+    tag.textContent = T.duel ? (!T.duel.own ? 'challenge — time to beat: ' + fmtTime(T.duel.t) : 'challenge · 1. Mix your cube with this scramble. 2. Start, solve, stop. 3. Send the link.') // the title row is hidden on the timer: say here what this scramble is
       : T.daily && T.daily === dayKey() ? "today's scramble — the same for everyone" : '';
     tag.style.display = tag.textContent ? '' : 'none';
     text.textContent = T.scramble || 'Scramble this puzzle by hand.';
@@ -840,6 +840,7 @@
       };
       add('+2', last.p === 2, () => { last.p = last.p === 2 ? 0 : 2; });
       add('DNF', last.p === 'dnf', () => { last.p = last.p === 'dnf' ? 0 : 'dnf'; });
+      if (last.sc && eff(last) !== Infinity && window.Duel.PUZ.includes(T.puzzle)) add('Challenge a friend with this time', false, () => { sendDuel({ p: T.puzzle, s: last.sc, t: Math.round(eff(last)) }); return false; });
       add('Delete', false, () => { if (!window.confirm(tr('Delete this time?'))) return false; r.solves.shift(); T.shown = false; });
     }
   }
@@ -916,9 +917,11 @@
     T.pb = eff(solve) !== Infinity && before !== null && eff(solve) < before;
     if (T.daily === dayKey() && eff(solve) !== Infinity && !(daily[T.daily] < eff(solve))) { daily[T.daily] = eff(solve); store('tt-daily', { [T.daily]: daily[T.daily] }); }
     saveTimes();
-    if (T.duel && eff(solve) !== Infinity) duelDone(eff(solve));
+    const duel = T.duel;
     active();
-    newScramble();
+    newScramble(); // ends the challenge: one try
+    if (duel && duel.own && eff(solve) === Infinity) { T.duel = duel; T.scramble = duel.s; showScramble(); toast('DNF does not count. Solve the same scramble again.'); } // your own challenge: try again
+    else if (duel) duelDone(duel, solve);
     paintTimer();
     buildList();
   }
@@ -1089,6 +1092,7 @@
       };
       btn('+2 seconds', '', s.p === 2, 'Add or remove a 2 second penalty', 'p', () => { s.p = s.p === 2 ? 0 : 2; });
       btn('Did not finish', 'DNF', s.p === 'dnf', 'Mark as did not finish', 'd', () => { s.p = s.p === 'dnf' ? 0 : 'dnf'; });
+      if (i === 0 && timerView() === 'simple' && s.sc && eff(s) !== Infinity && window.Duel.PUZ.includes(T.puzzle)) btn('Challenge a friend', '', null, 'Challenge a friend with this time', 'c', () => { sendDuel({ p: T.puzzle, s: s.sc, t: Math.round(eff(s)) }); return false; });
       btn('Delete', '', null, 'Delete this time', 'x', () => {
         if (!window.confirm(tr('Delete this time?'))) return false;
         r.solves.splice(i, 1); if (i === 0) T.shown = false;
@@ -5101,41 +5105,108 @@
     $('group').textContent = "3x3 · today's scramble — the same for everyone";
   }
   // ---------- challenge a friend ----------
-  // No account and no server: the scramble (as a seed) and the time to beat travel inside a link.
-  function startDuel(seed, rival) {
-    closeVideo();
-    T.puzzle = '3x3';
-    selectSet(TIMER);
-    rnd = seeded(seed);
-    T.scramble = cubeScramble(3, 20);
-    rnd = Math.random;
-    T.duel = { seed, rival: rival || 0 }; T.daily = '';
-    showScramble();
-    $('group').textContent = '3x3 · ' + (rival ? 'challenge — time to beat: ' + fmtTime(rival) : 'challenge · 1. Mix your cube with this scramble. 2. Start, solve, stop. 3. Send the link.');
+  // No account and no server: the puzzle, the scramble and the time travel inside a link (duel.js makes and reads the links).
+  //   The challenger: "Challenge a friend" -> solve the scramble shown -> one button sends the link (or a finished solve is sent as it is).
+  //   The friend: the link opens a window that says what it is -> Start -> one try -> who won -> one button sends the result back.
+  //   The challenger opens that result link -> who won -> "Challenge back" starts a new challenge.
+  // One try: the first solve that ends after opening the link counts, with its +2 or DNF. Opening the link again gives a new try.
+  // "My challenges" (Me page) keeps the challenges of this device in tt-duels; a sent one waits until its result link is opened here.
+  const trf = (key, o) => tr(key).replace(/\{(\w)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m)); // a translated sentence with {p} {t} … filled in
+  const dTime = (v) => (v === 'dnf' ? 'DNF' : fmtTime(v));
+  const duelName = () => window.Duel.cleanName(raw('tt-duelname'));
+  function duels() { try { const a = JSON.parse(raw('tt-duels') || '[]'); return Array.isArray(a) ? a.filter((x) => x && x.id) : []; } catch (e) { return []; } }
+  function saveDuel(d) { const a = duels().filter((x) => !(x.id === d.id && x.role === d.role)); a.unshift(d); keep('tt-duels', JSON.stringify(a.slice(0, 30))); }
+  const duelUrl = (o) => location.origin + location.pathname + window.Duel.make(o);
+  function shareDuel(text, link, btn) { // a phone: the share sheet; a computer: the link is copied
+    if (TOUCH && navigator.share) navigator.share({ title: 'TwistMentor', text, url: link }).catch(() => {});
+    else { copyText(text + ' ' + link, 'Link copied — paste it into a message'); if (btn) btn.textContent = tr('Copied ✓'); }
   }
-  function duelDone(ms) {
-    const d = T.duel;
-    T.duel = null;
-    const box = videoModal('Challenge'), body = document.createElement('div');
-    body.className = 'vlist prog';
-    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; body.appendChild(e); return e; };
-    if (d.rival) el('div', 'big', ms < d.rival ? 'You win! 🎉' : ms > d.rival ? 'Your friend wins this time.' : 'A tie!');
-    el('h3', '', 'You: ' + fmtTime(ms));
-    if (d.rival) el('h3', '', 'Friend: ' + fmtTime(d.rival));
-    if (!d.rival) el('p', 'duelstep', '3. Copy the link and send it to your friend. They get the same scramble and your time to beat.');
-    else el('small', '', 'Send your time back, or start a rematch with a new scramble.');
-    const link = location.origin + location.pathname + '#duel=' + d.seed + '-' + Math.round(ms);
-    const text = tr('Can you beat my time on this scramble?');
-    const row = el('div', 'seg'), send = document.createElement('button');
-    send.className = 'btn go'; send.type = 'button'; send.textContent = d.rival ? 'Send your result back' : 'Send the challenge';
-    send.onclick = () => { // a phone: the share sheet; a computer: the link is copied
-      if (TOUCH && navigator.share) navigator.share({ title: 'TwistMentor', text, url: link }).catch(() => {});
-      else copyText(text + ' ' + link, 'Link copied — paste it into a message');
-    };
-    row.appendChild(send);
-    if (TOUCH && navigator.share) { const cp = document.createElement('button'); cp.className = 'btn'; cp.type = 'button'; cp.textContent = 'Copy link'; cp.onclick = () => copyText(text + ' ' + link, 'Link copied'); row.appendChild(cp); }
-    el('button', 'btn', 'Rematch with a new scramble').onclick = () => startDuel(1 + Math.floor(Math.random() * 1e9));
+  function duelWindow() { // the window every part of a challenge uses: big words, big buttons
+    const box = videoModal(tr('Challenge')), body = document.createElement('div');
+    body.className = 'vlist prog duel';
     box.appendChild(body);
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; body.appendChild(e); return e; };
+    const big = (text, fn) => { const b = el('button', 'btn go duelgo', text); b.type = 'button'; b.onclick = () => fn(b); return b; };
+    const times = (rows) => { const t = el('div', 'dueltimes'); for (const [who, v, win] of rows) { const r = document.createElement('div'); r.className = win ? 'win' : ''; const a = document.createElement('span'); a.textContent = who; const b = document.createElement('b'); b.className = 'notr'; b.textContent = dTime(v); r.append(a, b); t.appendChild(r); } };
+    const name = () => {
+      const lab = el('label', 'duelname'), sp = document.createElement('span'), inp = document.createElement('input');
+      sp.textContent = 'Your first name (you can leave it empty)';
+      inp.type = 'text'; inp.maxLength = 20; inp.autocomplete = 'off'; inp.className = 'notr'; inp.value = duelName();
+      inp.oninput = () => keep('tt-duelname', window.Duel.cleanName(inp.value));
+      lab.append(sp, inp);
+    };
+    return { el, big, times, name };
+  }
+  function startOwnDuel(p, s) { // "Challenge a friend": a scramble to solve; afterwards the link with the time is ready to send
+    closeVideo(true);
+    T.puzzle = PUZZLES.includes(p) ? p : T.puzzle;
+    selectSet(TIMER); // a new scramble for this puzzle
+    if (s) { T.scramble = s; showScramble(); }
+    if (!T.scramble) { T.puzzle = '3x3'; selectSet(TIMER); } // a puzzle that is scrambled by hand cannot send its scramble
+    T.duel = { own: true, p: T.puzzle, s: T.scramble }; T.daily = '';
+    showScramble();
+    $('group').textContent = T.puzzle + ' · ' + tr('Challenge');
+  }
+  function sendDuel(o) { // o: { p, s, t } — a finished solve becomes a challenge
+    const w = duelWindow(), id = window.Duel.newId();
+    w.el('div', 'big', tr('Your time') + ': ' + dTime(o.t));
+    w.el('p', '', 'Send this to a friend. They get the same scramble and try to beat your time.');
+    w.name();
+    w.big(tr('Send the challenge'), (b) => {
+      const n = duelName(), link = duelUrl({ p: o.p, s: o.s, t: o.t, id, n });
+      saveDuel({ id, role: 'sent', p: o.p, s: o.s, mine: o.t, link, at: Date.now() });
+      shareDuel(trf('I solved the {p} in {t}. Can you beat me?', { p: o.p, t: dTime(o.t) }), link, b);
+    });
+    w.el('small', '', 'When your friend sends the result back, open their link. Then you see who won.');
+  }
+  function openChallenge(d) { // a challenge link from a friend
+    closeVideo(true);
+    T.puzzle = d.p;
+    selectSet(TIMER);
+    T.scramble = d.s; T.daily = '';
+    T.duel = { id: d.id, p: d.p, s: d.s, t: d.t, n: d.n };
+    showScramble();
+    $('group').textContent = d.p + ' · ' + tr('Challenge');
+    const w = duelWindow(), who = d.n || tr('Your friend');
+    w.el('div', 'big', 'You got challenged!');
+    w.el('p', 'duelline', trf('{n} solved the {p} in {t}. Can you be faster?', { n: who, p: d.p, t: dTime(d.t) }));
+    w.el('p', 'duelstep', '1. Mix your cube like this:');
+    w.el('div', 'duelscr notr', d.s);
+    w.el('p', 'duelstep', '2. Press Start. Then solve, and stop the timer like always.');
+    if (T.inspOn) w.el('small', '', 'Your 15 seconds to look first are on. Over 15 seconds adds 2 seconds. Over 17 seconds, the solve does not count.');
+    w.el('small', '', 'You have one try. The first solve counts.');
+    w.big(tr('Start'), () => closeVideo(true));
+  }
+  function duelDone(d, solve) { // the first solve after a challenge was opened (or "Challenge a friend" was pressed)
+    const v = eff(solve) === Infinity ? 'dnf' : Math.round(eff(solve));
+    if (d.own) { if (v !== 'dnf') sendDuel({ p: d.p, s: d.s, t: v }); return; }
+    const res = window.Duel.outcome(v, d.t), who = d.n || tr('Your friend');
+    saveDuel({ id: d.id, role: 'got', p: d.p, s: d.s, mine: v, theirs: d.t, who: d.n, res, at: Date.now() });
+    const w = duelWindow();
+    w.el('div', 'big ' + res, res === 'won' ? tr('You won!') + ' 🎉' : res === 'lost' ? 'You lost.' : 'A tie!');
+    w.times([[tr('You'), v, res === 'won'], [who, d.t, res === 'lost']]);
+    if (solve.p === 2) w.el('small', '', 'Your time includes 2 extra seconds (+2).');
+    if (v === 'dnf') w.el('small', '', 'DNF: this solve does not count.');
+    w.name();
+    const text = res === 'won' ? 'I beat your time on the {p}: {t} against your {u}!' : res === 'tie' ? 'A tie on the {p}: we both took {t}!' : 'You won! My time on the {p}: {t}. Yours: {u}.';
+    w.big(tr('Send the result back'), (b) => {
+      const link = duelUrl({ r: d.id, p: d.p, s: d.s, t: d.t, f: v, n: duelName() });
+      shareDuel(trf(text, { p: d.p, t: dTime(v), u: dTime(d.t) }), link, b);
+    });
+  }
+  function openResult(d) { // the friend's result came back
+    const res = window.Duel.outcome(d.t, d.f), was = duels().find((x) => x.id === d.id && x.role === 'sent');
+    saveDuel(Object.assign(was || { id: d.id, role: 'sent', p: d.p, s: d.s, mine: d.t, at: Date.now() }, { theirs: d.f, who: d.n, res, back: Date.now() }));
+    const w = duelWindow(), who = d.n || tr('Your friend');
+    w.el('div', 'big ' + res, res === 'won' ? tr('You won the challenge!') + ' 🎉' : res === 'lost' ? trf('{n} won. Try to beat that time!', { n: who }) : 'A tie!');
+    w.times([[tr('You'), d.t, res === 'won'], [who, d.f, res === 'lost']]);
+    w.big(tr('Challenge back'), () => startOwnDuel(d.p));
+    w.el('small', '', 'You get a new scramble. Solve it, then send your time.');
+  }
+  function duelLine(d) { // one row of "My challenges"
+    const o = { p: d.p, t: dTime(d.mine), n: d.who || tr('Your friend'), u: d.theirs === undefined ? '' : dTime(d.theirs) };
+    if (!d.res) return trf('Waiting for the result · {p} · you: {t}', o);
+    return trf(d.res === 'won' ? 'Won · {p} · you: {t} · {n}: {u}' : d.res === 'lost' ? 'Lost · {p} · you: {t} · {n}: {u}' : 'Tie · {p} · you: {t} · {n}: {u}', o);
   }
   // ---------- backup ----------
   function backupSave() {
@@ -5343,8 +5414,19 @@
           return r;
         };
         { // the challenge: three short steps, the first one is this button
-          const r = row(g, { icon: 'duel', title: 'Challenge a friend', sub: '1. Press here to get a scramble. Mix your cube with it.\n2. Press start, solve, then stop.\n3. Press "Send the challenge" to copy the link and send it to your friend.', go: () => startDuel(1 + Math.floor(Math.random() * 1e9)) });
-          const sm = r.querySelector('.metx small'); if (sm) sm.style.whiteSpace = 'pre-line';
+          row(g, { icon: 'duel', title: 'Challenge a friend', sub: 'Solve a scramble. Then send your time to a friend. They try to beat it.', go: () => startOwnDuel(T.puzzle) });
+          const list = duels().slice(0, 8);
+          if (list.length) {
+            const box = document.createElement('div'); box.className = 'duellist';
+            const h = document.createElement('b'); h.textContent = 'My challenges'; box.appendChild(h);
+            for (const d of list) {
+              const li = document.createElement('div'); li.className = 'duelrow ' + (d.res || 'wait');
+              const t = document.createElement('span'); t.textContent = duelLine(d); li.appendChild(t);
+              if (d.role === 'sent' && !d.res && d.link) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Send again'; b.onclick = () => shareDuel(trf('I solved the {p} in {t}. Can you beat me?', { p: d.p, t: dTime(d.mine) }), d.link, b); li.appendChild(b); }
+              box.appendChild(li);
+            }
+            g.appendChild(box);
+          }
         }
         if (b3 < Infinity) shareRow({ icon: 'timer', title: 'Share my best time', value: fmtTime(b3) }, () => tr('My best 3x3 time') + ': ' + fmtTime(b3) + '. ' + tr('Can you beat it?'));
         shareRow({ icon: 'chart', title: 'Share my progress' }, () => tr('Level ' + (lv + 1) + ' · ' + RANKS[lv][1]) + ' · ' + n + ' ' + tr(n === 1 ? 'day in a row' : 'days in a row') + ' · ' + tr('Cases learned') + ': ' + nLearned());
@@ -6321,12 +6403,15 @@
   const startSet = (last && [BEGIN, ...MORE, ...SETS].find((s) => s.id === last[0])) || (raw('tt-learnpuz') ? courseSet : BEGIN); // first visit: the beginner course; later: the course opened last time
   askList = !!pageOf(startSet) && wasList[pageOf(startSet)]; // the start is not a choice: keep how each page was left
   bootQuiet = true; selectSet(startSet, last && last[1]); bootQuiet = false;
-  const openDuel = () => { // a challenge link from a friend: #duel=<scramble seed>-<their time in ms>
-    if (!/^#duel=/.test(location.hash)) return false;
-    const m = /^#duel=(\d{1,10})(?:-(\d{1,8}))?$/.exec(location.hash);
+  const openDuel = () => { // a challenge link, or the result of one (duel.js reads both, and the old #duel=<seed>-<ms> links)
+    const d = window.Duel.read(location.hash);
+    if (!d) return false;
     history.replaceState(history.state, '', location.pathname);
-    if (!m) { toast('This challenge link cannot be read. Ask your friend to send it again.'); return false; }
-    startDuel(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
+    if (d.bad) { toast('This challenge link cannot be read. Ask your friend to send it again.'); return false; }
+    if (d.old) { rnd = seeded(d.seed); d.s = cubeScramble(3, 20); rnd = Math.random; }
+    if (d.kind === 'result') openResult(d);
+    else if (!d.t) startOwnDuel('3x3', d.s); // an old link without a time: solve it, then send your time
+    else openChallenge(d);
     return true;
   };
   const openAbout = () => { // #privacy or #notice (links from the news pages and the print sheet): Me > Help, that part open
@@ -6336,7 +6421,7 @@
     openMe('help', m[1] === 'notice' && SITE_NOTICE.length ? 'notice' : 'privacy');
     return true;
   };
-  if (openAbout()) { /* done */ } else if (/^#duel=/.test(location.hash)) { if (!openDuel()) showPage('home'); } else if (/^#solve=/.test(location.hash)) openSolve(); else if (/^#alg=/.test(location.hash)) openAlg(); else if (/^#gear\b/.test(location.hash)) openGearLink(); else if (!openLink() && !badLink()) showPage('home');
+  if (openAbout()) { /* done */ } else if (/^#duel[=?]/.test(location.hash)) { if (!openDuel()) showPage('home'); } else if (/^#solve=/.test(location.hash)) openSolve(); else if (/^#alg=/.test(location.hash)) openAlg(); else if (/^#gear\b/.test(location.hash)) openGearLink(); else if (!openLink() && !badLink()) showPage('home');
   booted = true; showLink();
   if (window.__ttNoSave) setTimeout(() => toast('This browser does not let websites save anything. TwistMentor works, but your progress is lost when you close it.', 9000), 800);
   let navSkip = null; // Back/Forward between two addresses also fires hashchange: the popstate below has already shown that screen
@@ -6363,7 +6448,7 @@
   window.addEventListener('hashchange', () => {
     if (navSkip !== null && location.hash === navSkip) { navSkip = null; return; }
     if (openAbout()) return;
-    if (/^#duel=/.test(location.hash)) openDuel();
+    if (/^#duel[=?]/.test(location.hash)) openDuel();
     else if (/^#solve=/.test(location.hash)) openSolve();
     else if (/^#alg=/.test(location.hash)) openAlg();
     else if (/^#gear\b/.test(location.hash)) openGearLink();

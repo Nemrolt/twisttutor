@@ -1028,6 +1028,19 @@
   .meshare { display: flex; gap: 8px; flex-wrap: wrap; }
   .meshare .btn { min-height: 40px; }
   .duelstep { font-weight: 600; margin: 10px 0 6px; }
+  .duel { max-width: 520px; margin: 0 auto; text-align: center; }
+  .duel .big { text-align: center; } .duel .big.won { color: var(--good, #1a8f3c); }
+  .duel .duelline { font-size: 18px; margin: 4px 0 10px; }
+  .duel .duelstep { text-align: left; }
+  .duelscr { font: 600 17px/1.5 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; text-align: left; white-space: pre-wrap; word-break: break-word; }
+  .duelgo { display: block; width: 100%; min-height: 56px; font-size: 20px; font-weight: 700; margin: 14px 0 8px; background: var(--fill); border-color: var(--fill); color: #fff; border-radius: 12px; }
+  .dueltimes { display: grid; gap: 6px; margin: 8px 0; } .dueltimes div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 18px; }
+  .dueltimes b { font: 700 26px var(--mono); } .dueltimes .win { border-color: var(--fill); }
+  .duelname { display: grid; gap: 4px; text-align: left; margin: 10px 0 0; font-size: 14px; } .duelname input { font-size: 17px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; }
+  .duel small { display: block; margin-top: 6px; }
+  .duellist { margin: 6px 16px 10px 44px; display: grid; gap: 6px; } .duellist > b { font-size: 14px; }
+  .duelrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .duelrow.won { border-color: var(--fill); } .duelrow .btn { min-height: 34px; }
   .merow.wrap { flex-wrap: wrap; } .merow.wrap .mectl { max-width: none; flex: 1 1 100%; margin-left: 44px; }
   .mefold summary { list-style: none; } .mefold summary::-webkit-details-marker { display: none; }
   .mefold[open] > summary .mego { transform: rotate(90deg); }
@@ -1147,6 +1160,7 @@
 <script src="analyze.js"></script>
 <script src="print/button.js"></script>
 <script src="guide.js"></script>
+<script src="duel.js"></script>
 <script src="app.js"></script>
 <script>
   // Offline copy (only possible when the page comes from a web address, not from a file on disk).
