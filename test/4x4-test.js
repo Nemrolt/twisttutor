@@ -119,7 +119,8 @@ for (const [name, before, moves, how, after] of TUT) {
 check(same(st('2R2 U2 2R2 Uw2 2R2 Uw2'), st('Rw2 R2 U2 Rw2 R2 Uw2 Rw2 R2 Uw2')), '2R2 is not Rw2 R2');
 // every example of steps 1 to 5 is one of the 4x4 tutorial's; every other example of steps 6 to 11 is the 3x3 beginner course's own
 // example (same name, start, moves and hint), done on the 4x4: the steps after the cube looks like a 3x3 are the same steps
-const tutNames = new Set(TUT.map((x) => x[0]).concat(['Top and front centres swapped', 'Top and bottom centres swapped', 'Yellow bar on the left half', 'The second bar on the left half']));
+const tutNames = new Set(TUT.map((x) => x[0]).concat(['Top and front centres swapped', 'Top and bottom centres swapped', 'Yellow bar on the left half', 'The second bar on the left half',
+  'From the right side into a slice layer', 'White on top', 'White edge into the bottom (case 1)', 'White edge into the bottom (case 2)']));
 // the 2 left-half examples of step 2 are ours: the tutorial's 2 yellow bar examples, mirrored (left and right swapped), piece for piece
 for (const [ours, tut] of [['Yellow bar on the left half', 'Yellow bar to the top'], ['The second bar on the left half', 'The second yellow bar']]) {
   const o = byName(ours), t = byName(tut); if (!o || !t) continue;
@@ -160,6 +161,47 @@ for (const w of WRITTEN) check(allText.includes(w), 'the text should give ' + w)
 check(byName('Top and front centres swapped').a[0].m === WRITTEN[3] && byName('Top and bottom centres swapped').a[0].m === WRITTEN[4], 'centre swap examples');
 check(byName('One edge flipped (OLL parity)').a[0].m === WRITTEN[1] && byName('Exactly 2 corners in place (PLL parity)').a[0].m === WRITTEN[2], 'parity examples use the written sequences');
 check(byName('Case 2: the same slice').a[0].m.includes(WRITTEN[0]), 'case 2 uses the flip moves');
+
+// ---------- 1b. step 3 and step 5: what the new sentences say, on the engine ----------
+{ const H = 'x z y', J = H + " F' Lw'", E3 = J + ' Rw U';
+  // the order round the white centre, as the picture shows it: looking at white (white on top, blue at the front): blue at the bottom, orange right, green top, red left
+  const z = st('z2'); check(colourOn(z, [0.5, 1.5, 1.5], 'F') === 'F' && colourOn(z, [1.5, 1.5, 0.5], 'R') === 'L' && colourOn(z, [0.5, 1.5, -1.5], 'B') === 'B' && colourOn(z, [-1.5, 1.5, 0.5], 'L') === 'R' && colourOn(z, [0.5, 1.5, 1.5], 'U') === 'D', 'step 3: the colour order picture');
+  // in a solved cube held white left, blue front: orange top, green back, red bottom (the sentence under the 4 pictures)
+  const h = st(H); check(colourOn(h, C.posList('F:c1', E)[0], 'F') === 'F' && colourOn(h, C.posList('U:c1', E)[0], 'U') === 'L' && colourOn(h, C.posList('B:c1', E)[0], 'B') === 'B' && colourOn(h, C.posList('D:c1', E)[0], 'D') === 'R' && centreAt(h, 'L') === 'D', 'step 3: white left, blue front, orange top, green back, red bottom');
+  // "Rw always joins them, whichever way their colours point": 2 pieces of one edge at the front top (left slice) and front bottom (right slice)
+  let seed = 99, hits = 0, ok = 0; const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >> 8) % n; };
+  const MV = ['R', 'L', 'U', 'D', 'F', 'B', 'Rw', 'Lw', 'Uw', 'Dw', 'Fw', 'Bw'];
+  for (let i = 0; i < 3000; i++) { const s = []; for (let j = 0; j < 30; j++) s.push(MV[rnd(12)] + ['', "'", '2'][rnd(3)]); const c = st(s.join(' ')); const a = at(c, [-0.5, 1.5, 1.5]), b = at(c, [0.5, -1.5, 1.5]);
+    if (!(isWing(a) && isWing(b) && a.home.every((v, k) => (Math.abs(v) === E ? v === b.home[k] : Math.abs(b.home[k]) !== E)))) continue; hits++; apply(c, 'Rw'); if (a.rot.join() === b.rot.join() && slotOf(a) === 'UF') ok++; }
+  check(hits > 80 && ok === hits, 'step 3: Rw joins every such pair (' + ok + ' of ' + hits + ')');
+  // the joined edge has white at the front or on top; U, or 2R 2L' U', puts it next to the white centre with white facing it
+  const wFace = (c, x) => Object.keys(DI).find((f) => colourOn(c, x.pos, f) === 'D');
+  const pairAt = (c, sl) => c.filter((x) => isWing(x) && slotOf(x) === sl);
+  const j1 = st(J + ' Rw'); check(pairAt(j1, 'UF').every((x) => wFace(j1, x) === 'F'), 'step 3: in the example the new edge has white at the front');
+  const e = st(E3); check(pairAt(e, 'UL').length === 2 && pairAt(e, 'UL').every((x) => wFace(e, x) === 'L') && paired(e, 'DF'), 'step 3: U puts it next to the white centre, white towards it');
+  const w = st(E3 + " U 2R' 2L"); check(pairAt(w, 'UF').every((x) => wFace(w, x) === 'U') && pairAt(w, 'UF')[0].rot.join() === pairAt(w, 'UF')[1].rot.join(), 'step 3: "white on top" example: the edge at the front top with white up');
+  check(same(apply(clone(w), "2R 2L' U'"), e), "step 3: 2R 2L' U' puts a white-on-top edge next to the white centre");
+  // the cases that bring a piece into a slice layer
+  const inSlice = (c, x) => Math.abs(x.pos[0]) === 0.5;
+  const piece = (c) => c.filter((x) => isWing(x) && x.home[1] === -E && x.home[2] === E);
+  { const c = st(J + " U'"); const p = piece(c); check(p.filter((x) => !inSlice(c, x)).length === 1 && p.some((x) => x.pos[0] === E), 'step 3: case "on the right side" starts with a piece on the right side');
+    apply(c, 'U'); check(piece(c).every((x) => inSlice(c, x)), 'step 3: U brings it into a slice layer'); }
+  { const c = st(J + ' U'); check(piece(c).some((x) => x.pos[0] === -E && x.pos[1] === E), 'step 3: case "in the empty place" starts at the top left'); apply(c, "U'"); check(piece(c).every((x) => inSlice(c, x)), "step 3: U' brings it into a slice layer"); }
+  { const c = st(J + ' U2'); const p = piece(c); check(p.every((x) => x.pos[0] === 0.5), 'step 3: both pieces in the right slice layer'); apply(c, 'U2'); check(piece(c).map((x) => x.pos[0]).sort().join() === '-0.5,0.5', 'step 3: U2 puts one into the other slice layer'); }
+  // the turns the text calls safe never break 3 finished white edges (white on the left, the empty place at the top left); F, D and B each move one
+  { const base = st(H), whiteEdges = ['FL', 'DL', 'BL'];
+    const fin = base.filter((x) => isWing(x) && x.home[1] === -E && x.pos[0] === -E && slotOf(x) !== 'UL').map((x) => x.home.join()); // the 3 finished white edges (6 pieces)
+    const intact = (c) => fin.every((hm) => { const x = c.find((y) => y.home.join() === hm), m = c.find((y) => y !== x && fin.includes(y.home.join()) && y.home.every((v, k) => (Math.abs(v) === E) === (Math.abs(x.home[k]) === E) && (Math.abs(v) !== E || v === x.home[k])));
+      return x.pos[0] === -E && wFace(c, x) === 'L' && m && slotOf(m) === slotOf(x) && m.rot.join() === x.rot.join(); });
+    check(fin.length === 6 && intact(base), 'step 3: the 3 finished white edges are found');
+    for (const m of ['R', 'Rw', '2R', '2L', 'L', "L'", 'L2', 'Lw', 'U']) { const c = apply(clone(base), m); check(intact(c) && centreAt(c, 'L') === 'D', 'step 3/4: ' + m + ' should not break a white edge'); }
+    for (const m of ['F', 'D', 'B']) { const c = apply(clone(base), m); check(!intact(c), 'step 3: ' + m + ' should move a white edge'); }
+    const c = apply(clone(base), 'Lw F2'); check(intact(apply(c, "Lw'")), "step 4: after Lw the empty place is at the front, so F2 breaks no white edge, and Lw' brings it back"); }
+  // step 5: the white edge goes into the bottom: R' F R (case 1) and D R' D' (case 2) finish the white cross, all edges stay paired
+  for (const [n, m] of [['White edge into the bottom (case 1)', "R' F R"], ['White edge into the bottom (case 2)', "D R' D'"]]) { const k = byName(n); if (!k) continue; const e5 = endOf(k);
+    check(k.a[0].m === m && crossOK(e5, ['DF', 'DR', 'DB', 'DL']) && allCentres(e5) && ['DF', 'DR', 'DB', 'DL'].every((x) => paired(e5, x)), n + ': the white cross is not done');
+    check(same(startOf(k), st(k === byName('White edge into the bottom (case 1)') ? "F' Uw R U R' Uw' U D R' D' U F R U2 R' Uw' R U' R' Uw" : "F' Uw R U R' Uw' U D R' D' F Uw' R U R' F R' F' R Uw")), n + ': does not start where the example of its case ends'); }
+}
 
 // ---------- 2. every example does what its words say ----------
 // Step 1
@@ -464,7 +506,7 @@ const V = (() => {
 const HL = { // the pieces each step outlines: a ring may only go round these (named by where they belong)
   1: (x) => homeFace(x) === 'D' || isCentre(x),
   2: (x) => homeFace(x) === 'U',
-  3: (x) => isWing(x),
+  3: (x, cap) => isWing(x) || cap === 'the 2 slice layers',
   4: (x) => homeFace(x) === 'L',
   5: (x) => isWing(x) && x.home[1] === -E && x.home[2] === E,
   6: (x) => true, 7: (x) => true, 8: (x) => true, 9: (x) => true, 10: (x) => true, 11: (x) => true,
@@ -488,7 +530,7 @@ steps.forEach((g, gi) => {
           check(shown, g.n + ' / ' + fr.cap + ': a grey piece is outlined at ' + p.join());
           const seen = fr.side === 'L' ? ['L', 'U', 'F'] : fr.under ? ['D', 'F', 'R'] : ['R', 'U', 'F'];
           check(seen.some((f) => x.pos[AX[f][0]] === AX[f][1] * E), g.n + ' / ' + fr.cap + ': an outlined piece cannot be seen from where the picture looks: ' + p.join());
-          if (gi > 0) check(HL[gi](x), g.n + ' / ' + fr.cap + ': the outline is not on a piece this step is about'); }
+          if (gi > 0) check(HL[gi](x, fr.cap), g.n + ' / ' + fr.cap + ': the outline is not on a piece this step is about'); }
       }
       // a ring round a bar or a square: all pieces show the same colour on that side
       for (const name of fr.ring || []) if (typeof name === 'string' && /:c$/.test(name)) { const f = name[0]; const cols = C.posList(name, E).map((p) => colourOn(c, p, f, fr.mask)); check(cols.every((v) => v === cols[0]) || /wrong|top and/.test(fr.cap), g.n + ' / ' + fr.cap + ': the outlined square is not one colour'); }
@@ -501,7 +543,9 @@ steps.forEach((g, gi) => {
 check(frames > 40, 'there should be many pictures (' + frames + ')');
 // pictures sit under the sentence they show
 const UNDER = [[2, 'Rw: the bar goes up', /^Is the yellow bar not on top/], [2, 'the second bar under the first', /^Make a second yellow bar/], [2, 'Rw: a bar, but white is broken', /^Did a move break/],
-  [3, 'blue at the front', /^The white edges go round/], [3, 'Rw: joined', /^Join them/], [4, 'U: standing up', /^Make a bar of 2/], [4, 'Rw: joined', /^Make a second bar/], [4, "Lw': joined", /^Are other centres/],
+  [3, 'blue at the front', /^With white on the left/], [3, 'Rw: joined', /^5\. Rw/], [3, 'blue, orange, green, red', /^The white edges go round/], [3, 'the 2 slice layers', /^The 2 layers in the middle/],
+  [3, 'U: in a slice layer', /^1\. Bring each piece/], [3, "U': in a slice layer", /^A piece in an empty place/], [3, 'U2: one in each', /^2\. Are both pieces/], [3, '2R2: front top and front bottom', /^3\. Turn the slice layers/],
+  [3, 'U: next to white', /^6\. Look at the white/], [3, "U': next to white", /^White on top/], [4, 'Lw\': joined', /^Are other centres/], [5, 'R: the white cross', /^In the example of case 1/], [4, 'U: standing up', /^Make a bar of 2/], [4, 'Rw: joined', /^Make a second bar/], [4, "Lw': joined", /^Are other centres/],
   [5, 'F: out of the bottom', /^Find the last 2/], [5, 'front left and front right', /^Put one white piece/], [5, "Uw': joined", /^Case 1/], [5, 'Uw: joined', /^Case 2/],
   [6, 'wrong centres', /^Does a corner fit nowhere/], [6, 'top and front', /^Top and front/], [8, '3 yellow edges: parity', /^Do you see exactly 1 or 3/], [8, 'after the moves', /^Turn the top so an edge without yellow/],
   [10, 'only 2 in place: parity', /^Are exactly 2 corners/], [10, 'after the moves: 2 edges swapped', /^Do 2R2 U2/], [0, 'Rw', /^A w after the letter/], [0, '2R', /^A 2 in front/], [0, 'x', /^x turns/], [0, 'F front', /^B \(back\)/],

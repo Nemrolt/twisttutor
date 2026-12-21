@@ -138,6 +138,7 @@ window.MORE_SETS = [
     const four = (pics, side) => pics.map((p) => Object.assign({}, p, side ? { side } : {}, { n: 4, f: (p.f || []).map((fr) => Object.assign({ n: 4 }, side ? { side } : {}, fr)) })); // side 'L': seen from the front left // pictures of a 4x4 (an animation alone has no still pictures)
     const W = 'only:cD', WY = 'only:cD cU'; // only the white centre; the white and the yellow centre
     const H3 = 'x z y'; // steps 3 and 4: white centre on the left, the open place for the 4th white edge at the top left
+    const J3 = H3 + " F' Lw'", E3 = J3 + ' Rw U', P3 = 'only:cD cU eDF'; // step 3: one piece in each slice layer; the white edge done; what the pictures show
     const X3 = 'only:cD cU eDF eDR eDB', X4 = 'only:c eDF eDR eDB'; // the 3 white edges (and the 2 or all 6 centres)
     const C1 = 'only:cD cU cL eDF eDR eDB', C2 = 'only:cD cU cL cF eDF eDR eDB'; // one or two more centres
     const B1 = "Rw B2 Rw' Lw F2 Lw'", B2 = "Lw F2 Lw'", B3 = "Rw B2 Rw' Lw F' Lw' F' U"; // step 2: yellow bars
@@ -145,6 +146,7 @@ window.MORE_SETS = [
     const B1L = "Lw' B2 Lw Rw' F2 Rw", B2L = "Rw' F2 Rw", LUP = "Lw' U2 Lw";
     const S0 = "F' Uw R U R' Uw' U D R' D' U", S4 = S0 + " F R U2 R'", T0 = "F' Uw R U R' Uw' U D R' D' F"; // step 5: the last white edge
     const FLIP = "R U R' F R' F' R";
+    const K1 = S4 + " Uw' R U' R' Uw", K2 = T0 + " Uw' " + FLIP + ' Uw'; // step 5: where the 2 examples end, before the white edge goes into the bottom
     const OLLP = "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'", PLLP = '2R2 U2 2R2 Uw2 2R2 Uw2';
     const P6 = PLLP + " U R U R' U' R' F R2 U' R' U' R U R' F' R U2 R' U' R U' R' L' U2 L U L' U L U"; // the tutorial's "step 6 impossible" example
     const SWAP_UF = "Rw' F2 Rw2 U2 Rw'", SWAP_UD = 'Rw2 U2 D2 Rw2';
@@ -194,7 +196,7 @@ window.MORE_SETS = [
             'A w after the letter means wide: turn 2 layers together, the outer layer and the layer next to it. Rw is the right side and the layer next to it.',
             'Uw is the top 2 layers. Lw is the left 2 layers. Dw, Fw and Bw work the same way.',
             'Some videos write a small letter instead: r is the same as Rw, and l is the same as Lw.',
-            'A 2 in front of the letter means: only the second layer from that side. 2R is the layer next to the right side, without the right side itself.',
+            'A 2 in front of the letter means: only the second layer from that side. 2R is the layer next to the right side, without the right side itself. 2L is the layer next to the left side.',
             'The dash and the 2 at the end work the same way with these letters. Rw\' is Rw the other way. 2R2 means: the second layer from the right, 2 times.',
             'x turns the whole cube the way R turns. y turns the whole cube the way U turns.',
             'Wide turns and inner turns move centre pieces. You need them in steps 1 to 5. From step 6 on you turn only the outer layers.',
@@ -291,21 +293,44 @@ window.MORE_SETS = [
             'An edge of the 4x4 is 2 pieces side by side. Each edge piece has 2 colours. 2 pieces with the same 2 colours belong together.',
             'Look first: are 3 white edges already done, in the right order of colours? Then this step is already done.',
             'Hold the cube with the white centre on the left. Now yellow is on the right.',
-            'The white edges go round the white centre in this order, going up: blue, orange, green, red. For example blue at the front, orange on top, green at the back, red at the bottom.',
+            'The white edges go round the white centre in one order: blue, orange, green, red. In the picture you look straight at the white centre: blue at the bottom, orange on the right, green at the top, red on the left.',
+            'Why? This is how the colours sit on a solved cube. If you mix up the order, the colours on the sides cannot match at the end.',
+            'With white on the left it looks like this: blue at the front, orange on top, green at the back, red at the bottom.',
             'Find 2 edge pieces with white and the same other colour.',
-            'The 2 layers in the middle, between left and right, are the slice layers. Put one piece in the left slice layer and the other piece in the right slice layer.',
-            'Join them with one turn of the right side. Then turn the top to put the new white edge next to the white centre.',
+            'The 2 layers in the middle, between the left and the right side, are the slice layers.',
+            'These turns never break your white edges: R, Rw, 2R and 2L. L only turns the white edges round the white centre: that is fine too. U is fine while the place at the top left is still empty. Careful with F, D and B: they move white edges.',
+            '1. Bring each piece into a slice layer. A piece on the right side: turn R until it is at the top right. Then U brings it to the front.',
+            'A piece in an empty place on the left: turn L until it is at the top left. Then U\' brings it to the front.',
+            '2. Are both pieces in the same slice layer? Bring one of them to the top (turn its slice layer). Then U2: it goes over to the other slice layer.',
+            '3. Turn the slice layers (2L and 2R) until one piece is at the front top in the left slice layer, and the other at the front bottom in the right slice layer.',
+            '4. Turn the left side (L) until the empty place for this colour is at the top left.',
+            '5. Rw: the right side and the right slice layer turn together. The 2 pieces join at the front top. It always works, whichever way their colours point.',
+            '6. Look at the white of the new edge. White at the front? Do U: the edge goes next to the white centre.',
+            'White on top? Turn both slice layers up first: 2R and 2L\'. The edge goes to the back. Then do U\'.',
+            'Watch all of it in the animation: U brings the piece into its slice layer, Rw joins, U puts the edge next to the white centre.',
             'Do this for 3 white edges. Keep the order of the colours.',
             'Be careful: do not break the white edges you have made, and do not break the 2 centres.',
           ],
           pics: four([
             { at: 0, f: [{ s: H3, mask: X3, cap: 'goal: 3 white edges' }] },
             { at: 1, f: [{ ring: ['UF:e'], cap: 'one edge: 2 pieces' }] },
-            { at: 4, f: [{ s: H3, mask: 'only:cD eDF', cap: 'blue at the front' }, { s: H3, mask: 'only:cD eDL', cap: 'orange on top' }, { s: H3, side: 'B', mask: 'only:cD eDB', cap: 'green at the back' }, { s: H3, under: true, mask: 'only:cD eDR', cap: 'red at the bottom' }] },
-            { at: 7, seq: true, f: [{ s: H3 + " F' Lw'", mask: 'only:cD cU eDF', ring: [[-0.5, 1.5, 1.5], [0.5, -1.5, 1.5]], cap: 'one in each slice' }, { s: H3 + " F' Lw' Rw", mask: 'only:cD cU eDF', ring: ['UF:e'], cap: 'Rw: joined' }, { s: H3 + " F' Lw' Rw U", mask: 'only:cD cU eDF', ring: ['UL:e'], cap: 'U: next to white' }] },
+            { at: 4, f: [{ s: 'z2', top: true, mask: 'only:cD eD', cap: 'blue, orange, green, red' }] },
+            { at: 6, f: [{ s: H3, mask: 'only:cD eDF', cap: 'blue at the front' }, { s: H3, mask: 'only:cD eDL', cap: 'orange on top' }, { s: H3, side: 'B', mask: 'only:cD eDB', cap: 'green at the back' }, { s: H3, under: true, mask: 'only:cD eDR', cap: 'red at the bottom' }] },
+            { at: 7, f: [{ s: J3, mask: P3, ring: [[-0.5, 1.5, 1.5], [0.5, -1.5, 1.5]], cap: 'white and blue: they belong together' }] },
+            { at: 8, f: [{ ring: [[-0.5, 1.5, 1.5], [-0.5, 0.5, 1.5], [-0.5, -0.5, 1.5], [-0.5, -1.5, 1.5], [0.5, 1.5, 1.5], [0.5, 0.5, 1.5], [0.5, -0.5, 1.5], [0.5, -1.5, 1.5]], cap: 'the 2 slice layers' }] },
+            { at: 10, seq: true, f: [{ s: J3 + " U'", mask: P3, turn: 'U', ring: [[1.5, 1.5, 0.5]], cap: 'on the right side' }, { s: J3, mask: P3, ring: [[-0.5, 1.5, 1.5]], cap: 'U: in a slice layer' }] },
+            { at: 11, seq: true, f: [{ s: J3 + ' U', mask: P3, turn: "U'", ring: [[-1.5, 1.5, -0.5]], cap: 'in the empty place' }, { s: J3, mask: P3, ring: [[-0.5, 1.5, 1.5]], cap: "U': in a slice layer" }] },
+            { at: 12, seq: true, f: [{ s: J3 + ' U2', side: 'B', mask: P3, turn: 'U2', ring: [[0.5, 1.5, -1.5]], cap: 'both in the right slice layer' }, { s: J3, mask: P3, ring: [[-0.5, 1.5, 1.5], [0.5, -1.5, 1.5]], cap: 'U2: one in each' }] },
+            { at: 13, seq: true, f: [{ s: J3 + ' 2R2', mask: P3, turn: '2R2', ring: [[-0.5, 1.5, 1.5], [0.5, 1.5, -1.5]], cap: 'both on top' }, { s: J3, mask: P3, ring: [[-0.5, 1.5, 1.5], [0.5, -1.5, 1.5]], cap: '2R2: front top and front bottom' }] },
+            { at: 15, seq: true, f: [{ s: J3, mask: P3, turn: 'Rw', ring: [[-0.5, 1.5, 1.5], [0.5, -1.5, 1.5]], cap: 'one in each slice' }, { s: J3 + ' Rw', mask: P3, ring: ['UF:e'], cap: 'Rw: joined' }] },
+            { at: 16, seq: true, f: [{ s: J3 + ' Rw', mask: P3, turn: 'U', ring: ['UF:e'], cap: 'white at the front' }, { s: E3, mask: P3, ring: ['UL:e'], cap: 'U: next to white' }] },
+            { at: 17, seq: true, f: [{ s: E3 + " U 2R' 2L", mask: P3, ring: ['UF:e'], cap: 'white on top' }, { s: E3 + ' U', side: 'B', mask: P3, turn: "U'", ring: ['UB:e'], cap: "2R 2L': to the back" }, { s: E3, mask: P3, ring: ['UL:e'], cap: "U': next to white" }] },
+            { at: 18, play: "U Rw U", s: J3 + " U'", mask: P3 },
           ], 'L'),
           c: [
-            { n: 'Join and add a white edge', mask: 'only:cD cU eDF', pre: H3 + " F' Lw' Rw U", h: 'One piece is in the left slice layer, one in the right slice layer. Rw joins them. U puts the white edge next to the white centre.', a: [{ m: 'Rw U' }] },
+            { n: 'Join and add a white edge', mask: P3, pre: E3, h: 'One piece is in the left slice layer, one in the right slice layer. Rw joins them. U puts the white edge next to the white centre.', a: [{ m: 'Rw U' }] },
+            { n: 'From the right side into a slice layer', mask: P3, pre: E3, h: 'One piece is on the right side, at the top right. U brings it to the front, into the left slice layer. Then Rw joins, and U puts the edge next to the white centre.', a: [{ m: 'U Rw U' }] },
+            { n: 'White on top', mask: P3, pre: E3, h: 'The new edge has white on top. 2R and 2L\' turn both slice layers up: the edge goes to the back. U\' puts it next to the white centre.', a: [{ m: "2R 2L' U'" }] },
           ] },
         { n: '4x4 · Step 4 · The other 4 centres',
           t: [
@@ -314,7 +339,8 @@ window.MORE_SETS = [
             'Hold the cube as in step 3: white on the left, yellow on the right. The free place for the 4th white edge is on top.',
             'Each centre belongs next to the white edge with its colour. Look at the colour order in step 3.',
             'Make a bar of 2 of any colour. Turn it so it stands up and down.',
-            'Do not break the 3 white edges. The video shows tips for this.',
+            'Do not break the 3 white edges. R, Rw, 2R, 2L, L and Lw never break them. U is fine because the empty place is on top. F, D and B move white edges: use them only when the empty place is on that side.',
+            'In the example below, Lw moves the empty place to the front. So F2 breaks no white edge. Then Lw\' brings everything back.',
             'Did you already finish one of these centres? Then fix it every time you break it, like the white square in step 2.',
             'Make a second bar of the same colour. Is this the first of the 4 centres? Then just join the 2 bars.',
             'Are other centres already done? Then put the 2 bars on the same side first, and join them there. In the example: Lw, F2, Lw\'.',
@@ -323,9 +349,9 @@ window.MORE_SETS = [
           pics: four([
             { at: 0, f: [{ s: H3, mask: X4, cap: 'goal: all 6 centres' }] },
             { at: 4, seq: true, f: [{ s: H3 + " Rw Lw F' Lw' U2", mask: C1, cap: 'before' }, { s: H3 + " Rw Lw F' Lw' U2 U2 Rw", mask: C1, ring: ['U:c3', 'U:c4'], cap: 'U2 Rw: a bar' }, { s: H3 + " Rw Lw F' Lw' U2 U2 Rw U", mask: C1, ring: ['U:c1', 'U:c3'], cap: 'U: standing up' }] },
-            { at: 7, seq: true, f: [{ s: H3 + " Rw'", mask: C1, ring: ['U:c1', 'U:c3', 'F:c2', 'F:c4'], cap: '2 bars' }, { s: H3, mask: C1, ring: ['U:c'], cap: 'Rw: joined' }] },
-            { at: 8, seq: true, f: [{ s: H3 + " 3Rw' Rw U2 Rw'", mask: C2, ring: ['U:c1', 'U:c3', 'F:c1', 'F:c3'], cap: '2 bars' }, { s: H3 + " 3Rw' Rw U2 Rw' Lw", mask: C2, ring: ['F:c1', 'F:c3'], cap: 'Lw' }, { s: H3 + " 3Rw' Rw U2 Rw' Lw F2", mask: C2, ring: ['F:c2', 'F:c4'], cap: 'F2' }, { s: H3 + " 3Rw' Rw U2 Rw' Lw F2 Lw'", mask: C2, ring: ['F:c'], cap: "Lw': joined" }] },
-            { at: 8, play: "Lw F2 Lw'", s: H3 + " 3Rw' Rw U2 Rw'", mask: C2 },
+            { at: 8, seq: true, f: [{ s: H3 + " Rw'", mask: C1, ring: ['U:c1', 'U:c3', 'F:c2', 'F:c4'], cap: '2 bars' }, { s: H3, mask: C1, ring: ['U:c'], cap: 'Rw: joined' }] },
+            { at: 9, seq: true, f: [{ s: H3 + " 3Rw' Rw U2 Rw'", mask: C2, ring: ['U:c1', 'U:c3', 'F:c1', 'F:c3'], cap: '2 bars' }, { s: H3 + " 3Rw' Rw U2 Rw' Lw", mask: C2, ring: ['F:c1', 'F:c3'], cap: 'Lw' }, { s: H3 + " 3Rw' Rw U2 Rw' Lw F2", mask: C2, ring: ['F:c2', 'F:c4'], cap: 'F2' }, { s: H3 + " 3Rw' Rw U2 Rw' Lw F2 Lw'", mask: C2, ring: ['F:c'], cap: "Lw': joined" }] },
+            { at: 9, play: "Lw F2 Lw'", s: H3 + " 3Rw' Rw U2 Rw'", mask: C2 },
           ], 'L'),
           c: [
             { n: 'Make a bar, stand it up', mask: C1, pre: H3 + " Rw Lw F' Lw' U2 U2 Rw U", h: 'U2 and Rw make an orange bar on top. U turns it so it stands up and down.', a: [{ m: 'U2 Rw U' }] },
@@ -345,6 +371,7 @@ window.MORE_SETS = [
             'Case 2: the pieces are in the same slice layer. 1. Move piece 1 towards piece 2 (in the example: Uw\'). 2. Flip piece 1 with the flip moves R U R\' F R\' F\' R. 3. Fix the centres (in the example: Uw).',
             'For the flip moves, hold the piece you want to flip at the front right.',
             'Then put the white edge into the bottom layer. The white cross is done.',
+            'In the example of case 1 the white edge ends at the top right: R\' F R puts it in. In the example of case 2 it ends at the front right: D R\' D\' puts it in.',
             'Pair all the other edges one at a time, in the same way. The example solve video shows the whole way.',
             'Are all edges in the top layer already paired, and you have case 1? Then you can only use case 2. Flip one of the 2 pieces with the flip moves first. Now you have case 2.',
           ],
@@ -357,12 +384,16 @@ window.MORE_SETS = [
             { at: 6, play: "Uw' R U' R' Uw", s: S4, mask: RED },
             { at: 8, seq: true, f: [{ s: T0, mask: RED, ring: [[-1.5, 0.5, 1.5], [1.5, 0.5, 1.5]], cap: 'the same slice' }, { s: T0 + " Uw'", mask: RED, ring: [[1.5, 0.5, 1.5]], cap: "Uw': piece 1 moves over" }, { s: T0 + " Uw' " + FLIP, mask: RED, ring: [[1.5, -0.5, 1.5]], cap: 'flip moves: flipped' }, { s: T0 + " Uw' " + FLIP + ' Uw', mask: RED, ring: ['FR:e'], cap: 'Uw: joined' }] },
             { at: 8, play: "Uw' " + FLIP + ' Uw', s: T0, mask: RED },
+            { at: 11, seq: true, f: [{ s: K1, mask: RED, turn: "R'", ring: ['UR:e'], cap: 'case 1: at the top right' }, { s: K1 + " R'", mask: RED, turn: 'F', ring: ['FR:e'], cap: "R'" }, { s: K1 + " R' F", mask: RED, turn: 'R', ring: ['DF:e'], cap: 'F' }, { s: K1 + " R' F R", mask: RED, ring: ['DF:e'], cap: 'R: the white cross' }] },
+            { at: 11, seq: true, f: [{ s: K2, mask: RED, turn: 'D', ring: ['FR:e'], cap: 'case 2: at the front right' }, { s: K2 + ' D', mask: RED, turn: "R'", ring: ['FR:e'], cap: 'D' }, { s: K2 + " D R'", mask: RED, turn: "D'", ring: ['DR:e'], cap: "R'" }, { s: K2 + " D R' D'", mask: RED, ring: ['DF:e'], cap: "D': the white cross" }] },
           ]),
           c: [
             { n: 'Out of the bottom', mask: RED, pre: S0 + ' F', h: 'A white piece is in the bottom layer. F turns it out, to the front left.', a: [{ m: 'F' }] },
             { n: 'Lift, bring over, put back', mask: RED, pre: S4, h: 'R lifts a white edge up. U2 brings the other white piece over. R\' puts the white edge back. Now the 2 pieces are at the front left and the front right.', a: [{ m: "R U2 R'" }] },
             { n: 'Case 1: different slices', mask: RED, pre: S4 + " Uw' R U' R' Uw", h: 'Uw\' joins the pieces. R U\' R\' swaps the new pair with an edge that is not paired. Uw fixes the centres.', a: [{ m: "Uw' R U' R' Uw" }] },
             { n: 'Case 2: the same slice', mask: RED, pre: T0 + " Uw' " + FLIP + ' Uw', h: 'Uw\' moves piece 1 towards piece 2. The flip moves flip piece 1. Uw fixes the centres and joins the pieces.', a: [{ m: "Uw' " + FLIP + ' Uw' }] },
+            { n: 'White edge into the bottom (case 1)', mask: RED, pre: K1 + " R' F R", h: 'The white edge is at the top right. R\' brings it to the front right, F puts it in at the bottom front, R brings the right side back.', a: [{ m: "R' F R" }] },
+            { n: 'White edge into the bottom (case 2)', mask: RED, pre: K2 + " D R' D'", h: 'The white edge is at the front right. D moves the empty place to the right, R\' puts the edge in, D\' turns the bottom back.', a: [{ m: "D R' D'" }] },
           ] },
         { n: '4x4 · Step 6 · The white corners',
           t: [
