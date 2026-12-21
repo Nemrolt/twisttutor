@@ -2102,6 +2102,7 @@ window.TT_LANG_GEAR = {
  "Other East and Southeast Asia": "Übriges Ost- und Südostasien",
  "Spanish-speaking Latin America": "Spanischsprachiges Lateinamerika",
  "In mainland China, buy from the maker's official flagship store (官方旗舰店) on Tmall or JD.": "In Festlandchina kaufst du am besten im offiziellen Flagship-Store des Herstellers (官方旗舰店) auf Tmall oder JD.",
- "GAN's own shop does not ship to India.": "Der eigene Shop von GAN liefert nicht nach Indien."
+ "GAN's own shop does not ship to India.": "Der eigene Shop von GAN liefert nicht nach Indien.",
+ "Vietnam": "Vietnam"
 };
 Object.assign(window.TT_LANG || (window.TT_LANG = {}), window.TT_LANG_GEAR);

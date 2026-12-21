@@ -2102,6 +2102,7 @@ window.TT_LANG_GEAR = {
  "Other East and Southeast Asia": "बाकी पूर्वी और दक्षिण-पूर्वी एशिया",
  "Spanish-speaking Latin America": "स्पैनिश बोलने वाला लैटिन अमेरिका",
  "In mainland China, buy from the maker's official flagship store (官方旗舰店) on Tmall or JD.": "मुख्य भूमि चीन में निर्माता के आधिकारिक फ़्लैगशिप स्टोर (官方旗舰店) से Tmall या JD पर खरीदें।",
- "GAN's own shop does not ship to India.": "GAN की अपनी दुकान भारत में डिलीवरी नहीं करती।"
+ "GAN's own shop does not ship to India.": "GAN की अपनी दुकान भारत में डिलीवरी नहीं करती।",
+ "Vietnam": "वियतनाम"
 };
 Object.assign(window.TT_LANG || (window.TT_LANG = {}), window.TT_LANG_GEAR);

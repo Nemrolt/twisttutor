@@ -2102,6 +2102,7 @@ window.TT_LANG_GEAR = {
  "Other East and Southeast Asia": "Đông Á và Đông Nam Á khác",
  "Spanish-speaking Latin America": "Mỹ Latinh nói tiếng Tây Ban Nha",
  "In mainland China, buy from the maker's official flagship store (官方旗舰店) on Tmall or JD.": "Ở Trung Quốc đại lục, hãy mua tại cửa hàng chính hãng của nhà sản xuất (官方旗舰店) trên Tmall hoặc JD.",
- "GAN's own shop does not ship to India.": "Cửa hàng riêng của GAN không giao hàng đến Ấn Độ."
+ "GAN's own shop does not ship to India.": "Cửa hàng riêng của GAN không giao hàng đến Ấn Độ.",
+ "Vietnam": "Việt Nam"
 };
 Object.assign(window.TT_LANG || (window.TT_LANG = {}), window.TT_LANG_GEAR);

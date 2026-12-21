@@ -1,5 +1,279 @@
 // Courses for other cube sizes. Same shape as the beginner course in learn.js, plus `size`.
 // Every algorithm here was checked with the cube engine (see the project's test notes).
+// The 3x3 part of the big-cube courses (4x4, 5x5, 6x6): the 3x3 beginner course's steps 2 to 7 (white corners to the last corners), done on
+// the big cube with outer turns only, the same rules, pictures and examples (the tests compare them). A big cube whose centres are built and
+// whose edges are joined turns like a 3x3, so the same 3x3 positions (built from outer turns and whole-cube turns) serve every size.
+// o: { n: cube size, p: course prefix of the step names, first: number of the white-corners step, head: the lines after its goal,
+//      end: the last line of the course, swaps / oll / pll: { t: lines, pics, c: examples } that only this cube needs (centre swaps in the
+//      white-corners step, the two parity fixes in the yellow-cross and the corners step); leave out what the cube does not have }
+window.TT_STAGE3 = function (o) {
+  const NONE = { t: [], pics: [], c: [] }, S = o.swaps || NONE, O = o.oll || NONE, L = o.pll || NONE;
+  const pic = (pics) => pics.map((p) => Object.assign({}, p, { n: o.n, f: (p.f || []).map((fr) => Object.assign({ n: o.n }, fr)) }));
+  const name = (i, t) => o.p + ' · Step ' + (o.first + i) + ' · ' + t, h = 1 + o.head.length; // h: where "Each corner has 3 colours" stands
+  const Q2 = "U R U' R' U' F' U F y' U y y2 U y2 y' U' L' U L U F U' F' y y' U' L' U L U F U' F' y y' U R U' R' U' F' U F y y F R U R' U' F' y'"; // white side done
+  const Q3 = "y L' U' L U' L' U2 L y' y2 U R U' L' U R' U' L y2 y L' U' L U' L' U2 L y' y2 U y2 y' R U R' U R U2 R' y y' U R U' L' U R' U' L y y' U R U' L' U R' U' L y"; // two layers done
+  const Q4 = "U y2 U y2 L' U' L U' L' U2 L U U R U' L' U R' U' L y' R U R' U R U2 R' y y2 R U R' U R U2 R' y2"; // yellow cross done
+  const TW = "z2 R U R' U' R U R' U' D R U R' U' R U R' U' R U R' U' R U R' U' D' z2"; // turns two top corners in place
+  const Q5 = "y U R U' L' U R' U' L y' y' U R U' L' U R' U' L y y' U R U' L' U R' U' L y " + TW + ' y2 ' + TW + ' y2'; // cross colours match
+  const Q6 = TW + ' U ' + TW + " U' y " + TW + " y' U2 " + TW + ' U2'; // corners in their places, turned wrong
+  const R4 = "R U R' U'", A4 = "F R U R' U' F'", S5 = "R U R' U R U2 R' U", N6 = "U R U' L' U R' U' L";
+  const RI = "U R U R' U' y L' U' L U", LI = "U' L' U' L U y' R U R' U'";
+  const times = (m, k) => Array(k).fill('(' + m + ')').join(' ');
+  const LINE = "F U R U' R' F'", ELL = LINE + ' ' + LINE, DOT = ELL + " U2 F U R U' R' F'";
+  const Q7 = Q6 + ' z2 D D';
+  // o.cross (5x5, 6x6: their steps before do not build the white cross): the 3x3 beginner course's step 1 first, the same rules, pictures
+  // and examples. o.cross: { big: the line that says what a centre and an edge are now, t: lines only this cube needs }
+  const X1 = "z2 D D L' D2 L F D' F' L D L' B D' B' D D2", CR = 'only:c eD'; // white cross on top (held white up), the rest mixed; the centres and the white edges
+  const cross = !o.cross ? [] : [{ n: name(-1, 'The white cross'),
+    t: [
+      'Goal: a white plus sign on top. Each white edge must also match the centre colour of the side next to it.',
+      'From now on, turn only the outer layers: R, U, F, L, D and B. No wide turns and no inner turns.',
+      o.cross.big,
+      'Edges have 2 colours. Corners have 3 colours. The big centre of each side tells you the colour of that side. Outer turns never move it.',
+      'Hold the cube with the white centre on top.',
+      'Look first: is a white edge already on top, in its right place? White faces up, and its other colour matches the centre next to it. Leave it there. If all 4 are like that, this step is already done.',
+      'Find an edge with white on it in the bottom layer. Look at its other colour.',
+      'Turn the bottom layer until that edge is right under the centre with the same colour.',
+      'Now turn that side twice. The edge comes up to the top, next to the white centre.',
+      'Did it come up with white facing out to the side? Then it is flipped. Hold it at the front and do F U\' R U. Now white faces up.',
+      'Is a white edge in the middle layer? Turn the cube so it is at the front right. Do R\' D\' R. Now it is in the bottom layer. Go on as above.',
+      'Is a white edge on top, but in the wrong place? Turn that side twice. Now it is in the bottom layer. Go on as above.',
+      'Do this for all 4 white edges. Always check both colours of each edge.',
+      ...o.cross.t,
+    ],
+    pics: pic([
+      { at: 0, f: [{ s: 'z2', mask: CR, cap: 'goal: the white cross' }] },
+      { at: 3, f: [{ s: 'z2', lit: ['UF:e'], ring: ['UF:e'], cap: 'edge: 2 colours' }, { s: 'z2', lit: ['UFR'], ring: ['UFR'], cap: 'corner: 3 colours' }, { s: 'z2', lit: ['U:c', 'F:c', 'R:c'], ring: ['U:c', 'F:c', 'R:c'], cap: 'centres' }] },
+      { at: 7, seq: true, f: [{ s: 'z2 F2 D', mask: CR, arrow: "D'", cap: 'turn the bottom' }, { s: 'z2 F2', mask: CR, ring: ['DF:e', 'F:c'], cap: 'under its colour' }] },
+      { at: 8, seq: true, f: [{ s: 'z2 F2', mask: CR, arrow: 'F2', cap: 'F2' }, { s: 'z2', mask: CR, ring: ['UF:e'], cap: 'done' }] },
+      { at: 9, seq: true, f: [{ s: "z2 U' R' U F'", mask: CR, ring: ['UF:e'], cap: 'flipped' }, { s: 'z2', mask: CR, ring: ['UF:e'], cap: "after F U' R U" }] },
+      { at: 10, seq: true, f: [{ s: 'z2 F', mask: CR, arrow: "R' D' R", cap: "R' D' R" }, { s: "z2 F R' D' R", mask: CR, ring: ['DF:e'], cap: 'now in the bottom layer' }] },
+      { at: 11, seq: true, f: [{ s: 'z2 F2 D R2', mask: CR, ring: ['UR:e'], cap: 'wrong place' }, { s: 'z2 F2 D', mask: CR, ring: ['DR:e'], cap: 'after R2' }] },
+    ]),
+    c: [
+      { n: 'Edge in the bottom', mask: CR, pre: X1 + " F2 D D' F2", h: 'Turn the bottom until the edge is under its colour (here D\'). Then turn that side twice (F2).', a: [{ m: "D' F2" }] },
+      { n: 'It came up flipped', mask: CR, pre: X1 + " U' R' U F' F U' R U", h: 'White faces you, not up. F U\' R U turns it the right way.', a: [{ m: "F U' R U" }] },
+      { n: 'Edge in the middle layer', mask: CR, pre: X1 + " F R' D' R", h: 'R\' D\' R moves it down into the bottom layer. Then solve it like the first example.', a: [{ m: "R' D' R" }] },
+      { n: 'On top, wrong place', mask: CR, pre: X1 + ' F2 D R2 R2', h: 'Turn that side twice (R2). Now the edge is in the bottom layer.', a: [{ m: 'R2' }] },
+    ] }];
+  return [
+    ...cross,
+        { n: name(0, 'The white corners'),
+          t: [
+            'Goal: the whole white side, and on every side the bottom row matches the centre.',
+            ...o.head,
+            'Each corner has 3 colours. Its place is between the 3 centres with the same colours.',
+            'Is a white corner already in its place, with white at the bottom and its colours matching the sides? Leave it there. If all 4 are like that, this step is already done.',
+            'Find a corner with white on it in the top layer.',
+            'Turn the top until the corner is right above its place.',
+            'Hold the cube so this corner is at the front right, at the top.',
+            'Do the right 4 moves. Is the corner in its place now, with white at the bottom? If not, do the 4 moves again. Keep going until it is. It takes 1, 3 or 5 times.',
+            'You can also hold the corner at the front left and use the left 4 moves.',
+            'Is a white corner stuck in the bottom layer, in the wrong place or turned wrong? Hold it at the front right and do the right 4 moves once. Now it is on top. Go on as above.',
+            'Do this for all 4 white corners.',
+            ...S.t,
+          ],
+          pics: pic([
+            { at: 0, f: [{ s: Q2, under: true, mask: 'layer1', cap: 'goal: the white layer' }] },
+            { at: h + 0, f: [{ under: true, lit: ['DFR', 'D:c', 'F:c', 'R:c'], ring: ['DFR', 'D:c', 'F:c', 'R:c'], cap: 'a corner and its 3 centres' }] },
+            { at: h + 3, seq: true, f: [{ s: Q2 + " U R U' R' U", mask: 'layer1', arrow: "U'", cap: 'turn the top' }, { s: Q2 + " U R U' R'", mask: 'layer1', ring: ['UFR', 'F:c', 'R:c'], cap: 'above its place' }] },
+            { at: h + 5, f: [{ s: Q2 + " U R U' R'", mask: 'layer1', ring: ['UFR'], cap: 'white right: 1 time' }, { s: Q2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'white up: 3 times' }, { s: Q2 + ' ' + R4, mask: 'layer1', ring: ['UFR'], cap: 'white front: 5 times' }] },
+            { at: h + 7, seq: true, f: [{ s: Q2 + ' ' + times(R4, 2), mask: 'layer1', ring: ['DFR'], cap: 'stuck' }, { s: Q2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'now on top' }] },
+            ...S.pics.map((q) => Object.assign({}, q, { at: h + 9 + q.at })),
+          ]),
+          c: [
+            { n: 'White faces right', mask: 'layer1', pre: Q2 + " U R U' R' " + R4, h: '1 time the 4 moves.', a: [{ m: R4 }] },
+            { n: 'White faces up', mask: 'layer1', pre: Q2 + ' ' + times(R4, 6), h: '3 times the 4 moves.', a: [{ m: times(R4, 3) }] },
+            { n: 'White faces you', mask: 'layer1', pre: Q2 + ' ' + times(R4, 6), h: '5 times the 4 moves.', a: [{ m: times(R4, 5) }] },
+            ...S.c,
+          { n: 'Stuck in the bottom', mask: 'layer1', pre: Q2 + ' ' + times(R4, 3), h: '1 time the 4 moves brings it up. Then turn the top until it is above its place and go on.', a: [{ m: R4 }] },
+          ] },
+        { n: name(1, 'The middle layer'),
+          t: [
+            'Goal: the 4 edges of the middle layer. Then the first two layers are done.',
+            'Is a middle edge already in its place, with both colours matching the centres? Leave it there. If all 4 are like that, this step is already done.',
+            'Find an edge in the top layer with no yellow on it.',
+            'Turn the top until the front colour of that edge matches the centre below it. Edge and centre now look like an upside-down T.',
+            'Now look at the top colour of the edge. Same as the right centre? The edge goes to the right. Same as the left centre? It goes to the left.',
+            'To the right: turn the top a quarter turn to the left (U). Now the edge moves away from its place, over to the left. That is right. It has to go away first.',
+            'Do the right 4 moves. The white corner at the front right comes up to the top. The edge stays on top.',
+            'Turn the whole cube so the right side faces you (y). Do the left 4 moves. Now the edge and the white corner go down. The edge sits in its place.',
+            'To the left: turn the top a quarter turn to the right (U\'). Now the edge moves away from its place, over to the right. That is right. It has to go away first.',
+            'Do the left 4 moves. The white corner at the front left comes up to the top. The edge stays on top.',
+            'Turn the whole cube so the left side faces you (y\'). Do the right 4 moves. Now the edge and the white corner go down. The edge sits in its place.',
+            'Is an edge stuck in the middle layer, in the wrong place or the wrong way round? Take any top edge with yellow on it. Put it in with the moves for the right. That pushes the stuck edge up to the top. Now put it in the normal way.',
+            'Do this until all 4 middle edges are done.',
+          ],
+          pics: pic([
+            { at: 0, f: [{ s: Q3, mask: 'f2l', cap: 'goal: 2 layers' }] },
+            { at: 3, seq: true, f: [{ s: Q3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', arrow: "U'", cap: 'turn the top' }, { s: Q3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', ring: ['UF:e', 'F:c'], cap: 'upside-down T' }] },
+            { at: 4, f: [{ s: Q3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', lit: ['UF:e', 'F:c', 'R:c'], ring: ['UF:e', 'R:c'], cap: 'goes right' }, { side: 'L', s: Q3 + " U R U' R' y U' L' U L U", mask: 'f2l', lit: ['UF:e', 'F:c', 'L:c'], ring: ['UF:e', 'L:c'], cap: 'goes left' }] },
+            { at: 5, seq: true, f: [{ s: Q3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', turn: 'U', full: true, cap: 'U' }, { s: Q3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', ring: ['UL:e'], cap: 'away: to the left' }] },
+            { at: 8, seq: true, f: [{ side: 'L', s: Q3 + " U R U' R' y U' L' U L U", mask: 'f2l', turn: "U'", full: true, cap: "U'" }, { side: 'L', s: Q3 + " U R U' R' y U' L' U L U U'", mask: 'f2l', ring: ['UR:e'], cap: 'away: to the right' }] },
+            { at: 11, f: [{ s: Q3 + " U R U R' U' F' U' F U U U R U R' U' F' U' F U", mask: 'f2l', ring: ['FR:e'], cap: 'stuck' }] },
+          ]),
+          c: [
+            { n: 'Edge goes right', mask: 'f2l', pre: Q3, h: 'U, right 4 moves, turn the cube (y), left 4 moves.', a: [{ m: RI }] },
+            { n: 'Edge goes left', mask: 'f2l', pre: Q3, h: 'U\', left 4 moves, turn the cube (y\'), right 4 moves.', a: [{ m: LI }] },
+            { n: 'Edge stuck in the middle', mask: 'f2l', pre: Q3 + " U R U R' U' F' U' F U U U R U R' U' F' U' F U " + RI, h: 'A yellow edge goes in with the moves for the right. The stuck edge comes up to the top.', a: [{ m: RI }] },
+          ] },
+        { n: name(2, 'The yellow cross'),
+          t: [
+            'Goal: a yellow plus sign on top. Only look at the 4 edges on top. Do not look at the corners.',
+            'You see one of 3 shapes: a dot (only the centre is yellow), an L, or a line.',
+            'Is the yellow cross already there? Then this step is already done. Go to the next step.',
+            'Hold the cube so the shape looks like in the picture. Look down at the yellow top. For the L, one yellow edge points away from you and one points to the left. The line goes from left to right.',
+            'Now do F R U R\' U\' F\'. That means: turn the front once, do the right 4 moves, turn the front back.',
+            'Look at the top again. The dot turns into an L. The L turns into a line. The line turns into the cross.',
+            'Hold the new shape the right way, like in the picture, and do the same moves again. Stop when you have the cross.',
+            ...O.t,
+          ],
+          pics: pic([
+            { at: 0, f: [{ s: Q4, top: true, mask: 'llcross', cap: 'goal: the yellow cross' }] },
+            { at: 3, f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: ELL, top: true, mask: 'llcross', cap: 'L: top left' }, { s: LINE, top: true, mask: 'llcross', cap: 'line: left to right' }] },
+            { at: 5, seq: true, f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: DOT + ' ' + A4, top: true, mask: 'llcross', cap: 'L' }, { s: ELL, top: true, mask: 'llcross', cap: 'turn the top: U2' }, { s: LINE, top: true, mask: 'llcross', cap: 'line' }, { s: '', top: true, mask: 'llcross', cap: 'cross' }] },
+            ...O.pics,
+          ]),
+          c: [
+            { n: 'Dot', mask: 'llcross', top: true, pre: Q3 + ' ' + [A4, A4, 'U', A4, A4].join(' '), h: 'After the moves you see an L at the front right. Turn the top twice so the L is at the top left. Then go on.', a: [{ m: A4 }] },
+            { n: 'L at the top left', mask: 'llcross', top: true, pre: Q3 + ' ' + A4 + ' ' + A4, h: 'After the moves you see a line from left to right. Do the moves once more.', a: [{ m: A4 }] },
+            { n: 'Line from left to right', mask: 'llcross', top: true, pre: Q3 + ' ' + [A4, A4, A4].join(' '), h: 'After the moves the yellow cross is done.', a: [{ m: A4 }] },
+            ...O.c,
+          ] },
+        { n: name(3, 'Match the cross colours'),
+          t: [
+            'Goal: each edge of the yellow cross also matches the centre of its side.',
+            'Turn the top until 2 edges match the centres of their sides. If all 4 match, this step is already done.',
+            'Hold the cube so the 2 matching edges are at the back and on the right.',
+            'Are the 2 matching edges across from each other? Then hold the cube any way.',
+            'Do R U R\' U R U2 R\' U. It starts like the 4 moves: R U R\'. Then U, then R U2 R\', and at the end U.',
+            'Now turn the top until the colours match. Do only 2 match? Hold them at the back and on the right and do the moves again.',
+          ],
+          pics: pic([
+            { at: 0, f: [{ s: Q5, top: 'net', mask: 'lledges', cap: 'goal: the cross colours match' }] },
+            { at: 2, f: [{ s: Q4 + " R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UB:e', 'UR:e'], cap: 'matching: back and right' }] },
+            { at: 3, f: [{ s: Q4 + " R U R' U R U2 R' R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UF:e', 'UB:e'], cap: 'matching: across' }] },
+          ]),
+          c: [
+            { n: 'Back and right match', mask: 'lledges', pre: Q4 + " R U R' U R U2 R' U U " + S5, h: 'After the moves all 4 edges match.', a: [{ m: S5 }] },
+            { n: 'Across from each other', mask: 'lledges', pre: Q4 + " R U R' U R U2 R' R U R' U R U2 R' U U " + S5, h: 'After the moves 2 edges next to each other match. Hold them at the back and on the right and go again.', a: [{ m: S5 }] },
+          ] },
+        { n: name(4, 'Yellow corners to their places'),
+          t: [
+            'Goal: every top corner is in its right place. It may still be turned the wrong way. That is fine for now.',
+            'A corner is in its right place when its 3 colours are the same as the 3 centres around it, even if they point the wrong way.',
+            'Find a corner that is in its right place. Hold it at the front right.',
+            'No corner in its right place? Hold any corner at the front right.',
+            'First check: are all 4 corners already in their right places? Then this step is already done. Do not do the moves. Go to the next step.',
+            'Do U R U\' L\' U R\' U\' L. That means: top left, right side up. Top right, left side up. Top left, right side down. Top right, left side down.',
+            'Look again. Are all 4 corners in their places? If not, hold a corner that is in its place at the front right and do the moves again.',
+            ...L.t,
+          ],
+          pics: pic([
+            { at: 0, f: [{ s: Q6, top: 'net', cap: 'goal: corners in their places' }] },
+            { at: 4, f: [{ s: Q6, top: 'net', cap: 'all 4 in their places: done' }] },
+            { at: 1, f: [{ s: TW, lit: ['UFR', 'U:c', 'F:c', 'R:c'], ring: ['UFR', 'U:c', 'F:c', 'R:c'], cap: 'in its place, only turned' }, { side: 'L', s: N6, lit: ['UFL', 'U:c', 'F:c', 'L:c'], ring: ['UFL', 'U:c', 'F:c', 'L:c'], cap: 'not in its place' }] },
+            ...L.pics,
+          ]),
+          c: [
+            { n: 'One corner in place', mask: 'full', pre: Q5 + " y' " + N6 + " y y' " + N6 + ' y ' + N6, h: 'It stays at the front right. The other 3 corners move round. Maybe you need the moves once more.', a: [{ m: N6 }] },
+            { n: 'No corner in place', mask: 'full', pre: Q5 + ' ' + N6, h: 'After the moves one corner is in its place. Hold it at the front right and go again.', a: [{ m: N6 }] },
+            ...L.c,
+          ] },
+        { n: name(5, 'Turn the last corners'),
+          t: [
+            'Read this whole step before you start. It is easy to make a mistake here.',
+            'Goal: turn every corner until yellow is on top. Then the cube is solved.',
+            'Do all 4 corners already have yellow on top? Then your cube is already solved. Well done!',
+            'Turn the whole cube upside down, so yellow is at the bottom. Keep the same side facing you.',
+            'Look at the 4 corners of the bottom layer. Each one has a yellow sticker. Find a corner where the yellow does not point down, but to the side. Hold that corner at the front right, in the bottom layer.',
+            'Do the right 4 moves again and again, until that corner has yellow facing down. It takes 2 or 4 times.',
+            'The rest of the cube now looks broken. That is normal. Do not stop.',
+            'Now turn only the bottom layer, not the whole cube. Stop when the next corner whose yellow points to the side is at the front right.',
+            'Do the 4 moves again until this corner has yellow facing down. Do this for every corner.',
+            'At the end, turn the bottom layer until all colours match. Your cube is solved!',
+            'Mistake 1: turning the whole cube to get to the next corner. Turn only the bottom layer.',
+            'Mistake 2: stopping in the middle of the 4 moves because the corner looks done after 3 moves. Always finish all 4.',
+            'Only 1 corner is turned wrong and everything else is solved? Or you did everything right and it still does not work? Then the cube was put together wrong.',
+            o.end,
+          ],
+          pics: pic([
+            { at: 0, f: [{ cap: 'goal: the whole cube' }] },
+            { at: 3, seq: true, f: [{ s: Q6, cap: 'yellow on top' }, { s: Q6 + ' z2', cap: 'upside down' }] },
+            { at: 5, f: [{ s: Q7, under: true, ring: ['DFR'], cap: 'yellow right: 2 times' }, { s: Q6 + ' z2', under: true, ring: ['DFR'], cap: 'yellow front: 4 times' }, { s: Q7 + ' ' + times(R4, 2), under: true, ring: ['DFR'], cap: 'yellow down: done' }] },
+            { at: 7, f: [{ s: Q7 + ' ' + times(R4, 2), under: true, arrow: 'D', cap: 'only the bottom (D)' }] },
+            { at: 12, f: [{ s: 'z2', twist: 'DFR', under: true, ring: ['DFR'], cap: '1 corner turned: impossible' }] },
+          ]),
+          go: [['TIMER', 'Time your solves →'], ['Beginner#2', 'The same steps on a 3x3 (only if you like) →']],
+          c: [
+            { n: 'Yellow faces right', mask: 'full', focus: 'DFR', pre: Q7 + ' ' + times(R4, 2), h: '2 times the 4 moves.', a: [{ m: times(R4, 2) }] },
+            { n: 'Yellow faces you', mask: 'full', focus: 'DFR', pre: Q6 + ' z2 ' + times(R4, 4), h: '4 times the 4 moves.', a: [{ m: times(R4, 4) }] },
+            { n: 'Next corner: turn the bottom', mask: 'full', focus: 'DFR', focusEnd: true, pre: Q7 + ' ' + times(R4, 2) + ' D', h: 'Turn only the bottom layer (D). Now the next corner is at the front right.', a: [{ m: 'D' }] },
+            { n: 'The last corner', mask: 'full', focus: 'DFR', pre: 'z2', h: '4 times the 4 moves, then turn the bottom (D\'). Solved!', a: [{ m: times(R4, 4) + " D'" }] },
+          ] }
+  ];
+};
+// "Before you start" of the 5x5 and 6x6 courses: every letter the course uses, on that cube's own pictures, and the 4 moves.
+// The same lines as the 4x4 course's letters (and the 3x3 beginner course's), plus the turns only this cube has.
+// o: { n, p: course prefix, wide: lines after the line about Uw and Lw, inner: lines after the line about 2R, pics: [{ at: 'wide' | 'inner', f }], c: examples }
+window.TT_LETTERS = function (o) {
+  const R4 = "R U R' U'", L4 = "L' U' L U";
+  const pic = (pics) => pics.map((p) => Object.assign({}, p, { n: o.n, f: (p.f || []).map((fr) => Object.assign({ n: o.n }, fr)) }));
+  const t = [
+    'The ' + o.p + ' has ' + o.n + ' layers from left to right, ' + o.n + ' from top to bottom and ' + o.n + ' from front to back.',
+    'Do you already know all these letters and the 4 moves? Then go on to step 1.',
+    'Hold the cube so that one side looks at you. That side is the front.',
+    'Every side has a letter. A letter alone means: turn only the outer layer of that side, a quarter turn.',
+    'Which way? Look straight at that side. Turn it the way the hands of a clock go.',
+    'F (front): the front turns. Its top goes to the right.',
+    'R (right): the right side turns. Its front goes up.',
+    'U (up): the top turns. Its front goes to the left.',
+    'L (left): the left side turns. Its front goes down.',
+    'D (down): the bottom turns. Its front goes to the right.',
+    'B (back): the back turns. Seen from the front, its top goes to the left.',
+    'A dash (\') means: turn the other way. Say "prime". R\' is "R prime".',
+    'R\': the right side turns. Its front goes down.',
+    'A 2 means: turn twice. That is a half turn. Both ways give the same.',
+    'A w after the letter means wide: turn 2 layers together, the outer layer and the layer next to it. Rw is the right side and the layer next to it.',
+    'Uw is the top 2 layers. Lw is the left 2 layers. Dw, Fw and Bw work the same way. 3Rw is the right 3 layers together.',
+    ...o.wide,
+    'Some videos write a small letter instead: r is the same as Rw, and l is the same as Lw.',
+    'A 2 in front of the letter means: only the second layer from that side. 2R is the layer next to the right side, without the right side itself. 2L is the layer next to the left side.',
+    ...o.inner,
+    'The dash and the 2 at the end work the same way with these letters. Rw\' is Rw the other way. 2R2 means: the second layer from the right, 2 times.',
+    'x turns the whole cube the way R turns. y turns the whole cube the way U turns.',
+    'Wide turns and inner turns move centre pieces. You need them in steps 1 to 4. From step 5 on you turn only the outer layers.',
+    'From step 6 on you need the 4 moves many times.',
+    'Right 4 moves: R U R\' U\'. Right side up, top to the left, right side down, top to the right.',
+    'Left 4 moves: L\' U\' L U. Left side up, top to the right, left side down, top to the left.',
+    'Do the right 4 moves 6 times in a row: your cube looks like before again. Practise until your hands know the moves.',
+  ];
+  const W = 15 + o.wide.length, I = W + 2 + o.inner.length, at = { wide: W, inner: I }; // the last line about wide turns, about inner turns
+  return { n: o.p + ' · Before you start · Letters and the 4 moves', t,
+    pics: pic([
+      { at: 0, f: [{ cap: o.n + ' layers each way' }] },
+      { at: 10, f: [{ turn: 'F', cap: 'F front' }, { turn: 'R', cap: 'R right' }, { turn: 'U', cap: 'U top' }, { side: 'L', turn: 'L', cap: 'L left' }, { under: true, turn: 'D', cap: 'D bottom' }, { side: 'B', turn: 'B', cap: 'B back' }] },
+      { at: 13, f: [{ turn: 'R', cap: 'R' }, { turn: "R'", cap: "R'" }, { turn: 'R2', cap: 'R2' }] },
+      { at: 14, f: [{ turn: 'Rw', cap: 'Rw' }, { turn: "Rw'", cap: "Rw'" }] },
+      { at: 15, f: [{ turn: 'Uw', cap: 'Uw' }, { side: 'L', turn: 'Lw', cap: 'Lw' }] },
+      { at: W + 2, f: [{ turn: '2R', cap: '2R' }, { turn: '2R2', cap: '2R2' }] },
+      ...o.pics.map((q) => Object.assign({}, q, { at: at[q.at] })),
+      { at: I + 2, f: [{ turn: 'x', cap: 'x' }, { turn: 'y', cap: 'y' }] },
+      { at: I + 5, seq: true, play: R4, f: [{ turn: 'R', full: true, cap: 'R' }, { s: 'R', turn: 'U', full: true, cap: 'U' }, { s: 'R U', turn: "R'", full: true, cap: "R'" }, { s: "R U R'", turn: "U'", full: true, cap: "U'" }, { s: R4, cap: 'done' }] },
+      { at: I + 6, seq: true, play: L4, side: 'L', f: [{ side: 'L', turn: "L'", full: true, cap: "L'" }, { side: 'L', s: "L'", turn: "U'", full: true, cap: "U'" }, { side: 'L', s: "L' U'", turn: 'L', full: true, cap: 'L' }, { side: 'L', s: "L' U' L", turn: 'U', full: true, cap: 'U' }, { side: 'L', s: L4, cap: 'done' }] },
+    ]),
+    go: [['DRILL', 'Practise the letters →']],
+    c: [
+      { n: 'Right 4 moves', mask: 'full', pre: R4, h: 'R U R\' U\'. Do it 6 times and the cube is back to the start.', a: [{ m: R4 }] },
+      { n: 'Left 4 moves', mask: 'full', pre: L4, h: 'L\' U\' L U. The same with the left hand.', a: [{ m: L4 }] },
+      { n: 'Wide turn Rw', mask: 'full', h: 'The right side and the layer next to it turn together. Their front goes up.', a: [{ m: 'Rw' }] },
+      { n: 'Wide turn Uw', mask: 'full', h: 'The top 2 layers turn together. Their front goes to the left.', a: [{ m: 'Uw' }] },
+      { n: 'Wide turn Lw', mask: 'full', h: 'The left side and the layer next to it turn together. Their front goes down.', a: [{ m: 'Lw' }] },
+      { n: 'Inner turn 2R', mask: 'full', h: 'Only the layer next to the right side turns. Its front goes up.', a: [{ m: '2R' }] },
+      ...o.c,
+      { n: 'Whole cube x', mask: 'full', h: 'The whole cube turns the way R turns.', a: [{ m: 'x' }] },
+    ] };
+};
 window.MORE_SETS = [
   // The 2x2 course follows the written 2x2 beginner tutorial of the video linked below, step by step, with the same moves.
   // Positions are built from real moves (see test/2x2-test.js, which proves every step, example and picture).
@@ -153,17 +427,7 @@ window.MORE_SETS = [
     const inv = (m) => m.split(' ').reverse().map((t) => (t.endsWith("'") ? t.slice(0, -1) : t.endsWith('2') ? t : t + "'")).join(' ');
     const RED = 'only:c eD'; // step 5: the centres and the white edges
     // Steps 6 to 11 are the beginner course's steps 2 to 7 (data/learn.js), done on the 4x4 with outer turns only. Their positions:
-    const Q2 = "U R U' R' U' F' U F y' U y y2 U y2 y' U' L' U L U F U' F' y y' U' L' U L U F U' F' y y' U R U' R' U' F' U F y y F R U R' U' F' y'"; // white side done
-    const Q3 = "y L' U' L U' L' U2 L y' y2 U R U' L' U R' U' L y2 y L' U' L U' L' U2 L y' y2 U y2 y' R U R' U R U2 R' y y' U R U' L' U R' U' L y y' U R U' L' U R' U' L y"; // two layers done
-    const Q4 = "U y2 U y2 L' U' L U' L' U2 L U U R U' L' U R' U' L y' R U R' U R U2 R' y y2 R U R' U R U2 R' y2"; // yellow cross done
-    const TW = "z2 R U R' U' R U R' U' D R U R' U' R U R' U' R U R' U' R U R' U' D' z2"; // turns two top corners in place
-    const Q5 = "y U R U' L' U R' U' L y' y' U R U' L' U R' U' L y y' U R U' L' U R' U' L y " + TW + ' y2 ' + TW + ' y2'; // cross colours match
-    const Q6 = TW + ' U ' + TW + " U' y " + TW + " y' U2 " + TW + ' U2'; // corners in their places, turned wrong
-    const R4 = "R U R' U'", A4 = "F R U R' U' F'", S5 = "R U R' U R U2 R' U", N6 = "U R U' L' U R' U' L";
-    const RI = "U R U R' U' y L' U' L U", LI = "U' L' U' L U y' R U R' U'";
-    const times = (m, n) => Array(n).fill('(' + m + ')').join(' ');
-    const LINE = "F U R U' R' F'", ELL = LINE + ' ' + LINE, DOT = ELL + " U2 F U R U' R' F'";
-    const Q7 = Q6 + ' z2 D D';
+    const R4 = "R U R' U'";
     return {
       id: '4x4', n: '4x4 course', size: 4,
       intro: [
@@ -413,170 +677,51 @@ window.MORE_SETS = [
             { n: 'White edge into the bottom (case 1)', mask: RED, pre: K1 + " R' F R", h: 'The white edge is at the top right. R\' brings it to the front right, F puts it in at the bottom front, R brings the right side back.', a: [{ m: "R' F R" }] },
             { n: 'White edge into the bottom (case 2)', mask: RED, pre: K2 + " D R' D'", h: 'The white edge is at the front right. D moves the empty place to the right, R\' puts the edge in, D\' turns the bottom back.', a: [{ m: "D R' D'" }] },
           ] },
-        { n: '4x4 · Step 6 · The white corners',
-          t: [
-            'Goal: the whole white side, and on every side the bottom row matches the centre.',
+        ...window.TT_STAGE3({ n: 4, p: '4x4', first: 6,
+          head: [
             'From now on, turn only the outer layers: R, U, F, L, D and B. No wide turns and no inner turns.',
             'Now your 4x4 works like a 3x3. Each big centre of 4 pieces is one centre. Each edge of 2 pieces is one edge.',
             'Keep the white cross at the bottom. Yellow is on top.',
-            'Each corner has 3 colours. Its place is between the 3 centres with the same colours.',
-            'Is a white corner already in its place, with white at the bottom and its colours matching the sides? Leave it there. If all 4 are like that, this step is already done.',
-            'Find a corner with white on it in the top layer.',
-            'Turn the top until the corner is right above its place.',
-            'Hold the cube so this corner is at the front right, at the top.',
-            'Do the right 4 moves. Is the corner in its place now, with white at the bottom? If not, do the 4 moves again. Keep going until it is. It takes 1, 3 or 5 times.',
-            'You can also hold the corner at the front left and use the left 4 moves.',
-            'Is a white corner stuck in the bottom layer, in the wrong place or turned wrong? Hold it at the front right and do the right 4 moves once. Now it is on top. Go on as above.',
-            'Do this for all 4 white corners.',
+          ],
+          end: 'That is the whole 4x4. Well done! The Timer shows you how fast you are.',
+          swaps: { // the 4x4 has no fixed centres: 2 of them can be in each other's places
+            t: [
           'Does a corner fit nowhere? Then 2 centres are in the wrong places. Look at any corner: its colours show which centres belong next to each other.',
           'Top and front centres in the wrong places: Rw\' F2 Rw2 U2 Rw\'. Top and bottom centres in the wrong places: Rw2 U2 D2 Rw2.',
-          ],
-          pics: four([
-            { at: 0, f: [{ s: Q2, under: true, mask: 'layer1', cap: 'goal: the white layer' }] },
-            { at: 4, f: [{ under: true, lit: ['DFR', 'D:c', 'F:c', 'R:c'], ring: ['DFR', 'D:c', 'F:c', 'R:c'], cap: 'a corner and its 3 centres' }] },
-            { at: 7, seq: true, f: [{ s: Q2 + " U R U' R' U", mask: 'layer1', arrow: "U'", cap: 'turn the top' }, { s: Q2 + " U R U' R'", mask: 'layer1', ring: ['UFR', 'F:c', 'R:c'], cap: 'above its place' }] },
-            { at: 9, f: [{ s: Q2 + " U R U' R'", mask: 'layer1', ring: ['UFR'], cap: 'white right: 1 time' }, { s: Q2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'white up: 3 times' }, { s: Q2 + ' ' + R4, mask: 'layer1', ring: ['UFR'], cap: 'white front: 5 times' }] },
-            { at: 11, seq: true, f: [{ s: Q2 + ' ' + times(R4, 2), mask: 'layer1', ring: ['DFR'], cap: 'stuck' }, { s: Q2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'now on top' }] },
-            { at: 13, f: [{ s: "z Rw2 U2 D2 Rw2 z' R2 L2 L U' L' U' F U F' y' z2 y' z2 y'", mask: 'layer1', ring: ['F:c', 'R:c'], cap: 'wrong centres' }] },
-            { at: 14, f: [{ s: inv(SWAP_UF), ring: ['U:c', 'F:c'], cap: 'top and front' }, { s: inv(SWAP_UD), ring: ['U:c'], cap: 'top and bottom' }] },
-          ]),
-          c: [
-            { n: 'White faces right', mask: 'layer1', pre: Q2 + " U R U' R' " + R4, h: '1 time the 4 moves.', a: [{ m: R4 }] },
-            { n: 'White faces up', mask: 'layer1', pre: Q2 + ' ' + times(R4, 6), h: '3 times the 4 moves.', a: [{ m: times(R4, 3) }] },
-            { n: 'White faces you', mask: 'layer1', pre: Q2 + ' ' + times(R4, 6), h: '5 times the 4 moves.', a: [{ m: times(R4, 5) }] },
+            ],
+            pics: four([
+            { at: 0, f: [{ s: "z Rw2 U2 D2 Rw2 z' R2 L2 L U' L' U' F U F' y' z2 y' z2 y'", mask: 'layer1', ring: ['F:c', 'R:c'], cap: 'wrong centres' }] },
+            { at: 1, f: [{ s: inv(SWAP_UF), ring: ['U:c', 'F:c'], cap: 'top and front' }, { s: inv(SWAP_UD), ring: ['U:c'], cap: 'top and bottom' }] },
+            ]),
+            c: [
             { n: 'Top and front centres swapped', mask: 'full', pre: '', h: 'The yellow and the blue centre are in each other\'s places. After the moves the cube is solved.', a: [{ m: SWAP_UF }] },
           { n: 'Top and bottom centres swapped', mask: 'full', pre: '', h: 'The yellow and the white centre are in each other\'s places. After the moves the cube is solved.', a: [{ m: SWAP_UD }] },
-          { n: 'Stuck in the bottom', mask: 'layer1', pre: Q2 + ' ' + times(R4, 3), h: '1 time the 4 moves brings it up. Then turn the top until it is above its place and go on.', a: [{ m: R4 }] },
-          ] },
-        { n: '4x4 · Step 7 · The middle layer',
-          t: [
-            'Goal: the 4 edges of the middle layer. Then the first two layers are done.',
-            'Is a middle edge already in its place, with both colours matching the centres? Leave it there. If all 4 are like that, this step is already done.',
-            'Find an edge in the top layer with no yellow on it.',
-            'Turn the top until the front colour of that edge matches the centre below it. Edge and centre now look like an upside-down T.',
-            'Now look at the top colour of the edge. Same as the right centre? The edge goes to the right. Same as the left centre? It goes to the left.',
-            'To the right: turn the top a quarter turn to the left (U). Now the edge moves away from its place, over to the left. That is right. It has to go away first.',
-            'Do the right 4 moves. The white corner at the front right comes up to the top. The edge stays on top.',
-            'Turn the whole cube so the right side faces you (y). Do the left 4 moves. Now the edge and the white corner go down. The edge sits in its place.',
-            'To the left: turn the top a quarter turn to the right (U\'). Now the edge moves away from its place, over to the right. That is right. It has to go away first.',
-            'Do the left 4 moves. The white corner at the front left comes up to the top. The edge stays on top.',
-            'Turn the whole cube so the left side faces you (y\'). Do the right 4 moves. Now the edge and the white corner go down. The edge sits in its place.',
-            'Is an edge stuck in the middle layer, in the wrong place or the wrong way round? Take any top edge with yellow on it. Put it in with the moves for the right. That pushes the stuck edge up to the top. Now put it in the normal way.',
-            'Do this until all 4 middle edges are done.',
-          ],
-          pics: four([
-            { at: 0, f: [{ s: Q3, mask: 'f2l', cap: 'goal: 2 layers' }] },
-            { at: 3, seq: true, f: [{ s: Q3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', arrow: "U'", cap: 'turn the top' }, { s: Q3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', ring: ['UF:e', 'F:c'], cap: 'upside-down T' }] },
-            { at: 4, f: [{ s: Q3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', lit: ['UF:e', 'F:c', 'R:c'], ring: ['UF:e', 'R:c'], cap: 'goes right' }, { side: 'L', s: Q3 + " U R U' R' y U' L' U L U", mask: 'f2l', lit: ['UF:e', 'F:c', 'L:c'], ring: ['UF:e', 'L:c'], cap: 'goes left' }] },
-            { at: 5, seq: true, f: [{ s: Q3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', turn: 'U', full: true, cap: 'U' }, { s: Q3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', ring: ['UL:e'], cap: 'away: to the left' }] },
-            { at: 8, seq: true, f: [{ side: 'L', s: Q3 + " U R U' R' y U' L' U L U", mask: 'f2l', turn: "U'", full: true, cap: "U'" }, { side: 'L', s: Q3 + " U R U' R' y U' L' U L U U'", mask: 'f2l', ring: ['UR:e'], cap: 'away: to the right' }] },
-            { at: 11, f: [{ s: Q3 + " U R U R' U' F' U' F U U U R U R' U' F' U' F U", mask: 'f2l', ring: ['FR:e'], cap: 'stuck' }] },
-          ]),
-          c: [
-            { n: 'Edge goes right', mask: 'f2l', pre: Q3, h: 'U, right 4 moves, turn the cube (y), left 4 moves.', a: [{ m: RI }] },
-            { n: 'Edge goes left', mask: 'f2l', pre: Q3, h: 'U\', left 4 moves, turn the cube (y\'), right 4 moves.', a: [{ m: LI }] },
-            { n: 'Edge stuck in the middle', mask: 'f2l', pre: Q3 + " U R U R' U' F' U' F U U U R U R' U' F' U' F U " + RI, h: 'A yellow edge goes in with the moves for the right. The stuck edge comes up to the top.', a: [{ m: RI }] },
-          ] },
-        { n: '4x4 · Step 8 · The yellow cross',
-          t: [
-            'Goal: a yellow plus sign on top. Only look at the 4 edges on top. Do not look at the corners.',
-            'You see one of 3 shapes: a dot (only the centre is yellow), an L, or a line.',
-            'Is the yellow cross already there? Then this step is already done. Go to the next step.',
-            'Hold the cube so the shape looks like in the picture. Look down at the yellow top. For the L, one yellow edge points away from you and one points to the left. The line goes from left to right.',
-            'Now do F R U R\' U\' F\'. That means: turn the front once, do the right 4 moves, turn the front back.',
-            'Look at the top again. The dot turns into an L. The L turns into a line. The line turns into the cross.',
-            'Hold the new shape the right way, like in the picture, and do the same moves again. Stop when you have the cross.',
+            ] },
+          oll: { t: [
             'Do you see exactly 1 or 3 yellow edges on top? That cannot happen on a 3x3, but it can on a 4x4. It is called parity.',
             'Turn the top so an edge without yellow on top is at the front. Then do Rw U2 x Rw U2 Rw U2 Rw\' U2 Lw U2 Rw\' U2 Rw U2 Rw\' U2 Rw\'. Now that edge has yellow on top.',
             'The moves also move 2 top corners. That is fine. Now go on with this step.',
-          ],
-          pics: four([
-            { at: 0, f: [{ s: Q4, top: true, mask: 'llcross', cap: 'goal: the yellow cross' }] },
-            { at: 3, f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: ELL, top: true, mask: 'llcross', cap: 'L: top left' }, { s: LINE, top: true, mask: 'llcross', cap: 'line: left to right' }] },
-            { at: 5, seq: true, f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: DOT + ' ' + A4, top: true, mask: 'llcross', cap: 'L' }, { s: ELL, top: true, mask: 'llcross', cap: 'turn the top: U2' }, { s: LINE, top: true, mask: 'llcross', cap: 'line' }, { s: '', top: true, mask: 'llcross', cap: 'cross' }] },
+            ],
+            pics: four([
             { at: 7, f: [{ s: OLLP, top: true, mask: 'llcross', ring: ['UF:e'], cap: '3 yellow edges: parity' }] },
             { at: 8, seq: true, f: [{ s: OLLP, top: true, mask: 'llcross', ring: ['UF:e'], cap: 'no yellow on top: at the front' }, { s: OLLP + ' ' + OLLP, top: true, mask: 'llcross', ring: ['UF:e'], cap: 'after the moves' }] },
-          ]),
-          c: [
-            { n: 'Dot', mask: 'llcross', top: true, pre: Q3 + ' ' + [A4, A4, 'U', A4, A4].join(' '), h: 'After the moves you see an L at the front right. Turn the top twice so the L is at the top left. Then go on.', a: [{ m: A4 }] },
-            { n: 'L at the top left', mask: 'llcross', top: true, pre: Q3 + ' ' + A4 + ' ' + A4, h: 'After the moves you see a line from left to right. Do the moves once more.', a: [{ m: A4 }] },
-            { n: 'Line from left to right', mask: 'llcross', top: true, pre: Q3 + ' ' + [A4, A4, A4].join(' '), h: 'After the moves the yellow cross is done.', a: [{ m: A4 }] },
+            ]),
+            c: [
           { n: 'One edge flipped (OLL parity)', mask: 'llcross', top: true, pre: OLLP + ' ' + OLLP, h: 'The edge at the front has no yellow on top. After the moves it has. 2 top corners move too. That is fine: the next steps solve them.', a: [{ m: OLLP }] },
-          ] },
-        { n: '4x4 · Step 9 · Match the cross colours',
-          t: [
-            'Goal: each edge of the yellow cross also matches the centre of its side.',
-            'Turn the top until 2 edges match the centres of their sides. If all 4 match, this step is already done.',
-            'Hold the cube so the 2 matching edges are at the back and on the right.',
-            'Are the 2 matching edges across from each other? Then hold the cube any way.',
-            'Do R U R\' U R U2 R\' U. It starts like the 4 moves: R U R\'. Then U, then R U2 R\', and at the end U.',
-            'Now turn the top until the colours match. Do only 2 match? Hold them at the back and on the right and do the moves again.',
-          ],
-          pics: four([
-            { at: 0, f: [{ s: Q5, top: 'net', mask: 'lledges', cap: 'goal: the cross colours match' }] },
-            { at: 2, f: [{ s: Q4 + " R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UB:e', 'UR:e'], cap: 'matching: back and right' }] },
-            { at: 3, f: [{ s: Q4 + " R U R' U R U2 R' R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UF:e', 'UB:e'], cap: 'matching: across' }] },
-          ]),
-          c: [
-            { n: 'Back and right match', mask: 'lledges', pre: Q4 + " R U R' U R U2 R' U U " + S5, h: 'After the moves all 4 edges match.', a: [{ m: S5 }] },
-            { n: 'Across from each other', mask: 'lledges', pre: Q4 + " R U R' U R U2 R' R U R' U R U2 R' U U " + S5, h: 'After the moves 2 edges next to each other match. Hold them at the back and on the right and go again.', a: [{ m: S5 }] },
-          ] },
-        { n: '4x4 · Step 10 · Yellow corners to their places',
-          t: [
-            'Goal: every top corner is in its right place. It may still be turned the wrong way. That is fine for now.',
-            'A corner is in its right place when its 3 colours are the same as the 3 centres around it, even if they point the wrong way.',
-            'Find a corner that is in its right place. Hold it at the front right.',
-            'No corner in its right place? Hold any corner at the front right.',
-            'First check: are all 4 corners already in their right places? Then this step is already done. Do not do the moves. Go to the next step.',
-            'Do U R U\' L\' U R\' U\' L. That means: top left, right side up. Top right, left side up. Top left, right side down. Top right, left side down.',
-            'Look again. Are all 4 corners in their places? If not, hold a corner that is in its place at the front right and do the moves again.',
+            ] },
+          pll: { t: [
             'Are exactly 2 corners in their places and the other 2 not? That cannot happen on a 3x3, but it can on a 4x4. It is parity again.',
             'Do 2R2 U2 2R2 Uw2 2R2 Uw2 one time. 2R2 means: the second layer from the right, 2 times. Uw2 means: the top 2 layers, 2 times.',
             'Now the left and the right edge on top are swapped. Go back to step 9 and match the cross colours again. Then do this step again.',
-          ],
-          pics: four([
-            { at: 0, f: [{ s: Q6, top: 'net', cap: 'goal: corners in their places' }] },
-            { at: 4, f: [{ s: Q6, top: 'net', cap: 'all 4 in their places: done' }] },
-            { at: 1, f: [{ s: TW, lit: ['UFR', 'U:c', 'F:c', 'R:c'], ring: ['UFR', 'U:c', 'F:c', 'R:c'], cap: 'in its place, only turned' }, { side: 'L', s: N6, lit: ['UFL', 'U:c', 'F:c', 'L:c'], ring: ['UFL', 'U:c', 'F:c', 'L:c'], cap: 'not in its place' }] },
+            ],
+            pics: four([
             { at: 7, f: [{ s: P6, top: 'net', cap: 'only 2 in place: parity' }] },
             { at: 8, seq: true, f: [{ s: P6, top: 'net', cap: 'before' }, { s: P6 + ' ' + PLLP, top: 'net', ring: ['UL:e', 'UR:e'], cap: 'after the moves: 2 edges swapped' }] },
-          ]),
-          c: [
-            { n: 'One corner in place', mask: 'full', pre: Q5 + " y' " + N6 + " y y' " + N6 + ' y ' + N6, h: 'It stays at the front right. The other 3 corners move round. Maybe you need the moves once more.', a: [{ m: N6 }] },
-            { n: 'No corner in place', mask: 'full', pre: Q5 + ' ' + N6, h: 'After the moves one corner is in its place. Hold it at the front right and go again.', a: [{ m: N6 }] },
+            ]),
+            c: [
           { n: 'Exactly 2 corners in place (PLL parity)', mask: 'full', pre: P6 + ' ' + PLLP, h: 'Only 2 corners are in their places. After the moves, 2 edges on top are swapped: go back to step 9, then do this step again.', a: [{ m: PLLP }] },
-          ] },
-        { n: '4x4 · Step 11 · Turn the last corners',
-          t: [
-            'Read this whole step before you start. It is easy to make a mistake here.',
-            'Goal: turn every corner until yellow is on top. Then the cube is solved.',
-            'Do all 4 corners already have yellow on top? Then your cube is already solved. Well done!',
-            'Turn the whole cube upside down, so yellow is at the bottom. Keep the same side facing you.',
-            'Look at the 4 corners of the bottom layer. Each one has a yellow sticker. Find a corner where the yellow does not point down, but to the side. Hold that corner at the front right, in the bottom layer.',
-            'Do the right 4 moves again and again, until that corner has yellow facing down. It takes 2 or 4 times.',
-            'The rest of the cube now looks broken. That is normal. Do not stop.',
-            'Now turn only the bottom layer, not the whole cube. Stop when the next corner whose yellow points to the side is at the front right.',
-            'Do the 4 moves again until this corner has yellow facing down. Do this for every corner.',
-            'At the end, turn the bottom layer until all colours match. Your cube is solved!',
-            'Mistake 1: turning the whole cube to get to the next corner. Turn only the bottom layer.',
-            'Mistake 2: stopping in the middle of the 4 moves because the corner looks done after 3 moves. Always finish all 4.',
-            'Only 1 corner is turned wrong and everything else is solved? Or you did everything right and it still does not work? Then the cube was put together wrong.',
-            'That is the whole 4x4. Well done! The Timer shows you how fast you are.',
-          ],
-          pics: four([
-            { at: 0, f: [{ cap: 'goal: the whole cube' }] },
-            { at: 3, seq: true, f: [{ s: Q6, cap: 'yellow on top' }, { s: Q6 + ' z2', cap: 'upside down' }] },
-            { at: 5, f: [{ s: Q7, under: true, ring: ['DFR'], cap: 'yellow right: 2 times' }, { s: Q6 + ' z2', under: true, ring: ['DFR'], cap: 'yellow front: 4 times' }, { s: Q7 + ' ' + times(R4, 2), under: true, ring: ['DFR'], cap: 'yellow down: done' }] },
-            { at: 7, f: [{ s: Q7 + ' ' + times(R4, 2), under: true, arrow: 'D', cap: 'only the bottom (D)' }] },
-            { at: 12, f: [{ s: 'z2', twist: 'DFR', under: true, ring: ['DFR'], cap: '1 corner turned: impossible' }] },
-          ]),
-          go: [['TIMER', 'Time your solves →'], ['Beginner#2', 'The same steps on a 3x3 (only if you like) →']],
-          c: [
-            { n: 'Yellow faces right', mask: 'full', focus: 'DFR', pre: Q7 + ' ' + times(R4, 2), h: '2 times the 4 moves.', a: [{ m: times(R4, 2) }] },
-            { n: 'Yellow faces you', mask: 'full', focus: 'DFR', pre: Q6 + ' z2 ' + times(R4, 4), h: '4 times the 4 moves.', a: [{ m: times(R4, 4) }] },
-            { n: 'Next corner: turn the bottom', mask: 'full', focus: 'DFR', focusEnd: true, pre: Q7 + ' ' + times(R4, 2) + ' D', h: 'Turn only the bottom layer (D). Now the next corner is at the front right.', a: [{ m: 'D' }] },
-            { n: 'The last corner', mask: 'full', focus: 'DFR', pre: 'z2', h: '4 times the 4 moves, then turn the bottom (D\'). Solved!', a: [{ m: times(R4, 4) + " D'" }] },
-          ] },
+            ] },
+        }),
       ],
     };
   })(),
@@ -587,27 +732,25 @@ window.MORE_SETS = [
   {
     id: '5x5', n: '5x5 course', size: 5,
     intro: [
-      'The 5x5 is solved like the 4x4: turn it into a 3x3, then solve it like one. You need the 3x3 beginner course first. The 4x4 course helps, because the ideas are the same.',
-      'Five stages: the first centre, the opposite centre, the last four centres, then the edges (three pieces each), then solve it as a 3x3. Each centre has a middle piece that stays in its place, as on a 3x3, so you always know which colour goes where. And good news: an odd cube like the 5x5 has no parity at the 3x3 stage. Only the very last edge can need one extra sequence.',
+      'The 5x5 has 5 layers on every side. It looks hard, but the plan is easy: first make it look like a 3x3, then solve it like a 3x3.',
+      'You do not need a 3x3. This course teaches you everything, also all the letters.',
+      'There are 11 steps. Steps 1 to 4 make it look like a 3x3: first the centres, then the edges. Steps 5 to 11 solve it like a 3x3. Before step 1 you learn the letters.',
+      'Each centre has a middle piece that never leaves its side, so you always know which colour goes where. And good news: the 5x5 has no parity in steps 5 to 11. Only the very last edge can need one extra sequence.',
+      'Each step has short rules and examples. Tap an example and press Play. The big cube shows you the moves. Do the same on your own cube.',
     ],
     g: [
-      {
-        n: '5x5 · Step 1 · New moves',
-        t: [
-          'The 5x5 has five layers from one side to the other. A plain letter turns only the outer layer, exactly like on the 3x3.',
-          'A "w" after the letter means wide: Rw turns the two right layers together. A number in front says how many layers: 3Rw turns the three right layers, up to and including the middle one.',
-          'A number without "w" turns only that one layer: 2R is the second layer from the right. M is the middle layer alone, turning in the same direction as L.',
-        ],
+      window.TT_LETTERS({ n: 5, p: '5x5',
+        wide: ['On the 5x5, 3Rw goes up to the middle: the right side, the layer next to it and the middle layer.'],
+        inner: ['M is only the middle layer, between the left and the right side. It turns the way L turns.'],
+        pics: [{ at: 'wide', f: [{ turn: '3Rw', cap: '3Rw' }] }, { at: 'inner', f: [{ turn: 'M', cap: 'M' }] }],
         c: [
-          { n: 'Wide turn Rw', mask: 'full', h: 'The two right layers go up together.', a: [{ m: 'Rw' }] },
           { n: 'Wide turn 3Rw', mask: 'full', h: 'The three right layers go up together.', a: [{ m: '3Rw' }] },
-          { n: 'Inner turn 2R', mask: 'full', h: 'Only the second layer from the right moves.', a: [{ m: '2R' }] },
           { n: 'Middle turn M', mask: 'full', h: 'Only the middle layer moves, in the direction of L.', a: [{ m: 'M' }] },
-        ],
-      },
+        ] }),
       {
-        n: '5x5 · Step 2 · The first two centres',
+        n: '5x5 · Step 1 · The first two centres',
         t: [
+          'Look first: are the white and the yellow centre already whole, each all one colour? Then this step is already done.',
           'Each centre has nine pieces: the middle piece, four pieces next to it and four in the corners. Start with white. First make a bar of three: a white piece on each side of the white middle piece. Then make two more bars of three and put one on each side of it.',
           'The trick for every bar: line it up on another side, move it over with a wide or inner turn, turn that side so the bar does not come back, then undo the wide or inner turn.',
           'Then hold white at the bottom and build yellow on top the same way, without breaking white: every turn that moves white pieces away must be undone. The pictures show only the centres.',
@@ -618,8 +761,9 @@ window.MORE_SETS = [
         ],
       },
       {
-        n: '5x5 · Step 3 · The last four centres',
+        n: '5x5 · Step 2 · The last four centres',
         t: [
+          'Look first: is every centre already all one colour? Then this step is already done.',
           'Hold the two finished centres on the left and on the right. Build the centre on top with the same bars: the middle bar first, then one bar on each side. Then turn the whole cube to bring the next unfinished centre to the top. Only use moves that you undo, so the finished centres stay whole.',
           'The last two centres are the hardest. Hold them at the front and on top. Build a block of six on the front centre (two bars of three) first. Then one of 18 small cases is left; two of them are below, and the "Last two centres" set has all 18.',
         ],
@@ -630,8 +774,9 @@ window.MORE_SETS = [
         ],
       },
       {
-        n: '5x5 · Step 4 · Join the edges',
+        n: '5x5 · Step 3 · Join the edges',
         t: [
+          'Look first: an edge whose 3 pieces already sit together, in one row, is done. Leave it.',
           'Each edge has three pieces: a middle piece and a wing on each side of it. Find the two wings that show the same two colours as a middle piece and bring all three next to each other. There are twelve edges to join.',
           'Hold the open edge at the front right and the missing wing at the front left, in the same row. A wide turn of the top (Uw\' or Uw) or the bottom (Dw or Dw\') joins them. Then put the finished edge away on top with R U R\' and bring an open edge down. Undo the wide turn to make the centres whole again.',
           'If the wing is turned the wrong way, flip the edge first with R U R\' F R\' F\' R. It turns the front-right edge around in its place; the top layer gets mixed, which does not matter yet. The pictures show the centres and edges only.',
@@ -642,8 +787,9 @@ window.MORE_SETS = [
         ],
       },
       {
-        n: '5x5 · Step 5 · The last edges',
+        n: '5x5 · Step 4 · The last edges',
         t: [
+          'Look first: are all 12 edges already joined, each with its 3 pieces in one row? Then this step is already done.',
           'With only a few open edges left, hold two of them at the top front and the top back. The "Last two edges" set has one algorithm for every case of the last two; the first case below is one of them.',
           'If at the very end one edge is left with its two wings the wrong way round (the wings show their colours swapped next to the middle piece), hold it at the top front and do the edge fix. It is long: keep this page open while you learn it. The x in it turns the whole cube, in the direction of R.',
         ],
@@ -653,16 +799,13 @@ window.MORE_SETS = [
           { n: 'The edge fix', mask: 'reduced', h: 'The two wings of the top-front edge are swapped. The sequence swaps them back. It also swaps the left and right top edges as a whole, which the 3x3 stage fixes later.', a: [{ m: "Rw U2 x Rw U2 Rw U2 3Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" }] },
         ],
       },
-      {
-        n: '5x5 · Step 6 · Solve it like a 3x3',
-        t: [
-          'Centres built, edges joined: your cube is now a 3x3 in disguise. Each centre is one big centre, each edge of three pieces is one edge.',
-          'From here on use only outer turns: a wide or inner turn would break your centres and edges. Solve it with the 3x3 method you know.',
-          'Unlike the 4x4, the 5x5 has no parity at this stage: every position can be solved exactly like a 3x3. If a step seems impossible, look at the edges again: one of them may have the wrong wings.',
-        ],
-        go: [['Beginner', 'Open the 3x3 beginner course →']],
-        c: [],
-      },
+      ...window.TT_STAGE3({ n: 5, p: '5x5', first: 6,
+        cross: {
+          big: 'Now your 5x5 works like a 3x3. Each big centre of 9 pieces is one centre. Each edge of 3 pieces is one edge.',
+          t: ['Good news: the 5x5 has no parity in steps 5 to 11. Every step works exactly as on a 3x3. Does a step never work out? Then look at your edges again: one of them has the wrong pieces.'],
+        },
+        head: ['Turn the cube over: the white cross goes to the bottom, yellow is on top.'],
+        end: 'That is the whole 5x5. Well done! The Timer shows you how fast you are.' }),
     ],
   },
   // 6x6 by reduction, in the stages of J Perm's beginner video "How to Solve the 6x6x6 Rubik's Cube" (youtube.com/watch?v=SkZ9UadAOvQ,
@@ -677,28 +820,25 @@ window.MORE_SETS = [
   {
     id: '6x6', n: '6x6 course', size: 6,
     intro: [
-      'The 6x6 is solved like the 4x4: turn it into a 3x3, then solve it like one. You need the 3x3 beginner course first. The 4x4 course helps, because the ideas are the same.',
-      'Five stages: the first two centres, the last four centres, the edges (four pieces each), the last edge, then solve it as a 3x3. Like the 4x4, the 6x6 has no fixed centre pieces, so you must build each centre in the right place. And like the 4x4, it can show parity: the last edge and the 3x3 stage each have their fixes, all in this course.',
+      'The 6x6 has 6 layers on every side. It looks hard, but the plan is easy: first make it look like a 3x3, then solve it like a 3x3.',
+      'You do not need a 3x3. This course teaches you everything, also all the letters.',
+      'There are 11 steps. Steps 1 to 4 make it look like a 3x3: first the centres, then the edges. Steps 5 to 11 solve it like a 3x3. Before step 1 you learn the letters.',
+      'Like the 4x4, the 6x6 has no fixed centre pieces, so you must build each centre in the right place. It can also show parity: the last edge and steps 8 and 10 each have their fixes, all in this course.',
+      'Each step has short rules and examples. Tap an example and press Play. The big cube shows you the moves. Do the same on your own cube.',
     ],
     g: [
-      {
-        n: '6x6 · Step 1 · New moves and the colours',
-        t: [
-          'The 6x6 has six layers from one side to the other. A plain letter turns only the outer layer, exactly like on the 3x3.',
-          'A "w" after the letter means wide: Rw turns the two right layers together. A number in front says how many layers: 3Rw turns the three right layers, which is half the cube.',
-          'A number without "w" turns only that one layer: 2R is the second layer from the right, 3R the third layer from the right (just right of the middle).',
-          'No centre piece stays in place, so the cube does not tell you which colour goes where. Use a corner: the corner with white, blue and red shows the order. Hold it with white at the bottom and blue facing you: red is on the right. So with white at the bottom, the sides go blue (front), red (right), green (back), orange (left), and yellow is on top.',
-        ],
+      window.TT_LETTERS({ n: 6, p: '6x6',
+        wide: ['On the 6x6, 3Rw is the right 3 layers: half the cube. 3Lw, 3Uw, 3Dw, 3Fw and 3Bw work the same way.'],
+        inner: ['A 3 in front of the letter means: only the third layer from that side. 3R is the layer just right of the middle. 3L is the layer just left of the middle.'],
+        pics: [{ at: 'wide', f: [{ turn: '3Rw', cap: '3Rw' }, { turn: '3Uw', cap: '3Uw' }] }, { at: 'inner', f: [{ turn: '3R', cap: '3R' }, { side: 'L', turn: '3L', cap: '3L' }] }],
         c: [
-          { n: 'Wide turn Rw', mask: 'full', h: 'The two right layers go up together.', a: [{ m: 'Rw' }] },
           { n: 'Wide turn 3Rw', mask: 'full', h: 'The three right layers, half the cube, go up together.', a: [{ m: '3Rw' }] },
-          { n: 'Inner turn 2R', mask: 'full', h: 'Only the second layer from the right moves.', a: [{ m: '2R' }] },
           { n: 'Inner turn 3R', mask: 'full', h: 'Only the third layer from the right moves.', a: [{ m: '3R' }] },
-        ],
-      },
+        ] }),
       {
-        n: '6x6 · Step 2 · The first two centres',
+        n: '6x6 · Step 1 · The first two centres',
         t: [
+          'Look first: are the white and the yellow centre already whole, each all one colour? Then this step is already done.',
           'Each centre has sixteen pieces: a block of four in the middle and twelve around it. Start with white. First join white pieces into bars of four, a whole row of the centre. Then bring four bars together, side by side.',
           'The trick for every bar: line it up on another side, move it over with an inner or wide turn, turn that side so the bar does not come back, then undo the inner or wide turn.',
           'Then hold white at the bottom and build yellow on top the same way, without breaking white: every turn that moves white pieces away must be undone. If you built yellow on the wrong side by mistake, that is no problem: it is always opposite white.',
@@ -708,8 +848,10 @@ window.MORE_SETS = [
         ],
       },
       {
-        n: '6x6 · Step 3 · The last four centres',
+        n: '6x6 · Step 2 · The last four centres',
         t: [
+          'Look first: is every centre already all one colour, in the right colour order (see below)? Then this step is already done.',
+          'No centre piece stays in place, so the cube does not tell you which colour goes where. Use a corner: the corner with white, blue and red shows the order. Hold it with white at the bottom and blue facing you: red is on the right. So with white at the bottom, the sides go blue (front), red (right), green (back), orange (left), and yellow is on top.',
           'Hold the two finished centres at the top and the bottom, or on the left and the right. Build the next centre the same way, with bars of four. Only use turns that you undo, so the finished centres stay whole.',
           'At the very end, a single piece is often wrong on two centres. The first case swaps one piece between the front centre and the top centre and leaves the other centres as they were.',
           'Now check the colours. With white at the bottom and blue facing you, red must be on the right, green at the back and orange on the left. If two centres are the wrong way round, swap them as whole centres: front and back with the second case, top and front with the third. These cases move edges and corners too, which does not matter yet.',
@@ -721,8 +863,9 @@ window.MORE_SETS = [
         ],
       },
       {
-        n: '6x6 · Step 4 · Join the edges',
+        n: '6x6 · Step 3 · Join the edges',
         t: [
+          'Look first: an edge whose 4 pieces already sit together, in one row, is done. Leave it.',
           'Each edge has four pieces: two outer pieces at the ends and two inner pieces in the middle. Find the pieces that show the same two colours and bring all four next to each other. There are twelve edges to join.',
           'This works as on the 4x4. Hold an open edge at the front right and a matching piece at the front left. Turn the layer the left piece is in so that it moves to the right (Uw\' or 3Uw\' at the top, Dw or 3Dw at the bottom), flip the front right edge with R U R\' F R\' F\' R, and turn the layer back. The piece from the left now sits in the front right edge on the other side of the middle: from the second row from the top it goes to the second row from the bottom, and so on. The centres are whole again.',
           'The sequence below is that edge flip on its own: it turns the front-right edge around in its place, and the top layer gets mixed, which does not matter yet. The picture shows the centres and edges only.',
@@ -732,8 +875,9 @@ window.MORE_SETS = [
         ],
       },
       {
-        n: '6x6 · Step 5 · The last edge',
+        n: '6x6 · Step 4 · The last edge',
         t: [
+          'Look first: do all 12 edges already look right, each with its 4 pieces in one row, no colours swapped? Then this step is already done.',
           'When all edges but the last one are joined, the last edge can still be wrong in a way that a 3x3 never shows: two of its pieces are swapped, so they show their colours the wrong way round next to the others. This is edge parity. Hold that edge at the top front.',
           'Look at which pieces are wrong. The two outer pieces swapped: the first case. The two inner pieces swapped: the second case. Both pairs swapped: do one after the other.',
           'The last case is for two open edges at the top front and the top back that each have one inner piece of the other: it swaps those two pieces. These sequences are long: keep this page open while you learn them.',
@@ -744,19 +888,46 @@ window.MORE_SETS = [
           { n: 'One inner piece in the wrong edge', mask: 'reduced', h: 'The top-front and top-back edges each have one inner piece of the other, on the right-hand side. The two change places.', a: [{ m: "3L' U2 3L' U2 F2 3L' F2 3R U2 3R' U2 3L2" }] },
         ],
       },
-      {
-        n: '6x6 · Step 6 · Solve it like a 3x3, with parity',
-        t: [
-          'Centres built, edges joined: your cube is now a 3x3 in disguise. From here on use only outer turns: a wide or inner turn would break your centres and edges. Solve it with the 3x3 method you know.',
-          'Like the 4x4, the 6x6 can show two things here that are impossible on a 3x3. One or three flipped edges on top, so that you cannot make the yellow cross: hold a flipped edge at the top front and do the first case, then carry on with the yellow cross. The x in it turns the whole cube, in the direction of R.',
-          'Two edges swapped at the end (the top-front and top-back edges belong in each other\'s place): do the second case. If the last step of the 3x3 never finishes, for example because two neighbouring edges are swapped, do the second case once from any side, then finish again. Both cases turn three layers at once, half the cube.',
-        ],
-        go: [['Beginner', 'Open the 3x3 beginner course →']],
-        c: [
-          { n: 'One flipped edge', mask: 'full', h: 'The top-front edge is the wrong way round. It also swaps the top-left and top-right edges and the two front top corners, so do this before the top corners.', a: [{ m: "3Rw U2 x 3Rw U2 3Rw U2 3Rw' U2 3Lw U2 3Rw' U2 3Rw U2 3Rw' U2 3Rw'" }] },
-          { n: 'Two edges swapped', mask: 'full', h: 'The top-front and top-back edges change places; nothing else moves.', a: [{ m: '3Rw2 F2 U2 3Rw2 R2 U2 F2 3Rw2' }, { m: '3Uw2 3Rw2 U2 3Rw2 R2 U2 3Rw2 3Uw2' }] },
-        ],
-      },
+      ...(function () {
+        const six = (pics) => pics.map((p) => Object.assign({}, p, { n: 6, f: (p.f || []).map((fr) => Object.assign({ n: 6 }, fr)) }));
+        // the two parity fixes of J Perm's 6x6 video (its description); on a cube that looks like a 3x3, OLL6 does exactly what the 4x4
+        // course's flip does, and PLL6 then U2 exactly what the 4x4 course's corner fix does (the test compares them), so the 4x4 course's
+        // example position for step 10 is PLL6 U2 and then the same outer turns
+        const OLL6 = "3Rw U2 x 3Rw U2 3Rw U2 3Rw' U2 3Lw U2 3Rw' U2 3Rw U2 3Rw' U2 3Rw'", PLL6 = '3Rw2 F2 U2 3Rw2 R2 U2 F2 3Rw2';
+        const P6 = PLL6 + " U2 U R U R' U' R' F R2 U' R' U' R U R' F' R U2 R' U' R U' R' L' U2 L U L' U L U"; // exactly 2 corners in place, the cross colours match
+        return window.TT_STAGE3({ n: 6, p: '6x6', first: 6,
+          cross: {
+            big: 'Now your 6x6 works like a 3x3. Each big centre of 16 pieces is one centre. Each edge of 4 pieces is one edge.',
+            t: ['Does a white edge not fit next to its centre, even though the others do? Then 2 centres are in the wrong places. Go back to step 2 and check the colours. Those moves keep your edges joined.'],
+          },
+          head: ['Turn the cube over: the white cross goes to the bottom, yellow is on top.'],
+          end: 'That is the whole 6x6. Well done! The Timer shows you how fast you are.',
+          oll: { t: [
+              'Do you see exactly 1 or 3 yellow edges on top? That cannot happen on a 3x3, but it can on a 6x6. It is called parity.',
+              'Turn the top so an edge without yellow on top is at the front. Then do 3Rw U2 x 3Rw U2 3Rw U2 3Rw\' U2 3Lw U2 3Rw\' U2 3Rw U2 3Rw\' U2 3Rw\'. Now that edge has yellow on top.',
+              'The moves also move 2 top corners. That is fine. Now go on with this step.',
+            ],
+            pics: six([
+              { at: 7, f: [{ s: OLL6, top: true, mask: 'llcross', ring: ['UF:e'], cap: '3 yellow edges: parity' }] },
+              { at: 8, seq: true, f: [{ s: OLL6, top: true, mask: 'llcross', ring: ['UF:e'], cap: 'no yellow on top: at the front' }, { s: OLL6 + ' ' + OLL6, top: true, mask: 'llcross', ring: ['UF:e'], cap: 'after the moves' }] },
+            ]),
+            c: [
+              { n: 'One edge flipped (OLL parity)', mask: 'llcross', top: true, pre: OLL6 + ' ' + OLL6, h: 'The edge at the front has no yellow on top. After the moves it has. 2 top corners move too. That is fine: the next steps solve them.', a: [{ m: OLL6 }] },
+            ] },
+          pll: { t: [
+              'Are exactly 2 corners in their places and the other 2 not? That cannot happen on a 3x3, but it can on a 6x6. It is parity again.',
+              'Do 3Rw2 F2 U2 3Rw2 R2 U2 F2 3Rw2 one time. 3Rw2 means: the right 3 layers, 2 times.',
+              'Now the front and the back edge on top are swapped. Go back to step 9 and match the cross colours again. Then do this step again.',
+            ],
+            pics: six([
+              { at: 7, f: [{ s: P6, top: 'net', cap: 'only 2 in place: parity' }] },
+              { at: 8, seq: true, f: [{ s: P6, top: 'net', cap: 'before' }, { s: P6 + ' ' + PLL6, top: 'net', ring: ['UF:e', 'UB:e'], cap: 'after the moves: 2 edges swapped' }] },
+            ]),
+            c: [
+              { n: 'Exactly 2 corners in place (PLL parity)', mask: 'full', pre: P6 + ' ' + PLL6, h: 'Only 2 corners are in their places. After the moves, the front and the back edge on top are swapped: go back to step 9, then do this step again.', a: [{ m: PLL6 }, { m: '3Uw2 3Rw2 U2 3Rw2 R2 U2 3Rw2 3Uw2' }] },
+            ] },
+        });
+      })(),
     ],
   },
 ];
