@@ -44,7 +44,7 @@ for (const set of cubeSets) {
       let mv; try { mv = P(a.m, size); } catch (e) { fail(`${set.id} · ${k.n}: cannot read "${a.m}"`); continue; }
       if (k.pre) mv.pre = P(k.pre, size);
       const st = C.startState(mv, size);
-      if (C.looksSolved(st) && mv.length > 1 && !((set === window.LEARN_SET || set.id === '2x2') && k.pre === a.m)) fail(`${set.id} · ${k.n}: "${a.m}" starts solved`); // the beginner and 2x2 courses show the 4 moves on a solved cube on purpose (beginner-test.js and 2x2-test.js check their cards)
+      if (C.looksSolved(st) && mv.length > 1 && !((set === window.LEARN_SET || set.id === '2x2' || set.id === '4x4') && k.pre === a.m)) fail(`${set.id} · ${k.n}: "${a.m}" starts solved`); // the beginner, 2x2 and 4x4 courses show the 4 moves on a solved cube on purpose (beginner-test.js and 2x2-test.js check their cards)
       C.applyMoves(st, mv);
       if (!k.pre && !C.looksSolved(st)) fail(`${set.id} · ${k.n}: "${a.m}" does not end solved`);
     }

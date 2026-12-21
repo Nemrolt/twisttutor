@@ -155,7 +155,7 @@
     // ELS: like 'oll', but the corner of the front right slot and the top corners are grey (they come in the next step)
     if (mask === 'els' && ((c.home[0] === c.e && c.home[1] === -c.e && c.home[2] === c.e) || (c.home[1] === c.e && inner(c) === 0))) return false;
     if (mask === 'full' || c.home[1] !== c.e) return true;
-    if (mask === 'f2l') return c.home[0] === 0 && c.home[2] === 0;
+    if (mask === 'f2l') return inner(c) === 2; // the top centre (on a 4x4: its 4 pieces)
     if (mask === 'llcross') return inner(c) === 2 || (inner(c) === 1 && hd === 2); // beginner yellow cross: the centre and the yellow of the top edges, top corners grey
     if (mask === 'lledges') return inner(c) >= 1; // beginner cross colours: top edges in full colour, top corners grey
     return hd === 2;
@@ -584,8 +584,9 @@
   function drawTop(ctx, w, h, cubies, opts) {
     const colors = SCHEMES[opts.scheme || 'yellow'];
     const mask = opts.mask || 'full';
-    const pad = w * 0.06, strip = w * 0.1, gap = w * 0.025;
-    const cell = (w - 2 * pad - 2 * strip - 4 * gap) / 3;
+    const e = cubies ? Math.max(...cubies.map((c) => Math.abs(c.pos[0]))) : 1, n = Math.round(2 * e + 1), ks = Array.from({ length: n }, (_, i) => i - e); // any size (no cube given: a 3x3)
+    const pad = w * 0.06, strip = w * 0.1, gap = w * 0.075 / n;
+    const cell = (w - 2 * pad - 2 * strip - (n + 1) * gap) / n;
     const x0 = pad + strip + gap, y0 = x0;
     const fill = (letter) => (letter === '-' || !letter ? GREY : colors[letter]);
     const facelet = opts.at || ((cs, p, d, m) => faceletOf(cs, p, d, m)); // opts.at(cubies, pos, dir): stickers from elsewhere (an entered cube)
@@ -596,14 +597,14 @@
       ctx.fillStyle = col;
       ctx.fill();
     };
-    for (let i = 0; i < 3; i++) {
-      const p = i - 1, off = i * (cell + gap);
-      for (let j = 0; j < 3; j++)
-        rect(x0 + off, y0 + j * (cell + gap), cell, cell, fill(facelet(cubies, [p, 1, j - 1], 2, mask)));
-      rect(x0 + off, pad, cell, strip, fill(facelet(cubies, [p, 1, -1], 5, mask)));                       // back
-      rect(x0 + off, y0 + 3 * (cell + gap), cell, strip, fill(facelet(cubies, [p, 1, 1], 4, mask)));     // front
-      rect(pad, y0 + off, strip, cell, fill(facelet(cubies, [-1, 1, p], 1, mask)));                      // left
-      rect(x0 + 3 * (cell + gap), y0 + off, strip, cell, fill(facelet(cubies, [1, 1, p], 0, mask)));     // right
+    for (let i = 0; i < n; i++) {
+      const p = ks[i], off = i * (cell + gap);
+      for (let j = 0; j < n; j++)
+        rect(x0 + off, y0 + j * (cell + gap), cell, cell, fill(facelet(cubies, [p, e, ks[j]], 2, mask)));
+      rect(x0 + off, pad, cell, strip, fill(facelet(cubies, [p, e, -e], 5, mask)));                       // back
+      rect(x0 + off, y0 + n * (cell + gap), cell, strip, fill(facelet(cubies, [p, e, e], 4, mask)));     // front
+      rect(pad, y0 + off, strip, cell, fill(facelet(cubies, [-e, e, p], 1, mask)));                      // left
+      rect(x0 + n * (cell + gap), y0 + off, strip, cell, fill(facelet(cubies, [e, e, p], 0, mask)));     // right
     }
   }
 
@@ -762,16 +763,17 @@
   }
   // The top seen from above with the two upper rows of every side folded out, so each side's centre shows next to the top edge.
   function drawNet(ctx, w, h, cubies, opts) {
-    const colors = SCHEMES[opts.scheme || 'yellow'], mask = opts.mask || 'full', ring = (opts.ring || []).map((n) => namedPos(n, 1).join());
-    const gap = w * 0.018, cell = (w - 8 * gap) / 7;
+    const e = Math.max(...cubies.map((c) => Math.abs(c.pos[0]))), n = Math.round(2 * e + 1), ks = Array.from({ length: n }, (_, i) => i - e), e2 = e - 1; // any size: the top and the 2 rows under it
+    const colors = SCHEMES[opts.scheme || 'yellow'], mask = opts.mask || 'full', ring = [].concat(...(opts.ring || []).map((q) => posList(q, e))).map((p) => p.join());
+    const gap = w * 0.018 * 3 / n, cell = (w - (n + 5) * gap) / (n + 4);
     const at = (col, row) => [gap + col * (cell + gap), gap + row * (cell + gap)];
     const cells = []; // [col, row, pos, dir]
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cells.push([2 + i, 2 + j, [i - 1, 1, j - 1], 2]);
-    for (let i = 0; i < 3; i++) {
-      cells.push([2 + i, 1, [i - 1, 1, -1], 5], [2 + i, 0, [i - 1, 0, -1], 5]); // back: top row, middle row
-      cells.push([2 + i, 5, [i - 1, 1, 1], 4], [2 + i, 6, [i - 1, 0, 1], 4]); // front
-      cells.push([1, 2 + i, [-1, 1, i - 1], 1], [0, 2 + i, [-1, 0, i - 1], 1]); // left
-      cells.push([5, 2 + i, [1, 1, i - 1], 0], [6, 2 + i, [1, 0, i - 1], 0]); // right
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) cells.push([2 + i, 2 + j, [ks[i], e, ks[j]], 2]);
+    for (let i = 0; i < n; i++) {
+      cells.push([2 + i, 1, [ks[i], e, -e], 5], [2 + i, 0, [ks[i], e2, -e], 5]); // back: top row, the row under it
+      cells.push([2 + i, n + 2, [ks[i], e, e], 4], [2 + i, n + 3, [ks[i], e2, e], 4]); // front
+      cells.push([1, 2 + i, [-e, e, ks[i]], 1], [0, 2 + i, [-e, e2, ks[i]], 1]); // left
+      cells.push([n + 2, 2 + i, [e, e, ks[i]], 0], [n + 3, 2 + i, [e, e2, ks[i]], 0]); // right
     }
     for (const [cx, cy, pos, d] of cells) {
       const f = facelet(cubies, pos, d, mask), [x, y] = at(cx, cy), r = cell * 0.18;

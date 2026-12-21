@@ -6,7 +6,11 @@
 // 2. Every example does what its words say: which bar or square it makes, that the white centre, the 3 white edges and the other centres
 //    stay whole where the text says so, which pieces are paired, what the parity positions look like and that the fixes work.
 // 3. Every small picture can be built, outlines only pieces that exist and are in colour, and shows what its caption says.
-// 4. The letters come before step 1 and the move practice has them; the videos and their chapters; the links to the 3x3 course; no credits.
+// 2b. Steps 6 to 11 (the 3x3 part, the same steps and examples as the 3x3 beginner course's steps 2 to 7) run as a program on 600 mixed 4x4s
+//    that look like a 3x3, also with a flipped edge pair or 2 swapped edge pairs: every cube is finished, and both parity fixes work where
+//    the course puts them (step 8 and step 10). Their pictures show the same stickers as the 3x3 course's pictures.
+// 4. Every letter the course uses is taught before step 1, with the 4 moves; the move practice has them; the videos and their chapters;
+//    nothing sends the learner to the 3x3 course first; no credits.
 global.window = {};
 const fs = require('fs');
 const dir = process.cwd();
@@ -76,11 +80,12 @@ const startOf = (k) => apply(st(k.pre || ''), inv(k.a[0].m)); // where the examp
 const endOf = (k) => st(k.pre || '');
 
 // ---------- 0. the shape of the course ----------
-check(steps.length === 7, 'the course should have the letters and 6 steps');
+check(steps.length === 12, 'the course should have the letters and 11 steps');
 check(/Before you start/.test(steps[0].n) && steps.slice(1).every((g, i) => new RegExp('Step ' + (i + 1) + ' · ').test(g.n)), 'step names and order');
-const want = ['The new letters', 'The white centre', 'The yellow centre', '3 white edges', 'The other 4 centres', 'The edges', 'Solve it like a 3x3'];
+const want = ['Letters and the 4 moves', 'The white centre', 'The yellow centre', '3 white edges', 'The other 4 centres', 'The edges', 'The white corners', 'The middle layer', 'The yellow cross', 'Match the cross colours', 'Yellow corners to their places', 'Turn the last corners'];
 steps.forEach((g, i) => check(g.n.endsWith(want[i]), 'step ' + i + ' should be ' + want[i]));
-for (const g of steps.slice(1)) check(g.t.slice(1, 3).some((t) => /^Look first/.test(t) && /already (done|solved)/.test(t)), g.n + ': one of the first sentences must say how to see that the step is already done');
+for (const g of steps.slice(1, 6)) check(g.t.slice(1, 3).some((t) => /^Look first/.test(t) && /already (done|solved)/.test(t)), g.n + ': one of the first sentences must say how to see that the step is already done');
+for (const g of steps.slice(6)) check(g.t.slice(0, 7).some((t) => /already (done|solved)/.test(t)), g.n + ': one of the first sentences must say how to see that the step is already done');
 check(/Then go on to step 1/.test(steps[0].t[1]), 'letters: a sentence for those who know them already');
 for (const g of steps.slice(1)) check((g.pics || []).some((p) => p.at === 0), g.n + ': a picture of the goal after the first sentence');
 
@@ -101,8 +106,7 @@ const TUT = [
   ['Case 1: different slices', "F' Uw R U R' Uw' U D R' D' U F R U2 R'", "Uw' R U' R' Uw", 'plain'],
   ['Case 2: the same slice', "F' Uw R U R' Uw' U D R' D' F", "Uw' R U R' F R' F' R Uw", 'plain'],
   ['One edge flipped (OLL parity)', "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'", "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'", 'plain'],
-  ['Step 6 cannot work (PLL parity)', "Rw2 R2 U2 Rw2 R2 Uw2 Rw2 R2 Uw2 U R U R' U' R' F R2 U' R' U' R U R' F' R U2 R' U' R U' R' L' U2 L U L' U L U", 'Rw2 R2 U2 Rw2 R2 Uw2 Rw2 R2 Uw2', 'plain'],
-  ['2 edges swapped (PLL parity)', 'Rw2 R2 U2 Rw2 R2 Uw2 Rw2 R2 Uw2 U2', 'Rw2 R2 U2 Rw2 R2 Uw2 Rw2 R2 Uw2', 'plain'],
+  ['Exactly 2 corners in place (PLL parity)', "Rw2 R2 U2 Rw2 R2 Uw2 Rw2 R2 Uw2 U R U R' U' R' F R2 U' R' U' R U R' F' R U2 R' U' R U' R' L' U2 L U L' U L U", 'Rw2 R2 U2 Rw2 R2 Uw2 Rw2 R2 Uw2', 'plain'],
 ];
 for (const [name, before, moves, how, after] of TUT) {
   const k = byName(name); if (!k) continue;
@@ -113,15 +117,30 @@ for (const [name, before, moves, how, after] of TUT) {
 }
 // the tutorial writes the inner-layer parity as 2R2 in its text and as Rw2 R2 in its pictures: the same turn
 check(same(st('2R2 U2 2R2 Uw2 2R2 Uw2'), st('Rw2 R2 U2 Rw2 R2 Uw2 Rw2 R2 Uw2')), '2R2 is not Rw2 R2');
-// every example of the course is one of the tutorial's, except the letter cards before step 1
+// every example of steps 1 to 5 is one of the 4x4 tutorial's; every other example of steps 6 to 11 is the 3x3 beginner course's own
+// example (same name, start, moves and hint), done on the 4x4: the steps after the cube looks like a 3x3 are the same steps
 const tutNames = new Set(TUT.map((x) => x[0]).concat(['Top and front centres swapped', 'Top and bottom centres swapped']));
-for (const g of steps.slice(1)) for (const k of g.c) check(tutNames.has(k.n), 'example not from the tutorial: ' + k.n);
+for (const g of steps.slice(1, 6)) for (const k of g.c) check(tutNames.has(k.n), 'example not from the tutorial: ' + k.n);
+const BEGIN = window.LEARN_SET;
+for (let i = 0; i < 6; i++) {
+  const g = steps[6 + i], b = BEGIN.g[2 + i];
+  check(g.n.split(' · ')[2] === b.n.split(' · ')[1], g.n + ': not the same step as ' + b.n);
+  const own = g.c.filter((k) => !tutNames.has(k.n));
+  check(own.length === b.c.length, g.n + ': not the same examples as ' + b.n);
+  for (const k of own) { const m = b.c.find((x) => x.n === k.n);
+    check(!!m && m.a[0].m === k.a[0].m && same(st(m.pre || ''), st(k.pre || '')) && m.h === k.h && m.mask === k.mask, g.n + ' / ' + k.n + ': not the 3x3 course\'s example');
+    check(!/w|^2|\s2[RLUDFB]/.test(k.a[0].m) && !/w|(^|\s)2[RLUDFB]/.test(k.pre || ''), k.n + ': only outer turns in the 3x3 part'); }
+  check(g.t.filter((t) => b.t.includes(t)).length >= b.t.length - 3, g.n + ': the words are not the 3x3 course\'s');
+}
+check(byName('One edge flipped (OLL parity)') && steps[8].c.includes(byName('One edge flipped (OLL parity)')), 'OLL parity is in the yellow cross step');
+check(byName('Exactly 2 corners in place (PLL parity)') && steps[10].c.includes(byName('Exactly 2 corners in place (PLL parity)')), 'PLL parity is in the corners step');
+check(steps[6].c.includes(byName('Top and front centres swapped')), 'the centre swaps are in step 6, where a corner fits nowhere');
 // the written sequences, letter for letter as on the tutorial page (its text, not only its pictures)
 const WRITTEN = ["R U R' F R' F' R", "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'", '2R2 U2 2R2 Uw2 2R2 Uw2', "Rw' F2 Rw2 U2 Rw'", 'Rw2 U2 D2 Rw2'];
 const allText = steps.map((g) => g.t.join(' ')).join(' ');
 for (const w of WRITTEN) check(allText.includes(w), 'the text should give ' + w);
 check(byName('Top and front centres swapped').a[0].m === WRITTEN[3] && byName('Top and bottom centres swapped').a[0].m === WRITTEN[4], 'centre swap examples');
-check(byName('One edge flipped (OLL parity)').a[0].m === WRITTEN[1] && byName('2 edges swapped (PLL parity)').a[0].m === WRITTEN[2], 'parity examples use the written sequences');
+check(byName('One edge flipped (OLL parity)').a[0].m === WRITTEN[1] && byName('Exactly 2 corners in place (PLL parity)').a[0].m === WRITTEN[2], 'parity examples use the written sequences');
 check(byName('Case 2: the same slice').a[0].m.includes(WRITTEN[0]), 'case 2 uses the flip moves');
 
 // ---------- 2. every example does what its words say ----------
@@ -247,15 +266,15 @@ function yellowUpAll(c) { // flipped edges of a 3x3-like cube, counted the usual
 const PLLP = '2R2 U2 2R2 Uw2 2R2 Uw2';
 const topEdgeOK = (c, sl) => { const w = c.filter((x) => isWing(x) && slotOf(x) === sl); const side = sl[1]; return w.every((x) => colourOn(c, x.pos, side) === centreAt(c, side)); };
 const matchAfterU = (c) => Math.max(...['', 'U', 'U2', "U'"].map((u) => { const d = apply(clone(c), u); return topEdges.filter((sl) => topEdgeOK(d, sl)).length; }));
-{ const k = byName('Step 6 cannot work (PLL parity)'), s = startOf(k), e = endOf(k);
-  check(firstTwoLayers(s) && allCentres(s) && yellowUp(s) === 4 && matchAfterU(s) === 4, 'PLL parity (step 6): the first two layers, the yellow cross and step 5 are done');
+{ const k = byName('Exactly 2 corners in place (PLL parity)'), s = startOf(k), e = endOf(k);
+  check(firstTwoLayers(s) && allCentres(s) && yellowUp(s) === 4 && matchAfterU(s) === 4, 'PLL parity (step 10): the first two layers, the yellow cross and step 9 are done');
   // the 4 top corners: where they are, compared with where they belong (turned the best way); a swap of 2 is odd, step 6 only moves 3 at a time
   const cornerPerm = (c) => { const tops = c.filter((x) => isCorner(x) && x.home[1] === E); const best = ['', 'U', 'U2', "U'"].map((u) => { const d = apply(clone(c), u); return d.filter((x) => isCorner(x) && x.home[1] === E); });
     for (const t of best) { const idx = t.map((x) => ['1.5,1.5,1.5', '-1.5,1.5,1.5', '-1.5,1.5,-1.5', '1.5,1.5,-1.5'].indexOf([x.pos[0], E, x.pos[2]].join())); const homes = t.map((x) => ['1.5,1.5,1.5', '-1.5,1.5,1.5', '-1.5,1.5,-1.5', '1.5,1.5,-1.5'].indexOf(x.home.join()));
       const perm = []; homes.forEach((h, i) => { perm[h] = idx[i]; }); let inv2 = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (perm[i] > perm[j]) inv2++; if (topEdges.every((sl) => true)) return inv2 % 2; } return -1; };
-  check(cornerPerm(s) === 1, 'PLL parity (step 6): 2 corners are swapped, so step 6 cannot work');
-  check(firstTwoLayers(e) && allCentres(e) && yellowUp(e) === 4 && matchAfterU(e) === 2, 'PLL parity (step 6): after the fix 2 top edges are swapped, so step 5 is needed again'); }
-{ const k = byName('2 edges swapped (PLL parity)'), s = startOf(k), e = endOf(k);
+  check(cornerPerm(s) === 1, 'PLL parity (step 10): 2 corners are swapped, so step 10 cannot work');
+  check(firstTwoLayers(e) && allCentres(e) && yellowUp(e) === 4 && matchAfterU(e) === 2, 'PLL parity (step 10): after the fix 2 top edges are swapped, so step 9 is needed again'); }
+{ const k = { pre: PLLP + ' U2 ' + PLLP, a: [{ m: PLLP }] }, s = startOf(k), e = endOf(k);
   const sw = s.filter((x) => x.pos.join() !== x.home.join() || (!isCentre(x) && x.rot.join() !== '1,0,0,0,1,0,0,0,1'));
   check(sw.every((x) => isCentre(x) || ['UF', 'UB'].includes(slotOf(x))) && sw.filter(isWing).length === 4 && looksSolvedExcept(s, ['UF', 'UB']), 'PLL parity: only the front and back edges on top are swapped');
   check(!looksSolved(e) && looksSolved(apply(clone(e), 'U2')), 'PLL parity: after the fix only U2 is left'); }
@@ -279,6 +298,150 @@ function looksSolvedExcept(c, slots) { const hide = c.filter((x) => isWing(x) &&
   check(same(st('x'), st("Rw Lw'")), 'x turns the whole cube (all 4 layers the way R turns)');
   for (const n of ['Wide turn Rw', 'Wide turn Uw', 'Wide turn Lw', 'Inner turn 2R', 'Whole cube x']) check(!!L(n), 'letters card ' + n); }
 
+// ---------- 2b. steps 6 to 11 as a program, on the 4x4 ----------
+// The cube looks like a 3x3 after step 5: every centre one colour, every edge paired. From such cubes (mixed with outer turns, some
+// with a flipped edge pair or 2 swapped edge pairs, as a real 4x4 can have), the rules of steps 6 to 11, done as the words say with
+// only the course's own sequences, must finish the cube. 1 or 3 yellow edges in step 8 and exactly 2 corners in place in step 10 are
+// the only new cases, and their fixes must work. A piece is named by its place on the 3x3 it now looks like; its colour is read from
+// one of the 4x4 pieces there (on a cube that looks like a 3x3 the others show the same).
+const V = (() => {
+  const DV = { R: [1, 0, 0], L: [-1, 0, 0], U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1] };
+  const pos = (name) => { const p = [0.5, 0.5, 0.5]; for (const ch of name) DV[ch].forEach((v, i) => { if (v) p[i] = v * E; }); return p; };
+  const col = (c, name, d) => C.facelet(c, pos(name), DI[d], 'full');
+  const ctr = (c, d) => col(c, d, d);
+  const ok = (c, name) => name.split('').every((d) => col(c, name, d) === ctr(c, d));
+  const colours = (c, name) => name.split('').map((d) => col(c, name, d));
+  const inPlace = (c, name) => colours(c, name).sort().join() === name.split('').map((d) => ctr(c, d)).sort().join();
+  const has = (c, name, colour) => colours(c, name).includes(colour);
+  return { col, ctr, ok, colours, inPlace, has };
+})();
+{
+  const { col, ctr, ok, colours, inPlace, has } = V;
+  const E4 = (l) => ['F', 'R', 'B', 'L'].map((s) => l + s), C4 = (l) => ['FR', 'FL', 'BR', 'BL'].map((s) => l + s);
+  const MID = ['FR', 'FL', 'BR', 'BL'], Y = ['', 'y', 'y2', "y'"], W = 'D', Yc = 'U';
+  const R4 = "R U R' U'", A4 = "F R U R' U' F'", S5 = "R U R' U R U2 R' U", N6 = "U R U' L' U R' U' L";
+  const RI = "U R U R' U' y L' U' L U", LI = "U' L' U' L U y' R U R' U'";
+  const OLLP = byName('One edge flipped (OLL parity)').a[0].m, PLLP2 = byName('Exactly 2 corners in place (PLL parity)').a[0].m;
+  // the sequences the rules use are the ones the course writes in its steps 6 to 11
+  const text = steps.slice(6).map((g) => g.t.join(' ')).join(' ');
+  for (const m of [R4, A4, "R U R' U R U2 R'", N6, OLLP, PLLP2]) check(text.includes(m), 'steps 6-11 write ' + m);
+  const hold = (c, test) => { for (const y of Y) { const t = clone(c); apply(t, y); if (test(t)) { apply(c, y); return true; } } return false; };
+  const looks3 = (c) => allCentres(c) && ['UF', 'UR', 'UB', 'UL', 'DF', 'DR', 'DB', 'DL', 'FR', 'FL', 'BR', 'BL'].every((e) => paired(c, e));
+  const crossDown = (c) => E4('D').every((n) => ok(c, n));
+  const layer1 = (c) => [...E4('D'), ...C4('D')].every((n) => ok(c, n));
+  const twoLayers = (c) => layer1(c) && MID.every((n) => ok(c, n));
+  const pat = (c) => ['UB', 'UL', 'UR', 'UF'].map((n) => (col(c, n, 'U') === Yc ? 1 : 0)).join('');
+  const yellowCount = (c) => pat(c).split('').filter((x) => x === '1').length;
+  const match = (c) => E4('U').map((n) => (col(c, n, n[1]) === ctr(c, n[1]) ? 1 : 0));
+  // step 6: white corners
+  function step6(c) {
+    for (let g = 0; g < 30; g++) {
+      if (layer1(c)) return true;
+      let top = null;
+      for (let k = 0; k < 4 && !top; k++) { top = C4('U').find((n) => has(c, n, W) && colours(c, n).filter((x) => x !== W).sort().join() === [ctr(c, n[1]), ctr(c, n[2])].sort().join()); if (!top) apply(c, 'U'); }
+      if (top) { hold(c, (t) => has(t, 'UFR', W) && colours(t, 'UFR').filter((x) => x !== W).sort().join() === [ctr(t, 'F'), ctr(t, 'R')].sort().join());
+        let n = 0; while (!ok(c, 'DFR') && n < 7) { apply(c, R4); n++; } if (!ok(c, 'DFR') || !crossDown(c)) return false; continue; }
+      if (!hold(c, (t) => !ok(t, 'DFR'))) return false; apply(c, R4);
+    }
+    return false;
+  }
+  // step 7: the middle layer
+  function step7(c) {
+    for (let g = 0; g < 30; g++) {
+      if (twoLayers(c)) return true;
+      let e = null;
+      for (let k = 0; k < 4 && !e; k++) { e = E4('U').find((n) => !has(c, n, Yc) && col(c, n, n[1]) === ctr(c, n[1])); if (!e) apply(c, 'U'); }
+      if (e) { hold(c, (t) => !has(t, 'UF', Yc) && col(t, 'UF', 'F') === ctr(t, 'F')); const tc = col(c, 'UF', 'U');
+        if (tc === ctr(c, 'R')) apply(c, RI); else if (tc === ctr(c, 'L')) apply(c, LI); else return false; C.normalize(c); if (!layer1(c)) return false; continue; }
+      hold(c, (t) => !ok(t, 'FR')); apply(c, RI); C.normalize(c);
+    }
+    return false;
+  }
+  const stats = { oll: 0, pll: 0, flip: 0 };
+  // step 8: the yellow cross; 1 or 3 yellow edges: the parity fix with an edge without yellow on top at the front
+  function step8(c) {
+    for (let r = 0; r < 6; r++) {
+      if (yellowCount(c) % 2) { stats.oll++; let k = 0; while (col(c, 'UF', 'U') === Yc && k < 4) { apply(c, 'U'); k++; }
+        const before = yellowCount(c); apply(c, OLLP); if (!twoLayers(c) || !looks3(c) || yellowCount(c) !== before + 1) return false; continue; }
+      const p = pat(c); if (p === '1111') return true;
+      if (p !== '0000') { let held = false; for (const u of ['', 'U', 'U2', "U'"]) { if (['1100', '0110'].includes(pat(apply(clone(c), u)))) { apply(c, u); held = true; break; } } if (!held) return false; }
+      apply(c, A4); if (!twoLayers(c)) return false;
+    }
+    return false;
+  }
+  // step 9: match the cross colours (2 match: back and right, or across; then the moves)
+  function step9(c) {
+    for (let r = 0; r < 6; r++) {
+      let best = null; for (const u of ['', 'U', 'U2', "U'"]) { const n = match(apply(clone(c), u)).reduce((a, b) => a + b, 0); if (!best || n > best.n) best = { u, n }; }
+      apply(c, best.u); if (best.n === 4) return true; if (best.n !== 2) return false;
+      hold(c, (t) => { const m = match(t); return m[1] && m[2]; }); apply(c, S5); if (!twoLayers(c) || pat(c) !== '1111') return false;
+    }
+    return false;
+  }
+  // step 10: corners to their places; exactly 2 in place: the parity fix, then step 9 again, then this step again
+  function step10(c) {
+    for (let r = 0; r < 8; r++) {
+      const good = C4('U').filter((n) => inPlace(c, n));
+      if (good.length === 4) return true;
+      if (good.length === 3) return false;
+      if (good.length === 2) { stats.pll++; apply(c, PLLP2); if (!looks3(c) || !twoLayers(c) || pat(c) !== '1111' || match(c).reduce((a, b) => a + b, 0) === 4) return false; if (!step9(c)) return false; continue; }
+      if (good.length === 1) hold(c, (t) => inPlace(t, 'UFR'));
+      apply(c, N6); if (!twoLayers(c) || !E4('U').every((n) => ok(c, n))) return false;
+    }
+    return false;
+  }
+  // step 11: upside down, the right 4 moves until yellow faces down, then only the bottom turns
+  function step11(c) {
+    apply(c, 'z2');
+    for (let i = 0; i < 4; i++) {
+      let k = 0; while (col(c, 'DFR', 'D') !== Yc && k < 6) { apply(c, R4); k++; } if (k % 2) return false;
+      if (C4('D').every((n) => col(c, n, 'D') === Yc)) break;
+      let t = 0; while (col(c, 'DFR', 'D') === Yc && t < 4) { apply(c, 'D'); t++; }
+    }
+    for (const d of ['', 'D', 'D2', "D'"]) if (C.looksSolved(apply(clone(c), d))) return true;
+    return false;
+  }
+  let seed = 4041, done = 0;
+  const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed >> 8) % n; };
+  // turns that keep the white cross at the bottom (it is done at the end of step 5) and mix everything else
+  const G = ['U', "U'", 'U2', "R U R'", "R U' R'", "R U2 R'", "L' U L", "L' U' L", "F' U F", "F U' F'", "B U B'", "B' U' B", 'y'];
+  const mix = () => { const out = []; for (let i = 0; i < 40; i++) out.push(G[rnd(G.length)]); return out.join(' '); };
+  const kinds = [[], [OLLP], [PLLP2], [OLLP, PLLP2]]; // a real 4x4 can look like a 3x3 with a flipped edge pair, with 2 swapped edge pairs, or both
+  const N3 = 600;
+  for (let i = 0; i < N3; i++) {
+    const c = st(mix()); for (const p of kinds[i % 4]) apply(c, p + ' ' + mix());
+    if (!looks3(c)) { fail('2b: the mixed cube does not look like a 3x3 (#' + i + ')'); continue; }
+    C.normalize(c); if (!crossDown(c)) { fail('2b: no white cross at the start (#' + i + ')'); continue; }
+    const steps6 = [['6', step6], ['7', step7], ['8', step8], ['9', step9], ['10', step10], ['11', step11]];
+    let okAll = true; for (const [n, f] of steps6) { if (!f(c)) { fail('2b: step ' + n + ' does not finish (#' + i + ', ' + ['plain', 'flipped pair', 'swapped pairs', 'both'][i % 4] + ')'); okAll = false; break; } }
+    if (okAll) done++;
+  }
+  check(done === N3, '2b: steps 6 to 11 finish every cube');
+  check(stats.oll > 50 && stats.pll > 50, '2b: both parity cases came up (' + stats.oll + ' and ' + stats.pll + ')');
+  console.log('steps 6-11: finished ' + done + ' of ' + N3 + ' cubes that look like a 3x3 (' + stats.oll + ' times the flipped edge pair fix in step 8, ' + stats.pll + ' times the corner fix in step 10)');
+}
+// the pictures of steps 6 to 11 show the same as the 3x3 course's pictures of steps 2 to 7: every sticker the same colour (or grey)
+{ const DV3 = { R: [1, 0, 0], L: [-1, 0, 0], U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1] };
+  const names = []; for (const a of ['U', 'D', '']) for (const b of ['F', 'B', '']) for (const d of ['R', 'L', '']) { const n = a + b + d; if (n) names.push(n); }
+  const p3 = (n) => { const p = [0, 0, 0]; for (const ch of n) DV3[ch].forEach((v, i) => { if (v) p[i] = v; }); return p; };
+  const p4 = (n) => { const p = [0.5, 0.5, 0.5]; for (const ch of n) DV3[ch].forEach((v, i) => { if (v) p[i] = v * E; }); return p; };
+  let compared = 0;
+  for (let i = 0; i < 6; i++) {
+    const g = steps[6 + i], b = window.LEARN_SET.g[2 + i];
+    for (const pic of g.pics) for (const fr of pic.f) {
+      const bp = b.pics.map((x) => x.f.find((y) => y.cap === fr.cap && y.s === fr.s)).find(Boolean);
+      if (!bp) continue;
+      compared++;
+      const c4 = C.picState(fr), c3 = C.picState(Object.assign({}, bp, { n: 3 }));
+      const diff = names.filter((n) => n.split('').some((d) => C.facelet(c4, p4(n), DI[d], fr.mask || 'full') !== C.facelet(c3, p3(n), DI[d], bp.mask || 'full')));
+      check(!diff.length, g.n + ' / ' + fr.cap + ': not the same as the 3x3 course\'s picture at ' + diff.join(' '));
+      // the same picture: the same settings, and the same pieces outlined ('UF:e' on the 4x4 is the edge 'UF', 'F:c' the centre 'F')
+      const norm = (f) => JSON.stringify(Object.keys(f).filter((x) => x !== 'n').sort().map((x) => [x, (x === 'ring' || x === 'lit') ? f[x].map((q) => String(q).replace(/:[ce]$/, '')) : f[x]]));
+      check(norm(fr) === norm(bp), g.n + ' / ' + fr.cap + ': drawn differently from the 3x3 course');
+    }
+  }
+  check(compared >= 35, 'pictures of steps 6-11 compared with the 3x3 course: ' + compared); }
+
 // ---------- 3. the pictures ----------
 const HL = { // the pieces each step outlines: a ring may only go round these (named by where they belong)
   1: (x) => homeFace(x) === 'D' || isCentre(x),
@@ -286,7 +449,7 @@ const HL = { // the pieces each step outlines: a ring may only go round these (n
   3: (x) => isWing(x),
   4: (x) => homeFace(x) === 'L',
   5: (x) => isWing(x) && x.home[1] === -E && x.home[2] === E,
-  6: (x) => true,
+  6: (x) => true, 7: (x) => true, 8: (x) => true, 9: (x) => true, 10: (x) => true, 11: (x) => true,
 };
 let frames = 0;
 steps.forEach((g, gi) => {
@@ -313,7 +476,7 @@ steps.forEach((g, gi) => {
       for (const name of fr.ring || []) if (typeof name === 'string' && /:c$/.test(name)) { const f = name[0]; const cols = C.posList(name, E).map((p) => colourOn(c, p, f, fr.mask)); check(cols.every((v) => v === cols[0]) || /wrong|top and/.test(fr.cap), g.n + ' / ' + fr.cap + ': the outlined square is not one colour'); }
       const bars = (fr.ring || []).filter((n) => typeof n === 'string' && /:c\d$/.test(n));
       if (bars.length) { const cols = bars.map((n) => colourOn(c, C.posList(n, E)[0], n[0], fr.mask)); check(cols.every((v) => v === cols[0]), g.n + ' / ' + fr.cap + ': the outlined bar pieces are not one colour'); }
-      if (fr.mask) check(/^(only:[cek][RLUDFB]{0,2}( [cek][RLUDFB]{0,2})*|full|reduced|llcross|layer1|oll)$/.test(fr.mask), g.n + ': unknown mask ' + fr.mask);
+      if (fr.mask) check(/^(only:[cek][RLUDFB]{0,2}( [cek][RLUDFB]{0,2})*|full|reduced|llcross|lledges|f2l|layer1|oll)$/.test(fr.mask), g.n + ': unknown mask ' + fr.mask);
     }
   }
 });
@@ -322,7 +485,8 @@ check(frames > 40, 'there should be many pictures (' + frames + ')');
 const UNDER = [[2, 'Rw: the bar goes up', /^Is the yellow bar not on top/], [2, 'the second bar under the first', /^Make a second yellow bar/], [2, 'Rw: a bar, but white is broken', /^Did a move break/],
   [3, 'blue at the front', /^The white edges go round/], [3, 'Rw: joined', /^Join them/], [4, 'U: standing up', /^Make a bar of 2/], [4, 'Rw: joined', /^Make a second bar/], [4, "Lw': joined", /^Are other centres/],
   [5, 'F: out of the bottom', /^Find the last 2/], [5, 'front left and front right', /^Put one white piece/], [5, "Uw': joined", /^Case 1/], [5, 'Uw: joined', /^Case 2/],
-  [6, 'one edge flipped', /^Problem 1/], [6, 'the flipped edge at the top front', /^Fix: hold/], [6, '2 edges swapped', /^Problem 2/], [6, 'after the fix: back to step 5', /^This often/], [6, 'wrong centres', /^Wrong centres/], [6, 'top and front', /^Top and front/]];
+  [6, 'wrong centres', /^Does a corner fit nowhere/], [6, 'top and front', /^Top and front/], [8, '3 yellow edges: parity', /^Do you see exactly 1 or 3/], [8, 'after the moves', /^Turn the top so an edge without yellow/],
+  [10, 'only 2 in place: parity', /^Are exactly 2 corners/], [10, 'after the moves: 2 edges swapped', /^Do 2R2 U2/], [0, 'Rw', /^A w after the letter/], [0, '2R', /^A 2 in front/], [0, 'x', /^x turns/], [0, 'F front', /^B \(back\)/]];
 for (const [gi, cap, re] of UNDER) { const p = steps[gi].pics.find((x) => (x.f || []).some((fr) => fr.cap === cap)); check(!!p && re.test(steps[gi].t[p.at]), steps[gi].n + ': the picture "' + cap + '" is not under its sentence'); }
 for (const g of steps) for (const p of (g.pics || []).filter((x) => x.play)) check(p.play.split(' ').every((t) => g.t[p.at].includes(t)), g.n + ': an animation should sit under the sentence with its moves: ' + p.play);
 // what the captions say about the goal pictures
@@ -336,27 +500,48 @@ check(allCentres(pic0(4)) && crossOK(pic0(4), ['DF', 'DR', 'DB']), 'step 4 goal 
   check(c.every((x) => { const show = C.stickerShown(x, 0, m); return show === ((isCentre(x) && ['D', 'U'].includes(homeFace(x))) || (isWing(x) && x.home[1] === -E && x.home[2] === E)); }), 'mask only: shows the wrong pieces');
   check(C.posList('F:c', E).length === 4 && C.posList('UF:e', E).length === 2 && C.posList('F:c1', E)[0].join() === '-0.5,0.5,1.5' && C.posList('U:c3', E)[0].join() === '-0.5,1.5,0.5' && C.posList('D:c1', E)[0].join() === '-0.5,-1.5,0.5', 'place names'); }
 
+// the top views and the flat top pictures are drawn for the 4x4 (4 x 4 stickers on top), not for a 3x3: count the coloured stickers
+{ const fake = () => { const fills = []; let cur = null; return { fills, beginPath() {}, rect() {}, roundRect() {}, stroke() {}, fill() { fills.push(this.fillStyle); }, set fillStyle(v) { cur = v; }, get fillStyle() { return cur; } }; };
+  const a = fake(); C.drawPic(a, 200, 200, { n: 4, top: true, cap: 'x' });
+  const b = fake(); C.drawPic(b, 200, 200, { n: 4, top: 'net', cap: 'x' });
+  check(a.fills.length === 16 + 16, 'top view of a 4x4: 16 top stickers and 16 side strips, found ' + a.fills.length);
+  check(b.fills.length === 16 + 4 * 4 * 2, 'flat top picture of a 4x4: 16 top stickers and 2 rows on each side, found ' + b.fills.length);
+  const c3 = fake(); C.drawPic(c3, 200, 200, { top: true, cap: 'x' });
+  check(c3.fills.length === 9 + 12, 'top view of a 3x3 stays 3 x 3');
+  const steps8 = steps[8].pics.find((p) => p.at === 0).f[0], d = fake(); C.drawPic(d, 200, 200, steps8);
+  const yellow = a.fills[0]; // the first top sticker of a solved cube
+  check(d.fills.filter((x) => x === yellow).length === 12, 'step 8 goal: the yellow cross in colour (4 centre and 8 edge stickers)'); }
+
 // ---------- 4. letters, practice, videos, links, no credits ----------
 { const t = steps[0].t.join(' ');
-  for (const w of ['Rw', 'Uw', 'Lw', '2R', '2R2', 'x', 'y']) check(new RegExp('(^|[^\\w])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^\\w]|$)').test(t), 'letters: ' + w + ' is not explained');
-  const used = new Set(); for (const g of steps) for (const k of g.c) for (const tk of k.a[0].m.split(' ')) used.add(tk.replace(/['2]$/, '').replace(/^2(?=[RLUDFB]$)/, '2'));
+  for (const w of ['R', 'L', 'U', 'D', 'F', 'B', "R'", 'Rw', 'Uw', 'Lw', '2R', '2R2', 'r', 'l', 'x', 'y']) check(new RegExp('(^|[^\\w])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^\\w]|$)').test(t), 'letters: ' + w + ' is not explained');
+  const used = new Set(); for (const g of steps) for (const k of g.c) for (const tk of k.a[0].m.replace(/[()]/g, '').split(' ')) used.add(tk.replace(/['2]$/, '').replace(/^2(?=[RLUDFB]$)/, '2'));
   const app = fs.readFileSync(dir + '/app.js', 'utf8'), line = (app.match(/'4x4': \[\['basic'[^\n]*/) || [''])[0];
   check(/Wide turns/.test(line) && /Inner layers/.test(line) && /ROT\]/.test(line), 'move practice: the 4x4 has wide turns, inner layers and whole-cube turns');
   for (const u of used) check(/^[RLUDFB]$/.test(u) || /^[RLUDFB]w$/.test(u) || /^2[RLUDFB]$/.test(u) || /^[xyz]$/.test(u), 'move practice does not cover ' + u);
   check(/target === 'DRILL' && DRILL_KINDS\[famOf\(CS\)\][^\n]*D\.puz = famOf\(CS\)/.test(app) && /const famOf = \(a\) => a\.puzzle \|\| \(a\.size && a\.size !== 3 \? a\.size \+ 'x' \+ a\.size : '3x3'\)/.test(app) && COURSE.size === 4 && !COURSE.puzzle, 'the letters button of the 4x4 course opens the 4x4 move practice (every course opens the practice of its own puzzle)');
-  check(steps[0].go.some((x) => x[0] === 'DRILL'), 'letters: a button to the move practice'); }
+  check(steps[0].go.some((x) => x[0] === 'DRILL'), 'letters: a button to the move practice');
+  // every letter any example or sentence of the course uses is explained before step 1
+  const letters = new Set(); for (const g of steps) { for (const k of g.c) for (const tk of k.a[0].m.replace(/[()]/g, '').split(' ')) letters.add(tk.replace(/['2]$/, '')); }
+  for (const u of letters) check(new RegExp('(^|[^\\w])' + u + '([^\\w]|$)').test(t) || (u === 'z'), 'letters: ' + u + ' is used but not explained before step 1');
+  check(/prime/.test(t) && /dash/.test(t) && /twice/.test(t), 'letters: the dash and the 2');
+  const r4 = steps[0].pics.find((p) => p.play === "R U R' U'"), l4 = steps[0].pics.find((p) => p.play === "L' U' L U");
+  check(!!r4 && !!l4 && r4.seq && l4.seq, 'letters: the right and left 4 moves play as a loop');
+  check(same(st(Array(6).fill("R U R' U'").join(' ')), st('')), 'the right 4 moves 6 times: back to the start');
+  check(!/3x3 course|3x3 first|learn them first/i.test(JSON.stringify(COURSE.intro) + steps[0].t.join(' ')), 'the course does not send you to the 3x3 course first'); }
 check(COURSE.v.map((v) => v.id).join() === 'KWOZHbDdOeo,1M9DE1WyzO4', 'videos: the 2 videos the tutorial page embeds');
 { const sv = window.STEP_VIDEOS['4x4'];
-  check(!sv.v && JSON.stringify(Object.keys(sv.steps)) === JSON.stringify(['1', '2', '3', '4', '5', '6']), 'step videos for steps 1 to 6');
-  const t = { 1: 0, 2: 0, 3: 69, 4: 204, 5: 298, 6: 489 };
-  for (const k of Object.keys(t)) check(sv.steps[k][0].id === 'KWOZHbDdOeo' && sv.steps[k][1] === t[k], 'step ' + k + ': chapter time'); }
-const BEGIN = window.LEARN_SET;
-for (const [target, label] of steps[6].go) {
-  if (!/^Beginner#/.test(target)) continue;
-  const n = +target.split('#')[1], g = BEGIN.g[n];
-  check(!!g && new RegExp('^Step ' + n + ' · ').test(g.n) && label.includes('step ' + n + ':') && label.toLowerCase().includes(g.n.split(' · ')[1].toLowerCase()), 'link ' + target + ' does not match "' + label + '"');
-}
-check(steps[6].go.filter((x) => /^Beginner#/.test(x[0])).length === 6, 'links to steps 2 to 7 of the 3x3 course');
+  check(!sv.v && JSON.stringify(Object.keys(sv.steps)) === JSON.stringify(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11']), 'step videos for steps 1 to 11');
+  const t = { 1: 0, 2: 0, 3: 69, 4: 204, 5: 298, 8: 489, 10: 489 }; // the 4x4 video's chapters
+  for (const k of Object.keys(t)) check(sv.steps[k][0].id === 'KWOZHbDdOeo' && sv.steps[k][1] === t[k], 'step ' + k + ': chapter time');
+  // steps 6, 7, 9 and 11 show the same part of the 3x3 video as the 3x3 course's same step
+  const bv = window.STEP_VIDEOS.Beginner.steps;
+  for (const [k, b] of [[6, 2], [7, 3], [9, 5], [11, 7]]) check(sv.steps[k][0].id === bv[b][0].id && sv.steps[k][1] === bv[b][1], 'step ' + k + ': the same video part as the 3x3 course\'s step ' + b); }
+// no button sends the learner to the 3x3 course to learn something: only one small optional link at the very end
+{ const links = []; steps.forEach((g, i) => (g.go || []).forEach((x) => { if (/^Beginner/.test(x[0])) links.push([i, x]); }));
+  check(links.length === 1 && links[0][0] === 11 && /only if you like/.test(links[0][1][1]) && links[0][1][0] === 'Beginner#2', 'only one optional link to the 3x3 course, at the end');
+  check(steps[11].go[0][0] === 'TIMER', 'the last step: the timer button comes first'); }
+{ const row = (fs.readFileSync(dir + '/app.js', 'utf8').match(/\{ id: '4x4', fam: '4x4'[^\n]*/) || [''])[0]; check(/first: \[\]/.test(row) && !/Learn the 3x3/.test(row), 'the course list does not say: learn the 3x3 first'); }
 const courseText = JSON.stringify(Object.assign({}, COURSE, { v: [] }));
 for (const w of ['J Perm', 'jperm', 'Noah', 'Richardson', 'Yau method', 'tutorial page']) check(!courseText.includes(w), 'no credits or names on the learning page: ' + w);
 // the short Yau guide no longer teaches the 4x4 a second way: only tips for later, pointing into this course
