@@ -1661,93 +1661,228 @@ c: [
 },
 ],
 },
-{
-id: 'Megaminx', n: 'Megaminx course', puzzle: 'Megaminx', alt: true,
+);
+(function () {
+const WD = "x' x'"; // white at the bottom, blue at the front, red at the right
+const YD = "x x y' x y'"; // yellow at the bottom, grey on top, orange at the front, light green at the right
+const BD = "x x y' x"; // blue at the bottom, grey on top, light green at the front, pink at the right
+const GD = "x x y y x'"; // green at the bottom, grey on top, cream at the front, light blue at the right (also: the grey-top hold)
+const GT = GD; // grey on top
+const GB = "y' x y'"; // grey at the bottom, orange at the front, light blue at the right
+const M4 = "R U R' U'", IR = "U R U R' U' F' U' F U", IR2 = "U' F' U' F U R U R' U'";
+const times = (k) => Array(k).fill(M4).join(' ');
+const STAR = "F U R U' R' F'", STAR2 = "F R U R' U' F'", LINE = "R U R' U R U3 R'";
+const FWD = "R U R'", BACK = "R U' R'";
+const DONE2 = 'c W* G-R B-R G-P B-Y P-Y'; // what is done before step 3
+const MZ = 'Megaminx', I = (m) => m.split(' ').reverse().map((t) => (t.includes("'") ? t.replace("'", '') : t.replace(/^([A-Za-z]+)/, "$1'"))).join(' ');
+const P = (s, more) => Object.assign({ pz: MZ, s }, more || {}); // a picture frame
+window.MORE_SETS.push({
+id: 'Megaminx', n: 'Megaminx course', puzzle: 'Megaminx',
 intro: [
-'The Megaminx has 12 faces with five sides each. It looks scary, but if you can solve a 3x3 layer by layer you already know almost everything: it is the same idea with more pieces.',
-'You build it from the white face upwards, ring by ring. Only the last face needs new algorithms.',
+'The Megaminx has 12 faces. Each face has five sides. It looks hard, but you only need a few short move groups, and you learn all of them here. You need no other puzzle first.',
+'You start with white. Then you build the faces next to it, one after another. The grey face comes last.',
 ],
 g: [
-{
-n: 'Megaminx · Step 1 · The moves',
+{ n: 'Megaminx · Before you start · Letters and the 4 moves',
 t: [
-'Hold the Megaminx with one face towards you and one face on top. F is the face towards you, U the face on top, R the face at the upper right, L the face at the upper left. D is the face at the lower right, below R.',
-'A letter alone turns that face clockwise by one fifth of a circle. With an apostrophe it turns the other way. A number means: do it that many times, so F2 is F twice and F\'2 is F\' twice.',
-'Good to know: the scrambles in the timer are written differently (R++, D--). Those turn almost the whole puzzle at once and are only used for mixing.',
+'Hold the Megaminx so that one corner points at you. Look at that corner.',
+'The face on the left of the corner is F (front). The face on the right is R (right). The face on top is U (up).',
+'Under F and R is one more face: D (down). Left of F, on top, is L (left).',
+'A letter alone means: turn that face one step, the way the hands of a clock go when you look straight at it. One step is one fifth of a full turn.',
+'A dash (\') means: turn the other way. Say "prime". R\' is "R prime".',
+'A number after the letter means: do it that many times. F\'2 is F\' two times. U3 is U three times.',
+'y means: turn the whole puzzle, not one face. The right face comes to the front. Hold it the new way and go on.',
+'You need one thing in many steps: the 4 moves.',
+'The 4 moves: R U R\' U\'. Right face up, top to the left, right face down, top to the right.',
+'Do the 4 moves 6 times in a row: your puzzle looks like before again. Practise until your hands know them.',
+],
+pics: [
+{ at: 1, f: [P('', { ring: ['G'], cap: 'F front' }), P('', { ring: ['R'], cap: 'R right' }), P('', { ring: ['W'], cap: 'U top' })] },
+{ at: 3, f: [P('', { turn: 'F', cap: 'F' }), P('', { turn: 'R', cap: 'R' }), P('', { turn: 'U', cap: 'U' }), P('', { turn: 'D', cap: 'D' }), P('', { side: 'L', turn: 'L', cap: 'L' })] },
+{ at: 4, f: [P('', { turn: 'R', cap: 'R' }), P('', { turn: "R'", cap: "R'" })] },
+{ at: 8, play: M4, pz: MZ, s: '' },
 ],
 c: [
-{ n: 'F — the face towards you', a: [{ m: 'F' }] },
-{ n: 'U — the face on top', a: [{ m: 'U' }] },
-{ n: 'R — upper right', a: [{ m: 'R' }] },
-{ n: 'L — upper left', a: [{ m: 'L' }] },
-{ n: 'D — lower right', a: [{ m: 'D' }] },
+{ n: 'The 4 moves', h: 'R U R\' U\'. Do it 6 times and the puzzle is back to the start.', a: [{ m: M4 }] },
 ],
 },
-{
-n: 'Megaminx · Step 2 · The first layers',
+{ n: 'Megaminx · Step 1 · The white star',
 t: [
-'Start with white. Make a star: the five white edges around the white centre, each matching the centre next to it. Then put the five white corners in. This works exactly like the white cross and the white corners on a 3x3, so no algorithm is needed.',
-'Turn the Megaminx over so white is at the bottom. Now fill the ring above it: first the edges between the side centres, then the corners above them. Use the same moves you use for the middle layer and the corners of a 3x3.',
-'Keep going upwards, ring by ring, until only the top face and the pieces around it are left.',
+'Goal: a white star on top. That is the white centre with its 5 white edges round it. Each white edge must also match the centre of the face next to it.',
+'Edges have 2 colours. Corners have 3 colours. The piece in the middle of each face is the centre. Centres never move to another place, so the centre tells you the colour of its face.',
+'Hold the Megaminx with the white centre on top.',
+'Look first: is a white edge already on top, in its right place? White faces up, and its other colour matches the centre next to it. Leave it there. If all 5 are like that, this step is already done.',
+'Pick one white edge. Look at its other colour, for example green. Its place is between the white centre and the green centre.',
+'Does the edge sit on the green face? Turn the green face until the edge comes up next to the white centre.',
+'Is the edge far away? Turn the faces at the bottom (never the white top) to bring it to the green face. Then bring it up.',
+'Did it come up with white facing out to the side? Then it is flipped. Hold it at the front and do F U\' R U. Now white faces up.',
+'Is a white edge stuck between two faces, half way down? Hold it at the front right and do R\' D\' R. Now it is lower down. Go on as above.',
+'Is a white edge on top, but in the wrong place? Turn that face two steps. Now it is lower down. Go on as above.',
+'Do this for all 5 white edges, one by one. Always check both colours of each edge.',
 ],
-c: [],
-},
-{
-n: 'Megaminx · Step 3 · Edges from the top',
-t: [
-'On the way up you often have an edge in the top layer that belongs one row lower, to the left or to the right of the face towards you. These two algorithms put it there.',
+pics: [
+{ at: 1, f: [P('', { mask: 'W-G', ring: ['W-G'], cap: 'edge: 2 colours' }), P('', { mask: 'W-G-R', ring: ['W-G-R'], cap: 'corner: 3 colours' }), P('', { mask: 'c', ring: ['W', 'G', 'R'], cap: 'centres' })] },
+{ at: 5, seq: true, f: [P(I("F'2"), { mask: 'c W*', ring: ['W-G'], turn: "F'2", cap: "F'2" }), P('', { mask: 'c W*', ring: ['W-G'], cap: 'done' })] },
+{ at: 6, seq: true, f: [P(I("D F'2"), { mask: 'c W*', ring: ['W-G'], turn: 'D', cap: 'D' }), P(I("F'2"), { mask: 'c W*', ring: ['W-G'], cap: 'on the green face' })] },
+{ at: 7, seq: true, f: [P(I("F U' R U"), { mask: 'c W*', ring: ['W-G'], cap: 'flipped' }), P('', { mask: 'c W*', ring: ['W-G'], cap: "after F U' R U" })] },
+{ at: 8, seq: true, f: [P(I("R' D' R F'2"), { mask: 'c W*', ring: ['W-G'], cap: 'stuck' }), P(I("F'2"), { mask: 'c W*', ring: ['W-G'], cap: "after R' D' R" })] },
 ],
 c: [
-{ n: 'Edge goes down to the left', a: [{ m: "F' R' F'2 R F" }] },
-{ n: 'Edge goes down to the right', a: [{ m: "F L F2 L' F'" }] },
+{ n: 'Edge on the green face', h: 'Green faces you, white faces down. F\'2 brings it up.', a: [{ m: "F'2" }] },
+{ n: 'Edge far away', h: 'D brings it to the green face. Then F\'2 brings it up.', a: [{ m: "D F'2" }] },
+{ n: 'It came up flipped', h: 'White faces you, not up. F U\' R U turns it the right way.', a: [{ m: "F U' R U" }] },
+{ n: 'Stuck half way down', h: 'R\' D\' R takes it down to the green face. Then F\'2 brings it up.', a: [{ m: "R' D' R F'2" }] },
+{ n: 'On top in the wrong place', h: 'R\'2 takes it down. D\' brings it to the green face. F\'2 brings it up.', a: [{ m: "R'2 D' F'2" }] },
 ],
 },
-{
-n: 'Megaminx · Step 4 · The star on top',
+{ n: 'Megaminx · Step 2 · White corners and the next edges',
 t: [
-'Only the last face is left. In the pictures it is grey. First turn the five top edges so that grey faces up and you see a grey star.',
-'Each algorithm flips two of the top edges. Look at the picture to see which two. Use them, turning the top in between, until the star is complete.',
+'Goal: the whole white face, and then the 5 edges just above it.',
+'Turn the Megaminx over: white is now at the bottom.',
+'Look first: are all white corners in their places, white facing down, and the side colours matching? Then go on with the edges below.',
+'Find a corner with white on it in the top part. Look at its other two colours. Its place is between the centres of those two colours.',
+'Hold the puzzle so that this place is at the front right of the bottom.',
+'Bring the corner to the spot just above it: the front right of the top. Turn only faces that do not touch white, so nothing white moves.',
+'Now do the 4 moves (R U R\' U\'). Look at the corner. Do the 4 moves again until white faces down. That is 1, 3 or 5 times.',
+'Is a white corner at the bottom, but wrong? Hold it at the front right and do the 4 moves once. Now it is in the top. Go on as above.',
+'Now the 5 edges just above the white face. Each has two of these colours: green, red, blue, yellow, purple. Find one in the top part.',
+'Hold the puzzle so that its place is at the front right, between the two centres of its colours.',
+'Bring the edge to the front of the top, its front colour matching the front centre. Do U R U R\' U\' F\' U\' F U.',
+'Or bring it to the right of the top, its right colour matching the right centre. Do U\' F\' U\' F U R U R\' U\'. Again, turn only faces that do not touch white.',
+'Is an edge stuck in its place but the wrong way round, or in a wrong place? Put any top edge there with the same moves. Now the stuck edge is in the top. Go on as above.',
+],
+pics: [
+{ at: 5, seq: true, f: [P(WD + ' ' + I(times(1)), { low: true, mask: 'c W*', ring: ['W-B-R'], cap: 'front right of the top' }), P(WD, { low: true, mask: 'c W*', ring: ['W-B-R'], cap: 'after the 4 moves' })] },
+{ at: 6, low: true, play: times(3), pz: MZ, s: WD + ' ' + I(times(3)), mask: 'c W*' },
+{ at: 10, seq: true, f: [P(WD + ' ' + I(IR), { low: true, mask: 'c W* B-R', ring: ['B-R'], cap: 'front matches' }), P(WD, { low: true, mask: 'c W* B-R', ring: ['B-R'], cap: 'after the moves' })] },
+{ at: 10, low: true, play: IR, pz: MZ, s: WD + ' ' + I(IR), mask: 'c W* B-R' },
+{ at: 11, seq: true, f: [P(WD + ' ' + I(IR2), { low: true, mask: 'c W* B-R', ring: ['B-R'], cap: 'right matches' }), P(WD, { low: true, mask: 'c W* B-R', ring: ['B-R'], cap: 'after the moves' })] },
 ],
 c: [
-{ n: 'Star, first algorithm', a: [{ m: "F U R U' R' F'" }] },
-{ n: 'Star, second algorithm', a: [{ m: "F R U R' U' F'" }] },
+{ n: 'White faces right', end: WD, h: 'The 4 moves once.', a: [{ m: times(1) }] },
+{ n: 'White faces up', end: WD, h: 'The 4 moves 3 times.', a: [{ m: times(3) }] },
+{ n: 'White faces you', end: WD, h: 'The 4 moves 5 times.', a: [{ m: times(5) }] },
+{ n: 'Edge goes in to the right', end: WD, h: 'The front colour matches the centre under it.', a: [{ m: IR }] },
+{ n: 'Edge comes in from the right', end: WD, h: 'The right colour matches the right centre.', a: [{ m: IR2 }] },
 ],
 },
-{
-n: 'Megaminx · Step 5 · Top edges in place',
+{ n: 'Megaminx · Step 3 · One face after another',
 t: [
-'Now move the star edges to their places, so that each one also matches the side centre below it. Each algorithm moves three edges round and leaves the edges above the right face and the back right face alone.', 'Turn the top until two neighbouring edges fit. Hold the puzzle so that they are the edges above the right face and the back right face, and do the first case. If not all five fit yet, do it once more (the second case does the same as the first one done twice). If no turn of the top gives two neighbouring edges that fit, turn it so that exactly one edge fits, hold the puzzle so that this edge is above the left face, do the first case and look again.',
+'Now build the faces next to white, one after another. Each face is done like the white one: first its star, then its corners, then the edges between them. Never break what is done.',
+'A good order: yellow, then blue, then red. Then purple and green, in either order.',
+'Hold the face you build at the bottom. Grey is often on top: that part is still mixed, so you can turn the top freely.',
+'The corners and the edges between them go in exactly like in step 2: corner at the front right of the top, then the 4 moves 1, 3 or 5 times; edge with U R U R\' U\' F\' U\' F U or U\' F\' U\' F U R U R\' U\'.',
+'The star pieces are harder. Their places are at the bottom, far from the top. So you first bring the empty place up.',
+'Find the star piece. Hold the puzzle so that its other colour is the right face (R). Turn R one step: the empty star place comes up to the front right.',
+'Now it is a normal place, like in step 2. Bring the piece in with one of the two edge moves. Then turn R back (R\'). The piece goes down into the star.',
+'Look at the top after the first turn. Did a finished piece come up? Then turn back. Hold the other colour at the front instead (F) and start with F\'. At the end turn F back.',
+'The last faces are the trickiest: many pieces round them are done. Use this trick, and always check that every finished piece is back at the end.',
+'Is a piece stuck in a wrong place? Put any piece from the top there with the same moves. Now the stuck piece is in the top.',
+'When the five faces next to white are done, only the grey face and the pieces round it are left.',
+],
+pics: [
+{ at: 2, f: [P(YD, { low: true, mask: DONE2, cap: 'yellow at the bottom' })] },
+{ at: 5, seq: true, f: [P(YD + ' ' + I("R " + IR + " R'"), { low: true, mask: DONE2 + ' LG-Y', ring: ['LG-Y'], turn: 'R', cap: 'R' }), P(YD + ' ' + I(IR + " R'"), { low: true, mask: DONE2 + ' LG-Y', ring: ['LG-Y'], cap: 'the place is up' })] },
+{ at: 6, low: true, play: "R " + IR + " R'", pz: MZ, s: YD + ' ' + I("R " + IR + " R'"), mask: DONE2 + ' LG-Y' },
+{ at: 7, low: true, play: "F' " + IR2 + " F", pz: MZ, s: BD + ' ' + I("F' " + IR2 + " F"), mask: DONE2 + ' Y* B-LG' },
+{ at: 3, seq: true, f: [P(YD + ' ' + I(times(1)), { low: true, mask: DONE2 + ' LG-O-Y', ring: ['LG-O-Y'], cap: 'corner' }), P(YD + ' ' + I(IR), { low: true, mask: DONE2 + ' Y* LG-O', ring: ['LG-O'], cap: 'edge' })] },
 ],
 c: [
-{ n: 'Three edges go round', a: [{ m: "R U R' U R U3 R' U" }] },
-{ n: 'Three edges go round the other way', a: [{ m: "U' R U2 R' U' R U' R'" }] },
+{ n: 'Yellow corner', end: YD, h: 'Like a white corner: the 4 moves once.', a: [{ m: times(1) }] },
+{ n: 'Yellow edge', end: YD, h: 'Like the edges of step 2.', a: [{ m: IR }] },
+{ n: 'Star piece: R first', end: YD, h: 'R brings the empty place up. The edge moves put the piece in. R\' takes it down.', a: [{ m: "R " + IR + " R'" }] },
+{ n: 'Star piece: F first', end: BD, h: 'R would lift a finished piece here. So F\' first, and F at the end.', a: [{ m: "F' " + IR2 + " F" }] },
+{ n: 'Last face: star piece', end: GD, h: 'The green face, last. R first, R\' at the end.', a: [{ m: "R " + IR + " R'" }] },
+{ n: 'Last face: the other star piece', end: GD, h: 'Here F\' first, F at the end.', a: [{ m: "F' " + IR2 + " F" }] },
 ],
 },
-{
-n: 'Megaminx · Step 6 · Top corners in place',
+{ n: 'Megaminx · Step 4 · The grey star',
 t: [
-'Next the corners. Do not look at how they are twisted yet, only at whether each corner sits between its three colours. Each algorithm moves three corners round.', 'Do not turn the top now, or the edges move out again: turn the whole puzzle instead. If two neighbouring corners fit, hold the puzzle so that they are the two top corners of the right face and do the first case, and once more if not all five fit yet. If only one corner fits, hold it at the front right. If two corners fit that are not neighbours, hold one at the back right (between the right face and the face behind it) and the other at the back left. Do the first case, and once more if still no two neighbouring corners fit. If no corner fits, do the first case from any side. Then look again.',
+'Only the grey face is left. Hold the Megaminx with grey on top.',
+'Goal: a grey star. All 5 grey edges have grey facing up. They do not need to match the sides yet.',
+'Look first: do all 5 grey edges show grey on top? Then this step is already done.',
+'Two edges without grey on top, next to each other: hold them at the front and at the right. Do F U R U\' R\' F\'.',
+'Two edges without grey on top, not next to each other: hold one at the front and one at the back right. Do F R U R\' U\' F\'.',
+'Four edges without grey on top: fix two of them with one of these. Then fix the other two.',
+],
+pics: [
+{ at: 3, seq: true, f: [P(GT + ' ' + I(STAR), { mask: 'Gy*', cap: 'front and right' }), P(GT, { mask: 'Gy*', cap: "after F U R U' R' F'" })] },
+{ at: 4, seq: true, f: [P(GT + ' ' + I(STAR2), { mask: 'Gy*', cap: 'front and back right' }), P(GT, { mask: 'Gy*', cap: "after F R U R' U' F'" })] },
+{ at: 3, play: STAR, pz: MZ, s: GT + ' ' + I(STAR), mask: 'Gy*' },
 ],
 c: [
-{ n: 'Three corners go round', a: [{ m: "L' U2 R U'2 L U2 R' U'2" }] },
-{ n: 'Three corners go round the other way', a: [{ m: "R U'2 L' U2 R' U'2 L U2" }] },
+{ n: 'Two next to each other', end: GT, h: 'Front and right.', a: [{ m: STAR }] },
+{ n: 'Two not next to each other', end: GT, h: 'Front and back right.', a: [{ m: STAR2 }] },
+{ n: 'Four wrong', end: GT, h: 'One pair, turn the top, then the other pair.', a: [{ m: STAR + ' U ' + STAR2 }] },
 ],
 },
-{
-n: 'Megaminx · Step 7 · Twist the last corners',
+{ n: 'Megaminx · Step 5 · Line up the star',
 t: [
-'The last step uses four moves again and again: R\' D\' R D. Hold a twisted corner at the front right of the top. Do the four moves twice, or four times, until grey is on top.',
-'The rest of the Megaminx looks scrambled now. Do not panic and do not turn the whole puzzle! Turn only the top (U) to bring the next twisted corner to the front right, and repeat. When the last corner is done, everything else is solved again.',
+'Goal: each grey edge also matches the centre of the face next to it.',
+'Turn the top and count how many grey edges match their side centre. Stop where most of them match.',
+'All 5 match: this step is done.',
+'Two match, next to each other: hold them at the front and the left. Do R U R\' U R U3 R\'. Not solved yet? Do it once more.',
+'Two match, but not next to each other: turn the top one step to the right and look. If one edge matches now, keep it. If not, turn the top one step to the left instead: now one matches.',
+'Turn the whole puzzle so that this edge is at the front. Do R U R\' U R U3 R\'. Look: does the edge next to it match now too? If not, do it once more. Now two next to each other match. Go on as above.',
+'Only one can match, whichever way you turn the top? Do R U R\' U R U3 R\' from anywhere. Then look again.',
+],
+pics: [
+{ at: 3, seq: true, f: [P(GT + ' ' + I(LINE), { mask: 'Gy* c', cap: 'front and left match' }), P(GT, { mask: 'Gy* c', cap: "after R U R' U R U3 R'" })] },
+{ at: 3, play: LINE, pz: MZ, s: GT + ' ' + I(LINE), mask: 'Gy* c' },
 ],
 c: [
-{ n: 'Twist the corner one way', h: 'The four moves, twice.', a: [{ m: "R' D' R D R' D' R D" }] },
-{ n: 'Twist the corner the other way', h: 'The four moves, four times.', a: [{ m: "R' D' R D R' D' R D R' D' R D R' D' R D" }] },
-{ n: 'Two corners, start to finish', a: [{ m: "R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'" }] },
+{ n: 'Two next to each other, once', end: GT, h: 'The two edges at the front and the left.', a: [{ m: LINE }] },
+{ n: 'Two next to each other, twice', end: GT, h: 'Not solved after once: do it again.', a: [{ m: LINE + ' ' + LINE }] },
+{ n: 'Two not next to each other', end: GT, h: 'U makes one match at the front. The sequence twice: now its neighbour matches too. Then y, and the sequence twice more.', a: [{ m: 'U ' + LINE + ' ' + LINE + ' y ' + LINE + ' ' + LINE }] },
+],
+},
+{ n: 'Megaminx · Step 6 · Turn the grey corners',
+t: [
+'Goal: every grey corner has grey on the grey face. The corners do not need to be in their places yet.',
+'Turn the Megaminx over: grey is now at the bottom.',
+'Look first: do all grey corners show grey at the bottom? Then this step is done.',
+'Hold the puzzle so that a grey corner that is not done is at the front right of the bottom.',
+'Do the 4 moves (R U R\' U\'). Look at the corner. Do the 4 moves again until grey faces down. That is 2 or 4 times. Always finish all 4 moves.',
+'Do not be afraid: the rest of the puzzle looks mixed now. It comes back at the end.',
+'Turn only the bottom (not the whole puzzle) to bring the next corner that is not done to the front right. Do the 4 moves again until its grey faces down.',
+'When the last corner is done, everything else comes back too. Turn the bottom if needed.',
+'Mistakes that happen often: a move is missing, or you turned the whole puzzle instead of only the bottom.',
+],
+pics: [
+{ at: 3, f: [P(GB + ' ' + I(times(2)), { low: true, mask: 'Gy*', ring: ['Gy-LB-O'], cap: 'not done, front right' })] },
+{ at: 4, low: true, play: times(2), pz: MZ, s: GB + ' ' + I(times(2)), mask: 'Gy*' },
+],
+c: [
+{ n: 'Grey faces right', end: GB, h: 'The 4 moves 2 times.', a: [{ m: times(2) }] },
+{ n: 'Grey faces you', end: GB, h: 'The 4 moves 4 times.', a: [{ m: times(4) }] },
+],
+},
+{ n: 'Megaminx · Step 7 · Corners to their places',
+t: [
+'Goal: every grey corner in its place. Then the puzzle is solved. Keep grey at the bottom.',
+'You use two short move groups. Forward: R U R\'. That is the first 3 of the 4 moves. It takes the corner at the front right of the bottom up.',
+'Backward: R U\' R\'. It puts a corner from the top down into the front right of the bottom.',
+'Start at any corner that is not in its place: turn the bottom to bring it to the front right. Do forward.',
+'Now look at the top: one corner up there shows grey. Read its two other colours.',
+'Turn only the bottom until the place between the grey edges of those two colours is at the front right.',
+'Do the other move group: backward after forward, forward after backward.',
+'Look again at the top for the corner that shows grey, and go on like this. They always change: forward, backward, forward, backward.',
+'No corner up there shows grey? Turn the bottom to bring any corner that is not in its place to the front right, and do the next move group.',
+'Forgot which one is next? Look at the top face. If it looks mostly mixed, do backward. If it looks mostly solved, do forward.',
+'Go on until every corner is in its place. Turn the bottom at the end. The Megaminx is solved!',
+],
+pics: [
+{ at: 1, low: true, play: FWD, pz: MZ, s: GB, mask: 'Gy*' },
+{ at: 2, low: true, play: BACK, pz: MZ, s: GB + ' ' + I(BACK), mask: 'Gy*' },
+],
+c: [
+{ n: 'Forward', end: GB + ' ' + FWD, h: 'R U R\': the corner goes up.', a: [{ m: FWD }] },
+{ n: 'Backward', end: GB, h: 'R U\' R\': a corner comes down.', a: [{ m: BACK }] },
 ],
 },
 ],
-},
-);
+});
+})();
 ;
 (function () {
 window.MORE_SETS = window.MORE_SETS || [];
@@ -1991,7 +2126,7 @@ Beginner: { tops: { 0: [V.jpN, 0, 'Watch this step: the letters'] }, steps: { 0:
 '6x6': { v: V.jp6, steps: { 1: [V.jp6, 0], 2: [V.jp6, 47], 3: [V.jp6, 134], 4: [V.jp6, 286], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp6, 557], 9: [V.jp3, 388], 10: [V.jp6, 595], 11: [V.jp3, 501] } }, // chapters (read 2026-12-21): white centre 0:00, yellow centre 0:47, remaining centres 2:14, basic edge pairing 4:46, edge parity 8:02, 3x3 stage and parity 8:57; inside that chapter, from the transcript: the flipped edge 9:17, the corner case 9:55
 Pyraminx: { v: V.pxP, steps: { 2: [V.pxP, 13], 3: [V.pxP, 80], 4: [V.pxP, 291] } },
 Skewb: { v: V.pxS, steps: { 2: [V.pxS, 30], 3: [V.pxS, 293], 4: [V.pxS, 354], 5: [V.pxS, 384] } },
-Megaminx: { v: V.jpM, steps: { 2: [V.jpM, 0], 3: [V.jpM, 70], 4: [V.jpM, 178], 5: [V.jpM, 229] } },
+Megaminx: { v: V.jpM, steps: { 1: [V.jpM, 0], 2: [V.jpM, 28], 3: [V.jpM, 69], 4: [V.jpM, 179], 5: [V.jpM, 228], 6: [V.jpM, 306], 7: [V.jpM, 356] } }, // from the transcript (2026-12-22): white star 0:00, white corners and edges 0:28, face by face 1:09 (the last face 2:02), grey star 2:59, line up the star 3:48, turn the grey corners 5:06, corners to their places 5:56
 'Square-1': { v: V.blQ, steps: { 1: [V.blQ, 27], 2: [V.blQ, 175], 3: [V.blQ, 175], 5: [V.blQ, 336], 6: [V.blQ, 409], 7: [V.blQ, 490], 8: [V.blQ, 559], 9: [V.blQ, 646] } },
 Clock: { v: V.jpC, steps: { 1: [V.jpC, 0], 3: [V.jpC, 33], 4: [V.jpC, 95], 5: [V.jpC, 146] } },
 CFOP2: { steps: { 1: [V.jpX, 0], 3: [V.jpF, 0] } },
@@ -2100,7 +2235,7 @@ const PATH = [
 { id: 'Skewb-L5C', m: 'Skewb', p: 2, lv: 1, first: ['Skewb-algs'], next: ['Skewb-Intermediate'], line: 'The last five centres in one go.', text: 'L5C means "last five centres". When all corners are solved and only centres are wrong, one algorithm moves them to their places. Some cases need a set-up move first. It replaces the two centre steps of the course.' },
 { id: 'Skewb-Intermediate', m: 'Skewb', p: 3, lv: 2, first: ['Skewb-algs'], next: ['Skewb-Sarah'], line: 'Short chains of sledgehammers and hedgeslammers.', text: 'Each case is solved with a sledgehammer or a hedgeslammer, or a short chain of them with a turn of the whole Skewb in between. A good step before the advanced set. For advanced solvers.' },
 { id: 'Skewb-Sarah', m: 'Skewb', p: 4, lv: 3, first: ['Skewb-Intermediate', 'Skewb-L5C'], next: [], line: 'Everything after the first side in one go.', text: 'After the first side, one algorithm solves the rest of the Skewb: the top corners and the centres together. More than a hundred cases, for experts.' },
-{ id: 'Megaminx-algs', m: 'Megaminx', p: 1, lv: 1, first: ['Megaminx'], next: ['Megaminx-4LLL'], line: 'The cases of the Megaminx course.', text: 'The moves of the Megaminx course in one place: edges from the top and the steps of the last face. With them you can solve the Megaminx.' },
+{ id: 'Megaminx-algs', m: 'Megaminx', p: 1, lv: 1, first: ['Megaminx'], next: ['Megaminx-4LLL'], line: 'The cases of the Megaminx course.', text: 'The moves of the Megaminx course in one place: the white star, the corners and edges, the faces one by one and the steps of the grey face. With them you can solve the Megaminx.' },
 { id: 'Megaminx-4LLL', m: 'Megaminx', p: 2, lv: 1, first: ['Megaminx-algs'], next: ['Megaminx-OLL'], line: 'The last face in four steps.', text: 'The last face in four looks: turn the edges up, turn the corners up, put the edges in place, put the corners in place. A good step after the course.' },
 { id: 'Megaminx-OLL', m: 'Megaminx', p: 3, lv: 3, first: ['Megaminx-4LLL'], next: ['Megaminx-PLL'], line: 'The first two of the four steps in one go.', text: 'One algorithm turns all pieces of the last face the right way up, instead of edges first and corners after. A very large set, for experts.' },
 { id: 'Megaminx-PLL', m: 'Megaminx', p: 4, lv: 3, first: ['Megaminx-4LLL'], next: [], line: 'The last two of the four steps in one go.', text: 'One algorithm moves all pieces of the last face to their places, instead of edges first and corners after. A very large set, for experts.' },
@@ -2141,7 +2276,7 @@ const COURSE_PATH = [
 { id: 'Pyraminx', fam: 'Pyraminx', grp: 'main', p: 1, first: [], next: ['Pyra-1flip', 'Pyraminx-Keyhole'], line: 'Easier than the 3x3: many people solve it on their first day.', text: 'At the end you can solve this puzzle on your own.' },
 { id: 'Pyra-1flip', fam: 'Pyraminx', grp: 'main', p: 2, first: ['Pyraminx'], next: ['Pyraminx-L3C', 'Pyraminx-L4E'], line: 'After the course: a faster way that starts with the top.', text: 'At the end you solve the Pyraminx a faster way, top first.' },
 { id: 'Skewb', fam: 'Skewb', grp: 'main', p: 1, first: [], next: ['Skewb-L5C'], line: 'A cube that turns around its corners. First side, top corners, then centres.', text: 'At the end you can solve this puzzle on your own.' },
-{ id: 'Megaminx', fam: 'Megaminx', grp: 'main', p: 1, first: [], next: ['Mega-S2L', 'Megaminx-4LLL'], line: '12 faces, but the same idea as the 3x3.', text: 'At the end you can solve this puzzle on your own.' },
+{ id: 'Megaminx', fam: 'Megaminx', grp: 'main', p: 1, first: [], next: ['Mega-S2L', 'Megaminx-4LLL'], line: 'Twelve faces, built one by one, starting with white.', text: 'At the end you can solve this puzzle on your own.' },
 { id: 'Mega-S2L', fam: 'Megaminx', grp: 'main', p: 2, first: ['Megaminx'], next: ['Megaminx-4LLL'], line: 'After the course: a tidy order for the middle part, with no new algorithms.', text: 'At the end you solve the middle part in the order fast solvers use.' },
 { id: 'Square-1', fam: 'Square-1', grp: 'main', p: 1, first: [], next: ['Sq1-Vandenbergh', 'Square-1-algs'], line: 'A puzzle that changes its shape. First back to a cube, then the colours.', text: 'At the end you can solve this puzzle on your own.' },
 { id: 'Sq1-Vandenbergh', fam: 'Square-1', grp: 'main', p: 2, first: ['Square-1'], next: ['Square-1-CO', 'Square-1-CS'], line: 'After the course: the same steps, each in one look.', text: 'At the end you know the order fast solvers use and which algorithm sets to learn for each step.' },

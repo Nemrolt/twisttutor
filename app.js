@@ -2807,7 +2807,7 @@
     S.moves = readMoves(all);
     if (X.puz) { S.moves.puz = X.puz; S.moves.paint = X.pst.slice(); }
     $('title').textContent = 'Solution · ' + nMoves(S.moves.length);
-    $('group').textContent = X.puz === 'Megaminx' ? tapWord('The way the Megaminx course teaches it. Tap a step to jump to it.') : X.puz || X.size === 2 ? 'The fewest moves possible.' : X.size === 4 ? tapWord('The way the 4x4 course teaches it. Tap a step to jump to it.') : X.size === 5 ? tapWord('The way the 5x5 course teaches it. Tap a step to jump to it.') : tapWord('The beginner method, step by step. Tap a step to jump to it.');
+    $('group').textContent = X.puz === 'Megaminx' ? tapWord('Step by step, in the same order as the Megaminx course. Tap a step to jump to it.') : X.puz || X.size === 2 ? 'The fewest moves possible.' : X.size === 4 ? tapWord('The way the 4x4 course teaches it. Tap a step to jump to it.') : X.size === 5 ? tapWord('The way the 5x5 course teaches it. Tap a step to jump to it.') : tapWord('The beginner method, step by step. Tap a step to jump to it.');
     X.from = [];
     let n = 0;
     for (const s of X.result) {
@@ -2901,7 +2901,7 @@
     };
     if (X.result && X.puz === 'Megaminx') {
       backRow();
-      el('p', '', 'Your Megaminx, solved the way the Megaminx course teaches it: the bottom face first, then upwards ring by ring, the top face last. Press Play, or go move by move with Next and copy each turn.');
+      el('p', '', 'Your Megaminx, solved step by step: the bottom face first, then upwards ring by ring, the top face last. Press Play, or go move by move with Next and copy each turn.');
       X.result.forEach((s, i) => {
         const b = el('button', 'btn edge'), t = document.createElement('span'), m = document.createElement('small');
         t.textContent = s.name;
@@ -2912,7 +2912,7 @@
       });
       el('p', '', 'The letters: U is the top, F the front, R the upper right, L the upper left, BR and BL the two upper faces at the back. D is the lower right, DL the lower left, DBR, DBL and DB the lower faces at the back, Bo the bottom. A 2 after a letter means: turn twice.');
       el('p', '', 'When a turn is on a side you cannot see, the picture turns to show it. Look at the colours of the centres to find that side on your puzzle.');
-      el('p', '', 'This is not the shortest solution — it is the one you can learn. The last four steps use the algorithms from the Megaminx course.');
+      el('p', '', 'This is not the shortest solution — it is one you can follow step by step. Its moves can be different from the course.');
       box.appendChild(wrap);
       return;
     }
@@ -2970,7 +2970,7 @@
       row.append(go, clear);
       if (X.msg) el('p', 'warn', X.msg);
       el('p', '', tapWord('Hold your puzzle any way you like and keep it that way. Pick a colour, then tap every sticker of that colour. Drag the puzzle to see the other sides. Tap a sticker again to clear it.'));
-      if (X.puz === 'Megaminx') { el('p', '', 'Start with the twelve centres. After that, stickers that can only be one colour fill themselves in.'); el('p', '', 'The face on top is solved last, as in the Megaminx course.'); }
+      if (X.puz === 'Megaminx') { el('p', '', 'Start with the twelve centres. After that, stickers that can only be one colour fill themselves in.'); el('p', '', 'The face on top is solved last.'); }
       else if (X.puz === 'Pyraminx') el('p', '', 'The small tips count too: colour all three sides of each tip.');
       if (X.puz !== 'Megaminx') el('p', '', 'Stickers that can only be one colour fill themselves in.');
       else el('p', '', 'The solution uses the official letters, the same ones as the scrambles in the timer.');
@@ -5698,7 +5698,7 @@
     cv.width = cv.height = Math.round(px * dpr);
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    try { C.drawPic(c, px, px, cv._fr, S.scheme); } catch (e) { /* a picture that cannot be drawn stays empty */ }
+    try { if (cv._fr.pz) Z.lessonPic(c, px, px, cv._fr); else C.drawPic(c, px, px, cv._fr, S.scheme); } catch (e) { /* a picture that cannot be drawn stays empty */ }
   }
   // A looping 3D animation inside a step's text (a g.pics entry with play: the moves). Each move first shows its arrow, then turns
   // slowly; at the end it waits and starts again. It runs only while it is on screen, and not with the "reduce motion" setting
@@ -5706,6 +5706,7 @@
   const ANIM = 210;
   const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function lessonAnim(pic, to) {
+    if (pic.pz) { puzzleAnim(pic, to); return; }
     const fig = document.createElement('figure'), cv = document.createElement('canvas'), line = document.createElement('div'), btn = document.createElement('button');
     fig.className = 'lanim';
     cv.style.width = cv.style.height = ANIM + 'px';
@@ -5752,11 +5753,55 @@
     if ('IntersectionObserver' in window) new IntersectionObserver((es) => { for (const e of es) { st.seen = e.isIntersecting; if (st.seen) run(); } }).observe(cv);
     else { st.seen = true; run(); }
   }
+  // The same looping animation for a puzzle that is not a cube (Megaminx course): the moves from pic.s, drawn like its lesson pictures.
+  function puzzleAnim(pic, to) {
+    const fig = document.createElement('figure'), cv = document.createElement('canvas'), line = document.createElement('div'), btn = document.createElement('button');
+    fig.className = 'lanim';
+    cv.style.width = cv.style.height = ANIM + 'px';
+    cv.setAttribute('role', 'img');
+    cv.setAttribute('aria-label', pic.play);
+    line.className = 'lanimmoves notr';
+    const words = pic.play.split(' '), moves = Z.parse(pic.pz, pic.play), spans = words.map((w) => { const x = document.createElement('span'); x.textContent = w; line.appendChild(x); return x; });
+    btn.type = 'button';
+    btn.className = 'lanimbtn';
+    const LOOK = 450, TURN = 1000, STEP = LOOK + TURN, END = 1700, TOTAL = moves.length * STEP + END;
+    const st = { playing: !reduceMotion(), seen: false, at: 0, t0: 0, raf: 0 };
+    const ease = (f) => (f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2);
+    function paint(t) {
+      const dpr = window.devicePixelRatio || 1, px = Math.round(ANIM * dpr);
+      if (cv.width !== px) cv.width = cv.height = px;
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, ANIM, ANIM);
+      const i = Math.min(moves.length, Math.floor(t / STEP)), k = t - i * STEP;
+      const fr = { pz: pic.pz, s: [pic.s || '', ...words.slice(0, i)].join(' ').trim(), mask: pic.mask, side: pic.side, low: pic.low, zoom: 0.92 };
+      let anim = null;
+      if (i < moves.length) anim = { mv: moves[i], f: k > LOOK ? ease(Math.min(1, (k - LOOK) / TURN)) : 0 };
+      spans.forEach((x, j) => x.classList.toggle('on', j === i));
+      try { Z.lessonPic(ctx, ANIM, ANIM, fr, anim); } catch (e) { /* nothing to draw */ }
+    }
+    function tick(now) {
+      st.raf = 0;
+      if (!cv.isConnected || !st.playing || !st.seen) return;
+      st.at = (now - st.t0) % TOTAL;
+      paint(st.at);
+      st.raf = requestAnimationFrame(tick);
+    }
+    function run() { if (st.raf || !st.playing || !st.seen) return; st.t0 = performance.now() - st.at; st.raf = requestAnimationFrame(tick); }
+    function label() { btn.textContent = st.playing ? '⏸ Pause' : '▶ Play'; btn.setAttribute('aria-pressed', st.playing ? 'true' : 'false'); }
+    btn.onclick = () => { st.playing = !st.playing; label(); if (st.playing) run(); else { cancelAnimationFrame(st.raf); st.raf = 0; } };
+    label();
+    fig.append(cv, line, btn);
+    to.appendChild(fig);
+    paint(0);
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { for (const e of es) { st.seen = e.isIntersecting; if (st.seen) run(); } }).observe(cv);
+    else { st.seen = true; run(); }
+  }
   function lessonPics(g, i, to) {
     for (const pic of (g.pics || []).filter((x) => x.at === i)) {
       if (pic.play) { lessonAnim(pic, to); continue; }
       const row = document.createElement('div');
-      const big = (!pic.seq && pic.f.every((fr) => fr.turn || fr.top === 'net')) || pic.f.some((fr) => fr.n === 4); // pictures of single turns and top views are drawn bigger, so the arrow and the colours are easy to see; so are 4x4 pictures, whose pieces are small
+      const big = (!pic.seq && pic.f.every((fr) => fr.turn || fr.top === 'net')) || pic.f.some((fr) => fr.n === 4 || fr.pz); // pictures of single turns and top views are drawn bigger, so the arrow and the colours are easy to see; so are 4x4 pictures, whose pieces are small
       row.className = 'lpics' + (pic.seq ? ' seq' : '') + (big ? ' big' : '');
       for (const fr of pic.f) {
         const fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption');

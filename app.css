@@ -609,7 +609,7 @@ body.asking #fav, body.asking #stat, body.asking #vids { display: none; }
 .lpics.big figcaption { max-width: 106px; }
 .lanim { margin: 4px 0 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .lanim canvas { display: block; border-radius: 12px; background: var(--panel2); }
-.lanimmoves { display: flex; gap: 6px; font: 600 16px/1 ui-monospace, Menlo, Consolas, monospace; }
+.lanimmoves { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; gap: 6px; font: 600 16px/1 ui-monospace, Menlo, Consolas, monospace; }
 .lanimmoves span { padding: 5px 8px; border-radius: 6px; color: var(--dim); }
 .lanimmoves span.on { background: var(--fill); color: #fff; }
 .lanimbtn { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--edge); background: var(--panel); color: var(--text); cursor: pointer; }

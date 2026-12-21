@@ -82,7 +82,7 @@
     const iU = name([0, f, -1]), iF = name([0, f, 1]), iR = name([f, 1, 0]), iL = name([-f, 1, 0]), iD = name([0, -f, 1]);
     const iDR = N.findIndex((n, i) => i !== iU && i !== iF && i !== iR && dot(n, N[iF]) > 0.4 && dot(n, N[iR]) > 0.4);
     const spare = ['#1565d8', '#ffd500', '#ff8a1c', '#8fd16a', '#f48fb1', '#fff3b0', '#7ec8ff'];
-    const colour = N.map((_, i) => (i === iU ? W : i === iF ? G : i === iR ? R : i === iL ? '#8e44c9' : i === iD ? '#9aa0ac' : spare.pop()));
+    let colour = N.map((_, i) => (i === iU ? W : i === iF ? G : i === iR ? R : i === iL ? '#8e44c9' : i === iD ? '#9aa0ac' : spare.pop()));
     const meet = (a, d1, b, d2) => { const x = cross(d1, d2); return add(a, mul(d1, dot(cross(sub(b, a), d2), x) / dot(x, x))); };
     const st = [], faces = [];
     N.forEach((n, fi) => {
@@ -104,6 +104,11 @@
     const near = (a, b, not) => N.findIndex((n, i) => i !== iU && i !== iF && i !== iR && i !== iL && dot(n, N[a]) > 0.4 && dot(n, N[b]) > 0.4 && (not === undefined || dot(n, N[not]) < 0.4));
     const STD = { U: iU, F: iF, R: iR, L: iL, BR: near(iU, iR), BL: near(iU, iL), DR: iDR, DL: near(iF, iL, iU), D: iDR };
     const ALL = { U: iU, F: iF, R: iR, L: iL, D: iDR, DL: STD.DL, BR: STD.BR, BL: STD.BL, DBR: near(iR, STD.BR, iU), DBL: near(iL, STD.BL, iU), DB: near(STD.BR, STD.BL, iU), Bo: N.findIndex((n) => dot(n, N[iU]) < -0.99) };
+    // The usual 12-colour scheme: white opposite grey; yellow, blue, red, green and purple round white; each of those opposite its light
+    // colour (cream, light blue, orange, light green, pink).
+    const SCHEME = { U: W, Bo: '#9aa0ac', F: G, R: R, L: '#8e44c9', BR: B, BL: Y, DB: '#8fd16a', DBL: O, DL: '#7ec8ff', D: '#fff3b0', DBR: '#f48fb1' };
+    colour = N.map((_, i) => SCHEME[Object.keys(ALL).find((k) => ALL[k] === i)]);
+    st.forEach((x, i) => { x.c = colour[Math.floor(i / 11)]; });
     const readStd = (t) => {
       const m = /^(BR|BL|DR|DL|U|F|R|L|D|y|x)(2?)('?)$/.exec(t);
       if (!m) return null;
@@ -115,6 +120,8 @@
       if (std) return readStd(t);
       let m = /^([RD])(\+\+|--)$/.exec(t);
       if (m) return { text: t, axis: N[m[1] === 'R' ? iL : iU], ang: (m[2] === '++' ? 144 : -144) * DEG, sel: (d) => d < cut, q: 2 }; // everything except the left (or top) layer
+      m = /^([xy])('?)([2-4]?)$/.exec(t); // the whole puzzle (course): y turns it round the top, so the right face comes to the front; x turns it round R, so the front goes up
+      if (m) { const k = +(m[3] || 1); return { text: t, axis: N[m[1] === 'y' ? iU : iR], ang: (m[2] ? 72 : -72) * k * DEG, sel: () => true, q: k }; }
       // single faces, as tutorials write them: F R U L and D, where D is the face at the lower right (it touches F and R).
       // A number after the letter repeats the turn: F2, F'2, U3.
       // The other seven faces (used by "Solve my puzzle"): BR BL at the back of the top ring, DL lower left, DBR DBL DB lower back, Bo the bottom.
@@ -241,7 +248,11 @@
     o = o || {};
     const yaw = (o.yaw === undefined ? -0.45 : o.yaw) + (flip ? Math.PI : 0), pitch = (o.pitch === undefined ? 0.45 : o.pitch) * (flip ? -1 : 1), w = o.w || size;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), dist = 14, k0 = size * 0.46 / model.r * dist;
-    const view = (p) => { const x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy; return [x, p[1] * cp - z * sp, p[1] * sp + z * cp]; };
+    let view = (p) => { const x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy; return [x, p[1] * cp - z * sp, p[1] * sp + z * cp]; };
+    if (o.cam) { // o.cam = { eye, up }: the direction the eye looks from, and what is up on the screen
+      const zc = unit(o.cam.eye), xc = unit(cross(o.cam.up, zc)), yc = cross(zc, xc);
+      view = (p) => [dot(p, xc), dot(p, yc), dot(p, zc)];
+    }
     const lift = (model.lift || 0) * size;
     const flat = (p) => { const k = k0 / (dist - p[2]); return [w / 2 + p[0] * k, (o.h || size) / 2 - p[1] * k + lift]; };
     const paint = (q, colour, shrink) => {
@@ -281,12 +292,13 @@
     if (H) for (const s of list) { paint(s.q, '#14161a', 1.02); if (s.c !== '#14161a') paint(s.q, s.c, 0.86); } // layer by layer: each layer covers the one behind it
     else {
       for (const s of list) paint(s.q, '#14161a', 1.02);
-      for (const s of list) paint(s.q, s.c, 0.86);
+      for (const s of list) paint(s.q, o.col ? o.col(s.i, s.c) : s.c, 0.86);
     }
+    if (o.arrow) drawBand(ctx, o.arrow.map((p) => flat(view(p))), size / 26);
     if (o.ring) for (const s of list) { // a ring on the stickers to check (the camera scan was unsure about them)
       if (!o.ring(s.i)) continue;
       const c = mid(s.q), q = s.q.map((p) => flat(add(c, mul(sub(p, c), 0.8))));
-      for (const [lw, col] of [[Math.max(3, size * 0.012), '#ffffff'], [Math.max(1, size * 0.004), '#14161a']]) {
+      for (const [lw, col] of o.ringLesson ? [[Math.max(3, size * 0.026), 'rgba(12,14,22,0.92)'], [Math.max(1.2, size * 0.011), '#ffffff']] : [[Math.max(3, size * 0.012), '#ffffff'], [Math.max(1, size * 0.004), '#14161a']]) {
         ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath();
         ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.stroke();
       }
@@ -306,6 +318,86 @@
       }
     }
     if (o.hits) for (const s of list) o.hits.push({ pts: s.q.map(flat), i: s.i }); // back to front: the last hit is the one on top
+  }
+
+  // ----- Pictures inside a course step (Megaminx, Pyraminx): like the cube's lesson pictures (cube.js drawPic).
+  // fr = { pz: puzzle, s: moves from solved (course letters, whole-puzzle turns allowed), mask, ring: [pieces], turn: one move,
+  //        full: true (a turn picture keeps every colour), side: 'L' (look at the corner on the left), low: true (look from a little below), cap }
+  // A piece is named by its colours, joined with '-': 'W-G' is the white-green edge, 'W-G-R' a corner, 'W' the white centre.
+  // mask: 'all', or rules separated by spaces: 'c' (every centre), 'W*' (every piece with white), 'W+G+R' (every piece whose colours
+  // are all among these), 'W-G' (that one piece). A sticker of a piece no rule names is drawn grey.
+  const LETTER = { '#f4f4f4': 'W', '#ffd500': 'Y', '#1faa4b': 'G', '#1565d8': 'B', '#d92b2b': 'R', '#ff8a1c': 'O', '#8e44c9': 'P', '#9aa0ac': 'Gy', '#8fd16a': 'LG', '#f48fb1': 'Pk', '#fff3b0': 'Cr', '#7ec8ff': 'LB' };
+  const PIC_GREY = '#5b616e';
+  const FACE_MOVES = { Megaminx: ['U', 'F', 'R', 'L', 'D', 'DL', 'BR', 'BL', 'DBR', 'DBL', 'DB', 'Bo'], Pyraminx: ['U', 'L', 'R', 'B', 'u', 'l', 'r', 'b'] };
+  const PIECES = {};
+  function pieces(name) { // stickers that every face turn moves together are one piece
+    if (PIECES[name]) return PIECES[name];
+    const m = MODEL[name](), home = m.st.map((x) => mid(x.p)), sig = home.map(() => '');
+    for (const f of FACE_MOVES[name]) { const mv = m.read(f); home.forEach((h, i) => { sig[i] += partOf(mv, h) ? 1 : 0; }); }
+    const ids = new Map(), of = sig.map((k) => { if (!ids.has(k)) ids.set(k, ids.size); return ids.get(k); });
+    const list = [...ids.keys()].map(() => []);
+    of.forEach((pc, i) => list[pc].push(i));
+    const cols = list.map((l) => l.map((i) => LETTER[m.st[i].c]));
+    return (PIECES[name] = { of, list, cols, home, name: cols.map((c) => [...new Set(c)].sort().join('-')) });
+  }
+  const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+  function pieceTest(name, rules) { // which pieces a mask shows in colour
+    const P = pieces(name), rs = String(rules || 'all').split(/\s+/).filter(Boolean);
+    return (pc) => rs.some((r) => {
+      const c = [...new Set(P.cols[pc])];
+      if (r === 'all') return true;
+      if (r === 'c') return P.list[pc].length === 1 || (name === 'Pyraminx' && P.list[pc].length === 3 && c.length === 3 && P.cent && P.cent(pc));
+      if (r.endsWith('*')) return c.includes(r.slice(0, -1));
+      if (r.includes('+')) { const ok = r.split('+'); return c.every((x) => ok.includes(x)); }
+      return sameSet(c, r.split('-'));
+    });
+  }
+  function pieceAt(name, label) { const P = pieces(name), want = label.split('-'); return P.list.findIndex((l, pc) => sameSet([...new Set(P.cols[pc])], want)); }
+  // the corner the eye looks at: F on its left, R on its right (side 'L': L on its left, F on its right), U on top; the edge between the
+  // two side faces stands upright, like the front right edge of a cube
+  function cornerCam(m, side, low) { // low: look from a little below, so the bottom faces show
+    const read = (t) => m.read(t).axis, nU = read('U'), nA = side === 'L' ? read('L') : read('F'), nB = side === 'L' ? read('F') : read('R');
+    let up = unit(cross(nA, nB)); if (dot(up, nU) < 0) up = mul(up, -1);
+    const eye = unit(add(add(nA, nB), mul(up, low ? -0.75 : 0.55)));
+    return { eye, up: unit(sub(up, mul(eye, dot(up, eye)))) };
+  }
+  // the arrow of a turn: a band round the turning part, just outside the puzzle, on the side the eye sees, in the true direction
+  function bandPts(m, mv, eye) {
+    const inPart = m.st.filter((x) => partOf(mv, mid(x.p))), ax = mv.axis;
+    let hs = 0, rr = 0; const pts = [].concat(...inPart.map((x) => x.p));
+    for (const p of pts) hs += dot(p, ax);
+    hs /= pts.length;
+    for (const p of pts) rr = Math.max(rr, Math.sqrt(Math.max(0, dot(p, p) - dot(p, ax) ** 2)));
+    const c0 = mul(ax, Math.max(hs, ...pts.map((p) => dot(p, ax))) * 0.55 + hs * 0.45);
+    let u = sub(eye, mul(ax, dot(eye, ax))); if (dot(u, u) < 1e-6) u = cross(ax, [0.3, 1, 0.2]); u = unit(u);
+    const k = Math.abs(mv.q || 1), span = Math.min(200, 70 + 45 * k) * DEG, sgn = mv.ang > 0 ? 1 : -1, out = [];
+    for (let i = 0; i <= 40; i++) out.push(add(c0, rot(mul(u, rr * 1.04), ax, sgn * span * (i / 40 - 0.5))));
+    return out;
+  }
+  function drawBand(ctx, sp, unitPx) {
+    const n = sp.length, head = unitPx * 0.85, wide = unitPx * 0.62;
+    const dx = sp[n - 1][0] - sp[n - 4][0], dy = sp[n - 1][1] - sp[n - 4][1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+    const e = sp[n - 1], b = [e[0] - ux * head, e[1] - uy * head];
+    const line = () => { ctx.beginPath(); ctx.moveTo(sp[0][0], sp[0][1]); for (let i = 1; i < n - 3; i++) ctx.lineTo(sp[i][0], sp[i][1]); ctx.lineTo(b[0], b[1]); };
+    const tip = () => { ctx.beginPath(); ctx.moveTo(e[0] + ux * unitPx * 0.12, e[1] + uy * unitPx * 0.12); ctx.lineTo(b[0] - uy * wide, b[1] + ux * wide); ctx.lineTo(b[0] + uy * wide, b[1] - ux * wide); ctx.closePath(); };
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    line(); ctx.strokeStyle = 'rgba(12,14,22,0.92)'; ctx.lineWidth = Math.max(3, unitPx * 0.42); ctx.stroke();
+    tip(); ctx.fillStyle = 'rgba(12,14,22,0.92)'; ctx.strokeStyle = 'rgba(12,14,22,0.92)'; ctx.lineWidth = Math.max(2, unitPx * 0.26); ctx.fill(); ctx.stroke();
+    line(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.5, unitPx * 0.2); ctx.stroke();
+    tip(); ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.restore();
+  }
+  function lessonModel(fr) { const m = MODEL[fr.pz](); parse(fr.pz, fr.s || '').forEach((mv) => applyMove(m, mv)); return m; }
+  // draws a lesson picture; anim = { mv, f } draws a turn part of the way (the course's looping animations)
+  function lessonPic(ctx, w, h, fr, anim) {
+    const name = fr.pz, m = lessonModel(fr), P = pieces(name), show = pieceTest(name, fr.mask);
+    const mv = fr.turn ? parse(name, fr.turn)[0] : null, cam = cornerCam(m, fr.side, fr.low);
+    const ring = new Set([].concat(...(fr.ring || []).map((r) => P.list[pieceAt(name, r)] || [])));
+    const lit = (i) => show(P.of[i]) && (!mv || fr.full || !!partOf(mv, mid(m.st[i].p)));
+    const o = { w, h, cam, col: (i, c) => (lit(i) ? c : PIC_GREY), ring: (i) => ring.has(i), ringLesson: true, arrow: mv && !anim ? bandPts(m, mv, cam.eye) : null };
+    if (anim) { o.anim = anim; o.arrow = anim.f < 0.02 ? bandPts(m, anim.mv, cam.eye) : null; }
+    draw3D(ctx, Math.min(w, h) * 0.84 * (fr.zoom || 1), m, false, o);
+    return m;
   }
 
   // ----- Shortest solution for a painted Pyraminx or Skewb.
@@ -555,6 +647,7 @@
       }
       return best && best.cos > 0.55 ? best.mv : null;
     },
-    _test: { MODEL, clockRun, mid, dot, SQ1 },
+    lessonPic, lessonModel, pieces, pieceAt, pieceTest,
+    _test: { MODEL, clockRun, mid, dot, SQ1, partOf, rot, unit, cross, sub, add, mul },
   };
 })();

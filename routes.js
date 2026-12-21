@@ -130,7 +130,7 @@
     return { coursePath, setPath, setSlug, casePath, caseSlugs, hasCasePages, stepPath, stepSlug, stepAnchor, hasStepPage, stepNum, famC, resolve, fromHash, gearPaths, all: () => [...byPath.values()], byPath };
   }
 
-  // old step addresses -> the step that teaches the same now (the 5x5 and 6x6 steps got new numbers and names in v62 and v63).
+  // old step addresses -> the step that teaches the same now (the 5x5 and 6x6 steps got new numbers and names in v62 and v63, the Megaminx steps in v65).
   // The app goes there at once; the build writes a small page at each old address that forwards to the new one.
   const MOVED = {
     // 5x5, v60 and v61
@@ -153,6 +153,11 @@
     '6x6/beginner/2-last-four-centres/': '6x6/beginner/3-last-four-centres/',
     '6x6/beginner/3-join-the-edges/': '6x6/beginner/4-edges/',
     '6x6/beginner/4-last-edge/': '6x6/beginner/4-edges/',
+    // Megaminx, v65 (the course was rebuilt on its video's steps)
+    'megaminx/beginner/2-first-layers/': 'megaminx/beginner/1-white-star/',
+    'megaminx/beginner/3-edges-from-the-top/': 'megaminx/beginner/3-one-face-after-another/',
+    'megaminx/beginner/4-star-on-top/': 'megaminx/beginner/4-grey-star/',
+    'megaminx/beginner/5-top-edges-in-place/': 'megaminx/beginner/5-line-up-the-star/',
   };
   // an old address ('de/5x5/beginner/2-first-two-centres/') -> its new address in the same language, or null
   function moved(rel) {

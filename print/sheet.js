@@ -240,7 +240,7 @@
     const row = h('div', 'ppics' + (pic.seq ? ' seq' : ''));
     for (const fr of pic.f) {
       const size = 60, ctx = new SvgCtx(size, size);
-      try { C.drawPic(ctx, size, size, fr, 'yellow'); } catch (e) { continue; }
+      try { if (fr.pz) window.Puzzles.lessonPic(ctx, size, size, fr); else C.drawPic(ctx, size, size, fr, 'yellow'); } catch (e) { continue; }
       row.appendChild(h('figure', '', '<div class="pic">' + ctx.svg() + '</div><figcaption>' + esc(T(fr.cap)) + '</figcaption>'));
     }
     return row;
