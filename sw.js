@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v48';
+const CACHE = 'twistmentor-v49';
 const FILES = ['./', 'index.html', 'app.js', 'cube.js', 'logo.js', 'solver.js', 'solver4.js', 'solver5.js', 'findcase.js', 'scan.js', 'scancube.js', 'scanpuz.js', 'scanlive.js', 'puzzles.js', 'megasolver.js', 'analyze.js', 'bld.js', 'data/extra.js', 'i18n.js', 'data/algs.js', 'data/learn.js', 'data/sets2.js', 'data/sets3.js', 'data/sets4.js', 'data/sets5.js', 'data/sets6.js', 'data/sets7.js', 'data/sets8.js', 'data/sets9.js', 'data/sets10.js', 'data/sets11.js', 'data/extra2.js', 'data/extra3.js', 'data/extra4.js', 'data/extra5.js', 'data/stepvideos.js', 'data/gear.js', 'data/more.js', 'data/other.js', 'data/sq1.js', 'manifest.json', 'icon.png', 'logo-mark.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'print.html', 'print/sheet.js', 'print/sheet.css', 'print/button.js', 'guide.js'];
 const OPTIONAL = ['data/gear.js']; // the buying guide: a missing file must not stop the app from working offline
 const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];

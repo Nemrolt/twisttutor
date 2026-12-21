@@ -513,6 +513,13 @@
   .tfold::before { content: '▸'; color: var(--accent); width: 12px; }
   .tfold[aria-expanded=true]::before { content: '▾'; }
   .tlist2 { list-style: none; margin: 0; padding: 0; }
+  .thead .tselbtn { margin-left: auto; min-height: 40px; }
+  .tselbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 0 10px; }
+  .tselbar p { flex-basis: 100%; margin: 0; }
+  .tselall { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; }
+  .tselbar input, .trow .tpick { width: 22px; height: 22px; accent-color: var(--accent); cursor: pointer; }
+  .tselbar .tseldel:not(:disabled) { border-color: var(--bad); color: var(--bad); }
+  .trow.picked { background: var(--panel2); }
   .trow { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 6px 0; border-top: 1px solid var(--line); }
   .trow .tnum { min-width: 42px; color: var(--dim); font: 14px var(--mono); }
   .trow .ttime { min-height: 40px; padding: 4px 6px; margin-left: -6px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 600 20px var(--mono); cursor: pointer; }
@@ -572,6 +579,8 @@
   #clockbtns .typed { display: flex; gap: 8px; flex-basis: 100%; max-width: 320px; margin: 0 auto; }
   #clockbtns .typed input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 600 22px var(--mono); text-align: center; }
   #clockbtns .typed .btn { padding: 10px 16px; }
+  #clockbtns .typed { flex-wrap: wrap; }
+  #clockbtns .typed .typederr { flex-basis: 100%; margin: 2px 0 0; color: var(--bad); font-size: 14px; text-align: center; }
   #clockbtns:has(.typed) { flex-wrap: wrap; justify-content: center; }
   .tlist tr { cursor: pointer; }
   .tlist tr:hover td { background: var(--sel); }
@@ -1016,6 +1025,9 @@
   .mectl { flex: none; max-width: 60%; }
   .mectl select { max-width: 100%; padding: 8px; border-radius: 10px; border: 0; background: var(--panel2); color: var(--text); font: inherit; }
   .mectl input[type=checkbox] { width: 22px; height: 22px; display: block; accent-color: var(--fill); }
+  .meshare { display: flex; gap: 8px; flex-wrap: wrap; }
+  .meshare .btn { min-height: 40px; }
+  .duelstep { font-weight: 600; margin: 10px 0 6px; }
   .merow.wrap { flex-wrap: wrap; } .merow.wrap .mectl { max-width: none; flex: 1 1 100%; margin-left: 44px; }
   .mefold summary { list-style: none; } .mefold summary::-webkit-details-marker { display: none; }
   .mefold[open] > summary .mego { transform: rotate(90deg); }

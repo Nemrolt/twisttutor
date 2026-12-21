@@ -83,7 +83,8 @@
   try { learned = new Set(JSON.parse(localStorage.getItem('tt-learn')) || []); } catch (e) { /* ignore */ }
   { // the beginner course was rebuilt to follow its video: a step that teaches the same as before keeps its tick
     const RENAMED = { 'Step 1 · Get to know the cube': 'Before you start · Letters and the 4 moves', 'Step 2 · The white cross': 'Step 1 · The white cross', 'Step 3 · The white corners': 'Step 2 · The white corners', 'Step 4 · The middle ring': 'Step 3 · The middle layer', 'Step 5 · The yellow cross': 'Step 4 · The yellow cross' };
-    const had = [...learned].filter((k) => RENAMED[k] || /^Step [678] · /.test(k));
+    const now = new Set(((window.LEARN_SET || {}).g || []).map((g) => g.n)); // the current steps 6 and 7 keep their ticks
+    const had = [...learned].filter((k) => !now.has(k) && (RENAMED[k] || /^Step [678] · /.test(k)));
     if (had.length) { const keep = new Set([...learned].filter((k) => !had.includes(k))); for (const k of had) if (RENAMED[k]) keep.add(RENAMED[k]); learned = keep; try { localStorage.setItem('tt-learn', JSON.stringify([...learned])); } catch (e) { /* ignore */ } }
   }
   { // the 2x2 course was rebuilt to follow its tutorial: steps 2 and 3 teach something else now, so their old ticks go
@@ -717,7 +718,7 @@
   const scrLens = (p) => ({ '2x2': [5, 7, 9, 11, 15], '3x3': [10, 15, 20, 25, 30], '4x4': [20, 30, 40, 50, 60], '5x5': [40, 50, 60, 70, 80], '6x6': [60, 70, 80, 90, 100], Pyraminx: [6, 9, 11, 15], Skewb: [7, 9, 11, 15], Megaminx: [3, 5, 7], 'Square-1': [8, 10, 12, 14] }[p]);
   function showScramble() {
     const text = $('scrtext'), cv = $('scrprev'), tag = $('scrtag');
-    tag.textContent = T.duel ? (T.duel.rival ? 'challenge — time to beat: ' + fmtTime(T.duel.rival) : 'challenge — solve it, then send the link to a friend') // the title row is hidden on the timer: say here what this scramble is
+    tag.textContent = T.duel ? (T.duel.rival ? 'challenge — time to beat: ' + fmtTime(T.duel.rival) : 'challenge · 1. Mix your cube with this scramble. 2. Start, solve, stop. 3. Send the link.') // the title row is hidden on the timer: say here what this scramble is
       : T.daily && T.daily === dayKey() ? "today's scramble — the same for everyone" : '';
     tag.style.display = tag.textContent ? '' : 'none';
     text.textContent = T.scramble || 'Scramble this puzzle by hand.';
@@ -789,13 +790,20 @@
       ok.className = 'btn go'; ok.textContent = 'Save';
       const save = () => {
         const v = parseTyped(inp.value);
-        if (!v) { inp.value = ''; inp.placeholder = tr('Write it like 12.34'); inp.focus(); return; }
+        if (!v) { // say why nothing was saved, with examples; the text stays so it can be corrected
+          err.textContent = inp.value.trim() ? tr('This time cannot be read. Write it like 12.34, or 8:55.80 for a time over a minute.') : tr('Type a time first, for example 12.34.');
+          err.hidden = false; inp.setAttribute('aria-invalid', 'true'); inp.focus(); inp.select(); return;
+        }
         T.splits = [];
         addSolve(v.ms, v.p);
       };
       ok.onclick = save;
       inp.onkeydown = (e) => { e.stopPropagation(); if (e.code === 'Enter' || e.code === 'NumpadEnter') save(); };
-      row.append(inp, ok);
+      const err = document.createElement('p');
+      err.className = 'typederr'; err.hidden = true; err.setAttribute('role', 'alert'); err.id = 'typederr';
+      inp.setAttribute('aria-describedby', 'typederr');
+      inp.oninput = () => { if (!err.hidden) { err.hidden = true; inp.removeAttribute('aria-invalid'); } };
+      row.append(inp, ok, err);
       btns.appendChild(row);
       if (!TOUCH) setTimeout(() => { if (inp.isConnected) inp.focus(); });
     }
@@ -812,16 +820,23 @@
       add('Delete', false, () => { if (!window.confirm(tr('Delete this time?'))) return false; r.solves.shift(); T.shown = false; });
     }
   }
-  // A typed time: 12.34, 1:05.20, 1234 (= 12.34), with +2 at the end or DNF. Returns { ms, p } or null.
+  // A typed time. Returns { ms, p } or null when it cannot be read. Accepted:
+  //   12.34 · 12,34 · 12 · 75.3 (seconds)   1:05.20 · 8:55.80 · 8:55 (minutes:seconds)   8.55.80 (two points: minutes.seconds.hundredths)
+  //   digits only: 1234 = 12.34, 85580 = 8:55.80 (the last two are hundredths, the two before them seconds)
+  //   +2 at the end, or DNF (alone or with the time)
   function parseTyped(text) {
-    let t = String(text || '').trim().toLowerCase().replace(',', '.'), p = 0;
-    if (/dnf/.test(t)) { p = 'dnf'; t = t.replace(/dnf|[()]/g, '').trim(); }
-    if (/\+2?$/.test(t)) { p = p || 2; t = t.replace(/\+2?$/, '').trim(); }
-    let ms = null;
-    const m = /^(?:(\d{1,2}):)?(\d{1,4})(?:\.(\d{1,3}))?$/.exec(t);
-    if (m) {
-      if (!m[1] && !m[3] && m[2].length >= 3) ms = parseInt(m[2], 10) * 10; // digits only: the last two are hundredths
-      else ms = Math.round(((+m[1] || 0) * 60 + parseFloat(m[2] + '.' + (m[3] || '0'))) * 1000);
+    let t = String(text || '').trim().toLowerCase().replace(/,/g, '.').replace(/\s+/g, ''), p = 0;
+    if (/dnf/.test(t)) { p = 'dnf'; t = t.replace(/dnf|[()]/g, ''); }
+    if (/\+2?$/.test(t)) { p = p || 2; t = t.replace(/\+2?$/, ''); }
+    let ms = null, m;
+    const frac = (f) => parseFloat('0.' + (f || '0'));
+    if ((m = /^(\d{1,2})[:.](\d{2})\.(\d{1,3})$/.exec(t)) || (m = /^(\d{1,2}):(\d{1,2})(?:\.(\d{1,3}))?$/.exec(t))) { // minutes and seconds
+      if (+m[2] < 60) ms = Math.round(((+m[1]) * 60 + (+m[2]) + frac(m[3])) * 1000);
+    } else if ((m = /^(\d{1,4})\.(\d{1,3})$/.exec(t))) ms = Math.round((+m[1] + frac(m[2])) * 1000); // seconds with a point
+    else if ((m = /^\d{1,6}$/.exec(t))) { // digits only
+      if (t.length <= 2) ms = +t * 1000;
+      else if (t.length <= 4) ms = +t * 10;
+      else if (+t.slice(-4, -2) < 60) ms = (+t.slice(0, -4) * 60 + +t.slice(-4, -2)) * 1000 + +t.slice(-2) * 10;
     } else if (p === 'dnf' && !t) ms = 0;
     if (ms === null || ms > 36e5 || (ms <= 0 && p !== 'dnf')) return null;
     return { ms, p };
@@ -989,20 +1004,57 @@
       fb.onclick = () => { T.timesOpen = inner.hidden; inner.hidden = !T.timesOpen; fb.setAttribute('aria-expanded', String(T.timesOpen)); };
     }
     if (!n) { mk('p', 'tempty', 'No times yet. Your times will show up here after your first solve.', inner); return; }
+    // Select mode: tick several times, then delete them with one question
+    if (T.sel && T.sel.r !== r) T.sel = null;
+    if (n > 1) {
+      const sb = mk('button', 'btn tselbtn', T.sel ? 'Cancel' : 'Select', head);
+      sb.type = 'button'; sb.setAttribute('aria-pressed', String(!!T.sel));
+      sb.onclick = () => { T.sel = T.sel ? null : { r, set: new Set() }; if (T.sel) { T.timesOpen = true; } buildList(); const f = $('ttimes').querySelector(T.sel ? '.tselbar input, .trow input' : '.tselbtn'); if (f) f.focus(); };
+    }
+    const pk = T.sel;
+    if (pk) {
+      const bar = mk('div', 'tselbar', '', inner), k = pk.set.size;
+      mk('p', '', 'Tick the times you want to delete.', bar);
+      const all = mk('label', 'tselall', '', bar), cb = mk('input', '', '', all);
+      cb.type = 'checkbox';
+      const shownList = r.solves.slice(0, Math.min(n, T.listN || 10));
+      cb.checked = shownList.every((x) => pk.set.has(x));
+      all.append(' ', tr('Tick all times in the list'));
+      cb.onchange = () => { for (const x of shownList) { if (cb.checked) pk.set.add(x); else pk.set.delete(x); } buildList(); const f = $('ttimes').querySelector('.tselall input'); if (f) f.focus(); };
+      const del = mk('button', 'btn tseldel', fillIn('Delete selected ({1})', k), bar);
+      del.type = 'button'; del.disabled = !k;
+      del.onclick = () => {
+        if (!pk.set.size) return;
+        if (!window.confirm(pk.set.size === 1 ? tr('Delete 1 time? This cannot be undone.') : fillIn('Delete {1} times? This cannot be undone.', pk.set.size))) return;
+        if (pk.set.has(r.solves[0])) T.shown = false;
+        r.solves = r.solves.filter((x) => !pk.set.has(x));
+        T.data[T.puzzle].solves = r.solves;
+        T.sel = null;
+        toast(tr('Times deleted'));
+        after(null);
+      };
+    }
     const ol = mk('ol', 'tlist2', '', inner);
     const pbs = pbSet(r), goal = T.opt.target[T.puzzle] || 0, shown = Math.min(n, T.listN || 10);
     let refocus = null;
     const after = (key) => { T.pb = false; saveTimes(); paintTimer(); buildList(); if (key) { const f = $('ttimes').querySelector('[data-f="' + key + '"]'); if (f) f.focus(); } };
     r.solves.slice(0, shown).forEach((s, i) => {
-      const li = mk('li', 'trow' + (i === 0 && T.shown ? ' new' : ''), '', ol);
+      const li = mk('li', 'trow' + (i === 0 && T.shown ? ' new' : '') + (pk && pk.set.has(s) ? ' picked' : ''), '', ol);
+      if (pk) { // a tick box in front of each time; the time itself also ticks it
+        const cb = mk('input', 'tpick', '', li);
+        cb.type = 'checkbox'; cb.checked = pk.set.has(s); cb.dataset.f = i + 'c';
+        cb.setAttribute('aria-label', fillIn('Select time {1}', '#' + (n - i)));
+        cb.onchange = () => { if (cb.checked) pk.set.add(s); else pk.set.delete(s); buildList(); const f = $('ttimes').querySelector('[data-f="' + i + 'c"]'); if (f) f.focus(); };
+      }
       mk('span', 'tnum notr', '#' + (n - i), li);
       const tb = mk('button', 'ttime notr', solveText(s), li);
-      tb.type = 'button'; tb.title = 'Open this solve'; tb.dataset.f = i + 't';
-      tb.onclick = () => solveView(r, s);
+      tb.type = 'button'; tb.title = pk ? 'Select this time' : 'Open this solve'; tb.dataset.f = i + 't';
+      tb.onclick = () => { if (!pk) { solveView(r, s); return; } if (pk.set.has(s)) pk.set.delete(s); else pk.set.add(s); buildList(); const f = $('ttimes').querySelector('[data-f="' + i + 't"]'); if (f) f.focus(); };
       const marks = (eff(s) === st.best ? '★' : !simple && pbs.has(s) ? 'PB' : '') + (!simple && goal && eff(s) <= goal ? ' 🎯' : '') + (s.c ? ' ✎' : '');
       if (marks.trim()) mk('span', 'tmarks notr', marks.trim(), li);
       if (i === 0) mk('small', 'tlatest', 'latest', li);
       if (!simple && s.s) mk('span', 'tsplit notr', s.s.map((v, j) => fmtTime(v - (j ? s.s[j - 1] : 0))).concat(fmtTime(s.ms - s.s[s.s.length - 1])).join(' · '), li);
+      if (pk) return; // select mode: no buttons on each row
       const act = mk('div', 'tact', '', li);
       const btn = (label, short, on, title, key, fn) => {
         const b = mk('button', key === 'x' ? 'tdel' : '', '', act);
@@ -2506,6 +2558,7 @@
   }
   function analyseSolve(scr, sol, time, at) { // from the Timer or Free play
     A.scr = scr || ''; A.sol = sol || ''; A.time = time || ''; A.at = at || null; A.r = null;
+    if (S.set !== ANALYZE && !S.page) { A.from = S.set === PLAY ? PLAY : TIMER; A.prevTt = history.state && history.state.tt; } // where "Back" leads
     selectSet(ANALYZE);
     if (A.sol) { anRun(null); buildList(); }
   }
@@ -2529,6 +2582,16 @@
     const wrap = document.createElement('div');
     wrap.className = 'solver';
     const el = (tag, cls, text, to) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; (to || wrap).appendChild(x); return x; };
+    { // the way back to the timer (or free play), like "Back to the course"; the browser's Back button does the same
+      const to = A.from || TIMER, bar = el('button', 'backbar coursebar anback');
+      bar.type = 'button';
+      el('b', '', to === PLAY ? '‹ Back to free play' : '‹ Back to the timer', bar);
+      bar.onclick = () => {
+        const prev = A.prevTt;
+        if (A.from && history.state && history.state.pushed && prev && prev.startsWith('s:' + navId(to))) history.back();
+        else { setPlaying(false); selectSet(to); }
+      };
+    }
     el('p', '', 'Type or paste a 3x3 solve: the scramble and the turns you did. The cube replays it and shows how many turns each step of CFOP took.');
     const field = (label, value, rows, ph, set) => {
       const l = el('label', 'anfield'), t = document.createElement(rows ? 'textarea' : 'input');
@@ -5023,7 +5086,7 @@
     rnd = Math.random;
     T.duel = { seed, rival: rival || 0 }; T.daily = '';
     showScramble();
-    $('group').textContent = '3x3 · ' + (rival ? 'challenge — time to beat: ' + fmtTime(rival) : 'challenge — solve it, then send the link to a friend');
+    $('group').textContent = '3x3 · ' + (rival ? 'challenge — time to beat: ' + fmtTime(rival) : 'challenge · 1. Mix your cube with this scramble. 2. Start, solve, stop. 3. Send the link.');
   }
   function duelDone(ms) {
     const d = T.duel;
@@ -5034,15 +5097,18 @@
     if (d.rival) el('div', 'big', ms < d.rival ? 'You win! 🎉' : ms > d.rival ? 'Your friend wins this time.' : 'A tie!');
     el('h3', '', 'You: ' + fmtTime(ms));
     if (d.rival) el('h3', '', 'Friend: ' + fmtTime(d.rival));
-    el('small', '', d.rival ? 'Send your time back, or start a rematch with a new scramble.' : 'Send the link — your friend gets the same scramble and your time to beat.');
+    if (!d.rival) el('p', 'duelstep', '3. Copy the link and send it to your friend. They get the same scramble and your time to beat.');
+    else el('small', '', 'Send your time back, or start a rematch with a new scramble.');
     const link = location.origin + location.pathname + '#duel=' + d.seed + '-' + Math.round(ms);
-    const send = el('button', 'btn', d.rival ? 'Send your result back' : 'Send the challenge');
-    send.onclick = () => {
-      const text = tr('Can you beat my time on this scramble?');
-      if (navigator.share) navigator.share({ title: 'TwistMentor', text, url: link }).catch(() => {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link).then(() => toast('Link copied — paste it into a message'), () => window.prompt('', link));
-      else window.prompt('', link);
+    const text = tr('Can you beat my time on this scramble?');
+    const row = el('div', 'seg'), send = document.createElement('button');
+    send.className = 'btn go'; send.type = 'button'; send.textContent = d.rival ? 'Send your result back' : 'Send the challenge';
+    send.onclick = () => { // a phone: the share sheet; a computer: the link is copied
+      if (TOUCH && navigator.share) navigator.share({ title: 'TwistMentor', text, url: link }).catch(() => {});
+      else copyText(text + ' ' + link, 'Link copied — paste it into a message');
     };
+    row.appendChild(send);
+    if (TOUCH && navigator.share) { const cp = document.createElement('button'); cp.className = 'btn'; cp.type = 'button'; cp.textContent = 'Copy link'; cp.onclick = () => copyText(text + ' ' + link, 'Link copied'); row.appendChild(cp); }
     el('button', 'btn', 'Rematch with a new scramble').onclick = () => startDuel(1 + Math.floor(Math.random() * 1e9));
     box.appendChild(body);
   }
@@ -5218,25 +5284,46 @@
         const cases = [...ORIGIN.keys()].filter((k) => famOf(ORIGIN.get(k).set) === fam);
         const known = cases.filter((k) => stat[favKey(k)] === 'learned').length, going = cases.filter((k) => stat[favKey(k)] === 'learning').length;
         const rec = T.data[fam], ts = rec && rec.solves && rec.solves.length ? timerStats(rec) : null;
-        const bits = [];
-        if (course) { const sn = course.g.filter((x) => learned.has(stepKey(course, x))).length; bits.push(tr('Course') + ' ' + sn + '/' + course.g.length); }
+        const bits = [], lines = [];
+        // the puzzle's first course always (named, so it is clear which course the number counts), then every other course of
+        // this puzzle with at least one step done
+        for (const c of COURSES.filter((x) => famOf(x) === fam && x.g.length)) {
+          const sn = c.g.filter((x) => learned.has(stepKey(c, x))).length;
+          if (c === course || sn) lines.push(fillIn('{1}: {2} of {3} steps', tr(itemLabel(c)), sn, c.g.length));
+        }
         if (known || going) bits.push(known + ' ' + tr('learned') + (going ? ', ' + going + ' ' + tr('learning') : ''));
         if (ts && ts.best !== null) bits.push(tr('Best') + ' ' + fmtTime(ts.best));
-        row(g, { title: fam, plain: true, sub: bits.join(' · '), subplain: true, go: () => selectSet(course || SETS.find((x) => famOf(x) === fam)) });
+        const pr = row(g, { title: fam, plain: true, sub: lines.concat(bits.length ? [bits.join(' · ')] : []).join('\n'), subplain: true, go: () => selectSet(course || SETS.find((x) => famOf(x) === fam)) });
+        const sm = pr.querySelector('.metx small'); if (sm) sm.style.whiteSpace = 'pre-line'; // one line per course
       }
 
       el('h3', '', 'Friends');
       g = group();
       { const site = location.origin + location.pathname, b3 = best3(), xp = xpNow(), lv = levelOf(xp), n = streakNow();
-        const shareOut = (text) => {
-          if (navigator.share) navigator.share({ title: 'TwistMentor', text, url: site }).catch(() => {});
-          else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + site).then(() => toast('Link copied — paste it into a message'), () => window.prompt('', text + ' ' + site));
-          else window.prompt('', text + ' ' + site);
+        // each way to share: "Copy link" (first on a computer) and, where the device has a share sheet, "Share" (first on a phone)
+        const shareRow = (o, text) => {
+          const seg = document.createElement('span'), copy = document.createElement('button');
+          seg.className = 'seg meshare';
+          copy.type = 'button'; copy.className = 'btn' + (TOUCH && navigator.share ? '' : ' go'); copy.textContent = 'Copy link';
+          copy.onclick = () => copyText(text() + ' ' + site, 'Link copied');
+          seg.appendChild(copy);
+          if (navigator.share) {
+            const sh = document.createElement('button');
+            sh.type = 'button'; sh.className = 'btn' + (TOUCH ? ' go' : ''); sh.textContent = 'Share';
+            sh.onclick = () => navigator.share({ title: 'TwistMentor', text: text(), url: site }).catch(() => {});
+            if (TOUCH) seg.prepend(sh); else seg.appendChild(sh);
+          }
+          const r = row(g, Object.assign(o, { control: seg }));
+          r.classList.add('wrap');
+          return r;
         };
-        row(g, { icon: 'duel', title: 'Challenge a friend', sub: 'Solve a scramble, then send the link. Your friend gets the same scramble and sees your time to beat. No account needed.', go: () => startDuel(1 + Math.floor(Math.random() * 1e9)) });
-        if (b3 < Infinity) row(g, { icon: 'timer', title: 'Share my best time', value: fmtTime(b3), go: () => shareOut(tr('My best 3x3 time') + ': ' + fmtTime(b3) + '. ' + tr('Can you beat it?')) });
-        row(g, { icon: 'chart', title: 'Share my progress', go: () => shareOut(tr('Level ' + (lv + 1) + ' · ' + RANKS[lv][1]) + ' · ' + n + ' ' + tr(n === 1 ? 'day in a row' : 'days in a row') + ' · ' + tr('Cases learned') + ': ' + nLearned()) });
-        row(g, { icon: 'flag', title: 'Invite a friend', go: () => shareOut(tr('Free. No account. No ads. Works offline.')) });
+        { // the challenge: three short steps, the first one is this button
+          const r = row(g, { icon: 'duel', title: 'Challenge a friend', sub: '1. Press here to get a scramble. Mix your cube with it.\n2. Press start, solve, then stop.\n3. Press "Send the challenge" to copy the link and send it to your friend.', go: () => startDuel(1 + Math.floor(Math.random() * 1e9)) });
+          const sm = r.querySelector('.metx small'); if (sm) sm.style.whiteSpace = 'pre-line';
+        }
+        if (b3 < Infinity) shareRow({ icon: 'timer', title: 'Share my best time', value: fmtTime(b3) }, () => tr('My best 3x3 time') + ': ' + fmtTime(b3) + '. ' + tr('Can you beat it?'));
+        shareRow({ icon: 'chart', title: 'Share my progress' }, () => tr('Level ' + (lv + 1) + ' · ' + RANKS[lv][1]) + ' · ' + n + ' ' + tr(n === 1 ? 'day in a row' : 'days in a row') + ' · ' + tr('Cases learned') + ': ' + nLearned());
+        shareRow({ icon: 'flag', title: 'Invite a friend' }, () => tr('Free. No account. No ads. Works offline.'));
       }
       el('h3', '', 'More');
       g = group();
@@ -6106,6 +6193,7 @@
     if (S.page) return;
     if (T.on) {
       if (e.target.tagName === 'SELECT') return;
+      if (T.state === 'idle' && e.code === 'Space' && /^(BUTTON|INPUT)$/.test(e.target.tagName) && e.target.closest('#ttimes')) return; // the list of times: Space ticks a box or presses a button
       if (e.code === 'Escape' && T.state !== 'idle') { stopTimer(); paintTimer(); return; } // cancel without saving
       if (T.state === 'run') { e.preventDefault(); if (!e.repeat) timerPress(); return; }   // any key stops the clock
       if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) timerPress(); }
