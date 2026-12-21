@@ -443,7 +443,8 @@
   function markInfo(can) { // the line under the cube and the sentence for screen readers
     const box = $('markinfo'), n = can ? MK.pieces.length : 0;
     let line = '', say = '';
-    if (n) {
+    if (n && MK.focus) line = say = tr('White outline: the corner you are working on. It keeps its outline while the moves play.');
+    else if (n) {
       const each = n <= 6 ? MK.pieces.map((p) => tr(pieceSentence(p))) : [];
       if (MK.rule === 'arrows') { say = each.join(' '); line = n === 1 ? each[0] : tr('White outline: the pieces that move. Dashed outline and arrow: where they go.'); }
       else if (MK.rule === 'outlines') { line = tr(n + ' pieces move. Each one has a white outline.'); say = line + ' ' + each.join(' '); }
@@ -457,13 +458,22 @@
     const can = markable();
     if (can && MK.moves !== S.moves) {
       MK.moves = S.moves; MK.pieces = [];
-      try { const k = S.kase; MK.pieces = C.movingPieces(C.startState(S.moves, sizeOf(k)), S.moves, k.mask || MASK[ORIGIN.get(k).set.id] || 'full'); } catch (e) { MK.pieces = []; }
-      MK.rule = MK.pieces.length ? markRule(MK.pieces.length) : 'nothing';
+      MK.focus = false;
+      try { const k = S.kase, start = C.startState(S.moves, sizeOf(k));
+        if (k.focus) { // a case about one piece (beginner step 7: the corner being turned): outline only that piece, for the whole example
+          const at = [0, 0, 0]; for (const ch of k.focus) { const i = 'RLUDFB'.indexOf(ch); at[i >> 1] = i & 1 ? -1 : 1; }
+          let state = start; if (k.focusEnd) { state = C.clone(start); C.applyMoves(state, S.moves); } // the piece that ends there (it comes into place)
+          const c = state.find((x) => x.pos.join() === at.join());
+          MK.pieces = c ? [{ kind: 0, home: c.home, from: c.pos.slice(), to: c.pos.slice(), st: [] }] : [];
+          MK.focus = MK.pieces.length > 0;
+        } else MK.pieces = C.movingPieces(start, S.moves, k.mask || MASK[ORIGIN.get(k).set.id] || 'full');
+      } catch (e) { MK.pieces = []; }
+      MK.rule = MK.focus ? 'outlines' : MK.pieces.length ? markRule(MK.pieces.length) : 'nothing';
       MK.t0 = now; MK.ver = (MK.ver || 0) + 1;
     }
     const sig = can + '|' + S.scheme + '|' + (can ? MK.ver : '');
     if (sig !== MK.sig) { MK.sig = sig; markInfo(can); }
-    const atStart = can && S.idx === 0 && !(S.anim && S.anim.step > 0);
+    const atStart = can && (MK.focus || (S.idx === 0 && !(S.anim && S.anim.step > 0))); // a focus piece keeps its line the whole time
     const want = atStart && MK.rule !== 'nothing' ? 1 : 0;
     if (atStart !== MK.shown) { MK.shown = atStart; $('markinfo').classList.toggle('on', atStart && MK.pieces.length > 0); }
     const dt = Math.min(100, now - (MK.last || now));
@@ -5667,7 +5677,7 @@
     for (const pic of (g.pics || []).filter((x) => x.at === i)) {
       if (pic.play) { lessonAnim(pic, to); continue; }
       const row = document.createElement('div');
-      const big = !pic.seq && pic.f.every((fr) => fr.turn); // pictures of single turns are drawn bigger, so the arrow is easy to follow
+      const big = !pic.seq && pic.f.every((fr) => fr.turn || fr.top === 'net'); // pictures of single turns and top views are drawn bigger, so the arrow and the colours are easy to see
       row.className = 'lpics' + (pic.seq ? ' seq' : '') + (big ? ' big' : '');
       for (const fr of pic.f) {
         const fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption');

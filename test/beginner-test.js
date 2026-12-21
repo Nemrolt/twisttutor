@@ -348,6 +348,7 @@ for (const g of COURSE.g) for (const p of g.pics || []) {
     if (cap === 'goes left') check(col(c, 'UF', 'U') === ctr(c, 'L') && col(c, 'UF', 'F') === ctr(c, 'F'), 'picture "goes left"');
     if (cap === 'away: to the left') check(colours(c, 'UL').sort().join() === [ctr(c, 'F'), ctr(c, 'R')].sort().join() && !has(c, 'UL', Yc), 'picture "away: to the left"');
     if (cap === 'away: to the right') check(colours(c, 'UR').sort().join() === [ctr(c, 'F'), ctr(c, 'L')].sort().join() && !has(c, 'UR', Yc), 'picture "away: to the right"');
+    if (cap === 'all 4 in their places: done') check(C4('U').every((x) => inPlace(c, x)) && C4('U').some((x) => !ok(c, x)), 'picture "all 4 in their places: done"');
     if (cap === 'stuck' && g === step(3)) check(!ok(c, 'FR') && !has(c, 'FR', Yc), 'picture "stuck" (step 3)');
     if (cap === 'matching: back and right') { const m = match(c); check(!m[0] && m[1] && m[2] && !m[3], 'picture "matching: back and right"'); }
     if (cap === 'matching: across') { const m = match(c); check(m[0] && m[2] && !m[1] && !m[3], 'picture "matching: across"'); }
@@ -397,6 +398,19 @@ for (const g of COURSE.g) for (const p of g.pics || []) {
   const seq = p.f.filter((fr) => fr.turn).map((fr) => fr.turn).join(' ');
   check(seq === p.play && p.f.every((fr, i) => (fr.s || '') === p.play.split(' ').slice(0, i).join(' ')), g.n + ': the still pictures of ' + p.play + ' are not its moves one by one');
   const c = st(''); for (let i = 0; i < 6; i++) apply(c, p.play); check(C.looksSolved(c), g.n + ': ' + p.play + ' 6 times is not back to the start');
+}
+// every step can already be finished when the learner arrives: before its first move the text must say so ("already")
+for (const g of COURSE.g.filter((x) => /^Step \d/.test(x.n))) {
+  const moves = g.t.findIndex((t) => /[RLUDFB]'? [RLUDFB]|4 moves|twice|\([UDRLFBy]'?\)/.test(t)), done = g.t.findIndex((t) => /\balready\b/.test(t));
+  check(done >= 0 && (moves < 0 || done < moves), g.n + ': no sentence before the moves says what to do if this step is already done');
+}
+// step 7: every bottom corner has a yellow sticker, so the text must never say "a corner without yellow"
+check(!step(7).t.some((t) => /without yellow/i.test(t)), 'step 7 still says "a corner without yellow"');
+// step 7 examples outline the corner they turn: it is the corner at the front right of the bottom layer (for the bottom turn: the one that arrives there)
+for (const k of step(7).c) {
+  check(k.focus === 'DFR', k.n + ': the example does not mark the corner it works on');
+  const a = cardStart(k), b = cardEnd(k), c = k.focusEnd ? b : a;
+  check(colours(c, 'DFR').includes(Yc) && (k.focusEnd ? col(c, 'DFR', 'D') !== Yc : true), k.n + ': the marked corner is not a yellow corner to work on');
 }
 check(turns >= 19, 'the turn pictures are missing (' + turns + ')');
 console.log(`${checks} checks, ${pics} pictures (${turns} of one turn): ${bad} problems`);

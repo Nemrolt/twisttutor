@@ -5381,10 +5381,8 @@ window.TT_LANG = {
  "Read this whole step before you start. It is easy to make a mistake here.": "开始之前，先把这一步全部读完。这里很容易出错。",
  "Goal: turn every corner until yellow is on top. Then the cube is solved.": "目标：转动每个角块，直到黄色朝上。然后魔方就还原了。",
  "Turn the whole cube upside down, so yellow is at the bottom. Keep the same side facing you.": "把整个魔方上下翻过来，让黄色在底下。保持同一面对着你。",
- "Hold it so a corner without yellow at the bottom is at the front right, in the bottom layer.": "拿好魔方，让一个底面不是黄色的角块在右前方的底层。",
  "Do the right 4 moves again and again, until that corner has yellow facing down. It takes 2 or 4 times.": "一遍又一遍地做右手 4 个转动，直到这个角块的黄色朝下。需要 2 次或 4 次。",
  "The rest of the cube now looks broken. That is normal. Do not stop.": "魔方的其他部分现在看起来乱了。这很正常。不要停。",
- "Now turn only the bottom layer, not the whole cube, until the next corner without yellow at the bottom is at the front right.": "现在只转底层，不要转整个魔方，直到下一个底面不是黄色的角块到右前方。",
  "Do the 4 moves again until this corner has yellow facing down. Do this for every corner.": "再做 4 个转动，直到这个角块的黄色朝下。每个角块都这样做。",
  "At the end, turn the bottom layer until all colours match. Your cube is solved!": "最后，转动底层，直到所有颜色都对齐。你的魔方还原了！",
  "Mistake 1: turning the whole cube to get to the next corner. Turn only the bottom layer.": "错误 1：转动整个魔方去找下一个角块。只转底层。",
@@ -5480,5 +5478,15 @@ window.TT_LANG = {
  "Is an edge stuck in the middle layer, in the wrong place or the wrong way round? Take any top edge with yellow on it. Put it in with the moves for the right. That pushes the stuck edge up to the top. Now put it in the normal way.": "有棱块卡在中间一圈吗？位置不对，或者方向反了？随便拿一个带黄色的顶层棱块。用去右边的转法把它放进去。这样卡住的棱块就被顶到顶层。现在按平常的方法把它放进去。",
  "away: to the left": "离开：往左",
  "away: to the right": "离开：往右",
- "Hold the cube so the shape looks like in the picture. Look down at the yellow top. For the L, one yellow edge points away from you and one points to the left. The line goes from left to right.": "拿好魔方，让形状和图片里一样。从上往下看黄色的顶面。L 的一个黄色棱块指向离你远的一边，另一个指向左边。线是从左到右。"
+ "Hold the cube so the shape looks like in the picture. Look down at the yellow top. For the L, one yellow edge points away from you and one points to the left. The line goes from left to right.": "拿好魔方，让形状和图片里一样。从上往下看黄色的顶面。L 的一个黄色棱块指向离你远的一边，另一个指向左边。线是从左到右。",
+ "Look first: is a white edge already on top, in its right place? White faces up, and its other colour matches the centre next to it. Leave it there. If all 4 are like that, this step is already done.": "先看一看：有没有白色棱块已经在顶层、在它正确的位置上？白色朝上，另一种颜色和旁边的中心块一样。别动它。如果 4 个都是这样，这一步就已经完成了。",
+ "Is a white corner already in its place, with white at the bottom and its colours matching the sides? Leave it there. If all 4 are like that, this step is already done.": "有没有白色角块已经在它的位置上，白色朝下，颜色和侧面一样？别动它。如果 4 个都是这样，这一步就已经完成了。",
+ "Is a middle edge already in its place, with both colours matching the centres? Leave it there. If all 4 are like that, this step is already done.": "有没有中间棱块已经在它的位置上，两种颜色都和中心块一样？别动它。如果 4 个都是这样，这一步就已经完成了。",
+ "Is the yellow cross already there? Then this step is already done. Go to the next step.": "黄色十字已经有了吗？那这一步就已经完成了。去下一步。",
+ "First check: are all 4 corners already in their right places? Then this step is already done. Do not do the moves. Go to the next step.": "先检查：4 个角块是不是都已经在正确的位置上？那这一步就已经完成了。不要做这些转动。去下一步。",
+ "all 4 in their places: done": "4 个都在原位：完成",
+ "Do all 4 corners already have yellow on top? Then your cube is already solved. Well done!": "4 个角块的黄色都已经朝上了吗？那你的魔方已经还原了。做得好！",
+ "Look at the 4 corners of the bottom layer. Each one has a yellow sticker. Find a corner where the yellow does not point down, but to the side. Hold that corner at the front right, in the bottom layer.": "看底层的 4 个角块。每个角块都有一个黄色贴纸。找一个黄色不朝下、而是朝侧面的角块。把这个角块放在右前方的底层。",
+ "Now turn only the bottom layer, not the whole cube. Stop when the next corner whose yellow points to the side is at the front right.": "现在只转底层，不要转整个魔方。等下一个黄色朝侧面的角块到右前方时停下。",
+ "White outline: the corner you are working on. It keeps its outline while the moves play.": "白色外框：你正在处理的角块。转动的时候外框一直都在。"
 };

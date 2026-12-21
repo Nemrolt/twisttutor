@@ -5381,10 +5381,8 @@ window.TT_LANG = {
  "Read this whole step before you start. It is easy to make a mistake here.": "始める前に、このステップを全部読みましょう。ここはまちがえやすいところです。",
  "Goal: turn every corner until yellow is on top. Then the cube is solved.": "ゴール：黄色が上になるまで、どのコーナーも回します。これでキューブがそろいます。",
  "Turn the whole cube upside down, so yellow is at the bottom. Keep the same side facing you.": "キューブ全体を上下さかさまにして、黄色を下にします。自分のほうを向いている面は同じままにします。",
- "Hold it so a corner without yellow at the bottom is at the front right, in the bottom layer.": "下が黄色ではないコーナーが、下の層の右の前に来るように持ちます。",
  "Do the right 4 moves again and again, until that corner has yellow facing down. It takes 2 or 4 times.": "そのコーナーの黄色が下を向くまで、右手の4手を何度もくり返します。2回か4回かかります。",
  "The rest of the cube now looks broken. That is normal. Do not stop.": "キューブのほかの部分が、こわれたように見えます。それでふつうです。止めないでください。",
- "Now turn only the bottom layer, not the whole cube, until the next corner without yellow at the bottom is at the front right.": "次に、キューブ全体ではなく下の層だけを回して、下が黄色ではない次のコーナーを右の前に持ってきます。",
  "Do the 4 moves again until this corner has yellow facing down. Do this for every corner.": "このコーナーの黄色が下を向くまで、また4手をします。すべてのコーナーでこれをします。",
  "At the end, turn the bottom layer until all colours match. Your cube is solved!": "さいごに、すべての色が合うまで下の層を回します。キューブがそろいました！",
  "Mistake 1: turning the whole cube to get to the next corner. Turn only the bottom layer.": "まちがい1：次のコーナーに行くために、キューブ全体を回してしまう。下の層だけを回しましょう。",
@@ -5480,5 +5478,15 @@ window.TT_LANG = {
  "Is an edge stuck in the middle layer, in the wrong place or the wrong way round? Take any top edge with yellow on it. Put it in with the moves for the right. That pushes the stuck edge up to the top. Now put it in the normal way.": "真ん中の輪で、エッジがまちがった場所や逆向きにはまっていますか？黄色がついた上のエッジを、どれでもいいので1つえらびます。右に入れる手順で、それを入れます。すると、はまっていたエッジが上に出てきます。あとは、ふつうのやり方で入れます。",
  "away: to the left": "離れる：左へ",
  "away: to the right": "離れる：右へ",
- "Hold the cube so the shape looks like in the picture. Look down at the yellow top. For the L, one yellow edge points away from you and one points to the left. The line goes from left to right.": "形が絵と同じになるようにキューブを持ちます。上から黄色い面を見下ろします。L字は、黄色いエッジの1つが自分から遠いほうを、もう1つが左を向きます。線は左から右に置きます。"
+ "Hold the cube so the shape looks like in the picture. Look down at the yellow top. For the L, one yellow edge points away from you and one points to the left. The line goes from left to right.": "形が絵と同じになるようにキューブを持ちます。上から黄色い面を見下ろします。L字は、黄色いエッジの1つが自分から遠いほうを、もう1つが左を向きます。線は左から右に置きます。",
+ "Look first: is a white edge already on top, in its right place? White faces up, and its other colour matches the centre next to it. Leave it there. If all 4 are like that, this step is already done.": "まず見てみよう：白いエッジが、もう上の正しい場所にありますか？白が上を向いていて、もう1つの色がとなりのセンターと同じです。そのままにします。4つともそうなら、このステップはもう終わりです。",
+ "Is a white corner already in its place, with white at the bottom and its colours matching the sides? Leave it there. If all 4 are like that, this step is already done.": "白のコーナーが、もう正しい場所に入っていますか？白が下で、ほかの色が横の面と合っています。そのままにします。4つともそうなら、このステップはもう終わりです。",
+ "Is a middle edge already in its place, with both colours matching the centres? Leave it there. If all 4 are like that, this step is already done.": "真ん中のエッジが、もう正しい場所に入っていますか？2つの色がどちらもセンターと合っています。そのままにします。4つともそうなら、このステップはもう終わりです。",
+ "Is the yellow cross already there? Then this step is already done. Go to the next step.": "黄色のクロスはもうできていますか？それなら、このステップはもう終わりです。次のステップに進みます。",
+ "First check: are all 4 corners already in their right places? Then this step is already done. Do not do the moves. Go to the next step.": "まずチェック：4つのコーナーが、もう全部正しい場所にありますか？それなら、このステップはもう終わりです。手順はやりません。次のステップに進みます。",
+ "all 4 in their places: done": "4つとも正しい場所：完成",
+ "Do all 4 corners already have yellow on top? Then your cube is already solved. Well done!": "4つのコーナーとも、もう黄色が上を向いていますか？それなら、キューブはもう完成しています。よくできました！",
+ "Look at the 4 corners of the bottom layer. Each one has a yellow sticker. Find a corner where the yellow does not point down, but to the side. Hold that corner at the front right, in the bottom layer.": "下の層の4つのコーナーを見ます。どのコーナーにも黄色のシールがあります。黄色が下ではなく横を向いているコーナーを探します。そのコーナーを下の層の右の前で持ちます。",
+ "Now turn only the bottom layer, not the whole cube. Stop when the next corner whose yellow points to the side is at the front right.": "次に、キューブ全体ではなく下の層だけを回します。黄色が横を向いている次のコーナーが右の前に来たら止めます。",
+ "White outline: the corner you are working on. It keeps its outline while the moves play.": "白いふち：いま取り組んでいるコーナー。動きの間もふちは残ります。"
 };
