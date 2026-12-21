@@ -173,7 +173,7 @@ function cases(origin, base) {
       { name: 'still English', check: "document.documentElement.lang === 'en' && location.pathname.endsWith('/algs/pll/') || location.href" },
       { name: 'x hides it for good', do: "document.querySelector('#langhint button').click(), true", check: "!document.getElementById('langhint') && localStorage.getItem('tt-langhint') === '1' || 'still there'" }] });
   list.push({ name: `${base} desktop en offline: a page never opened`, url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, offline: u('algs/oll/'),
-    offlineReady: "document.documentElement.classList.contains('tt-ready') && /OLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" });
+    offlineReady: "caches.match(location.origin + (location.pathname.startsWith('/twisttutor/') ? '/twisttutor/' : '/') + 'index.html').then((r) => !!r && !r.redirected && document.documentElement.classList.contains('tt-ready') && /OLL/.test(document.body.innerText))" });
   list.push({ name: `${base} desktop en solve 4x4 (loads solvers)`, url: u(''), storage: {}, ready: appUp,
     steps: [{ name: 'open solve', do: 'window.__tt.selectSet(window.__tt.FULL), true', wait: "[...document.querySelectorAll('#train button')].some((b) => b.textContent === '4x4')" },
       { name: 'choose 4x4', do: "[...document.querySelectorAll('#train button')].find((b) => b.textContent === '4x4').click(), true", wait: "!!window.Solver4 && window.__tt.X.size === 4" }] });

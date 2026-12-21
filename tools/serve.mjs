@@ -36,6 +36,13 @@ http.createServer((req, res) => {
   let p; try { p = decodeURIComponent(url.pathname); } catch (e) { return notFound(req, res); }
   if (BASE !== '/' && (p + '/') === BASE) { res.writeHead(301, { Location: BASE + url.search }); return res.end(); }
   if (!p.startsWith(BASE)) return notFound(req, res);
+  // TT_CF=1: also behave like Cloudflare Pages' route matching: /x/index.html -> 308 /x/, /x.html -> 308 /x, /x serves x.html
+  if (process.env.TT_CF) {
+    if (/\/index\.html$/.test(p)) { res.writeHead(308, { Location: p.replace(/index\.html$/, '') + url.search }); return res.end(); }
+    if (/\.html$/.test(p) && fs.existsSync(path.join(DIR, p.slice(BASE.length)))) { res.writeHead(308, { Location: p.replace(/\.html$/, '') + url.search }); return res.end(); }
+    const asHtml = path.join(DIR, p.slice(BASE.length) + '.html');
+    if (!p.endsWith('/') && fs.existsSync(asHtml)) return send(req, res, asHtml, 200);
+  }
   const rel = p.slice(BASE.length);
   const file = path.join(DIR, rel);
   if (!file.startsWith(DIR)) return notFound(req, res);

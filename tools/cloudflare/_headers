@@ -3,16 +3,9 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
-# files with ?v= in their address never change: the version is part of the address
-/*.js
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/app.css
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/sw.js
-  Cache-Control: no-cache
-/*.png
-  Cache-Control: public, max-age=604800
-
-# the preview addresses (*.pages.dev) must never be listed in search: only that host gets noindex
+# the test addresses (twistmentor.pages.dev and each preview, abc123.twistmentor.pages.dev) must never be listed in search
 https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex

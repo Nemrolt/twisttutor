@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v67';
+const CACHE = 'twistmentor-v68';
 // The files the app needs to start come from tt-load.js (one list for the page and for this worker). Parts that only one screen uses
 // (the buying guide, the camera scan, the 4x4/5x5/Megaminx solvers) are saved the first time they are used, like the language files.
 self.window = self; self.TT_MEASURE = true; // tt-load.js then only lists its files
@@ -18,6 +18,12 @@ self.addEventListener('install', (e) => {
     const c = await caches.open(CACHE);
     await c.addAll(FILES.filter((f) => !OPTIONAL.includes(f)));
     for (const f of OPTIONAL) { try { await c.add(f); } catch (err) { /* not there (yet): the app works without it */ } }
+    // a host that redirects (Cloudflare Pages: index.html -> /, print.html -> /print) gives "redirected" answers; Safari will not
+    // show such an answer for a page, so each one is stored again as a plain copy
+    for (const req of await c.keys()) {
+      const r = await c.match(req);
+      if (r && r.redirected) await c.put(req, new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers }));
+    }
     // the very first page load happens before this worker controls the page, so its language file was not seen:
     // fetch the browser's language now (usually still in the browser's own cache)
     const guess = ((self.navigator && navigator.language) || 'en').slice(0, 2).toLowerCase();

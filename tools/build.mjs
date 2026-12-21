@@ -485,7 +485,7 @@ function sitemaps(pages, out) {
     out.set('sitemaps/' + lang + '.xml', xml(urls)); maps.push('sitemaps/' + lang + '.xml');
   }
   const news = fs.readdirSync(path.join(ROOT, 'news')).filter((f) => f.endsWith('.html')).sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
-  out.set('sitemaps/news.xml', xml(news.map((f) => { const d = gitDate('news/' + f); return '  <url><loc>' + esc(SITE + '/news/' + (f === 'index.html' ? '' : f)) + '</loc>' + (d ? '<lastmod>' + d + '</lastmod>' : '') + '</url>'; })));
+  out.set('sitemaps/news.xml', xml(news.map((f) => { const d = gitDate('news/' + f); return '  <url><loc>' + esc(SITE + '/news/' + (f === 'index.html' ? '' : CFG.HOST === 'cloudflare' ? f.replace(/\.html$/, '') : f)) + '</loc>' + (d ? '<lastmod>' + d + '</lastmod>' : '') + '</url>'; })));
   maps.push('sitemaps/news.xml');
   out.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + maps.map((m) => '  <sitemap><loc>' + esc(SITE + '/' + m) + '</loc></sitemap>').join('\n') + '\n</sitemapindex>\n');
   const AI = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'Meta-ExternalAgent'];
@@ -494,15 +494,17 @@ function sitemaps(pages, out) {
 
 // ---------- Cloudflare files (only when HOST is 'cloudflare'): written as drafts in tools/cloudflare/ otherwise ----------
 function cloudflare(out, moved, langs) {
+  // no caching rules: Cloudflare's default (max-age=0, must-revalidate, with an ETag) is what it recommends; files with ?v= are kept
+  // by the service worker, and sw.js stays fresh. Two matching rules would be joined, so fewer rules = no surprises.
   const headers = '# Cloudflare Pages: response headers (site-plan §14)\n' +
     '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n' +
-    '# files with ?v= in their address never change: the version is part of the address\n' +
-    '/*.js\n  Cache-Control: public, max-age=300, stale-while-revalidate=86400\n/app.css\n  Cache-Control: public, max-age=300, stale-while-revalidate=86400\n' +
-    '/sw.js\n  Cache-Control: no-cache\n/*.png\n  Cache-Control: public, max-age=604800\n\n' +
-    '# the preview addresses (*.pages.dev) must never be listed in search: only that host gets noindex\n' +
-    'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n';
+    '# the test addresses (twistmentor.pages.dev and each preview, abc123.twistmentor.pages.dev) must never be listed in search\n' +
+    'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\n' +
+    'https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n';
   const MV = Object.entries(moved || {}); // the old step addresses of routes.js, in every language
-  const redirects = '# Cloudflare Pages: old addresses -> new ones (301). Old # links are handled by the app itself.\n/index.html / 301\n' +
+  const redirects = '# Cloudflare Pages: old addresses -> new ones (301). Old # links are handled by the app itself.\n' +
+    '# (Cloudflare itself sends .../index.html to .../ and x.html to x.) The old GitHub folder typed on the new domain:\n' +
+    '/twisttutor / 301\n/twisttutor/* /:splat 301\n' +
     MV.map(([from, to]) => langs.map((l) => '/' + (l === 'en' ? '' : l + '/') + from + ' /' + (l === 'en' ? '' : l + '/') + to + ' 301').join('\n')).join('\n') + (MV.length ? '\n' : '');
   if (CFG.HOST === 'cloudflare') { out.set('_headers', headers); out.set('_redirects', redirects); }
   else { out.set('tools/cloudflare/_headers', headers); out.set('tools/cloudflare/_redirects', redirects); }
@@ -520,6 +522,19 @@ function newsBase() {
   return n;
 }
 
+// Cloudflare Pages answers /news/x.html with a redirect to /news/x: on that host the news addresses lose ".html"
+// (canonical, og:url, feed, links between articles), so nothing points at a redirect
+function newsCleanUrls() {
+  if (CFG.HOST !== 'cloudflare') return 0;
+  let n = 0;
+  for (const f of fs.readdirSync(path.join(ROOT, 'news')).filter((x) => /\.(html|xml)$/.test(x))) {
+    const p = path.join(ROOT, 'news', f), s = fs.readFileSync(p, 'utf8');
+    const next = s.split(SITE + '/news/').map((part, i) => (i ? part.replace(/^([a-z0-9-]+)\.html/, '$1') : part)).join(SITE + '/news/')
+      .replace(/(href=")(?!https?:|\.\.\/|#)([a-z0-9-]+)\.html(["#])/g, (all, a, name, end) => (name === 'index' ? a + './' + end : a + name + end));
+    if (next !== s) { fs.writeFileSync(p, next); n++; }
+  }
+  return n;
+}
 // the news articles link to the app with old # links (../#course=BLD): they get the real addresses (no redirect on the way)
 function newsLinks() {
   const c = sandbox('en'), RT = c.TT_ROUTES.make(c.TT_SITE); RT.gearPaths(c.GEAR);
@@ -555,7 +570,7 @@ const t0 = Date.now();
 const { out, pages, LANGS, MOVED } = buildAll();
 sitemaps(pages, out);
 cloudflare(out, MOVED, LANGS);
-const newsChanged = newsBase() + newsLinks();
+const newsChanged = newsBase() + newsLinks() + newsCleanUrls();
 const w = write(out);
 fs.writeFileSync(path.join(ROOT, 'tools', 'pages.json'), JSON.stringify(pages.map(({ lang, path: p, listed, title, description, canonical, alternates, kind }) => ({ lang, path: p, listed, title, description, canonical, alternates, kind }))));
 const listedN = pages.filter((p) => p.listed).length;

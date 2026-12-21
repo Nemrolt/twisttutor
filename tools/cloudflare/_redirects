@@ -1,5 +1,7 @@
 # Cloudflare Pages: old addresses -> new ones (301). Old # links are handled by the app itself.
-/index.html / 301
+# (Cloudflare itself sends .../index.html to .../ and x.html to x.) The old GitHub folder typed on the new domain:
+/twisttutor / 301
+/twisttutor/* /:splat 301
 /5x5/beginner/2-first-two-centres/ /5x5/beginner/1-white-centre/ 301
 /de/5x5/beginner/2-first-two-centres/ /de/5x5/beginner/1-white-centre/ 301
 /es/5x5/beginner/2-first-two-centres/ /es/5x5/beginner/1-white-centre/ 301
