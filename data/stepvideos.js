@@ -26,8 +26,10 @@
     // white edge pairing 1:09, last four centers 3:24, edge pairing basics 4:58 (final two edges 7:22), solve and parity 8:09
     // Steps 6 to 11 are the 3x3 beginner steps done on the 4x4: the 4x4 video only says "solve it like a 3x3" there, so steps 6, 7, 9 and 11
     // show the same parts of the 3x3 beginner video as the 3x3 course does (its chapters). Steps 8 and 10 hold the two parity fixes:
-    // they show the 4x4 video's "solve and parity" chapter (8:09); where inside it each fix starts is not marked (not confirmed).
-    '4x4': { steps: { 1: [V.jp4, 0], 2: [V.jp4, 0], 3: [V.jp4, 69], 4: [V.jp4, 204], 5: [V.jp4, 298], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp4, 489], 9: [V.jp3, 388], 10: [V.jp4, 489], 11: [V.jp3, 501] } },
+    // they start where the 4x4 video teaches each fix.
+    // Times inside the 4x4 video from its spoken text (the owner read it out, 2026-12-21): the yellow centre starts at 0:27, the white edges at 1:05
+    // (white centre turned to the left), the OLL parity at 8:21 and the PLL parity at 9:03.
+    '4x4': { steps: { 1: [V.jp4, 0], 2: [V.jp4, 27], 3: [V.jp4, 65], 4: [V.jp4, 204], 5: [V.jp4, 298], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp4, 501], 9: [V.jp3, 388], 10: [V.jp4, 543], 11: [V.jp3, 501] } },
     '5x5': { v: V.jp5, steps: { 2: [V.jp5, 0], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp5, 322], 6: [V.jp5, 425] } },
     '6x6': { v: V.jp6, steps: { 2: [V.jp6, 0], 3: [V.jp6, 134], 4: [V.jp6, 286], 5: [V.jp6, 482], 6: [V.jp6, 537] } }, // chapters: remaining centres 2:14, basic edge pairing 4:46, edge parity 8:02, 3x3 stage and parity 8:57
     Pyraminx: { v: V.pxP, steps: { 2: [V.pxP, 13], 3: [V.pxP, 80], 4: [V.pxP, 291] } },

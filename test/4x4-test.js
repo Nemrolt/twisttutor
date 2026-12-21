@@ -194,9 +194,16 @@ check(byName('Case 2: the same slice').a[0].m.includes(WRITTEN[0]), 'case 2 uses
     const intact = (c) => fin.every((hm) => { const x = c.find((y) => y.home.join() === hm), m = c.find((y) => y !== x && fin.includes(y.home.join()) && y.home.every((v, k) => (Math.abs(v) === E) === (Math.abs(x.home[k]) === E) && (Math.abs(v) !== E || v === x.home[k])));
       return x.pos[0] === -E && wFace(c, x) === 'L' && m && slotOf(m) === slotOf(x) && m.rot.join() === x.rot.join(); });
     check(fin.length === 6 && intact(base), 'step 3: the 3 finished white edges are found');
-    for (const m of ['R', 'Rw', '2R', '2L', 'L', "L'", 'L2', 'Lw', 'U']) { const c = apply(clone(base), m); check(intact(c) && centreAt(c, 'L') === 'D', 'step 3/4: ' + m + ' should not break a white edge'); }
+    for (const m of ['R', 'Rw', '2R', '2L', 'L', "L'", 'L2', 'Lw', 'U', '3Rw']) { const c = apply(clone(base), m); check(intact(c) && centreAt(c, 'L') === 'D', 'step 3/4: ' + m + ' should not break a white edge'); }
     for (const m of ['F', 'D', 'B']) { const c = apply(clone(base), m); check(!intact(c), 'step 3: ' + m + ' should move a white edge'); }
     const c = apply(clone(base), 'Lw F2'); check(intact(apply(c, "Lw'")), "step 4: after Lw the empty place is at the front, so F2 breaks no white edge, and Lw' brings it back"); }
+  // step 3: moving the other piece down first (its slice layer twice): then U and U' leave it in its slice layer
+  { const c = st(J + ' 2L2'), p = piece(c).find((x) => x.pos[0] === -0.5); check(p && p.pos[1] === -E, 'step 3: 2L2 moves the top piece down'); for (const u of ['U', "U'"]) { const d = apply(clone(c), u); check(piece(d).find((x) => x.pos[0] === -0.5), 'step 3: after moving it down, ' + u + ' leaves it in its slice layer'); } }
+  // step 2: the diagonal picture: exactly 2 yellow pieces on top, corner to corner, white square whole
+  { const c = st("Rw U Rw' Lw' U Lw"), u = centreCols(c, 'U'); check(u[0] === 'U' && u[3] === 'U' && u[1] !== 'U' && u[2] !== 'U' && centreAt(c, 'D') === 'D', 'step 2: the diagonal picture'); }
+  // step 10: the corner fix swaps the left and the right edge on top (the video says front and back: it holds the cube another way)
+  { const c = st('2R2 U2 2R2 Uw2 2R2 Uw2'), moved = c.filter((x) => isWing(x) && x.pos.join() !== x.home.join());
+    check(moved.length === 4 && moved.every((x) => ['UL', 'UR'].includes(slotOf(x)) && ['UL', 'UR'].includes(slotOf({ pos: x.home })) && slotOf(x) !== slotOf({ pos: x.home })), 'step 10: the fix swaps the left and the right edge on top'); }
   // step 5: the white edge goes into the bottom: R' F R (case 1) and D R' D' (case 2) finish the white cross, all edges stay paired
   for (const [n, m] of [['White edge into the bottom (case 1)', "R' F R"], ['White edge into the bottom (case 2)', "D R' D'"]]) { const k = byName(n); if (!k) continue; const e5 = endOf(k);
     check(k.a[0].m === m && crossOK(e5, ['DF', 'DR', 'DB', 'DL']) && allCentres(e5) && ['DF', 'DR', 'DB', 'DL'].every((x) => paired(e5, x)), n + ': the white cross is not done');
@@ -596,7 +603,7 @@ check(allCentres(pic0(4)) && crossOK(pic0(4), ['DF', 'DR', 'DB']), 'step 4 goal 
 check(COURSE.v.map((v) => v.id).join() === 'KWOZHbDdOeo,1M9DE1WyzO4', 'videos: the 2 videos the tutorial page embeds');
 { const sv = window.STEP_VIDEOS['4x4'];
   check(!sv.v && JSON.stringify(Object.keys(sv.steps)) === JSON.stringify(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11']), 'step videos for steps 1 to 11');
-  const t = { 1: 0, 2: 0, 3: 69, 4: 204, 5: 298, 8: 489, 10: 489 }; // the 4x4 video's chapters
+  const t = { 1: 0, 2: 27, 3: 65, 4: 204, 5: 298, 8: 501, 10: 543 }; // the 4x4 video: chapters, and the times its spoken text gives (yellow centre 0:27, white edges 1:05, the two parity fixes 8:21 and 9:03)
   for (const k of Object.keys(t)) check(sv.steps[k][0].id === 'KWOZHbDdOeo' && sv.steps[k][1] === t[k], 'step ' + k + ': chapter time');
   // steps 6, 7, 9 and 11 show the same part of the 3x3 video as the 3x3 course's same step
   const bv = window.STEP_VIDEOS.Beginner.steps;
