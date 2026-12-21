@@ -1,0 +1,33 @@
+{
+  "BOX": {
+    "single333": [
+      "Recorde mundial do 3x3, resolução única — em {asOf}",
+      "**{time} segundos**, de **{name}** (China), no **{competition}**, em Guangzhou, China, em **{date}**.",
+      "Os recordes mudam. Este quadro é o único lugar onde o recorde está escrito. Nós o conferimos com os resultados da World Cube Association antes de cada atualização."
+    ],
+    "womenAvg333": [
+      "Média 3x3 mais rápida de uma mulher — em {asOf}",
+      "**{time} segundos**, de **{name}** (China), no **{competition}**, na China, em **{date}**.",
+      "Os resultados mudam. Este quadro é o único lugar onde o resultado está escrito. Nós o conferimos com os rankings da World Cube Association antes de cada atualização."
+    ],
+    "womenSingle333": [
+      "Resolução única 3x3 mais rápida de uma mulher — em {asOf}",
+      "**{time} segundos**, de **{name}** (China), no **{competition}**, na China, em **{date}**.",
+      "Os resultados mudam. Este quadro é o único lugar onde o resultado está escrito."
+    ],
+    "robot": [
+      "Recorde de robô, em {asOf}",
+      "**{time} segundos**, por um robô da {name} em Nagoia, Japão, em {date} (Guinness World Records).",
+      ""
+    ]
+  },
+  "LABELS": {
+    "area": "Sobre o cubo mágico",
+    "checked": "Fatos conferidos: {date}",
+    "sources": "Fontes",
+    "replay": "Veja no cubo 3D",
+    "video": "Vídeo no YouTube: \"{title}\", canal {channel}. Toque para carregar.",
+    "newsBlock": "Histórias verdadeiras sobre o cubo mágico: história, cultura pop, speedcubing e os recordes.",
+    "homeLine": "História, recordes e speedcubing, em palavras simples"
+  }
+}

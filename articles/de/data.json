@@ -1,0 +1,33 @@
+{
+  "BOX": {
+    "single333": [
+      "3x3-Weltrekord, Einzellösung, Stand {asOf}",
+      "**{time} Sekunden**, von **{name}** (China), beim **{competition}** in Guangzhou, China, am **{date}**.",
+      "Rekorde ändern sich. Diese Box ist der einzige Ort, an dem der Rekord steht. Vor jeder Änderung prüfen wir ihn an den Ergebnissen der World Cube Association."
+    ],
+    "womenAvg333": [
+      "Schnellster 3x3-Durchschnitt einer Frau, Stand {asOf}",
+      "**{time} Sekunden**, von **{name}** (China), bei **{competition}** in China, am **{date}**.",
+      "Ergebnisse ändern sich. Diese Box ist der einzige Ort, an dem das Ergebnis steht. Vor jeder Änderung prüfen wir es an den Ranglisten der World Cube Association."
+    ],
+    "womenSingle333": [
+      "Schnellste 3x3-Einzellösung einer Frau, Stand {asOf}",
+      "**{time} Sekunden**, von **{name}** (China), bei **{competition}** in China, am **{date}**.",
+      "Ergebnisse ändern sich. Diese Box ist der einzige Ort, an dem das Ergebnis steht."
+    ],
+    "robot": [
+      "Roboter-Rekord, Stand {asOf}",
+      "**{time} Sekunden**, von einem Roboter von {name} in Nagoya, Japan, am {date} (Guinness World Records).",
+      ""
+    ]
+  },
+  "LABELS": {
+    "area": "Über den Würfel",
+    "checked": "Fakten geprüft: {date}",
+    "sources": "Quellen",
+    "replay": "Sieh es am 3D-Würfel",
+    "video": "Video auf YouTube: \"{title}\", Kanal {channel}. Tippen zum Laden.",
+    "newsBlock": "Wahre Geschichten über den Würfel: Geschichte, Popkultur, Speedcubing und die Rekorde.",
+    "homeLine": "Geschichte, Rekorde und Speedcubing, in einfachen Worten"
+  }
+}

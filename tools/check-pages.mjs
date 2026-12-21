@@ -63,7 +63,7 @@ export async function check(opts = {}) {
       if (!u.href.startsWith(base.href)) { bad('link leaves the site folder: ' + p.path + ' -> ' + href); continue; }
       const rel = decodeURIComponent(u.pathname.slice(base.pathname.length));
       if (!exists(rel)) { bad('broken link: ' + p.path + ' -> ' + href); continue; }
-      if (u.hash && /\.html$|\/$|^$/.test(rel) && !idsOf(rel).has(u.hash.slice(1))) bad('link to a missing section: ' + p.path + ' -> ' + href);
+      if (u.hash && !u.hash.includes('=') && /\.html$|\/$|^$/.test(rel) && !idsOf(rel).has(u.hash.slice(1))) bad('link to a missing section: ' + p.path + ' -> ' + href);
       if (inbound.has(rel) && rel !== p.path && pre.includes(m[0])) inbound.set(rel, inbound.get(rel) + 1);
     }
   }

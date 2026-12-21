@@ -22,7 +22,9 @@
   // the tool screens of the app (ids of app.js) -> address
   const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'solver/cross/', TRAIN: 'trainer/', DRILL: 'practice/moves/', PLAY: 'practice/free-play/', ANALYZE: 'analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
   // pages the app has no screen of its own for: the pre-made page stays on screen
-  const PAGES = { 'about/': 'about', 'how-we-make-this/': 'how', 'contact/': 'contact', 'privacy/': 'privacy', 'site-notice/': 'notice', 'algs/': 'algs', 'notation/': 'notation', '3x3/methods/': 'methods', 'find-my-case/': 'findcase', 'challenge/': 'challenge', 'me/': 'me' };
+  const PAGES = { 'about/': 'about', 'how-we-make-this/': 'how', 'contact/': 'contact', 'privacy/': 'privacy', 'site-notice/': 'notice', 'algs/': 'algs', 'notation/': 'notation', '3x3/methods/': 'methods', 'find-my-case/': 'findcase', 'challenge/': 'challenge', 'me/': 'me',
+    // "About the cube": fact articles, made by the build from articles/<language>/*.md (no app screen: the pre-made page stays)
+    'the-cube/': 'cube', 'the-cube/history/': 'cube-history', 'the-cube/pop-culture/': 'cube-pop-culture', 'the-cube/speedcubing/': 'cube-speedcubing', 'the-cube/world-record/': 'cube-world-record', 'the-cube/fastest-woman/': 'cube-fastest-woman' };
 
   const slug = (s) => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\(aka [^)]*\)/gi, '').replace(/['’]/g, '')
     .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');

@@ -1055,6 +1055,20 @@ html:not(.tt-app) body > main, html:not(.tt-app) #subnav, html:not(.tt-app) #pag
 #pre td, #pre th { border-bottom: 1px solid rgba(127, 127, 127, .25); padding: 6px 12px 6px 0; text-align: left; vertical-align: top; }
 #pre .draft { border: 2px dashed var(--accent); border-radius: 12px; padding: 10px 14px; }
 #pre .start { display: inline-block; margin: 8px 0; padding: 10px 16px; border-radius: 12px; background: var(--accent); color: #111; font-weight: 600; text-decoration: none; }
+/* "About the cube" articles */
+#pre .checked { font-size: 14px; opacity: .75; margin-top: -4px; }
+#pre .recbox { border: 2px solid var(--accent); border-radius: 14px; padding: 10px 16px; margin: 16px 0; background: rgba(127, 127, 127, .06); }
+#pre .recbox p { margin: 6px 0; }
+#pre .recbox .big { font-size: 18px; }
+#pre .small, #pre .finenote { font-size: 14px; opacity: .78; }
+#pre .finenote { margin-top: 28px; }
+#pre .tablewrap { overflow-x: auto; }
+#pre pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; background: rgba(127, 127, 127, .1); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+#pre .srcs { font-size: 14px; padding-left: 18px; word-break: break-word; }
+#pre .srcs li { margin: 4px 0; }
+#pre .ytfact { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; justify-content: center; padding: 16px; border: 0; border-radius: 14px; background: #10182b; color: #fff; font: inherit; font-size: 15px; text-align: center; cursor: pointer; }
+#pre .ytfact .play { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #111; font-size: 22px; flex: none; }
+#pre .ytframe { width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
 #pre footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid rgba(127, 127, 127, .25); font-size: 14px; opacity: .85; }
 #pre footer a { color: inherit; margin-right: 14px; display: inline-block; padding: 6px 0; }
 #pre footer p { margin: 6px 0; }

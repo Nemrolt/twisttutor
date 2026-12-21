@@ -1,0 +1,30 @@
+---
+title: Der Zauberwürfel: Geschichte, Rekorde und Speedcubing
+description: Wahre Geschichten über den Zauberwürfel in einfachen Worten: Geschichte, Filme und Kunst, Speedcubing-Wettbewerbe und der Weltrekord.
+h1: Über den Würfel
+checked: 2026-12-21
+---
+
+Woher kommt der Zauberwürfel? Wer ist auf der Welt am schnellsten? Und wie ist ein Speedcubing-Wettbewerb wirklich? Hier findest du kurze, wahre Geschichten über den Würfel, in einfachen Worten geschrieben. Wir prüfen jede Tatsache und nennen unsere Quellen.
+
+## Lesen
+
+- **[Die Geschichte des Zauberwürfels](/the-cube/history/)**: ein Lehrer in Budapest, ein Holzmodell im Jahr 1974 und ein Spielzeug, das um die Welt ging.
+- **[Der Zauberwürfel in der Popkultur](/the-cube/pop-culture/)**: der Würfel in Filmen, Museen, Kunst, bei Google und in Roboter-Labors.
+- **[Speedcubing: das Hobby und der Sport](/the-cube/speedcubing/)**: wie Wettbewerbe ablaufen, die 17 Disziplinen und wie du mitmachen kannst.
+- **[Der Weltrekord am Zauberwürfel](/the-cube/world-record/)**: die schnellste Einzellösung aller Zeiten, mit dem offiziellen Scramble und einem Zug-für-Zug-Replay auf unserem 3D-Würfel.
+- **[Die schnellste Frau am Zauberwürfel](/the-cube/fastest-woman/)**: der beste Durchschnitt und die beste Einzellösung einer Frau, und warum das keine offizielle Rekordkategorie ist.
+
+## Lernen
+
+Über den Würfel zu lesen macht Spaß. Ihn zu lösen ist noch schöner. Fang hier an:
+
+- [Kurs für Anfänger am Zauberwürfel](/3x3/beginner/)
+- [Zauberwürfel-Timer](/timer/)
+- [Neuigkeiten über das Cubing](/news/)
+
+---
+
+*Warum keine Fotos von Menschen? Wir zeigen nur Bilder, für die wir die Rechte haben. Viele Menschen in diesen Geschichten sind Kinder, deshalb zeigen wir keine Fotos von ihnen. Wo es ein Video von einer Lösung gibt, verlinken wir es.*
+
+*Rubik's Cube ist ein Markenname seines Inhabers. TwistMentor ist eine kostenlose Lernseite und hat keine Verbindung zur Marke oder zur World Cube Association.*

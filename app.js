@@ -3536,6 +3536,7 @@
     if (!window.TT_SEO) { if (window.TT && booted) window.TT.need('seo').then(headTags, () => { /* offline and never loaded: the title stays */ }); return; }
     const path = routeNow().replace(/#.*$/, ''), r = RT.resolve(window.TT_ROUTES.withLang(LANG, path));
     if (!r) return;
+    if (r.kind === 'page' && /^cube/.test(r.page)) return; // "About the cube": the pre-made page's own title and description (from articles/)
     const m = window.TT_SEO.meta(r, LANG, tr, { site: window.TT_SITE, gear: gearData(), routes: RT });
     if (!m) return;
     document.title = m.title;
@@ -6385,6 +6386,15 @@
     e.preventDefault();
     closeVideo();
     openR(r);
+  });
+  // "About the cube": a video on a pre-made page loads only when it is tapped (nothing goes to YouTube before)
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('button.ytfact[data-yt]');
+    if (!b || !/^[A-Za-z0-9_-]{6,20}$/.test(b.dataset.yt)) return;
+    const f = document.createElement('iframe');
+    f.className = 'ytframe'; f.title = b.textContent.replace(/^\W+/, ''); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+    b.replaceWith(f);
   });
   window.TT_NAV = { // used by i18n.js: the language switch opens the same screen in the other language
     langUrl: (code) => (RT ? BASE + window.TT_ROUTES.withLang(code, routeNow()) : null),

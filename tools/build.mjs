@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as CFG from './site.mjs';
+import * as ART from './articles.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -163,6 +164,11 @@ function buildAll() {
       const meta = SEO.meta(r, lang, t, { site: S, gear: G, routes: RT, casePasses });
       const crumbs = [[ui.home, '']];
       const body = [];
+      const art = ART.isArticle(r) ? ART.read(r.page, lang) : null; // "About the cube": title, description, h1 from the article's own text
+      if (art) {
+        meta.title = ((x) => (x.length + 15 > 65 ? x : x + ' - TwistMentor'))(ART.fillRecords(art.meta.title, lang)); meta.description = ART.fillRecords(art.meta.description, lang); meta.h1 = art.meta.h1;
+        if (r.page !== 'cube') crumbs.push([ART.label(lang, 'area'), 'the-cube/']);
+      }
       // pictures are image files of their own (pics/...svg), made once and shared by all languages; the page names them in its language
       const img = (file, svg, label, size) => { if (!svg) return ''; if (!out.has(file)) out.set(file, svg); return '<img src="' + esc(relTo(own, file)) + '" alt="' + esc(label) + '" width="' + size + '" height="' + size + '" loading="lazy" decoding="async">'; };
       const pic = (set, k, opts, label) => { let svg = ''; try { svg = P.picture(set, k, opts); } catch (e) { return ''; } return img('pics/' + RT.setSlug(set) + '/' + RT.caseSlugs(set).get(k) + '.svg', svg, label, 96); };
@@ -191,6 +197,7 @@ function buildAll() {
             '<li>' + link('find-my-case/', SEO.L[lang].pages.findcase[0].split(/[:：]/)[0]) + '</li><li>' + link('challenge/', SEO.L[lang].pages.challenge[0].split(/[:：]/)[0]) + '</li><li>' + link('notation/', ui.notation) + '</li><li>' + link('3x3/methods/', ui.methods) + '</li></ul>');
           body.push('<h2>' + esc(ui.gear) + '</h2><p>' + link('buying-guide/', SEO.L[lang].gear) + '</p>');
           body.push('<p>' + '<a href="' + esc(relTo(own, 'news/')) + '">' + esc(ui.news) + '</a> · ' + esc(t('Competitions, records and new puzzles')) + '</p>');
+          body.push('<p>' + link('the-cube/', ART.label(lang, 'area')) + ' · ' + esc(ART.label(lang, 'homeLine')) + '</p>');
           break;
         }
         case 'hub': {
@@ -279,7 +286,15 @@ function buildAll() {
           body.push('<h2>' + esc(ui.tools) + '</h2><ul class="links">' + TOOL_ORDER.filter((id) => id !== r.tool && !CFG.NOINDEX_TOOLS.includes(id)).map((id) => '<li>' + link(R.TOOLS[id], toolName(id)) + '</li>').join('') + '</ul>');
           break;
         }
-        case 'page': body.push(pageBody(r, { lang, t, ui, link, S, R, RT, SEO, setLine, own })); break;
+        case 'page': {
+          if (!art) { body.push(pageBody(r, { lang, t, ui, link, S, R, RT, SEO, setLine, own })); break; }
+          const enc = (m) => m.trim().split(/\s+/).join('_').replace(/'/g, '-');
+          const out1 = ART.render(art.md, { lang, link: (p, h) => '<a href="' + esc(relTo(own, p.startsWith('news/') ? p : at(p))) + '">' + h + '</a>', // the news are English only
+            replayHref: (id) => { const x = ART.DATA.RECORDS[id]; return relTo(own, at('')) + '#solve=' + enc(x.scramble) + '~' + enc(x.solution) + '~' + Math.round(x.time * 100); } });
+          body.push('<p class="checked"><time datetime="' + esc(art.meta.checked) + '">' + esc(ART.label(lang, 'checked').replace('{date}', ART.fmtDate(art.meta.checked, lang))) + '</time></p>');
+          body.push(art.lang === lang ? out1.html : '<div lang="en">' + out1.html + '</div>');
+          break;
+        }
         case 'gear': {
           if (r.view !== 'home') crumbs.push([ui.gear, 'buying-guide/']);
           if (r.view === 'home') {
@@ -325,14 +340,14 @@ function buildAll() {
         '<meta property="og:image" content="' + esc(SITE + '/social-card.png') + '">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
         '<meta property="og:image:alt" content="TwistMentor">', '<meta name="twitter:card" content="summary_large_image">',
         '<title>' + esc(meta.title) + '</title>',
-        jsonLd(r, crumbs, { lang, own, canonical, meta, R }),
+        jsonLd(r, crumbs, { lang, own, canonical, meta, R, art }),
       ].filter(Boolean).join('\n');
 
       // ---------- the text ----------
       const crumbHtml = r.kind === 'home' ? '' : '<nav class="crumbs" aria-label="' + esc(ui.path) + '">' + crumbs.map(([n, p], i) => (i === crumbs.length - 1 ? '<span aria-current="page">' + esc(n) + '</span>' : link(p, n))).join(' › ') + '</nav>';
       const langLinks = LANGS.map((l) => (l === lang ? '<b>' + esc(R.LANG_NAMES[l]) + '</b>' : '<a href="' + esc(relTo(own, R.withLang(l, r.path))) + '" hreflang="' + R.HREFLANG[l] + '" lang="' + R.HREFLANG[l] + '">' + esc(R.LANG_NAMES[l]) + '</a>')).join(' ');
       const foot = '<footer><p>' + [['about/', ui.about], ['how-we-make-this/', ui.how], ['contact/', ui.contact], ['privacy/', ui.privacy], ['site-notice/', ui.notice]].map(([p, n]) => link(p, n)).join('') +
-        '<a href="' + esc(relTo(own, 'news/')) + '">' + esc(ui.news) + '</a></p><p>' + esc(ui.langs) + ': ' + langLinks + '</p><p>' + esc(t('Free. No account. No ads. Works offline.')) + '</p></footer>';
+        '<a href="' + esc(relTo(own, 'news/')) + '">' + esc(ui.news) + '</a>' + link('the-cube/', ART.label(lang, 'area')) + '</p><p>' + esc(ui.langs) + ': ' + langLinks + '</p><p>' + esc(t('Free. No account. No ads. Works offline.')) + '</p></footer>';
       const pre = '<div id="pre"' + (r.kind === 'page' && r.page === 'notfound' ? '' : ' class="notr"') + '>' + crumbHtml + '<h1>' + esc(meta.h1) + '</h1>' + body.join('\n') + foot + '</div>';
       const html = fill(SHELL, { code: lang, lang: R.HREFLANG[lang], R: own === '' ? '' : relTo(own, ''), home: relTo(own, at('')), head, pre, VV, path: own });
       out.set(fileOf(own), html);
@@ -380,6 +395,7 @@ function jsonLd(r, crumbs, o) {
     items.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'TwistMentor', url: SITE + '/' + o.own, inLanguage: o.R.HREFLANG[o.lang] });
     items.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'TwistMentor', url: SITE + '/', logo: SITE + '/icon-512.png' });
   } else {
+    if (o.art) items.push({ '@context': 'https://schema.org', '@type': 'Article', headline: o.meta.h1, description: o.meta.description, inLanguage: o.R.HREFLANG[o.lang], url: o.canonical, datePublished: '2026-12-22', dateModified: o.art.meta.checked, author: { '@type': 'Organization', name: 'TwistMentor', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'TwistMentor', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } }, image: SITE + '/social-card.png' });
     items.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + '/' + o.R.withLang(o.lang, p) })) });
   }
   return items.map((x) => '<script type="application/ld+json">' + JSON.stringify(x).replace(/</g, '\\u003c') + '</script>').join('\n');

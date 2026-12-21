@@ -13,7 +13,8 @@ BLD: 'blindfolded', 'BLD-3style': 'blindfolded-3-style', FMC: 'fewest-moves', Cl
 const SET_SLUG = { 'Skewb-Sarah': 'skewb-advanced', 'LEG-1': '2x2-leg-1', TCLL: '2x2-tcll' };
 const CASE_SETS = ['PLL', 'OLL', '2-Look-OLL', '2-Look-PLL'];
 const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'solver/cross/', TRAIN: 'trainer/', DRILL: 'practice/moves/', PLAY: 'practice/free-play/', ANALYZE: 'analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
-const PAGES = { 'about/': 'about', 'how-we-make-this/': 'how', 'contact/': 'contact', 'privacy/': 'privacy', 'site-notice/': 'notice', 'algs/': 'algs', 'notation/': 'notation', '3x3/methods/': 'methods', 'find-my-case/': 'findcase', 'challenge/': 'challenge', 'me/': 'me' };
+const PAGES = { 'about/': 'about', 'how-we-make-this/': 'how', 'contact/': 'contact', 'privacy/': 'privacy', 'site-notice/': 'notice', 'algs/': 'algs', 'notation/': 'notation', '3x3/methods/': 'methods', 'find-my-case/': 'findcase', 'challenge/': 'challenge', 'me/': 'me',
+'the-cube/': 'cube', 'the-cube/history/': 'cube-history', 'the-cube/pop-culture/': 'cube-pop-culture', 'the-cube/speedcubing/': 'cube-speedcubing', 'the-cube/world-record/': 'cube-world-record', 'the-cube/fastest-woman/': 'cube-fastest-woman' };
 const slug = (s) => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\(aka [^)]*\)/gi, '').replace(/['’]/g, '')
 .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const courseId = (c) => c.id || 'Beginner';
@@ -6027,6 +6028,7 @@ if (!RT) return;
 if (!window.TT_SEO) { if (window.TT && booted) window.TT.need('seo').then(headTags, () => { /* offline and never loaded: the title stays */ }); return; }
 const path = routeNow().replace(/#.*$/, ''), r = RT.resolve(window.TT_ROUTES.withLang(LANG, path));
 if (!r) return;
+if (r.kind === 'page' && /^cube/.test(r.page)) return; // "About the cube": the pre-made page's own title and description (from articles/)
 const m = window.TT_SEO.meta(r, LANG, tr, { site: window.TT_SITE, gear: gearData(), routes: RT });
 if (!m) return;
 document.title = m.title;
@@ -8777,6 +8779,14 @@ if (!r || r.lang !== LANG || u.hash || ['page', 'hub'].includes(r.kind) && r.pag
 e.preventDefault();
 closeVideo();
 openR(r);
+});
+document.addEventListener('click', (e) => {
+const b = e.target.closest && e.target.closest('button.ytfact[data-yt]');
+if (!b || !/^[A-Za-z0-9_-]{6,20}$/.test(b.dataset.yt)) return;
+const f = document.createElement('iframe');
+f.className = 'ytframe'; f.title = b.textContent.replace(/^\W+/, ''); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+b.replaceWith(f);
 });
 window.TT_NAV = { // used by i18n.js: the language switch opens the same screen in the other language
 langUrl: (code) => (RT ? BASE + window.TT_ROUTES.withLang(code, routeNow()) : null),

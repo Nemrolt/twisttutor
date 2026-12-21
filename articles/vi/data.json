@@ -1,0 +1,33 @@
+{
+  "BOX": {
+    "single333": [
+      "Kỷ lục thế giới 3x3, lần giải đơn — tính đến {asOf}",
+      "**{time} giây**, của **{name}** (Trung Quốc), tại **{competition}** ở Quảng Châu, Trung Quốc, vào ngày **{date}**.",
+      "Kỷ lục thay đổi. Khung này là nơi duy nhất ghi kỷ lục. Chúng tôi đối chiếu nó với kết quả của World Cube Association trước mỗi lần cập nhật."
+    ],
+    "womenAvg333": [
+      "Trung bình 3x3 nhanh nhất của một phụ nữ — tính đến {asOf}",
+      "**{time} giây**, của **{name}** (Trung Quốc), tại **{competition}** ở Trung Quốc, vào ngày **{date}**.",
+      "Kết quả thay đổi. Khung này là nơi duy nhất ghi kết quả. Chúng tôi đối chiếu nó với bảng xếp hạng của World Cube Association trước mỗi lần cập nhật."
+    ],
+    "womenSingle333": [
+      "Lần giải đơn 3x3 nhanh nhất của một phụ nữ — tính đến {asOf}",
+      "**{time} giây**, của **{name}** (Trung Quốc), tại **{competition}** ở Trung Quốc, vào ngày **{date}**.",
+      "Kết quả thay đổi. Khung này là nơi duy nhất ghi kết quả."
+    ],
+    "robot": [
+      "Kỷ lục của robot, tính đến {asOf}",
+      "**{time} giây**, của một robot của {name} ở Nagoya, Nhật Bản, vào ngày {date} (Guinness World Records).",
+      ""
+    ]
+  },
+  "LABELS": {
+    "area": "Về khối rubik",
+    "checked": "Sự thật được kiểm tra: {date}",
+    "sources": "Nguồn",
+    "replay": "Xem lại trên khối 3D",
+    "video": "Video trên YouTube: \"{title}\", kênh {channel}. Bấm để tải.",
+    "newsBlock": "Những câu chuyện có thật về khối rubik: lịch sử, văn hóa đại chúng, speedcubing và các kỷ lục.",
+    "homeLine": "Lịch sử, kỷ lục và speedcubing, bằng lời đơn giản"
+  }
+}
