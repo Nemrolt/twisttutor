@@ -350,7 +350,17 @@ function buildAll() {
     const head = '<meta name="description" content="' + esc(meta.description) + '">\n<meta name="robots" content="noindex">\n<title>' + esc(meta.title) + '</title>';
     out.set('404.html', fill(SHELL, { code: 'en', lang: 'en', R: SITE_PATH, home: SITE_PATH, head, pre: '<div id="pre"><h1>' + esc(meta.h1) + '</h1>' + body + '</div>', VV, path: '' }));
   }
-  return { out, pages, LANGS };
+  // old step addresses (routes.js MOVED): a small page at each that forwards to the new address, in every language; not listed in search
+  for (const [from, to] of Object.entries(ctxs.en.TT_ROUTES.MOVED)) {
+    if (enRT.byPath.has(from)) throw new Error('routes.js MOVED: ' + from + ' is a page of its own again: take it out of MOVED');
+    if (!enRT.byPath.has(to)) throw new Error('routes.js MOVED: ' + from + ' forwards to ' + to + ', which is no page');
+    for (const lang of LANGS) {
+      const R = ctxs.en.TT_ROUTES, href = SITE_PATH + R.withLang(lang, to);
+      out.set(fileOf(R.withLang(lang, from)), '<!DOCTYPE html>\n<html lang="' + R.HREFLANG[lang] + '"><head><meta charset="utf-8">\n<meta name="robots" content="noindex">\n<title>TwistMentor</title>\n' +
+        '<link rel="canonical" href="' + esc(SITE + '/' + R.withLang(lang, to)) + '">\n<meta http-equiv="refresh" content="0; url=' + esc(href) + '">\n</head><body><p><a href="' + esc(href) + '">' + esc(href) + '</a></p></body></html>\n');
+    }
+  }
+  return { out, pages, LANGS, MOVED: ctxs.en.TT_ROUTES.MOVED };
 }
 
 // the start files are fetched at once, while the page is drawn (tt-load.js would only ask for them after the page is parsed)
@@ -467,7 +477,7 @@ function sitemaps(pages, out) {
 }
 
 // ---------- Cloudflare files (only when HOST is 'cloudflare'): written as drafts in tools/cloudflare/ otherwise ----------
-function cloudflare(out) {
+function cloudflare(out, moved, langs) {
   const headers = '# Cloudflare Pages: response headers (site-plan §14)\n' +
     '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n' +
     '# files with ?v= in their address never change: the version is part of the address\n' +
@@ -475,7 +485,9 @@ function cloudflare(out) {
     '/sw.js\n  Cache-Control: no-cache\n/*.png\n  Cache-Control: public, max-age=604800\n\n' +
     '# the preview addresses (*.pages.dev) must never be listed in search: only that host gets noindex\n' +
     'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n';
-  const redirects = '# Cloudflare Pages: old addresses -> new ones (301). Old # links are handled by the app itself.\n/index.html / 301\n';
+  const MV = Object.entries(moved || {}); // the old step addresses of routes.js, in every language
+  const redirects = '# Cloudflare Pages: old addresses -> new ones (301). Old # links are handled by the app itself.\n/index.html / 301\n' +
+    MV.map(([from, to]) => langs.map((l) => '/' + (l === 'en' ? '' : l + '/') + from + ' /' + (l === 'en' ? '' : l + '/') + to + ' 301').join('\n')).join('\n') + (MV.length ? '\n' : '');
   if (CFG.HOST === 'cloudflare') { out.set('_headers', headers); out.set('_redirects', redirects); }
   else { out.set('tools/cloudflare/_headers', headers); out.set('tools/cloudflare/_redirects', redirects); }
 }
@@ -524,9 +536,9 @@ function write(out) {
 }
 
 const t0 = Date.now();
-const { out, pages, LANGS } = buildAll();
+const { out, pages, LANGS, MOVED } = buildAll();
 sitemaps(pages, out);
-cloudflare(out);
+cloudflare(out, MOVED, LANGS);
 const newsChanged = newsBase() + newsLinks();
 const w = write(out);
 fs.writeFileSync(path.join(ROOT, 'tools', 'pages.json'), JSON.stringify(pages.map(({ lang, path: p, listed, title, description, canonical, alternates, kind }) => ({ lang, path: p, listed, title, description, canonical, alternates, kind }))));

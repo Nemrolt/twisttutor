@@ -6289,6 +6289,8 @@
       try { history.replaceState(history.state, '', atPath(old)); } catch (e) { /* ignore */ }
     } else if (OLD_HASH.test(location.hash)) return false; // an unknown id, or a product before the guide has loaded: the old handlers below
     if (/^#(duel|solve|alg)[=?]/.test(location.hash)) return false; // personal links: on any address, handled below
+    const mv = window.TT_ROUTES.moved ? window.TT_ROUTES.moved(relNow()) : null; // an old step address: its new address, in the same language
+    if (mv !== null && !RT.resolve(relNow())) { try { history.replaceState(history.state, '', BASE + mv + location.hash); } catch (e) { /* ignore */ } }
     const r = RT.resolve(relNow());
     if (!r) { showStatic(window.TT_ROUTES.split(relNow()).path, true); return true; } // not found: the 404 page's text stays
     return openR(r);

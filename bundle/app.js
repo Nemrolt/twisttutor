@@ -108,6 +108,26 @@ return null;
 }
 return { coursePath, setPath, setSlug, casePath, caseSlugs, hasCasePages, stepPath, stepSlug, stepAnchor, hasStepPage, stepNum, famC, resolve, fromHash, gearPaths, all: () => [...byPath.values()], byPath };
 }
+const MOVED = {
+'5x5/beginner/2-first-two-centres/': '5x5/beginner/1-white-centre/',
+'5x5/beginner/4-join-the-edges/': '5x5/beginner/4-edges/',
+'5x5/beginner/5-last-edges/': '5x5/beginner/4-edges/',
+'5x5/beginner/6-solve-it-like-a-3x3/': '5x5/beginner/5-white-cross/',
+'5x5/beginner/1-first-two-centres/': '5x5/beginner/1-white-centre/',
+'5x5/beginner/2-last-four-centres/': '5x5/beginner/3-last-four-centres/',
+'5x5/beginner/3-join-the-edges/': '5x5/beginner/4-edges/',
+'5x5/beginner/4-last-edges/': '5x5/beginner/4-edges/',
+'6x6/beginner/2-first-two-centres/': '6x6/beginner/1-first-two-centres/',
+'6x6/beginner/3-last-four-centres/': '6x6/beginner/2-last-four-centres/',
+'6x6/beginner/4-join-the-edges/': '6x6/beginner/3-join-the-edges/',
+'6x6/beginner/5-last-edge/': '6x6/beginner/4-last-edge/',
+'6x6/beginner/6-solve-it-like-a-3x3-with-parity/': '6x6/beginner/5-white-cross/',
+};
+function moved(rel) {
+const r = split(rel); let p = r.path;
+if (p && !p.endsWith('/')) p += '/';
+return Object.prototype.hasOwnProperty.call(MOVED, p) ? withLang(r.lang, MOVED[p]) : null;
+}
 function split(rel) {
 rel = String(rel || '').replace(/^\/+/, '').replace(/[?#].*$/, '');
 const m = /^([a-z]{2})(?:\/|$)(.*)$/.exec(rel);
@@ -115,7 +135,7 @@ if (m && LANGS.indexOf(m[1]) > 0) return { lang: m[1], path: m[2] };
 return { lang: 'en', path: rel };
 }
 const withLang = (lang, path) => (lang && lang !== 'en' ? lang + '/' : '') + (path || '');
-root.TT_ROUTES = { LANGS, HREFLANG, LANG_NAMES, PUZZLES, CASE_SETS, TOOLS, PAGES, slug, split, withLang, make, puzzleSlug };
+root.TT_ROUTES = { LANGS, HREFLANG, LANG_NAMES, PUZZLES, CASE_SETS, TOOLS, PAGES, MOVED, moved, slug, split, withLang, make, puzzleSlug };
 if (typeof module !== 'undefined' && module.exports) module.exports = root.TT_ROUTES;
 })(typeof window !== 'undefined' ? window : globalThis);
 ;
@@ -8567,6 +8587,8 @@ if (r && r.kind === 'page') { location.replace(atPath(old)); return true; } // p
 try { history.replaceState(history.state, '', atPath(old)); } catch (e) { /* ignore */ }
 } else if (OLD_HASH.test(location.hash)) return false; // an unknown id, or a product before the guide has loaded: the old handlers below
 if (/^#(duel|solve|alg)[=?]/.test(location.hash)) return false; // personal links: on any address, handled below
+const mv = window.TT_ROUTES.moved ? window.TT_ROUTES.moved(relNow()) : null; // an old step address: its new address, in the same language
+if (mv !== null && !RT.resolve(relNow())) { try { history.replaceState(history.state, '', BASE + mv + location.hash); } catch (e) { /* ignore */ } }
 const r = RT.resolve(relNow());
 if (!r) { showStatic(window.TT_ROUTES.split(relNow()).path, true); return true; } // not found: the 404 page's text stays
 return openR(r);

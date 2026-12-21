@@ -725,78 +725,209 @@ window.MORE_SETS = [
       ],
     };
   })(),
-  // 5x5 by reduction, in the five steps published on jperm.net/5x5 (first centre, opposite centre, last four centres, edges, 3x3 stage)
-  // and in ruwix.com's big-cube guide. The edge flip R U R' F R' F' R and the last-edge fix are written as on jperm.net/5x5;
-  // the centre and last-two-edges cases are cases of the published sets in sets2.js (sarah.cubing.net/5x5x5/l2c and /l2e).
-  // "No parity at the 3x3 stage on odd cubes": jperm.net/5x5 and ruwix.com; the solver tests confirm it on the cube engine.
-  {
+  // 5x5 by reduction, in the steps of the written tutorial jperm.net/5x5 (read 2026-12-21) and its video (chapters: first centre 0:00,
+  // second centre 0:35, side centres 1:42, last two centres 2:46, edge pairing 4:03, last edges 5:22, edge parity 6:19, 3x3 stage 7:04):
+  // step 1 the first centre (middle bar, then a bar of 3 joined, then another), step 2 the opposite centre (each bar: up, U2, restore the
+  // bottom centre; the last bar held on the same side as the done part), step 3 the last 4 centres (the first two on the left and right,
+  // middle bar + 2 bars, the next centre above it), step 4 the edges (3 pieces in the middle layers, joined with slice moves, the flip
+  // R U R' F R' F' R, put away into the top and back down, slice back; upside down when the top has no open edge; slice-flip-slice for
+  // the last edges; the parity algorithm for one last edge). Both algorithms as written there. The tutorial has no example positions:
+  // the examples are this site's own, made of the tutorial's moves, and test/bigcubes-test.js proves every one of them.
+  // "No parity at the 3x3 stage on odd cubes": jperm.net/5x5; the tests confirm it on the cube engine.
+  (function () {
+    const five = (pics, side) => pics.map((p) => Object.assign({}, p, side ? { side } : {}, { n: 5, f: (p.f || []).map((fr) => Object.assign({ n: 5 }, side ? { side } : {}, fr)) }));
+    const inv = (m) => m.split(' ').filter(Boolean).reverse().map((t) => (t.endsWith("'") ? t.slice(0, -1) : t.endsWith('2') ? t : t + "'")).join(' ');
+    const W = 'only:cD', WY = 'only:cD cU', CE = 'centres', RE = 'reduced';
+    const LIFT = "2R U2 2R'", LIFTL = "2L' U2 2L", FLIP = "R U R' F R' F' R";
+    // step 1: white on top; the moves of the example, and where it starts
+    const H1 = 'z2', M1 = ['2R', 'U2', 'F2', '2R', 'U', '2D', "F'", '2R', 'U2', '2U', 'F', '2R'];
+    const S1 = H1 + ' ' + inv(M1.join(' '));
+    const s1 = (k) => (S1 + ' ' + M1.slice(0, k).join(' ')).trim(); // after the first k moves
+    // step 2: white at the bottom, yellow on top
+    const M2 = [LIFT, 'U2', "F'", LIFT, 'U', '2D', "F'", LIFT, '2D', 'F', LIFTL];
+    const S2 = inv(M2.join(' '));
+    const s2 = (k) => (S2 + ' ' + M2.slice(0, k).join(' ')).trim();
+    // step 3: white on the left, yellow on the right
+    const H3 = 'z', BUP = '2R2 U2 2R2', SB = H3 + ' ' + inv(BUP);
+    // the last 2 centres (on top and at the front): the trick brings one piece from the top into the front
+    const H3L = 'z x x', TRC = ["2R'", 'F', '2L', "F'", '2R', 'F', "2L'"], TRW = ["2R'", 'F', 'M', "F'", '2R', 'F', "M'"];
+    const SC = H3L + ' ' + inv(TRC.join(' ')), SW = H3L + ' ' + inv(TRW.join(' '));
+    const tc = (k) => (SC + ' ' + TRC.slice(0, k).join(' ')).trim();
+    // step 4: the edges, white at the bottom
+    const P41 = "Uw' R U' R' Uw R U B R' B2 D", A41 = ["Uw'", "R U R'", 'Uw'], S41 = P41 + ' ' + inv(A41.join(' '));
+    const P42 = "Dw' R U R' Dw F R' Uw R U R' Uw' R U R' F R' F' R U' B L R Dw R U' R' Dw'", A42 = [FLIP, 'Dw', "R U R'", "Dw'"], S42 = P42 + ' ' + inv(A42.join(' '));
+    const A43 = ["Uw'", FLIP, 'Uw'], S43 = inv(A43.join(' '));
+    const PAR = "Rw U2 x Rw U2 Rw U2 3Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'", S44 = inv(PAR);
+    const upto = (S, A, k) => (S + ' ' + A.slice(0, k).join(' ')).trim();
+    const RCOL = ['F:c3', 'F:c6', 'F:c9'], LCOL = ['F:c1', 'F:c4', 'F:c7'], ULC = ['U:c1', 'U:c4', 'U:c7'], URC = ['U:c3', 'U:c6', 'U:c9'], UMC = ['U:c2', 'U:c5', 'U:c8'];
+    return {
     id: '5x5', n: '5x5 course', size: 5,
     intro: [
       'The 5x5 has 5 layers on every side. It looks hard, but the plan is easy: first make it look like a 3x3, then solve it like a 3x3.',
       'You do not need a 3x3. This course teaches you everything, also all the letters.',
       'There are 11 steps. Steps 1 to 4 make it look like a 3x3: first the centres, then the edges. Steps 5 to 11 solve it like a 3x3. Before step 1 you learn the letters.',
       'Each centre has a middle piece that never leaves its side, so you always know which colour goes where. And good news: the 5x5 has no parity in steps 5 to 11. Only the very last edge can need one extra sequence.',
-      'Each step has short rules and examples. Tap an example and press Play. The big cube shows you the moves. Do the same on your own cube.',
+      'Each step has short rules, small pictures and examples. Tap an example and press Play. The big cube shows you the moves. Do the same on your own cube.',
     ],
     g: [
       window.TT_LETTERS({ n: 5, p: '5x5',
         wide: ['On the 5x5, 3Rw goes up to the middle: the right side, the layer next to it and the middle layer.'],
-        inner: ['M is only the middle layer, between the left and the right side. It turns the way L turns.'],
-        pics: [{ at: 'wide', f: [{ turn: '3Rw', cap: '3Rw' }] }, { at: 'inner', f: [{ turn: 'M', cap: 'M' }] }],
+        inner: ['2U is the layer just under the top. 2D is the layer just above the bottom.', 'M is only the middle layer, between the left and the right side. It turns the way L turns.'],
+        pics: [{ at: 'wide', f: [{ turn: '3Rw', cap: '3Rw' }] }, { at: 'inner', f: [{ turn: '2U', cap: '2U' }, { under: true, turn: '2D', cap: '2D' }, { turn: 'M', cap: 'M' }] }],
         c: [
           { n: 'Wide turn 3Rw', mask: 'full', h: 'The three right layers go up together.', a: [{ m: '3Rw' }] },
           { n: 'Middle turn M', mask: 'full', h: 'Only the middle layer moves, in the direction of L.', a: [{ m: 'M' }] },
         ] }),
       {
-        n: '5x5 · Step 1 · The first two centres',
+        n: '5x5 · Step 1 · The white centre',
         t: [
-          'Look first: are the white and the yellow centre already whole, each all one colour? Then this step is already done.',
-          'Each centre has nine pieces: the middle piece, four pieces next to it and four in the corners. Start with white. First make a bar of three: a white piece on each side of the white middle piece. Then make two more bars of three and put one on each side of it.',
-          'The trick for every bar: line it up on another side, move it over with a wide or inner turn, turn that side so the bar does not come back, then undo the wide or inner turn.',
-          'Then hold white at the bottom and build yellow on top the same way, without breaking white: every turn that moves white pieces away must be undone. The pictures show only the centres.',
+          'Goal: the 9 white centre pieces sit together on one side. They make a white square of 3 by 3.',
+          'Look first: is one side already all white in the middle? Then this step is already done.',
+          'Each centre has 9 pieces: the middle piece, 4 pieces next to it and 4 corner pieces.',
+          'The middle piece never leaves its side. So the white middle piece shows you where the white centre goes.',
+          'A turn of a side, like F or U, moves its centre pieces round on that side. An inner turn, like 2R, moves centre pieces to another side.',
+          'Hold the cube with the white middle piece on top.',
+          '1. The middle bar: 3 white pieces in a row, with the white middle piece in the middle.',
+          'Turn the front (F) until a white piece is in the middle of the right column. 2R brings it up, right next to the white middle piece.',
+          'U2: the top turns, the piece goes to the other side. Bring the next white piece to the same place on the front, and do 2R again. In the example: F2. Now the middle bar is done.',
+          '2. Turn the top (U) so the middle bar points to you.',
+          '3. Make a bar of 3 white pieces on the front, standing up in the right column. 2U and 2D turn a middle layer of the 4 sides: they bring pieces to the front and never touch the top. F turns the front: a bar that lies down stands up.',
+          'In the example, 2D brings a white bar from the left side to the front. F\' stands it up in the right column.',
+          '4. 2R: the bar goes up, right next to the middle bar.',
+          '5. U2: the done part goes to the left. Make the last bar in the right column of the front, then 2R. In the example, 2U brings a bar from the right side and F stands it up.',
+          'Watch all of it in the animation. The white centre is done.',
+          'A white piece at the bottom? Turn the bottom (D) until it is in the right column. 2R brings it to the front. Do this only while the right column on top has no white pieces.',
         ],
+        pics: five([
+          { at: 0, f: [{ s: H1, mask: W, cap: 'goal: a white centre' }] },
+          { at: 2, f: [{ ring: ['F:c5'], cap: 'the middle piece' }, { ring: ['F:c2', 'F:c4', 'F:c6', 'F:c8'], cap: '4 pieces next to it' }, { ring: ['F:c1', 'F:c3', 'F:c7', 'F:c9'], cap: '4 corner pieces' }] },
+          { at: 4, seq: true, f: [{ s: S1, mask: W, turn: 'F', ring: ['F:c4', 'F:c6'], cap: 'F: they go round' }, { s: S1 + ' F', mask: W, ring: ['F:c2', 'F:c8'], cap: 'still on the front' }] },
+          { at: 4, seq: true, f: [{ s: S1, mask: W, turn: '2R', ring: ['F:c6'], cap: '2R' }, { s: s1(1), mask: W, ring: ['U:c6'], cap: 'to the top' }] },
+          { at: 7, seq: true, f: [{ s: S1, mask: W, ring: ['F:c6'], cap: 'in the middle of the right column' }, { s: s1(1), mask: W, ring: ['U:c5', 'U:c6'], cap: '2R: next to the middle' }] },
+          { at: 8, seq: true, f: [{ s: s1(1), mask: W, turn: 'U2', ring: ['U:c6'], cap: 'U2' }, { s: s1(2), mask: W, turn: 'F2', ring: ['F:c4'], cap: 'F2' }, { s: s1(3), mask: W, turn: '2R', ring: ['F:c6'], cap: '2R' }, { s: s1(4), mask: W, ring: ['U:c4', 'U:c5', 'U:c6'], cap: 'the middle bar' }] },
+          { at: 9, seq: true, f: [{ s: s1(4), mask: W, turn: 'U', ring: ['U:c4', 'U:c5', 'U:c6'], cap: 'U' }, { s: s1(5), mask: W, ring: UMC, cap: 'it points to you' }] },
+          { at: 11, seq: true, f: [{ s: s1(5), mask: W, side: 'L', turn: '2D', ring: ['L:c7', 'L:c8', 'L:c9'], cap: 'a bar on the left side' }, { s: s1(6), mask: W, turn: "F'", ring: ['F:c7', 'F:c8', 'F:c9'], cap: '2D: at the front' }, { s: s1(7), mask: W, ring: RCOL, cap: "F': it stands up" }] },
+          { at: 12, seq: true, f: [{ s: s1(7), mask: W, turn: '2R', ring: RCOL, cap: '2R' }, { s: s1(8), mask: W, ring: URC, cap: 'next to the middle bar' }] },
+          { at: 13, seq: true, f: [{ s: s1(8), mask: W, turn: 'U2', cap: 'U2' }, { s: s1(9), mask: W, turn: '2U', ring: ['R:c1', 'R:c2', 'R:c3'], cap: 'done part on the left' }, { s: s1(10), mask: W, turn: 'F', ring: ['F:c1', 'F:c2', 'F:c3'], cap: '2U: at the front' }, { s: s1(11), mask: W, turn: '2R', ring: RCOL, cap: 'F: it stands up' }, { s: s1(12), mask: W, ring: ['U:c'], cap: '2R: done' }] },
+          { at: 14, play: M1.join(' '), s: S1, mask: W },
+        ]),
         c: [
-          { n: 'Swap two bars of three', mask: 'centres', h: 'The right bar of the front centre belongs on top, and the left bar of the top centre belongs at the front. Rw lifts the front bar, U2 puts the other bar in its way, Rw\' brings it down.', a: [{ m: "Rw U2 Rw'" }] },
-          { n: 'Move two pieces', mask: 'centres', h: 'Two pieces on the right of the front centre belong on top; two pieces at the back of the top centre belong at the front. They change places.', a: [{ m: "Rw U Rw'" }] },
+          { n: 'The middle bar', mask: W, pre: s1(4), h: '2R brings the white piece up next to the white middle piece. U2 turns it to the other side. F2 brings the next white piece to the middle of the right column, and 2R brings it up too.', a: [{ m: '2R U2 F2 2R' }] },
+          { n: 'A bar from the left side', mask: W, pre: s1(8), h: 'U turns the middle bar so it points to you. 2D brings the white bar from the left side to the front. F\' stands it up in the right column. 2R puts it next to the middle bar.', a: [{ m: "U 2D F' 2R" }] },
+          { n: 'The last bar', mask: W, pre: s1(12), h: 'U2 turns the done part to the left. 2U brings the white bar from the right side to the front. F stands it up. 2R finishes the white centre.', a: [{ m: 'U2 2U F 2R' }] },
         ],
       },
       {
-        n: '5x5 · Step 2 · The last four centres',
+        n: '5x5 · Step 2 · The yellow centre',
         t: [
-          'Look first: is every centre already all one colour? Then this step is already done.',
-          'Hold the two finished centres on the left and on the right. Build the centre on top with the same bars: the middle bar first, then one bar on each side. Then turn the whole cube to bring the next unfinished centre to the top. Only use moves that you undo, so the finished centres stay whole.',
-          'The last two centres are the hardest. Hold them at the front and on top. Build a block of six on the front centre (two bars of three) first. Then one of 18 small cases is left; two of them are below, and the "Last two centres" set has all 18.',
+          'Goal: a yellow centre on top, and the white centre still whole at the bottom.',
+          'Look first: is the top already all yellow in the middle? Then this step is already done.',
+          'Hold the cube with white at the bottom. Keep it there the whole time.',
+          'You make yellow the same way as white: the middle bar first, then 2 bars of 3.',
+          'But 2R alone would break the white centre. So every time do 3 moves: 2R (up), U2 (the top turns), 2R\' (white comes back). These 3 moves are the lift.',
+          'The lift swaps the right column of the front with the left column of the top. The rest of the top stays, and white stays whole.',
+          '1. The middle bar. A yellow piece in the middle of the right column of the front: do the lift. It goes up, next to the yellow middle piece.',
+          'Then U2. Bring the next yellow piece to the same place with F, and lift again. In the example: F\'.',
+          '2. Turn the top (U) so the middle bar points to you.',
+          '3. Make a bar of 3 yellow pieces in the right column of the front, the same way as in step 1. In the example: 2D and F\'. Then lift: the bar goes up to the left column of the top.',
+          '4. The last bar: hold it standing up on the same side as the done part of the top: on the left. In the example: 2D and F.',
+          'On the left, the lift is done with the left side: 2L\' (up), U2, 2L (white comes back).',
+          'Watch all of it in the animation. The yellow centre is done.',
+        ],
+        pics: five([
+          { at: 0, f: [{ mask: WY, cap: 'goal' }] },
+          { at: 4, seq: true, f: [{ s: S2, mask: WY, turn: '2R', ring: ['F:c6'], cap: 'before' }, { s: S2 + ' 2R', mask: WY, turn: 'U2', ring: ['U:c6'], cap: '2R: up, white breaks' }, { s: S2 + ' 2R U2', mask: WY, turn: "2R'", cap: 'U2: the top turns' }, { s: s2(1), mask: WY, ring: ['U:c4', 'U:c5'], cap: "2R': white is back" }] },
+          { at: 4, play: LIFT, s: S2, mask: WY },
+          { at: 5, f: [{ s: S2, mask: CE, ring: RCOL.concat(ULC), cap: 'these 2 columns swap' }] },
+          { at: 7, seq: true, f: [{ s: s2(1), mask: WY, turn: 'U2', ring: ['U:c4'], cap: 'U2' }, { s: s2(2), mask: WY, turn: "F'", ring: ['F:c8'], cap: "F'" }, { s: s2(3), mask: WY, ring: ['F:c6'], cap: 'lift again' }, { s: s2(4), mask: WY, ring: ['U:c4', 'U:c5', 'U:c6'], cap: 'the middle bar' }] },
+          { at: 8, seq: true, f: [{ s: s2(4), mask: WY, turn: 'U', ring: ['U:c4', 'U:c5', 'U:c6'], cap: 'U' }, { s: s2(5), mask: WY, ring: UMC, cap: 'it points to you' }] },
+          { at: 9, seq: true, f: [{ s: s2(5), mask: WY, side: 'L', turn: '2D', ring: ['L:c7', 'L:c8', 'L:c9'], cap: 'a bar on the left side' }, { s: s2(6), mask: WY, turn: "F'", ring: ['F:c7', 'F:c8', 'F:c9'], cap: '2D: at the front' }, { s: s2(7), mask: WY, ring: RCOL, cap: "F': it stands up" }, { s: s2(8), mask: WY, ring: ULC, cap: 'lift: on top' }] },
+          { at: 10, seq: true, f: [{ s: s2(8), mask: WY, side: 'L', turn: '2D', ring: ['L:c7', 'L:c8', 'L:c9'], cap: 'the last bar' }, { s: s2(9), mask: WY, turn: 'F', ring: ['F:c7', 'F:c8', 'F:c9'], cap: '2D: at the front' }, { s: s2(10), mask: WY, ring: LCOL.concat(ULC), cap: 'F: on the left, under the done part' }] },
+          { at: 11, seq: true, f: [{ s: s2(10), mask: WY, turn: "2L'", ring: LCOL, cap: "2L': up" }, { s: s2(10) + " 2L'", mask: WY, turn: 'U2', cap: 'U2' }, { s: s2(10) + " 2L' U2", mask: WY, turn: '2L', cap: '2L: white comes back' }, { s: s2(11), mask: WY, ring: ['U:c'], cap: 'done' }] },
+          { at: 11, play: LIFTL, s: s2(10), mask: WY },
+          { at: 12, play: M2.join(' '), s: S2, mask: WY },
+        ]),
+        c: [
+          { n: 'The lift', mask: WY, pre: s2(1), h: 'A yellow piece is in the middle of the right column of the front. 2R takes it up, U2 turns it away, 2R\' brings the white centre back.', a: [{ m: LIFT }] },
+          { n: 'The second piece of the middle bar', mask: WY, pre: s2(4), h: 'U2 turns the first piece to the other side. F\' brings the next yellow piece to the middle of the right column. The lift brings it up.', a: [{ m: "U2 F' " + LIFT }] },
+          { n: 'A bar of 3 to the top', mask: WY, pre: s2(8), h: 'U turns the middle bar so it points to you. 2D brings a yellow bar from the left side to the front, F\' stands it up. The lift puts it on top.', a: [{ m: "U 2D F' " + LIFT }] },
+          { n: 'The last bar on the left', mask: WY, pre: s2(11), h: 'The done part of the top is on the left. 2D and F put the last bar on the left of the front, right under it. 2L\' U2 2L finishes the yellow centre.', a: [{ m: '2D F ' + LIFTL }] },
+        ],
+      },
+      {
+        n: '5x5 · Step 3 · The last four centres',
+        t: [
+          'Goal: all 6 centres are done.',
+          'Look first: is every centre already done? Then this step is already done.',
+          'Hold the cube with white on the left and yellow on the right. Keep them there the whole time.',
+          'Safe: turns of the sides (U, F, D, B, R, L) and the lift. They never break white or yellow.',
+          'Careful: 2U and 2D move pieces of white and yellow. Do not use them in this step.',
+          'Make the centre on top the same way as yellow: the middle bar first, then 2 bars, each with the lift.',
+          'A bar at the bottom? Turn the bottom (D) so the bar lies in its right column. Then 2R2 U2 2R2: the bar goes up to the left column of the top. The front and the back stay. Do this only while the bottom is not done.',
+          'A bar on the back? Turn the whole cube with y2: it comes to the front. White and yellow swap sides, that is fine. Do this only while the back is not done.',
+          'When the top is done, turn the whole cube with x. The done centre goes to the back. Make the new top centre the same way.',
+          'Then x again. Now the 2 done centres are at the back and at the bottom. The last 2 centres are on top and at the front.',
+          'The last 2 centres: now use the trick. It brings one piece from the top into the front and breaks nothing else.',
+          'Find a wrong corner piece on the front. Turn the front (F) so it is at the bottom right. Turn the top (U) so a piece of the front colour is at the same place on top: the corner nearest to you on the right.',
+          'Then do the trick: 2R\' F 2L F\' 2R F 2L\'. In words: the right column down, turn the front, the left column down, turn the front back, the right column up, turn the front, the left column up.',
+          'Is the wrong piece next to the middle? Put it in the middle of the right column of the front, and a piece of the front colour in the middle of the right column of the top. The trick then uses the middle column: 2R\' F M F\' 2R F M\'.',
+          'The front centre is now turned a quarter. That is fine. Do the trick again until the front is done. Then the top is done too.',
         ],
         go: [['5x5-L2C', 'All 18 last-two-centres cases →']],
+        pics: five([
+          { at: 0, f: [{ s: H3, mask: CE, cap: 'goal: all 6 centres' }] },
+          { at: 2, f: [{ s: H3, mask: WY, side: 'L', cap: 'white on the left' }, { s: H3, mask: WY, cap: 'yellow on the right' }] },
+          { at: 4, seq: true, f: [{ s: H3, mask: CE, turn: '2U', cap: '2U: careful' }, { s: H3 + ' 2U', mask: CE, cap: 'white and yellow break' }] },
+          { at: 6, seq: true, f: [{ s: SB, mask: CE, under: true, ring: ['D:c3', 'D:c6', 'D:c9'], cap: 'a bar at the bottom' }, { s: H3 + ' ' + inv(BUP) + ' 2R2', mask: CE, turn: 'U2', cap: '2R2' }, { s: H3 + ' ' + inv(BUP) + ' 2R2 U2', mask: CE, turn: '2R2', cap: 'U2' }, { s: H3, mask: CE, ring: ULC, cap: '2R2: on top' }] },
+          { at: 6, play: BUP, s: SB, mask: CE },
+          { at: 8, seq: true, f: [{ s: H3, mask: CE, turn: 'x', cap: 'x' }, { s: H3 + ' x', mask: CE, side: 'B', cap: 'the done centre at the back' }] },
+          { at: 11, seq: true, f: [{ s: SC, mask: CE, ring: ['U:c9', 'F:c9'], cap: 'the piece and its place' }].concat(TRC.map((m, k) => ({ s: tc(k), mask: CE, turn: m, cap: m }))).concat([{ s: tc(7), mask: CE, ring: ['F:c'], cap: 'the front is done' }]) },
+          { at: 12, play: TRC.join(' '), s: SC, mask: CE },
+          { at: 13, play: TRW.join(' '), s: SW, mask: CE },
+        ]),
         c: [
-          { n: 'Two pieces left', mask: 'centres', h: 'Two pieces of the front centre (middle right and top right) belong on top; the front-left and front-middle pieces of the top centre belong at the front.', a: [{ m: "Rw U' Rw'" }] },
-          { n: 'One piece left', mask: 'centres', h: 'Only the top-right corner piece of the front centre is wrong. The front piece it needs is in the back-left corner of the top centre.', a: [{ m: "Rw U2 Rw' U' Rw U' Rw'" }] },
+          { n: 'A bar from the bottom', mask: CE, pre: H3, h: 'The top needs one more bar, in its left column. The bar is at the bottom, in its right column. 2R2 U2 2R2 brings it up. The front and the back stay.', a: [{ m: BUP }] },
+          { n: 'The trick: a corner piece', mask: CE, pre: H3L, h: 'The front misses one corner piece, at the bottom right. The piece is on top, in the corner nearest to you on the right. The trick brings it down.', a: [{ m: TRC.join(' ') }] },
+          { n: 'The trick: a piece next to the middle', mask: CE, pre: H3L, h: 'The front misses the piece in the middle of its right column. The piece is on top, in the middle of the right column. The trick with the middle column brings it down.', a: [{ m: TRW.join(' ') }] },
         ],
       },
       {
-        n: '5x5 · Step 3 · Join the edges',
+        n: '5x5 · Step 4 · The edges',
         t: [
-          'Look first: an edge whose 3 pieces already sit together, in one row, is done. Leave it.',
-          'Each edge has three pieces: a middle piece and a wing on each side of it. Find the two wings that show the same two colours as a middle piece and bring all three next to each other. There are twelve edges to join.',
-          'Hold the open edge at the front right and the missing wing at the front left, in the same row. A wide turn of the top (Uw\' or Uw) or the bottom (Dw or Dw\') joins them. Then put the finished edge away on top with R U R\' and bring an open edge down. Undo the wide turn to make the centres whole again.',
-          'If the wing is turned the wrong way, flip the edge first with R U R\' F R\' F\' R. It turns the front-right edge around in its place; the top layer gets mixed, which does not matter yet. The pictures show the centres and edges only.',
-        ],
-        c: [
-          { n: 'Join, put away, slice back', mask: 'reduced', h: 'At the front right, the middle piece and the lower wing match; the top wing they need is at the front left. Uw\' joins it, R U R\' puts the finished edge away on top and brings an open edge down, Uw repairs the centres.', a: [{ m: "Uw' R U R' Uw" }] },
-          { n: 'Flip an edge', mask: 'reduced', h: 'The front-right edge is the wrong way round. This turns it over in its place; edges of the top layer move too.', a: [{ m: "R U R' F R' F' R" }] },
-        ],
-      },
-      {
-        n: '5x5 · Step 4 · The last edges',
-        t: [
-          'Look first: are all 12 edges already joined, each with its 3 pieces in one row? Then this step is already done.',
-          'With only a few open edges left, hold two of them at the top front and the top back. The "Last two edges" set has one algorithm for every case of the last two; the first case below is one of them.',
-          'If at the very end one edge is left with its two wings the wrong way round (the wings show their colours swapped next to the middle piece), hold it at the top front and do the edge fix. It is long: keep this page open while you learn it. The x in it turns the whole cube, in the direction of R.',
+          'Goal: every edge is 3 pieces in a row: a middle piece and the 2 pieces next to it, all with the same 2 colours.',
+          'Look first: an edge whose 3 pieces already sit together in a row is done. Are all 12 done? Then this step is already done.',
+          'Each edge has 3 pieces: a middle piece and a piece on each side of it.',
+          'Work in the middle layers: the 4 edges between the top and the bottom.',
+          'Find a middle piece and a piece with the same 2 colours. Hold the middle piece at the front right. Put the piece it needs at the front left, in the row where a piece is missing.',
+          '1. Join: Uw\' for the top row, Dw for the bottom row. The piece goes over to the front right.',
+          'Does the piece fit only in the row that is already full? Then first flip the edge at the front right: R U R\' F R\' F\' R. Now that row is open.',
+          '2. Put the edge away: R U R\'. The joined edge goes up into the top. An open edge comes down from the back of the top. Is the edge at the back of the top done? Then turn the top (U) first.',
+          '3. Undo the join move (Uw or Dw\'). The centres are whole again.',
+          'Do the same for the next edges. Are all edges on top done? Turn the cube upside down. Now the open edges of the bottom are on top.',
+          'The last edges: no open edge is left on top or at the bottom. Then do slice, flip, slice: join (Uw\'), the flip moves R U R\' F R\' F\' R instead of R U R\', then undo the join (Uw).',
+          'At the very end, is one edge left with its 2 side pieces swapped? Hold it at the top front. Then do Rw U2 x Rw U2 Rw U2 3Rw\' U2 Lw U2 Rw\' U2 Rw U2 Rw\' U2 Rw\'. It is long: keep this page open while you learn it.',
+          'It also swaps the left and the right edge on top. That is fine: steps 5 to 11 sort them.',
         ],
         go: [['5x5-L2E', 'All 12 last-two-edges cases →']],
+        pics: five([
+          { at: 0, f: [{ mask: RE, cap: 'goal: all edges joined' }] },
+          { at: 2, f: [{ ring: ['UF:e'], cap: 'one edge: 3 pieces' }] },
+          { at: 3, f: [{ ring: ['FR:e', 'FL:e'], cap: 'the middle layers' }] },
+          { at: 5, seq: true, f: [{ s: S41, mask: RE, ring: ['FR:e2', 'FR:e3', 'FL:e1'], cap: 'one missing at the top' }, { s: upto(S41, A41, 1), mask: RE, ring: ['FR:e'], cap: "Uw': joined" }] },
+          { at: 6, seq: true, f: [{ s: S42, mask: RE, ring: ['FR:e2', 'FR:e3', 'FL:e3'], cap: 'it fits only at the bottom' }, { s: upto(S42, A42, 1), mask: RE, ring: ['FR:e1', 'FR:e2', 'FL:e3'], cap: 'flipped: the bottom is open' }, { s: upto(S42, A42, 2), mask: RE, ring: ['FR:e'], cap: 'Dw: joined' }] },
+          { at: 6, play: A42.join(' '), s: S42, mask: RE },
+          { at: 7, seq: true, f: [{ s: upto(S41, A41, 1), mask: RE, ring: ['FR:e', 'UB:e'], cap: 'open edge at the back' }, { s: upto(S41, A41, 2), mask: RE, ring: ['UF:e', 'FR:e'], cap: "R U R': up and down" }, { s: upto(S41, A41, 3), mask: RE, ring: ['UL:e'], cap: 'Uw: centres whole' }] },
+          { at: 8, play: A41.join(' '), s: S41, mask: RE },
+          { at: 10, seq: true, f: [{ s: S43, mask: RE, ring: ['FR:e', 'FL:e'], cap: 'the last 2 edges' }, { s: upto(S43, A43, 1), mask: RE, ring: ['FR:e'], cap: "Uw'" }, { s: upto(S43, A43, 2), mask: RE, ring: ['FR:e'], cap: 'flip' }, { s: upto(S43, A43, 3), mask: RE, ring: ['FR:e', 'FL:e'], cap: 'Uw: both done' }] },
+          { at: 10, play: A43.join(' '), s: S43, mask: RE },
+          { at: 11, seq: true, f: [{ s: S44, mask: RE, ring: ['UF:e'], cap: 'side pieces swapped' }, { s: '', mask: RE, ring: ['UF:e'], cap: 'after the moves' }] },
+          { at: 11, play: PAR, s: S44, mask: RE },
+        ]),
         c: [
-          { n: 'Two open edges on top', mask: 'reduced', h: 'The top-front and top-back edges are both open. One sequence joins all six pieces.', a: [{ m: "Rw' U' R' U R' F R F' Rw" }] },
-          { n: 'The edge fix', mask: 'reduced', h: 'The two wings of the top-front edge are swapped. The sequence swaps them back. It also swaps the left and right top edges as a whole, which the 3x3 stage fixes later.', a: [{ m: "Rw U2 x Rw U2 Rw U2 3Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" }] },
+          { n: 'Join, put away, undo', mask: RE, pre: P41, h: 'At the front right, the middle piece and the bottom piece match. The top piece they need is at the front left, in the top row. Uw\' joins it, R U R\' puts the edge away and brings an open edge down, Uw makes the centres whole.', a: [{ m: A41.join(' ') }] },
+          { n: 'In the full row: flip first', mask: RE, pre: P42, h: 'The piece at the front left fits only at the bottom, but that row is full. The flip moves turn the front right edge over: now the bottom is open. Dw joins, R U R\' puts it away, Dw\' makes the centres whole.', a: [{ m: A42.join(' ') }] },
+          { n: 'The last 2 edges: slice, flip, slice', mask: RE, h: 'Only the front right and the front left edge are open. Uw\' brings a piece over, the flip moves turn the front right edge over, Uw brings the wrong piece back. Both edges are done.', a: [{ m: A43.join(' ') }] },
+          { n: 'The edge fix', mask: RE, h: 'The two side pieces of the top front edge are swapped. The sequence swaps them back. It also swaps the left and right top edges, which steps 5 to 11 sort.', a: [{ m: PAR }] },
         ],
       },
       ...window.TT_STAGE3({ n: 5, p: '5x5', first: 6,
@@ -807,7 +938,8 @@ window.MORE_SETS = [
         head: ['Turn the cube over: the white cross goes to the bottom, yellow is on top.'],
         end: 'That is the whole 5x5. Well done! The Timer shows you how fast you are.' }),
     ],
-  },
+    };
+  })(),
   // 6x6 by reduction, in the stages of J Perm's beginner video "How to Solve the 6x6x6 Rubik's Cube" (youtube.com/watch?v=SkZ9UadAOvQ,
   // chapters: white centre, yellow centre, remaining centres, edge pairing, edge parity, 3x3 stage and parity) and of the cubelelo.com guide
   // "How to solve a 6x6 and 7x7" (no fixed centre: keep the colour scheme, use the corners as reference; edges paired the 4x4 way).

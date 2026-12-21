@@ -30,11 +30,12 @@
     // Times inside the 4x4 video from its spoken text (the owner read it out, 2026-12-21): the yellow centre starts at 0:27, the white edges at 1:05
     // (white centre turned to the left), the OLL parity at 8:21 and the PLL parity at 9:03.
     '4x4': { steps: { 1: [V.jp4, 0], 2: [V.jp4, 27], 3: [V.jp4, 65], 4: [V.jp4, 204], 5: [V.jp4, 298], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp4, 501], 9: [V.jp3, 388], 10: [V.jp4, 543], 11: [V.jp3, 501] } },
-    // 5x5 and 6x6: steps 1 to 4 show their own video's chapters. Steps 5 to 11 are the 3x3 beginner steps done on the big cube: the big-cube
+    // 5x5 and 6x6: steps 1 to 4 show their own video's chapters (5x5, read 2026-12-21: first centre 0:00, second centre 0:35, side centres 1:42,
+    // last two centres 2:46, edge pairing 4:03, last edges 5:22, edge parity 6:19, 3x3 stage 7:04). Steps 5 to 11 are the 3x3 beginner steps done on the big cube: the big-cube
     // videos only say "solve it like a 3x3" there, so those steps show the same parts of the 3x3 beginner video as the 3x3 course does.
     // On the 6x6, steps 8 and 10 hold the two parity fixes: they show the 6x6 video's chapter "3x3 stage and parity" (8:57); where inside it
     // each fix starts is not marked (not confirmed).
-    '5x5': { v: V.jp5, steps: { 1: [V.jp5, 0], 2: [V.jp5, 102], 3: [V.jp5, 243], 4: [V.jp5, 322], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp3, 345], 9: [V.jp3, 388], 10: [V.jp3, 438], 11: [V.jp3, 501] } },
+    '5x5': { v: V.jp5, steps: { 1: [V.jp5, 0], 2: [V.jp5, 35], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp3, 345], 9: [V.jp3, 388], 10: [V.jp3, 438], 11: [V.jp3, 501] } },
     '6x6': { v: V.jp6, steps: { 1: [V.jp6, 0], 2: [V.jp6, 134], 3: [V.jp6, 286], 4: [V.jp6, 482], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp6, 537], 9: [V.jp3, 388], 10: [V.jp6, 537], 11: [V.jp3, 501] } }, // chapters: remaining centres 2:14, basic edge pairing 4:46, edge parity 8:02, 3x3 stage and parity 8:57
     Pyraminx: { v: V.pxP, steps: { 2: [V.pxP, 13], 3: [V.pxP, 80], 4: [V.pxP, 291] } },
     Skewb: { v: V.pxS, steps: { 2: [V.pxS, 30], 3: [V.pxS, 293], 4: [V.pxS, 354], 5: [V.pxS, 384] } },

@@ -130,6 +130,33 @@
     return { coursePath, setPath, setSlug, casePath, caseSlugs, hasCasePages, stepPath, stepSlug, stepAnchor, hasStepPage, stepNum, famC, resolve, fromHash, gearPaths, all: () => [...byPath.values()], byPath };
   }
 
+  // old step addresses -> the step that teaches the same now (the 5x5 and 6x6 steps got new numbers and names in v62 and v63).
+  // The app goes there at once; the build writes a small page at each old address that forwards to the new one.
+  const MOVED = {
+    // 5x5, v60 and v61
+    '5x5/beginner/2-first-two-centres/': '5x5/beginner/1-white-centre/',
+    '5x5/beginner/4-join-the-edges/': '5x5/beginner/4-edges/',
+    '5x5/beginner/5-last-edges/': '5x5/beginner/4-edges/',
+    '5x5/beginner/6-solve-it-like-a-3x3/': '5x5/beginner/5-white-cross/',
+    // 5x5, v62
+    '5x5/beginner/1-first-two-centres/': '5x5/beginner/1-white-centre/',
+    '5x5/beginner/2-last-four-centres/': '5x5/beginner/3-last-four-centres/',
+    '5x5/beginner/3-join-the-edges/': '5x5/beginner/4-edges/',
+    '5x5/beginner/4-last-edges/': '5x5/beginner/4-edges/',
+    // 6x6, v60 and v61
+    '6x6/beginner/2-first-two-centres/': '6x6/beginner/1-first-two-centres/',
+    '6x6/beginner/3-last-four-centres/': '6x6/beginner/2-last-four-centres/',
+    '6x6/beginner/4-join-the-edges/': '6x6/beginner/3-join-the-edges/',
+    '6x6/beginner/5-last-edge/': '6x6/beginner/4-last-edge/',
+    '6x6/beginner/6-solve-it-like-a-3x3-with-parity/': '6x6/beginner/5-white-cross/',
+  };
+  // an old address ('de/5x5/beginner/2-first-two-centres/') -> its new address in the same language, or null
+  function moved(rel) {
+    const r = split(rel); let p = r.path;
+    if (p && !p.endsWith('/')) p += '/';
+    return Object.prototype.hasOwnProperty.call(MOVED, p) ? withLang(r.lang, MOVED[p]) : null;
+  }
+
   // 'de/algs/pll/' -> { lang: 'de', path: 'algs/pll/' }
   function split(rel) {
     rel = String(rel || '').replace(/^\/+/, '').replace(/[?#].*$/, '');
@@ -139,6 +166,6 @@
   }
   const withLang = (lang, path) => (lang && lang !== 'en' ? lang + '/' : '') + (path || '');
 
-  root.TT_ROUTES = { LANGS, HREFLANG, LANG_NAMES, PUZZLES, CASE_SETS, TOOLS, PAGES, slug, split, withLang, make, puzzleSlug };
+  root.TT_ROUTES = { LANGS, HREFLANG, LANG_NAMES, PUZZLES, CASE_SETS, TOOLS, PAGES, MOVED, moved, slug, split, withLang, make, puzzleSlug };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.TT_ROUTES;
 })(typeof window !== 'undefined' ? window : globalThis);
