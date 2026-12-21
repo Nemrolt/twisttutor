@@ -129,6 +129,8 @@
     if (mask === 'reduced') return inner(c) >= 1; // centres and edges, corners grey
     if (mask === 'full' || c.home[1] !== c.e) return true;
     if (mask === 'f2l') return c.home[0] === 0 && c.home[2] === 0;
+    if (mask === 'llcross') return inner(c) === 2 || (inner(c) === 1 && hd === 2); // beginner yellow cross: the centre and the yellow of the top edges, top corners grey
+    if (mask === 'lledges') return inner(c) >= 1; // beginner cross colours: top edges in full colour, top corners grey
     return hd === 2;
   }
 
@@ -484,6 +486,8 @@
       }
     }
     // 3. solid outline round every sticker of the pieces that move, on top; it follows a turning layer and pulses gently
+    //    (not for marks.plain: a small picture of a whole side turning shows the arrow only)
+    if (marks.plain) { ctx.restore(); return; }
     const pulse = marks.pulse || 0;
     ctx.globalAlpha = aAll;
     const now = new Map();
@@ -630,7 +634,80 @@
     return out.reverse().join(' ');
   }
 
+  // ---------- small lesson pictures ----------
+  // A picture is built from a real cube: start solved, do the moves s, then (only for the impossible positions) take one piece out
+  // and put it back wrong. fr: { s, mask, top, lit: ['UFR', 'F', ...] (only these pieces in colour, named by where they are now),
+  // arrow: 'U' (outline and arrow for the pieces that move), ring: ['UF'] (outline only), flip: 'UF', twist: 'UFR', swap: ['UF', 'UR'],
+  // side: 'L' (seen from the front left), under: true (seen from below) }
+  const NAMEDIR = { R: [0, 1], L: [0, -1], U: [1, 1], D: [1, -1], F: [2, 1], B: [2, -1] };
+  function namedPos(name, e) { const p = [0, 0, 0]; for (const ch of name) { const a = NAMEDIR[ch]; if (a) p[a[0]] = a[1] * e; } return p; }
+  function picState(fr) {
+    const c = solved(3);
+    if (fr.s) applyMoves(c, parseAlg(fr.s, 3));
+    const at = (name) => { const p = namedPos(name, 1); return c.find((x) => eq(x.pos, p)); };
+    const turnAbout = (x, axisDir, times) => { // turn one piece in place about the line from the cube centre through it
+      const n = axisDir.map((v) => v / Math.hypot(axisDir[0], axisDir[1], axisDir[2]));
+      // the 120 degree turn about a body diagonal (corner) or the 180 degree flip of an edge, as a matrix
+      let M;
+      if (x.pos.every((v) => v !== 0)) { const [a, b, d] = x.pos; M = [0, 0, 0, 0, 0, 0, 0, 0, 0]; // cyclic permutation of the axes, with signs
+        M[0 * 3 + 2] = a * d; M[1 * 3 + 0] = b * a; M[2 * 3 + 1] = d * b; }
+      else { M = [0, 0, 0, 0, 0, 0, 0, 0, 0]; const ax = x.pos.map((v) => (v ? 1 : 0)); // swap the two non-zero axes
+        const i = ax.indexOf(1), j = ax.lastIndexOf(1), k = 3 - i - j; M[k * 3 + k] = -1; M[i * 3 + j] = x.pos[i] * x.pos[j]; M[j * 3 + i] = x.pos[i] * x.pos[j]; }
+      for (let t = 0; t < times; t++) x.rot = mulMM(M, x.rot).map((v) => v + 0);
+    };
+    if (fr.flip) { const x = at(fr.flip); if (x) turnAbout(x, x.pos, 1); }
+    if (fr.twist) { const x = at(fr.twist); if (x) turnAbout(x, x.pos, 1); }
+    if (fr.swap) { const a = at(fr.swap[0]), b = at(fr.swap[1]); if (a && b) { // two pieces change places, each keeps its colours facing the same way relative to the cube
+      const pa = a.pos, pb = b.pos, ra = a.rot, rb = b.rot; a.pos = pb; b.pos = pa;
+      const R = ROTS.filter((m) => eq(mulMV(m, pa), pb)).sort((m, n) => (n[4] * 9 + n[0] + n[8]) - (m[4] * 9 + m[0] + m[8]))[0]; // keep the top on top: a turn about the up-down line first
+      a.rot = mulMM(R, ra).map((v) => v + 0);
+      const Ri = transpose(R); b.rot = mulMM(Ri, rb).map((v) => v + 0); } }
+    return c;
+  }
+  // The top seen from above with the two upper rows of every side folded out, so each side's centre shows next to the top edge.
+  function drawNet(ctx, w, h, cubies, opts) {
+    const colors = SCHEMES[opts.scheme || 'yellow'], mask = opts.mask || 'full', ring = (opts.ring || []).map((n) => namedPos(n, 1).join());
+    const gap = w * 0.018, cell = (w - 8 * gap) / 7;
+    const at = (col, row) => [gap + col * (cell + gap), gap + row * (cell + gap)];
+    const cells = []; // [col, row, pos, dir]
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cells.push([2 + i, 2 + j, [i - 1, 1, j - 1], 2]);
+    for (let i = 0; i < 3; i++) {
+      cells.push([2 + i, 1, [i - 1, 1, -1], 5], [2 + i, 0, [i - 1, 0, -1], 5]); // back: top row, middle row
+      cells.push([2 + i, 5, [i - 1, 1, 1], 4], [2 + i, 6, [i - 1, 0, 1], 4]); // front
+      cells.push([1, 2 + i, [-1, 1, i - 1], 1], [0, 2 + i, [-1, 0, i - 1], 1]); // left
+      cells.push([5, 2 + i, [1, 1, i - 1], 0], [6, 2 + i, [1, 0, i - 1], 0]); // right
+    }
+    for (const [cx, cy, pos, d] of cells) {
+      const f = facelet(cubies, pos, d, mask), [x, y] = at(cx, cy), r = cell * 0.18;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, cell, cell, r); else ctx.rect(x, y, cell, cell);
+      ctx.fillStyle = !f || f === '-' ? GREY : colors[f];
+      ctx.fill();
+      if (ring.includes(pos.join())) { ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(12,14,22,0.92)'; ctx.lineWidth = Math.max(2.5, cell * 0.26); ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.2, cell * 0.11); ctx.stroke(); }
+    }
+  }
+  function drawPic(ctx, w, h, fr, scheme) {
+    const c = picState(fr), mask = fr.mask || 'full';
+    if (fr.lit) { const keep = fr.lit.map((n) => namedPos(n, 1).join()); for (const x of c) if (!keep.includes(x.pos.join())) x.hidden = true; }
+    if (fr.top === 'net') { drawNet(ctx, w, h, c, { scheme, mask, ring: fr.ring }); return c; }
+    if (fr.top) { drawTop(ctx, w, h, c, { scheme, mask }); return c; }
+    const o = { yaw: fr.side === 'L' ? 0.6 : -0.6, pitch: fr.under ? -0.5 : 0.5, scheme, mask, zoom: 1.0 };
+    let pieces = [];
+    if (fr.arrow) pieces = movingPieces(c, parseAlg(fr.arrow, 3), mask).filter((p) => { const x = c.find((y) => eq(y.home, p.home)); return x && !x.hidden; });
+    if (pieces.length > 3) { // a whole layer turns: outline it, but draw one arrow only, on a piece whose move is easy to see
+      const seen = fr.side === 'L' ? [1, 2, 4] : fr.under ? [0, 3, 4] : [0, 2, 4];
+      const score = (p) => Math.max(...p.st.map((x) => (seen.includes(x.from.d) ? 2 : 0) + (seen.includes(x.to.d) ? 2 : 0) + (x.from.d !== x.to.d ? 1 : 0))) + (p.kind === 1 ? 0.5 : 0);
+      pieces = [pieces.reduce((a, p) => (score(p) > score(a) ? p : a))];
+      pieces.layer = true;
+    }
+    if (fr.ring) for (const n of fr.ring) { const x = c.find((y) => eq(y.pos, namedPos(n, 1))); if (x) pieces.push({ home: x.home, st: [] }); }
+    if (pieces.length) o.marks = { pieces, alpha: 1, arrows: !!fr.arrow, dest: !!fr.arrow && !pieces.layer, plain: !!pieces.layer };
+    draw3D(ctx, w, h, c, o);
+    return c;
+  }
+
   const api = {
+    picState, drawPic,
     crossPickState, crossPlacements, solveCross,
     parseAlg, invertMove, invertMoves, solved, clone, applyMove, applyMoves, facelet,
     isSolvedOriented, looksSolved, normalize, startState, draw3D, drawTop, SCHEMES, movingPieces,

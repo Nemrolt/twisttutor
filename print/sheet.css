@@ -99,6 +99,10 @@ body { font-family: var(--font-ui); color: var(--ink); background: #E9EBEF; line
 .sh h2 { font-size: calc(15pt * var(--k)); line-height: 1.15; font-weight: 700; letter-spacing: -0.015em; margin-top: 0.6mm; }
 .para { font-size: calc(8.8pt * var(--k)); line-height: 1.48; margin-bottom: 1.8mm; }
 :lang(zh) .para, :lang(ja) .para, :lang(hi) .para { line-height: 1.68; }
+.ppics { display: flex; flex-wrap: wrap; gap: 1.2mm 1.6mm; margin: -0.6mm 0 2.2mm; break-inside: avoid; }
+.ppics figure { width: calc(14.5mm * var(--k)); margin: 0; text-align: center; }
+.ppics .pic { width: calc(14.5mm * var(--k)); height: calc(14.5mm * var(--k)); }
+.ppics figcaption { font-size: calc(6pt * var(--k)); line-height: 1.2; color: var(--ink-2); overflow-wrap: break-word; }
 .exh { font-size: calc(7.6pt * var(--k)); font-weight: 700; color: var(--ink-2); padding: 2.4mm 0 1mm; border-bottom: 0.2mm solid var(--rule); }
 .case:not(.big) { grid-template-columns: calc(23mm * var(--k)) minmax(0, 1fr); padding: calc(2.4mm * var(--k)) 0; }
 .case:not(.big) .pic { width: calc(23mm * var(--k)); height: calc(23mm * var(--k)); }

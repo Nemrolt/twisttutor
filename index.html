@@ -630,6 +630,21 @@
   .lesson small { color: var(--dim); font-size: 13px; display: block; margin: 6px 2px; }
   .lesson.foot { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   .lesson.foot .btn { text-align: left; padding: 9px 12px; }
+  /* small pictures between the sentences of a course step (app.js lessonPics); a "seq" row is read left to right */
+  .lpics { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 4px 2px 12px; }
+  .lpics figure { margin: 0; width: 84px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .lpics canvas { display: block; }
+  .lpics figcaption { font-size: 12px; line-height: 1.25; color: var(--dim); text-align: center; overflow-wrap: break-word; max-width: 84px; }
+  .lpics.seq figure + figure { position: relative; }
+  .lpics.seq figure + figure::before { content: '→'; position: absolute; left: -9px; top: 30px; color: var(--dim); font-size: 13px; }
+  .backbar.coursebar { width: 100%; margin: 0 0 10px; }
+  #coursefloat { position: fixed; z-index: 40; left: 16px; top: 120px; width: auto; max-width: min(420px, calc(100vw - 32px)); margin: 0; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+  @media (max-width: 800px) { #coursefloat { top: auto; bottom: calc(68px + env(safe-area-inset-bottom)); left: 10px; } }
+  @media (min-width: 801px) { /* a course on a wide screen: a wider column, and the course name on its own line above its buttons */
+    #list.coursecol { width: clamp(360px, 25vw, 480px); }
+    #list.coursecol .pickhead { flex-wrap: wrap; }
+    #list.coursecol .pickhead h2.picktitle { flex: 1 1 100%; overflow-wrap: break-word; hyphens: manual; }
+  }
   .btn.ok.on { color: var(--accent2); border-color: var(--accent2); }
   #list h2.done { color: var(--accent2); }
   .progress { height: 6px; border-radius: 3px; background: var(--panel2); overflow: hidden; margin: 12px 2px 0; }

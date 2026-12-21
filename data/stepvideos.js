@@ -18,7 +18,7 @@
     jpF: { id: 'Ar_Zit1VLG0', t: 'Learn F2L in 6 minutes (Full Intuitive F2L Tutorial)', by: 'J Perm' },
   };
   window.STEP_VIDEOS = {
-    Beginner: { steps: { 1: [V.jpN, 0], 2: [V.jp3, 0], 3: [V.jp3, 105], 4: [V.jp3, 240], 5: [V.jp3, 345] } },
+    Beginner: { steps: { 0: [V.jpN, 0], 1: [V.jp3, 20], 2: [V.jp3, 104], 3: [V.jp3, 240], 4: [V.jp3, 345], 5: [V.jp3, 388], 6: [V.jp3, 438], 7: [V.jp3, 501] } }, // the video's own chapters; 0: the step before Step 1
     '2x2': { v: V.hw2, steps: { 1: [V.hw2, 0], 2: [V.hw2, 185], 3: [V.hw2, 294] } },
     '4x4': { v: V.nr4, steps: { 2: [V.nr4, 42], 3: [V.nr4, 576], 4: [V.nr4, 1292], 5: [V.nr4, 1722] } },
     '5x5': { v: V.jp5, steps: { 2: [V.jp5, 0], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp5, 322], 6: [V.jp5, 425] } },

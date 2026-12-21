@@ -78,8 +78,14 @@
       if (c === null) localStorage.removeItem(k); else if (c !== t) localStorage.setItem(k, c);
     }
   } catch (e) { /* storage not readable: nothing to check */ }
+  let RET = null; // the way back from a screen a course button opened (see courseBackBar)
   let learned = new Set();
   try { learned = new Set(JSON.parse(localStorage.getItem('tt-learn')) || []); } catch (e) { /* ignore */ }
+  { // the beginner course was rebuilt to follow its video: a step that teaches the same as before keeps its tick
+    const RENAMED = { 'Step 1 · Get to know the cube': 'Before you start · Letters and the 4 moves', 'Step 2 · The white cross': 'Step 1 · The white cross', 'Step 3 · The white corners': 'Step 2 · The white corners', 'Step 4 · The middle ring': 'Step 3 · The middle layer', 'Step 5 · The yellow cross': 'Step 4 · The yellow cross' };
+    const had = [...learned].filter((k) => RENAMED[k] || /^Step [678] · /.test(k));
+    if (had.length) { const keep = new Set([...learned].filter((k) => !had.includes(k))); for (const k of had) if (RENAMED[k]) keep.add(RENAMED[k]); learned = keep; try { localStorage.setItem('tt-learn', JSON.stringify([...learned])); } catch (e) { /* ignore */ } }
+  }
   const ORIGIN = new Map(); // case -> the set and group it belongs to
   const EXTRA = window.EXTRA_COURSES || []; // more 3x3 courses: faster CFOP, Roux, blindfolded
   const MORE = EXTRA.concat(window.MORE_SETS || []); // then the courses for other puzzles
@@ -87,7 +93,7 @@
   // videos for single steps: each step gets the part of a video that teaches it; a course without its own videos gets the whole video on top
   for (const c of COURSES) { const sv = (window.STEP_VIDEOS || {})[c.id || 'Beginner']; if (!sv) continue;
     if (sv.v && !c.v) { c.v = [sv.v]; c.vnote = 'The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.'; }
-    for (const g of c.g) { const m = /Step (\d+)/.exec(g.n), e = m && sv.steps[m[1]]; if (e) g.v = [Object.assign({}, e[0], { s: e[1] })]; } }
+    for (const g of c.g) { const m = /Step (\d+)/.exec(g.n), e = sv.steps[m ? m[1] : 0]; if (e) g.v = [Object.assign({}, e[0], { s: e[1] })]; } } // 0: a first step without a number
   for (const m of MORE) if (!m.nocases) SETS.push({ id: m.id + '-algs', n: 'Course cases', size: m.size, puzzle: m.puzzle, model: m.model, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
   { const first = SETS[0], rest = SETS.slice(1), isCourse = (x) => /-algs$/.test(x.id);
     SETS.splice(0, SETS.length, first, ...rest.filter((x) => !x.size && !x.puzzle), ...rest.filter((x) => (x.size || x.puzzle) && isCourse(x)), ...rest.filter((x) => (x.size || x.puzzle) && !isCourse(x))); }
@@ -3731,6 +3737,7 @@
 
   // ---------- pages: Home and Me ----------
   function showPage(name) {
+    { const f = $('coursefloat'); if (f) f.remove(); } RET = null; // a page of its own: the way back to a course ends here
     if (!leaveTimerOk()) return;
     setTimeout(showLink, 0); // a page that is not a set or course has no link of its own
     closeVideo();
@@ -5547,6 +5554,7 @@
   // ---------- case list with thumbnails ----------
   let observer = null;
   function drawThumb(cv) {
+    if (cv._fr) { drawLessonPic(cv); return; }
     const kase = cv._kase, dpr = window.devicePixelRatio || 1, size = 80;
     cv.width = cv.height = size * dpr;
     const c = cv.getContext('2d');
@@ -5556,6 +5564,61 @@
     if (kase.fwd) C.applyMoves(state, C.parseAlg(kase.a[0].m, 3));
     const opts = { yaw: DEFAULT_VIEW.yaw, pitch: DEFAULT_VIEW.pitch, scheme: S.scheme, mask: mask(kase), zoom: 1.05 };
     if ((ISO_THUMB[ORIGIN.get(kase).set.id] && !kase.top) || sizeOf(kase) !== 3) C.draw3D(c, size, size, state, opts); else C.drawTop(c, size, size, state, opts);
+  }
+  // Small pictures inside the text of a course step: g.pics = [{ at: <sentence index>, seq: true (a row read left to right), f: [frames] }].
+  // Each frame is a real cube position (see cube.js drawPic); the caption says what to look at.
+  const PIC = 76;
+  function drawLessonPic(cv) {
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = cv.height = Math.round(PIC * dpr);
+    const c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    try { C.drawPic(c, PIC, PIC, cv._fr, S.scheme); } catch (e) { /* a picture that cannot be drawn stays empty */ }
+  }
+  function lessonPics(g, i, to) {
+    for (const pic of (g.pics || []).filter((x) => x.at === i)) {
+      const row = document.createElement('div');
+      row.className = 'lpics' + (pic.seq ? ' seq' : '');
+      for (const fr of pic.f) {
+        const fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption');
+        cv._fr = fr;
+        cv.style.width = cv.style.height = PIC + 'px';
+        cap.textContent = fr.cap;
+        fig.append(cv, cap);
+        row.appendChild(fig);
+        if (observer) observer.observe(cv); else drawLessonPic(cv);
+      }
+      to.appendChild(row);
+    }
+  }
+  // A button inside a course step can open another screen (the drill, the cross solver, the timer...). That screen shows a way back
+  // to the same course, the same step and the same place in the list; the browser's Back button does the same.
+  // RET (declared at the top): { set: the course, to: the screen it opened, top: where the list was, kase, back: Back returns to the course }
+  function courseBackBar(box) {
+    const r = RET, bar = document.createElement('button');
+    bar.className = 'backbar coursebar';
+    bar.type = 'button';
+    const b = document.createElement('b'), sp = document.createElement('span');
+    b.textContent = '‹ Back to the course';
+    sp.textContent = tr(itemLabel(r.set)) + ' · ' + tr(r.step);
+    sp.className = 'notr';
+    bar.append(b, sp);
+    bar.onclick = () => { if (r.back && history.state && history.state.tt === r.tt) history.back(); else { askList = false; selectSet(r.set, r.kase); } };
+    box.appendChild(bar);
+    // a screen without the list (the timer shows only the big time): the same button floats over the page instead
+    setTimeout(() => {
+      const old = $('coursefloat'); if (old) old.remove();
+      if (!bar.isConnected || bar.offsetParent !== null || RET !== r) return;
+      const f = bar.cloneNode(true);
+      f.id = 'coursefloat';
+      f.onclick = () => { f.remove(); bar.onclick(); };
+      document.body.appendChild(f);
+    }, 0);
+  }
+  function backToCourseDone() { // the course is open again: back to where the list was
+    if (!RET || S.set !== RET.set) return;
+    const r = RET; RET = null;
+    $('list').scrollTop = r.top;
   }
   function buildList() { buildCases(); addHint($('cases')); }
   function buildCases() {
@@ -5572,6 +5635,9 @@
       || (!!movesQ && algsOf(k).some((a) => flatAlg(a.m).includes(movesQ)));
     const box = $('cases');
     box.textContent = '';
+    { const f = $('coursefloat'); if (f) f.remove(); }
+    if (RET && RET.to !== S.set && RET.set !== S.set) RET = null; // left that screen some other way: no way back any more
+    if (RET && RET.to === S.set) courseBackBar(box);
     if (S.set === SOLVER) { buildSolverPanel(box); return; }
     if (S.set === DRILL) { buildDrillPanel(box); return; }
     if (S.set === TIMER) { buildTimerPanel(box); return; }
@@ -5612,9 +5678,7 @@
         h.textContent = 'Watch first';
         extra.appendChild(h);
         videoButtons(extra, CS.v);
-        const note = document.createElement('small');
-        note.textContent = CS.vnote;
-        extra.appendChild(note);
+        if (CS.vnote) { const note = document.createElement('small'); note.textContent = CS.vnote; extra.appendChild(note); }
       }
       if (extra.childNodes.length) {
         const fk = 'intro|' + (CS.id || 'Beginner'), fold = document.createElement('button'), open = openFold.has(fk);
@@ -5639,7 +5703,7 @@
       grid.className = 'grid';
       const text = document.createElement('div');
       text.className = 'lesson';
-      for (const t of g.t || []) { const p = document.createElement('p'); p.textContent = t; text.appendChild(p); }
+      (g.t || []).forEach((t, i) => { const p = document.createElement('p'); p.textContent = t; text.appendChild(p); lessonPics(g, i, text); });
       if (course && g.v) videoButtons(text, g.v, null, 'Watch this step');
       for (const k of cases) {
         const card = document.createElement('div');
@@ -5670,7 +5734,13 @@
         b.textContent = label;
         b.onclick = () => {
           if (target === 'TIMER' && famOf(CS) === 'Clock' && T.puzzle !== 'Clock' && S.set !== TIMER) { T.puzzle = 'Clock'; saveTimes(); } // the Clock course times the Clock
-          selectSet({ DRILL, SOLVER, TIMER, FULL, TRAIN, Cross: SETS[0], Beginner: BEGIN }[target] || [...COURSES, ...SETS].find((x) => x.id === target));
+          const to = { DRILL, SOLVER, TIMER, FULL, TRAIN, Cross: SETS[0], Beginner: BEGIN }[target] || [...COURSES, ...SETS].find((x) => x.id === target);
+          if (!to) return;
+          const was = history.state && history.state.tt;
+          RET = { set: CS, to, step: g.n, top: $('list').scrollTop, kase: S.kase && ORIGIN.get(S.kase) && ORIGIN.get(S.kase).set === CS ? S.kase.n : undefined, tt: null, back: false };
+          selectSet(to);
+          const now = history.state;
+          if (RET && now && now.tt && now.tt !== was && now.pushed) { RET.tt = now.tt; RET.back = true; } // Back leads to the course
         };
         foot.appendChild(b);
       }
@@ -5769,6 +5839,7 @@
     $('vids').style.display = T.on || F.on || A.on ? 'none' : '';
     $('stat').style.display = P.on || D.on || T.on || X.on || F.on || A.on ? 'none' : '';
     $('scanbtn').style.display = 'none';
+    $('list').classList.toggle('coursecol', COURSES.includes(set)); // a course gets a wider column on a wide screen (index.html)
     if (!isList(set)) $('list').scrollTop = 0; // a tool opens at the top of its panel, not where the last screen was left
     if (!X.on && fullRaised) { fullRaised = false; if (isPhone()) setSheet(sheetStops()[0]); } // the taller Whole-cube panel stays there
     if (X.on) { startFull(); return; }
@@ -5793,6 +5864,7 @@
     buildList();
     selectCase(pick[0], pick[1], document.querySelector('.card.on'));
     $('list').scrollTop = 0;
+    backToCourseDone();
   }
 
   // ---------- wiring ----------
