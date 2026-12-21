@@ -119,7 +119,25 @@ for (const [name, before, moves, how, after] of TUT) {
 check(same(st('2R2 U2 2R2 Uw2 2R2 Uw2'), st('Rw2 R2 U2 Rw2 R2 Uw2 Rw2 R2 Uw2')), '2R2 is not Rw2 R2');
 // every example of steps 1 to 5 is one of the 4x4 tutorial's; every other example of steps 6 to 11 is the 3x3 beginner course's own
 // example (same name, start, moves and hint), done on the 4x4: the steps after the cube looks like a 3x3 are the same steps
-const tutNames = new Set(TUT.map((x) => x[0]).concat(['Top and front centres swapped', 'Top and bottom centres swapped']));
+const tutNames = new Set(TUT.map((x) => x[0]).concat(['Top and front centres swapped', 'Top and bottom centres swapped', 'Yellow bar on the left half', 'The second bar on the left half']));
+// the 2 left-half examples of step 2 are ours: the tutorial's 2 yellow bar examples, mirrored (left and right swapped), piece for piece
+for (const [ours, tut] of [['Yellow bar on the left half', 'Yellow bar to the top'], ['The second bar on the left half', 'The second yellow bar']]) {
+  const o = byName(ours), t = byName(tut); if (!o || !t) continue;
+  check(o.a[0].m === mirror(t.a[0].m) && o.a[0].m === "Lw' U2 Lw", ours + ': not the mirror of ' + t.a[0].m);
+  const flip = (p) => [-p[0], p[1], p[2]], A = startOf(t), B = startOf(o);
+  check(A.every((x) => { const y = B.find((q) => q.home.join() === flip(x.home).join() && isCentre(q)) || B.find((q) => q.home.join() === flip(x.home).join()); return !isCentre(x) || (y && y.pos.join() === flip(x.pos).join()); }), ours + ': does not start from the mirror image of the tutorial\'s example');
+  const e = endOf(o); check(centreAt(e, 'D') === 'D' && (ours.startsWith('The second') ? centreAt(e, 'U') === 'U' : centreCols(e, 'U').filter((c) => c === 'U').length === 2), ours + ': the yellow bar is not on top with the white square kept');
+}
+// step 1: what the new sentences say about the turns, on the engine
+{ const onFace = (alg, f) => { const c = st(alg); return C.posList(f + ':c', E).map((p) => at(c, p)).filter((x) => homeFace(x) === 'D').length; };
+  check(onFace('x', 'F') === 4 && onFace('x F', 'F') === 4 && onFace('x U', 'F') === 4 && onFace("x F'", 'F') === 4, 'step 1: a turn of a side keeps its centre pieces on that side');
+  check(onFace('x Rw', 'F') === 2 && onFace('x Uw', 'F') === 2, 'step 1: a wide turn moves centre pieces to another side');
+  const c = st('x Rw'), d = st('x Rw2'); check(['F:c1', 'F:c3'].every((n) => homeFace(at(c, C.posList(n, E)[0])) === 'D' && homeFace(at(d, C.posList(n, E)[0])) === 'D'), 'step 1: Rw does not move a bar on the left half');
+  const t = steps[1].t.join(' ');
+  check(/Did a bar break\? No problem/.test(t) && !/Try turns/.test(t), 'step 1: the "make it again" line, and no "try turns" alone');
+  check(steps[1].pics.some((p) => p.play === 'R2 Uw') && steps[1].pics.some((p) => p.play === "U' F2 Rw'"), 'step 1: both tutorial examples play in the text'); }
+// step 2: the fix for a broken white square comes right where the yellow bar is made, before the bar goes up
+check(steps[2].t.findIndex((x) => /^Did a move break the white square/.test(x)) === steps[2].t.findIndex((x) => /^Make a yellow bar/.test(x)) + 1, 'step 2: the white square fix comes right after making the yellow bar');
 for (const g of steps.slice(1, 6)) for (const k of g.c) check(tutNames.has(k.n), 'example not from the tutorial: ' + k.n);
 const BEGIN = window.LEARN_SET;
 for (let i = 0; i < 6; i++) {
@@ -486,7 +504,9 @@ const UNDER = [[2, 'Rw: the bar goes up', /^Is the yellow bar not on top/], [2, 
   [3, 'blue at the front', /^The white edges go round/], [3, 'Rw: joined', /^Join them/], [4, 'U: standing up', /^Make a bar of 2/], [4, 'Rw: joined', /^Make a second bar/], [4, "Lw': joined", /^Are other centres/],
   [5, 'F: out of the bottom', /^Find the last 2/], [5, 'front left and front right', /^Put one white piece/], [5, "Uw': joined", /^Case 1/], [5, 'Uw: joined', /^Case 2/],
   [6, 'wrong centres', /^Does a corner fit nowhere/], [6, 'top and front', /^Top and front/], [8, '3 yellow edges: parity', /^Do you see exactly 1 or 3/], [8, 'after the moves', /^Turn the top so an edge without yellow/],
-  [10, 'only 2 in place: parity', /^Are exactly 2 corners/], [10, 'after the moves: 2 edges swapped', /^Do 2R2 U2/], [0, 'Rw', /^A w after the letter/], [0, '2R', /^A 2 in front/], [0, 'x', /^x turns/], [0, 'F front', /^B \(back\)/]];
+  [10, 'only 2 in place: parity', /^Are exactly 2 corners/], [10, 'after the moves: 2 edges swapped', /^Do 2R2 U2/], [0, 'Rw', /^A w after the letter/], [0, '2R', /^A 2 in front/], [0, 'x', /^x turns/], [0, 'F front', /^B \(back\)/],
+  [1, 'F: they go round', /^A turn of a side itself/], [1, "Rw': from the top", /^A wide turn/], [1, 'R2: to the top row', /^In the example, R2/], [1, 'Rw: it stays', /^Make a second white bar/], [1, 'F2: front bar out of the way', /^In the example, U'/],
+  [2, "Lw': the bar goes up", /^Is the bar on the left half/], [2, 'on the left: the second bar under the first', /^Is the second bar on the left half/]];
 for (const [gi, cap, re] of UNDER) { const p = steps[gi].pics.find((x) => (x.f || []).some((fr) => fr.cap === cap)); check(!!p && re.test(steps[gi].t[p.at]), steps[gi].n + ': the picture "' + cap + '" is not under its sentence'); }
 for (const g of steps) for (const p of (g.pics || []).filter((x) => x.play)) check(p.play.split(' ').every((t) => g.t[p.at].includes(t)), g.n + ': an animation should sit under the sentence with its moves: ' + p.play);
 // what the captions say about the goal pictures

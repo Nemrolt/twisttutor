@@ -141,6 +141,8 @@ window.MORE_SETS = [
     const X3 = 'only:cD cU eDF eDR eDB', X4 = 'only:c eDF eDR eDB'; // the 3 white edges (and the 2 or all 6 centres)
     const C1 = 'only:cD cU cL eDF eDR eDB', C2 = 'only:cD cU cL cF eDF eDR eDB'; // one or two more centres
     const B1 = "Rw B2 Rw' Lw F2 Lw'", B2 = "Lw F2 Lw'", B3 = "Rw B2 Rw' Lw F' Lw' F' U"; // step 2: yellow bars
+    // the same yellow bars on the left half of the front: the mirror images of B1 and B2 (left and right swapped), done with Lw' U2 Lw
+    const B1L = "Lw' B2 Lw Rw' F2 Rw", B2L = "Rw' F2 Rw", LUP = "Lw' U2 Lw";
     const S0 = "F' Uw R U R' Uw' U D R' D' U", S4 = S0 + " F R U2 R'", T0 = "F' Uw R U R' Uw' U D R' D' F"; // step 5: the last white edge
     const FLIP = "R U R' F R' F' R";
     const OLLP = "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'", PLLP = '2R2 U2 2R2 Uw2 2R2 Uw2';
@@ -227,19 +229,30 @@ window.MORE_SETS = [
             'Goal: the 4 white centre pieces sit together. They make one white square.',
             'Look first: is there a white square of 4 already? Then this step is already done.',
             'The centre pieces are the 4 pieces in the middle of each side. On the 4x4 they can move to other sides. That is new.',
+            'A turn of a side itself, like F or U, moves its centre pieces round on that side. They stay on that side.',
+            'A wide turn, like Rw or Uw, moves centre pieces to another side.',
             'Find 2 white centre pieces. Put them next to each other on one side. Now you have a white bar of 2.',
-            'Make a second white bar somewhere else on the cube. Then join the 2 bars. Now you have the white square.',
-            'There are no fixed moves for this step. Try turns and watch where the white pieces go. The 2 examples below show one way.',
+            'In the example, R2 turns the right side: its white piece goes to the top row. Uw turns the top 2 layers: that piece comes to the front, right above the other white piece. Now the front has a white bar.',
+            'Make a second white bar somewhere else on the cube. Keep the first bar safe: Rw and Rw\' move only the right half. A bar on the left half stays where it is.',
+            'Then join the 2 bars. Now you have the white square.',
+            'In the example, U\' turns the top: the top bar now lies on the right half. F2 turns the front: the front bar goes to the left half, out of the way. Rw\' brings the top bar down, right next to it.',
+            'Did a bar break? No problem. Make it again. It gets easier every time.',
+            'This step has no fixed moves. Play the 2 examples below and watch where the white pieces go.',
           ],
           pics: four([
             { at: 0, f: [{ s: 'x2', mask: W, cap: 'goal: a white square' }] },
             { at: 2, f: [{ ring: ['F:c'], cap: 'the 4 centre pieces' }] },
-            { at: 3, seq: true, f: [{ s: "x' Rw2 Uw' R2", mask: W, cap: 'before' }, { s: "x' Rw2", mask: W, ring: ['F:c2', 'F:c4'], cap: 'a white bar' }] },
-            { at: 4, seq: true, f: [{ s: 'x Rw F2 U', mask: W, ring: ['U:c3', 'U:c4', 'F:c2', 'F:c4'], cap: '2 bars' }, { s: 'x', mask: W, ring: ['F:c'], cap: 'joined' }] },
+            { at: 3, seq: true, f: [{ s: 'x Rw', mask: W, turn: 'F', ring: ['F:c1', 'F:c3'], cap: 'F: they go round' }, { s: 'x Rw F', mask: W, ring: ['F:c1', 'F:c2'], cap: 'still on the front' }] },
+            { at: 4, seq: true, f: [{ s: 'x Rw', mask: W, turn: "Rw'", ring: ['U:c2', 'U:c4'], cap: "Rw': from the top" }, { s: 'x', mask: W, ring: ['F:c2', 'F:c4'], cap: 'to the front' }] },
+            { at: 6, seq: true, f: [{ s: "x' Rw2 Uw' R2", mask: W, turn: 'R2', ring: ['R:c3', 'F:c4'], cap: 'before' }, { s: "x' Rw2 Uw'", mask: W, turn: 'Uw', ring: ['R:c2', 'F:c4'], cap: 'R2: to the top row' }, { s: "x' Rw2", mask: W, ring: ['F:c2', 'F:c4'], cap: 'Uw: a white bar' }] },
+            { at: 6, play: 'R2 Uw', s: "x' Rw2 Uw' R2", mask: W },
+            { at: 7, seq: true, f: [{ s: 'x Rw', mask: W, turn: 'Rw', ring: ['F:c1', 'F:c3'], cap: 'a bar on the left half' }, { s: 'x Rw2', mask: W, ring: ['F:c1', 'F:c3'], cap: 'Rw: it stays' }] },
+            { at: 9, seq: true, f: [{ s: 'x Rw F2 U', mask: W, turn: "U'", ring: ['U:c3', 'U:c4', 'F:c2', 'F:c4'], cap: '2 bars' }, { s: 'x Rw F2', mask: W, turn: 'F2', ring: ['U:c2', 'U:c4'], cap: "U': top bar on the right half" }, { s: 'x Rw', mask: W, turn: "Rw'", ring: ['F:c1', 'F:c3'], cap: 'F2: front bar out of the way' }, { s: 'x', mask: W, ring: ['F:c'], cap: 'joined' }] },
+            { at: 9, play: "U' F2 Rw'", s: 'x Rw F2 U', mask: W },
           ]),
           c: [
-            { n: 'Make a white bar', mask: W, pre: "x' Rw2", h: 'R2 brings a white piece to the right place. Uw puts it next to the other one. Now the front has a white bar.', a: [{ m: 'R2 Uw' }] },
-            { n: 'Join 2 white bars', mask: W, pre: 'x', h: 'U\' and F2 put the bars side by side. Rw\' joins them. The white square is on the front.', a: [{ m: "U' F2 Rw'" }] },
+            { n: 'Make a white bar', mask: W, pre: "x' Rw2", h: 'R2 turns the right side: the white piece goes to its top row. Uw brings it to the front, right above the other white piece. Now the front has a white bar.', a: [{ m: 'R2 Uw' }] },
+            { n: 'Join 2 white bars', mask: W, pre: 'x', h: 'U\' turns the top bar to the right half. F2 moves the front bar to the left half, out of the way. Rw\' brings the top bar down next to it. The white square is on the front.', a: [{ m: "U' F2 Rw'" }] },
           ] },
         { n: '4x4 · Step 2 · The yellow centre',
           t: [
@@ -247,22 +260,29 @@ window.MORE_SETS = [
             'Look first: is the yellow square on top already done? Then this step is already done.',
             'Hold the cube with the white square at the bottom. Keep it there the whole time.',
             'Make a yellow bar of 2 anywhere on the cube, the same way as the white bars.',
+            'Did a move break the white square? Always fix it again. In the example, Rw makes a yellow bar on top but breaks the white square. U\' moves the bar away. Rw\' fixes the white square.',
             'Is the yellow bar not on top? Hold it at the front, on the right half, standing up. Then do 3 moves: Rw (the bar goes up), U2 (the top turns, the bar moves away), Rw\' (the white square comes back).',
+            'Is the bar on the left half of the front? Then do the same with the left side: Lw\' (the bar goes up), U2 (the bar moves away), Lw (the white square comes back).',
             'Make a second yellow bar. Turn the top so the first bar is on the right half of the top. Put the second bar at the front, on the right half, standing up, right under it.',
             'Then do the same 3 moves: Rw, U2, Rw\'. Now both yellow bars are on top. The yellow square is done.',
-            'Did a move break the white square? Always fix it again. In the example, Rw makes a yellow bar on top but breaks the white square. U\' moves the bar away. Rw\' fixes the white square.',
+            'Is the second bar on the left half of the front? Turn the top so the first bar is on the left half of the top, right above it. Then do Lw\', U2, Lw.',
             'Harder cases are shown in the 2 videos of this course.',
           ],
           pics: four([
             { at: 0, f: [{ mask: WY, cap: 'goal' }] },
-            { at: 4, seq: true, f: [{ s: B1, mask: WY, ring: ['F:c2', 'F:c4'], cap: 'a yellow bar' }, { s: B1 + ' Rw', mask: WY, ring: ['U:c2', 'U:c4'], cap: 'Rw: the bar goes up' }, { s: B1 + ' Rw U2', mask: WY, ring: ['U:c1', 'U:c3'], cap: 'U2: the bar moves away' }, { s: B1 + " Rw U2 Rw'", mask: WY, ring: ['U:c1', 'U:c3'], cap: "Rw': white is back" }] },
-            { at: 4, play: "Rw U2 Rw'", s: B1, mask: WY },
-            { at: 5, seq: true, f: [{ s: B2, mask: WY, ring: ['U:c2', 'U:c4', 'F:c2', 'F:c4'], cap: 'the second bar under the first' }, { s: B2 + " Rw U2 Rw'", mask: WY, ring: ['U:c'], cap: 'after Rw U2 Rw\'' }] },
-            { at: 7, seq: true, f: [{ s: B3, mask: WY, cap: 'before' }, { s: B3 + ' Rw', mask: WY, ring: ['U:c1', 'U:c2'], cap: 'Rw: a bar, but white is broken' }, { s: B3 + " Rw U'", mask: WY, ring: ['U:c1', 'U:c3'], cap: "U': the bar moves away" }, { s: B3 + " Rw U' Rw'", mask: WY, ring: ['U:c1', 'U:c3'], cap: "Rw': white is fixed" }] },
+            { at: 4, seq: true, f: [{ s: B3, mask: WY, cap: 'before' }, { s: B3 + ' Rw', mask: WY, ring: ['U:c1', 'U:c2'], cap: 'Rw: a bar, but white is broken' }, { s: B3 + " Rw U'", mask: WY, ring: ['U:c1', 'U:c3'], cap: "U': the bar moves away" }, { s: B3 + " Rw U' Rw'", mask: WY, ring: ['U:c1', 'U:c3'], cap: "Rw': white is fixed" }] },
+            { at: 5, seq: true, f: [{ s: B1, mask: WY, ring: ['F:c2', 'F:c4'], cap: 'a yellow bar' }, { s: B1 + ' Rw', mask: WY, ring: ['U:c2', 'U:c4'], cap: 'Rw: the bar goes up' }, { s: B1 + ' Rw U2', mask: WY, ring: ['U:c1', 'U:c3'], cap: 'U2: the bar moves away' }, { s: B1 + " Rw U2 Rw'", mask: WY, ring: ['U:c1', 'U:c3'], cap: "Rw': white is back" }] },
+            { at: 5, play: "Rw U2 Rw'", s: B1, mask: WY },
+            { at: 6, seq: true, f: [{ s: B1L, mask: WY, ring: ['F:c1', 'F:c3'], cap: 'a bar on the left half' }, { s: B1L + " Lw'", mask: WY, ring: ['U:c1', 'U:c3'], cap: "Lw': the bar goes up" }, { s: B1L + " Lw' U2", mask: WY, ring: ['U:c2', 'U:c4'], cap: 'U2: the bar moves away' }, { s: B1L + ' ' + LUP, mask: WY, ring: ['U:c2', 'U:c4'], cap: 'Lw: white is back' }] },
+            { at: 6, play: LUP, s: B1L, mask: WY },
+            { at: 7, seq: true, f: [{ s: B2, mask: WY, ring: ['U:c2', 'U:c4', 'F:c2', 'F:c4'], cap: 'the second bar under the first' }, { s: B2 + " Rw U2 Rw'", mask: WY, ring: ['U:c'], cap: 'after Rw U2 Rw\'' }] },
+            { at: 9, seq: true, f: [{ s: B2L, mask: WY, ring: ['U:c1', 'U:c3', 'F:c1', 'F:c3'], cap: 'on the left: the second bar under the first' }, { s: B2L + ' ' + LUP, mask: WY, ring: ['U:c'], cap: "after Lw' U2 Lw" }] },
           ]),
           c: [
             { n: 'Yellow bar to the top', mask: WY, pre: B1 + " Rw U2 Rw'", h: 'The yellow bar at the front goes up. Rw: up. U2: away. Rw\': the white square is back.', a: [{ m: "Rw U2 Rw'" }] },
+            { n: 'Yellow bar on the left half', mask: WY, pre: B1L + ' ' + LUP, h: 'The yellow bar is on the left half of the front. Lw\': up. U2: away. Lw: the white square is back.', a: [{ m: LUP }] },
             { n: 'The second yellow bar', mask: WY, pre: B2 + " Rw U2 Rw'", h: 'The second bar is at the front, under the first bar. The same 3 moves finish the yellow square.', a: [{ m: "Rw U2 Rw'" }] },
+            { n: 'The second bar on the left half', mask: WY, pre: B2L + ' ' + LUP, h: 'Both bars are on the left half, one on top and one at the front under it. Lw\' U2 Lw finishes the yellow square.', a: [{ m: LUP }] },
             { n: 'Fix the white square', mask: WY, pre: B3 + " Rw U' Rw'", h: 'Rw makes a yellow bar on top, but breaks the white square. U\' moves the bar away. Rw\' fixes the white square.', a: [{ m: "Rw U' Rw'" }] },
           ] },
         { n: '4x4 · Step 3 · 3 white edges',
