@@ -161,7 +161,21 @@ function buildAll() {
   // which pages may be listed: the same rule in every language, so hreflang only names pages that are listed
   const enRT = routesOf(ctxs.en);
   const casePasses = (s, k) => (k.a || []).length >= CFG.CASE_BAR.minAlgs && (!CFG.CASE_BAR.needTip || !!k.h) && (!CFG.CASE_BAR.needWhy || !!k.why);
+  // a step of another course that repeats a step of the 3x3 beginner course almost word for word (the big cubes are finished
+  // like a 3x3): the page stays for learners (every course stands alone) but is not listed in search (noindex, follow), so
+  // Google sees one page per text. Measured on the step's own text with the cube names taken out: 5-word runs, >= 85% shared.
+  const stepWords = (g) => (g.t || []).concat((g.c || []).map((k) => (k.n || '') + ' ' + (k.h || ''))).join(' ')
+    .replace(/\b\d+x\d+\b/g, 'NxN').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
+  const runs = (w) => { const x = new Set(); for (let i = 0; i + 5 <= w.length; i++) x.add(w.slice(i, i + 5).join(' ')); return x; };
+  const base3 = ctxs.en.TT_SITE.COURSES.find((c) => (c.id || 'Beginner') === 'Beginner');
+  const base3Runs = base3.g.map((g) => runs(stepWords(g)));
+  const repeats3x3 = (r) => {
+    if (r.kind !== 'step' || r.course === base3) return false;
+    const a = runs(stepWords(r.step)); if (a.size < 20) return false;
+    return base3Runs.some((b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / a.size >= 0.85; });
+  };
   const indexable = (r) => {
+    if (repeats3x3(r)) return false;
     if (r.kind === 'case') return casePasses(r.set, r.kase);
     if (r.kind === 'tool') return !CFG.NOINDEX_TOOLS.includes(r.tool);
     if (r.kind === 'page') {
