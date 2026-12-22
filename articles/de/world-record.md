@@ -68,14 +68,14 @@ Glückliche Scrambles helfen, aber nur, wenn du sie in 15 Sekunden Inspektion er
 
 [[video single333]]
 
-"Xuanyi Geng's 2.51 World Record Single", YouTube-Kanal **Brian Sun** [R8].
-*(Das Video lädt erst, nachdem du getippt hast. Davor wird nichts an YouTube gesendet. Wir konnten nicht herausfinden, wer die Lösung gefilmt und zuerst gepostet hat; dieser Upload ist von einem anderen Cuber.)*
+Das Video der Lösung, so wie sie passiert ist, und dieselbe Lösung verlangsamt (100 Bilder pro Sekunde), YouTube-Kanal **CubeRoot** [R8] [R9].
+*(Die Videos laden erst, nachdem du getippt hast. Davor wird nichts an YouTube gesendet.)*
 
 ## Probier es selbst
 
 - Miss deine eigenen Lösungen mit dem [Zauberwürfel-Timer](/timer/).
 - Füge deine eigene Lösung in die [Lösungsanalyse](/analysis/) ein und sieh deine Schritte.
-- Lerne mehr über Wettbewerbe: [Speedcubing: das Hobby und der Sport](/the-cube/speedcubing/).
+- Lerne mehr über Wettbewerbe: [Speedcubing: das Hobby und der Sport](/speedcubing/).
 
 ---
 

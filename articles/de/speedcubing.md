@@ -65,7 +65,7 @@ Der Weltrekord für die Einzellösung am 3x3 ist über die Jahre stark gesunken.
 | 2026 | 2,76 s | Teodor Zajder (Polen) | Gdańsk, Polen |
 | 2026 | 2,51 s | Xuanyi Geng (China) | Guangzhou, China |
 
-Die ganze Geschichte des neuesten Rekords liest du in [Der Weltrekord am Zauberwürfel](/the-cube/world-record/).
+Die ganze Geschichte des neuesten Rekords liest du in [Der Weltrekord am Zauberwürfel](/rubiks-cube-world-record/).
 
 ## Die Weltmeisterschaft
 

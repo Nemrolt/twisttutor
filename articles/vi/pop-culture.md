@@ -46,7 +46,7 @@ Các kỹ sư thích chế tạo robot giải khối rubik rất nhanh. Robot nh
 
 Như vậy nhanh hơn nhiều so với một cái chớp mắt.
 
-Con người chậm hơn robot nhiều, nhưng con người làm được một việc mà robot không làm được: tự nhìn, tự nghĩ và tự lên kế hoạch. Những người nhanh nhất giải khối rubik trong chưa đến 3 giây. Hãy đọc về điều này trong bài [Kỷ lục thế giới về khối rubik](/the-cube/world-record/).
+Con người chậm hơn robot nhiều, nhưng con người làm được một việc mà robot không làm được: tự nhìn, tự nghĩ và tự lên kế hoạch. Những người nhanh nhất giải khối rubik trong chưa đến 3 giây. Hãy đọc về điều này trong bài [Kỷ lục thế giới về khối rubik](/rubiks-cube-world-record/).
 
 ## Tự thử nhé
 

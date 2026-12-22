@@ -68,14 +68,14 @@ Lucky scrambles help, but only if you see them in 15 seconds of inspection and c
 
 [[video single333]]
 
-"Xuanyi Geng's 2.51 World Record Single", YouTube channel **Brian Sun** [R8].
-*(The video only loads after you tap. Before that, nothing is sent to YouTube. We could not find out who filmed and first posted the solve; this upload is by another cuber.)*
+The live video of the solve and the same solve slowed down (100 frames per second), YouTube channel **CubeRoot** [R8] [R9].
+*(The videos only load after you tap. Before that, nothing is sent to YouTube.)*
 
 ## Try it yourself
 
 - Time your own solves with the [Rubik's Cube timer](/timer/).
 - Paste your own solve into the [solve analysis](/analysis/) and see your steps.
-- Learn more about competitions: [Speedcubing: the hobby and the sport](/the-cube/speedcubing/).
+- Learn more about competitions: [Speedcubing: the hobby and the sport](/speedcubing/).
 
 ---
 

@@ -210,7 +210,7 @@ function buildAll() {
           const notes = (S.NOTE.NOTATION[p] || []);
           if (notes.length) body.push('<h2>' + esc(ui.notation) + '</h2><p>' + link('notation/', ui.notation) + '</p>');
           if (p === '3x3') body.push('<p>' + link('3x3/methods/', ui.methods) + '</p>');
-          body.push('<h2>' + esc(ui.tools) + '</h2><ul class="links"><li>' + link('timer/', toolName('TIMER')) + '</li><li>' + link('solver/', toolName('FULL')) + '</li><li>' + link('practice/moves/', toolName('DRILL')) + '</li></ul>');
+          body.push('<h2>' + esc(ui.tools) + '</h2><ul class="links"><li>' + link('timer/', toolName('TIMER')) + '</li><li>' + link('solver/', toolName('FULL')) + '</li><li>' + link('move-practice/', toolName('DRILL')) + '</li></ul>');
           break;
         }
         case 'course': {
@@ -423,7 +423,7 @@ function pageBody(r, o) {
         b.push('<h2>' + esc(p === '3x3' ? L.cube3 : p) + '</h2><table><tr><th>' + esc(ui.letters) + '</th><th>' + esc(ui.meaning) + '</th></tr>' + rows.map(([k, d]) => '<tr><td><code class="notr">' + esc(k) + '</code></td><td>' + esc(t(d)) + '</td></tr>').join('') + '</table>');
       }
       b.push('<h2>' + esc(ui.words) + '</h2><table>' + S.WORDS.map(([w, d]) => '<tr><th>' + esc(t(w)) + '</th><td>' + esc(t(d)) + '</td></tr>').join('') + '</table>');
-      b.push('<p>' + link('practice/moves/', SEO.L[lang].tools.DRILL[0].split(/[:：]/)[0]) + '</p>');
+      b.push('<p>' + link('move-practice/', SEO.L[lang].tools.DRILL[0].split(/[:：]/)[0]) + '</p>');
       break;
     }
     case 'methods': {

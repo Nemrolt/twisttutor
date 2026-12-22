@@ -47,7 +47,7 @@ So: Yunzhi Lian has the best average by a woman, and Qixian Cao has the best sin
 
 ## Why the average matters
 
-A single solve can be lucky: sometimes a scramble is very easy. An average of five solves shows how fast someone is again and again. That is why the WCA uses the average to rank most rounds [S2, rule 9f8]. Read more in [Speedcubing: the hobby and the sport](/the-cube/speedcubing/).
+A single solve can be lucky: sometimes a scramble is very easy. An average of five solves shows how fast someone is again and again. That is why the WCA uses the average to rank most rounds [S2, rule 9f8]. Read more in [Speedcubing: the hobby and the sport](/speedcubing/).
 
 ## Can we replay her solve on the 3D cube?
 
@@ -66,7 +66,7 @@ We found reports that a video of her solves at Wuhan was posted on the YouTube c
 
 - How fast is your average of five? Use the [Rubik's Cube timer](/timer/).
 - Still learning? Start with the [beginner course](/3x3/beginner/).
-- The fastest single solve ever: [The Rubik's Cube world record](/the-cube/world-record/).
+- The fastest single solve ever: [The Rubik's Cube world record](/rubiks-cube-world-record/).
 
 ---
 

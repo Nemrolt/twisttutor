@@ -68,14 +68,14 @@ Una mezcla con suerte ayuda, pero solo si la ves en 15 segundos de inspección y
 
 [[video single333]]
 
-"Xuanyi Geng's 2.51 World Record Single", canal de YouTube **Brian Sun** [R8].
-*(El vídeo solo se carga después de que lo toques. Antes de eso, no se envía nada a YouTube. No pudimos averiguar quién grabó y publicó primero la resolución; esta subida es de otro cuber.)*
+El vídeo de la resolución tal como ocurrió y la misma resolución a cámara lenta (100 imágenes por segundo), canal de YouTube **CubeRoot** [R8] [R9].
+*(Los vídeos solo se cargan después de que toques. Antes no se envía nada a YouTube.)*
 
 ## Pruébalo tú
 
 - Mide el tiempo de tus propias resoluciones con el [cronómetro para el cubo de Rubik](/timer/).
 - Pega tu propia resolución en el [análisis de resoluciones](/analysis/) y mira tus pasos.
-- Aprende más sobre los torneos: [Speedcubing: el pasatiempo y el deporte](/the-cube/speedcubing/).
+- Aprende más sobre los torneos: [Speedcubing: el pasatiempo y el deporte](/speedcubing/).
 
 ---
 

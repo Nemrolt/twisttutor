@@ -46,7 +46,7 @@ Ingenieure bauen gern Roboter, die den Würfel sehr schnell lösen. Der Roboter 
 
 Das ist viel schneller als ein Wimpernschlag.
 
-Menschen sind viel langsamer als Roboter, aber Menschen können etwas, das Roboter nicht können: Sie schauen, denken und planen ganz allein. Die schnellsten Menschen lösen den Würfel in unter 3 Sekunden. Lies darüber in [Der Weltrekord am Zauberwürfel](/the-cube/world-record/).
+Menschen sind viel langsamer als Roboter, aber Menschen können etwas, das Roboter nicht können: Sie schauen, denken und planen ganz allein. Die schnellsten Menschen lösen den Würfel in unter 3 Sekunden. Lies darüber in [Der Weltrekord am Zauberwürfel](/rubiks-cube-world-record/).
 
 ## Probier es selbst
 

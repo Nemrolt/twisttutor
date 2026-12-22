@@ -52,7 +52,7 @@ Am 5. Juni 1982 fand in Budapest die erste Weltmeisterschaft für den Würfel st
 
 Nach dem großen Boom kauften einige Jahre lang weniger Leute den Würfel. Die Geschäfte hatten zu viele Würfel, und es gab viele billige Kopien [H1].
 
-Aber der Würfel verschwand nie. Später teilten Leute im Internet Wege, ihn zu lösen, und einige fingen an, gegeneinander anzutreten. 2004 wurde die **World Cube Association (WCA)** gegründet. Heute veranstaltet sie offizielle Speedcubing-Wettbewerbe auf der ganzen Welt [H12]. Mehr dazu liest du in unserem Artikel [Speedcubing: das Hobby und der Sport](/the-cube/speedcubing/).
+Aber der Würfel verschwand nie. Später teilten Leute im Internet Wege, ihn zu lösen, und einige fingen an, gegeneinander anzutreten. 2004 wurde die **World Cube Association (WCA)** gegründet. Heute veranstaltet sie offizielle Speedcubing-Wettbewerbe auf der ganzen Welt [H12]. Mehr dazu liest du in unserem Artikel [Speedcubing: das Hobby und der Sport](/speedcubing/).
 
 ## Der Würfel heute
 

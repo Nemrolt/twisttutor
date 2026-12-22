@@ -20,11 +20,11 @@
   // the sets whose cases get an address of their own (site-plan §1.3, batch 1); the others show all cases on the set page
   const CASE_SETS = ['PLL', 'OLL', '2-Look-OLL', '2-Look-PLL'];
   // the tool screens of the app (ids of app.js) -> address
-  const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'solver/cross/', TRAIN: 'trainer/', DRILL: 'practice/moves/', PLAY: 'practice/free-play/', ANALYZE: 'analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
+  const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'solver/cross/', TRAIN: 'trainer/', DRILL: 'move-practice/', PLAY: 'free-play/', ANALYZE: 'analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
   // pages the app has no screen of its own for: the pre-made page stays on screen
   const PAGES = { 'about/': 'about', 'how-we-make-this/': 'how', 'contact/': 'contact', 'privacy/': 'privacy', 'site-notice/': 'notice', 'algs/': 'algs', 'notation/': 'notation', '3x3/methods/': 'methods', 'find-my-case/': 'findcase', 'challenge/': 'challenge', 'me/': 'me',
     // "About the cube": fact articles, made by the build from articles/<language>/*.md (no app screen: the pre-made page stays)
-    'the-cube/': 'cube', 'the-cube/history/': 'cube-history', 'the-cube/pop-culture/': 'cube-pop-culture', 'the-cube/speedcubing/': 'cube-speedcubing', 'the-cube/world-record/': 'cube-world-record', 'the-cube/fastest-woman/': 'cube-fastest-woman' };
+    'the-cube/': 'cube', 'rubiks-cube-history/': 'cube-history', 'rubiks-cube-pop-culture/': 'cube-pop-culture', 'speedcubing/': 'cube-speedcubing', 'rubiks-cube-world-record/': 'cube-world-record', 'fastest-woman-rubiks-cube/': 'cube-fastest-woman' };
 
   const slug = (s) => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\(aka [^)]*\)/gi, '').replace(/['’]/g, '')
     .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -132,7 +132,7 @@
     return { coursePath, setPath, setSlug, casePath, caseSlugs, hasCasePages, stepPath, stepSlug, stepAnchor, hasStepPage, stepNum, famC, resolve, fromHash, gearPaths, all: () => [...byPath.values()], byPath };
   }
 
-  // old step addresses -> the step that teaches the same now (the 5x5 and 6x6 steps got new numbers and names in v62 and v63, the Megaminx steps in v65, the Pyraminx steps in v66).
+  // old addresses -> the page that has the same now (the 5x5 and 6x6 steps got new numbers and names in v62 and v63, the Megaminx steps in v65, the Pyraminx steps in v66).
   // The app goes there at once; the build writes a small page at each old address that forwards to the new one.
   const MOVED = {
     // 5x5, v60 and v61
@@ -163,6 +163,14 @@
     // Pyraminx, v66 (the course was rebuilt on its video's steps)
     'pyraminx/beginner/2-tips-and-corners/': 'pyraminx/beginner/', // steps 1 and 2 are short: no own page
     'pyraminx/beginner/3-bottom-edges/': 'pyraminx/beginner/3-yellow-edges/',
+    // v71: every tool and article at a flat address (the owner's choice); /the-cube/ stays as the overview of the articles
+    'practice/moves/': 'move-practice/',
+    'practice/free-play/': 'free-play/',
+    'the-cube/history/': 'rubiks-cube-history/',
+    'the-cube/pop-culture/': 'rubiks-cube-pop-culture/',
+    'the-cube/speedcubing/': 'speedcubing/',
+    'the-cube/world-record/': 'rubiks-cube-world-record/',
+    'the-cube/fastest-woman/': 'fastest-woman-rubiks-cube/',
   };
   // an old address ('de/5x5/beginner/2-first-two-centres/') -> its new address in the same language, or null
   function moved(rel) {

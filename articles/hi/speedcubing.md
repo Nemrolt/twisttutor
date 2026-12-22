@@ -65,7 +65,7 @@ WCA में तीन तरह के रिकॉर्ड हैं: **र�
 | 2026 | 2.76 s | Teodor Zajder (Poland) | Gdańsk, Poland |
 | 2026 | 2.51 s | Xuanyi Geng (China) | Guangzhou, China |
 
-सबसे नए रिकॉर्ड की पूरी कहानी [रूबिक क्यूब का विश्व रिकॉर्ड](/the-cube/world-record/) में पढ़ें।
+सबसे नए रिकॉर्ड की पूरी कहानी [रूबिक क्यूब का विश्व रिकॉर्ड](/rubiks-cube-world-record/) में पढ़ें।
 
 ## विश्व चैंपियनशिप
 

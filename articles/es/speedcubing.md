@@ -65,7 +65,7 @@ El récord mundial de resolución individual del 3x3 ha bajado mucho con los añ
 | 2026 | 2,76 s | Teodor Zajder (Polonia) | Gdańsk, Polonia |
 | 2026 | 2,51 s | Xuanyi Geng (China) | Guangzhou, China |
 
-Lee la historia completa del récord más nuevo en [El récord mundial del cubo de Rubik](/the-cube/world-record/).
+Lee la historia completa del récord más nuevo en [El récord mundial del cubo de Rubik](/rubiks-cube-world-record/).
 
 ## El Campeonato del Mundo
 

@@ -65,7 +65,7 @@ Kỷ lục thế giới 3x3 đơn đã giảm rất nhiều qua các năm. Sau �
 | 2026 | 2,76 giây | Teodor Zajder (Ba Lan) | Gdańsk, Ba Lan |
 | 2026 | 2,51 giây | Xuanyi Geng (Trung Quốc) | Quảng Châu, Trung Quốc |
 
-Hãy đọc toàn bộ câu chuyện về kỷ lục mới nhất trong bài [Kỷ lục thế giới về khối rubik](/the-cube/world-record/).
+Hãy đọc toàn bộ câu chuyện về kỷ lục mới nhất trong bài [Kỷ lục thế giới về khối rubik](/rubiks-cube-world-record/).
 
 ## Giải vô địch thế giới
 

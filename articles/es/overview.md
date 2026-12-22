@@ -9,11 +9,11 @@ checked: 2026-12-21
 
 ## Lee
 
-- **[La historia del cubo de Rubik](/the-cube/history/)**: un profesor en Budapest, un modelo de madera en 1974 y un juguete que dio la vuelta al mundo.
-- **[El cubo de Rubik en la cultura popular](/the-cube/pop-culture/)**: el cubo en el cine, los museos, el arte, en Google y en los laboratorios de robots.
-- **[Speedcubing: el pasatiempo y el deporte](/the-cube/speedcubing/)**: cómo funcionan los torneos, las 17 pruebas y cómo puedes participar.
-- **[El récord mundial del cubo de Rubik](/the-cube/world-record/)**: la resolución individual más rápida de la historia, con la mezcla oficial y una repetición movimiento a movimiento en nuestro cubo 3D.
-- **[La mujer más rápida con el cubo de Rubik](/the-cube/fastest-woman/)**: el mejor promedio y la mejor resolución individual de una mujer, y por qué no son una categoría oficial de récord.
+- **[La historia del cubo de Rubik](/rubiks-cube-history/)**: un profesor en Budapest, un modelo de madera en 1974 y un juguete que dio la vuelta al mundo.
+- **[El cubo de Rubik en la cultura popular](/rubiks-cube-pop-culture/)**: el cubo en el cine, los museos, el arte, en Google y en los laboratorios de robots.
+- **[Speedcubing: el pasatiempo y el deporte](/speedcubing/)**: cómo funcionan los torneos, las 17 pruebas y cómo puedes participar.
+- **[El récord mundial del cubo de Rubik](/rubiks-cube-world-record/)**: la resolución individual más rápida de la historia, con la mezcla oficial y una repetición movimiento a movimiento en nuestro cubo 3D.
+- **[La mujer más rápida con el cubo de Rubik](/fastest-woman-rubiks-cube/)**: el mejor promedio y la mejor resolución individual de una mujer, y por qué no son una categoría oficial de récord.
 
 ## Aprende
 

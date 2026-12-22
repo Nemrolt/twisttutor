@@ -12,9 +12,9 @@ BLD: 'blindfolded', 'BLD-3style': 'blindfolded-3-style', FMC: 'fewest-moves', Cl
 'Sq1-Vandenbergh': 'vandenbergh', Yau: 'yau', 'Mega-S2L': 's2l', 'Pyra-1flip': '1-flip' };
 const SET_SLUG = { 'Skewb-Sarah': 'skewb-advanced', 'LEG-1': '2x2-leg-1', TCLL: '2x2-tcll' };
 const CASE_SETS = ['PLL', 'OLL', '2-Look-OLL', '2-Look-PLL'];
-const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'solver/cross/', TRAIN: 'trainer/', DRILL: 'practice/moves/', PLAY: 'practice/free-play/', ANALYZE: 'analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
+const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'solver/cross/', TRAIN: 'trainer/', DRILL: 'move-practice/', PLAY: 'free-play/', ANALYZE: 'analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
 const PAGES = { 'about/': 'about', 'how-we-make-this/': 'how', 'contact/': 'contact', 'privacy/': 'privacy', 'site-notice/': 'notice', 'algs/': 'algs', 'notation/': 'notation', '3x3/methods/': 'methods', 'find-my-case/': 'findcase', 'challenge/': 'challenge', 'me/': 'me',
-'the-cube/': 'cube', 'the-cube/history/': 'cube-history', 'the-cube/pop-culture/': 'cube-pop-culture', 'the-cube/speedcubing/': 'cube-speedcubing', 'the-cube/world-record/': 'cube-world-record', 'the-cube/fastest-woman/': 'cube-fastest-woman' };
+'the-cube/': 'cube', 'rubiks-cube-history/': 'cube-history', 'rubiks-cube-pop-culture/': 'cube-pop-culture', 'speedcubing/': 'cube-speedcubing', 'rubiks-cube-world-record/': 'cube-world-record', 'fastest-woman-rubiks-cube/': 'cube-fastest-woman' };
 const slug = (s) => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\(aka [^)]*\)/gi, '').replace(/['’]/g, '')
 .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const courseId = (c) => c.id || 'Beginner';
@@ -132,6 +132,13 @@ const MOVED = {
 'megaminx/beginner/5-top-edges-in-place/': 'megaminx/beginner/5-line-up-the-star/',
 'pyraminx/beginner/2-tips-and-corners/': 'pyraminx/beginner/', // steps 1 and 2 are short: no own page
 'pyraminx/beginner/3-bottom-edges/': 'pyraminx/beginner/3-yellow-edges/',
+'practice/moves/': 'move-practice/',
+'practice/free-play/': 'free-play/',
+'the-cube/history/': 'rubiks-cube-history/',
+'the-cube/pop-culture/': 'rubiks-cube-pop-culture/',
+'the-cube/speedcubing/': 'speedcubing/',
+'the-cube/world-record/': 'rubiks-cube-world-record/',
+'the-cube/fastest-woman/': 'fastest-woman-rubiks-cube/',
 };
 function moved(rel) {
 const r = split(rel); let p = r.path;

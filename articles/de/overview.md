@@ -9,11 +9,11 @@ Woher kommt der Zauberwürfel? Wer ist auf der Welt am schnellsten? Und wie ist 
 
 ## Lesen
 
-- **[Die Geschichte des Zauberwürfels](/the-cube/history/)**: ein Lehrer in Budapest, ein Holzmodell im Jahr 1974 und ein Spielzeug, das um die Welt ging.
-- **[Der Zauberwürfel in der Popkultur](/the-cube/pop-culture/)**: der Würfel in Filmen, Museen, Kunst, bei Google und in Roboter-Labors.
-- **[Speedcubing: das Hobby und der Sport](/the-cube/speedcubing/)**: wie Wettbewerbe ablaufen, die 17 Disziplinen und wie du mitmachen kannst.
-- **[Der Weltrekord am Zauberwürfel](/the-cube/world-record/)**: die schnellste Einzellösung aller Zeiten, mit dem offiziellen Scramble und einem Zug-für-Zug-Replay auf unserem 3D-Würfel.
-- **[Die schnellste Frau am Zauberwürfel](/the-cube/fastest-woman/)**: der beste Durchschnitt und die beste Einzellösung einer Frau, und warum das keine offizielle Rekordkategorie ist.
+- **[Die Geschichte des Zauberwürfels](/rubiks-cube-history/)**: ein Lehrer in Budapest, ein Holzmodell im Jahr 1974 und ein Spielzeug, das um die Welt ging.
+- **[Der Zauberwürfel in der Popkultur](/rubiks-cube-pop-culture/)**: der Würfel in Filmen, Museen, Kunst, bei Google und in Roboter-Labors.
+- **[Speedcubing: das Hobby und der Sport](/speedcubing/)**: wie Wettbewerbe ablaufen, die 17 Disziplinen und wie du mitmachen kannst.
+- **[Der Weltrekord am Zauberwürfel](/rubiks-cube-world-record/)**: die schnellste Einzellösung aller Zeiten, mit dem offiziellen Scramble und einem Zug-für-Zug-Replay auf unserem 3D-Würfel.
+- **[Die schnellste Frau am Zauberwürfel](/fastest-woman-rubiks-cube/)**: der beste Durchschnitt und die beste Einzellösung einer Frau, und warum das keine offizielle Rekordkategorie ist.
 
 ## Lernen
 

@@ -72,7 +72,7 @@ export function render(md, o) {
       const r = DATA.RECORDS[m[2]];
       if (m[1] === 'record') push(box(m[2]));
       if (m[1] === 'replay') push('<p><a class="start" href="' + esc(o.replayHref(m[2])) + '">' + esc(label(o.lang, 'replay')) + '</a></p>');
-      if (m[1] === 'video') push('<p><button type="button" class="ytfact" data-yt="' + esc(r.video.id) + '"><span class="play" aria-hidden="true">▶</span> ' + esc(fill(label(o.lang, 'video'), r.video)) + '</button></p>');
+      if (m[1] === 'video') (r.videos || [r.video]).forEach((v) => push('<p><button type="button" class="ytfact" data-yt="' + esc(v.id) + '"><span class="play" aria-hidden="true">▶</span> ' + esc(fill(label(o.lang, 'video'), v)) + '</button></p>'));
       i++; continue;
     }
     if ((m = /^(#{2,3}) (.*)$/.exec(L))) { push('<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>'); i++; continue; }

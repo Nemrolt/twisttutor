@@ -46,7 +46,7 @@ Engenheiros gostam de construir robôs que resolvem o cubo muito rápido. O rob�
 
 Isso é muito mais rápido do que um piscar de olhos.
 
-As pessoas são muito mais lentas do que os robôs, mas fazem algo que os robôs não conseguem: elas olham, pensam e planejam sozinhas. As pessoas mais rápidas resolvem o cubo em menos de 3 segundos. Leia sobre isso em [O recorde mundial do cubo mágico](/the-cube/world-record/).
+As pessoas são muito mais lentas do que os robôs, mas fazem algo que os robôs não conseguem: elas olham, pensam e planejam sozinhas. As pessoas mais rápidas resolvem o cubo em menos de 3 segundos. Leia sobre isso em [O recorde mundial do cubo mágico](/rubiks-cube-world-record/).
 
 ## Experimente você mesmo
 

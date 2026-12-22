@@ -47,7 +47,7 @@ Entonces: Yunzhi Lian tiene el mejor promedio de una mujer y Qixian Cao tiene la
 
 ## Por qué importa el promedio
 
-Una resolución individual puede tener suerte: a veces una mezcla es muy fácil. Un promedio de cinco resoluciones muestra lo rápida que es una persona una y otra vez. Por eso la WCA usa el promedio para clasificar la mayoría de las rondas [S2, rule 9f8]. Lee más en [Speedcubing: el pasatiempo y el deporte](/the-cube/speedcubing/).
+Una resolución individual puede tener suerte: a veces una mezcla es muy fácil. Un promedio de cinco resoluciones muestra lo rápida que es una persona una y otra vez. Por eso la WCA usa el promedio para clasificar la mayoría de las rondas [S2, rule 9f8]. Lee más en [Speedcubing: el pasatiempo y el deporte](/speedcubing/).
 
 ## ¿Podemos repetir su resolución en el cubo 3D?
 
@@ -66,7 +66,7 @@ Encontramos informes de que un vídeo de sus resoluciones en Wuhan se publicó e
 
 - ¿Qué tan rápido es tu promedio de cinco? Usa el [cronómetro para el cubo de Rubik](/timer/).
 - ¿Todavía estás aprendiendo? Empieza con el [curso para principiantes](/3x3/beginner/).
-- La resolución individual más rápida de la historia: [El récord mundial del cubo de Rubik](/the-cube/world-record/).
+- La resolución individual más rápida de la historia: [El récord mundial del cubo de Rubik](/rubiks-cube-world-record/).
 
 ---
 

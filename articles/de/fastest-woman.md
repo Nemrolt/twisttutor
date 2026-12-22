@@ -47,7 +47,7 @@ Also: Yunzhi Lian hat den besten Durchschnitt einer Frau, und Qixian Cao hat die
 
 ## Warum der Durchschnitt wichtig ist
 
-Eine einzelne Lösung kann Glück sein: Manchmal ist ein Scramble sehr leicht. Ein Durchschnitt aus fünf Lösungen zeigt, wie schnell jemand immer wieder ist. Deshalb benutzt die WCA den Durchschnitt, um die meisten Runden zu bewerten [S2, rule 9f8]. Mehr dazu in [Speedcubing: das Hobby und der Sport](/the-cube/speedcubing/).
+Eine einzelne Lösung kann Glück sein: Manchmal ist ein Scramble sehr leicht. Ein Durchschnitt aus fünf Lösungen zeigt, wie schnell jemand immer wieder ist. Deshalb benutzt die WCA den Durchschnitt, um die meisten Runden zu bewerten [S2, rule 9f8]. Mehr dazu in [Speedcubing: das Hobby und der Sport](/speedcubing/).
 
 ## Können wir ihre Lösung am 3D-Würfel abspielen?
 
@@ -66,7 +66,7 @@ Wir haben Berichte gefunden, dass ein Video ihrer Lösungen in Wuhan auf dem You
 
 - Wie schnell ist dein Durchschnitt aus fünf? Benutze den [Zauberwürfel-Timer](/timer/).
 - Du lernst noch? Fang mit dem [Kurs für Anfänger](/3x3/beginner/) an.
-- Die schnellste Einzellösung aller Zeiten: [Der Weltrekord am Zauberwürfel](/the-cube/world-record/).
+- Die schnellste Einzellösung aller Zeiten: [Der Weltrekord am Zauberwürfel](/rubiks-cube-world-record/).
 
 ---
 

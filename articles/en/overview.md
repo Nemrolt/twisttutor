@@ -9,11 +9,11 @@ Where does the Rubik's Cube come from? Who is the fastest in the world? And what
 
 ## Read
 
-- **[The history of the Rubik's Cube](/the-cube/history/)**: a teacher in Budapest, a wooden model in 1974, and a toy that went around the world.
-- **[The Rubik's Cube in pop culture](/the-cube/pop-culture/)**: the cube in films, museums, art, on Google and in robot labs.
-- **[Speedcubing: the hobby and the sport](/the-cube/speedcubing/)**: how competitions work, the 17 events and how you can take part.
-- **[The Rubik's Cube world record](/the-cube/world-record/)**: the fastest single solve ever, with the official scramble and a move-by-move replay on our 3D cube.
-- **[The fastest woman on the Rubik's Cube](/the-cube/fastest-woman/)**: the best average and the best single solve by a woman, and why these are not an official record category.
+- **[The history of the Rubik's Cube](/rubiks-cube-history/)**: a teacher in Budapest, a wooden model in 1974, and a toy that went around the world.
+- **[The Rubik's Cube in pop culture](/rubiks-cube-pop-culture/)**: the cube in films, museums, art, on Google and in robot labs.
+- **[Speedcubing: the hobby and the sport](/speedcubing/)**: how competitions work, the 17 events and how you can take part.
+- **[The Rubik's Cube world record](/rubiks-cube-world-record/)**: the fastest single solve ever, with the official scramble and a move-by-move replay on our 3D cube.
+- **[The fastest woman on the Rubik's Cube](/fastest-woman-rubiks-cube/)**: the best average and the best single solve by a woman, and why these are not an official record category.
 
 ## Learn
 

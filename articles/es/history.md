@@ -52,7 +52,7 @@ El 5 de junio de 1982 se celebró en Budapest el primer campeonato del mundo del
 
 Después del gran auge, durante unos años menos personas compraron el cubo. Las tiendas tenían demasiados cubos y había muchas copias baratas [H1].
 
-Pero el cubo nunca desapareció. Más tarde, la gente compartió en internet maneras de resolverlo, y algunas personas empezaron a competir. En 2004 se fundó la **World Cube Association (WCA)**. Hoy organiza torneos oficiales de speedcubing en todo el mundo [H12]. Puedes leer más en nuestro artículo [Speedcubing: el pasatiempo y el deporte](/the-cube/speedcubing/).
+Pero el cubo nunca desapareció. Más tarde, la gente compartió en internet maneras de resolverlo, y algunas personas empezaron a competir. En 2004 se fundó la **World Cube Association (WCA)**. Hoy organiza torneos oficiales de speedcubing en todo el mundo [H12]. Puedes leer más en nuestro artículo [Speedcubing: el pasatiempo y el deporte](/speedcubing/).
 
 ## El cubo hoy
 

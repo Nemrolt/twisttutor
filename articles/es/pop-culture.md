@@ -46,7 +46,7 @@ A los ingenieros les gusta construir robots que resuelven el cubo muy rápido. E
 
 Eso es mucho más rápido que un parpadeo.
 
-Las personas son mucho más lentas que los robots, pero hacen algo que los robots no pueden: miran, piensan y planean por sí mismas. Las personas más rápidas resuelven el cubo en menos de 3 segundos. Léelo en [El récord mundial del cubo de Rubik](/the-cube/world-record/).
+Las personas son mucho más lentas que los robots, pero hacen algo que los robots no pueden: miran, piensan y planean por sí mismas. Las personas más rápidas resuelven el cubo en menos de 3 segundos. Léelo en [El récord mundial del cubo de Rubik](/rubiks-cube-world-record/).
 
 ## Pruébalo tú
 

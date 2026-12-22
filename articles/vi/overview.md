@@ -9,11 +9,11 @@ Khối rubik đến từ đâu? Ai giải nhanh nhất thế giới? Và một c
 
 ## Đọc
 
-- **[Lịch sử của khối rubik](/the-cube/history/)**: một thầy giáo ở Budapest, một mô hình bằng gỗ năm 1974, và một món đồ chơi đi khắp thế giới.
-- **[Khối rubik trong văn hóa đại chúng](/the-cube/pop-culture/)**: khối rubik trong phim, bảo tàng, nghệ thuật, trên Google và trong phòng thí nghiệm robot.
-- **[Speedcubing: sở thích và môn thể thao](/the-cube/speedcubing/)**: các cuộc thi diễn ra thế nào, 17 nội dung thi và cách bạn có thể tham gia.
-- **[Kỷ lục thế giới về khối rubik](/the-cube/world-record/)**: lần giải đơn nhanh nhất từ trước đến nay, với bản xáo trộn chính thức và phần xem lại từng nước đi trên khối 3D của chúng tôi.
-- **[Người phụ nữ giải khối rubik nhanh nhất](/the-cube/fastest-woman/)**: trung bình tốt nhất và lần giải đơn tốt nhất của một phụ nữ, và vì sao đây không phải là một loại kỷ lục chính thức.
+- **[Lịch sử của khối rubik](/rubiks-cube-history/)**: một thầy giáo ở Budapest, một mô hình bằng gỗ năm 1974, và một món đồ chơi đi khắp thế giới.
+- **[Khối rubik trong văn hóa đại chúng](/rubiks-cube-pop-culture/)**: khối rubik trong phim, bảo tàng, nghệ thuật, trên Google và trong phòng thí nghiệm robot.
+- **[Speedcubing: sở thích và môn thể thao](/speedcubing/)**: các cuộc thi diễn ra thế nào, 17 nội dung thi và cách bạn có thể tham gia.
+- **[Kỷ lục thế giới về khối rubik](/rubiks-cube-world-record/)**: lần giải đơn nhanh nhất từ trước đến nay, với bản xáo trộn chính thức và phần xem lại từng nước đi trên khối 3D của chúng tôi.
+- **[Người phụ nữ giải khối rubik nhanh nhất](/fastest-woman-rubiks-cube/)**: trung bình tốt nhất và lần giải đơn tốt nhất của một phụ nữ, và vì sao đây không phải là một loại kỷ lục chính thức.
 
 ## Học
 

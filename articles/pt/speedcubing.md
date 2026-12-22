@@ -65,7 +65,7 @@ O recorde mundial de resolução única do 3x3 caiu muito com os anos. Aqui est�
 | 2026 | 2,76 s | Teodor Zajder (Polônia) | Gdańsk, Polônia |
 | 2026 | 2,51 s | Xuanyi Geng (China) | Guangzhou, China |
 
-Leia a história completa do recorde mais novo em [O recorde mundial do cubo mágico](/the-cube/world-record/).
+Leia a história completa do recorde mais novo em [O recorde mundial do cubo mágico](/rubiks-cube-world-record/).
 
 ## O Campeonato Mundial
 

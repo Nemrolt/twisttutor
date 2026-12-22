@@ -47,7 +47,7 @@ Tóm lại: Yunzhi Lian có trung bình tốt nhất của một phụ nữ, và
 
 ## Vì sao trung bình quan trọng
 
-Một lần giải đơn có thể gặp may: đôi khi bản xáo trộn rất dễ. Trung bình của năm lần giải cho thấy một người nhanh đến mức nào, lần này qua lần khác. Đó là lý do WCA dùng trung bình để xếp hạng hầu hết các vòng [S2, rule 9f8]. Đọc thêm trong bài [Speedcubing: sở thích và môn thể thao](/the-cube/speedcubing/).
+Một lần giải đơn có thể gặp may: đôi khi bản xáo trộn rất dễ. Trung bình của năm lần giải cho thấy một người nhanh đến mức nào, lần này qua lần khác. Đó là lý do WCA dùng trung bình để xếp hạng hầu hết các vòng [S2, rule 9f8]. Đọc thêm trong bài [Speedcubing: sở thích và môn thể thao](/speedcubing/).
 
 ## Chúng ta có thể xem lại lần giải của cô trên khối 3D không?
 
@@ -66,7 +66,7 @@ Chúng tôi thấy có bản tin nói rằng một video về các lần giải 
 
 - Trung bình của năm lần giải của bạn nhanh đến đâu? Hãy dùng [đồng hồ bấm giờ cho khối rubik](/timer/).
 - Vẫn đang học? Hãy bắt đầu với [khóa học cho người mới](/3x3/beginner/).
-- Lần giải đơn nhanh nhất từ trước đến nay: [Kỷ lục thế giới về khối rubik](/the-cube/world-record/).
+- Lần giải đơn nhanh nhất từ trước đến nay: [Kỷ lục thế giới về khối rubik](/rubiks-cube-world-record/).
 
 ---
 

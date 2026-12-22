@@ -65,7 +65,7 @@ The 3x3 single world record has dropped a lot over the years. Here are some step
 | 2026 | 2.76 s | Teodor Zajder (Poland) | Gdańsk, Poland |
 | 2026 | 2.51 s | Xuanyi Geng (China) | Guangzhou, China |
 
-Read the full story of the newest record in [The Rubik's Cube world record](/the-cube/world-record/).
+Read the full story of the newest record in [The Rubik's Cube world record](/rubiks-cube-world-record/).
 
 ## The World Championship
 

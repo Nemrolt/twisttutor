@@ -68,14 +68,14 @@ Bản xáo trộn may mắn có giúp ích, nhưng chỉ khi bạn nhìn ra nó 
 
 [[video single333]]
 
-"Xuanyi Geng's 2.51 World Record Single", kênh YouTube **Brian Sun** [R8].
-*(Video chỉ tải sau khi bạn bấm vào. Trước đó, không có gì được gửi đến YouTube. Chúng tôi không tìm ra ai đã quay và đăng lần giải này đầu tiên; bản tải lên này là của một người chơi khác.)*
+Video lần giải đúng như lúc diễn ra và cùng lần giải đó được làm chậm (100 khung hình mỗi giây), kênh YouTube **CubeRoot** [R8] [R9].
+*(Video chỉ tải sau khi bạn chạm vào. Trước đó, không có gì được gửi đến YouTube.)*
 
 ## Tự thử nhé
 
 - Bấm giờ các lần giải của riêng bạn với [đồng hồ bấm giờ cho khối rubik](/timer/).
 - Dán lần giải của bạn vào [phân tích lần giải](/analysis/) và xem các bước của bạn.
-- Tìm hiểu thêm về các cuộc thi: [Speedcubing: sở thích và môn thể thao](/the-cube/speedcubing/).
+- Tìm hiểu thêm về các cuộc thi: [Speedcubing: sở thích và môn thể thao](/speedcubing/).
 
 ---
 

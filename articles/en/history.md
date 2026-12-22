@@ -52,7 +52,7 @@ On 5 June 1982, the first world championship for the cube took place in Budapest
 
 After the big boom, fewer people bought the cube for a few years. Shops had too many cubes, and there were many cheap copies [H1].
 
-But the cube never went away. Later, people shared ways to solve it on the internet, and some of them started to compete. In 2004, the **World Cube Association (WCA)** was founded. Today it runs official speedcubing competitions around the world [H12]. You can read more in our article [Speedcubing: the hobby and the sport](/the-cube/speedcubing/).
+But the cube never went away. Later, people shared ways to solve it on the internet, and some of them started to compete. In 2004, the **World Cube Association (WCA)** was founded. Today it runs official speedcubing competitions around the world [H12]. You can read more in our article [Speedcubing: the hobby and the sport](/speedcubing/).
 
 ## The cube today
 

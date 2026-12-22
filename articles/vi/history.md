@@ -52,7 +52,7 @@ Ngày 5 tháng 6 năm 1982, giải vô địch thế giới đầu tiên về kh
 
 Sau cơn sốt lớn, trong vài năm ít người mua khối rubik hơn. Các cửa hàng có quá nhiều khối, và có nhiều bản sao giá rẻ [H1].
 
-Nhưng khối rubik chưa bao giờ biến mất. Về sau, mọi người chia sẻ cách giải trên internet, và một số bắt đầu thi đấu. Năm 2004, **World Cube Association (WCA)** được thành lập. Ngày nay tổ chức này điều hành các cuộc thi speedcubing chính thức trên khắp thế giới [H12]. Bạn có thể đọc thêm trong bài [Speedcubing: sở thích và môn thể thao](/the-cube/speedcubing/).
+Nhưng khối rubik chưa bao giờ biến mất. Về sau, mọi người chia sẻ cách giải trên internet, và một số bắt đầu thi đấu. Năm 2004, **World Cube Association (WCA)** được thành lập. Ngày nay tổ chức này điều hành các cuộc thi speedcubing chính thức trên khắp thế giới [H12]. Bạn có thể đọc thêm trong bài [Speedcubing: sở thích và môn thể thao](/speedcubing/).
 
 ## Khối rubik ngày nay
 

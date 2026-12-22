@@ -68,14 +68,14 @@ Embaralhamentos com sorte ajudam, mas só se você os enxergar em 15 segundos de
 
 [[video single333]]
 
-"Xuanyi Geng's 2.51 World Record Single", canal do YouTube **Brian Sun** [R8].
-*(O vídeo só carrega depois que você toca nele. Antes disso, nada é enviado ao YouTube. Não conseguimos descobrir quem filmou e postou primeiro a resolução; este envio é de outro cuber.)*
+O vídeo da resolução como aconteceu e a mesma resolução em câmera lenta (100 quadros por segundo), canal do YouTube **CubeRoot** [R8] [R9].
+*(Os vídeos só carregam depois que você toca. Antes disso, nada é enviado ao YouTube.)*
 
 ## Experimente você mesmo
 
 - Cronometre as suas próprias resoluções com o [timer para cubo mágico](/timer/).
 - Cole a sua própria resolução na [análise de resolução](/analysis/) e veja os seus passos.
-- Saiba mais sobre as competições: [Speedcubing: o hobby e o esporte](/the-cube/speedcubing/).
+- Saiba mais sobre as competições: [Speedcubing: o hobby e o esporte](/speedcubing/).
 
 ---
 

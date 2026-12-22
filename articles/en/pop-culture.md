@@ -46,7 +46,7 @@ Engineers like to build robots that solve the cube very fast. The robot looks at
 
 That is much faster than you can blink.
 
-People are much slower than robots, but people do something robots can't: they look, think and plan by themselves. The fastest people solve the cube in under 3 seconds. Read about it in [The Rubik's Cube world record](/the-cube/world-record/).
+People are much slower than robots, but people do something robots can't: they look, think and plan by themselves. The fastest people solve the cube in under 3 seconds. Read about it in [The Rubik's Cube world record](/rubiks-cube-world-record/).
 
 ## Try it yourself
 

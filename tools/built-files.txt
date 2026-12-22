@@ -599,8 +599,10 @@ de/clock/beginner/5-corners/index.html
 de/clock/beginner/index.html
 de/clock/index.html
 de/contact/index.html
+de/fastest-woman-rubiks-cube/index.html
 de/favourites/index.html
 de/find-my-case/index.html
+de/free-play/index.html
 de/guides/index.html
 de/how-we-make-this/index.html
 de/index.html
@@ -619,6 +621,7 @@ de/megaminx/beginner/7-corners-to-their-places/index.html
 de/megaminx/beginner/index.html
 de/megaminx/index.html
 de/megaminx/s2l/index.html
+de/move-practice/index.html
 de/notation/index.html
 de/practice/free-play/index.html
 de/practice/moves/index.html
@@ -631,6 +634,9 @@ de/pyraminx/beginner/3-yellow-edges/index.html
 de/pyraminx/beginner/4-last-three-edges/index.html
 de/pyraminx/beginner/index.html
 de/pyraminx/index.html
+de/rubiks-cube-history/index.html
+de/rubiks-cube-pop-culture/index.html
+de/rubiks-cube-world-record/index.html
 de/site-notice/index.html
 de/skewb/beginner/2-first-side/index.html
 de/skewb/beginner/5-last-centres/index.html
@@ -638,6 +644,7 @@ de/skewb/beginner/index.html
 de/skewb/index.html
 de/solver/cross/index.html
 de/solver/index.html
+de/speedcubing/index.html
 de/square-1/beginner/1-moves/index.html
 de/square-1/beginner/2-back-to-a-cube-six-corners-together/index.html
 de/square-1/beginner/3-back-to-a-cube-five-cases/index.html
@@ -955,8 +962,10 @@ es/clock/beginner/5-corners/index.html
 es/clock/beginner/index.html
 es/clock/index.html
 es/contact/index.html
+es/fastest-woman-rubiks-cube/index.html
 es/favourites/index.html
 es/find-my-case/index.html
+es/free-play/index.html
 es/guides/index.html
 es/how-we-make-this/index.html
 es/index.html
@@ -975,6 +984,7 @@ es/megaminx/beginner/7-corners-to-their-places/index.html
 es/megaminx/beginner/index.html
 es/megaminx/index.html
 es/megaminx/s2l/index.html
+es/move-practice/index.html
 es/notation/index.html
 es/practice/free-play/index.html
 es/practice/moves/index.html
@@ -987,6 +997,9 @@ es/pyraminx/beginner/3-yellow-edges/index.html
 es/pyraminx/beginner/4-last-three-edges/index.html
 es/pyraminx/beginner/index.html
 es/pyraminx/index.html
+es/rubiks-cube-history/index.html
+es/rubiks-cube-pop-culture/index.html
+es/rubiks-cube-world-record/index.html
 es/site-notice/index.html
 es/skewb/beginner/2-first-side/index.html
 es/skewb/beginner/5-last-centres/index.html
@@ -994,6 +1007,7 @@ es/skewb/beginner/index.html
 es/skewb/index.html
 es/solver/cross/index.html
 es/solver/index.html
+es/speedcubing/index.html
 es/square-1/beginner/1-moves/index.html
 es/square-1/beginner/2-back-to-a-cube-six-corners-together/index.html
 es/square-1/beginner/3-back-to-a-cube-five-cases/index.html
@@ -1012,8 +1026,10 @@ es/the-cube/speedcubing/index.html
 es/the-cube/world-record/index.html
 es/timer/index.html
 es/trainer/index.html
+fastest-woman-rubiks-cube/index.html
 favourites/index.html
 find-my-case/index.html
+free-play/index.html
 guides/index.html
 hi/2x2/beginner/1-white-layer/index.html
 hi/2x2/beginner/2-yellow-pieces-to-their-places/index.html
@@ -1314,8 +1330,10 @@ hi/clock/beginner/5-corners/index.html
 hi/clock/beginner/index.html
 hi/clock/index.html
 hi/contact/index.html
+hi/fastest-woman-rubiks-cube/index.html
 hi/favourites/index.html
 hi/find-my-case/index.html
+hi/free-play/index.html
 hi/guides/index.html
 hi/how-we-make-this/index.html
 hi/index.html
@@ -1334,6 +1352,7 @@ hi/megaminx/beginner/7-corners-to-their-places/index.html
 hi/megaminx/beginner/index.html
 hi/megaminx/index.html
 hi/megaminx/s2l/index.html
+hi/move-practice/index.html
 hi/notation/index.html
 hi/practice/free-play/index.html
 hi/practice/moves/index.html
@@ -1346,6 +1365,9 @@ hi/pyraminx/beginner/3-yellow-edges/index.html
 hi/pyraminx/beginner/4-last-three-edges/index.html
 hi/pyraminx/beginner/index.html
 hi/pyraminx/index.html
+hi/rubiks-cube-history/index.html
+hi/rubiks-cube-pop-culture/index.html
+hi/rubiks-cube-world-record/index.html
 hi/site-notice/index.html
 hi/skewb/beginner/2-first-side/index.html
 hi/skewb/beginner/5-last-centres/index.html
@@ -1353,6 +1375,7 @@ hi/skewb/beginner/index.html
 hi/skewb/index.html
 hi/solver/cross/index.html
 hi/solver/index.html
+hi/speedcubing/index.html
 hi/square-1/beginner/1-moves/index.html
 hi/square-1/beginner/2-back-to-a-cube-six-corners-together/index.html
 hi/square-1/beginner/3-back-to-a-cube-five-cases/index.html
@@ -1672,8 +1695,10 @@ ja/clock/beginner/5-corners/index.html
 ja/clock/beginner/index.html
 ja/clock/index.html
 ja/contact/index.html
+ja/fastest-woman-rubiks-cube/index.html
 ja/favourites/index.html
 ja/find-my-case/index.html
+ja/free-play/index.html
 ja/guides/index.html
 ja/how-we-make-this/index.html
 ja/index.html
@@ -1692,6 +1717,7 @@ ja/megaminx/beginner/7-corners-to-their-places/index.html
 ja/megaminx/beginner/index.html
 ja/megaminx/index.html
 ja/megaminx/s2l/index.html
+ja/move-practice/index.html
 ja/notation/index.html
 ja/practice/free-play/index.html
 ja/practice/moves/index.html
@@ -1704,6 +1730,9 @@ ja/pyraminx/beginner/3-yellow-edges/index.html
 ja/pyraminx/beginner/4-last-three-edges/index.html
 ja/pyraminx/beginner/index.html
 ja/pyraminx/index.html
+ja/rubiks-cube-history/index.html
+ja/rubiks-cube-pop-culture/index.html
+ja/rubiks-cube-world-record/index.html
 ja/site-notice/index.html
 ja/skewb/beginner/2-first-side/index.html
 ja/skewb/beginner/5-last-centres/index.html
@@ -1711,6 +1740,7 @@ ja/skewb/beginner/index.html
 ja/skewb/index.html
 ja/solver/cross/index.html
 ja/solver/index.html
+ja/speedcubing/index.html
 ja/square-1/beginner/1-moves/index.html
 ja/square-1/beginner/2-back-to-a-cube-six-corners-together/index.html
 ja/square-1/beginner/3-back-to-a-cube-five-cases/index.html
@@ -1744,6 +1774,7 @@ megaminx/beginner/7-corners-to-their-places/index.html
 megaminx/beginner/index.html
 megaminx/index.html
 megaminx/s2l/index.html
+move-practice/index.html
 notation/index.html
 pics/2-look-cmll/antisune.svg
 pics/2-look-cmll/h.svg
@@ -4688,8 +4719,10 @@ pt/clock/beginner/5-corners/index.html
 pt/clock/beginner/index.html
 pt/clock/index.html
 pt/contact/index.html
+pt/fastest-woman-rubiks-cube/index.html
 pt/favourites/index.html
 pt/find-my-case/index.html
+pt/free-play/index.html
 pt/guides/index.html
 pt/how-we-make-this/index.html
 pt/index.html
@@ -4708,6 +4741,7 @@ pt/megaminx/beginner/7-corners-to-their-places/index.html
 pt/megaminx/beginner/index.html
 pt/megaminx/index.html
 pt/megaminx/s2l/index.html
+pt/move-practice/index.html
 pt/notation/index.html
 pt/practice/free-play/index.html
 pt/practice/moves/index.html
@@ -4720,6 +4754,9 @@ pt/pyraminx/beginner/3-yellow-edges/index.html
 pt/pyraminx/beginner/4-last-three-edges/index.html
 pt/pyraminx/beginner/index.html
 pt/pyraminx/index.html
+pt/rubiks-cube-history/index.html
+pt/rubiks-cube-pop-culture/index.html
+pt/rubiks-cube-world-record/index.html
 pt/site-notice/index.html
 pt/skewb/beginner/2-first-side/index.html
 pt/skewb/beginner/5-last-centres/index.html
@@ -4727,6 +4764,7 @@ pt/skewb/beginner/index.html
 pt/skewb/index.html
 pt/solver/cross/index.html
 pt/solver/index.html
+pt/speedcubing/index.html
 pt/square-1/beginner/1-moves/index.html
 pt/square-1/beginner/2-back-to-a-cube-six-corners-together/index.html
 pt/square-1/beginner/3-back-to-a-cube-five-cases/index.html
@@ -4754,6 +4792,9 @@ pyraminx/beginner/4-last-three-edges/index.html
 pyraminx/beginner/index.html
 pyraminx/index.html
 robots.txt
+rubiks-cube-history/index.html
+rubiks-cube-pop-culture/index.html
+rubiks-cube-world-record/index.html
 site-notice/index.html
 sitemap.xml
 sitemaps/en.xml
@@ -4764,6 +4805,7 @@ skewb/beginner/index.html
 skewb/index.html
 solver/cross/index.html
 solver/index.html
+speedcubing/index.html
 square-1/beginner/1-moves/index.html
 square-1/beginner/2-back-to-a-cube-six-corners-together/index.html
 square-1/beginner/3-back-to-a-cube-five-cases/index.html
@@ -5081,8 +5123,10 @@ vi/clock/beginner/5-corners/index.html
 vi/clock/beginner/index.html
 vi/clock/index.html
 vi/contact/index.html
+vi/fastest-woman-rubiks-cube/index.html
 vi/favourites/index.html
 vi/find-my-case/index.html
+vi/free-play/index.html
 vi/guides/index.html
 vi/how-we-make-this/index.html
 vi/index.html
@@ -5101,6 +5145,7 @@ vi/megaminx/beginner/7-corners-to-their-places/index.html
 vi/megaminx/beginner/index.html
 vi/megaminx/index.html
 vi/megaminx/s2l/index.html
+vi/move-practice/index.html
 vi/notation/index.html
 vi/practice/free-play/index.html
 vi/practice/moves/index.html
@@ -5113,6 +5158,9 @@ vi/pyraminx/beginner/3-yellow-edges/index.html
 vi/pyraminx/beginner/4-last-three-edges/index.html
 vi/pyraminx/beginner/index.html
 vi/pyraminx/index.html
+vi/rubiks-cube-history/index.html
+vi/rubiks-cube-pop-culture/index.html
+vi/rubiks-cube-world-record/index.html
 vi/site-notice/index.html
 vi/skewb/beginner/2-first-side/index.html
 vi/skewb/beginner/5-last-centres/index.html
@@ -5120,6 +5168,7 @@ vi/skewb/beginner/index.html
 vi/skewb/index.html
 vi/solver/cross/index.html
 vi/solver/index.html
+vi/speedcubing/index.html
 vi/square-1/beginner/1-moves/index.html
 vi/square-1/beginner/2-back-to-a-cube-six-corners-together/index.html
 vi/square-1/beginner/3-back-to-a-cube-five-cases/index.html
@@ -5437,8 +5486,10 @@ zh/clock/beginner/5-corners/index.html
 zh/clock/beginner/index.html
 zh/clock/index.html
 zh/contact/index.html
+zh/fastest-woman-rubiks-cube/index.html
 zh/favourites/index.html
 zh/find-my-case/index.html
+zh/free-play/index.html
 zh/guides/index.html
 zh/how-we-make-this/index.html
 zh/index.html
@@ -5457,6 +5508,7 @@ zh/megaminx/beginner/7-corners-to-their-places/index.html
 zh/megaminx/beginner/index.html
 zh/megaminx/index.html
 zh/megaminx/s2l/index.html
+zh/move-practice/index.html
 zh/notation/index.html
 zh/practice/free-play/index.html
 zh/practice/moves/index.html
@@ -5469,6 +5521,9 @@ zh/pyraminx/beginner/3-yellow-edges/index.html
 zh/pyraminx/beginner/4-last-three-edges/index.html
 zh/pyraminx/beginner/index.html
 zh/pyraminx/index.html
+zh/rubiks-cube-history/index.html
+zh/rubiks-cube-pop-culture/index.html
+zh/rubiks-cube-world-record/index.html
 zh/site-notice/index.html
 zh/skewb/beginner/2-first-side/index.html
 zh/skewb/beginner/5-last-centres/index.html
@@ -5476,6 +5531,7 @@ zh/skewb/beginner/index.html
 zh/skewb/index.html
 zh/solver/cross/index.html
 zh/solver/index.html
+zh/speedcubing/index.html
 zh/square-1/beginner/1-moves/index.html
 zh/square-1/beginner/2-back-to-a-cube-six-corners-together/index.html
 zh/square-1/beginner/3-back-to-a-cube-five-cases/index.html

@@ -47,7 +47,7 @@ Então: Yunzhi Lian tem a melhor média de uma mulher, e Qixian Cao tem a melhor
 
 ## Por que a média importa
 
-Uma resolução única pode ter sorte: às vezes um embaralhamento é muito fácil. Uma média de cinco resoluções mostra a velocidade de alguém vez após vez. Por isso a WCA usa a média para classificar a maioria das rodadas [S2, rule 9f8]. Leia mais em [Speedcubing: o hobby e o esporte](/the-cube/speedcubing/).
+Uma resolução única pode ter sorte: às vezes um embaralhamento é muito fácil. Uma média de cinco resoluções mostra a velocidade de alguém vez após vez. Por isso a WCA usa a média para classificar a maioria das rodadas [S2, rule 9f8]. Leia mais em [Speedcubing: o hobby e o esporte](/speedcubing/).
 
 ## Dá para rever a resolução dela no cubo 3D?
 
@@ -66,7 +66,7 @@ Encontramos notícias dizendo que um vídeo das resoluções dela em Wuhan foi p
 
 - Qual é a velocidade da sua média de cinco? Use o [timer para cubo mágico](/timer/).
 - Ainda está aprendendo? Comece com o [curso para iniciantes](/3x3/beginner/).
-- A resolução única mais rápida de todos os tempos: [O recorde mundial do cubo mágico](/the-cube/world-record/).
+- A resolução única mais rápida de todos os tempos: [O recorde mundial do cubo mágico](/rubiks-cube-world-record/).
 
 ---
 
