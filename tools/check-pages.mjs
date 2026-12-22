@@ -25,6 +25,8 @@ export async function check(opts = {}) {
     const title = unesc((/<title>([^<]*)<\/title>/.exec(h) || [])[1] || ''), desc = unesc((/<meta name="description" content="([^"]*)"/.exec(h) || [])[1] || '');
     if (!title) bad('no title: ' + p.path);
     if (!desc) bad('no description: ' + p.path);
+    // a template filled with a missing name: ": How to Solve It", "{X}", "  " (v82: the home page fell through to the hub template)
+    for (const [k, v] of [['title', title], ['description', desc], ['h1', (/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(h) || [])[1] || '']]) if (/^\s*[:：,·-]|\{\w+\}|\(\s*\)|\s{2,}/.test(v)) bad('broken ' + k + ' (empty name in its template?): ' + p.path + ': "' + v.slice(0, 60) + '"');
     if (desc.length > 170) notes.push('long description (' + desc.length + '): ' + p.path);
     if ((h.match(/<h1[\s>]/g) || []).length !== 1) bad('not exactly one <h1>: ' + p.path);
     if (p.listed) for (const [k, v] of [['title', title], ['description', desc]]) {

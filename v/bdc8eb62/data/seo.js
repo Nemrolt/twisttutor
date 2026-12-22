@@ -368,7 +368,7 @@
     let title = '', h1 = '', d = '', index = true;
     const tr = (s) => (s ? t(s) : '');
     switch (r.kind) {
-      case 'home': title = w.home; h1 = w.home.replace(/^TwistMentor: ?|^TwistMentor：/, ''); h1 = h1.charAt(0).toUpperCase() + h1.slice(1); // a heading starts with a capital (es, pt, vi: "aprende …" after the brand) d = fill(w.homeD, { algs: countAlgs(site).toLocaleString(lang === 'en' ? 'en-US' : lang) }); break;
+      case 'home': title = w.home; h1 = w.home.replace(/^TwistMentor: ?|^TwistMentor：/, ''); h1 = h1.charAt(0).toUpperCase() + h1.slice(1); /* a heading starts with a capital (es, pt, vi: "aprende" after the brand) */ d = fill(w.homeD, { algs: countAlgs(site).toLocaleString(lang === 'en' ? 'en-US' : lang) }); break;
       case 'hub': title = fill(w.hub, { P: r.puzzle === '3x3' ? w.cube3 : r.puzzle }); d = fill(w.hubD, { P: P(r.puzzle) }); break;
       case 'course': {
         const c = r.course, id = c.id || 'Beginner', path = site.CPATH_OF[id];
