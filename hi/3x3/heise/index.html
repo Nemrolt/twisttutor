@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1020">
 <meta name="description" content="कोई एल्गोरिदम नहीं: आप हर चाल खुद सोचते हैं। चालें बहुत कम, पर तेज़ करना मुश्किल। अंत में आप सिर्फ़ सोचकर लगभग 40 चालों में क्यूब हल कर सकते हैं।">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/3x3/heise/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/heise/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/heise/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/heise/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/heise/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/heise/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/heise/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TwistMentor">
 <meta property="og:title" content="Heise तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स - TwistMentor">
@@ -41,10 +47,10 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=5d7d6ccb" defer></script>
+<script src="../../../tt-load.js?v=a09fc658" defer></script>
 <link rel="stylesheet" href="../../../v/28354a6e/app.css">
 <link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/babd13e6/lang/hi.js">
+<link rel="preload" as="script" href="../../../v/ebaee75b/lang/hi.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
 <link rel="preload" as="script" href="../../../v/66b0373a/bundle/app.js">
 </head>
@@ -59,7 +65,7 @@
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/3x3/">रूबिक क्यूब (3x3)</a> › <span aria-current="page">Heise तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स</span></nav><h1>Heise तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स</h1><p class="lead">कोई एल्गोरिदम नहीं: आप हर चाल खुद सोचते हैं। चालें बहुत कम, पर तेज़ करना मुश्किल। अंत में आप सिर्फ़ सोचकर लगभग 40 चालों में क्यूब हल कर सकते हैं।</p>
 <p>Heise मेथड का नाम उस क्यूबर के नाम पर है जिसने इसे 2003 में प्रकाशित किया। इसमें कोई एल्गोरिदम नहीं है: हर स्टेप सोचकर किया जाता है। बदले में इसमें बहुत कम घुमाव लगते हैं, लगभग 40 या उससे भी कम। इसलिए यह सबसे कम चालों वाली सॉल्विंग का पसंदीदा है, जहाँ आप क्यूब को जितने कम घुमावों में हो सके हल करने की कोशिश करते हैं।</p><p>क्योंकि आपको हर घुमाव की योजना बनानी पड़ती है, इसलिए इससे बहुत तेज़ समय पाना मुश्किल है। यह उन लोगों के लिए है जिन्हें पहेलियाँ पसंद हैं और जो क्यूब का काम सच में समझना चाहते हैं। शुरुआत में तीसरा स्टेप मुश्किल लग सकता है: अपना समय लें।</p><p>पहले आपको घुमाव के अक्षर आने चाहिए और किसी मेथड से क्यूब हल करना आना चाहिए।</p>
 <p><a class="start" href="#step-1-plan">कोर्स शुरू करें</a></p>
-<h2>कदम</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-four-squares">Four squares</a></li><li><a href="#step-3-join-the-squares-and-fix-the-edges">Join the squares and fix the edges</a></li><li><a href="#step-4-five-edges-and-two-corners">Five edges and two corners</a></li><li><a href="#step-5-commutators">Commutators</a></li><li><a href="#step-6-last-three-corners">The last three corners</a></li></ol>
+<h2>कदम</h2><ol><li><a href="#step-1-plan">योजना</a></li><li><a href="#step-2-four-squares">चार वर्ग</a></li><li><a href="#step-3-join-the-squares-and-fix-the-edges">वर्गों को जोड़ें और एज ठीक करें</a></li><li><a href="#step-4-five-edges-and-two-corners">पाँच एज और दो कॉर्नर</a></li><li><a href="#step-5-commutators">कम्यूटेटर</a></li><li><a href="#step-6-last-three-corners">आख़िरी तीन कॉर्नर</a></li></ol>
 <section id="step-1-plan"><h2>Heise · स्टेप 1 · योजना</h2>
 <p>Heise सॉल्व के छह स्टेप हैं, पहला स्टेप योजना बनाना है। चार वर्ग बनाएँ। वर्गों को जोड़ें और खुले एज को सही दिशा में घुमाएँ। आख़िरी पाँच एज और दो कॉर्नर हल करें। आख़िरी तीन कॉर्नर कम्यूटेटर से हल करें, जो घुमावों का एक छोटा पैटर्न है और जिसे आप यहाँ सीखेंगे।</p><p>दूसरे स्टेप के बाद क्यूब CFOP की पहली दो परतों जैसा दिखता है, बस एक कॉर्नर-एज जोड़ी कम है। उसके बाद आप एक बार में बहुत कम पीसों पर काम करते हैं।</p>
 

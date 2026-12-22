@@ -4119,5 +4119,15 @@ window.TT_LANG = {
  "The small tips": "小角尖",
  "Choose the yellow face": "选好黄色面",
  "The yellow edges": "黄色棱块",
- "The last three edges": "最后三个棱块"
+ "The last three edges": "最后三个棱块",
+ "How it works": "怎么用",
+ "Choose the algorithm set you are learning, for example OLL or PLL.": "选你正在学的公式组，比如 OLL 或 PLL。",
+ "Show the tool your cube: tap the colours of the stickers, or scan the sides with your camera. You can hold the cube any way round.": "把你的魔方给工具看：点贴纸的颜色，或者用相机扫描各个面。魔方可以随便怎么拿。",
+ "The tool shows which case of the set your cube has, with a picture and the algorithm that solves it. Tap Play to watch the moves.": "工具会显示你的魔方是这组里的哪种情况，并给出图和解它的公式。点“播放”可以看转法。",
+ "If your cube fits a case of another set too, the tool tells you.": "如果你的魔方也符合另一组里的某种情况，工具会告诉你。",
+ "What is a case?": "什么是情况？",
+ "A case is one way the pieces of a step can lie. PLL, for example, has 21 cases: 21 ways the top pieces can be mixed up when the top is already yellow.": "情况就是某一步里块可能摆成的一种样子。比如 PLL 有 21 种情况：顶面已经是黄色时，顶层的块有 21 种打乱的样子。",
+ "Each case has its own algorithm: a short list of moves that solves it. To use the right algorithm, you first have to know which case you have. That is what this tool is for.": "每种情况都有自己的公式：一串能解开它的短转法。要用对公式，先要知道你的是哪种情况。这个工具就是做这个的。",
+ "The sets it knows": "它认识的公式组",
+ "All of them are 3x3 sets.": "它们都是三阶（3x3）的公式组。"
 };

@@ -101,7 +101,7 @@
       caseD: '{K} es un caso de {X} del {P}. Mejor algoritmo: {A} ({m} movimientos). Practícalo en el entrenador gratuito.',
       algs: 'Algoritmos del cubo de Rubik: todos los sets con imágenes', algsD: 'Los {S} sets de algoritmos para el cubo de Rubik y otros puzles: PLL, OLL, F2L y más, {N} casos con imágenes. Gratis.',
       gear: 'Qué cubo comprar: guía de compra de speedcubes', gearD: 'Nuestras recomendaciones para el primer cubo, cubos más rápidos, otros puzles, cronómetros y lubricante, con notas sobre para quién es cada uno.',
-      gearCat: '{X}: los mejores para principiantes y speedcubers', gearGuide: '{X}: guía de compra', gearRules: 'Cómo elegimos los cubos de la guía de compra',
+      gearCat: '{X}: los mejores para principiantes y speedcubers', gearCatS: '{X}: los mejores', gearGuideS: '{X}', setS: 'Algoritmos {X}: {N} casos', printCourseS: 'Chuleta del {P} en PDF para principiantes', gearGuide: '{X}: guía de compra', gearRules: 'Cómo elegimos los cubos de la guía de compra',
       moves: 'movimientos', courseNames: { CFOP2: 'Método CFOP', Roux: 'Método Roux', ZZ: 'Método ZZ', Petrus: 'Método Petrus', Mehta: 'Método Mehta', Heise: 'Método Heise', BLD: 'Resolver a ciegas', 'BLD-3style': '3-Style a ciegas', FMC: 'Menos movimientos (FMC)', Yau: 'Método Yau', 'Sq1-Vandenbergh': 'Método Vandenbergh', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': 'Método 1-Flip' },
       tools: {
         TIMER: ['Cronómetro para el cubo de Rubik con mezclas: gratis online', 'Un cronómetro gratis para speedcubing con mezclas para el 3x3 y otros nueve puzles, medias de 5 y 12, y tus tiempos guardados en tu dispositivo.'],
@@ -141,7 +141,7 @@
       caseD: '{K} é um caso de {X} do {P}. Melhor algoritmo: {A} ({m} movimentos). Pratique no treinador grátis.',
       algs: 'Algoritmos do cubo mágico: todos os sets com imagens', algsD: 'Os {S} sets de algoritmos para o cubo mágico e outros quebra-cabeças: PLL, OLL, F2L e mais, {N} casos com imagens. Grátis.',
       gear: 'Qual cubo comprar: guia de compra de speedcubes', gearD: 'Nossas indicações para o primeiro cubo, cubos mais rápidos, outros quebra-cabeças, cronômetros e lubrificante, com notas sobre para quem cada um serve.',
-      gearCat: '{X}: os melhores para iniciantes e speedcubers', gearGuide: '{X}: guia de compra', gearRules: 'Como escolhemos os cubos do guia de compra',
+      gearCat: '{X}: os melhores para iniciantes e speedcubers', gearCatS: '{X}: os melhores', gearGuideS: '{X}', setS: 'Algoritmos {X}: {N} casos', printCourseS: 'Cola do {P} em PDF para iniciantes', gearGuide: '{X}: guia de compra', gearRules: 'Como escolhemos os cubos do guia de compra',
       moves: 'movimentos', courseNames: { CFOP2: 'Método CFOP', Roux: 'Método Roux', ZZ: 'Método ZZ', Petrus: 'Método Petrus', Mehta: 'Método Mehta', Heise: 'Método Heise', BLD: 'Montar às cegas', 'BLD-3style': '3-Style às cegas', FMC: 'Menos movimentos (FMC)', Yau: 'Método Yau', 'Sq1-Vandenbergh': 'Método Vandenbergh', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': 'Método 1-Flip' },
       tools: {
         TIMER: ['Cronômetro de cubo mágico com embaralhamentos: grátis online', 'Um cronômetro grátis de speedcubing com embaralhamentos para o 3x3 e mais nove quebra-cabeças, médias de 5 e 12, e seus tempos salvos no seu aparelho.'],
@@ -221,7 +221,7 @@
       caseD: '{K} {P} का एक {X} केस है। सबसे अच्छा एल्गोरिदम: {A} ({m} मूव)। मुफ़्त ट्रेनर में अभ्यास करें।',
       algs: 'रूबिक क्यूब एल्गोरिदम: सभी सेट चित्रों के साथ', algsD: 'रूबिक क्यूब और दूसरी पज़ल के सभी {S} एल्गोरिदम सेट: PLL, OLL, F2L और भी, {N} केस चित्रों के साथ। मुफ़्त।',
       gear: 'कौन सा क्यूब खरीदें: स्पीडक्यूब खरीदने की गाइड', gearD: 'पहले क्यूब, तेज़ क्यूब, दूसरी पज़ल, टाइमर और ल्यूब के लिए हमारे सुझाव, यह बताते हुए कि हर एक किसके लिए ठीक है।',
-      gearCat: '{X}: शुरुआती और स्पीडक्यूबर के लिए सबसे अच्छे', gearGuide: '{X}: खरीदने की गाइड', gearRules: 'हम खरीदने की गाइड में क्यूब कैसे चुनते हैं',
+      gearCat: '{X}: शुरुआती और स्पीडक्यूबर के लिए सबसे अच्छे', gearCatS: '{X}: सबसे अच्छे', gearGuideS: '{X}', gearGuide: '{X}: खरीदने की गाइड', gearRules: 'हम खरीदने की गाइड में क्यूब कैसे चुनते हैं',
       moves: 'मूव', courseNames: { CFOP2: 'CFOP तरीका', Roux: 'Roux तरीका', ZZ: 'ZZ तरीका', Petrus: 'Petrus तरीका', Mehta: 'Mehta तरीका', Heise: 'Heise तरीका', BLD: 'आँखें बंद करके सॉल्व', 'BLD-3style': '3-Style (आँखें बंद)', FMC: 'सबसे कम मूव (FMC)', Yau: 'Yau तरीका', 'Sq1-Vandenbergh': 'Vandenbergh तरीका', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': '1-Flip तरीका' },
       tools: {
         TIMER: ['रूबिक क्यूब टाइमर स्क्रैम्बल के साथ: मुफ़्त ऑनलाइन', '3x3 और नौ दूसरी पज़ल के लिए स्क्रैम्बल वाला मुफ़्त स्पीडक्यूबिंग टाइमर, 5 और 12 का औसत, आपके टाइम आपके डिवाइस पर सेव।'],
@@ -301,7 +301,7 @@
       caseD: '{K}は{P}の{X}のパターンです。最良の手順：{A}（{m}手）。無料のトレーナーで練習できます。',
       algs: 'ルービックキューブの手順一覧：全セット図解', algsD: 'ルービックキューブと他のパズルの全{S}セット：PLL、OLL、F2Lなど、{N}パターンを図で。無料。',
       gear: 'どのキューブを買う？スピードキューブの選び方', gearD: '最初のキューブ、速いキューブ、他のパズル、タイマー、ルブのおすすめと、それぞれが誰に合うか。',
-      gearCat: '{X}：初心者とスピードキューバーにおすすめ', gearGuide: '{X}：選び方', gearRules: '選び方ガイドのキューブの選定方法',
+      gearCat: '{X}：初心者とスピードキューバーにおすすめ', gearCatS: '{X}：おすすめ', gearGuide: '{X}：選び方', gearRules: '選び方ガイドのキューブの選定方法',
       moves: '手', courseNames: { CFOP2: 'CFOP法', Roux: 'ルー法（Roux）', ZZ: 'ZZ法', Petrus: 'ペトルス法', Mehta: 'Mehta法', Heise: 'Heise法', BLD: '目隠し', 'BLD-3style': '3-Style（目隠し）', FMC: '最少手数（FMC）', Yau: 'Yau法', 'Sq1-Vandenbergh': 'Vandenbergh法', 'Mega-S2L': 'メガミンクス S2L', 'Pyra-1flip': '1-Flip法' },
       tools: {
         TIMER: ['ルービックキューブ タイマー（スクランブル付き）無料', '3x3と他の9種類のパズルのスクランブル付き無料タイマー。5回と12回の平均、記録は端末に保存されます。'],
@@ -334,6 +334,8 @@
   // search results show about 60 characters of a title (about 30 in Chinese and Japanese, whose signs are twice as wide):
   // the " - TwistMentor" ending is left off a title that would be longer than that, so the words that matter stay visible
   const width = (t) => { let w = 0; for (const ch of t) w += /[\u2E80-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/.test(ch) ? 2 : 1; return w; };
+  // a title longer than 70 (wide letters count double) uses the language's short form of the same template, if it has one
+  const fit = (w, key, v) => { const a = fill(w[key], v); return width(a) > 70 && w[key + 'S'] ? fill(w[key + 'S'], v) : a; };
   const withBrand = (t) => t.indexOf(BRAND) === 0 || width(t + ' - ' + BRAND) > 65 ? t : t + ' - ' + BRAND;
   const countAlgs = (site) => site.ALGSETS.reduce((a, s) => a + s.g.reduce((b, g) => b + g.c.length, 0), 0);
   const stripParen = (s) => String(s).replace(/\s*\([^)]*\)\s*$/, '');
@@ -349,7 +351,13 @@
     const w = L[lang] || L.en, id = c.id || 'Beginner';
     return w.courseNames[id] || t(c.n);
   }
-  const stepName = (g, t) => t(String(g.n).split(' · ').pop());
+  // the words after the last dot ("CFOP · Step 1 · The cross on the bottom" -> "The cross on the bottom"). The language files
+  // often hold only the whole name: then the last part of its translation
+  const stepName = (g, t) => {
+    const full = String(g.n), last = full.split(' · ').pop(), tl = t(last);
+    if (tl !== last) return tl;
+    const tf = String(t(full)); return tf !== full ? tf.split(/\s*[·・]\s*/).pop() : last;
+  };
   const firstAlg = (k) => (k.a && k.a[0] ? k.a[0].m : '');
   const moveCount = (alg) => String(alg).replace(/[()]/g, ' ').trim().split(/\s+/).filter((x) => x && !/^[xyz]['2]*$/.test(x) && !/^\(?U['2]*\)?$/.test(x) || false).length;
 
@@ -360,7 +368,7 @@
     let title = '', h1 = '', d = '', index = true;
     const tr = (s) => (s ? t(s) : '');
     switch (r.kind) {
-      case 'home': title = w.home; h1 = w.home.replace(/^TwistMentor: ?|^TwistMentor：/, ''); d = fill(w.homeD, { algs: countAlgs(site).toLocaleString(lang === 'en' ? 'en-US' : lang) }); break;
+      case 'home': title = w.home; h1 = w.home.replace(/^TwistMentor: ?|^TwistMentor：/, ''); h1 = h1.charAt(0).toUpperCase() + h1.slice(1); // a heading starts with a capital (es, pt, vi: "aprende …" after the brand) d = fill(w.homeD, { algs: countAlgs(site).toLocaleString(lang === 'en' ? 'en-US' : lang) }); break;
       case 'hub': title = fill(w.hub, { P: r.puzzle === '3x3' ? w.cube3 : r.puzzle }); d = fill(w.hubD, { P: P(r.puzzle) }); break;
       case 'course': {
         const c = r.course, id = c.id || 'Beginner', path = site.CPATH_OF[id];
@@ -377,7 +385,7 @@
       }
       case 'set': {
         const s = r.set, N = s.g.reduce((a, g) => a + g.c.length, 0), X = setName(s, site, t), pr = site.PATH_OF[s.id];
-        title = fill(w.set, { X, N }); if (lang === 'en' && title.length > 60) title = title.replace(' with Pictures', ''); d = (pr ? tr(pr.line) + ' ' : '') + fill(w.setD, { N, X, P: P(r.puzzle) });
+        title = fit(w, 'set', { X, N }); if (lang === 'en' && title.length > 60) title = title.replace(' with Pictures', ''); d = (pr ? tr(pr.line) + ' ' : '') + fill(w.setD, { N, X, P: P(r.puzzle) });
         if (s.id === 'Patterns') { title = t(s.n) + ': ' + N + ' ' + (lang === 'en' ? 'Patterns to Make on a Rubik’s Cube' : t('Pattern gallery')); }
         break;
       }
@@ -390,7 +398,7 @@
       case 'printhub': title = w.printHub; d = w.printHubD; break;
       case 'print': {
         if (r.set) { const s = r.set, N = s.g.reduce((a, g) => a + g.c.length, 0), X = setName(s, site, t); title = fill(w.print, { X }); d = fill(w.printD, { X, N }); }
-        else { const PP = r.puzzle === '3x3' ? (lang === 'en' ? "Rubik's Cube" : w.cube3) : P(r.puzzle); title = fill(w.printCourse, { P: PP }); d = fill(w.printCourseD, { P: PP }); }
+        else { const PP = r.puzzle === '3x3' ? (lang === 'en' ? "Rubik's Cube" : w.cube3) : P(r.puzzle); title = fit(w, 'printCourse', { P: PP }); d = fill(w.printCourseD, { P: PP }); }
         if (lang === 'en' && title.length > 60) title = title.replace(': Free Printable Sheet', ': Free Printable');
         break;
       }
@@ -405,8 +413,8 @@
         const g = ctx.gear;
         if (r.view === 'home' || !g) { title = w.gear; d = w.gearD; break; }
         if (r.view === 'rules') { title = w.gearRules; d = tr(((g.rules || [])[0] || {}).t ? g.rules[0].t[0] : (g.rules || [])[0]) || w.gearD; break; }
-        if (r.view === 'cat') { const c = (g.cats || []).find((x) => x.id === r.id) || {}; title = fill(w.gearCat, { X: tr(c.n) }); if (lang === 'en' && title.length > 60) title = title.replace(/ for [^:]*$/, ''); d = tr((c.intro || c.t || [])[0] || c.line || '') || w.gearD; break; }
-        if (r.view === 'guide') { const c = (g.guide || []).find((x) => x.id === r.id) || {}; title = fill(w.gearGuide, { X: tr(c.n) }); d = tr((c.t || c.p || [])[0] || ''); break; }
+        if (r.view === 'cat') { const c = (g.cats || []).find((x) => x.id === r.id) || {}; title = fit(w, 'gearCat', { X: tr(c.n) }); if (lang === 'en' && title.length > 60) title = title.replace(/ for [^:]*$/, ''); d = tr((c.intro || c.t || [])[0] || c.line || '') || w.gearD; break; }
+        if (r.view === 'guide') { const c = (g.guide || []).find((x) => x.id === r.id) || {}; title = fit(w, 'gearGuide', { X: tr(c.n) }); d = tr((c.t || c.p || [])[0] || ''); break; }
         break;
       }
       default: title = BRAND;

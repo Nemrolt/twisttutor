@@ -4119,5 +4119,15 @@ window.TT_LANG = {
  "The small tips": "Die kleinen Spitzen",
  "Choose the yellow face": "Wähle die gelbe Seite",
  "The yellow edges": "Die gelben Kanten",
- "The last three edges": "Die letzten drei Kanten"
+ "The last three edges": "Die letzten drei Kanten",
+ "How it works": "So funktioniert es",
+ "Choose the algorithm set you are learning, for example OLL or PLL.": "Wähle die Algorithmen-Sammlung, die du gerade lernst, zum Beispiel OLL oder PLL.",
+ "Show the tool your cube: tap the colours of the stickers, or scan the sides with your camera. You can hold the cube any way round.": "Zeig dem Werkzeug deinen Würfel: Tippe die Farben der Aufkleber an oder scanne die Seiten mit deiner Kamera. Du kannst den Würfel beliebig halten.",
+ "The tool shows which case of the set your cube has, with a picture and the algorithm that solves it. Tap Play to watch the moves.": "Das Werkzeug zeigt, welchen Fall der Sammlung dein Würfel hat, mit einem Bild und dem Algorithmus, der ihn löst. Tippe auf Abspielen, um die Züge zu sehen.",
+ "If your cube fits a case of another set too, the tool tells you.": "Passt dein Würfel auch zu einem Fall einer anderen Sammlung, sagt dir das Werkzeug das.",
+ "What is a case?": "Was ist ein Fall?",
+ "A case is one way the pieces of a step can lie. PLL, for example, has 21 cases: 21 ways the top pieces can be mixed up when the top is already yellow.": "Ein Fall ist eine Art, wie die Teile in einem Schritt liegen können. PLL hat zum Beispiel 21 Fälle: 21 Arten, wie die oberen Teile vertauscht sein können, wenn die Oberseite schon gelb ist.",
+ "Each case has its own algorithm: a short list of moves that solves it. To use the right algorithm, you first have to know which case you have. That is what this tool is for.": "Jeder Fall hat seinen eigenen Algorithmus: eine kurze Liste von Zügen, die ihn löst. Um den richtigen Algorithmus zu nehmen, musst du zuerst wissen, welchen Fall du hast. Dafür ist dieses Werkzeug da.",
+ "The sets it knows": "Die Sammlungen, die es kennt",
+ "All of them are 3x3 sets.": "Alle sind Sammlungen für den 3x3."
 };

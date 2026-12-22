@@ -4952,7 +4952,11 @@ rubiks-cube-world-record/index.html
 site-notice/index.html
 sitemap.xml
 sitemaps/en.xml
+sitemaps/es.xml
+sitemaps/hi.xml
+sitemaps/ja.xml
 sitemaps/news.xml
+sitemaps/pt.xml
 skewb/beginner/2-first-side/index.html
 skewb/beginner/5-last-centres/index.html
 skewb/beginner/index.html

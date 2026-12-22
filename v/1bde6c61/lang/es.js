@@ -4119,5 +4119,15 @@ window.TT_LANG = {
  "The small tips": "Las puntas pequeñas",
  "Choose the yellow face": "Elige la cara amarilla",
  "The yellow edges": "Las aristas amarillas",
- "The last three edges": "Las tres últimas aristas"
+ "The last three edges": "Las tres últimas aristas",
+ "How it works": "Cómo funciona",
+ "Choose the algorithm set you are learning, for example OLL or PLL.": "Elige el conjunto de algoritmos que estás aprendiendo, por ejemplo OLL o PLL.",
+ "Show the tool your cube: tap the colours of the stickers, or scan the sides with your camera. You can hold the cube any way round.": "Muestra tu cubo a la herramienta: toca los colores de las pegatinas o escanea las caras con tu cámara. Puedes sostener el cubo en cualquier posición.",
+ "The tool shows which case of the set your cube has, with a picture and the algorithm that solves it. Tap Play to watch the moves.": "La herramienta muestra qué caso del conjunto tiene tu cubo, con un dibujo y el algoritmo que lo resuelve. Toca Reproducir para ver los movimientos.",
+ "If your cube fits a case of another set too, the tool tells you.": "Si tu cubo también encaja en un caso de otro conjunto, la herramienta te lo dice.",
+ "What is a case?": "¿Qué es un caso?",
+ "A case is one way the pieces of a step can lie. PLL, for example, has 21 cases: 21 ways the top pieces can be mixed up when the top is already yellow.": "Un caso es una forma en que pueden quedar las piezas en un paso. PLL, por ejemplo, tiene 21 casos: 21 formas en que las piezas de arriba pueden estar mezcladas cuando la cara de arriba ya es amarilla.",
+ "Each case has its own algorithm: a short list of moves that solves it. To use the right algorithm, you first have to know which case you have. That is what this tool is for.": "Cada caso tiene su propio algoritmo: una lista corta de movimientos que lo resuelve. Para usar el algoritmo correcto, primero tienes que saber qué caso tienes. Para eso sirve esta herramienta.",
+ "The sets it knows": "Los conjuntos que conoce",
+ "All of them are 3x3 sets.": "Todos son conjuntos del 3x3."
 };

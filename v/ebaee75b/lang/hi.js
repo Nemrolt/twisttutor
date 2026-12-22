@@ -4119,5 +4119,15 @@ window.TT_LANG = {
  "The small tips": "छोटे टिप",
  "Choose the yellow face": "पीला फ़ेस चुनें",
  "The yellow edges": "पीले एज",
- "The last three edges": "आख़िरी तीन एज"
+ "The last three edges": "आख़िरी तीन एज",
+ "How it works": "यह कैसे काम करता है",
+ "Choose the algorithm set you are learning, for example OLL or PLL.": "वह एल्गोरिदम सेट चुनें जो आप सीख रहे हैं, जैसे OLL या PLL।",
+ "Show the tool your cube: tap the colours of the stickers, or scan the sides with your camera. You can hold the cube any way round.": "टूल को अपना क्यूब दिखाएँ: स्टिकरों के रंगों पर टैप करें, या कैमरे से उसकी साइडें स्कैन करें। आप क्यूब को किसी भी तरह पकड़ सकते हैं।",
+ "The tool shows which case of the set your cube has, with a picture and the algorithm that solves it. Tap Play to watch the moves.": "टूल दिखाता है कि आपके क्यूब में सेट का कौन-सा केस है, एक चित्र के साथ और उस एल्गोरिदम के साथ जो उसे हल करता है। चालें देखने के लिए चलाएँ पर टैप करें।",
+ "If your cube fits a case of another set too, the tool tells you.": "अगर आपका क्यूब किसी दूसरे सेट के केस में भी फिट होता है, तो टूल आपको बताता है।",
+ "What is a case?": "केस क्या होता है?",
+ "A case is one way the pieces of a step can lie. PLL, for example, has 21 cases: 21 ways the top pieces can be mixed up when the top is already yellow.": "केस किसी एक स्टेप में टुकड़ों के रखे होने का एक तरीका है। जैसे PLL में 21 केस हैं: ऊपर की साइड पहले से पीली हो, तब ऊपर के टुकड़े 21 तरीकों से मिले-जुले हो सकते हैं।",
+ "Each case has its own algorithm: a short list of moves that solves it. To use the right algorithm, you first have to know which case you have. That is what this tool is for.": "हर केस का अपना एल्गोरिदम होता है: चालों की एक छोटी सूची जो उसे हल करती है। सही एल्गोरिदम इस्तेमाल करने के लिए पहले आपको पता होना चाहिए कि आपके पास कौन-सा केस है। यह टूल इसी के लिए है।",
+ "The sets it knows": "यह कौन-से सेट जानता है",
+ "All of them are 3x3 sets.": "ये सभी 3x3 के सेट हैं।"
 };

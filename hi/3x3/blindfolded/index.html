@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1020">
 <meta name="description" content="क्यूब को एक बार देखें, याद करें, फिर आँखें बंद करके हल करें। अंत में आप बिना देखे क्यूब हल कर सकते हैं, तीन एल्गोरिदम और याद रखने में मदद करने वाले चित्रों के…">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/3x3/blindfolded/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/blindfolded/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/blindfolded/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/blindfolded/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/blindfolded/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/blindfolded/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/blindfolded/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TwistMentor">
 <meta property="og:title" content="आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स">
@@ -41,10 +47,10 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=5d7d6ccb" defer></script>
+<script src="../../../tt-load.js?v=a09fc658" defer></script>
 <link rel="stylesheet" href="../../../v/28354a6e/app.css">
 <link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/babd13e6/lang/hi.js">
+<link rel="preload" as="script" href="../../../v/ebaee75b/lang/hi.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
 <link rel="preload" as="script" href="../../../v/66b0373a/bundle/app.js">
 </head>
@@ -59,7 +65,7 @@
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/3x3/">रूबिक क्यूब (3x3)</a> › <span aria-current="page">आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स</span></nav><h1>आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स</h1><p class="lead">क्यूब को एक बार देखें, याद करें, फिर आँखें बंद करके हल करें। अंत में आप बिना देखे क्यूब हल कर सकते हैं, तीन एल्गोरिदम और याद रखने में मदद करने वाले चित्रों के…</p>
 <p>आँखें बंद करके क्यूब हल करना जादू जैसा लगता है, लेकिन शुरुआती तरीके में सिर्फ़ तीन एल्गोरिदम चाहिए। असली मेहनत याददाश्त की है: आप क्यूब को एक बार देखते हैं, अक्षरों की एक कड़ी याद करते हैं, आँखें बंद करते हैं और हल करते हैं।</p><p>आपको क्यूब सामान्य तरह से हल करना आना चाहिए और घुमाव के अक्षर पता होने चाहिए। क्यूब को हमेशा एक ही तरह पकड़ें: ऊपर सफ़ेद, सामने हरा।</p>
 <p><a class="start" href="#step-1-idea">कोर्स शुरू करें</a></p>
-<h2>कदम</h2><ol><li><a href="#step-1-idea">The idea</a></li><li><a href="#step-2-a-letter-for-every-sticker">A letter for every sticker</a></li><li><a href="#step-3-remember-the-edges">Remember the edges</a></li><li><a href="#step-4-solve-the-edges">Solve the edges</a></li><li><a href="#step-5-an-odd-number-of-letters">An odd number of letters</a></li><li><a href="#step-6-corners">The corners</a></li><li><a href="#step-7-letters-become-pictures">Letters become pictures</a></li><li><a href="#step-8-check-your-memory">Check your memory</a></li></ol>
+<h2>कदम</h2><ol><li><a href="#step-1-idea">विचार</a></li><li><a href="#step-2-a-letter-for-every-sticker">हर स्टिकर के लिए एक अक्षर</a></li><li><a href="#step-3-remember-the-edges">एज याद करें</a></li><li><a href="#step-4-solve-the-edges">एज हल करें</a></li><li><a href="#step-5-an-odd-number-of-letters">अक्षरों की विषम संख्या</a></li><li><a href="#step-6-corners">कॉर्नर</a></li><li><a href="#step-7-letters-become-pictures">अक्षर बनते हैं चित्र</a></li><li><a href="#step-8-check-your-memory">अपनी याददाश्त जाँचें</a></li></ol>
 <section id="step-1-idea"><h2>ब्लाइंडफोल्ड · स्टेप 1 · विचार</h2>
 <p>आप क्यूब को परत-दर-परत कभी हल नहीं करते। इसके बजाय आप एक बार में दो पीस की अदला-बदली करते हैं, हमेशा एक ही जगह से, जिसे बफ़र कहते हैं। एक एल्गोरिदम दो एज की अदला-बदली करता है, दूसरा दो कॉर्नर की। बाकी सब वहीं रहता है।</p><p>हर पीस के लिए आप उसके लक्ष्य को कुछ सेट-अप घुमावों से अदला-बदली की जगह पर लाते हैं, अदला-बदली वाला एल्गोरिदम करते हैं, और सेट-अप घुमाव वापस पलट देते हैं। पीस-दर-पीस सब अपने घर पहुँचता है।</p><p>आप पहले सारे एज करते हैं, फिर सारे कॉर्नर। इसलिए आप अक्षरों की दो कड़ियाँ याद रखते हैं।</p>
 

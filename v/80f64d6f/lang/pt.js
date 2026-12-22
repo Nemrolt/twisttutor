@@ -4119,5 +4119,15 @@ window.TT_LANG = {
  "The small tips": "As pontinhas",
  "Choose the yellow face": "Escolha a face amarela",
  "The yellow edges": "As arestas amarelas",
- "The last three edges": "As três últimas arestas"
+ "The last three edges": "As três últimas arestas",
+ "How it works": "Como funciona",
+ "Choose the algorithm set you are learning, for example OLL or PLL.": "Escolha o conjunto de algoritmos que você está aprendendo, por exemplo OLL ou PLL.",
+ "Show the tool your cube: tap the colours of the stickers, or scan the sides with your camera. You can hold the cube any way round.": "Mostre seu cubo à ferramenta: toque nas cores dos adesivos ou escaneie as faces com a câmera. Você pode segurar o cubo em qualquer posição.",
+ "The tool shows which case of the set your cube has, with a picture and the algorithm that solves it. Tap Play to watch the moves.": "A ferramenta mostra qual caso do conjunto o seu cubo tem, com uma imagem e o algoritmo que o resolve. Toque em Reproduzir para ver os movimentos.",
+ "If your cube fits a case of another set too, the tool tells you.": "Se o seu cubo também se encaixa em um caso de outro conjunto, a ferramenta avisa.",
+ "What is a case?": "O que é um caso?",
+ "A case is one way the pieces of a step can lie. PLL, for example, has 21 cases: 21 ways the top pieces can be mixed up when the top is already yellow.": "Um caso é uma das formas como as peças de uma etapa podem ficar. O PLL, por exemplo, tem 21 casos: 21 formas como as peças de cima podem estar misturadas quando a face de cima já está amarela.",
+ "Each case has its own algorithm: a short list of moves that solves it. To use the right algorithm, you first have to know which case you have. That is what this tool is for.": "Cada caso tem o seu próprio algoritmo: uma lista curta de movimentos que o resolve. Para usar o algoritmo certo, primeiro você precisa saber qual caso tem. É para isso que serve esta ferramenta.",
+ "The sets it knows": "Os conjuntos que ela conhece",
+ "All of them are 3x3 sets.": "Todos são conjuntos do 3x3."
 };

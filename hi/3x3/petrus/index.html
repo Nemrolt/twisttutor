@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1020">
 <meta name="description" content="एक ब्लॉक बनाएँ और उसे बढ़ाते जाएँ, ताकि हर चाल काम आए। बहुत कम एल्गोरिदम, ज़्यादा सोच। छह स्टेप में पूरा Petrus सॉल्व, शुरुआती कोर्स से कम एल्गोरिदम के साथ।">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/3x3/petrus/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/petrus/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/petrus/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/petrus/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/petrus/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/petrus/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/petrus/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TwistMentor">
 <meta property="og:title" content="Petrus तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स - TwistMentor">
@@ -41,10 +47,10 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=5d7d6ccb" defer></script>
+<script src="../../../tt-load.js?v=a09fc658" defer></script>
 <link rel="stylesheet" href="../../../v/28354a6e/app.css">
 <link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/babd13e6/lang/hi.js">
+<link rel="preload" as="script" href="../../../v/ebaee75b/lang/hi.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
 <link rel="preload" as="script" href="../../../v/66b0373a/bundle/app.js">
 </head>
@@ -59,7 +65,7 @@
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/3x3/">रूबिक क्यूब (3x3)</a> › <span aria-current="page">Petrus तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स</span></nav><h1>Petrus तरीका: रूबिक क्यूब के लिए कदम दर कदम कोर्स</h1><p class="lead">एक ब्लॉक बनाएँ और उसे बढ़ाते जाएँ, ताकि हर चाल काम आए। बहुत कम एल्गोरिदम, ज़्यादा सोच। छह स्टेप में पूरा Petrus सॉल्व, शुरुआती कोर्स से कम एल्गोरिदम के साथ।</p>
 <p>Petrus मेथड का नाम उस क्यूबर के नाम पर है जिसने इसे बनाया। उसने 1981 में इससे स्वीडन की चैंपियनशिप जीती थी। यह कभी दूसरा सबसे ज़्यादा इस्तेमाल होने वाला स्पीड मेथड था। आज CFOP, Roux और ZZ ज़्यादा लोकप्रिय हैं, पर इसका ब्लॉक बनाने का तरीक़ा आज भी इस्तेमाल होता है, जैसे उन CFOP सॉल्वरों द्वारा जो शुरू में क्रॉस से ज़्यादा बनाते हैं।</p><p>विचार यह है: शुरुआती सॉल्वर पहली परत हल करता है और फिर बाक़ी काम के लिए उसे बार-बार तोड़ना पड़ता है। Petrus एक ठोस ब्लॉक बनाकर उसे बढ़ाता है, ताकि हर घुमाव कुछ काम का करे। स्पीड वाला हल लगभग 55 से 60 चालों का होता है; कम चालों की कोशिश में 40 से 45।</p><p>Petrus में बहुत कम एल्गोरिद्म चाहिए, शुरुआती मेथड से भी कम। बदले में इसमें ज़्यादा सोचना पड़ता है। शुरू करने से पहले आपको घुमाव के अक्षर आने चाहिए।</p>
 <p><a class="start" href="#step-1-plan">कोर्स शुरू करें</a></p>
-<h2>कदम</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-2-x-2-x-2-block">The 2 x 2 x 2 block</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Grow it to 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Fix the bad edges</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">The first two layers with R and U</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<h2>कदम</h2><ol><li><a href="#step-1-plan">योजना</a></li><li><a href="#step-2-2-x-2-x-2-block">2 x 2 x 2 ब्लॉक</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">2 x 2 x 3 तक बढ़ाएँ</a></li><li><a href="#step-4-fix-the-bad-edges">ख़राब एज ठीक करें</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">R और U से पहली दो परतें</a></li><li><a href="#step-6-last-layer">आख़िरी परत</a></li></ol>
 <section id="step-1-plan"><h2>Petrus · स्टेप 1 · योजना</h2>
 <p>स्टेप ये हैं: 2 x 2 x 2 का ब्लॉक बनाएँ, उसे 2 x 2 x 3 तक बढ़ाएँ, ख़राब एज ठीक करें, सिर्फ़ दो तरफ़ों से पहली दो परतें पूरी करें, और आख़िरी परत हल करें।</p><p>हल के बीच में एज ठीक करना ही Petrus को ख़ास बनाता है। उस स्टेप के बाद आप सिर्फ़ दो तरफ़ें घुमाते हैं, और ऊपर के एज अपने आप सही दिशा में आ जाते हैं।</p><p>कमियाँ: ब्लॉक अच्छे से बनाना सीखना मुश्किल है, ब्लॉक बनाने के घुमाव हमेशा सहज नहीं चलते, और एज वाले स्टेप के बाद आराम से पूरा करने के लिए पूरे क्यूब का एक घुमाव चाहिए।</p>
 

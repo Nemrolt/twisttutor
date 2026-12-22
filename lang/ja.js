@@ -4119,5 +4119,15 @@ window.TT_LANG = {
  "The small tips": "小さな先たん",
  "Choose the yellow face": "黄色の面をえらぶ",
  "The yellow edges": "黄色のエッジ",
- "The last three edges": "さいごの3つのエッジ"
+ "The last three edges": "さいごの3つのエッジ",
+ "How it works": "使い方",
+ "Choose the algorithm set you are learning, for example OLL or PLL.": "練習している手順の組をえらびます。たとえば OLL や PLL です。",
+ "Show the tool your cube: tap the colours of the stickers, or scan the sides with your camera. You can hold the cube any way round.": "ツールにキューブを見せます。シールの色をタップするか、カメラで面をスキャンします。キューブはどの向きで持ってもかまいません。",
+ "The tool shows which case of the set your cube has, with a picture and the algorithm that solves it. Tap Play to watch the moves.": "ツールは、あなたのキューブがその組のどのパターンかを、絵とそれを解く手順といっしょに見せます。「再生」をタップすると動きが見られます。",
+ "If your cube fits a case of another set too, the tool tells you.": "あなたのキューブがほかの組のパターンにも当てはまるときは、ツールが教えてくれます。",
+ "What is a case?": "パターンとは？",
+ "A case is one way the pieces of a step can lie. PLL, for example, has 21 cases: 21 ways the top pieces can be mixed up when the top is already yellow.": "パターンとは、ある段階でパーツがならぶ形のひとつです。たとえば PLL には 21 のパターンがあります。上の面がもう黄色のとき、上のパーツがまざる形が 21 とおりあるということです。",
+ "Each case has its own algorithm: a short list of moves that solves it. To use the right algorithm, you first have to know which case you have. That is what this tool is for.": "パターンごとに自分の手順があります。それを解く短い動きのリストです。正しい手順を使うには、まず自分がどのパターンかを知る必要があります。このツールはそのためのものです。",
+ "The sets it knows": "わかる組",
+ "All of them are 3x3 sets.": "どれも 3x3 の組です。"
 };

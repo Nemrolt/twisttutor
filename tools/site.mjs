@@ -10,9 +10,11 @@ export const SITE = 'https://twistmentor.com';
 export const HOST = 'cloudflare';
 
 // Languages that search engines may list. The other languages are built too and work for visitors,
-// but say "noindex" and are left out of the sitemaps until a native speaker has checked them (site-plan §0 #7).
-// To switch a language on: add its code here, e.g. ['en', 'de'].
-export const INDEX_LANGS = process.env.TT_INDEX_LANGS ? process.env.TT_INDEX_LANGS.split(',') : ['en']; // (TT_INDEX_LANGS: only for a test run)
+// but say "noindex" and are left out of the sitemaps (site-plan §0 #7).
+// 2026-12-22, the owner's decision: Spanish, Portuguese, Hindi and Japanese open without a native check;
+// German, Vietnamese and Chinese stay closed until the owner has read them himself.
+// To switch a language on: add its code here.
+export const INDEX_LANGS = process.env.TT_INDEX_LANGS ? process.env.TT_INDEX_LANGS.split(',') : ['en', 'es', 'pt', 'hi', 'ja']; // (TT_INDEX_LANGS: only for a test run)
 
 // AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended ...): true = allowed in robots.txt, false = blocked.
 export const AI_BOTS = true;

@@ -170,7 +170,7 @@ function buildAll() {
   const base3 = ctxs.en.TT_SITE.COURSES.find((c) => (c.id || 'Beginner') === 'Beginner');
   const base3Runs = base3.g.map((g) => runs(stepWords(g)));
   const repeats3x3 = (r) => {
-    if (r.kind !== 'step' || r.course === base3) return false;
+    if (r.kind !== 'step' || (r.course.id || 'Beginner') === 'Beginner') return false; // by id: each language has its own course objects
     const a = runs(stepWords(r.step)); if (a.size < 20) return false;
     return base3Runs.some((b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / a.size >= 0.85; });
   };
@@ -200,7 +200,7 @@ function buildAll() {
       const body = [];
       const art = ART.isArticle(r) ? ART.read(r.page, lang) : null; // "About the cube": title, description, h1 from the article's own text
       if (art) {
-        meta.title = ((x) => (x.length + 15 > 65 ? x : x + ' - TwistMentor'))(ART.fillRecords(art.meta.title, lang)); meta.description = ART.fillRecords(art.meta.description, lang); meta.h1 = art.meta.h1;
+        meta.title = ((x) => ([...x].reduce((w, ch) => w + (/[\u2E80-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/.test(ch) ? 2 : 1), 0) + 15 > 65 ? x : x + ' - TwistMentor'))(ART.fillRecords(art.meta.title, lang)); meta.description = ART.fillRecords(art.meta.description, lang); meta.h1 = art.meta.h1;
         if (r.page !== 'cube') crumbs.push([ART.label(lang, 'area'), 'the-cube/']);
       }
       // pictures are image files of their own (pics/...svg), made once and shared by all languages; the page names them in its language

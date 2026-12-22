@@ -1,6 +1,6 @@
 ---
 title: La mujer más rápida resolviendo el cubo de Rubik
-description: El mejor promedio 3x3 de una mujer es {womenAvg333.time} segundos, de {womenAvg333.name}; la mejor resolución individual es {womenSingle333.time} segundos, de {womenSingle333.name}. Por qué la WCA no tiene récords de mujeres.
+description: El mejor promedio 3x3 de una mujer: {womenAvg333.time} s, de {womenAvg333.name}; la mejor resolución: {womenSingle333.time} s, de {womenSingle333.name}. Por qué la WCA no tiene récords de mujeres.
 h1: La mujer más rápida con el cubo de Rubik
 published: 2026-12-22
 checked: 2026-12-22

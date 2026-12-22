@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1020">
 <meta name="description" content="Mira el cubo una vez, memorízalo y luego resuélvelo con los ojos cerrados. Al final puedes resolver el cubo sin mirar, con tres algoritmos e imágenes que te…">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/3x3/blindfolded/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/blindfolded/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/blindfolded/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/blindfolded/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/blindfolded/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/blindfolded/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/blindfolded/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TwistMentor">
 <meta property="og:title" content="Resolver a ciegas: curso paso a paso para el cubo de Rubik">
@@ -41,10 +47,10 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=5d7d6ccb" defer></script>
+<script src="../../../tt-load.js?v=a09fc658" defer></script>
 <link rel="stylesheet" href="../../../v/28354a6e/app.css">
 <link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/fe17383f/lang/es.js">
+<link rel="preload" as="script" href="../../../v/1bde6c61/lang/es.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
 <link rel="preload" as="script" href="../../../v/66b0373a/bundle/app.js">
 </head>
@@ -59,7 +65,7 @@
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/3x3/">Cubo de Rubik (3x3)</a> › <span aria-current="page">Resolver a ciegas: curso paso a paso para el cubo de Rubik</span></nav><h1>Resolver a ciegas: curso paso a paso para el cubo de Rubik</h1><p class="lead">Mira el cubo una vez, memorízalo y luego resuélvelo con los ojos cerrados. Al final puedes resolver el cubo sin mirar, con tres algoritmos e imágenes que te…</p>
 <p>Resolver el cubo con los ojos cerrados parece magia, pero el método para principiantes solo necesita tres algoritmos. El verdadero trabajo es la memoria: miras el cubo una vez, memorizas una cadena de letras, cierras los ojos y resuelves.</p><p>Debes saber resolver el cubo normalmente y conocer las letras de giro. Sujeta siempre el cubo igual: blanco arriba, verde delante.</p>
 <p><a class="start" href="#step-1-idea">Empezar el curso</a></p>
-<h2>Los pasos</h2><ol><li><a href="#step-1-idea">The idea</a></li><li><a href="#step-2-a-letter-for-every-sticker">A letter for every sticker</a></li><li><a href="#step-3-remember-the-edges">Remember the edges</a></li><li><a href="#step-4-solve-the-edges">Solve the edges</a></li><li><a href="#step-5-an-odd-number-of-letters">An odd number of letters</a></li><li><a href="#step-6-corners">The corners</a></li><li><a href="#step-7-letters-become-pictures">Letters become pictures</a></li><li><a href="#step-8-check-your-memory">Check your memory</a></li></ol>
+<h2>Los pasos</h2><ol><li><a href="#step-1-idea">La idea</a></li><li><a href="#step-2-a-letter-for-every-sticker">Una letra para cada pegatina</a></li><li><a href="#step-3-remember-the-edges">Memoriza las aristas</a></li><li><a href="#step-4-solve-the-edges">Resuelve las aristas</a></li><li><a href="#step-5-an-odd-number-of-letters">Un número impar de letras</a></li><li><a href="#step-6-corners">Las esquinas</a></li><li><a href="#step-7-letters-become-pictures">Las letras se vuelven imágenes</a></li><li><a href="#step-8-check-your-memory">Comprueba tu memoria</a></li></ol>
 <section id="step-1-idea"><h2>A ciegas · Paso 1 · La idea</h2>
 <p>Nunca resuelves el cubo capa por capa. En su lugar, intercambias dos piezas cada vez, siempre por el mismo sitio, llamado buffer. Un algoritmo intercambia dos aristas y otro intercambia dos esquinas. Todo lo demás se queda donde está.</p><p>Para cada pieza llevas su destino al sitio de intercambio con unos giros de preparación, haces el algoritmo de intercambio y deshaces los giros de preparación. Pieza tras pieza, todo vuelve a casa.</p><p>Primero haces todas las aristas y luego todas las esquinas. Así que memorizas dos cadenas de letras.</p>
 

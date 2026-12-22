@@ -4119,5 +4119,15 @@ window.TT_LANG = {
  "The small tips": "Các đỉnh nhỏ",
  "Choose the yellow face": "Chọn mặt vàng",
  "The yellow edges": "Các cạnh vàng",
- "The last three edges": "Ba cạnh cuối"
+ "The last three edges": "Ba cạnh cuối",
+ "How it works": "Cách dùng",
+ "Choose the algorithm set you are learning, for example OLL or PLL.": "Chọn bộ công thức bạn đang học, ví dụ OLL hoặc PLL.",
+ "Show the tool your cube: tap the colours of the stickers, or scan the sides with your camera. You can hold the cube any way round.": "Cho công cụ xem khối của bạn: chạm vào màu của các ô dán, hoặc quét các mặt bằng máy ảnh. Bạn có thể cầm khối theo bất kỳ hướng nào.",
+ "The tool shows which case of the set your cube has, with a picture and the algorithm that solves it. Tap Play to watch the moves.": "Công cụ cho biết khối của bạn đang ở trường hợp nào trong bộ, kèm một hình và công thức giải nó. Chạm Chạy để xem các bước xoay.",
+ "If your cube fits a case of another set too, the tool tells you.": "Nếu khối của bạn cũng khớp với một trường hợp của bộ khác, công cụ sẽ báo cho bạn.",
+ "What is a case?": "Trường hợp là gì?",
+ "A case is one way the pieces of a step can lie. PLL, for example, has 21 cases: 21 ways the top pieces can be mixed up when the top is already yellow.": "Một trường hợp là một cách các mảnh có thể nằm trong một bước. Ví dụ, PLL có 21 trường hợp: 21 cách các mảnh trên cùng có thể bị lẫn khi mặt trên đã vàng.",
+ "Each case has its own algorithm: a short list of moves that solves it. To use the right algorithm, you first have to know which case you have. That is what this tool is for.": "Mỗi trường hợp có công thức riêng: một danh sách ngắn các bước xoay để giải nó. Muốn dùng đúng công thức, trước hết bạn phải biết mình đang ở trường hợp nào. Công cụ này giúp bạn việc đó.",
+ "The sets it knows": "Các bộ công cụ biết",
+ "All of them are 3x3 sets.": "Tất cả đều là bộ của khối 3x3."
 };

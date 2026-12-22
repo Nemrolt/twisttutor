@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1020">
 <meta name="description" content="ブロックを作って大きくしていくので、どのターンも無駄になりません。手順はとても少なく、考えることが多めです。 6ステップでPetrusの解き方を最後まで。ビギナーコースより手順が少なくてすみます。">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/3x3/petrus/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/petrus/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/petrus/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/petrus/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/petrus/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/petrus/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/petrus/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TwistMentor">
 <meta property="og:title" content="ペトルス法：ルービックキューブのステップごとのコース">
@@ -41,10 +47,10 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=5d7d6ccb" defer></script>
+<script src="../../../tt-load.js?v=a09fc658" defer></script>
 <link rel="stylesheet" href="../../../v/28354a6e/app.css">
 <link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/6dd7b582/lang/ja.js">
+<link rel="preload" as="script" href="../../../v/d190d67d/lang/ja.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
 <link rel="preload" as="script" href="../../../v/66b0373a/bundle/app.js">
 </head>
@@ -59,7 +65,7 @@
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">ペトルス法：ルービックキューブのステップごとのコース</span></nav><h1>ペトルス法：ルービックキューブのステップごとのコース</h1><p class="lead">ブロックを作って大きくしていくので、どのターンも無駄になりません。手順はとても少なく、考えることが多めです。 6ステップでPetrusの解き方を最後まで。ビギナーコースより手順が少なくてすみます。</p>
 <p>Petrus メソッドは、これを考えたキューバーの名前からついています。その人は1981年にこの方法でスウェーデンの大会で優勝しました。むかしはスピードキューブで2番めによく使われた方法でした。今は CFOP、Roux、ZZ のほうが人気ですが、ブロックを作るやり方は今も使われています。たとえば、はじめにクロス以上を作る CFOP の人たちです。</p><p>考え方はこうです。初心者は先に1層目をそろえますが、ほかのことをするたびに、それをこわしてしまいます。Petrus はしっかりしたブロックを作って大きくしていくので、どの回しも役に立ちます。スピード重視の解き方は55〜60手くらい、手数を少なくしようとすると40〜45手くらいです。</p><p>Petrus に必要な手順はとても少なく、初心者の方法よりも少ないくらいです。そのかわり、たくさん考える必要があります。始める前に、回し方の文字を知っておきましょう。</p>
 <p><a class="start" href="#step-1-plan">コースを始める</a></p>
-<h2>ステップ</h2><ol><li><a href="#step-1-plan">The plan</a></li><li><a href="#step-2-2-x-2-x-2-block">The 2 x 2 x 2 block</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Grow it to 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Fix the bad edges</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">The first two layers with R and U</a></li><li><a href="#step-6-last-layer">The last layer</a></li></ol>
+<h2>ステップ</h2><ol><li><a href="#step-1-plan">計画</a></li><li><a href="#step-2-2-x-2-x-2-block">2 x 2 x 2 ブロック</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">2 x 2 x 3 に大きくする</a></li><li><a href="#step-4-fix-the-bad-edges">悪いエッジを直す</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">R と U で最初の2層</a></li><li><a href="#step-6-last-layer">さいごの層</a></li></ol>
 <section id="step-1-plan"><h2>Petrus・ステップ1・計画</h2>
 <p>ステップはこうです。2 x 2 x 2 のブロックを作る、2 x 2 x 3 に大きくする、悪いエッジを直す、2つの面だけで最初の2層を終える、さいごの層をそろえる。</p><p>解いている途中でエッジを直すのが、Petrus のとくべつなところです。このステップのあとは2つの面だけを回せば、上のエッジはひとりでに正しい向きになります。</p><p>よわい点もあります。ブロックを上手に作るのは覚えるのがむずかしく、ブロックを作る回しはいつもなめらかとはかぎりません。それに、エッジのステップのあとは、らくに終わらせるために、キューブ全体を1回まわす必要があります。</p>
 
