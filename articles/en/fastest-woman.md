@@ -2,6 +2,7 @@
 title: Fastest Woman to Solve a Rubik's Cube
 description: The best 3x3 average by a woman is {womenAvg333.time} seconds by {womenAvg333.name}; the best single is {womenSingle333.time} seconds by {womenSingle333.name}. Why the WCA keeps no separate women's records.
 h1: The fastest woman on the Rubik's Cube
+published: 2026-12-22
 checked: 2026-12-22
 ---
 

@@ -2,6 +2,7 @@
 title: O Cubo Mágico na Cultura Pop: Filmes, Arte e Robôs
 description: O cubo mágico na TV, em filmes, museus, arte, no Google e em laboratórios de robôs. Fatos conferidos, palavras simples.
 h1: O cubo mágico na cultura pop
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

@@ -2,6 +2,7 @@
 title: O que é Speedcubing? O Hobby e o Esporte Explicados
 description: Como funcionam as competições de speedcubing: embaralhamentos, 15 segundos de inspeção, a média de cinco, os 17 eventos e como você pode participar.
 h1: Speedcubing: o hobby e o esporte
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

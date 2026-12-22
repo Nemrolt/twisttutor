@@ -2,6 +2,7 @@
 title: ¿Qué es el speedcubing? El pasatiempo y el deporte explicados
 description: Cómo funcionan los torneos de speedcubing: mezclas, 15 segundos de inspección, el promedio de cinco, las 17 pruebas y cómo puedes participar.
 h1: Speedcubing: el pasatiempo y el deporte
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

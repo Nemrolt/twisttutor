@@ -2,6 +2,7 @@
 title: What Is Speedcubing? The Hobby and the Sport Explained
 description: How speedcubing competitions work: scrambles, 15 seconds of inspection, the average of five, the 17 events, and how you can take part.
 h1: Speedcubing: the hobby and the sport
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

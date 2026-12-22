@@ -2,6 +2,7 @@
 title: 最快的女魔方选手
 description: 女选手最好的三阶平均成绩是{womenAvg333.name}的{womenAvg333.time}秒；最好的单次是{womenSingle333.name}的{womenSingle333.time}秒。为什么WCA没有单独的女子纪录。
 h1: 最快的女魔方选手
+published: 2026-12-22
 checked: 2026-12-22
 ---
 

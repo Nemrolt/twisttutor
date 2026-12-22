@@ -2,6 +2,7 @@
 title: Về khối rubik: lịch sử, kỷ lục và speedcubing
 description: Những câu chuyện có thật về khối rubik, kể bằng lời đơn giản: lịch sử, khối rubik trong phim và nghệ thuật, các cuộc thi speedcubing và kỷ lục thế giới.
 h1: Về khối rubik
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

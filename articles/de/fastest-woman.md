@@ -2,6 +2,7 @@
 title: Die schnellste Frau am Zauberwürfel
 description: Der beste 3x3-Durchschnitt einer Frau ist {womenAvg333.time} Sekunden von {womenAvg333.name}; die beste Einzellösung {womenSingle333.time} Sekunden von {womenSingle333.name}. Warum die WCA keine Frauenrekorde führt.
 h1: Die schnellste Frau am Zauberwürfel
+published: 2026-12-22
 checked: 2026-12-22
 ---
 

@@ -2,6 +2,7 @@
 title: História do Cubo Mágico: De 1974 até Hoje
 description: Quem inventou o cubo mágico e como ele deu a volta ao mundo? A história do modelo de madeira de um professor em 1974 até hoje, em palavras simples.
 h1: A história do cubo mágico
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

@@ -2,6 +2,7 @@
 title: The Rubik's Cube in Pop Culture: Films, Art and Robots
 description: The Rubik's Cube on TV, in films, in museums, in art, on Google and in robot labs. Checked facts, simple words.
 h1: The Rubik's Cube in pop culture
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

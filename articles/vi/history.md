@@ -2,6 +2,7 @@
 title: Lịch sử khối rubik: từ năm 1974 đến nay
 description: Ai đã phát minh ra khối rubik, và nó đi khắp thế giới như thế nào? Câu chuyện từ mô hình gỗ của một thầy giáo năm 1974 đến hôm nay, bằng lời đơn giản.
 h1: Lịch sử của khối rubik
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

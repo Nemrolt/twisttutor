@@ -2,6 +2,7 @@
 title: Récord mundial del cubo de Rubik: la resolución 3x3 más rápida
 description: El récord mundial del 3x3 es {single333.time} segundos, de {single333.name} ({single333.date}). Mira la mezcla oficial y repite la resolución movimiento a movimiento en un cubo 3D.
 h1: El récord mundial del cubo de Rubik
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

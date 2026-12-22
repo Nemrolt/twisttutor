@@ -2,6 +2,7 @@
 title: Was ist Speedcubing? Hobby und Sport einfach erklärt
 description: So laufen Speedcubing-Wettbewerbe ab: Scrambles, 15 Sekunden Inspektion, der Durchschnitt aus fünf, die 17 Disziplinen und wie du mitmachen kannst.
 h1: Speedcubing: das Hobby und der Sport
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

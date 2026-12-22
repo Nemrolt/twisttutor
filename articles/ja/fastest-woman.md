@@ -2,6 +2,7 @@
 title: ルービックキューブがいちばん速い女性
 description: 女性の3x3ベスト平均は{womenAvg333.name}の{womenAvg333.time}秒、ベストシングルは{womenSingle333.name}の{womenSingle333.time}秒。WCAに女性だけの記録がない理由。
 h1: ルービックキューブがいちばん速い女性
+published: 2026-12-22
 checked: 2026-12-22
 ---
 

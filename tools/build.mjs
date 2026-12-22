@@ -443,10 +443,11 @@ function fill(shell, v) {
 function jsonLd(r, crumbs, o) {
   const items = [];
   if (r.kind === 'home') {
-    items.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'TwistMentor', url: SITE + '/' + o.own, inLanguage: o.R.HREFLANG[o.lang] });
+    items.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'TwistMentor', alternateName: ['TwistTutor', 'twistmentor.com'], url: SITE + '/' + o.own, inLanguage: o.R.HREFLANG[o.lang] });
     items.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'TwistMentor', url: SITE + '/', logo: SITE + '/icon-512.png' });
   } else {
-    if (o.art) items.push({ '@context': 'https://schema.org', '@type': 'Article', headline: o.meta.h1, description: o.meta.description, inLanguage: o.R.HREFLANG[o.lang], url: o.canonical, datePublished: '2026-12-22', dateModified: o.art.meta.checked, author: { '@type': 'Organization', name: 'TwistMentor', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'TwistMentor', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } }, image: SITE + '/social-card.png' });
+    // Article dates: datePublished is fixed in the head of each article (published:), dateModified is never before it
+    if (o.art) items.push({ '@context': 'https://schema.org', '@type': 'Article', headline: o.meta.h1, description: o.meta.description, inLanguage: o.R.HREFLANG[o.lang], url: o.canonical, datePublished: o.art.meta.published, dateModified: [o.art.meta.published, o.art.meta.checked].sort().pop(), author: { '@type': 'Organization', name: 'TwistMentor', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'TwistMentor', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } }, image: SITE + '/social-card.png' });
     items.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + '/' + o.R.withLang(o.lang, p) })) });
   }
   return items.map((x) => '<script type="application/ld+json">' + JSON.stringify(x).replace(/</g, '\\u003c') + '</script>').join('\n');
@@ -475,6 +476,19 @@ function pageBody(r, o) {
       }
       b.push('<h2>' + esc(ui.words) + '</h2><table>' + S.WORDS.map(([w, d]) => '<tr><th>' + esc(t(w)) + '</th><td>' + esc(t(d)) + '</td></tr>').join('') + '</table>');
       b.push('<p>' + link('move-practice/', SEO.L[lang].tools.DRILL[0].split(/[:：]/)[0]) + '</p>');
+      break;
+    }
+    case 'findcase': { // what the tool does, what a case is, and every set it knows (findcase.js CFG; checked by test/findcase-test.js)
+      lead(L.pages.findcase[1]);
+      b.push('<h2>' + esc(t('How it works')) + '</h2><ol>' + ['Choose the algorithm set you are learning, for example OLL or PLL.',
+        'Show the tool your cube: tap the colours of the stickers, or scan the sides with your camera. You can hold the cube any way round.',
+        'The tool shows which case of the set your cube has, with a picture and the algorithm that solves it. Tap Play to watch the moves.',
+        'If your cube fits a case of another set too, the tool tells you.'].map((x) => '<li>' + esc(t(x)) + '</li>').join('') + '</ol>');
+      b.push('<h2>' + esc(t('What is a case?')) + '</h2>' + ['A case is one way the pieces of a step can lie. PLL, for example, has 21 cases: 21 ways the top pieces can be mixed up when the top is already yellow.',
+        'Each case has its own algorithm: a short list of moves that solves it. To use the right algorithm, you first have to know which case you have. That is what this tool is for.'].map((x) => '<p>' + esc(t(x)) + '</p>').join(''));
+      const ids = ['F2L', 'OLL', 'OH-OLL', '2-Look-OLL', 'OCLL', 'PLL', 'OH-PLL', '2-Look-PLL', 'Winter-Variation', 'Summer-Variation', 'VLS', 'VHLS', 'ZBLS', 'CLS', 'ELS', 'TSLE', 'TTLL', 'COLL', 'COLL-OH', 'OLLCP', 'ZBLL', '2GLL', 'ELL', 'OELLCP', 'CMLL', 'CMLL-OH', '2-Look-CMLL', 'SBLS'];
+      const sets = ids.map((id) => S.ALGSETS.find((x) => x.id === id)).filter(Boolean);
+      b.push('<h2>' + esc(t('The sets it knows')) + '</h2><p>' + esc(t('All of them are 3x3 sets.')) + '</p><ul class="links">' + sets.map((x) => '<li>' + setLine(x) + '</li>').join('') + '</ul>');
       break;
     }
     case 'methods': {

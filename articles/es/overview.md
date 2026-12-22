@@ -2,6 +2,7 @@
 title: Sobre el cubo de Rubik: historia, récords y speedcubing
 description: Historias reales sobre el cubo de Rubik en palabras simples: su historia, el cubo en el cine y el arte, los torneos de speedcubing y el récord mundial.
 h1: Sobre el cubo
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

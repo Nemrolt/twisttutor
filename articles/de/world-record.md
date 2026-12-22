@@ -2,6 +2,7 @@
 title: Zauberwürfel-Weltrekord: die schnellste 3x3-Lösung
 description: Der 3x3-Weltrekord ist {single333.time} Sekunden von {single333.name} ({single333.date}). Sieh den offiziellen Scramble und das Replay Zug für Zug am 3D-Würfel.
 h1: Der Weltrekord am Zauberwürfel
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

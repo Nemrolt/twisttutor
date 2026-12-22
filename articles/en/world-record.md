@@ -2,6 +2,7 @@
 title: Rubik's Cube World Record: The Fastest 3x3 Solve
 description: The 3x3 world record is {single333.time} seconds by {single333.name} ({single333.date}). See the official scramble and replay the solve move by move on a 3D cube.
 h1: The Rubik's Cube world record
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

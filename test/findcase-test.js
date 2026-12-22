@@ -161,5 +161,9 @@ console.log('  impossible cubes (twisted corner, flipped edge, a piece twice): c
 const hidden = SETS.filter((s) => !s.size && !s.puzzle && !FC.supported(s)).map((s) => s.id);
 console.log('\n3x3 sets without the button: ' + hidden.join(', '));
 console.log('found: the case is among the answers; first: among the answers shown first (the colour at the bottom as entered,\nor the side the cube is solved furthest on). Not first only when the recoloured test cube also fits with the entered bottom colour.');
+// the /find-my-case/ page lists the sets the tool knows (tools/build.mjs): the same list as findcase.js
+{ const m = /case 'findcase':[\s\S]*?const ids = (\[[^\]]*\])/.exec(require('fs').readFileSync(require('path').join(dir, 'tools/build.mjs'), 'utf8'));
+  const listed = m ? JSON.parse(m[1].replace(/'/g, '"')) : [], known = Object.keys(FC.CFG);
+  checks++; if (listed.slice().sort().join() !== known.slice().sort().join()) { fails++; console.log('PROBLEM the sets on the /find-my-case/ page (tools/build.mjs) differ from findcase.js: ' + listed.join(',') + ' vs ' + known.join(',')); } }
 console.log(supported.length + ' sets, ' + totalCases + ' cases, ' + checks + ' checks, ' + fails + ' problems');
 process.exitCode = fails ? 1 : 0;

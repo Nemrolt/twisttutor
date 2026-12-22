@@ -2,6 +2,7 @@
 title: Der Zauberwürfel: Geschichte, Rekorde und Speedcubing
 description: Wahre Geschichten über den Zauberwürfel in einfachen Worten: Geschichte, Filme und Kunst, Speedcubing-Wettbewerbe und der Weltrekord.
 h1: Über den Würfel
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

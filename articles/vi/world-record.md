@@ -2,6 +2,7 @@
 title: Kỷ lục thế giới khối rubik: lần giải 3x3 nhanh nhất
 description: Kỷ lục thế giới 3x3 là {single333.time} giây của {single333.name} ({single333.date}). Xem bản xáo trộn chính thức và xem lại từng nước đi trên khối 3D.
 h1: Kỷ lục thế giới về khối rubik
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

@@ -2,6 +2,7 @@
 title: Khối rubik trong văn hóa đại chúng: phim, nghệ thuật, robot
 description: Khối rubik trên TV, trong phim, bảo tàng, nghệ thuật, trên Google và trong phòng thí nghiệm robot. Sự thật đã được kiểm tra, lời đơn giản.
 h1: Khối rubik trong văn hóa đại chúng
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

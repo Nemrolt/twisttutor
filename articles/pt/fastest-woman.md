@@ -2,6 +2,7 @@
 title: A Mulher Mais Rápida a Resolver um Cubo Mágico
 description: A melhor média 3x3 de uma mulher é {womenAvg333.time} segundos, de {womenAvg333.name}; a melhor resolução única é {womenSingle333.time} segundos, de {womenSingle333.name}. Por que a WCA não tem recordes femininos.
 h1: A mulher mais rápida no cubo mágico
+published: 2026-12-22
 checked: 2026-12-22
 ---
 

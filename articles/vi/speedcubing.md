@@ -2,6 +2,7 @@
 title: Speedcubing là gì? Sở thích và môn thể thao giải khối rubik
 description: Các cuộc thi speedcubing diễn ra thế nào: xáo trộn, 15 giây quan sát, trung bình của năm lần, 17 nội dung thi và cách bạn có thể tham gia.
 h1: Speedcubing: sở thích và môn thể thao
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

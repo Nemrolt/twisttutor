@@ -2,6 +2,7 @@
 title: El cubo de Rubik en la cultura popular: cine, arte y robots
 description: El cubo de Rubik en la tele, el cine, los museos, el arte, en Google y en los laboratorios de robots. Datos comprobados, palabras simples.
 h1: El cubo de Rubik en la cultura popular
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

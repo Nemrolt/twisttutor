@@ -2,6 +2,7 @@
 title: Người phụ nữ giải khối rubik nhanh nhất
 description: Trung bình 3x3 tốt nhất của một phụ nữ là {womenAvg333.time} giây của {womenAvg333.name}; lần giải đơn tốt nhất là {womenSingle333.time} giây của {womenSingle333.name}. Vì sao WCA không có kỷ lục riêng cho nữ.
 h1: Người phụ nữ giải khối rubik nhanh nhất
+published: 2026-12-22
 checked: 2026-12-22
 ---
 

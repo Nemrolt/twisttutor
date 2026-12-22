@@ -2,6 +2,7 @@
 title: ルービックキューブの世界記録：3x3の最速タイム
 description: 3x3の世界記録は{single333.name}の{single333.time}秒（{single333.date}）。公式スクランブルを見て、3Dキューブで1手ずつリプレイできます。
 h1: ルービックキューブの世界記録
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

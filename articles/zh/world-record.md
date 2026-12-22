@@ -2,6 +2,7 @@
 title: 魔方世界纪录：最快的三阶还原
 description: 三阶世界纪录是{single333.name}的{single333.time}秒（{single333.date}）。查看官方打乱公式，并在3D魔方上一步一步回放这次还原。
 h1: 魔方世界纪录
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

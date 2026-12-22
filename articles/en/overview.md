@@ -2,6 +2,7 @@
 title: About the Rubik's Cube: History, Records and Speedcubing
 description: True stories about the Rubik's Cube in simple words: its history, the cube in films and art, speedcubing competitions and the world record.
 h1: About the cube
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

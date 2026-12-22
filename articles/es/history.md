@@ -2,6 +2,7 @@
 title: Historia del cubo de Rubik: de 1974 a hoy
 description: ¿Quién inventó el cubo de Rubik y cómo dio la vuelta al mundo? La historia desde el modelo de madera de un profesor en 1974 hasta hoy, en palabras simples.
 h1: La historia del cubo de Rubik
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

@@ -2,6 +2,7 @@
 title: Der Zauberwürfel in der Popkultur: Filme, Kunst, Roboter
 description: Der Zauberwürfel im Fernsehen, in Filmen, Museen, Kunst, bei Google und in Roboter-Labors. Geprüfte Fakten, einfache Worte.
 h1: Der Zauberwürfel in der Popkultur
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

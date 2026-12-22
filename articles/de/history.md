@@ -2,6 +2,7 @@
 title: Geschichte des Zauberwürfels: von 1974 bis heute
 description: Wer hat den Zauberwürfel erfunden, und wie ging er um die Welt? Die Geschichte vom Holzmodell eines Lehrers 1974 bis heute, in einfachen Worten.
 h1: Die Geschichte des Zauberwürfels
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

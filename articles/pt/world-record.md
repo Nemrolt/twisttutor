@@ -2,6 +2,7 @@
 title: Recorde Mundial do Cubo Mágico: A Resolução 3x3 Mais Rápida
 description: O recorde mundial do 3x3 é {single333.time} segundos, de {single333.name} ({single333.date}). Veja o embaralhamento oficial e reveja a resolução movimento a movimento em um cubo 3D.
 h1: O recorde mundial do cubo mágico
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

@@ -2,6 +2,7 @@
 title: History of the Rubik's Cube: From 1974 to Today
 description: Who invented the Rubik's Cube, and how did it go around the world? The story from a teacher's wooden model in 1974 to today, in simple words.
 h1: The history of the Rubik's Cube
+published: 2026-12-22
 checked: 2026-12-21
 ---
 

@@ -2,6 +2,7 @@
 title: Sobre o Cubo Mágico: História, Recordes e Speedcubing
 description: Histórias verdadeiras sobre o cubo mágico em palavras simples: a história, o cubo em filmes e arte, as competições de speedcubing e o recorde mundial.
 h1: Sobre o cubo mágico
+published: 2026-12-22
 checked: 2026-12-21
 ---
 
