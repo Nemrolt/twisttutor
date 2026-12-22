@@ -11,7 +11,7 @@
   <url><loc>https://twistmentor.com/megaminx/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://twistmentor.com/square-1/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://twistmentor.com/clock/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://twistmentor.com/3x3/beginner/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://twistmentor.com/3x3/beginner/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://twistmentor.com/3x3/beginner/0-letters-and-the-4-moves/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/3x3/beginner/1-white-cross/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/3x3/beginner/2-white-corners/</loc><lastmod>2026-12-21</lastmod></url>
@@ -34,7 +34,7 @@
   <url><loc>https://twistmentor.com/clock/beginner/1-parts/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/clock/beginner/3-cross-on-the-first-side/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/clock/beginner/5-corners/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://twistmentor.com/2x2/beginner/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://twistmentor.com/2x2/beginner/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://twistmentor.com/2x2/beginner/1-white-layer/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/2x2/beginner/2-yellow-pieces-to-their-places/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/2x2/beginner/3-turn-the-yellow-pieces/</loc><lastmod>2026-12-21</lastmod></url>
@@ -88,11 +88,11 @@
   <url><loc>https://twistmentor.com/4x4/yau/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/megaminx/s2l/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/pyraminx/1-flip/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://twistmentor.com/algs/f2l/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://twistmentor.com/algs/2-look-oll/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://twistmentor.com/algs/oll/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://twistmentor.com/algs/2-look-pll/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://twistmentor.com/algs/pll/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://twistmentor.com/algs/f2l/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/algs/2-look-oll/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/algs/oll/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/algs/2-look-pll/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/algs/pll/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://twistmentor.com/algs/winter-variation/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/algs/coll/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/algs/ollcp/</loc><lastmod>2026-12-21</lastmod></url>
@@ -128,7 +128,7 @@
   <url><loc>https://twistmentor.com/algs/skewb-course-cases/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/algs/megaminx-course-cases/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/algs/square-1-course-cases/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://twistmentor.com/algs/2x2-ortega/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://twistmentor.com/algs/2x2-ortega/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://twistmentor.com/algs/2x2-cll/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/algs/2x2-eg1/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/algs/2x2-eg2/</loc><lastmod>2026-12-21</lastmod></url>
@@ -157,6 +157,15 @@
   <url><loc>https://twistmentor.com/algs/square-1-ep/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/algs/square-1-parity/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twistmentor.com/algs/square-1-obl/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://twistmentor.com/print/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/print/beginner/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/print/2x2-beginner/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/print/2-look-oll/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/print/2-look-pll/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/print/oll/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/print/pll/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/print/f2l/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://twistmentor.com/print/2x2-ortega/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://twistmentor.com/timer/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://twistmentor.com/solver/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://twistmentor.com/cross-solver/</loc><lastmod>2026-12-22</lastmod></url>

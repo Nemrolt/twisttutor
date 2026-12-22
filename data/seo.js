@@ -9,6 +9,7 @@
   const BRAND = 'TwistMentor';
   const L = {
     en: {
+      print: "{X} Algorithms PDF: Free Printable Sheet", printD: "A free printable sheet with all {N} {X} cases: a picture and an algorithm for each. Print it or save it as a PDF, A4 or US Letter. No sign-up.", printCourse: "{P} Cheat Sheet PDF: Free Printable Beginner Guide", printCourseD: "A free printable cheat sheet for the {P} beginner method: every step with its pictures and algorithms. Print it or save it as a PDF, A4 or US Letter.", printHub: "Printable Rubik's Cube Algorithm Sheets (PDF), Free", printHubD: "Free printable sheets for the Rubik's Cube: the beginner method, 2-Look OLL and PLL, OLL, PLL, F2L and the 2x2. Print them or save them as PDFs.",
       cube: "Rubik's Cube", cube3: "Rubik's Cube (3x3)",
       home: "TwistMentor: Learn the Rubik's Cube and Other Puzzles Free",
       homeD: "Free step-by-step courses, {algs} algorithms, a trainer, a timer and a camera solver for the Rubik's Cube, 2x2, Pyraminx and more. No sign-up, no ads.",
@@ -48,6 +49,7 @@
       },
     },
     de: {
+      print: "{X} Algorithmen PDF: kostenloses Blatt zum Ausdrucken", printD: "Ein kostenloses Blatt mit allen {N} {X}-Fällen: zu jedem ein Bild und ein Algorithmus. Ausdrucken oder als PDF speichern, A4 oder US Letter. Ohne Anmeldung.", printCourse: "{P} Spickzettel PDF: kostenlose Anleitung für Anfänger zum Ausdrucken", printCourseD: "Ein kostenloser Spickzettel für die Anfängermethode ({P}): jeder Schritt mit Bildern und Algorithmen. Ausdrucken oder als PDF speichern, A4 oder US Letter.", printHub: "Zauberwürfel Algorithmen zum Ausdrucken (PDF), kostenlos", printHubD: "Kostenlose Blätter zum Ausdrucken: die Anfängermethode, 2-Look OLL und PLL, OLL, PLL, F2L und der 2x2. Ausdrucken oder als PDF speichern.",
       cube: 'Zauberwürfel', cube3: 'Zauberwürfel (3x3)',
       home: 'TwistMentor: Zauberwürfel und andere Puzzles kostenlos lernen',
       homeD: 'Kostenlose Kurse Schritt für Schritt, {algs} Algorithmen, Trainer, Timer und Kamera-Löser für den Zauberwürfel, 2x2, Pyraminx und mehr. Ohne Anmeldung, ohne Werbung.',
@@ -87,6 +89,7 @@
       },
     },
     es: {
+      print: "Algoritmos {X} en PDF: hoja gratis para imprimir", printD: "Una hoja gratis con los {N} casos de {X}: una imagen y un algoritmo para cada uno. Imprímela o guárdala como PDF, A4 o carta. Sin registro.", printCourse: "Chuleta del {P} en PDF: guía para principiantes gratis para imprimir", printCourseD: "Una chuleta gratis para el método de principiantes ({P}): cada paso con sus imágenes y algoritmos. Imprímela o guárdala como PDF, A4 o carta.", printHub: "Hojas de algoritmos del cubo de Rubik para imprimir (PDF), gratis", printHubD: "Hojas gratis para imprimir: el método de principiantes, 2-Look OLL y PLL, OLL, PLL, F2L y el 2x2. Imprímelas o guárdalas como PDF.",
       cube: 'cubo de Rubik', cube3: 'Cubo de Rubik (3x3)',
       home: 'TwistMentor: aprende el cubo de Rubik y otros puzles gratis',
       homeD: 'Cursos gratis paso a paso, {algs} algoritmos, entrenador, cronómetro y solucionador con cámara para el cubo de Rubik, 2x2, Pyraminx y más. Sin registro ni anuncios.',
@@ -126,6 +129,7 @@
       },
     },
     pt: {
+      print: "Algoritmos {X} em PDF: folha grátis para imprimir", printD: "Uma folha grátis com os {N} casos de {X}: uma imagem e um algoritmo para cada um. Imprima ou salve como PDF, A4 ou Carta. Sem cadastro.", printCourse: "Cola do {P} em PDF: guia para iniciantes grátis para imprimir", printCourseD: "Uma cola grátis para o método para iniciantes ({P}): cada passo com imagens e algoritmos. Imprima ou salve como PDF, A4 ou Carta.", printHub: "Folhas de algoritmos do cubo mágico para imprimir (PDF), grátis", printHubD: "Folhas grátis para imprimir: o método para iniciantes, 2-Look OLL e PLL, OLL, PLL, F2L e o 2x2. Imprima ou salve como PDF.",
       cube: 'cubo mágico', cube3: 'Cubo mágico (3x3)',
       home: 'TwistMentor: aprenda o cubo mágico e outros quebra-cabeças grátis',
       homeD: 'Cursos grátis passo a passo, {algs} algoritmos, treinador, cronômetro e solucionador com câmera para o cubo mágico, 2x2, Pyraminx e mais. Sem cadastro, sem anúncios.',
@@ -165,6 +169,7 @@
       },
     },
     vi: {
+      print: "Công thức {X} PDF: bảng in miễn phí", printD: "Một bảng in miễn phí với tất cả {N} trường hợp {X}: mỗi trường hợp có hình và một công thức. In ra hoặc lưu thành PDF, khổ A4 hoặc Letter. Không cần đăng ký.", printCourse: "Bảng tóm tắt {P} PDF: hướng dẫn cho người mới, in miễn phí", printCourseD: "Một bảng tóm tắt miễn phí cho cách giải của người mới ({P}): mỗi bước có hình và công thức. In ra hoặc lưu thành PDF, khổ A4 hoặc Letter.", printHub: "Bảng công thức Rubik để in (PDF), miễn phí", printHubD: "Các bảng in miễn phí: cách giải cho người mới, 2-Look OLL và PLL, OLL, PLL, F2L và 2x2. In ra hoặc lưu thành PDF.",
       cube: 'rubik 3x3', cube3: 'Rubik 3x3',
       home: 'TwistMentor: học giải rubik và các khối xoay khác miễn phí',
       homeD: 'Khóa học miễn phí từng bước, {algs} công thức, công cụ luyện tập, đồng hồ bấm giờ và giải rubik bằng camera cho rubik 3x3, 2x2, Pyraminx và nhiều hơn. Không cần đăng ký, không quảng cáo.',
@@ -204,6 +209,7 @@
       },
     },
     hi: {
+      print: "{X} एल्गोरिदम PDF: मुफ़्त प्रिंट करने वाली शीट", printD: "सभी {N} {X} केस की मुफ़्त शीट: हर केस की तस्वीर और एक एल्गोरिदम। प्रिंट करें या PDF के रूप में सेव करें, A4 या US Letter। साइन-अप नहीं।", printCourse: "{P} चीट शीट PDF: शुरुआती लोगों के लिए मुफ़्त गाइड", printCourseD: "{P} के शुरुआती तरीके की मुफ़्त चीट शीट: हर चरण अपनी तस्वीरों और एल्गोरिदम के साथ। प्रिंट करें या PDF के रूप में सेव करें, A4 या US Letter।", printHub: "रूबिक क्यूब एल्गोरिदम शीट प्रिंट के लिए (PDF), मुफ़्त", printHubD: "प्रिंट करने के लिए मुफ़्त शीट: शुरुआती तरीका, 2-Look OLL और PLL, OLL, PLL, F2L और 2x2। प्रिंट करें या PDF के रूप में सेव करें।",
       cube: 'रूबिक क्यूब', cube3: 'रूबिक क्यूब (3x3)',
       home: 'TwistMentor: रूबिक क्यूब और दूसरी पज़ल मुफ़्त सीखें',
       homeD: 'मुफ़्त कोर्स कदम दर कदम, {algs} एल्गोरिदम, ट्रेनर, टाइमर और कैमरा सॉल्वर: रूबिक क्यूब, 2x2, पिरामिंक्स और भी बहुत कुछ के लिए। बिना साइन-अप, बिना विज्ञापन।',
@@ -243,6 +249,7 @@
       },
     },
     zh: {
+      print: "{X}公式PDF：免费打印表", printD: "免费打印表，包含全部{N}个{X}情况：每个情况都有图片和一个公式。可以打印或保存为PDF，A4或US Letter。无需注册。", printCourse: "{P}速查表PDF：免费打印的入门指南", printCourseD: "{P}入门方法的免费速查表：每一步都有图片和公式。可以打印或保存为PDF，A4或US Letter。", printHub: "魔方公式打印表（PDF），免费", printHubD: "免费打印表：入门方法、两步OLL和PLL、OLL、PLL、F2L和二阶。可以打印或保存为PDF。",
       cube: '魔方', cube3: '三阶魔方',
       home: 'TwistMentor：免费学魔方和其他异形魔方',
       homeD: '免费的分步教程、{algs}个公式、训练器、计时器和摄像头还原工具，适用于三阶魔方、二阶、金字塔等。无需注册，没有广告。',
@@ -282,6 +289,7 @@
       },
     },
     ja: {
+      print: "{X}手順PDF：無料で印刷できるシート", printD: "{X}の全{N}ケースを載せた無料シート：各ケースに図と手順がひとつずつ。印刷するか、PDFとして保存できます（A4またはUSレター）。登録不要。", printCourse: "{P}早見表PDF：無料で印刷できる初心者ガイド", printCourseD: "{P}の初心者向け解き方の無料早見表：各ステップに図と手順。印刷するか、PDFとして保存できます（A4またはUSレター）。", printHub: "ルービックキューブ手順シート（PDF）、無料で印刷", printHubD: "無料で印刷できるシート：初心者向け解き方、2-Look OLLとPLL、OLL、PLL、F2L、2x2。印刷するか、PDFとして保存できます。",
       cube: 'ルービックキューブ', cube3: 'ルービックキューブ（3x3）',
       home: 'TwistMentor：ルービックキューブと他のパズルを無料で学ぶ',
       homeD: '無料のステップごとのコース、{algs}の手順、トレーナー、タイマー、カメラで解くツール。ルービックキューブ、2x2、ピラミンクスなどに対応。登録不要、広告なし。',
@@ -377,6 +385,13 @@
         const s = r.set, k = r.kase, X = setName(s, site, t), A = firstAlg(k), K = t(stripParen(k.n));
         title = fill(k.h ? w.caseTip : w.case, { K, X }); d = fill(w.caseD, { K, X, P: P(r.puzzle), A, m: moveCount(A) });
         index = !!ctx.casePasses && ctx.casePasses(s, k);
+        break;
+      }
+      case 'printhub': title = w.printHub; d = w.printHubD; break;
+      case 'print': {
+        if (r.set) { const s = r.set, N = s.g.reduce((a, g) => a + g.c.length, 0), X = setName(s, site, t); title = fill(w.print, { X }); d = fill(w.printD, { X, N }); }
+        else { const PP = r.puzzle === '3x3' ? (lang === 'en' ? "Rubik's Cube" : w.cube3) : P(r.puzzle); title = fill(w.printCourse, { P: PP }); d = fill(w.printCourseD, { P: PP }); }
+        if (lang === 'en' && title.length > 60) title = title.replace(': Free Printable Sheet', ': Free Printable');
         break;
       }
       case 'tool': { const x = w.tools[r.tool] || L.en.tools[r.tool]; title = x[0]; d = x[1]; index = !['FAV', 'GUIDE'].includes(r.tool); break; }

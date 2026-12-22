@@ -13,6 +13,7 @@ BLD: 'blindfolded', 'BLD-3style': 'blindfolded-3-style', FMC: 'fewest-moves', Cl
 const SET_SLUG = { 'Skewb-Sarah': 'skewb-advanced', 'LEG-1': '2x2-leg-1', TCLL: '2x2-tcll',
 'COLL-OH': 'oh-coll', 'CMLL-OH': 'oh-cmll' }; // one-handed sets: 'oh-' in front, like oh-oll and oh-pll
 const CASE_SETS = ['PLL', 'OLL', '2-Look-OLL', '2-Look-PLL'];
+const PRINT_SHEETS = { courses: ['Beginner', '2x2'], sets: ['2-Look-OLL', '2-Look-PLL', 'OLL', 'PLL', 'F2L', '2x2-Ortega'] };
 const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'cross-solver/', TRAIN: 'trainer/', DRILL: 'move-practice/', PLAY: 'free-play/', ANALYZE: 'solve-analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
 const PAGES = { 'about/': 'about', 'how-we-make-this/': 'how', 'contact/': 'contact', 'privacy/': 'privacy', 'site-notice/': 'notice', 'algs/': 'algs', 'notation/': 'notation', '3x3/methods/': 'methods', 'find-my-case/': 'findcase', 'challenge/': 'challenge', 'me/': 'me',
 'the-cube/': 'cube', 'rubiks-cube-history/': 'cube-history', 'rubiks-cube-pop-culture/': 'cube-pop-culture', 'speedcubing/': 'cube-speedcubing', 'rubiks-cube-world-record/': 'cube-world-record', 'fastest-woman-rubiks-cube/': 'cube-fastest-woman' };
@@ -63,6 +64,11 @@ for (const s of sets) {
 add(setPath(s), { kind: 'set', set: s, puzzle: site.famOf(s) });
 if (hasCasePages(s)) for (const g of s.g) for (const k of g.c) add(casePath(s, k), { kind: 'case', set: s, group: g, kase: k, puzzle: site.famOf(s) });
 }
+add('print/', { kind: 'printhub' });
+const printPaths = new Map();
+for (const id of PRINT_SHEETS.courses) { const c = courses.find((x) => courseId(x) === id); if (c) { const p = 'print/' + (id === 'Beginner' ? 'beginner' : puzzleSlug(famC(c)) + '-beginner') + '/'; printPaths.set(c, p); add(p, { kind: 'print', course: c, puzzle: famC(c) }); } }
+for (const id of PRINT_SHEETS.sets) { const s = sets.find((x) => x.id === id); if (s) { const p = 'print/' + setSlug(s) + '/'; printPaths.set(s, p); add(p, { kind: 'print', set: s, puzzle: site.famOf(s) }); } }
+const printPath = (x) => printPaths.get(x) || null;
 for (const [id, p] of Object.entries(TOOLS)) add(p, { kind: 'tool', tool: id });
 for (const [p, id] of Object.entries(PAGES)) add(p, { kind: 'page', page: id });
 add('buying-guide/', { kind: 'gear', view: 'home', id: '' });
@@ -108,7 +114,7 @@ return pr ? 'buying-guide/' + slug(pr.cat) + '/#' + slug(pr.id) : null;
 }
 return null;
 }
-return { coursePath, setPath, setSlug, casePath, caseSlugs, hasCasePages, stepPath, stepSlug, stepAnchor, hasStepPage, stepNum, famC, resolve, fromHash, gearPaths, all: () => [...byPath.values()], byPath };
+return { printPath, coursePath, setPath, setSlug, casePath, caseSlugs, hasCasePages, stepPath, stepSlug, stepAnchor, hasStepPage, stepNum, famC, resolve, fromHash, gearPaths, all: () => [...byPath.values()], byPath };
 }
 const MOVED = {
 '5x5/beginner/2-first-two-centres/': '5x5/beginner/1-white-centre/',

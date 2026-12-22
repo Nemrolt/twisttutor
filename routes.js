@@ -20,6 +20,8 @@
     'COLL-OH': 'oh-coll', 'CMLL-OH': 'oh-cmll' }; // one-handed sets: 'oh-' in front, like oh-oll and oh-pll
   // the sets whose cases get an address of their own (site-plan §1.3, batch 1); the others show all cases on the set page
   const CASE_SETS = ['PLL', 'OLL', '2-Look-OLL', '2-Look-PLL'];
+  // the printable sheets that get a page of their own (print/<word>/)
+  const PRINT_SHEETS = { courses: ['Beginner', '2x2'], sets: ['2-Look-OLL', '2-Look-PLL', 'OLL', 'PLL', 'F2L', '2x2-Ortega'] };
   // the tool screens of the app (ids of app.js) -> address
   const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'cross-solver/', TRAIN: 'trainer/', DRILL: 'move-practice/', PLAY: 'free-play/', ANALYZE: 'solve-analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
   // pages the app has no screen of its own for: the pre-made page stays on screen
@@ -78,6 +80,13 @@
       add(setPath(s), { kind: 'set', set: s, puzzle: site.famOf(s) });
       if (hasCasePages(s)) for (const g of s.g) for (const k of g.c) add(casePath(s, k), { kind: 'case', set: s, group: g, kase: k, puzzle: site.famOf(s) });
     }
+    // printable sheets with a "... pdf" search behind them (site-plan §1.1, keywords #4, #12-17): a page each that explains the
+    // sheet and opens it (print.html: print, or save as PDF); every other set and course prints from its own page in the app
+    add('print/', { kind: 'printhub' });
+    const printPaths = new Map();
+    for (const id of PRINT_SHEETS.courses) { const c = courses.find((x) => courseId(x) === id); if (c) { const p = 'print/' + (id === 'Beginner' ? 'beginner' : puzzleSlug(famC(c)) + '-beginner') + '/'; printPaths.set(c, p); add(p, { kind: 'print', course: c, puzzle: famC(c) }); } }
+    for (const id of PRINT_SHEETS.sets) { const s = sets.find((x) => x.id === id); if (s) { const p = 'print/' + setSlug(s) + '/'; printPaths.set(s, p); add(p, { kind: 'print', set: s, puzzle: site.famOf(s) }); } }
+    const printPath = (x) => printPaths.get(x) || null;
     for (const [id, p] of Object.entries(TOOLS)) add(p, { kind: 'tool', tool: id });
     for (const [p, id] of Object.entries(PAGES)) add(p, { kind: 'page', page: id });
 
@@ -130,7 +139,7 @@
       }
       return null;
     }
-    return { coursePath, setPath, setSlug, casePath, caseSlugs, hasCasePages, stepPath, stepSlug, stepAnchor, hasStepPage, stepNum, famC, resolve, fromHash, gearPaths, all: () => [...byPath.values()], byPath };
+    return { printPath, coursePath, setPath, setSlug, casePath, caseSlugs, hasCasePages, stepPath, stepSlug, stepAnchor, hasStepPage, stepNum, famC, resolve, fromHash, gearPaths, all: () => [...byPath.values()], byPath };
   }
 
   // old addresses -> the page that has the same now (the 5x5 and 6x6 steps got new numbers and names in v62 and v63, the Megaminx steps in v65, the Pyraminx steps in v66).
