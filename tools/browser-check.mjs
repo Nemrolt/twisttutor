@@ -109,6 +109,10 @@ async function visit(c) {
     await S('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     await S('Page.navigate', { url: c.offline });
     if (!(await until(c.offlineReady, 20000))) problems.push('offline page did not open: ' + (await ev('document.body.innerText.slice(0, 160)').catch(() => '?')));
+    for (const st of c.offlineSteps || []) { // still offline: parts fetched when first used must come from the offline copy
+      try { if (st.do) await ev(st.do); if (st.wait && !(await until(st.wait, st.ms || 15000))) problems.push('offline step "' + st.name + '": not reached'); }
+      catch (e) { problems.push('offline step "' + st.name + '": ' + e.message.split('\n')[0]); }
+    }
     await S('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   }
   await sleep(300);
@@ -180,6 +184,22 @@ function cases(origin, base) {
   list.push({ name: `${base} desktop en solve 4x4 (loads solvers)`, url: u(''), storage: {}, ready: appUp,
     steps: [{ name: 'open solve', do: 'window.__tt.selectSet(window.__tt.FULL), true', wait: "[...document.querySelectorAll('#train button')].some((b) => b.textContent === '4x4')" },
       { name: 'choose 4x4', do: "[...document.querySelectorAll('#train button')].find((b) => b.textContent === '4x4').click(), true", wait: "!!window.Solver4 && window.__tt.X.size === 4" }] });
+  // parts fetched when first used (tt-load.js PARTS: findcase, analyze, duel, bld): each opens online, and offline after one visit
+  const PLLSET = "window.__tt.ALGSETS.find((s) => s.id === 'PLL')";
+  list.push({ name: `${base} desktop en blindfolded tools load when used`, url: u('3x3/blindfolded/'), storage: {}, ready: appUp,
+    steps: [{ name: 'letter tool drawn', wait: "!!window.BLD && !!document.querySelector('#cases .tool canvas')" }] });
+  list.push({ name: `${base} desktop en find my case loads when used`, url: u('algs/pll/'), storage: {}, ready: appUp,
+    steps: [{ name: 'answer shown', do: `window.__tt.X.st = window.Solver.SOLVED.slice(), window.__tt.openFind(${PLLSET}), true`, wait: "!!window.FindCase && document.querySelectorAll('#cases *').length > 20" }] });
+  list.push({ name: `${base} desktop en solve analysis from a link`, url: u('') + "#solve=R_U~U-_R-~1234", storage: {}, ready: appUp,
+    steps: [{ name: 'analysis shown', wait: '!!window.SolveAnalysis && !!window.__tt.A.r' }] });
+  list.push({ name: `${base} desktop en duel link`, url: u('') + '#duel?p=3x3&s=R+U+F&t=12345&id=abcd1234', storage: {}, ready: appUp,
+    steps: [{ name: 'challenge window', wait: "!!window.Duel && !!document.querySelector('.duel')" }] });
+  list.push({ name: `${base} desktop en offline: parts used for the first time`, url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, offline: u('3x3/blindfolded/'),
+    offlineReady: "document.documentElement.classList.contains('tt-ready') && !!window.BLD && !!document.querySelector('#cases .tool canvas')",
+    offlineSteps: [
+      { name: 'find my case', do: `window.__tt.X.st = window.Solver.SOLVED.slice(), window.__tt.openFind(${PLLSET}), true`, wait: '!!window.FindCase' },
+      { name: 'solve analysis', do: "window.__tt.analyseSolve('R U', \"U' R'\", '', null), true", wait: '!!window.SolveAnalysis && !!window.__tt.A.r' },
+      { name: 'duel', do: "window.TT.need('duel'), true", wait: '!!window.Duel' }] });
   list.push({ name: `${base} desktop en search finds a product`, url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp,
     steps: [{ name: 'search', do: 'window.__tt.openSearch(), true', wait: "!!window.GEAR" }] });
   list.push({ name: `${base} desktop en print sheet`, url: u('print.html?set=PLL'), storage: {}, ready: "document.documentElement.getAttribute('data-ready') === '1'",

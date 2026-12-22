@@ -686,7 +686,7 @@
       };
       add('+2', last.p === 2, () => { last.p = last.p === 2 ? 0 : 2; });
       add('DNF', last.p === 'dnf', () => { last.p = last.p === 'dnf' ? 0 : 'dnf'; });
-      if (last.sc && eff(last) !== Infinity && window.Duel.PUZ.includes(T.puzzle)) add('Challenge a friend with this time', false, () => { sendDuel({ p: T.puzzle, s: last.sc, t: Math.round(eff(last)) }); return false; });
+      if (last.sc && eff(last) !== Infinity && window.Duel && window.Duel.PUZ.includes(T.puzzle)) add('Challenge a friend with this time', false, () => { sendDuel({ p: T.puzzle, s: last.sc, t: Math.round(eff(last)) }); return false; });
       add('Delete', false, () => { if (!window.confirm(tr('Delete this time?'))) return false; r.solves.shift(); T.shown = false; });
     }
   }
@@ -938,7 +938,7 @@
       };
       btn('+2 seconds', '', s.p === 2, 'Add or remove a 2 second penalty', 'p', () => { s.p = s.p === 2 ? 0 : 2; });
       btn('Did not finish', 'DNF', s.p === 'dnf', 'Mark as did not finish', 'd', () => { s.p = s.p === 'dnf' ? 0 : 'dnf'; });
-      if (i === 0 && timerView() === 'simple' && s.sc && eff(s) !== Infinity && window.Duel.PUZ.includes(T.puzzle)) btn('Challenge a friend', '', null, 'Challenge a friend with this time', 'c', () => { sendDuel({ p: T.puzzle, s: s.sc, t: Math.round(eff(s)) }); return false; });
+      if (i === 0 && timerView() === 'simple' && s.sc && eff(s) !== Infinity && window.Duel && window.Duel.PUZ.includes(T.puzzle)) btn('Challenge a friend', '', null, 'Challenge a friend with this time', 'c', () => { sendDuel({ p: T.puzzle, s: s.sc, t: Math.round(eff(s)) }); return false; });
       btn('Delete', '', null, 'Delete this time', 'x', () => {
         if (!window.confirm(tr('Delete this time?'))) return false;
         r.solves.splice(i, 1); if (i === 0) T.shown = false;
@@ -1902,6 +1902,7 @@
   function courseTool(kind) {
     const box = document.createElement('div');
     box.className = 'tool';
+    if (!window.BLD) { withPart('bld', () => !!window.BLD, () => { if (box.isConnected) box.replaceWith(courseTool(kind)); }); return box; } // bld.js comes when first needed
     const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || box).appendChild(e); return e; };
     const B = window.BLD;
     if (kind === 'net') { // the six sides laid flat, with the letter of every sticker
@@ -2358,6 +2359,14 @@
   // ---------- solve analysis: replay a typed 3x3 solve and split it into the CFOP steps ----------
   const COLOUR_WORD = { '#ffd500': 'Yellow', '#f4f4f4': 'White', '#1565d8': 'Blue', '#1faa4b': 'Green', '#d92b2b': 'Red', '#ff8a1c': 'Orange' };
   let anCases = false;
+  // parts fetched when first used (tt-load.js): solve analysis, find my case, duel, blindfolded tools. The service worker saves them
+  // at install, so they work offline too. ok: the global the part sets; then fn runs (at once if it is there already)
+  const withPart = (part, ok, fn) => {
+    if (ok()) { fn(); return; }
+    (window.TT ? window.TT.need(part) : Promise.reject(new Error('no loader'))).then(() => { if (ok()) fn(); },
+      () => toast('This part of the app could not be loaded. Check your internet connection and try again.'));
+  };
+  const withAnalysis = (fn) => withPart('analyze', () => !!window.SolveAnalysis, fn);
   function anRun(msg) {
     const SA = window.SolveAnalysis;
     if (!anCases) { // the site's own OLL and PLL cases, for naming the case that came up
@@ -2403,13 +2412,13 @@
     selectSet(ANALYZE);
     if (!m) { toast('This solve link cannot be read.'); return; }
     A.scr = dec(m[1]); A.sol = dec(m[2]); A.time = m[3] ? (m[3] / 100).toFixed(2) : ''; A.at = null;
-    if (anRun(null)) buildList(); else toast('This solve link cannot be read.');
+    withAnalysis(() => { if (anRun(null)) buildList(); else toast('This solve link cannot be read.'); });
   }
   function analyseSolve(scr, sol, time, at) { // from the Timer or Free play
     A.scr = scr || ''; A.sol = sol || ''; A.time = time || ''; A.at = at || null; A.r = null;
     if (S.set !== ANALYZE && !S.page) { A.from = S.set === PLAY ? PLAY : TIMER; A.prevTt = history.state && history.state.tt; } // where "Back" leads
     selectSet(ANALYZE);
-    if (A.sol) { anRun(null); buildList(); }
+    if (A.sol) withAnalysis(() => { anRun(null); buildList(); });
   }
   function startAnalyse() {
     setPlaying(false);
@@ -2461,7 +2470,7 @@
     const seg = el('div', 'seg');
     seg.style.margin = '8px 0';
     const msg = el('small', 'anmsg');
-    el('button', 'btn go', '📊 Analyse', seg).onclick = () => { if (anRun(msg)) { buildList(); collapseSheetTo(1); } };
+    el('button', 'btn go', '📊 Analyse', seg).onclick = () => withAnalysis(() => { if (anRun(msg)) { buildList(); collapseSheetTo(1); } });
     el('button', 'btn', 'Clear', seg).onclick = () => { A.scr = A.sol = A.time = ''; A.at = null; A.r = null; startAnalyse(); };
     const r = A.r;
     if (!r) { box.appendChild(wrap); return; }
@@ -3026,7 +3035,7 @@
   // ---------- find my case ----------
   // On a 3x3 set page: the learner scans or enters their cube (the colour entry of the Solve tab), findcase.js names the case of
   // this set it shows, or says why none fits. FIND.set: the set the colour entry is open for; FIND.res: the answer shown on the set page.
-  const FC = window.FindCase;
+  let FC = window.FindCase || null; // fetched when "Find my case" is first used (withPart)
   // Find my case: for cases whose picture greys the pieces that do not matter, one line under the answer says so and what comes next
   const GREY_NOTE = {
     eoll: 'Only the edges count now. The corners on your cube may look different from the picture: that is fine. Do the moves, then scan again to find your corner case.',
@@ -3047,7 +3056,9 @@
   }
   const FIND = { set: null, res: null, going: false };
   const fillIn = (text, ...parts) => tr(text).replace(/\{(\d)\}/g, (m, i) => parts[i - 1]); // a sentence with changing parts, translated
-  const findOk = (set) => !!(FC && ALGSETS.includes(set) && FC.supported(set));
+  // the sets findcase.js knows (its CFG; test/findcase-test.js checks this list), so the button shows before findcase.js is fetched
+  const FIND_SETS = ['F2L', 'OLL', 'OH-OLL', '2-Look-OLL', 'OCLL', 'PLL', 'OH-PLL', '2-Look-PLL', 'Winter-Variation', 'Summer-Variation', 'VLS', 'VHLS', 'ZBLS', 'CLS', 'ELS', 'TSLE', 'TTLL', 'COLL', 'COLL-OH', 'OLLCP', 'ZBLL', '2GLL', 'ELL', 'OELLCP', 'CMLL', 'CMLL-OH', '2-Look-CMLL', 'SBLS'];
+  const findOk = (set) => !!(ALGSETS.includes(set) && FIND_SETS.includes(set.id));
   function startFind(set) {
     FIND.set = set; FIND.res = null; FIND.going = true;
     X.puz = null; X.size = 3; X.result = null; X.msg = '';
@@ -3074,6 +3085,7 @@
     openFind(set);
   }
   function openFind(set) { // show the answer for this set (also used for "Show it in" another set)
+    if (!FC) { withPart('findcase', () => !!window.FindCase, () => { FC = window.FindCase; openFind(set); }); return; }
     FIND.set = null;
     FIND.res = { set, r: FC.explain(set, X.st.slice(), ALGSETS) };
     selectSet(set);
@@ -3867,16 +3879,22 @@
   };
   new MutationObserver(swapHeading).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   swapHeading();
-  let homeText = null; // the pre-made home page's overview, moved under the app's home (real text and links, as search engines read them)
-  const homeOverview = () => {
-    if (!homeText) {
-      const pre = $('pre'), made = document.documentElement.getAttribute('data-tt-path');
-      if (!pre || !RT || made !== window.TT_ROUTES.withLang(LANG, '')) return null;
-      homeText = document.createElement('section'); homeText.className = 'pretext';
-      [...pre.children].forEach((e) => { if (e.tagName !== 'H1' && !e.matches('div.h1, nav, .crumbs')) homeText.appendChild(e); });
+  // the pre-made page's text, moved under the app's screen of the same address (the home, the trainer, the timer and the other tools):
+  // real text and links, as search engines read them. Only the page that was opened has it; made once, then moved along.
+  let preText = null, preTextAt = null;
+  const preOverview = (path) => {
+    if (preTextAt === null) {
+      const pre = $('pre');
+      preTextAt = pre && RT ? document.documentElement.getAttribute('data-tt-path') || '' : false;
+      if (preTextAt !== false) {
+        preText = document.createElement('section'); preText.className = 'pretext';
+        [...pre.children].forEach((e) => { if (e.tagName !== 'H1' && !e.matches('div.h1, nav, .crumbs')) preText.appendChild(e); });
+      }
     }
-    return homeText;
+    return preText && preTextAt === window.TT_ROUTES.withLang(LANG, path) ? preText : null;
   };
+  const homeOverview = () => preOverview('');
+  const toolOverview = (box) => { const o = preOverview(routeNow()); if (o) (S.set === TIMER && timerView() === 'simple' && $('tafter') ? $('tafter') : box).appendChild(o); }; // the simple timer hides the list: under the times
   function buildHome(box) {
     const wrap = document.createElement('div');
     wrap.className = 'home';
@@ -5893,13 +5911,13 @@
     { const f = $('coursefloat'); if (f) f.remove(); }
     if (RET && RET.to !== S.set && RET.set !== S.set) RET = null; // left that screen some other way: no way back any more
     if (RET && RET.to === S.set) courseBackBar(box);
-    if (S.set === SOLVER) { buildSolverPanel(box); return; }
-    if (S.set === DRILL) { buildDrillPanel(box); return; }
-    if (S.set === TIMER) { buildTimerPanel(box); return; }
-    if (S.set === PLAY) { buildPlayPanel(box); return; }
-    if (S.set === ANALYZE) { buildAnalysePanel(box); return; }
-    if (S.set === TRAIN) { buildTrainPanel(box); return; }
-    if (S.set === FULL) { buildFullPanel(box); return; }
+    if (S.set === SOLVER) { buildSolverPanel(box); toolOverview(box); return; }
+    if (S.set === DRILL) { buildDrillPanel(box); toolOverview(box); return; }
+    if (S.set === TIMER) { buildTimerPanel(box); toolOverview(box); return; }
+    if (S.set === PLAY) { buildPlayPanel(box); toolOverview(box); return; }
+    if (S.set === ANALYZE) { buildAnalysePanel(box); toolOverview(box); return; }
+    if (S.set === TRAIN) { buildTrainPanel(box); toolOverview(box); return; }
+    if (S.set === FULL) { buildFullPanel(box); toolOverview(box); return; }
     if (S.set === GUIDE) { buildGuidePanel(box); if (isPhone() && !guideOpen) { guideOpen = true; setTimeout(sheetUnderTabs); } return; }
     if (FIND.res && FIND.res.set === S.set && !q) findBox(box); // Find my case: the answer comes first
     if (SETS.includes(S.set) && !q) { // how much of this set is learned
@@ -5976,6 +5994,7 @@
         star.title = isFav ? 'Remove from favourites' : 'Add to favourites';
         star.onclick = (e) => { e.preventDefault(); e.stopPropagation(); toggleFav(k); };
         card.append(cv, k.n, star);
+        if (href && k.a && k.a[0]) { const al = document.createElement('span'); al.className = 'srhide'; al.textContent = ': ' + k.a[0].m; card.insertBefore(al, star); } // the algorithm, as on the pre-made page (read aloud, not shown on the small card)
         if (stat[favKey(k)]) { const dot = document.createElement('span'); dot.className = 'dot ' + stat[favKey(k)]; dot.title = stat[favKey(k)] === 'learned' ? 'Learned' : 'Learning'; card.appendChild(dot); }
         card.onclick = (e) => { e.preventDefault(); selectCase(k, g.n, card); showDetail(); };
         if (S.set === FAV) makeDraggable(card, k);
@@ -6096,6 +6115,7 @@
     $('train').textContent = '';
     stopTimer();
     document.body.classList.toggle('timer', T.on);
+    if (T.on && !window.Duel && window.TT) window.TT.need('duel').catch(() => { /* offline: no challenge button this time */ }); // the timer's "Challenge a friend"
     $('fav').style.visibility = P.on || D.on || T.on || X.on || F.on || A.on || set === GUIDE ? 'hidden' : '';
     $('search').style.display = P.on || D.on || T.on || Q.on || X.on || F.on || A.on || set === GUIDE || COURSES.includes(set) ? 'none' : '';
     if ($('findcase')) $('findcase').style.display = findOk(set) ? '' : 'none';
@@ -6338,8 +6358,15 @@
   const startSet = (last && [BEGIN, ...MORE, ...SETS].find((s) => s.id === last[0])) || (raw('tt-learnpuz') ? courseSet : BEGIN); // first visit: the beginner course; later: the course opened last time
   askList = !!pageOf(startSet) && wasList[pageOf(startSet)]; // the start is not a choice: keep how each page was left
   bootQuiet = true; selectSet(startSet, last && last[1]); bootQuiet = false;
-  const openDuel = () => { // a challenge link, or the result of one (duel.js reads both, and the old #duel=<seed>-<ms> links)
-    const d = window.Duel.read(location.hash);
+  const openDuel = () => { // duel.js comes when first needed; true = handled (or being handled)
+    if (window.Duel) return openDuelNow();
+    const h = location.hash;
+    if (!/[?&]r=/.test(h)) selectSet(TIMER); // a challenge opens on the timer: show it now, not after duel.js has come (a result is a window over any screen)
+    withPart('duel', () => !!window.Duel, () => { if (!openDuelNow(h)) showPage('home'); }); // the start may have changed the address meanwhile: the link as it came
+    return true;
+  };
+  const openDuelNow = (hash = location.hash) => { // a challenge link, or the result of one (duel.js reads both, and the old #duel=<seed>-<ms> links)
+    const d = window.Duel.read(hash);
     if (!d) return false;
     history.replaceState(history.state, '', location.pathname);
     if (d.bad) { toast('This challenge link cannot be read. Ask your friend to send it again.'); return false; }

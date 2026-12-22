@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v80';
+const CACHE = 'twistmentor-v81';
 // The files the app needs to start come from tt-load.js (one list for the page and for this worker). Parts that only one screen uses
 // (the buying guide, the camera scan, the 4x4/5x5/Megaminx solvers) are saved the first time they are used, like the language files.
 self.window = self; self.TT_MEASURE = true; // tt-load.js then only lists its files
@@ -9,7 +9,7 @@ importScripts('tt-load.js');
 const V = self.TT_FILE_V || {}; // file -> version (tools/build.mjs): the pages ask for app.js?v=..., so that is what is saved
 const withV = (f) => (V[f] ? 'v/' + V[f] + '/' + f : f); // the version is part of the path (v/<hash>/file)
 const FILES = ['./', 'index.html', 'tt-load.js', withV('app.css'), '404.html', 'manifest.json', 'icon.png', 'logo-mark.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'print.html', 'print/sheet.css', withV('data/seo.js')]
-  .concat(self.TT_PARTS.start.map(withV), self.TT_PARTS.print.filter((f) => self.TT_PARTS.start.indexOf(f) < 0).map(withV));
+  .concat(self.TT_PARTS.start.map(withV), (self.TT_PARTS.later || []).map(withV), self.TT_PARTS.print.filter((f) => self.TT_PARTS.start.indexOf(f) < 0).map(withV));
 const OPTIONAL = [];
 const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
 

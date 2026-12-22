@@ -1,4 +1,4 @@
-// Made by tools/build.mjs from 12 files. Do not edit: change the files themselves and run the build.
+// Made by tools/build.mjs from 8 files. Do not edit: change the files themselves and run the build.
 (function (root) {
 'use strict';
 const LANGS = ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
@@ -1103,74 +1103,6 @@ if (!still && !resting) { queued = true; requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
 } };
 ;
-(function () {
-const C = window.Cube;
-const DIR = { R: 0, L: 1, U: 2, D: 3, F: 4, B: 5 }, AX = { R: [0, 1], L: [0, -1], U: [1, 1], D: [1, -1], F: [2, 1], B: [2, -1] };
-const EDGES = { A: 'UB', B: 'UR', C: 'UF', D: 'UL', E: 'LU', F: 'LF', G: 'LD', H: 'LB', I: 'FU', J: 'FR', K: 'FD', L: 'FL',
-M: 'RU', N: 'RB', O: 'RD', P: 'RF', Q: 'BU', R: 'BL', S: 'BD', T: 'BR', U: 'DF', V: 'DR', W: 'DB', X: 'DL' };
-const CORNERS = { A: 'ULB', B: 'UBR', C: 'URF', D: 'UFL', E: 'LBU', F: 'LUF', G: 'LFD', H: 'LDB', I: 'FLU', J: 'FUR', K: 'FRD', L: 'FDL',
-M: 'RFU', N: 'RUB', O: 'RBD', P: 'RDF', Q: 'BRU', R: 'BUL', S: 'BLD', T: 'BDR', U: 'DLF', V: 'DFR', W: 'DRB', X: 'DBL' };
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWX'.split('');
-const key = (faces) => faces.split('').sort().join('');
-const posOf = (faces) => { const p = [0, 0, 0]; for (const f of faces) p[AX[f][0]] = AX[f][1]; return p; };
-function table(map) { // for each letter: the other letters of the same piece, in the order of the piece's faces as written
-const out = {};
-for (const l of LETTERS) {
-const faces = map[l], rest = [];
-for (let k = 1; k < faces.length; k++) { const want = faces.slice(k) + faces.slice(0, k); rest.push(LETTERS.find((m) => map[m] === want)); }
-out[l] = { faces, pos: posOf(faces), d: DIR[faces[0]], rest, piece: key(faces) };
-}
-return out;
-}
-const E = table(EDGES), K = table(CORNERS);
-function read(cubies, T) {
-const at = {};
-for (const l of LETTERS) {
-const t = T[l], cols = t.faces.split('').map((f) => C.facelet(cubies, t.pos, DIR[f], 'full'));
-at[l] = LETTERS.find((m) => T[m].piece === key(cols.join('')) && T[m].faces[0] === cols[0]);
-}
-return at;
-}
-function swap(at, T, b, x) { // the sticker at x goes to the buffer sticker b, and the other way round; the rest of the two pieces follows
-const B = [b].concat(T[b].rest), X = [x].concat(T[x].rest);
-for (let k = 0; k < B.length; k++) { const v = at[B[k]]; at[B[k]] = at[X[k]]; at[X[k]] = v; }
-}
-const solved = (at) => LETTERS.every((l) => at[l] === l);
-function memoFor(at0, T, b) { // one correct letter sequence
-const at = Object.assign({}, at0), out = [], mine = [b].concat(T[b].rest);
-for (let guard = 0; guard < 60 && !solved(at); guard++) {
-let t = at[b];
-if (mine.includes(t)) t = LETTERS.find((l) => !mine.includes(l) && at[l] !== l); // the buffer piece is home: start a new round at any piece that is still wrong
-out.push(t);
-swap(at, T, b, t);
-}
-return out;
-}
-function check(at0, T, b, letters) { // does this sequence solve these pieces? -> { ok, bad: index of a letter that cannot be used }
-const at = Object.assign({}, at0), mine = [b].concat(T[b].rest);
-for (let i = 0; i < letters.length; i++) {
-if (!T[letters[i]] || mine.includes(letters[i])) return { ok: false, bad: i };
-swap(at, T, b, letters[i]);
-}
-return { ok: solved(at), left: LETTERS.filter((l) => at[l] !== l).length / (b === 'B' ? 2 : 3) };
-}
-const T_PERM = "R U R' U' R' F R2 U' R' U' R U R' F'", Y_PERM = "R U' R' U' R U R' F' R U R' U' R' F R", PARITY = "R U' R' U' R U R D R' U' R D' R' U2 R' U'";
-const SETUP_E = { A: "Lw2 D' Lw2", C: 'Lw2 D Lw2', D: '', E: "L Dw' L", F: "Dw' L", G: "L' Dw' L", H: "Dw L'", I: "Lw D' L2", J: 'Dw2 L', K: 'Lw D L2', L: "L'",
-N: 'Dw L', O: "D' Lw D L2", P: "Dw' L'", Q: "Lw' D L2", R: 'L', S: "Lw' D' L2", T: "Dw2 L'", U: "D' L2", V: 'D2 L2', W: 'D L2', X: 'L2' };
-const SETUP_C = { B: "R D'", C: 'F', D: "F R'", F: 'F2', G: 'D2 R', H: 'D2', I: "F' D", J: 'F2 D', K: 'F D', L: 'D', M: "R'", N: 'R2', O: 'R', P: '',
-Q: "R' F", S: "D' R", T: "D'", U: "F'", V: "D' F'", W: "D2 F'", X: "D F'" };
-const undo = (text) => (text ? text.split(' ').reverse().map((m) => (/2$/.test(m) ? m : /'$/.test(m) ? m.slice(0, -1) : m + "'")).join(' ') : '');
-function turns(edges, corners) {
-const out = [];
-for (const l of edges) out.push(SETUP_E[l], T_PERM, undo(SETUP_E[l]));
-if (edges.length % 2) out.push(PARITY);
-for (const l of corners) out.push(SETUP_C[l], Y_PERM, undo(SETUP_C[l]));
-return out.filter(Boolean).join(' ');
-}
-window.BLD = { E, K, LETTERS, read, memoFor, check, turns, undo, T_PERM, Y_PERM, PARITY, SETUP_E, SETUP_C,
-edges: (cubies) => read(cubies, E), corners: (cubies) => read(cubies, K) };
-})();
-;
 (function (root) {
 'use strict';
 const C = root.Cube || require('./cube.js');
@@ -1318,218 +1250,6 @@ return { steps: steps.filter((x) => x.moves) };
 const api = { LOCS, SOLVED, loc, fromMoves, apply, permOf, check, solve };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.Solver = api;
-})(typeof window !== 'undefined' ? window : globalThis);
-;
-(function (root) {
-'use strict';
-const C = root.Cube || require('./cube.js');
-const V = root.Solver || require('./solver.js');
-const N = V.LOCS.length;
-const SOLVED = V.SOLVED;
-const DIR = { R: [1, 0, 0], L: [-1, 0, 0], U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1] };
-const CENTRE = {}; for (const f of 'RLUDFB') CENTRE[f] = V.loc(DIR[f], 'RLUDFB'.indexOf(f));
-const PIECES = [];
-{ const at = new Map(); V.LOCS.forEach((l, i) => { const k = l.p.join(); if (!at.has(k)) { at.set(k, { p: l.p, idx: [] }); PIECES.push(at.get(k)); } at.get(k).idx.push(i); });
-for (const q of PIECES) q.home = q.idx.map((i) => SOLVED[i]).sort().join(''); }
-const BYHOME = new Map(PIECES.map((q) => [q.home, q]));
-const perm = (text) => V.permOf(text);
-const ROTS = [];
-for (const a of ['', 'x', 'x2', "x'", 'z', "z'"]) for (const b of ['', 'y', 'y2', "y'"]) ROTS.push(perm((a + ' ' + b).trim()));
-const UP = ['', 'U', 'U2', "U'"].map(perm), MID = ['', 'M', 'M2', "M'"].map(perm);
-const apply = (s, p) => p.map((j) => s[j]);
-const relabel = (s) => { const m = {}; for (const f of 'RLUDFB') m[s[CENTRE[f]]] = f; return s.map((x) => m[x]); };
-const lettersOf = (cubies) => V.LOCS.map(({ p, d }) => C.facelet(cubies, p, d, 'full'));
-const kind = (h) => (h.length === 1 ? 'ctr' : h.length === 3 ? (h.includes('U') ? 'llc' : 'dc') : h.includes('U') ? 'lle' : h.includes('D') ? 'cross' : 'mid');
-const slotOf = (h) => (kind(h) === 'dc' ? h.replace('D', '') : kind(h) === 'mid' ? h : null); // 'FR' for the corner DFR and the edge FR
-const LEFT = ['DL', 'FL', 'BL', 'DFL', 'BDL', 'L'], RIGHT = ['DR', 'FR', 'BR', 'DFR', 'BDR', 'R']; // the two Roux blocks
-const spec = (name, fn) => { const m = {}; for (const q of PIECES) m[q.home] = fn(q.home, kind(q.home)); return { name, m }; };
-const SPECS = {
-all: spec('all', () => 'f'),
-oll: spec('oll', (h, k) => (k === 'llc' || k === 'lle' ? 't' : 'f')), // the first two layers solved, the top: only where its colour faces
-eoll: spec('eoll', (h, k) => (k === 'lle' ? 't' : k === 'llc' ? '.' : 'f')), // edges: only which way they face; corners do not matter
-cll: spec('cll', (h, k) => (k === 'lle' ? 't' : 'f')), // corners exactly, edges: only which way they face
-els: spec('els', (h, k) => (h === 'DFR' || k === 'llc' ? '.' : k === 'lle' ? 't' : 'f')), // the slot corner comes in the next step
-tsle: spec('tsle', (h, k) => (h === 'DFR' || k === 'llc' || k === 'lle' ? 't' : 'f')), // ZZ-CT: the five corners only by their twist
-cmll: spec('cmll', (h, k) => (LEFT.includes(h) || RIGHT.includes(h) || k === 'llc' ? 'f' : '.')),
-cmllo: spec('cmllo', (h, k) => (LEFT.includes(h) || RIGHT.includes(h) ? 'f' : k === 'llc' ? 't' : '.')),
-sbls: spec('sbls', (h) => (LEFT.includes(h) || RIGHT.includes(h) ? 'f' : '.')),
-};
-const F2LSPEC = {};
-const f2lSpec = (slots) => { const key = slots.slice().sort().join('+'); return F2LSPEC[key] || (F2LSPEC[key] = spec('f2l:' + key, (h, k) => (k === 'ctr' || k === 'cross' || (slotOf(h) && slots.includes(slotOf(h))) ? 'f' : '.'))); };
-function view(s, sp) {
-let out = '';
-for (const q of PIECES) {
-const t = q.idx.map((i) => s[i]), m = sp.m[t.slice().sort().join('')];
-if (m === 'f') out += t.join('');
-else if (m === 't') for (const x of t) out += x === 'U' || x === 'D' ? 'u' : 'x';
-else out += '..'.slice(0, t.length) + (t.length === 3 ? '.' : '');
-out += '|';
-}
-return out;
-}
-const g = (re, a, b) => (k, grp) => (re.test(grp) ? a : b);
-const CFG = {
-'F2L': { fam: 'cfop', need: 'cross', past: 'f2l', next: 'OLL', slot: true },
-'OLL': { fam: 'cfop', sp: 'oll', need: 'f2l', past: 'oll', next: 'PLL' },
-'OH-OLL': { fam: 'cfop', sp: 'oll', need: 'f2l', past: 'oll', next: 'OH-PLL' },
-'2-Look-OLL': { fam: 'cfop', sp: g(/edges/i, 'eoll', 'oll'), need: 'f2l', past: 'oll', next: '2-Look-PLL' },
-'OCLL': { fam: 'cfop', sp: 'oll', need: 'eo', past: 'oll', next: 'PLL' },
-'PLL': { fam: 'cfop', sp: 'all', need: 'oll', past: 'solved' },
-'OH-PLL': { fam: 'cfop', sp: 'all', need: 'oll', past: 'solved' },
-'2-Look-PLL': { fam: 'cfop', sp: g(/^Corners/, 'cll', 'all'), need: 'oll', past: 'solved' },
-'Winter-Variation': { fam: 'cfop', sp: 'oll', need: 'f2l1', past: 'f2l', next: 'PLL' },
-'Summer-Variation': { fam: 'cfop', sp: 'oll', need: 'f2l1', past: 'f2l', next: 'PLL' },
-'VLS': { fam: 'cfop', sp: 'oll', need: 'f2l1', past: 'f2l', next: 'PLL' },
-'VHLS': { fam: 'cfop', sp: 'eoll', need: 'f2l1', past: 'f2l', next: 'OCLL' },
-'ZBLS': { fam: 'cfop', sp: 'eoll', need: 'f2l1', past: 'f2l', next: 'ZBLL' },
-'CLS': { fam: 'cfop', sp: 'oll', need: 'f2l1', past: 'f2l', next: 'PLL' },
-'ELS': { fam: 'cfop', sp: 'els', need: 'f2l1', past: 'f2l', next: 'CLS' },
-'TSLE': { fam: 'cfop', sp: 'tsle', need: 'f2l1', past: 'f2l', next: 'TTLL' },
-'TTLL': { fam: 'cfop', sp: 'all', need: 'f2l1', past: 'solved' },
-'COLL': { fam: 'cfop', sp: 'cll', need: 'eo', past: 'coll', next: '2-Look-PLL' },
-'COLL-OH': { fam: 'cfop', sp: 'cll', need: 'eo', past: 'coll', next: '2-Look-PLL' },
-'OLLCP': { fam: 'cfop', sp: 'cll', need: 'f2l', past: 'coll', next: '2-Look-PLL' },
-'ZBLL': { fam: 'cfop', sp: 'all', need: 'eo', past: 'solved' },
-'2GLL': { fam: 'cfop', sp: 'all', need: 'eo', past: 'solved' },
-'ELL': { fam: 'cfop', sp: 'all', need: 'coll', past: 'solved' },
-'OELLCP': { fam: 'cfop', sp: 'all', need: 'coll', past: 'solved' },
-'CMLL': { fam: 'roux', sp: 'cmll', need: 'sb', past: 'cmll', next: 'LSE' },
-'CMLL-OH': { fam: 'roux', sp: 'cmll', need: 'sb', past: 'cmll', next: 'LSE' },
-'2-Look-CMLL': { fam: 'roux', sp: g(/^Orient/, 'cmllo', 'cmll'), need: 'sb', past: 'cmll', next: 'LSE' },
-'SBLS': { fam: 'roux', sp: 'sbls', need: 'fb', past: 'sb', next: 'CMLL' },
-};
-const STAGES = { cfop: ['none', 'cross', 'f2l1', 'f2l', 'eo', 'oll', 'coll', 'solved'], roux: ['none', 'fb', 'sb', 'cmll', 'solved'] };
-const cache = new Map();
-function index(set) { // per rule: the strings of all cases, each with every turn of the top after the algorithm
-if (cache.has(set)) return cache.get(set);
-const cfg = CFG[set.id], groups = new Map();
-for (const grp of set.g) for (const k of grp.c) {
-if (!k.a || !k.a[0] || k.fwd) continue;
-let base;
-try { base = C.parseAlg(k.a[0].m, 3); } catch (e) { continue; }
-if (k.pre) base.pre = C.parseAlg(k.pre, 3);
-const starts = [];
-for (const post of k.pre ? [''] : ['', "U'", 'U2', 'U']) {
-const mv = base.concat(post ? C.parseAlg(post, 3) : []);
-if (k.pre) mv.pre = base.pre;
-starts.push(lettersOf(C.startState(mv, 3)));
-}
-let sp;
-if (cfg.slot) { // F2L: the cross and the pieces of the slot the case is about; the other slots and the top do not matter
-const s0 = starts[0], slots = [];
-for (const q of PIECES) { const sl = slotOf(q.home); if (sl && !slots.includes(sl) && !BYHOME.get(q.home).idx.every((i) => s0[i] === SOLVED[i])) slots.push(sl); }
-sp = f2lSpec(slots.length ? slots : ['FR']);
-} else sp = SPECS[typeof cfg.sp === 'function' ? cfg.sp(k, grp.n) : cfg.sp];
-if (!groups.has(sp.name)) groups.set(sp.name, { sp, table: new Map() });
-const G = groups.get(sp.name), seen = new Set();
-for (const s of starts) {
-const v = view(s, sp);
-if (seen.has(v)) continue;
-seen.add(v);
-if (!G.table.has(v)) G.table.set(v, []);
-G.table.get(v).push({ k, g: grp.n });
-}
-}
-const out = [...groups.values()];
-cache.set(set, out);
-return out;
-}
-function holds(s, roux) {
-const out = [];
-ROTS.forEach((r, ri) => {
-const turned = apply(s, r);
-for (let m = 0; m < (roux ? 4 : 1); m++) {
-const t = m ? apply(turned, MID[m]) : turned, names = {};
-for (const f of 'RLUDFB') names[t[CENTRE[f]]] = f;
-const l = turned.map((x) => names[x]);
-const col = {}; for (const f of 'RLUDFB') col[f] = t[CENTRE[f]];
-out.push([l, { rot: ri, mid: m, top: col.U, front: col.F, left: col.L, bottom: col.D }]);
-}
-});
-return out;
-}
-function match(set, s) {
-const cfg = CFG[set.id];
-if (!cfg || !valid(s)) return [];
-const groups = index(set), found = new Map();
-for (const [l, how] of holds(s, cfg.fam === 'roux')) for (let b = 0; b < 4; b++) {
-const t = b ? apply(l, UP[b]) : l;
-for (const G of groups) {
-const hit = G.table.get(view(t, G.sp));
-if (!hit) continue;
-for (const h of hit) {
-const key = h.k.n + '|' + h.g + (cfg.slot ? '|' + how.front + how.bottom : '');
-const r = { k: h.k, g: h.g, top: how.top, front: how.front, left: how.left, bottom: how.bottom, turn: ['', 'U', 'U2', "U'"][b], roux: cfg.fam === 'roux' };
-Object.defineProperty(r, 'held', { value: l }); // the cube as held for this answer (for explain)
-const old = found.get(key);
-if (!old || rank(r) < rank(old)) found.set(key, r);
-}
-}
-}
-const all = [...found.values()].sort((a, b) => rank(a) - rank(b));
-if (!all.length) return all;
-const score = {}, hs = holds(s, cfg.fam === 'roux');
-for (const r of all) if (score[r.bottom] === undefined) score[r.bottom] = Math.max(...hs.filter(([, h]) => h.bottom === r.bottom).map(([l]) => LOWER.filter((q) => solvedPiece(l, q.home)).length));
-const first = score.D !== undefined ? 'D' : Object.keys(score).reduce((a, b) => (score[b] > score[a] ? b : a));
-for (const r of all) r.alt = r.bottom !== first;
-return all.sort((a, b) => a.alt - b.alt || rank(a) - rank(b));
-}
-const rank = (r) => (r.bottom === 'D' ? 0 : 100) + (r.turn === '' ? 0 : r.turn === 'U2' ? 20 : 10) + (r.front === 'F' ? 0 : 1) + (r.roux && r.left === 'L' ? 0 : r.roux ? 2 : 0);
-const valid = (s) => Array.isArray(s) && s.length === N && s.every((x) => typeof x === 'string' && 'RLUDFB'.includes(x)) && new Set('RLUDFB'.split('').map((f) => s[CENTRE[f]])).size === 6;
-const solvedPiece = (s, h) => BYHOME.get(h).idx.every((i) => s[i] === SOLVED[i]);
-const CROSS = ['DF', 'DR', 'BD', 'DL'], SLOTS = [['DFR', 'FR'], ['BDR', 'BR'], ['BDL', 'BL'], ['DFL', 'FL']];
-const LOWER = PIECES.filter((q) => ['cross', 'dc', 'mid'].includes(kind(q.home)));
-const LLE = PIECES.filter((q) => kind(q.home) === 'lle'), LLC = PIECES.filter((q) => kind(q.home) === 'llc');
-const topIdx = V.LOCS.map((l, i) => i).filter((i) => V.LOCS[i].d === 2);
-function stage(s, fam) {
-if (!valid(s)) return -1;
-let best = 0;
-for (const [l] of holds(s, fam === 'roux')) { const st = stageHeld(l, fam); if (st > best) best = st; }
-return best;
-}
-function stageHeld(l, fam) { // how far the cube is, held this way
-let st;
-if (fam === 'roux') {
-const left = LEFT.every((h) => solvedPiece(l, h)), right = RIGHT.every((h) => solvedPiece(l, h));
-st = left ? 1 : 0;
-if (left && right) { st = 2; if ([0, 1, 2, 3].some((b) => { const t = b ? apply(l, UP[b]) : l; return LLC.every((q) => solvedPiece(t, q.home)); })) st = 3; }
-if (l.every((x, i) => x === SOLVED[i])) st = 4;
-} else {
-if (!CROSS.every((h) => solvedPiece(l, h))) st = 0;
-else {
-const n = SLOTS.filter((p) => p.every((h) => solvedPiece(l, h))).length;
-st = n < 3 ? 1 : n === 3 ? 2 : 3;
-if (st === 3 && LLE.every((q) => q.idx.some((i) => V.LOCS[i].d === 2 && l[i] === 'U'))) st = 4;
-if (st === 4 && topIdx.every((i) => l[i] === 'U')) st = 5;
-if (st === 5 && [0, 1, 2, 3].some((b) => { const t = b ? apply(l, UP[b]) : l; return LLC.every((q) => solvedPiece(t, q.home)); })) st = 6;
-if (l.every((x, i) => x === SOLVED[i])) st = 7;
-}
-}
-return st;
-}
-const openSlots = (s, bottom) => (valid(s) ? Math.min(...holds(s, false).filter(([, h]) => h.bottom === bottom).map(([l]) => SLOTS.filter((p) => !p.every((h) => solvedPiece(l, h))).length)) : 0);
-const isSolved = (s) => valid(s) && holds(s, false).some(([l]) => [0, 1, 2, 3].some((b) => (b ? apply(l, UP[b]) : l).every((x, i) => x === SOLVED[i])));
-function explain(set, s, allSets) {
-const cfg = CFG[set.id];
-if (!cfg) return { kind: 'unsupported' };
-if (!valid(s)) return { kind: 'invalid' };
-if (isSolved(s)) return { kind: 'solved' };
-const names = STAGES[cfg.fam], st = stage(s, cfg.fam), needAt = names.indexOf(cfg.need), pastAt = names.indexOf(cfg.past);
-const results = st >= pastAt ? match(set, s).filter((r) => r.bottom === 'D' || stageHeld(r.held, cfg.fam) >= pastAt) : match(set, s);
-if (results.length) return { kind: 'found', results };
-const others = [];
-for (const o of allSets || []) {
-if (o === set || !CFG[o.id]) continue;
-const r = match(o, s);
-if (r.length) others.push({ set: o, results: r });
-}
-if (st < needAt) return { kind: 'need', stage: names[st], need: cfg.need, missing: names[st + 1], others, fam: cfg.fam };
-if (st >= pastAt) return { kind: 'past', stage: names[st], next: cfg.next || null, others, fam: cfg.fam };
-return { kind: others.length ? 'other' : 'none', stage: names[st], need: cfg.need, others, fam: cfg.fam };
-}
-const api = { supported: (set) => !!(set && CFG[set.id]), match, explain, stage, openSlots, valid, isSolved, lettersOf, CFG, STAGES, _view: view, _index: index, _holds: holds, PIECES, SPECS, ROTS, UP, MID, relabel, apply };
-if (typeof module !== 'undefined' && module.exports) module.exports = api;
-root.FindCase = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 ;
 (function () {
@@ -2143,172 +1863,6 @@ _test: { MODEL, clockRun, mid, dot, SQ1, partOf, rot, unit, cross, sub, add, mul
 };
 })();
 ;
-(function (root) {
-'use strict';
-const C = root.Cube;
-const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-const dirOf = (v) => DIRS.findIndex((d) => d[0] === v[0] && d[1] === v[1] && d[2] === v[2]);
-const addv = (...vs) => vs.reduce((a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], [0, 0, 0]);
-const neg = (v) => [-v[0], -v[1], -v[2]];
-const crossv = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const ROT = /^[xyz]/;
-function look(cubies) {
-const at = new Map();
-for (const c of cubies) at.set(c.pos.join(), c);
-return (pos, d) => {
-const c = at.get(pos.join());
-return c ? C.facelet([c], pos, d, 'full') : null;
-};
-}
-const sidesOf = (d) => [0, 1, 2, 3, 4, 5].filter((s) => s >> 1 !== d >> 1);
-function stateInfo(cubies) {
-const col = look(cubies), centre = (d) => col(DIRS[d], d), out = {};
-const solved = C.looksSolved(cubies);
-for (let b = 0; b < 6; b++) { // b: the direction the cross colour faces
-const colour = centre(b), sides = sidesOf(b);
-const cross = sides.every((s) => { const p = addv(DIRS[b], DIRS[s]); return col(p, b) === colour && col(p, s) === centre(s); });
-const slots = [];
-for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
-const s1 = sides[i], s2 = sides[j];
-if (s1 >> 1 === s2 >> 1) continue; // opposite sides: no slot between them
-const cp = addv(DIRS[b], DIRS[s1], DIRS[s2]), ep = addv(DIRS[s1], DIRS[s2]);
-if (col(cp, b) === colour && col(cp, s1) === centre(s1) && col(cp, s2) === centre(s2) && col(ep, s1) === centre(s1) && col(ep, s2) === centre(s2)) slots.push(s1 + '' + s2);
-}
-const t = b ^ 1, top = centre(t); // the last layer faces the other way
-let oriented = true;
-for (const a of [-1, 0, 1]) for (const c of [-1, 0, 1]) {
-const s = sides.filter((x) => !(x & 1)), p = addv(DIRS[t], DIRS[s[0]].map((v) => v * a), DIRS[s[1]].map((v) => v * c));
-if (col(p, t) !== top) oriented = false;
-}
-out[colour] = { b, cross, slots, oriented };
-}
-return { by: out, solved };
-}
-function llStrings(cubies, up) {
-const col = look(cubies), U = DIRS[up], centre = (v) => col(v, dirOf(v)), top = centre(U), res = [];
-for (const f0 of sidesOf(up)) {
-const F = DIRS[f0], R = crossv(U, F), sideVec = [F, R, neg(F), neg(R)], sideCol = sideVec.map(centre);
-const at = (x, z) => addv(U, R.map((v) => v * x), F.map((v) => v * z));
-const tops = [], sides = [];
-for (const z of [-1, 0, 1]) for (const x of [-1, 0, 1]) if (x || z) tops.push(col(at(x, z), up) === top ? '1' : '0');
-const ring = [[[-1, 1], [0, 1], [1, 1]], [[1, 1], [1, 0], [1, -1]], [[1, -1], [0, -1], [-1, -1]], [[-1, -1], [-1, 0], [-1, 1]]];
-ring.forEach((three, k) => {
-for (const [x, z] of three) {
-const c = col(at(x, z), dirOf(sideVec[k]));
-sides.push(c);
-}
-});
-const oll = tops.join('') + sides.map((c) => (c === top ? '1' : '0')).join('');
-const pll = sides.map((c, i) => { const k = sideCol.indexOf(c); return k < 0 ? 'x' : String((k - Math.floor(i / 3) + 4) % 4); }).join('');
-res.push({ oll, pll });
-}
-return res;
-}
-const minOf = (list) => list.slice().sort()[0];
-const ollSig = (cubies, up) => minOf(llStrings(cubies, up).map((s) => s.oll));
-const pllSig = (cubies, up) => minOf(llStrings(cubies, up).map((s) => s.pll));
-let OLL = null, PLL = null;
-function setCases(oll, pll) {
-OLL = new Map(); PLL = new Map();
-const U = C.parseAlg('U')[0];
-for (const [list, table, sig] of [[oll, OLL, ollSig], [pll, PLL, pllSig]]) for (const k of list || []) {
-let st;
-try { st = C.startState(C.parseAlg(k.alg)); } catch (e) { continue; }
-for (let b = 0; b < 4; b++) { const s = sig(st, 2); if (!table.has(s)) table.set(s, k); C.applyMove(st, U); }
-}
-}
-const TOKEN = /^(?:[RLUDFBMESrludfbxyz]|[RLUDFB]w)(?:2|'|2')?$/;
-function tokens(text) {
-let t = String(text || '').replace(/\/\/[^\n]*/g, ' ').replace(/[’`´]/g, "'").replace(/\[/g, '(').replace(/\]/g, ')');
-for (let i = 0; i < 6 && /\(/.test(t); i++) t = t.replace(/\(([^()]*)\)\s*(\d?)/g, (m, inner, n) => (' ' + inner + ' ').repeat(Math.min(+n || 1, 9)));
-const out = t.replace(/[(),;.]/g, ' ').split(/\s+/).filter(Boolean).map((x) => x.replace(/^([RLUDFBMESrludfbxyz]w?)'2$/, "$12'"));
-const bad = out.find((x) => !TOKEN.test(x));
-if (bad) { const e = new Error('bad'); e.token = bad; throw e; }
-return out;
-}
-const STAGES = ['Cross', 'Pair 1', 'Pair 2', 'Pair 3', 'Pair 4', 'OLL', 'PLL'];
-function analyse(scramble, solution, opts) {
-opts = opts || {};
-const sTok = tokens(scramble), mTok = tokens(solution);
-if (!mTok.length) { const e = new Error('empty'); e.empty = true; throw e; }
-const cube = C.solved(3);
-C.applyMoves(cube, C.parseAlg(sTok.join(' ')));
-const start = C.clone(cube), moves = C.parseAlg(mTok.join(' '));
-const info = [stateInfo(cube)], states = [C.clone(cube)];
-for (const mv of moves) { C.applyMove(cube, mv); info.push(stateInfo(cube)); states.push(C.clone(cube)); }
-const n = moves.length, endSolved = info[n].solved;
-const first = (test, from) => { for (let i = from || 0; i <= n; i++) if (test(info[i], i)) return i; return -1; };
-let colour = null, best = null;
-for (const c of 'UDFBRL') {
-const ic = first((x) => x.by[c].cross);
-if (ic < 0) continue;
-const f4 = first((x) => x.by[c].cross && x.by[c].slots.length === 4, ic), key = [ic, f4 < 0 ? 1e9 : f4];
-if (!best || key[0] < best[0] || (key[0] === best[0] && key[1] < best[1])) { best = key; colour = c; }
-}
-const idx = [];
-if (colour) {
-idx.push(best[0]);
-for (let k = 1; k <= 4; k++) idx.push(first((x) => x.by[colour].cross && x.by[colour].slots.length >= k, idx[k - 1]));
-if (idx[4] >= 0) idx.push(first((x) => x.by[colour].cross && x.by[colour].slots.length === 4 && x.by[colour].oriented, idx[4]));
-if (idx[5] >= 0 && idx[5] !== undefined) idx.push(first((x) => x.solved, idx[5]));
-}
-while (idx.length && idx[idx.length - 1] < 0) idx.pop();
-const turnsIn = (a, b) => mTok.slice(a, b).filter((t) => !ROT.test(t)).length, rotsIn = (a, b) => mTok.slice(a, b).filter((t) => ROT.test(t)).length;
-const at = opts.at && opts.at.length === n ? opts.at : null;
-const timeAt = (i) => (i <= 0 ? 0 : at[i - 1]);
-const stages = idx.map((end, k) => {
-const from = k ? idx[k - 1] : 0, st = { name: STAGES[k], from, to: end, turns: turnsIn(from, end), rots: rotsIn(from, end), moves: mTok.slice(from, end) };
-if (at) { st.ms = timeAt(end) - (k ? timeAt(from) : 0); st.tps = st.ms > 0 ? st.turns / (st.ms / 1000) : null; }
-return st;
-});
-if (colour) stages.slice(1, 5).forEach((st) => { const was = info[st.from].by[colour].slots, now = info[st.to].by[colour].slots; st.slot = now.filter((x) => !was.includes(x)); });
-let ollCase = null, pllCase = null;
-if (idx.length > 5) {
-const s0 = states[idx[4]];
-const upNow = (state) => stateInfo(state).by[colour].b ^ 1;
-if (idx[5] === idx[4]) ollCase = { skip: true };
-else { const sig = ollSig(s0, upNow(s0)); ollCase = (OLL && OLL.get(sig)) || { unknown: true }; }
-if (idx.length > 6) {
-const s1 = states[idx[5]], sig = pllSig(s1, upNow(s1));
-if (/^(0{12}|1{12}|2{12}|3{12})$/.test(sig)) pllCase = { skip: true };
-else pllCase = (PLL && PLL.get(sig)) || { unknown: true };
-}
-}
-const turns = mTok.filter((t) => !ROT.test(t)).length, rots = n - turns;
-let pauses = null;
-if (at) {
-pauses = { list: [] };
-for (let i = 1; i < n; i++) { const gap = at[i] - at[i - 1]; if (gap >= 1000) pauses.list.push({ i, ms: gap, stage: stages.findIndex((s) => i >= s.from && i < s.to) }); }
-pauses.total = pauses.list.reduce((a, p) => a + p.ms, 0);
-}
-const total = opts.total || (at ? at[n - 1] : null);
-const cfop = !!colour && !(idx.length > 2 && idx[2] === idx[0]);
-return { colour, stages, ollCase, pllCase, endSolved, turns, rots, n, total, tps: total ? turns / (total / 1000) : null, pauses, cfop, start, moves, tokens: mTok, scramble: sTok };
-}
-function advice(r) {
-if (!r.cfop || !r.endSolved || r.stages.length < 7) return [];
-const parts = { cross: r.stages[0], f2l: r.stages.slice(1, 5), oll: r.stages[5], pll: r.stages[6] };
-const timed = r.stages.every((s) => s.ms !== undefined);
-const v = (s) => (timed ? s.ms : s.turns), f2l = parts.f2l.reduce((a, s) => a + v(s), 0) / 4; // F2L counts per pair, so it compares with one stage
-const share = { cross: v(parts.cross), f2l, oll: v(parts.oll), pll: v(parts.pll) };
-const top = Object.keys(share).sort((a, b) => share[b] - share[a])[0];
-const out = [{
-cross: 'The cross took the largest share. Plan the whole cross during inspection, before your first turn.',
-f2l: 'The F2L pairs took the largest share. Look for the next pair while you put in the current one.',
-oll: 'OLL took the largest share. Learning more OLL cases turns it into one short algorithm.',
-pll: 'PLL took the largest share. Learning all PLL cases and doing them smoothly saves time here.',
-}[top]];
-if (parts.cross.turns > 10) out.push('Your cross used more than 10 turns. Most crosses can be done in 8 turns or fewer.');
-else if (r.pauses && r.pauses.list.length) out.push(r.pauses.list.length === 1 ? 'You stopped once for a second or more. Turning a little slower but without stopping is often faster.'
-: 'You stopped several times for a second or more. Turning a little slower but without stopping is often faster.');
-else if (r.ollCase && r.ollCase.unknown === undefined && !r.ollCase.skip && parts.oll.turns > 14) out.push('Your OLL used many turns: it may have been done in two steps.');
-return out.slice(0, 2);
-}
-const api = { analyse, advice, setCases, tokens, stateInfo, STAGES };
-if (typeof module !== 'undefined' && module.exports) module.exports = api;
-root.SolveAnalysis = api;
-})(typeof window !== 'undefined' ? window : globalThis);
-;
 window.TTPrint = {
 skip: { set: [], course: [] },
 icon: '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
@@ -2616,45 +2170,6 @@ state: () => JSON.parse(JSON.stringify(G)),
 if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => setTimeout(start, 0));
 else setTimeout(start, 0);
 })();
-;
-(function (root) {
-const PUZ = ['3x3', '2x2', '4x4', '5x5', '6x6', 'Pyraminx', 'Skewb', 'Megaminx', 'Square-1', 'Clock', '3x3 last layer', '2x2–4x4 relay'];
-const SCR = /^[A-Za-z0-9 '+\-\/(),:.\n–]{1,1500}$/; // the letters scrambles use, on every puzzle
-const cleanName = (v) => String(v || '').replace(/[\u0000-\u001f<>&"\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
-const time = (v) => (/^\d{1,7}$/.test(String(v)) && +v > 0 && +v <= 36e5 ? +v : null);
-const newId = () => Math.random().toString(36).slice(2, 10).padEnd(8, '0');
-function make(o) { // o: { p, s, t, id, n } for a challenge; { r, p, s, t, f, n } for a result. Returns the part after the address: '#duel?…'
-const q = new URLSearchParams();
-if (o.r) q.set('r', o.r);
-q.set('p', o.p); q.set('s', o.s); q.set('t', String(Math.round(o.t)));
-if (o.r) q.set('f', o.f === 'dnf' ? 'dnf' : String(Math.round(o.f)));
-else q.set('id', o.id);
-const n = cleanName(o.n);
-if (n) q.set('n', n);
-return '#duel?' + q.toString();
-}
-function read(hash) { // null: not a challenge link at all; { bad: true }: one that cannot be read
-hash = String(hash || '');
-const old = /^#duel=(\d{1,10})(?:-(\d{1,8}))?$/.exec(hash);
-if (old) return { kind: 'challenge', old: true, seed: parseInt(old[1], 10), p: '3x3', t: old[2] ? time(old[2]) : null, id: 'o' + old[1] + '-' + (old[2] || '0'), n: '' };
-if (/^#duel=/.test(hash)) return { bad: true };
-if (!/^#duel\?/.test(hash)) return null;
-let q;
-try { q = new URLSearchParams(hash.slice(6)); } catch (e) { return { bad: true }; }
-const p = q.get('p'), s = (q.get('s') || '').replace(/\r/g, ''), t = time(q.get('t')), n = cleanName(q.get('n'));
-if (!PUZ.includes(p) || !SCR.test(s) || !t) return { bad: true };
-const id = /^[a-z0-9-]{4,24}$/.test(q.get('r') || q.get('id') || '') ? q.get('r') || q.get('id') : null;
-if (!id) return { bad: true };
-if (q.get('r')) {
-const f = q.get('f') === 'dnf' ? 'dnf' : time(q.get('f'));
-if (!f) return { bad: true };
-return { kind: 'result', id, p, s, t, f, n };
-}
-return { kind: 'challenge', id, p, s, t, n };
-}
-const outcome = (a, b) => (a === 'dnf' && b === 'dnf' ? 'tie' : a === 'dnf' ? 'lost' : b === 'dnf' ? 'won' : a < b ? 'won' : a > b ? 'lost' : 'tie');
-root.Duel = { make, read, outcome, newId, cleanName, PUZ };
-})(typeof window !== 'undefined' ? window : globalThis);
 ;
 (function () {
 'use strict';
@@ -3291,7 +2806,7 @@ btns.appendChild(b);
 };
 add('+2', last.p === 2, () => { last.p = last.p === 2 ? 0 : 2; });
 add('DNF', last.p === 'dnf', () => { last.p = last.p === 'dnf' ? 0 : 'dnf'; });
-if (last.sc && eff(last) !== Infinity && window.Duel.PUZ.includes(T.puzzle)) add('Challenge a friend with this time', false, () => { sendDuel({ p: T.puzzle, s: last.sc, t: Math.round(eff(last)) }); return false; });
+if (last.sc && eff(last) !== Infinity && window.Duel && window.Duel.PUZ.includes(T.puzzle)) add('Challenge a friend with this time', false, () => { sendDuel({ p: T.puzzle, s: last.sc, t: Math.round(eff(last)) }); return false; });
 add('Delete', false, () => { if (!window.confirm(tr('Delete this time?'))) return false; r.solves.shift(); T.shown = false; });
 }
 }
@@ -3531,7 +3046,7 @@ b.onclick = (e) => { if (fn() === false) return; after(e.detail === 0 ? refocus 
 };
 btn('+2 seconds', '', s.p === 2, 'Add or remove a 2 second penalty', 'p', () => { s.p = s.p === 2 ? 0 : 2; });
 btn('Did not finish', 'DNF', s.p === 'dnf', 'Mark as did not finish', 'd', () => { s.p = s.p === 'dnf' ? 0 : 'dnf'; });
-if (i === 0 && timerView() === 'simple' && s.sc && eff(s) !== Infinity && window.Duel.PUZ.includes(T.puzzle)) btn('Challenge a friend', '', null, 'Challenge a friend with this time', 'c', () => { sendDuel({ p: T.puzzle, s: s.sc, t: Math.round(eff(s)) }); return false; });
+if (i === 0 && timerView() === 'simple' && s.sc && eff(s) !== Infinity && window.Duel && window.Duel.PUZ.includes(T.puzzle)) btn('Challenge a friend', '', null, 'Challenge a friend with this time', 'c', () => { sendDuel({ p: T.puzzle, s: s.sc, t: Math.round(eff(s)) }); return false; });
 btn('Delete', '', null, 'Delete this time', 'x', () => {
 if (!window.confirm(tr('Delete this time?'))) return false;
 r.solves.splice(i, 1); if (i === 0) T.shown = false;
@@ -4470,6 +3985,7 @@ let memoTask = null, pairs = load('tt-pairs', {});
 function courseTool(kind) {
 const box = document.createElement('div');
 box.className = 'tool';
+if (!window.BLD) { withPart('bld', () => !!window.BLD, () => { if (box.isConnected) box.replaceWith(courseTool(kind)); }); return box; } // bld.js comes when first needed
 const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || box).appendChild(e); return e; };
 const B = window.BLD;
 if (kind === 'net') { // the six sides laid flat, with the letter of every sticker
@@ -4915,6 +4431,12 @@ box.appendChild(wrap);
 }
 const COLOUR_WORD = { '#ffd500': 'Yellow', '#f4f4f4': 'White', '#1565d8': 'Blue', '#1faa4b': 'Green', '#d92b2b': 'Red', '#ff8a1c': 'Orange' };
 let anCases = false;
+const withPart = (part, ok, fn) => {
+if (ok()) { fn(); return; }
+(window.TT ? window.TT.need(part) : Promise.reject(new Error('no loader'))).then(() => { if (ok()) fn(); },
+() => toast('This part of the app could not be loaded. Check your internet connection and try again.'));
+};
+const withAnalysis = (fn) => withPart('analyze', () => !!window.SolveAnalysis, fn);
 function anRun(msg) {
 const SA = window.SolveAnalysis;
 if (!anCases) { // the site's own OLL and PLL cases, for naming the case that came up
@@ -4960,13 +4482,13 @@ const dec = (t) => t.replace(/_/g, ' ').replace(/-/g, "'");
 selectSet(ANALYZE);
 if (!m) { toast('This solve link cannot be read.'); return; }
 A.scr = dec(m[1]); A.sol = dec(m[2]); A.time = m[3] ? (m[3] / 100).toFixed(2) : ''; A.at = null;
-if (anRun(null)) buildList(); else toast('This solve link cannot be read.');
+withAnalysis(() => { if (anRun(null)) buildList(); else toast('This solve link cannot be read.'); });
 }
 function analyseSolve(scr, sol, time, at) { // from the Timer or Free play
 A.scr = scr || ''; A.sol = sol || ''; A.time = time || ''; A.at = at || null; A.r = null;
 if (S.set !== ANALYZE && !S.page) { A.from = S.set === PLAY ? PLAY : TIMER; A.prevTt = history.state && history.state.tt; } // where "Back" leads
 selectSet(ANALYZE);
-if (A.sol) { anRun(null); buildList(); }
+if (A.sol) withAnalysis(() => { anRun(null); buildList(); });
 }
 function startAnalyse() {
 setPlaying(false);
@@ -5018,7 +4540,7 @@ el('small', 'anhelp', 'Leave a space between the turns. Notes after // are skipp
 const seg = el('div', 'seg');
 seg.style.margin = '8px 0';
 const msg = el('small', 'anmsg');
-el('button', 'btn go', '📊 Analyse', seg).onclick = () => { if (anRun(msg)) { buildList(); collapseSheetTo(1); } };
+el('button', 'btn go', '📊 Analyse', seg).onclick = () => withAnalysis(() => { if (anRun(msg)) { buildList(); collapseSheetTo(1); } });
 el('button', 'btn', 'Clear', seg).onclick = () => { A.scr = A.sol = A.time = ''; A.at = null; A.r = null; startAnalyse(); };
 const r = A.r;
 if (!r) { box.appendChild(wrap); return; }
@@ -5570,7 +5092,7 @@ el('p', '', 'Stickers that can only be one colour fill themselves in.');
 typedRow();
 box.appendChild(wrap);
 }
-const FC = window.FindCase;
+let FC = window.FindCase || null; // fetched when "Find my case" is first used (withPart)
 const GREY_NOTE = {
 eoll: 'Only the edges count now. The corners on your cube may look different from the picture: that is fine. Do the moves, then scan again to find your corner case.',
 cll: 'Only the corners count now. The grey sides of the edges may look different on your cube: that is fine. Do the moves, then scan again to find your edge case.',
@@ -5590,7 +5112,8 @@ return fig;
 }
 const FIND = { set: null, res: null, going: false };
 const fillIn = (text, ...parts) => tr(text).replace(/\{(\d)\}/g, (m, i) => parts[i - 1]); // a sentence with changing parts, translated
-const findOk = (set) => !!(FC && ALGSETS.includes(set) && FC.supported(set));
+const FIND_SETS = ['F2L', 'OLL', 'OH-OLL', '2-Look-OLL', 'OCLL', 'PLL', 'OH-PLL', '2-Look-PLL', 'Winter-Variation', 'Summer-Variation', 'VLS', 'VHLS', 'ZBLS', 'CLS', 'ELS', 'TSLE', 'TTLL', 'COLL', 'COLL-OH', 'OLLCP', 'ZBLL', '2GLL', 'ELL', 'OELLCP', 'CMLL', 'CMLL-OH', '2-Look-CMLL', 'SBLS'];
+const findOk = (set) => !!(ALGSETS.includes(set) && FIND_SETS.includes(set.id));
 function startFind(set) {
 FIND.set = set; FIND.res = null; FIND.going = true;
 X.puz = null; X.size = 3; X.result = null; X.msg = '';
@@ -5617,6 +5140,7 @@ if (r.error !== undefined) { X.msg = fullError(r); showFull(); return; }
 openFind(set);
 }
 function openFind(set) { // show the answer for this set (also used for "Show it in" another set)
+if (!FC) { withPart('findcase', () => !!window.FindCase, () => { FC = window.FindCase; openFind(set); }); return; }
 FIND.set = null;
 FIND.res = { set, r: FC.explain(set, X.st.slice(), ALGSETS) };
 selectSet(set);
@@ -6375,16 +5899,20 @@ if (pre) re(pre.querySelector(':scope > h1, :scope > div.h1'), app ? 'DIV' : 'H1
 };
 new MutationObserver(swapHeading).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 swapHeading();
-let homeText = null; // the pre-made home page's overview, moved under the app's home (real text and links, as search engines read them)
-const homeOverview = () => {
-if (!homeText) {
-const pre = $('pre'), made = document.documentElement.getAttribute('data-tt-path');
-if (!pre || !RT || made !== window.TT_ROUTES.withLang(LANG, '')) return null;
-homeText = document.createElement('section'); homeText.className = 'pretext';
-[...pre.children].forEach((e) => { if (e.tagName !== 'H1' && !e.matches('div.h1, nav, .crumbs')) homeText.appendChild(e); });
+let preText = null, preTextAt = null;
+const preOverview = (path) => {
+if (preTextAt === null) {
+const pre = $('pre');
+preTextAt = pre && RT ? document.documentElement.getAttribute('data-tt-path') || '' : false;
+if (preTextAt !== false) {
+preText = document.createElement('section'); preText.className = 'pretext';
+[...pre.children].forEach((e) => { if (e.tagName !== 'H1' && !e.matches('div.h1, nav, .crumbs')) preText.appendChild(e); });
 }
-return homeText;
+}
+return preText && preTextAt === window.TT_ROUTES.withLang(LANG, path) ? preText : null;
 };
+const homeOverview = () => preOverview('');
+const toolOverview = (box) => { const o = preOverview(routeNow()); if (o) (S.set === TIMER && timerView() === 'simple' && $('tafter') ? $('tafter') : box).appendChild(o); }; // the simple timer hides the list: under the times
 function buildHome(box) {
 const wrap = document.createElement('div');
 wrap.className = 'home';
@@ -8322,13 +7850,13 @@ box.textContent = '';
 { const f = $('coursefloat'); if (f) f.remove(); }
 if (RET && RET.to !== S.set && RET.set !== S.set) RET = null; // left that screen some other way: no way back any more
 if (RET && RET.to === S.set) courseBackBar(box);
-if (S.set === SOLVER) { buildSolverPanel(box); return; }
-if (S.set === DRILL) { buildDrillPanel(box); return; }
-if (S.set === TIMER) { buildTimerPanel(box); return; }
-if (S.set === PLAY) { buildPlayPanel(box); return; }
-if (S.set === ANALYZE) { buildAnalysePanel(box); return; }
-if (S.set === TRAIN) { buildTrainPanel(box); return; }
-if (S.set === FULL) { buildFullPanel(box); return; }
+if (S.set === SOLVER) { buildSolverPanel(box); toolOverview(box); return; }
+if (S.set === DRILL) { buildDrillPanel(box); toolOverview(box); return; }
+if (S.set === TIMER) { buildTimerPanel(box); toolOverview(box); return; }
+if (S.set === PLAY) { buildPlayPanel(box); toolOverview(box); return; }
+if (S.set === ANALYZE) { buildAnalysePanel(box); toolOverview(box); return; }
+if (S.set === TRAIN) { buildTrainPanel(box); toolOverview(box); return; }
+if (S.set === FULL) { buildFullPanel(box); toolOverview(box); return; }
 if (S.set === GUIDE) { buildGuidePanel(box); if (isPhone() && !guideOpen) { guideOpen = true; setTimeout(sheetUnderTabs); } return; }
 if (FIND.res && FIND.res.set === S.set && !q) findBox(box); // Find my case: the answer comes first
 if (SETS.includes(S.set) && !q) { // how much of this set is learned
@@ -8405,6 +7933,7 @@ star.textContent = isFav ? '★' : '☆';
 star.title = isFav ? 'Remove from favourites' : 'Add to favourites';
 star.onclick = (e) => { e.preventDefault(); e.stopPropagation(); toggleFav(k); };
 card.append(cv, k.n, star);
+if (href && k.a && k.a[0]) { const al = document.createElement('span'); al.className = 'srhide'; al.textContent = ': ' + k.a[0].m; card.insertBefore(al, star); } // the algorithm, as on the pre-made page (read aloud, not shown on the small card)
 if (stat[favKey(k)]) { const dot = document.createElement('span'); dot.className = 'dot ' + stat[favKey(k)]; dot.title = stat[favKey(k)] === 'learned' ? 'Learned' : 'Learning'; card.appendChild(dot); }
 card.onclick = (e) => { e.preventDefault(); selectCase(k, g.n, card); showDetail(); };
 if (S.set === FAV) makeDraggable(card, k);
@@ -8525,6 +8054,7 @@ document.body.classList.remove('asking');
 $('train').textContent = '';
 stopTimer();
 document.body.classList.toggle('timer', T.on);
+if (T.on && !window.Duel && window.TT) window.TT.need('duel').catch(() => { /* offline: no challenge button this time */ }); // the timer's "Challenge a friend"
 $('fav').style.visibility = P.on || D.on || T.on || X.on || F.on || A.on || set === GUIDE ? 'hidden' : '';
 $('search').style.display = P.on || D.on || T.on || Q.on || X.on || F.on || A.on || set === GUIDE || COURSES.includes(set) ? 'none' : '';
 if ($('findcase')) $('findcase').style.display = findOk(set) ? '' : 'none';
@@ -8760,8 +8290,15 @@ try { last = JSON.parse(localStorage.getItem('tt-last')); } catch (e) { /* ignor
 const startSet = (last && [BEGIN, ...MORE, ...SETS].find((s) => s.id === last[0])) || (raw('tt-learnpuz') ? courseSet : BEGIN); // first visit: the beginner course; later: the course opened last time
 askList = !!pageOf(startSet) && wasList[pageOf(startSet)]; // the start is not a choice: keep how each page was left
 bootQuiet = true; selectSet(startSet, last && last[1]); bootQuiet = false;
-const openDuel = () => { // a challenge link, or the result of one (duel.js reads both, and the old #duel=<seed>-<ms> links)
-const d = window.Duel.read(location.hash);
+const openDuel = () => { // duel.js comes when first needed; true = handled (or being handled)
+if (window.Duel) return openDuelNow();
+const h = location.hash;
+if (!/[?&]r=/.test(h)) selectSet(TIMER); // a challenge opens on the timer: show it now, not after duel.js has come (a result is a window over any screen)
+withPart('duel', () => !!window.Duel, () => { if (!openDuelNow(h)) showPage('home'); }); // the start may have changed the address meanwhile: the link as it came
+return true;
+};
+const openDuelNow = (hash = location.hash) => { // a challenge link, or the result of one (duel.js reads both, and the old #duel=<seed>-<ms> links)
+const d = window.Duel.read(hash);
 if (!d) return false;
 history.replaceState(history.state, '', location.pathname);
 if (d.bad) { toast('This challenge link cannot be read. Ask your friend to send it again.'); return false; }

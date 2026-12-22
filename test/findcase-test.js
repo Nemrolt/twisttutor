@@ -165,5 +165,9 @@ console.log('found: the case is among the answers; first: among the answers show
 { const m = /case 'findcase':[\s\S]*?const ids = (\[[^\]]*\])/.exec(require('fs').readFileSync(require('path').join(dir, 'tools/build.mjs'), 'utf8'));
   const listed = m ? JSON.parse(m[1].replace(/'/g, '"')) : [], known = Object.keys(FC.CFG);
   checks++; if (listed.slice().sort().join() !== known.slice().sort().join()) { fails++; console.log('PROBLEM the sets on the /find-my-case/ page (tools/build.mjs) differ from findcase.js: ' + listed.join(',') + ' vs ' + known.join(',')); } }
+// app.js shows the "Find my case" button before findcase.js is fetched, from its own list (FIND_SETS): the same sets as findcase.js
+{ const m = /const FIND_SETS = (\[[^\]]*\])/.exec(require('fs').readFileSync(require('path').join(dir, 'app.js'), 'utf8'));
+  const listed = m ? JSON.parse(m[1].replace(/'/g, '"')) : [], known = Object.keys(FC.CFG);
+  checks++; if (listed.slice().sort().join() !== known.slice().sort().join()) { fails++; console.log('PROBLEM FIND_SETS in app.js differs from findcase.js: ' + listed.join(',') + ' vs ' + known.join(',')); } }
 console.log(supported.length + ' sets, ' + totalCases + ' cases, ' + checks + ' checks, ' + fails + ' problems');
 process.exitCode = fails ? 1 : 0;
