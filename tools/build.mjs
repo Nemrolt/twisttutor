@@ -110,13 +110,33 @@ function writeBundles() {
   if (next !== L) fs.writeFileSync(path.join(ROOT, 'tt-load.js'), next);
   return { start: use.start, files: Object.keys(groups) };
 }
+// every versioned file also at v/<its hash>/<file>: the version is part of the path, so _headers can give exactly these files
+// (and no file without a version) a lifetime of one year. Copies of the current versions only; the folder is the build's own.
+const VDIR = 'v';
+const vPath = (f, h) => VDIR + '/' + h + '/' + f;
+function writeMirror(V) {
+  const want = new Set(Object.entries(V).map(([f, h]) => vPath(f, h)));
+  for (const p of want) {
+    const to = path.join(ROOT, p), from = path.join(ROOT, p.split('/').slice(2).join('/'));
+    if (!fs.existsSync(to)) { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); }
+  }
+  const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])) : []);
+  for (const abs of walk(path.join(ROOT, VDIR))) {
+    const rel = path.relative(ROOT, abs).split(path.sep).join('/');
+    if (!want.has(rel)) fs.unlinkSync(abs);
+  }
+  const prune = (d) => { if (!fs.existsSync(d)) return; for (const e of fs.readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) prune(path.join(d, e.name)); if (d !== path.join(ROOT, VDIR) && fs.readdirSync(d).length === 0) fs.rmdirSync(d); };
+  prune(path.join(ROOT, VDIR));
+}
 function writeVersions() {
   const map = writeBundles(), P = srcParts(), all = new Set();
   for (const k of Object.keys(P)) for (const f of P[k]) if (f.charAt(0) !== '{') all.add(f);
   for (const f of map.files) all.add(f);
   for (const l of ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja']) { all.add('lang/' + l + '.js'); all.add('lang/' + l + '.gear.js'); }
   const V = {};
+  all.add('app.css');
   for (const f of [...all].sort()) if (fs.existsSync(path.join(ROOT, f))) V[f] = hashOf(f);
+  writeMirror(V);
   const L = rd('tt-load.js'), next = L.replace(/\/\*V\*\/[\s\S]*?\/\*V\*\//, '/*V*/' + JSON.stringify(V) + '/*V*/');
   if (next !== L) fs.writeFileSync(path.join(ROOT, 'tt-load.js'), next);
   return { 'tt-load.js': hashOf('tt-load.js'), 'app.css': hashOf('app.css'), V, start: map.start };
@@ -381,7 +401,7 @@ function buildAll() {
 // the start files are fetched at once, while the page is drawn (tt-load.js would only ask for them after the page is parsed)
 function preloads(v, lang) {
   const files = ['i18n.js'].concat(lang && lang !== 'en' ? ['lang/' + lang + '.js'] : [], v.VV.start);
-  return files.map((f) => '<link rel="preload" as="script" href="' + v.R + f + (v.VV.V[f] ? '?v=' + v.VV.V[f] : '') + '">').join('\n');
+  return files.map((f) => '<link rel="preload" as="script" href="' + v.R + (v.VV.V[f] ? vPath(f, v.VV.V[f]) : f) + '">').join('\n');
 }
 function fill(shell, v) {
   shell = shell.replace('<!--PRELOAD-->', preloads(v, v.code));
@@ -494,10 +514,15 @@ function sitemaps(pages, out) {
 
 // ---------- Cloudflare files (only when HOST is 'cloudflare'): written as drafts in tools/cloudflare/ otherwise ----------
 function cloudflare(out, moved, langs) {
-  // no caching rules: Cloudflare's default (max-age=0, must-revalidate, with an ETag) is what it recommends; files with ?v= are kept
-  // by the service worker, and sw.js stays fresh. Two matching rules would be joined, so fewer rules = no surprises.
+  // caching: pages and files without a version keep Cloudflare's default (they are re-checked); only v/<hash>/... (the version is
+  // in the path, written by writeMirror) is kept for a year, and sw.js is always re-checked. _headers cannot see ?v=, so the
+  // version must be in the path. Two matching rules are joined: no other rule sets Cache-Control.
+  const HL = { de: 'de', es: 'es', pt: 'pt-BR', vi: 'vi', hi: 'hi', zh: 'zh-Hans', ja: 'ja' };
   const headers = '# Cloudflare Pages: response headers (site-plan §14)\n' +
     '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n' +
+    '# files with their version in the path never change: a new version gets a new path\n/v/*\n  Cache-Control: public, max-age=31536000, immutable\n\n' +
+    '/sw.js\n  Cache-Control: no-cache\n\n' +
+    '# the language of each language folder (read by Bing)\n' + Object.entries(HL).map(([f, c]) => '/' + f + '/*\n  Content-Language: ' + c + '\n').join('\n') + '\n' +
     '# the test addresses (twistmentor.pages.dev and each preview, abc123.twistmentor.pages.dev) must never be listed in search\n' +
     'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\n' +
     'https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n';

@@ -1,14 +1,14 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v75';
+const CACHE = 'twistmentor-v76';
 // The files the app needs to start come from tt-load.js (one list for the page and for this worker). Parts that only one screen uses
 // (the buying guide, the camera scan, the 4x4/5x5/Megaminx solvers) are saved the first time they are used, like the language files.
 self.window = self; self.TT_MEASURE = true; // tt-load.js then only lists its files
 importScripts('tt-load.js');
 const V = self.TT_FILE_V || {}; // file -> version (tools/build.mjs): the pages ask for app.js?v=..., so that is what is saved
-const withV = (f) => (V[f] ? f + '?v=' + V[f] : f);
-const FILES = ['./', 'index.html', 'tt-load.js', 'app.css', '404.html', 'manifest.json', 'icon.png', 'logo-mark.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'print.html', 'print/sheet.css', withV('data/seo.js')]
+const withV = (f) => (V[f] ? 'v/' + V[f] + '/' + f : f); // the version is part of the path (v/<hash>/file)
+const FILES = ['./', 'index.html', 'tt-load.js', withV('app.css'), '404.html', 'manifest.json', 'icon.png', 'logo-mark.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'print.html', 'print/sheet.css', withV('data/seo.js')]
   .concat(self.TT_PARTS.start.map(withV), self.TT_PARTS.print.filter((f) => self.TT_PARTS.start.indexOf(f) < 0).map(withV));
 const OPTIONAL = [];
 const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
@@ -46,7 +46,7 @@ self.addEventListener('activate', (e) => {
     .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
-// A file with ?v= in its address never changes (a new version gets a new address): the saved copy is used without asking the server.
+// A file with v/<hash>/ in its path (or the older ?v=) never changes (a new version gets a new address): the saved copy is used without asking the server.
 // Everything else (the pages, tt-load.js, app.css): online, fetch the newest version and refresh the saved copy (this is also how
 // a language file or a page gets saved); offline, use the saved copy.
 self.addEventListener('fetch', (e) => {
@@ -54,7 +54,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return; // other sites (YouTube videos) are not ours to cache
   if (url.pathname.indexOf('/cdn-cgi/') === 0) return; // Cloudflare's own addresses (the Web Analytics beacon): straight to the network, never saved
-  if (/[?&]v=[0-9a-f]{6,}/.test(url.search)) {
+  if (/[?&]v=[0-9a-f]{6,}/.test(url.search) || /\/v\/[0-9a-f]{8}\//.test(url.pathname)) {
     e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
       return res;

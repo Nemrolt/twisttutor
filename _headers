@@ -3,6 +3,35 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
+# files with their version in the path never change: a new version gets a new path
+/v/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache
+
+# the language of each language folder (read by Bing)
+/de/*
+  Content-Language: de
+
+/es/*
+  Content-Language: es
+
+/pt/*
+  Content-Language: pt-BR
+
+/vi/*
+  Content-Language: vi
+
+/hi/*
+  Content-Language: hi
+
+/zh/*
+  Content-Language: zh-Hans
+
+/ja/*
+  Content-Language: ja
+
 # the test addresses (twistmentor.pages.dev and each preview, abc123.twistmentor.pages.dev) must never be listed in search
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

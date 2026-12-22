@@ -1,0 +1,405 @@
+// Page titles, descriptions and main headings for every kind of page, in the 8 languages (site-plan §3).
+// Used by the page generator (tools/build.mjs, the pre-made pages) and by the app (the title while you move between screens),
+// so both always say the same. Names of courses, steps, sets and cases come from the data and are translated by the
+// site's dictionary (lang/<code>.js); the words around them are here.
+// The words of the other languages are a first draft: a native speaker should check them before that language is indexed
+// (site-plan §0 #7). Rules: the distinct part first, the brand last; about 40-60 characters (zh/ja about 25-32).
+(function (root) {
+  'use strict';
+  const BRAND = 'TwistMentor';
+  const L = {
+    en: {
+      cube: "Rubik's Cube", cube3: "Rubik's Cube (3x3)",
+      home: "TwistMentor: Learn the Rubik's Cube and Other Puzzles Free",
+      homeD: "Free step-by-step courses, {algs} algorithms, a trainer, a timer and a camera solver for the Rubik's Cube, 2x2, Pyraminx and more. No sign-up, no ads.",
+      hub: '{P}: How to Solve It, Algorithms and Tools', hubD: 'Learn to solve the {P} step by step, then practise its algorithms with pictures. Free, in simple words.',
+      begin: 'How to Solve a {P}: Easy Beginner Method', beginD: 'Solve the {P} in {n} easy steps with pictures and animations{video}. Made for beginners and kids. Free, no sign-up.', video: ' and a video',
+      course: '{C}: Step-by-Step Course for the {P}', step: '{S}: {C}, Step {n}', stepD: 'Step {n} of the {P} course: {T}',
+      set: '{X} Algorithms: All {N} Cases with Pictures', setD: 'All {N} {X} cases for the {P} with pictures and the best algorithms. Practise them in the free trainer.',
+      case: '{K} Algorithm ({X}) with Picture', caseTip: '{K} Algorithm ({X}): How to Spot and Solve It',
+      caseD: 'The {K} is a {X} case on the {P}. Best algorithm: {A} ({m} moves). Practise it in the free trainer.',
+      algs: "Rubik's Cube Algorithms: All Sets with Pictures", algsD: 'All {S} algorithm sets for the Rubik’s Cube and other puzzles: PLL, OLL, F2L and more, {N} cases with pictures. Free.',
+      gear: 'Which Cube to Buy: Buying Guide for Speedcubes and Puzzles', gearD: 'Our picks for a first cube, faster cubes, other puzzles, timers and lube, with notes on who each one suits. No paid rankings.',
+      gearCat: 'Best {X} for Beginners and Speedcubers', gearGuide: '{X}: Buying Guide', gearRules: 'How We Choose the Cubes in the Buying Guide',
+      moves: 'moves', courseNames: { CFOP2: 'CFOP Method', Roux: 'Roux Method', ZZ: 'ZZ Method', Petrus: 'Petrus Method', Mehta: 'Mehta Method', Heise: 'Heise Method', BLD: 'Blindfolded Solving', 'BLD-3style': '3-Style Blindfolded Method', FMC: 'Fewest Moves (FMC)', Yau: 'Yau Method', 'Sq1-Vandenbergh': 'Vandenbergh Method', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': '1-Flip Method' },
+      tools: {
+        TIMER: ["Rubik's Cube Timer with Scrambles: Free Online", 'A free speedcubing timer with scrambles for the 3x3 and nine other puzzles, averages of 5 and 12, and your times saved on your device.'],
+        FULL: ["Rubik's Cube Solver: Scan Your Cube with the Camera", 'Point your camera at the cube or enter the colours, and get the solution step by step. For the 3x3, 2x2, 4x4, 5x5, Pyraminx, Skewb and Megaminx. Pictures stay on your device.'],
+        SOLVER: ["Cross Solver: the Shortest White Cross on the Rubik's Cube", 'Put the white edges where they are on your cube and see the shortest way to solve the cross, move by move. Free, in your browser.'],
+        TRAIN: ['Algorithm Trainer: Practise PLL, OLL and More Free', 'A free trainer that asks you the cases you are learning just before you would forget them. Works for every algorithm set; saved on your device.'],
+        DRILL: ["Rubik's Cube Move Practice: Learn R, U, F and the Other Letters", 'Practise the move letters with a turning cube until you know them by heart. Free, for the 3x3 and the other puzzles.'],
+        PLAY: ["Online Rubik's Cube Simulator: Turn a Cube in Your Browser", 'A free virtual cube: turn it with buttons or by dragging, scramble it and solve it. For the 3x3 and other puzzles.'],
+        ANALYZE: ['Solve Analysis: See How Long Each CFOP Step Took', 'Enter a scramble and your solution and see the moves of every CFOP step: cross, the four pairs, OLL and PLL. Free.'],
+        GUIDE: ["Rubik's Cube Guides: What to Learn Next", 'What to learn next, play any algorithm on a cube, your first competition and printable cheat sheets.'],
+        FAV: ['Your Favourite Cases', 'The cases you marked with a star.'],
+      },
+      pages: {
+        about: ['About TwistMentor', 'Who makes TwistMentor, a free site for learning the Rubik’s Cube and other twisty puzzles, and why it has no ads and no accounts.'],
+        how: ['How We Make TwistMentor: Checked Algorithms and Translations', 'How the courses are written, how every algorithm is checked by a computer before it goes online, and how the translations are made.'],
+        contact: ['Contact TwistMentor', 'How to report a mistake or send a question about TwistMentor.'],
+        privacy: ['Privacy: No Accounts, No Cookies, No Ads', 'TwistMentor has no accounts, no ads and no cookies. Visits are counted without cookies, and nothing follows you to other sites. Your progress stays on your own device.'],
+        notice: ['Site Notice', 'Who is responsible for TwistMentor.'],
+        notation: ["Rubik's Cube Notation Explained: R, U, R' and More", 'What the letters in cube algorithms mean: R, L, U, D, F, B, the apostrophe, the 2, wide turns, slices and whole-cube turns, for every puzzle.'],
+        methods: ['CFOP vs Roux vs ZZ: Which Method Should You Learn?', 'The ways to solve the Rubik’s Cube faster, side by side: what each method does, what it is good for, and which course to take next.'],
+        findcase: ['Find My Case: Scan Your Cube to Find the OLL, PLL or F2L Case', 'Enter or scan your cube and see which case of a set it shows, with the algorithm that solves it.'],
+        challenge: ['Challenge a Friend: Same Scramble, Who Is Faster?', 'Send a friend a link with your scramble and time. They solve the same scramble, and both of you see who was faster. No account.'],
+        me: ['Your Progress', 'Your progress, times and settings, saved on this device.'],
+        notfound: ['Page Not Found', 'This page does not exist (any more).'],
+      },
+    },
+    de: {
+      cube: 'Zauberwürfel', cube3: 'Zauberwürfel (3x3)',
+      home: 'TwistMentor: Zauberwürfel und andere Puzzles kostenlos lernen',
+      homeD: 'Kostenlose Kurse Schritt für Schritt, {algs} Algorithmen, Trainer, Timer und Kamera-Löser für den Zauberwürfel, 2x2, Pyraminx und mehr. Ohne Anmeldung, ohne Werbung.',
+      hub: '{P}: lösen lernen, Algorithmen und Werkzeuge', hubD: 'Lerne, den {P} Schritt für Schritt zu lösen, und übe dann seine Algorithmen mit Bildern. Kostenlos, in einfachen Worten.',
+      begin: '{P} lösen für Anfänger: einfache Anleitung', beginD: 'Löse den {P} in {n} einfachen Schritten mit Bildern und Animationen{video}. Für Anfänger und Kinder. Kostenlos, ohne Anmeldung.', video: ' und einem Video',
+      course: '{C}: Kurs Schritt für Schritt ({P})', step: '{S}: {C}, Schritt {n}', stepD: 'Schritt {n} des Kurses ({P}): {T}',
+      set: '{X} Algorithmen: alle {N} Fälle mit Bildern', setD: 'Alle {N} {X}-Fälle für den {P} mit Bildern und den besten Algorithmen. Übe sie im kostenlosen Trainer.',
+      case: '{K}: Algorithmus ({X}) mit Bild', caseTip: '{K}: Algorithmus ({X}), erkennen und lösen',
+      caseD: '{K} ist ein {X}-Fall für den {P}. Bester Algorithmus: {A} ({m} Züge). Übe ihn im kostenlosen Trainer.',
+      algs: 'Zauberwürfel Algorithmen: alle Sets mit Bildern', algsD: 'Alle {S} Algorithmen-Sets für den Zauberwürfel und andere Puzzles: PLL, OLL, F2L und mehr, {N} Fälle mit Bildern. Kostenlos.',
+      gear: 'Welchen Würfel kaufen? Kaufratgeber für Speedcubes', gearD: 'Unsere Empfehlungen für den ersten Würfel, schnellere Würfel, andere Puzzles, Timer und Lube, mit Hinweisen, für wen sie passen.',
+      gearCat: '{X}: die besten für Anfänger und Speedcuber', gearGuide: '{X}: Kaufratgeber', gearRules: 'So wählen wir die Würfel im Kaufratgeber aus',
+      moves: 'Züge', courseNames: { CFOP2: 'CFOP-Methode', Roux: 'Roux-Methode', ZZ: 'ZZ-Methode', Petrus: 'Petrus-Methode', Mehta: 'Mehta-Methode', Heise: 'Heise-Methode', BLD: 'Blind lösen', 'BLD-3style': '3-Style (blind lösen)', FMC: 'Fewest Moves (FMC)', Yau: 'Yau-Methode', 'Sq1-Vandenbergh': 'Vandenbergh-Methode', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': '1-Flip-Methode' },
+      tools: {
+        TIMER: ['Zauberwürfel Timer mit Scrambles: kostenlos online', 'Ein kostenloser Speedcubing-Timer mit Scrambles für den 3x3 und neun andere Puzzles, Durchschnitt aus 5 und 12, deine Zeiten bleiben auf deinem Gerät.'],
+        FULL: ['Zauberwürfel Löser: Würfel mit der Kamera scannen', 'Halte den Würfel vor die Kamera oder gib die Farben ein und bekomme die Lösung Schritt für Schritt. Für 3x3, 2x2, 4x4, 5x5, Pyraminx, Skewb und Megaminx.'],
+        SOLVER: ['Kreuz-Löser: das kürzeste weiße Kreuz', 'Lege die weißen Kanten so wie auf deinem Würfel und sieh den kürzesten Weg zum Kreuz, Zug für Zug. Kostenlos im Browser.'],
+        TRAIN: ['Algorithmen-Trainer: PLL, OLL und mehr kostenlos üben', 'Ein kostenloser Trainer, der dich die Fälle, die du lernst, kurz vor dem Vergessen wieder abfragt. Für jedes Set, gespeichert auf deinem Gerät.'],
+        DRILL: ['Züge üben: R, U, F und die anderen Buchstaben lernen', 'Übe die Zug-Buchstaben mit einem drehenden Würfel, bis du sie auswendig kannst. Kostenlos, für den 3x3 und die anderen Puzzles.'],
+        PLAY: ['Zauberwürfel online drehen: Simulator im Browser', 'Ein kostenloser virtueller Würfel: mit Knöpfen oder Ziehen drehen, verdrehen und lösen. Für den 3x3 und andere Puzzles.'],
+        ANALYZE: ['Solve-Analyse: so lange dauerte jeder CFOP-Schritt', 'Gib Scramble und Lösung ein und sieh die Züge jedes CFOP-Schritts: Kreuz, die vier Paare, OLL und PLL. Kostenlos.'],
+        GUIDE: ['Zauberwürfel Ratgeber: was du als Nächstes lernst', 'Was du als Nächstes lernst, jeden Algorithmus abspielen, dein erster Wettbewerb und Spickzettel zum Ausdrucken.'],
+        FAV: ['Deine Lieblingsfälle', 'Die Fälle, die du mit einem Stern markiert hast.'],
+      },
+      pages: {
+        about: ['Über TwistMentor', 'Wer TwistMentor macht, eine kostenlose Seite zum Lernen von Zauberwürfel und anderen Puzzles, und warum es keine Werbung und keine Konten gibt.'],
+        how: ['So entsteht TwistMentor: geprüfte Algorithmen und Übersetzungen', 'Wie die Kurse geschrieben werden, wie ein Computer jeden Algorithmus prüft, bevor er online geht, und wie die Übersetzungen entstehen.'],
+        contact: ['Kontakt', 'So meldest du einen Fehler oder stellst eine Frage zu TwistMentor.'],
+        privacy: ['Datenschutz: keine Konten, keine Cookies, keine Werbung', 'TwistMentor hat keine Konten, keine Werbung und keine Cookies. Besuche werden ohne Cookies gezählt, und nichts folgt dir auf andere Seiten. Dein Fortschritt bleibt auf deinem Gerät.'],
+        notice: ['Impressum', 'Wer für TwistMentor verantwortlich ist.'],
+        notation: ['Zauberwürfel Notation erklärt: R, U, R’ und mehr', 'Was die Buchstaben in Algorithmen bedeuten: R, L, U, D, F, B, der Strich, die 2, breite Drehungen, Mittelschichten und ganze Würfeldrehungen.'],
+        methods: ['CFOP, Roux oder ZZ: welche Methode lernen?', 'Die Wege, den Zauberwürfel schneller zu lösen, im Vergleich: was jede Methode macht, wofür sie gut ist und welcher Kurs als Nächstes passt.'],
+        findcase: ['Meinen Fall finden: Würfel scannen und den OLL-, PLL- oder F2L-Fall sehen', 'Gib deinen Würfel ein oder scanne ihn und sieh, welcher Fall eines Sets es ist, mit dem Algorithmus dazu.'],
+        challenge: ['Freunde herausfordern: gleicher Scramble, wer ist schneller?', 'Schick einem Freund einen Link mit deinem Scramble und deiner Zeit. Er löst denselben Scramble, und ihr seht, wer schneller war.'],
+        me: ['Dein Fortschritt', 'Dein Fortschritt, deine Zeiten und Einstellungen, gespeichert auf diesem Gerät.'],
+        notfound: ['Seite nicht gefunden', 'Diese Seite gibt es nicht (mehr).'],
+      },
+    },
+    es: {
+      cube: 'cubo de Rubik', cube3: 'Cubo de Rubik (3x3)',
+      home: 'TwistMentor: aprende el cubo de Rubik y otros puzles gratis',
+      homeD: 'Cursos gratis paso a paso, {algs} algoritmos, entrenador, cronómetro y solucionador con cámara para el cubo de Rubik, 2x2, Pyraminx y más. Sin registro ni anuncios.',
+      hub: '{P}: cómo resolverlo, algoritmos y herramientas', hubD: 'Aprende a resolver el {P} paso a paso y practica sus algoritmos con imágenes. Gratis y con palabras sencillas.',
+      begin: 'Cómo resolver el {P}: método para principiantes', beginD: 'Resuelve el {P} en {n} pasos fáciles con imágenes y animaciones{video}. Para principiantes y niños. Gratis, sin registro.', video: ' y un vídeo',
+      course: '{C}: curso paso a paso para el {P}', step: '{S}: {C}, paso {n}', stepD: 'Paso {n} del curso del {P}: {T}',
+      set: 'Algoritmos {X}: los {N} casos con imágenes', setD: 'Los {N} casos de {X} para el {P} con imágenes y los mejores algoritmos. Practícalos en el entrenador gratuito.',
+      case: 'Algoritmo {K} ({X}) con imagen', caseTip: 'Algoritmo {K} ({X}): cómo reconocerlo y resolverlo',
+      caseD: '{K} es un caso de {X} del {P}. Mejor algoritmo: {A} ({m} movimientos). Practícalo en el entrenador gratuito.',
+      algs: 'Algoritmos del cubo de Rubik: todos los sets con imágenes', algsD: 'Los {S} sets de algoritmos para el cubo de Rubik y otros puzles: PLL, OLL, F2L y más, {N} casos con imágenes. Gratis.',
+      gear: 'Qué cubo comprar: guía de compra de speedcubes', gearD: 'Nuestras recomendaciones para el primer cubo, cubos más rápidos, otros puzles, cronómetros y lubricante, con notas sobre para quién es cada uno.',
+      gearCat: '{X}: los mejores para principiantes y speedcubers', gearGuide: '{X}: guía de compra', gearRules: 'Cómo elegimos los cubos de la guía de compra',
+      moves: 'movimientos', courseNames: { CFOP2: 'Método CFOP', Roux: 'Método Roux', ZZ: 'Método ZZ', Petrus: 'Método Petrus', Mehta: 'Método Mehta', Heise: 'Método Heise', BLD: 'Resolver a ciegas', 'BLD-3style': '3-Style a ciegas', FMC: 'Menos movimientos (FMC)', Yau: 'Método Yau', 'Sq1-Vandenbergh': 'Método Vandenbergh', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': 'Método 1-Flip' },
+      tools: {
+        TIMER: ['Cronómetro para el cubo de Rubik con mezclas: gratis online', 'Un cronómetro gratis para speedcubing con mezclas para el 3x3 y otros nueve puzles, medias de 5 y 12, y tus tiempos guardados en tu dispositivo.'],
+        FULL: ['Solucionador del cubo de Rubik: escanea tu cubo con la cámara', 'Enseña el cubo a la cámara o introduce los colores y obtén la solución paso a paso. Para 3x3, 2x2, 4x4, 5x5, Pyraminx, Skewb y Megaminx.'],
+        SOLVER: ['Solucionador de la cruz: la cruz blanca más corta', 'Coloca las aristas blancas como en tu cubo y mira el camino más corto para hacer la cruz, movimiento a movimiento. Gratis.'],
+        TRAIN: ['Entrenador de algoritmos: practica PLL, OLL y más gratis', 'Un entrenador gratis que te pregunta los casos que aprendes justo antes de que los olvides. Para cualquier set, guardado en tu dispositivo.'],
+        DRILL: ['Practica los movimientos: aprende R, U, F y las demás letras', 'Practica las letras de los movimientos con un cubo que gira hasta sabértelas de memoria. Gratis, para el 3x3 y los demás puzles.'],
+        PLAY: ['Simulador del cubo de Rubik online: gira un cubo en el navegador', 'Un cubo virtual gratis: gíralo con botones o arrastrando, mézclalo y resuélvelo. Para el 3x3 y otros puzles.'],
+        ANALYZE: ['Análisis de resolución: cuánto duró cada paso de CFOP', 'Introduce la mezcla y tu solución y mira los movimientos de cada paso de CFOP: cruz, los cuatro pares, OLL y PLL. Gratis.'],
+        GUIDE: ['Guías del cubo de Rubik: qué aprender después', 'Qué aprender después, reproducir cualquier algoritmo, tu primera competición y chuletas para imprimir.'],
+        FAV: ['Tus casos favoritos', 'Los casos que marcaste con una estrella.'],
+      },
+      pages: {
+        about: ['Sobre TwistMentor', 'Quién hace TwistMentor, una web gratuita para aprender el cubo de Rubik y otros puzles, y por qué no tiene anuncios ni cuentas.'],
+        how: ['Cómo hacemos TwistMentor: algoritmos comprobados y traducciones', 'Cómo se escriben los cursos, cómo un ordenador comprueba cada algoritmo antes de publicarlo y cómo se hacen las traducciones.'],
+        contact: ['Contacto', 'Cómo avisar de un error o enviar una pregunta sobre TwistMentor.'],
+        privacy: ['Privacidad: sin cuentas, sin cookies, sin anuncios', 'TwistMentor no tiene cuentas, ni anuncios, ni cookies. Las visitas se cuentan sin cookies y nada te sigue a otros sitios. Tu progreso se guarda solo en tu dispositivo.'],
+        notice: ['Aviso legal', 'Quién es responsable de TwistMentor.'],
+        notation: ['Notación del cubo de Rubik explicada: R, U, R’ y más', 'Qué significan las letras de los algoritmos: R, L, U, D, F, B, el apóstrofo, el 2, giros dobles, capas centrales y giros del cubo entero.'],
+        methods: ['CFOP, Roux o ZZ: ¿qué método aprender?', 'Las formas de resolver el cubo de Rubik más rápido, comparadas: qué hace cada método, para qué sirve y qué curso seguir.'],
+        findcase: ['Encuentra mi caso: escanea tu cubo y mira el caso de OLL, PLL o F2L', 'Introduce o escanea tu cubo y mira qué caso de un set muestra, con el algoritmo que lo resuelve.'],
+        challenge: ['Reta a un amigo: misma mezcla, ¿quién es más rápido?', 'Envía a un amigo un enlace con tu mezcla y tu tiempo. Resuelve la misma mezcla y los dos veis quién fue más rápido.'],
+        me: ['Tu progreso', 'Tu progreso, tus tiempos y ajustes, guardados en este dispositivo.'],
+        notfound: ['Página no encontrada', 'Esta página no existe (ya).'],
+      },
+    },
+    pt: {
+      cube: 'cubo mágico', cube3: 'Cubo mágico (3x3)',
+      home: 'TwistMentor: aprenda o cubo mágico e outros quebra-cabeças grátis',
+      homeD: 'Cursos grátis passo a passo, {algs} algoritmos, treinador, cronômetro e solucionador com câmera para o cubo mágico, 2x2, Pyraminx e mais. Sem cadastro, sem anúncios.',
+      hub: '{P}: como montar, algoritmos e ferramentas', hubD: 'Aprenda a montar o {P} passo a passo e depois pratique os algoritmos com imagens. Grátis, em palavras simples.',
+      begin: 'Como montar o {P}: passo a passo para iniciantes', beginD: 'Monte o {P} em {n} passos fáceis com imagens e animações{video}. Feito para iniciantes e crianças. Grátis, sem cadastro.', video: ' e um vídeo',
+      course: '{C}: curso passo a passo para o {P}', step: '{S}: {C}, passo {n}', stepD: 'Passo {n} do curso do {P}: {T}',
+      set: 'Algoritmos {X}: os {N} casos com imagens', setD: 'Os {N} casos de {X} para o {P} com imagens e os melhores algoritmos. Pratique no treinador grátis.',
+      case: 'Algoritmo {K} ({X}) com imagem', caseTip: 'Algoritmo {K} ({X}): como reconhecer e resolver',
+      caseD: '{K} é um caso de {X} do {P}. Melhor algoritmo: {A} ({m} movimentos). Pratique no treinador grátis.',
+      algs: 'Algoritmos do cubo mágico: todos os sets com imagens', algsD: 'Os {S} sets de algoritmos para o cubo mágico e outros quebra-cabeças: PLL, OLL, F2L e mais, {N} casos com imagens. Grátis.',
+      gear: 'Qual cubo comprar: guia de compra de speedcubes', gearD: 'Nossas indicações para o primeiro cubo, cubos mais rápidos, outros quebra-cabeças, cronômetros e lubrificante, com notas sobre para quem cada um serve.',
+      gearCat: '{X}: os melhores para iniciantes e speedcubers', gearGuide: '{X}: guia de compra', gearRules: 'Como escolhemos os cubos do guia de compra',
+      moves: 'movimentos', courseNames: { CFOP2: 'Método CFOP', Roux: 'Método Roux', ZZ: 'Método ZZ', Petrus: 'Método Petrus', Mehta: 'Método Mehta', Heise: 'Método Heise', BLD: 'Montar às cegas', 'BLD-3style': '3-Style às cegas', FMC: 'Menos movimentos (FMC)', Yau: 'Método Yau', 'Sq1-Vandenbergh': 'Método Vandenbergh', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': 'Método 1-Flip' },
+      tools: {
+        TIMER: ['Cronômetro de cubo mágico com embaralhamentos: grátis online', 'Um cronômetro grátis de speedcubing com embaralhamentos para o 3x3 e mais nove quebra-cabeças, médias de 5 e 12, e seus tempos salvos no seu aparelho.'],
+        FULL: ['Resolver cubo mágico online: solucionador com câmera', 'Mostre o cubo para a câmera ou digite as cores e receba a solução passo a passo. Para 3x3, 2x2, 4x4, 5x5, Pyraminx, Skewb e Megaminx.'],
+        SOLVER: ['Solucionador da cruz: a cruz branca mais curta', 'Coloque as arestas brancas como no seu cubo e veja o caminho mais curto para a cruz, movimento a movimento. Grátis.'],
+        TRAIN: ['Treinador de algoritmos: pratique PLL, OLL e mais grátis', 'Um treinador grátis que pergunta os casos que você está aprendendo pouco antes de você esquecer. Para qualquer set, salvo no seu aparelho.'],
+        DRILL: ['Pratique os movimentos: aprenda R, U, F e as outras letras', 'Pratique as letras dos movimentos com um cubo que gira até saber de cor. Grátis, para o 3x3 e os outros quebra-cabeças.'],
+        PLAY: ['Simulador de cubo mágico online: gire um cubo no navegador', 'Um cubo virtual grátis: gire com botões ou arrastando, embaralhe e monte. Para o 3x3 e outros quebra-cabeças.'],
+        ANALYZE: ['Análise de resolução: quanto durou cada passo do CFOP', 'Digite o embaralhamento e a sua solução e veja os movimentos de cada passo do CFOP: cruz, os quatro pares, OLL e PLL. Grátis.'],
+        GUIDE: ['Guias do cubo mágico: o que aprender depois', 'O que aprender depois, tocar qualquer algoritmo, sua primeira competição e colas para imprimir.'],
+        FAV: ['Seus casos favoritos', 'Os casos que você marcou com uma estrela.'],
+      },
+      pages: {
+        about: ['Sobre o TwistMentor', 'Quem faz o TwistMentor, um site grátis para aprender o cubo mágico e outros quebra-cabeças, e por que ele não tem anúncios nem contas.'],
+        how: ['Como fazemos o TwistMentor: algoritmos verificados e traduções', 'Como os cursos são escritos, como um computador verifica cada algoritmo antes de ir ao ar e como as traduções são feitas.'],
+        contact: ['Contato', 'Como avisar sobre um erro ou mandar uma pergunta sobre o TwistMentor.'],
+        privacy: ['Privacidade: sem contas, sem cookies, sem anúncios', 'O TwistMentor não tem contas, anúncios nem cookies. As visitas são contadas sem cookies, e nada segue você para outros sites. Seu progresso fica só no seu aparelho.'],
+        notice: ['Informações legais', 'Quem é responsável pelo TwistMentor.'],
+        notation: ['Notação do cubo mágico explicada: R, U, R’ e mais', 'O que as letras dos algoritmos significam: R, L, U, D, F, B, o apóstrofo, o 2, giros duplos, camadas do meio e giros do cubo inteiro.'],
+        methods: ['CFOP, Roux ou ZZ: qual método aprender?', 'As formas de montar o cubo mágico mais rápido, lado a lado: o que cada método faz, para que serve e qual curso fazer depois.'],
+        findcase: ['Encontre meu caso: escaneie o cubo e veja o caso de OLL, PLL ou F2L', 'Digite ou escaneie o seu cubo e veja qual caso de um set ele mostra, com o algoritmo que o resolve.'],
+        challenge: ['Desafie um amigo: mesmo embaralhamento, quem é mais rápido?', 'Mande para um amigo um link com o seu embaralhamento e o seu tempo. Ele monta o mesmo embaralhamento e vocês veem quem foi mais rápido.'],
+        me: ['Seu progresso', 'Seu progresso, seus tempos e configurações, salvos neste aparelho.'],
+        notfound: ['Página não encontrada', 'Esta página não existe (mais).'],
+      },
+    },
+    vi: {
+      cube: 'rubik 3x3', cube3: 'Rubik 3x3',
+      home: 'TwistMentor: học giải rubik và các khối xoay khác miễn phí',
+      homeD: 'Khóa học miễn phí từng bước, {algs} công thức, công cụ luyện tập, đồng hồ bấm giờ và giải rubik bằng camera cho rubik 3x3, 2x2, Pyraminx và nhiều hơn. Không cần đăng ký, không quảng cáo.',
+      hub: '{P}: cách giải, công thức và công cụ', hubD: 'Học giải {P} từng bước, rồi luyện các công thức với hình ảnh. Miễn phí, lời lẽ đơn giản.',
+      begin: 'Cách giải {P} cho người mới: từng bước dễ hiểu', beginD: 'Giải {P} trong {n} bước dễ với hình ảnh và hoạt hình{video}. Dành cho người mới và trẻ em. Miễn phí, không cần đăng ký.', video: ' và video',
+      course: '{C}: khóa học từng bước cho {P}', step: '{S}: {C}, bước {n}', stepD: 'Bước {n} của khóa học {P}: {T}',
+      set: 'Công thức {X}: đủ {N} trường hợp có hình', setD: 'Đủ {N} trường hợp {X} cho {P} với hình ảnh và công thức tốt nhất. Luyện tập miễn phí với công cụ luyện tập.',
+      case: 'Công thức {K} ({X}) có hình', caseTip: 'Công thức {K} ({X}): cách nhận biết và giải',
+      caseD: '{K} là một trường hợp {X} của {P}. Công thức tốt nhất: {A} ({m} bước xoay). Luyện tập miễn phí.',
+      algs: 'Công thức rubik: tất cả các bộ công thức có hình', algsD: 'Tất cả {S} bộ công thức cho rubik và các khối xoay khác: PLL, OLL, F2L và nhiều hơn, {N} trường hợp có hình. Miễn phí.',
+      gear: 'Nên mua rubik nào: hướng dẫn chọn mua speedcube', gearD: 'Gợi ý của chúng tôi cho khối rubik đầu tiên, khối nhanh hơn, các khối xoay khác, đồng hồ và dầu bôi trơn, kèm ghi chú phù hợp với ai.',
+      gearCat: '{X}: tốt nhất cho người mới và speedcuber', gearGuide: '{X}: hướng dẫn mua', gearRules: 'Cách chúng tôi chọn khối rubik trong hướng dẫn mua',
+      moves: 'bước xoay', courseNames: { CFOP2: 'Phương pháp CFOP', Roux: 'Phương pháp Roux', ZZ: 'Phương pháp ZZ', Petrus: 'Phương pháp Petrus', Mehta: 'Phương pháp Mehta', Heise: 'Phương pháp Heise', BLD: 'Giải rubik bịt mắt', 'BLD-3style': '3-Style bịt mắt', FMC: 'Ít bước nhất (FMC)', Yau: 'Phương pháp Yau', 'Sq1-Vandenbergh': 'Phương pháp Vandenbergh', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': 'Phương pháp 1-Flip' },
+      tools: {
+        TIMER: ['Đồng hồ bấm giờ rubik có xáo trộn: miễn phí online', 'Đồng hồ speedcubing miễn phí với xáo trộn cho rubik 3x3 và chín khối xoay khác, trung bình 5 và 12, thời gian lưu trên thiết bị của bạn.'],
+        FULL: ['Giải rubik online bằng camera', 'Đưa khối rubik trước camera hoặc nhập màu và nhận lời giải từng bước. Cho 3x3, 2x2, 4x4, 5x5, Pyraminx, Skewb và Megaminx.'],
+        SOLVER: ['Giải dấu cộng: dấu cộng trắng ngắn nhất', 'Đặt các cạnh trắng như trên khối của bạn và xem cách ngắn nhất để làm dấu cộng, từng bước xoay. Miễn phí.'],
+        TRAIN: ['Luyện công thức: luyện PLL, OLL và nhiều hơn miễn phí', 'Công cụ luyện tập miễn phí hỏi lại các trường hợp bạn đang học ngay trước khi bạn quên. Cho mọi bộ công thức, lưu trên thiết bị.'],
+        DRILL: ['Luyện các bước xoay: học R, U, F và các chữ khác', 'Luyện các chữ ký hiệu bước xoay với một khối đang xoay cho đến khi thuộc lòng. Miễn phí, cho 3x3 và các khối khác.'],
+        PLAY: ['Chơi rubik online: xoay khối rubik trên trình duyệt', 'Khối rubik ảo miễn phí: xoay bằng nút hoặc kéo, xáo trộn và giải. Cho 3x3 và các khối xoay khác.'],
+        ANALYZE: ['Phân tích lần giải: mỗi bước CFOP mất bao lâu', 'Nhập xáo trộn và lời giải của bạn để xem các bước xoay của từng bước CFOP: dấu cộng, bốn cặp, OLL và PLL. Miễn phí.'],
+        GUIDE: ['Hướng dẫn rubik: nên học gì tiếp theo', 'Nên học gì tiếp theo, phát bất kỳ công thức nào, cuộc thi đầu tiên và bảng công thức để in.'],
+        FAV: ['Trường hợp yêu thích', 'Các trường hợp bạn đã đánh dấu sao.'],
+      },
+      pages: {
+        about: ['Giới thiệu TwistMentor', 'Ai làm TwistMentor, một trang miễn phí để học rubik và các khối xoay khác, và vì sao không có quảng cáo hay tài khoản.'],
+        how: ['Cách chúng tôi làm TwistMentor: công thức được kiểm tra và bản dịch', 'Các khóa học được viết thế nào, máy tính kiểm tra từng công thức trước khi đăng ra sao, và bản dịch được làm thế nào.'],
+        contact: ['Liên hệ', 'Cách báo lỗi hoặc gửi câu hỏi về TwistMentor.'],
+        privacy: ['Quyền riêng tư: không tài khoản, không cookie, không quảng cáo', 'TwistMentor không có tài khoản, quảng cáo hay cookie. Lượt truy cập được đếm mà không dùng cookie, và không có gì theo bạn sang trang khác. Tiến độ chỉ được lưu trên thiết bị của bạn.'],
+        notice: ['Thông tin pháp lý', 'Ai chịu trách nhiệm về TwistMentor.'],
+        notation: ['Ký hiệu rubik giải thích: R, U, R’ và nhiều hơn', 'Ý nghĩa các chữ trong công thức: R, L, U, D, F, B, dấu phẩy trên, số 2, xoay rộng, tầng giữa và xoay cả khối.'],
+        methods: ['CFOP, Roux hay ZZ: nên học phương pháp nào?', 'So sánh các cách giải rubik nhanh hơn: mỗi phương pháp làm gì, hợp với ai và nên học khóa nào tiếp theo.'],
+        findcase: ['Tìm trường hợp của tôi: quét rubik để xem trường hợp OLL, PLL hay F2L', 'Nhập hoặc quét khối rubik của bạn để xem đó là trường hợp nào, kèm công thức giải.'],
+        challenge: ['Thách đấu bạn bè: cùng xáo trộn, ai nhanh hơn?', 'Gửi cho bạn một đường link có xáo trộn và thời gian của bạn. Bạn ấy giải cùng xáo trộn và hai người xem ai nhanh hơn.'],
+        me: ['Tiến độ của bạn', 'Tiến độ, thời gian và cài đặt của bạn, lưu trên thiết bị này.'],
+        notfound: ['Không tìm thấy trang', 'Trang này không tồn tại (nữa).'],
+      },
+    },
+    hi: {
+      cube: 'रूबिक क्यूब', cube3: 'रूबिक क्यूब (3x3)',
+      home: 'TwistMentor: रूबिक क्यूब और दूसरी पज़ल मुफ़्त सीखें',
+      homeD: 'मुफ़्त कोर्स कदम दर कदम, {algs} एल्गोरिदम, ट्रेनर, टाइमर और कैमरा सॉल्वर: रूबिक क्यूब, 2x2, पिरामिंक्स और भी बहुत कुछ के लिए। बिना साइन-अप, बिना विज्ञापन।',
+      hub: '{P}: कैसे सॉल्व करें, एल्गोरिदम और टूल', hubD: '{P} को कदम दर कदम सॉल्व करना सीखें, फिर चित्रों के साथ उसके एल्गोरिदम का अभ्यास करें। मुफ़्त, आसान शब्दों में।',
+      begin: '{P} कैसे सॉल्व करें: आसान तरीका (beginner)', beginD: '{P} को {n} आसान कदमों में सॉल्व करें, चित्रों और एनिमेशन{video} के साथ। शुरुआती लोगों और बच्चों के लिए। मुफ़्त, बिना साइन-अप।', video: ' और वीडियो',
+      course: '{C}: {P} के लिए कदम दर कदम कोर्स', step: '{S}: {C}, कदम {n}', stepD: '{P} कोर्स का कदम {n}: {T}',
+      set: '{X} फार्मूले: सभी {N} केस चित्रों के साथ', setD: '{P} के सभी {N} {X} केस चित्रों और सबसे अच्छे एल्गोरिदम के साथ। मुफ़्त ट्रेनर में अभ्यास करें।',
+      case: '{K} एल्गोरिदम ({X}) चित्र के साथ', caseTip: '{K} एल्गोरिदम ({X}): कैसे पहचानें और सॉल्व करें',
+      caseD: '{K} {P} का एक {X} केस है। सबसे अच्छा एल्गोरिदम: {A} ({m} मूव)। मुफ़्त ट्रेनर में अभ्यास करें।',
+      algs: 'रूबिक क्यूब एल्गोरिदम: सभी सेट चित्रों के साथ', algsD: 'रूबिक क्यूब और दूसरी पज़ल के सभी {S} एल्गोरिदम सेट: PLL, OLL, F2L और भी, {N} केस चित्रों के साथ। मुफ़्त।',
+      gear: 'कौन सा क्यूब खरीदें: स्पीडक्यूब खरीदने की गाइड', gearD: 'पहले क्यूब, तेज़ क्यूब, दूसरी पज़ल, टाइमर और ल्यूब के लिए हमारे सुझाव, यह बताते हुए कि हर एक किसके लिए ठीक है।',
+      gearCat: '{X}: शुरुआती और स्पीडक्यूबर के लिए सबसे अच्छे', gearGuide: '{X}: खरीदने की गाइड', gearRules: 'हम खरीदने की गाइड में क्यूब कैसे चुनते हैं',
+      moves: 'मूव', courseNames: { CFOP2: 'CFOP तरीका', Roux: 'Roux तरीका', ZZ: 'ZZ तरीका', Petrus: 'Petrus तरीका', Mehta: 'Mehta तरीका', Heise: 'Heise तरीका', BLD: 'आँखें बंद करके सॉल्व', 'BLD-3style': '3-Style (आँखें बंद)', FMC: 'सबसे कम मूव (FMC)', Yau: 'Yau तरीका', 'Sq1-Vandenbergh': 'Vandenbergh तरीका', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': '1-Flip तरीका' },
+      tools: {
+        TIMER: ['रूबिक क्यूब टाइमर स्क्रैम्बल के साथ: मुफ़्त ऑनलाइन', '3x3 और नौ दूसरी पज़ल के लिए स्क्रैम्बल वाला मुफ़्त स्पीडक्यूबिंग टाइमर, 5 और 12 का औसत, आपके टाइम आपके डिवाइस पर सेव।'],
+        FULL: ['रूबिक क्यूब सॉल्वर: कैमरे से स्कैन करें', 'क्यूब को कैमरे के सामने रखें या रंग डालें और कदम दर कदम हल पाएँ। 3x3, 2x2, 4x4, 5x5, पिरामिंक्स, स्क्यूब और मेगामिंक्स के लिए।'],
+        SOLVER: ['क्रॉस सॉल्वर: सबसे छोटा सफ़ेद क्रॉस', 'सफ़ेद किनारों को अपने क्यूब की तरह रखें और क्रॉस का सबसे छोटा रास्ता देखें, एक-एक मूव। मुफ़्त।'],
+        TRAIN: ['एल्गोरिदम ट्रेनर: PLL, OLL और भी मुफ़्त अभ्यास करें', 'मुफ़्त ट्रेनर जो आपके सीखे जा रहे केस भूलने से ठीक पहले फिर से पूछता है। हर सेट के लिए, आपके डिवाइस पर सेव।'],
+        DRILL: ['मूव का अभ्यास: R, U, F और बाकी अक्षर सीखें', 'घूमते क्यूब के साथ मूव के अक्षरों का अभ्यास करें, जब तक याद न हो जाएँ। मुफ़्त, 3x3 और दूसरी पज़ल के लिए।'],
+        PLAY: ['ऑनलाइन रूबिक क्यूब सिम्युलेटर: ब्राउज़र में क्यूब घुमाएँ', 'मुफ़्त वर्चुअल क्यूब: बटन या खींचकर घुमाएँ, स्क्रैम्बल करें और सॉल्व करें। 3x3 और दूसरी पज़ल के लिए।'],
+        ANALYZE: ['सॉल्व का विश्लेषण: हर CFOP कदम में कितना समय लगा', 'स्क्रैम्बल और अपना हल डालें और हर CFOP कदम के मूव देखें: क्रॉस, चार जोड़े, OLL और PLL। मुफ़्त।'],
+        GUIDE: ['रूबिक क्यूब गाइड: आगे क्या सीखें', 'आगे क्या सीखें, कोई भी एल्गोरिदम चलाएँ, आपकी पहली प्रतियोगिता और छापने के लिए चीट शीट।'],
+        FAV: ['आपके पसंदीदा केस', 'जिन केस पर आपने स्टार लगाया।'],
+      },
+      pages: {
+        about: ['TwistMentor के बारे में', 'TwistMentor कौन बनाता है, रूबिक क्यूब और दूसरी पज़ल सीखने की एक मुफ़्त साइट, और इसमें विज्ञापन और अकाउंट क्यों नहीं हैं।'],
+        how: ['हम TwistMentor कैसे बनाते हैं: जाँचे हुए एल्गोरिदम और अनुवाद', 'कोर्स कैसे लिखे जाते हैं, ऑनलाइन आने से पहले कंप्यूटर हर एल्गोरिदम को कैसे जाँचता है, और अनुवाद कैसे बनते हैं।'],
+        contact: ['संपर्क', 'TwistMentor में गलती कैसे बताएँ या सवाल कैसे भेजें।'],
+        privacy: ['प्राइवेसी: कोई अकाउंट नहीं, कोई कुकी नहीं, कोई विज्ञापन नहीं', 'TwistMentor में कोई अकाउंट, विज्ञापन या कुकी नहीं है। विज़िट बिना कुकी के गिनी जाती हैं, और कुछ भी दूसरी साइटों पर आपका पीछा नहीं करता। आपकी प्रगति सिर्फ़ आपके डिवाइस पर रहती है।'],
+        notice: ['साइट जानकारी', 'TwistMentor के लिए कौन ज़िम्मेदार है।'],
+        notation: ['रूबिक क्यूब नोटेशन समझें: R, U, R’ और भी', 'एल्गोरिदम के अक्षरों का मतलब: R, L, U, D, F, B, अपॉस्ट्रॉफ़ी, 2, चौड़े मूव, बीच की परतें और पूरे क्यूब को घुमाना।'],
+        methods: ['CFOP, Roux या ZZ: कौन सा तरीका सीखें?', 'रूबिक क्यूब को तेज़ सॉल्व करने के तरीके साथ-साथ: हर तरीका क्या करता है, किसके लिए अच्छा है और आगे कौन सा कोर्स लें।'],
+        findcase: ['मेरा केस ढूँढें: क्यूब स्कैन करें और OLL, PLL या F2L केस देखें', 'अपना क्यूब डालें या स्कैन करें और देखें कि यह किस सेट का कौन सा केस है, उसके एल्गोरिदम के साथ।'],
+        challenge: ['दोस्त को चुनौती दें: वही स्क्रैम्बल, कौन तेज़?', 'दोस्त को अपने स्क्रैम्बल और टाइम वाला लिंक भेजें। वह वही स्क्रैम्बल सॉल्व करे और दोनों देखें कि कौन तेज़ था।'],
+        me: ['आपकी प्रगति', 'आपकी प्रगति, टाइम और सेटिंग, इस डिवाइस पर सेव।'],
+        notfound: ['पेज नहीं मिला', 'यह पेज मौजूद नहीं है (अब)।'],
+      },
+    },
+    zh: {
+      cube: '魔方', cube3: '三阶魔方',
+      home: 'TwistMentor：免费学魔方和其他异形魔方',
+      homeD: '免费的分步教程、{algs}个公式、训练器、计时器和摄像头还原工具，适用于三阶魔方、二阶、金字塔等。无需注册，没有广告。',
+      hub: '{P}：还原教程、公式和工具', hubD: '一步一步学会还原{P}，再用图片练习它的公式。免费，用简单的话讲解。',
+      begin: '{P}还原教程：新手入门', beginD: '用{n}个简单步骤还原{P}，配有图片和动画{video}。适合新手和孩子。免费，无需注册。', video: '以及视频',
+      course: '{C}：{P}分步教程', step: '{S}：{C}第{n}步', stepD: '{P}教程第{n}步：{T}',
+      set: '{X}公式：全部{N}种情况（附图）', setD: '{P}全部{N}种{X}情况，附图片和最佳公式。在免费训练器里练习。',
+      case: '{K}公式（{X}）附图', caseTip: '{K}公式（{X}）：如何识别和还原',
+      caseD: '{K}是{P}的一种{X}情况。最佳公式：{A}（{m}步）。在免费训练器里练习。',
+      algs: '魔方公式大全：所有公式集（附图）', algsD: '魔方和其他异形魔方的全部{S}个公式集：PLL、OLL、F2L等，共{N}种情况，附图片。免费。',
+      gear: '买哪个魔方：速拧魔方选购指南', gearD: '第一个魔方、更快的魔方、其他魔方、计时器和润滑油的推荐，并说明各自适合谁。',
+      gearCat: '{X}：新手和速拧玩家的最佳选择', gearGuide: '{X}：选购指南', gearRules: '我们如何在选购指南中挑选魔方',
+      moves: '步', courseNames: { CFOP2: 'CFOP法', Roux: '桥式（Roux）', ZZ: 'ZZ法', Petrus: 'Petrus法', Mehta: 'Mehta法', Heise: 'Heise法', BLD: '盲拧', 'BLD-3style': '三循环盲拧（3-Style）', FMC: '最少步（FMC）', Yau: 'Yau法', 'Sq1-Vandenbergh': 'Vandenbergh法', 'Mega-S2L': '五魔方S2L', 'Pyra-1flip': '1-Flip法' },
+      tools: {
+        TIMER: ['魔方计时器（带打乱）：免费在线', '免费的速拧计时器，为三阶和其他九种魔方生成打乱，计算5次和12次平均，成绩保存在你的设备上。'],
+        FULL: ['魔方在线还原：用摄像头扫描', '把魔方对准摄像头或输入颜色，得到一步一步的解法。支持三阶、二阶、四阶、五阶、金字塔、斜转和五魔方。'],
+        SOLVER: ['底十字求解器：最短的白色十字', '按你的魔方摆好白色棱块，看最短的十字解法，一步一步。免费。'],
+        TRAIN: ['公式训练器：免费练习PLL、OLL等', '免费训练器，在你快要忘记之前再次考你正在学的情况。适用于所有公式集，保存在你的设备上。'],
+        DRILL: ['转动练习：学会R、U、F等字母', '用会转动的魔方练习转动字母，直到熟记。免费，适用于三阶和其他魔方。'],
+        PLAY: ['在线魔方模拟器：在浏览器里转魔方', '免费的虚拟魔方：用按钮或拖动来转，打乱再还原。适用于三阶和其他魔方。'],
+        ANALYZE: ['还原分析：每个CFOP步骤用了多久', '输入打乱和你的解法，查看每个CFOP步骤的转动：十字、四组F2L、OLL和PLL。免费。'],
+        GUIDE: ['魔方指南：接下来学什么', '接下来学什么、播放任意公式、你的第一次比赛和可打印的公式表。'],
+        FAV: ['你收藏的情况', '你标了星的情况。'],
+      },
+      pages: {
+        about: ['关于TwistMentor', '谁在做TwistMentor——一个免费学习魔方和其他异形魔方的网站，以及为什么它没有广告也没有账号。'],
+        how: ['我们如何制作TwistMentor：经过检查的公式和翻译', '教程是怎么写的，每个公式上线前如何由电脑检查，翻译是怎么做的。'],
+        contact: ['联系我们', '如何报告错误或提出关于TwistMentor的问题。'],
+        privacy: ['隐私：没有账号、没有Cookie、没有广告', 'TwistMentor没有账号、广告和Cookie。访问次数的统计不使用Cookie，也没有任何东西会跟着你到别的网站。你的进度只保存在你自己的设备上。'],
+        notice: ['网站信息', '谁对TwistMentor负责。'],
+        notation: ['魔方公式符号详解：R、U、R’等', '公式里的字母是什么意思：R、L、U、D、F、B、撇号、2、双层转、中层和整体转动。'],
+        methods: ['CFOP、桥式还是ZZ：学哪种方法？', '更快还原魔方的几种方法对比：每种方法做什么、适合谁，以及接下来学哪个教程。'],
+        findcase: ['找到我的情况：扫描魔方，查看OLL、PLL或F2L情况', '输入或扫描你的魔方，看看它是公式集中的哪种情况，以及对应的公式。'],
+        challenge: ['挑战朋友：同一个打乱，谁更快？', '把带有你的打乱和成绩的链接发给朋友。他还原同一个打乱，你们就能看到谁更快。'],
+        me: ['你的进度', '你的进度、成绩和设置，保存在这台设备上。'],
+        notfound: ['找不到页面', '这个页面不存在（了）。'],
+      },
+    },
+    ja: {
+      cube: 'ルービックキューブ', cube3: 'ルービックキューブ（3x3）',
+      home: 'TwistMentor：ルービックキューブと他のパズルを無料で学ぶ',
+      homeD: '無料のステップごとのコース、{algs}の手順、トレーナー、タイマー、カメラで解くツール。ルービックキューブ、2x2、ピラミンクスなどに対応。登録不要、広告なし。',
+      hub: '{P}：揃え方、手順、ツール', hubD: '{P}の揃え方をステップごとに学び、図で手順を練習しましょう。無料、やさしい言葉で。',
+      begin: '{P}の揃え方 初心者向けの簡単な手順', beginD: '{P}を{n}つの簡単なステップで揃えましょう。図とアニメーション{video}つき。初心者と子ども向け。無料、登録不要。', video: '、動画',
+      course: '{C}：{P}のステップごとのコース', step: '{S}：{C} ステップ{n}', stepD: '{P}のコース ステップ{n}：{T}',
+      set: '{X} 手順一覧：全{N}パターン図解', setD: '{P}の{X}全{N}パターンを図と最良の手順で。無料のトレーナーで練習できます。',
+      case: '{K}の手順（{X}）図解', caseTip: '{K}の手順（{X}）：見分け方と解き方',
+      caseD: '{K}は{P}の{X}のパターンです。最良の手順：{A}（{m}手）。無料のトレーナーで練習できます。',
+      algs: 'ルービックキューブの手順一覧：全セット図解', algsD: 'ルービックキューブと他のパズルの全{S}セット：PLL、OLL、F2Lなど、{N}パターンを図で。無料。',
+      gear: 'どのキューブを買う？スピードキューブの選び方', gearD: '最初のキューブ、速いキューブ、他のパズル、タイマー、ルブのおすすめと、それぞれが誰に合うか。',
+      gearCat: '{X}：初心者とスピードキューバーにおすすめ', gearGuide: '{X}：選び方', gearRules: '選び方ガイドのキューブの選定方法',
+      moves: '手', courseNames: { CFOP2: 'CFOP法', Roux: 'ルー法（Roux）', ZZ: 'ZZ法', Petrus: 'ペトルス法', Mehta: 'Mehta法', Heise: 'Heise法', BLD: '目隠し', 'BLD-3style': '3-Style（目隠し）', FMC: '最少手数（FMC）', Yau: 'Yau法', 'Sq1-Vandenbergh': 'Vandenbergh法', 'Mega-S2L': 'メガミンクス S2L', 'Pyra-1flip': '1-Flip法' },
+      tools: {
+        TIMER: ['ルービックキューブ タイマー（スクランブル付き）無料', '3x3と他の9種類のパズルのスクランブル付き無料タイマー。5回と12回の平均、記録は端末に保存されます。'],
+        FULL: ['ルービックキューブ 解法ツール：カメラで読み取り', 'キューブをカメラに向けるか色を入力すると、解き方をステップごとに表示します。3x3、2x2、4x4、5x5、ピラミンクス、スキューブ、メガミンクスに対応。'],
+        SOLVER: ['クロス ソルバー：最短の白いクロス', '白いエッジを自分のキューブと同じように置くと、最短のクロスの作り方を1手ずつ表示します。無料。'],
+        TRAIN: ['手順トレーナー：PLL・OLLなどを無料で練習', '覚えている途中のパターンを、忘れる直前にもう一度出題する無料トレーナー。どのセットにも対応、端末に保存。'],
+        DRILL: ['回転記号の練習：R、U、Fなどを覚える', '回るキューブで回転記号を覚えるまで練習。無料、3x3と他のパズルに対応。'],
+        PLAY: ['ルービックキューブ シミュレーター：ブラウザで回す', '無料のバーチャルキューブ：ボタンやドラッグで回して、崩して、揃えよう。3x3と他のパズルに対応。'],
+        ANALYZE: ['ソルブ分析：CFOPの各ステップにかかった時間', 'スクランブルと解き方を入力すると、CFOPの各ステップ（クロス、4つのペア、OLL、PLL）の手数がわかります。無料。'],
+        GUIDE: ['ルービックキューブ ガイド：次に何を学ぶか', '次に何を学ぶか、好きな手順の再生、初めての大会、印刷できる手順表。'],
+        FAV: ['お気に入りのパターン', '星をつけたパターン。'],
+      },
+      pages: {
+        about: ['TwistMentorについて', 'ルービックキューブと他のパズルを学べる無料サイトTwistMentorを誰が作っているか、なぜ広告もアカウントもないのか。'],
+        how: ['TwistMentorの作り方：チェック済みの手順と翻訳', 'コースの書き方、公開前にコンピューターがすべての手順をチェックする方法、翻訳の作り方。'],
+        contact: ['お問い合わせ', '間違いの報告やTwistMentorについての質問の方法。'],
+        privacy: ['プライバシー：アカウントなし、Cookieなし、広告なし', 'TwistMentorにはアカウント、広告、Cookieがありません。訪問はCookieなしで数えられ、ほかのサイトまで追いかけるものもありません。進み具合は自分の端末にだけ保存されます。'],
+        notice: ['運営者情報', 'TwistMentorの責任者。'],
+        notation: ['ルービックキューブの回転記号：R、U、R’など', '手順の記号の意味：R、L、U、D、F、B、ダッシュ、2、2層回し、中層、持ち替え。'],
+        methods: ['CFOP・ルー・ZZ：どの解法を学ぶ？', 'ルービックキューブを速く揃える解法の比較：それぞれ何をするか、何に向いているか、次にどのコースを学ぶか。'],
+        findcase: ['パターンを探す：キューブを読み取ってOLL・PLL・F2Lを判定', 'キューブを入力または読み取ると、セットのどのパターンかと、その手順がわかります。'],
+        challenge: ['友達に挑戦：同じスクランブルでどちらが速い？', 'スクランブルとタイムのリンクを友達に送ろう。同じスクランブルを解いて、どちらが速かったかがわかります。'],
+        me: ['あなたの記録', '進み具合、タイム、設定はこの端末に保存されます。'],
+        notfound: ['ページが見つかりません', 'このページは存在しません。'],
+      },
+    },
+  };
+  const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => (v[k] === undefined ? '' : v[k]));
+  const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; const cut = s.slice(0, n + 1), dot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('。'), cut.lastIndexOf('। ')); return dot > n * 0.5 ? cut.slice(0, dot + 1) : cut.slice(0, cut.lastIndexOf(' ') > n * 0.6 ? cut.lastIndexOf(' ') : n).replace(/[,;:]$/, '') + '…'; };
+  // search results show about 60 characters of a title (about 30 in Chinese and Japanese, whose signs are twice as wide):
+  // the " - TwistMentor" ending is left off a title that would be longer than that, so the words that matter stay visible
+  const width = (t) => { let w = 0; for (const ch of t) w += /[\u2E80-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/.test(ch) ? 2 : 1; return w; };
+  const withBrand = (t) => t.indexOf(BRAND) === 0 || width(t + ' - ' + BRAND) > 65 ? t : t + ' - ' + BRAND;
+  const countAlgs = (site) => site.ALGSETS.reduce((a, s) => a + s.g.reduce((b, g) => b + g.c.length, 0), 0);
+  const stripParen = (s) => String(s).replace(/\s*\([^)]*\)\s*$/, '');
+
+  // the name of a puzzle in a sentence: the 3x3 is "the Rubik's Cube"
+  function puzzleName(p, lang) { const w = L[lang] || L.en; return p === '3x3' ? w.cube : p; }
+  // a set's name as people search it: the puzzle in front for the other puzzles ("2x2 CLL"), no explanation in brackets
+  function setName(s, site, t) {
+    const f = site.famOf(s), n = /-algs$/.test(s.id) ? t('Course cases') : t(stripParen(s.n));
+    return f === '3x3' || n.indexOf(f) === 0 ? n : f + ' ' + n;
+  }
+  function courseName(c, lang, t, site) {
+    const w = L[lang] || L.en, id = c.id || 'Beginner';
+    return w.courseNames[id] || t(c.n);
+  }
+  const stepName = (g, t) => t(String(g.n).split(' · ').pop());
+  const firstAlg = (k) => (k.a && k.a[0] ? k.a[0].m : '');
+  const moveCount = (alg) => String(alg).replace(/[()]/g, ' ').trim().split(/\s+/).filter((x) => x && !/^[xyz]['2]*$/.test(x) && !/^\(?U['2]*\)?$/.test(x) || false).length;
+
+  // r: a route of routes.js; t: the dictionary of the language; ctx: { site, gear, routes }
+  // -> { title (with the brand), h1, description, index }   index: false = the page asks not to be in search results
+  function meta(r, lang, t, ctx) {
+    const w = L[lang] || L.en, site = ctx.site, P = (p) => puzzleName(p, lang);
+    let title = '', h1 = '', d = '', index = true;
+    const tr = (s) => (s ? t(s) : '');
+    switch (r.kind) {
+      case 'home': title = w.home; h1 = w.home.replace(/^TwistMentor: ?|^TwistMentor：/, ''); d = fill(w.homeD, { algs: countAlgs(site).toLocaleString(lang === 'en' ? 'en-US' : lang) }); break;
+      case 'hub': title = fill(w.hub, { P: r.puzzle === '3x3' ? w.cube3 : r.puzzle }); d = fill(w.hubD, { P: P(r.puzzle) }); break;
+      case 'course': {
+        const c = r.course, id = c.id || 'Beginner', path = site.CPATH_OF[id];
+        const isBegin = ctx.routes.coursePath(c).endsWith('/beginner/');
+        if (isBegin) { title = fill(w.begin, { P: P(r.puzzle) }); d = fill(w.beginD, { P: P(r.puzzle), n: c.g.length, video: c.v ? w.video : '' }); }
+        else { title = fill(w.course, { C: courseName(c, lang, t, site), P: P(r.puzzle) }); d = path ? tr(path.line) + ' ' + tr(path.text) : ''; }
+        break;
+      }
+      case 'step': {
+        const c = r.course, g = r.step, n = ctx.routes.stepNum(g) || c.g.indexOf(g) + 1;
+        title = fill(w.step, { S: stepName(g, t), C: courseName(c, lang, t, site), n });
+        d = fill(w.stepD, { n, P: P(r.puzzle), T: (g.t || []).slice(0, 2).map(tr).join(' ') });
+        break;
+      }
+      case 'set': {
+        const s = r.set, N = s.g.reduce((a, g) => a + g.c.length, 0), X = setName(s, site, t), pr = site.PATH_OF[s.id];
+        title = fill(w.set, { X, N }); if (lang === 'en' && title.length > 60) title = title.replace(' with Pictures', ''); d = (pr ? tr(pr.line) + ' ' : '') + fill(w.setD, { N, X, P: P(r.puzzle) });
+        if (s.id === 'Patterns') { title = t(s.n) + ': ' + N + ' ' + (lang === 'en' ? 'Patterns to Make on a Rubik’s Cube' : t('Pattern gallery')); }
+        break;
+      }
+      case 'case': {
+        const s = r.set, k = r.kase, X = setName(s, site, t), A = firstAlg(k), K = t(stripParen(k.n));
+        title = fill(k.h ? w.caseTip : w.case, { K, X }); d = fill(w.caseD, { K, X, P: P(r.puzzle), A, m: moveCount(A) });
+        index = !!ctx.casePasses && ctx.casePasses(s, k);
+        break;
+      }
+      case 'tool': { const x = w.tools[r.tool] || L.en.tools[r.tool]; title = x[0]; d = x[1]; index = !['FAV', 'GUIDE'].includes(r.tool); break; }
+      case 'page': {
+        if (r.page === 'algs') { const S = site.ALGSETS.length; title = w.algs; d = fill(w.algsD, { S, N: countAlgs(site).toLocaleString(lang === 'en' ? 'en-US' : lang) }); break; }
+        const x = w.pages[r.page] || L.en.pages[r.page] || [r.page, '']; title = x[0]; d = x[1];
+        index = !['me', 'challenge', 'notfound'].includes(r.page);
+        break;
+      }
+      case 'gear': {
+        const g = ctx.gear;
+        if (r.view === 'home' || !g) { title = w.gear; d = w.gearD; break; }
+        if (r.view === 'rules') { title = w.gearRules; d = tr(((g.rules || [])[0] || {}).t ? g.rules[0].t[0] : (g.rules || [])[0]) || w.gearD; break; }
+        if (r.view === 'cat') { const c = (g.cats || []).find((x) => x.id === r.id) || {}; title = fill(w.gearCat, { X: tr(c.n) }); if (lang === 'en' && title.length > 60) title = title.replace(/ for [^:]*$/, ''); d = tr((c.intro || c.t || [])[0] || c.line || '') || w.gearD; break; }
+        if (r.view === 'guide') { const c = (g.guide || []).find((x) => x.id === r.id) || {}; title = fill(w.gearGuide, { X: tr(c.n) }); d = tr((c.t || c.p || [])[0] || ''); break; }
+        break;
+      }
+      default: title = BRAND;
+    }
+    h1 = h1 || title;
+    d = clip(typeof d === 'string' ? d : '', 158);
+    return { title: withBrand(title), h1, description: d, index };
+  }
+  root.TT_SEO = { L, meta, puzzleName, setName, courseName, stepName, clip, fill, moveCount, firstAlg, BRAND };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.TT_SEO;
+})(typeof window !== 'undefined' ? window : globalThis);
