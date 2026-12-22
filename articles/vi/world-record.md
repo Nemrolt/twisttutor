@@ -69,7 +69,7 @@ Bản xáo trộn may mắn có giúp ích, nhưng chỉ khi bạn nhìn ra nó 
 [[video single333]]
 
 Video lần giải đúng như lúc diễn ra và cùng lần giải đó được làm chậm (100 khung hình mỗi giây), kênh YouTube **CubeRoot** [R8] [R9].
-*(Video chỉ tải sau khi bạn chạm vào. Trước đó, không có gì được gửi đến YouTube.)*
+*(Video đầu tiên hiện ảnh xem trước từ YouTube (Google). Bản thân các video chỉ tải sau khi bạn chạm vào.)*
 
 ## Tự thử nhé
 
@@ -79,6 +79,6 @@ Video lần giải đúng như lúc diễn ra và cùng lần giải đó đư�
 
 ---
 
-*Vì sao không có ảnh? Chúng tôi chỉ dùng những bức ảnh mà chúng tôi có quyền sử dụng. Nhiều người trong các câu chuyện này là trẻ em, nên chúng tôi không đăng ảnh của các em. Video được liên kết cho thấy lần giải.*
+*Vì sao không có ảnh? Chúng tôi không tự đăng ảnh của người thật. Nhiều người trong những câu chuyện này là trẻ em. Khi có video của một lần giải, chúng tôi hiện ảnh xem trước từ YouTube và dẫn liên kết đến video đó.*
 
 *Rubik's Cube là tên thương hiệu của chủ sở hữu. TwistMentor là trang học miễn phí và không có liên hệ với thương hiệu này hay với World Cube Association.*

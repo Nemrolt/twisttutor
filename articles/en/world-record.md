@@ -69,7 +69,7 @@ Lucky scrambles help, but only if you see them in 15 seconds of inspection and c
 [[video single333]]
 
 The live video of the solve and the same solve slowed down (100 frames per second), YouTube channel **CubeRoot** [R8] [R9].
-*(The videos only load after you tap. Before that, nothing is sent to YouTube.)*
+*(The first video shows its preview picture from YouTube (Google). The videos themselves load only after you tap.)*
 
 ## Try it yourself
 
@@ -79,6 +79,6 @@ The live video of the solve and the same solve slowed down (100 frames per secon
 
 ---
 
-*Why no photos? We only show pictures we have the rights to. Many people in these stories are children, so we do not show photos of them. The linked video shows the solve.*
+*Why no photos? We do not publish photos of people ourselves. Many people in these stories are children. Where there is a video of a solve, we show its preview picture from YouTube and link to it.*
 
 *Rubik's Cube is a brand name of its owner. TwistMentor is a free learning site and is not connected to the brand or to the World Cube Association.*

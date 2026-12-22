@@ -69,7 +69,7 @@ Embaralhamentos com sorte ajudam, mas só se você os enxergar em 15 segundos de
 [[video single333]]
 
 O vídeo da resolução como aconteceu e a mesma resolução em câmera lenta (100 quadros por segundo), canal do YouTube **CubeRoot** [R8] [R9].
-*(Os vídeos só carregam depois que você toca. Antes disso, nada é enviado ao YouTube.)*
+*(O primeiro vídeo mostra sua imagem de prévia do YouTube (Google). Os vídeos em si só carregam depois que você toca.)*
 
 ## Experimente você mesmo
 
@@ -79,6 +79,6 @@ O vídeo da resolução como aconteceu e a mesma resolução em câmera lenta (1
 
 ---
 
-*Por que não há fotos? Só mostramos imagens que temos o direito de usar. Muitas pessoas nestas histórias são crianças, por isso não mostramos fotos delas. O vídeo com o link mostra a resolução.*
+*Por que não há fotos? Nós mesmos não publicamos fotos de pessoas. Muitas pessoas destas histórias são crianças. Onde há um vídeo de uma resolução, mostramos a imagem de prévia do YouTube e colocamos o link para ele.*
 
 *Rubik's Cube é uma marca registrada do seu dono. O TwistMentor é um site de aprendizado gratuito e não tem ligação com a marca nem com a World Cube Association.*

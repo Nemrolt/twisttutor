@@ -25,6 +25,6 @@ Reading about the cube is fun. Solving it is even better. Start here:
 
 ---
 
-*Why no photos of people? We only show pictures we have the rights to. Many people in these stories are children, so we do not show photos of them. Where there is a video of a solve, we link to it.*
+*Why no photos of people? We do not publish photos of people ourselves. Many people in these stories are children. Where there is a video of a solve, we link to it; on the world record page we also show its preview picture from YouTube.*
 
 *Rubik's Cube is a brand name of its owner. TwistMentor is a free learning site and is not connected to the brand or to the World Cube Association.*

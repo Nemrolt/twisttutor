@@ -25,6 +25,6 @@ Khối rubik đến từ đâu? Ai giải nhanh nhất thế giới? Và một c
 
 ---
 
-*Vì sao không có ảnh của người thật? Chúng tôi chỉ dùng những bức ảnh mà chúng tôi có quyền sử dụng. Nhiều người trong các câu chuyện này là trẻ em, nên chúng tôi không đăng ảnh của các em. Khi có video về một lần giải, chúng tôi đặt đường dẫn đến video đó.*
+*Vì sao không có ảnh của người thật? Chúng tôi không tự đăng ảnh của người thật. Nhiều người trong những câu chuyện này là trẻ em. Khi có video của một lần giải, chúng tôi dẫn liên kết đến video đó; trên trang kỷ lục thế giới, chúng tôi còn hiện ảnh xem trước từ YouTube.*
 
 *Rubik's Cube là tên thương hiệu của chủ sở hữu. TwistMentor là trang học miễn phí và không có liên hệ với thương hiệu này hay với World Cube Association.*

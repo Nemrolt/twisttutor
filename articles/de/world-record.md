@@ -69,7 +69,7 @@ Glückliche Scrambles helfen, aber nur, wenn du sie in 15 Sekunden Inspektion er
 [[video single333]]
 
 Das Video der Lösung, so wie sie passiert ist, und dieselbe Lösung verlangsamt (100 Bilder pro Sekunde), YouTube-Kanal **CubeRoot** [R8] [R9].
-*(Die Videos laden erst, nachdem du getippt hast. Davor wird nichts an YouTube gesendet.)*
+*(Beim ersten Video siehst du sein Vorschaubild von YouTube (Google). Die Videos selbst laden erst, nachdem du getippt hast.)*
 
 ## Probier es selbst
 
@@ -79,6 +79,6 @@ Das Video der Lösung, so wie sie passiert ist, und dieselbe Lösung verlangsamt
 
 ---
 
-*Warum keine Fotos? Wir zeigen nur Bilder, für die wir die Rechte haben. Viele Menschen in diesen Geschichten sind Kinder, deshalb zeigen wir keine Fotos von ihnen. Das verlinkte Video zeigt die Lösung.*
+*Warum keine Fotos? Wir veröffentlichen selbst keine Fotos von Menschen. Viele Menschen in diesen Geschichten sind Kinder. Wo es ein Video einer Lösung gibt, zeigen wir sein Vorschaubild von YouTube und verlinken es.*
 
 *Rubik's Cube ist ein Markenname seines Inhabers. TwistMentor ist eine kostenlose Lernseite und hat keine Verbindung zur Marke oder zur World Cube Association.*

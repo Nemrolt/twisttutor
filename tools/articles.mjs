@@ -72,7 +72,11 @@ export function render(md, o) {
       const r = DATA.RECORDS[m[2]];
       if (m[1] === 'record') push(box(m[2]));
       if (m[1] === 'replay') push('<p><a class="start" href="' + esc(o.replayHref(m[2])) + '">' + esc(label(o.lang, 'replay')) + '</a></p>');
-      if (m[1] === 'video') (r.videos || [r.video]).forEach((v) => push('<p><button type="button" class="ytfact" data-yt="' + esc(v.id) + '"><span class="play" aria-hidden="true">▶</span> ' + esc(fill(label(o.lang, 'video'), v)) + '</button></p>'));
+      // thumb: the video's preview picture straight from YouTube's image server (not copied here: it is not ours), lazy, in the fixed
+      // 16:9 box; if it fails (or YouTube sends its small grey stand-in, 120 px wide), it removes itself and the drawn box shows. The privacy text says this picture comes from YouTube.
+      if (m[1] === 'video') (r.videos || [r.video]).forEach((v) => push('<p><button type="button" class="ytfact' + (v.thumb ? ' thumb' : '') + '" data-yt="' + esc(v.id) + '">' +
+        (v.thumb ? '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" onload="if (this.naturalWidth < 200) this.remove()">' : '') +
+        '<span class="play" aria-hidden="true">▶</span> <span class="ytlabel">' + esc(fill(label(o.lang, 'video'), v)) + '</span></button></p>'));
       i++; continue;
     }
     if ((m = /^(#{2,3}) (.*)$/.exec(L))) { push('<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>'); i++; continue; }

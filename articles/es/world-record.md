@@ -69,7 +69,7 @@ Una mezcla con suerte ayuda, pero solo si la ves en 15 segundos de inspección y
 [[video single333]]
 
 El vídeo de la resolución tal como ocurrió y la misma resolución a cámara lenta (100 imágenes por segundo), canal de YouTube **CubeRoot** [R8] [R9].
-*(Los vídeos solo se cargan después de que toques. Antes no se envía nada a YouTube.)*
+*(El primer vídeo muestra su imagen de vista previa de YouTube (Google). Los vídeos en sí solo se cargan después de que toques.)*
 
 ## Pruébalo tú
 
@@ -79,6 +79,6 @@ El vídeo de la resolución tal como ocurrió y la misma resolución a cámara l
 
 ---
 
-*¿Por qué no hay fotos? Solo mostramos imágenes de las que tenemos los derechos. Muchas personas de estas historias son niños, así que no mostramos fotos de ellos. El vídeo enlazado muestra la resolución.*
+*¿Por qué no hay fotos? Nosotros no publicamos fotos de personas. Muchas personas de estas historias son niños. Donde hay un vídeo de una resolución, mostramos su imagen de vista previa de YouTube y enlazamos al vídeo.*
 
 *Rubik's Cube es una marca de su propietario. TwistMentor es un sitio gratuito para aprender y no tiene relación con la marca ni con la World Cube Association.*

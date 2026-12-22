@@ -25,6 +25,6 @@ Ler sobre o cubo é divertido. Resolvê-lo é ainda melhor. Comece aqui:
 
 ---
 
-*Por que não há fotos de pessoas? Só mostramos imagens que temos o direito de usar. Muitas pessoas nestas histórias são crianças, por isso não mostramos fotos delas. Quando existe um vídeo de uma resolução, nós colocamos o link.*
+*Por que não há fotos de pessoas? Nós mesmos não publicamos fotos de pessoas. Muitas pessoas destas histórias são crianças. Onde há um vídeo de uma resolução, colocamos o link para ele; na página do recorde mundial também mostramos a imagem de prévia do YouTube.*
 
 *Rubik's Cube é uma marca registrada do seu dono. O TwistMentor é um site de aprendizado gratuito e não tem ligação com a marca nem com a World Cube Association.*

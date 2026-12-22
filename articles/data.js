@@ -15,7 +15,7 @@ globalThis.TT_ARTICLE_DATA = {
       solution: "x' z' U' r' R2 U' R2' D' R2 U R' U' D' R' U' R L' U' L R' U R U R' U2' R U R D R' U2 R D' R'", // reco.nz/solve/14240, as published
       turns: 32,
       // the solve as filmed at the competition, and the same solve at 100 frames per second (titles as on YouTube, without the flags)
-      videos: [{ id: 'pKGnGfDK5mM', title: "BREAKING! 2.51 3x3 WR Single Xuanyi Geng | Guangzhou Grand Open 2026 | Rubik's Cube World Record", channel: 'CubeRoot' }, { id: 'wGVnQ2lRa4w', title: "[100FPS] 2.51 3x3 WR Single Xuanyi Geng | Guangzhou Grand Open 2026 | Rubik's Cube World Record", channel: 'CubeRoot' }],
+      videos: [{ id: 'pKGnGfDK5mM', thumb: true, title: "BREAKING! 2.51 3x3 WR Single Xuanyi Geng | Guangzhou Grand Open 2026 | Rubik's Cube World Record", channel: 'CubeRoot' }, { id: 'wGVnQ2lRa4w', title: "[100FPS] 2.51 3x3 WR Single Xuanyi Geng | Guangzhou Grand Open 2026 | Rubik's Cube World Record", channel: 'CubeRoot' }],
     },
     // as of 22 December 2026: WCA rankings with the "Female" filter, read by the owner by hand
     womenAvg333: { asOf: '2026-12-22', time: 4.22, name: 'Yunzhi Lian', nameLocal: '连允之', competition: 'Deqing Winter 2026', date: '2026-11-14', src: ['W1', 'W2', 'W3'] },

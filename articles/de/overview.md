@@ -25,6 +25,6 @@ Woher kommt der Zauberwürfel? Wer ist auf der Welt am schnellsten? Und wie ist 
 
 ---
 
-*Warum keine Fotos von Menschen? Wir zeigen nur Bilder, für die wir die Rechte haben. Viele Menschen in diesen Geschichten sind Kinder, deshalb zeigen wir keine Fotos von ihnen. Wo es ein Video von einer Lösung gibt, verlinken wir es.*
+*Warum keine Fotos von Menschen? Wir veröffentlichen selbst keine Fotos von Menschen. Viele Menschen in diesen Geschichten sind Kinder. Wo es ein Video einer Lösung gibt, verlinken wir es; auf der Seite zum Weltrekord zeigen wir auch sein Vorschaubild von YouTube.*
 
 *Rubik's Cube ist ein Markenname seines Inhabers. TwistMentor ist eine kostenlose Lernseite und hat keine Verbindung zur Marke oder zur World Cube Association.*
