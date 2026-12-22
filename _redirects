@@ -46,6 +46,10 @@
 /:lang/pyraminx/beginner/2-tips-and-corners/ /:lang/pyraminx/beginner/ 301
 /pyraminx/beginner/3-bottom-edges/ /pyraminx/beginner/3-yellow-edges/ 301
 /:lang/pyraminx/beginner/3-bottom-edges/ /:lang/pyraminx/beginner/3-yellow-edges/ 301
+/practice/ /algs/ 301
+/:lang/practice/ /:lang/algs/ 301
+/solve/ /solver/ 301
+/:lang/solve/ /:lang/solver/ 301
 /practice/moves/ /move-practice/ 301
 /:lang/practice/moves/ /:lang/move-practice/ 301
 /practice/free-play/ /free-play/ 301

@@ -132,6 +132,8 @@ const MOVED = {
 'megaminx/beginner/5-top-edges-in-place/': 'megaminx/beginner/5-line-up-the-star/',
 'pyraminx/beginner/2-tips-and-corners/': 'pyraminx/beginner/', // steps 1 and 2 are short: no own page
 'pyraminx/beginner/3-bottom-edges/': 'pyraminx/beginner/3-yellow-edges/',
+'practice/': 'algs/',
+'solve/': 'solver/',
 'practice/moves/': 'move-practice/',
 'practice/free-play/': 'free-play/',
 'the-cube/history/': 'rubiks-cube-history/',

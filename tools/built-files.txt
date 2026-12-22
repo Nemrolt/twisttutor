@@ -624,6 +624,7 @@ de/megaminx/s2l/index.html
 de/move-practice/index.html
 de/notation/index.html
 de/practice/free-play/index.html
+de/practice/index.html
 de/practice/moves/index.html
 de/privacy/index.html
 de/pyraminx/1-flip/index.html
@@ -642,6 +643,7 @@ de/skewb/beginner/2-first-side/index.html
 de/skewb/beginner/5-last-centres/index.html
 de/skewb/beginner/index.html
 de/skewb/index.html
+de/solve/index.html
 de/solver/cross/index.html
 de/solver/index.html
 de/speedcubing/index.html
@@ -987,6 +989,7 @@ es/megaminx/s2l/index.html
 es/move-practice/index.html
 es/notation/index.html
 es/practice/free-play/index.html
+es/practice/index.html
 es/practice/moves/index.html
 es/privacy/index.html
 es/pyraminx/1-flip/index.html
@@ -1005,6 +1008,7 @@ es/skewb/beginner/2-first-side/index.html
 es/skewb/beginner/5-last-centres/index.html
 es/skewb/beginner/index.html
 es/skewb/index.html
+es/solve/index.html
 es/solver/cross/index.html
 es/solver/index.html
 es/speedcubing/index.html
@@ -1355,6 +1359,7 @@ hi/megaminx/s2l/index.html
 hi/move-practice/index.html
 hi/notation/index.html
 hi/practice/free-play/index.html
+hi/practice/index.html
 hi/practice/moves/index.html
 hi/privacy/index.html
 hi/pyraminx/1-flip/index.html
@@ -1373,6 +1378,7 @@ hi/skewb/beginner/2-first-side/index.html
 hi/skewb/beginner/5-last-centres/index.html
 hi/skewb/beginner/index.html
 hi/skewb/index.html
+hi/solve/index.html
 hi/solver/cross/index.html
 hi/solver/index.html
 hi/speedcubing/index.html
@@ -1720,6 +1726,7 @@ ja/megaminx/s2l/index.html
 ja/move-practice/index.html
 ja/notation/index.html
 ja/practice/free-play/index.html
+ja/practice/index.html
 ja/practice/moves/index.html
 ja/privacy/index.html
 ja/pyraminx/1-flip/index.html
@@ -1738,6 +1745,7 @@ ja/skewb/beginner/2-first-side/index.html
 ja/skewb/beginner/5-last-centres/index.html
 ja/skewb/beginner/index.html
 ja/skewb/index.html
+ja/solve/index.html
 ja/solver/cross/index.html
 ja/solver/index.html
 ja/speedcubing/index.html
@@ -4418,6 +4426,7 @@ pics/winter-variation/wv-7.svg
 pics/winter-variation/wv-8.svg
 pics/winter-variation/wv-9.svg
 practice/free-play/index.html
+practice/index.html
 practice/moves/index.html
 privacy/index.html
 pt/2x2/beginner/1-white-layer/index.html
@@ -4744,6 +4753,7 @@ pt/megaminx/s2l/index.html
 pt/move-practice/index.html
 pt/notation/index.html
 pt/practice/free-play/index.html
+pt/practice/index.html
 pt/practice/moves/index.html
 pt/privacy/index.html
 pt/pyraminx/1-flip/index.html
@@ -4762,6 +4772,7 @@ pt/skewb/beginner/2-first-side/index.html
 pt/skewb/beginner/5-last-centres/index.html
 pt/skewb/beginner/index.html
 pt/skewb/index.html
+pt/solve/index.html
 pt/solver/cross/index.html
 pt/solver/index.html
 pt/speedcubing/index.html
@@ -4803,6 +4814,7 @@ skewb/beginner/2-first-side/index.html
 skewb/beginner/5-last-centres/index.html
 skewb/beginner/index.html
 skewb/index.html
+solve/index.html
 solver/cross/index.html
 solver/index.html
 speedcubing/index.html
@@ -5148,6 +5160,7 @@ vi/megaminx/s2l/index.html
 vi/move-practice/index.html
 vi/notation/index.html
 vi/practice/free-play/index.html
+vi/practice/index.html
 vi/practice/moves/index.html
 vi/privacy/index.html
 vi/pyraminx/1-flip/index.html
@@ -5166,6 +5179,7 @@ vi/skewb/beginner/2-first-side/index.html
 vi/skewb/beginner/5-last-centres/index.html
 vi/skewb/beginner/index.html
 vi/skewb/index.html
+vi/solve/index.html
 vi/solver/cross/index.html
 vi/solver/index.html
 vi/speedcubing/index.html
@@ -5511,6 +5525,7 @@ zh/megaminx/s2l/index.html
 zh/move-practice/index.html
 zh/notation/index.html
 zh/practice/free-play/index.html
+zh/practice/index.html
 zh/practice/moves/index.html
 zh/privacy/index.html
 zh/pyraminx/1-flip/index.html
@@ -5529,6 +5544,7 @@ zh/skewb/beginner/2-first-side/index.html
 zh/skewb/beginner/5-last-centres/index.html
 zh/skewb/beginner/index.html
 zh/skewb/index.html
+zh/solve/index.html
 zh/solver/cross/index.html
 zh/solver/index.html
 zh/speedcubing/index.html

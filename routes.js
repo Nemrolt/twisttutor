@@ -164,6 +164,9 @@
     'pyraminx/beginner/2-tips-and-corners/': 'pyraminx/beginner/', // steps 1 and 2 are short: no own page
     'pyraminx/beginner/3-bottom-edges/': 'pyraminx/beginner/3-yellow-edges/',
     // v71: every tool and article at a flat address (the owner's choice); /the-cube/ stays as the overview of the articles
+    // v74: the Practice and Solve tabs have no screen of their own; typed addresses go to the screen each tab opens first
+    'practice/': 'algs/',
+    'solve/': 'solver/',
     'practice/moves/': 'move-practice/',
     'practice/free-play/': 'free-play/',
     'the-cube/history/': 'rubiks-cube-history/',
