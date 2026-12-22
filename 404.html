@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwistMentor has moved to twistmentor.com</title>
+<script>
+// The old address (nemrolt.github.io/twisttutor/...) -> the same page at twistmentor.com, with the part after # kept:
+// old links like #set=PLL, #course=2x2 or #duel=... are understood by the new site. Saved progress is not touched.
+(function () {
+  var path = location.pathname.replace(/^\/twisttutor(\/|$)/, '/').replace(/\/index\.html$/, '/').replace(/^(\/news\/[a-z0-9-]+)\.html$/, '$1');
+  var to = 'https://twistmentor.com' + path + location.search + location.hash;
+  var c = document.createElement('link'); c.rel = 'canonical'; c.href = 'https://twistmentor.com' + path; document.head.appendChild(c);
+  if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+    // the old offline copy would keep showing the old site: it is switched off (saved progress stays)
+    navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+  }
+  location.replace(to);
+  document.addEventListener('DOMContentLoaded', function () { var a = document.getElementById('go'); if (a) a.href = to; });
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://twistmentor.com/"></noscript>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:34em;margin:3em auto;padding:0 1em;background:#0d1220;color:#e8ecf5}a{color:#7cc4ff}</style>
+</head>
+<body>
+<h1>TwistMentor has moved</h1>
+<p>The site is now at <a id="go" href="https://twistmentor.com/">twistmentor.com</a>.</p>
+</body>
+</html>
