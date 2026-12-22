@@ -53,7 +53,7 @@ Son **32 giros en 2,51 segundos**: casi 13 giros por segundo [R6].
 
 [[replay single333]]
 
-El botón abre la mezcla oficial y la solución en nuestro [análisis de resoluciones](/analysis/), para que puedas repetirla despacio, movimiento a movimiento.
+El botón abre la mezcla oficial y la solución en nuestro [análisis de resoluciones](/solve-analysis/), para que puedas repetirla despacio, movimiento a movimiento.
 
 ### ¿Qué hizo?
 
@@ -74,7 +74,7 @@ El vídeo de la resolución tal como ocurrió y la misma resolución a cámara l
 ## Pruébalo tú
 
 - Mide el tiempo de tus propias resoluciones con el [cronómetro para el cubo de Rubik](/timer/).
-- Pega tu propia resolución en el [análisis de resoluciones](/analysis/) y mira tus pasos.
+- Pega tu propia resolución en el [análisis de resoluciones](/solve-analysis/) y mira tus pasos.
 - Aprende más sobre los torneos: [Speedcubing: el pasatiempo y el deporte](/speedcubing/).
 
 ---

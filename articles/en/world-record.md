@@ -53,7 +53,7 @@ That is **32 turns in 2.51 seconds**: almost 13 turns every second [R6].
 
 [[replay single333]]
 
-The button opens the official scramble and the solution in our [solve analysis](/analysis/), so you can replay it slowly, move by move.
+The button opens the official scramble and the solution in our [solve analysis](/solve-analysis/), so you can replay it slowly, move by move.
 
 ### What did he do?
 
@@ -74,7 +74,7 @@ The live video of the solve and the same solve slowed down (100 frames per secon
 ## Try it yourself
 
 - Time your own solves with the [Rubik's Cube timer](/timer/).
-- Paste your own solve into the [solve analysis](/analysis/) and see your steps.
+- Paste your own solve into the [solve analysis](/solve-analysis/) and see your steps.
 - Learn more about competitions: [Speedcubing: the hobby and the sport](/speedcubing/).
 
 ---

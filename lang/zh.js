@@ -1750,7 +1750,7 @@ window.TT_LANG = {
  "Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.": "请告诉我们是哪个公式集、哪种情况或哪一步，以及哪里不对。每一条反馈都有助于让网站保持正确。",
  "Report a mistake": "报告错误",
  "Privacy": "隐私",
- "TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistMentor 没有账号、没有广告、没有 Cookie，也没有跟踪。你的进度、用时和设置只保存在你设备上的这个浏览器中，不会发送到任何地方。",
+ "TwistMentor has no accounts, no ads and no cookies, and nothing follows you to other sites. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistMentor没有账号、没有广告、没有Cookie，也没有任何东西会跟着你到别的网站。你的进度、时间和设置只保存在你设备上的这个浏览器里，从不发送到任何地方。",
  "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "相机扫描在你的设备上运行。图片不会被保存，也不会发送到任何地方。",
  "The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.": "本站托管在 Cloudflare Pages 上。和所有网络服务器一样，页面加载时 Cloudflare 会收到你的 IP 地址等技术数据。",
  "The site uses Cloudflare Web Analytics, run by Cloudflare. It counts visits and measures how fast the pages load. For this, a small script from Cloudflare loads with each page.": "本站使用由 Cloudflare 运营的 Cloudflare Web Analytics。它统计访问次数，并测量页面加载的速度。为此，每个页面都会加载一个来自 Cloudflare 的小脚本。",

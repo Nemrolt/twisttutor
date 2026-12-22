@@ -53,7 +53,7 @@ R' U R U R' U2' R U R D R' U2 R D' R' // lớp cuối, bằng một thuật toá
 
 [[replay single333]]
 
-Nút này mở bản xáo trộn chính thức và lời giải trong [phân tích lần giải](/analysis/) của chúng tôi, để bạn xem lại chậm rãi, từng nước đi một.
+Nút này mở bản xáo trộn chính thức và lời giải trong [phân tích lần giải](/solve-analysis/) của chúng tôi, để bạn xem lại chậm rãi, từng nước đi một.
 
 ### Anh ấy đã làm gì?
 
@@ -74,7 +74,7 @@ Video lần giải đúng như lúc diễn ra và cùng lần giải đó đư�
 ## Tự thử nhé
 
 - Bấm giờ các lần giải của riêng bạn với [đồng hồ bấm giờ cho khối rubik](/timer/).
-- Dán lần giải của bạn vào [phân tích lần giải](/analysis/) và xem các bước của bạn.
+- Dán lần giải của bạn vào [phân tích lần giải](/solve-analysis/) và xem các bước của bạn.
 - Tìm hiểu thêm về các cuộc thi: [Speedcubing: sở thích và môn thể thao](/speedcubing/).
 
 ---

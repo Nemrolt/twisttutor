@@ -10,9 +10,10 @@ const COURSE_SLUG = { Beginner: 'beginner', CFOP2: 'cfop', Roux: 'roux', ZZ: 'zz
 BLD: 'blindfolded', 'BLD-3style': 'blindfolded-3-style', FMC: 'fewest-moves', Clock: 'beginner', '2x2': 'beginner', '4x4': 'beginner',
 '5x5': 'beginner', '6x6': 'beginner', Pyraminx: 'beginner', Skewb: 'beginner', Megaminx: 'beginner', 'Square-1': 'beginner',
 'Sq1-Vandenbergh': 'vandenbergh', Yau: 'yau', 'Mega-S2L': 's2l', 'Pyra-1flip': '1-flip' };
-const SET_SLUG = { 'Skewb-Sarah': 'skewb-advanced', 'LEG-1': '2x2-leg-1', TCLL: '2x2-tcll' };
+const SET_SLUG = { 'Skewb-Sarah': 'skewb-advanced', 'LEG-1': '2x2-leg-1', TCLL: '2x2-tcll',
+'COLL-OH': 'oh-coll', 'CMLL-OH': 'oh-cmll' }; // one-handed sets: 'oh-' in front, like oh-oll and oh-pll
 const CASE_SETS = ['PLL', 'OLL', '2-Look-OLL', '2-Look-PLL'];
-const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'solver/cross/', TRAIN: 'trainer/', DRILL: 'move-practice/', PLAY: 'free-play/', ANALYZE: 'analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
+const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'cross-solver/', TRAIN: 'trainer/', DRILL: 'move-practice/', PLAY: 'free-play/', ANALYZE: 'solve-analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
 const PAGES = { 'about/': 'about', 'how-we-make-this/': 'how', 'contact/': 'contact', 'privacy/': 'privacy', 'site-notice/': 'notice', 'algs/': 'algs', 'notation/': 'notation', '3x3/methods/': 'methods', 'find-my-case/': 'findcase', 'challenge/': 'challenge', 'me/': 'me',
 'the-cube/': 'cube', 'rubiks-cube-history/': 'cube-history', 'rubiks-cube-pop-culture/': 'cube-pop-culture', 'speedcubing/': 'cube-speedcubing', 'rubiks-cube-world-record/': 'cube-world-record', 'fastest-woman-rubiks-cube/': 'cube-fastest-woman' };
 const slug = (s) => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/\(aka [^)]*\)/gi, '').replace(/['’]/g, '')
@@ -101,7 +102,7 @@ const k = /^(cat|guide):(.*)$/.exec(v);
 if (!v) return 'buying-guide/';
 if (v === 'rules') return 'buying-guide/rules/';
 if (k && k[1] === 'cat') return 'buying-guide/' + slug(k[2]) + '/';
-if (k) return 'buying-guide/guides/' + slug(k[2]) + '/';
+if (k) { const g = 'buying-guide/guides/' + slug(k[2]) + '/'; return MOVED[g] || g; } // a guide renamed in v75: its new address
 const pr = gear && (gear.products || []).find((x) => x.id === v); // a product: a section of its category page
 return pr ? 'buying-guide/' + slug(pr.cat) + '/#' + slug(pr.id) : null;
 }
@@ -134,6 +135,21 @@ const MOVED = {
 'pyraminx/beginner/3-bottom-edges/': 'pyraminx/beginner/3-yellow-edges/',
 'practice/': 'algs/',
 'solve/': 'solver/',
+'solver/cross/': 'cross-solver/',
+'analysis/': 'solve-analysis/',
+'algs/coll-oh/': 'algs/oh-coll/',
+'algs/cmll-oh/': 'algs/oh-cmll/',
+'learn/': '', // the Learn tab has no screen of its own: home shows the courses
+'buying-guide/guides/start/': 'buying-guide/guides/first-speed-cube/',
+'buying-guide/guides/finish/': 'buying-guide/guides/uv-coating-and-finish/',
+'buying-guide/guides/core/': 'buying-guide/guides/core-magnets-and-ball-core/',
+'buying-guide/guides/size/': 'buying-guide/guides/cube-size/',
+'buying-guide/guides/setup/': 'buying-guide/guides/factory-setup-and-weight/',
+'buying-guide/guides/avoid/': 'buying-guide/guides/cubes-to-avoid/',
+'buying-guide/guides/lube/': 'buying-guide/guides/kinds-of-cube-lube/',
+'buying-guide/guides/lube-how/': 'buying-guide/guides/how-to-lube/',
+'buying-guide/guides/lube-rules/': 'buying-guide/guides/which-lube-where/',
+'buying-guide/guides/timers/': 'buying-guide/guides/timers-and-mats/',
 'practice/moves/': 'move-practice/',
 'practice/free-play/': 'free-play/',
 'the-cube/history/': 'rubiks-cube-history/',
@@ -6028,7 +6044,7 @@ if (listView) return 'algs/';
 if (S.kase && RT.hasCasePages(set) && (document.body.classList.contains('detail') || openedCase === S.kase)) return RT.casePath(set, S.kase);
 return RT.setPath(set);
 }
-return 'solver/cross/'; // the cross cases belong to the cross solver
+return 'cross-solver/'; // the cross cases belong to the cross solver
 }
 let openedCase = null, openedStep = null; // a case or step opened from its own address keeps that address until another screen opens
 const canonBase = (() => { const c = document.querySelector('link[rel=canonical]'); if (!c || !RT) return ''; const own = window.TT_ROUTES.withLang(LANG, window.TT_ROUTES.split(relNow()).path); const h = c.getAttribute('href') || ''; return h.endsWith(own) ? h.slice(0, h.length - own.length) : ''; })();
@@ -6569,7 +6585,10 @@ let view = null, id = '';
 if (!v) view = 'home';
 else if (v === 'rules') view = g && gearList(g.rules).length ? 'rules' : null;
 else if (k && k[1] === 'cat') { view = gearCat(k[2]) ? 'cat' : null; id = k[2]; }
-else if (k) { view = g && gearList(g.guide).some((c) => c.id === k[2]) ? 'guide' : null; id = k[2]; }
+else if (k) { // a guide; one renamed in v75 is found by its old address in routes.js MOVED
+const mv = window.TT_ROUTES && window.TT_ROUTES.MOVED['buying-guide/guides/' + k[2] + '/'], gid = mv ? mv.split('/')[2] : k[2];
+view = g && gearList(g.guide).some((c) => c.id === gid) ? 'guide' : null; id = gid;
+}
 else { view = gearProd(v) ? 'product' : null; id = v; }
 if (!view) { openGear('home'); toast(g ? 'This link to the buying guide does not work (any more). Here is the whole guide.' : 'The buying guide could not be loaded. Check your internet connection and try again.'); return true; }
 openGear(view, id);

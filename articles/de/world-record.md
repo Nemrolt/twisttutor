@@ -53,7 +53,7 @@ Das sind **32 Drehungen in 2,51 Sekunden**: fast 13 Drehungen in jeder Sekunde [
 
 [[replay single333]]
 
-Der Knopf öffnet den offiziellen Scramble und die Lösung in unserer [Lösungsanalyse](/analysis/), sodass du sie langsam, Zug für Zug, abspielen kannst.
+Der Knopf öffnet den offiziellen Scramble und die Lösung in unserer [Lösungsanalyse](/solve-analysis/), sodass du sie langsam, Zug für Zug, abspielen kannst.
 
 ### Was hat er gemacht?
 
@@ -74,7 +74,7 @@ Das Video der Lösung, so wie sie passiert ist, und dieselbe Lösung verlangsamt
 ## Probier es selbst
 
 - Miss deine eigenen Lösungen mit dem [Zauberwürfel-Timer](/timer/).
-- Füge deine eigene Lösung in die [Lösungsanalyse](/analysis/) ein und sieh deine Schritte.
+- Füge deine eigene Lösung in die [Lösungsanalyse](/solve-analysis/) ein und sieh deine Schritte.
 - Lerne mehr über Wettbewerbe: [Speedcubing: das Hobby und der Sport](/speedcubing/).
 
 ---

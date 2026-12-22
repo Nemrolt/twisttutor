@@ -23366,7 +23366,7 @@ window.GEAR = {
  ],
  "guide": [
   {
-   "id": "start",
+   "id": "first-speed-cube",
    "n": "Your first cube in one minute",
    "t": [
     "For a first cube, buy a magnetic 3x3 from a known brand at the budget level, plus a small bottle of silicone lube. Everything else can wait.",
@@ -23394,7 +23394,7 @@ window.GEAR = {
    ]
   },
   {
-   "id": "core",
+   "id": "core-magnets-and-ball-core",
    "n": "Core magnets and ball cores",
    "t": [
     "Core magnets are an extra set of magnets in the centre of the cube. They add stability and help pieces settle after fast turns. You find them mostly on higher-end cubes.",
@@ -23403,7 +23403,7 @@ window.GEAR = {
    ]
   },
   {
-   "id": "finish",
+   "id": "uv-coating-and-finish",
    "n": "UV coating, frosted and glossy",
    "t": [
     "A UV coating is a glossy outer layer hardened with UV light. It resists wear, fading and small scratches and gives brighter colours. It also costs more and shows fingerprints, and whether you like the feel is personal taste.",
@@ -23433,7 +23433,7 @@ window.GEAR = {
    ]
   },
   {
-   "id": "setup",
+   "id": "factory-setup-and-weight",
    "n": "Set-up, factory lube, size and weight",
    "t": [
     "Many budget cubes arrive without lube, so they feel dry and the springs squeak. MoYu and MoFang JiaoShi cubes are named as examples. That is why shops advise buying a bottle of lube with a budget cube.",
@@ -23443,7 +23443,7 @@ window.GEAR = {
    ]
   },
   {
-   "id": "size",
+   "id": "cube-size",
    "n": "Cube size",
    "t": [
     "Cube size is mostly a matter of taste. Shops often suggest small cubes for small hands, but forum members report that people with similar hands prefer different sizes. Some solvers with small hands use 56 mm cubes, and some adults prefer 55 mm. Most current 3x3s from the big makers are about 55.5 to 56 mm.",
@@ -23464,7 +23464,7 @@ window.GEAR = {
    ]
   },
   {
-   "id": "lube",
+   "id": "kinds-of-cube-lube",
    "n": "Kinds of lube",
    "t": [
     "Silicone lubes are the most common. They last longer and are safe on screws and springs. Water-based lubes make a cube fast at once but dry out within days, and they must stay off metal parts, which can rust. Plant-based lubes feel lively but may dry out unpredictably.",
@@ -23473,7 +23473,7 @@ window.GEAR = {
    ]
   },
   {
-   "id": "lube-how",
+   "id": "how-to-lube",
    "n": "How to lube a cube",
    "t": [
     "Clean first: wipe off old lube and dirt. Taking the cube apart is optional; only do it once you are confident you can put it back together. To take it apart, turn one face 45 degrees and push out an edge piece.",
@@ -23484,7 +23484,7 @@ window.GEAR = {
    ]
   },
   {
-   "id": "lube-rules",
+   "id": "which-lube-where",
    "n": "Lube rules in short",
    "t": [
     "Thick lube goes in the core and on the springs; thin lube goes on the pieces. For the core of a spring cube, one small drop of a very thick lube, such as a differential oil, is enough. More makes the cube slow and sticky.",
@@ -23513,7 +23513,7 @@ window.GEAR = {
    ]
   },
   {
-   "id": "avoid",
+   "id": "cubes-to-avoid",
    "n": "What to avoid",
    "t": [
     "GAN, MoYu and QiYi are the brands faked most often. Warning signs: a price far below normal, a seller nobody in the cubing world knows, a listing without brand, model and version, generic packaging or wrong logos, official photos but no buyers' own photos, reviews that only talk about looks, a scratchy or hollow feel, weak magnets, and missing parts such as the adjustment tool or manual.",
@@ -23534,7 +23534,7 @@ window.GEAR = {
    ]
   },
   {
-   "id": "timers",
+   "id": "timers-and-mats",
    "n": "Timers and mats",
    "t": [
     "For practice, any timer works. Pad timers from QiYi, ShengShou, YJ and GAN are made for this, and many people simply use a free timer on a phone or computer.",

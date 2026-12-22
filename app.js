@@ -3526,7 +3526,7 @@
       if (S.kase && RT.hasCasePages(set) && (document.body.classList.contains('detail') || openedCase === S.kase)) return RT.casePath(set, S.kase);
       return RT.setPath(set);
     }
-    return 'solver/cross/'; // the cross cases belong to the cross solver
+    return 'cross-solver/'; // the cross cases belong to the cross solver
   }
   let openedCase = null, openedStep = null; // a case or step opened from its own address keeps that address until another screen opens
   // title, description, canonical and language of the page follow the screen (the same words the pre-made pages have: data/seo.js)
@@ -4094,7 +4094,10 @@
     if (!v) view = 'home';
     else if (v === 'rules') view = g && gearList(g.rules).length ? 'rules' : null;
     else if (k && k[1] === 'cat') { view = gearCat(k[2]) ? 'cat' : null; id = k[2]; }
-    else if (k) { view = g && gearList(g.guide).some((c) => c.id === k[2]) ? 'guide' : null; id = k[2]; }
+    else if (k) { // a guide; one renamed in v75 is found by its old address in routes.js MOVED
+      const mv = window.TT_ROUTES && window.TT_ROUTES.MOVED['buying-guide/guides/' + k[2] + '/'], gid = mv ? mv.split('/')[2] : k[2];
+      view = g && gearList(g.guide).some((c) => c.id === gid) ? 'guide' : null; id = gid;
+    }
     else { view = gearProd(v) ? 'product' : null; id = v; }
     if (!view) { openGear('home'); toast(g ? 'This link to the buying guide does not work (any more). Here is the whole guide.' : 'The buying guide could not be loaded. Check your internet connection and try again.'); return true; }
     openGear(view, id);

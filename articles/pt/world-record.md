@@ -53,7 +53,7 @@ São **32 giros em 2,51 segundos**: quase 13 giros por segundo [R6].
 
 [[replay single333]]
 
-O botão abre o embaralhamento oficial e a solução na nossa [análise de resolução](/analysis/), para você rever tudo devagar, movimento a movimento.
+O botão abre o embaralhamento oficial e a solução na nossa [análise de resolução](/solve-analysis/), para você rever tudo devagar, movimento a movimento.
 
 ### O que ele fez?
 
@@ -74,7 +74,7 @@ O vídeo da resolução como aconteceu e a mesma resolução em câmera lenta (1
 ## Experimente você mesmo
 
 - Cronometre as suas próprias resoluções com o [timer para cubo mágico](/timer/).
-- Cole a sua própria resolução na [análise de resolução](/analysis/) e veja os seus passos.
+- Cole a sua própria resolução na [análise de resolução](/solve-analysis/) e veja os seus passos.
 - Saiba mais sobre as competições: [Speedcubing: o hobby e o esporte](/speedcubing/).
 
 ---

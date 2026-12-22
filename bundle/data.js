@@ -2405,7 +2405,7 @@ const WORDS = [
 ['Pattern', 'A pretty picture made from a solved cube with a short series of turns.'],
 ];
 const PRIVACY = [
-'TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.',
+'TwistMentor has no accounts, no ads and no cookies, and nothing follows you to other sites. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.',
 'The camera scan works on your device. Pictures are not saved and not sent anywhere.',
 'The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.',
 'The site uses Cloudflare Web Analytics, run by Cloudflare. It counts visits and measures how fast the pages load. For this, a small script from Cloudflare loads with each page.',

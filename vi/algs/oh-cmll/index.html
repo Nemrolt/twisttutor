@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi" data-tt-page data-tt-path="vi/algs/oh-cmll/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="CMLL với công thức cho một tay. Đủ 42 trường hợp CMLL một tay cho rubik 3x3 với hình ảnh và công thức tốt nhất. Luyện tập miễn phí với công cụ luyện tập.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://twistmentor.com/vi/algs/oh-cmll/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Công thức CMLL một tay: đủ 42 trường hợp có hình - TwistMentor">
+<meta property="og:description" content="CMLL với công thức cho một tay. Đủ 42 trường hợp CMLL một tay cho rubik 3x3 với hình ảnh và công thức tốt nhất. Luyện tập miễn phí với công cụ luyện tập.">
+<meta property="og:url" content="https://twistmentor.com/vi/algs/oh-cmll/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Công thức CMLL một tay: đủ 42 trường hợp có hình - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://twistmentor.com/vi/"},{"@type":"ListItem","position":2,"name":"Rubik 3x3","item":"https://twistmentor.com/vi/3x3/"},{"@type":"ListItem","position":3,"name":"Công thức","item":"https://twistmentor.com/vi/algs/"},{"@type":"ListItem","position":4,"name":"Công thức CMLL một tay: đủ 42 trường hợp có hình","item":"https://twistmentor.com/vi/algs/oh-cmll/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=74a92235" defer></script>
+<link rel="stylesheet" href="../../../app.css?v=e94cb401">
+<link rel="preload" as="script" href="../../../i18n.js?v=03535645">
+<link rel="preload" as="script" href="../../../lang/vi.js?v=5505fdfa">
+<link rel="preload" as="script" href="../../../bundle/data.js?v=c002a4b0">
+<link rel="preload" as="script" href="../../../bundle/app.js?v=4c361ccf">
+</head>
+<body>
+<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../vi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../../vi/">Trang chủ</a> › <a href="../../../vi/3x3/">Rubik 3x3</a> › <a href="../../../vi/algs/">Công thức</a> › <span aria-current="page">Công thức CMLL một tay: đủ 42 trường hợp có hình</span></nav><h1>Công thức CMLL một tay: đủ 42 trường hợp có hình</h1><p class="lead">CMLL với công thức cho một tay.</p><p>Cùng các trường hợp như CMLL, với công thức xoay thoải mái bằng một tay. Chỉ cần khi giải bằng một tay.</p>
+<h2>O · các góc đã xoay đúng</h2>
+<ul class="cases"><li><img src="../../../pics/oh-cmll/o-adjacent-swap.svg" alt="Hình O · Hoán đổi kề nhau" width="96" height="96" loading="lazy" decoding="async"><b>O · Hoán đổi kề nhau</b><br><code class="notr">R U2 R' U' R U2 z U' z' U R' U' z U z'</code></li><li><img src="../../../pics/oh-cmll/o-diagonal-swap.svg" alt="Hình O · Hoán đổi chéo" width="96" height="96" loading="lazy" decoding="async"><b>O · Hoán đổi chéo</b><br><code class="notr">L' U' L U' z' U L' D' L U' z U2 L2 U L' U L U2 L'</code></li></ul>
+<h2>H</h2>
+<ul class="cases"><li><img src="../../../pics/oh-cmll/h-columns.svg" alt="Hình H · Các cột" width="96" height="96" loading="lazy" decoding="async"><b>H · Các cột</b><br><code class="notr">L' U2 L U L' U' L U L' U L</code></li><li><img src="../../../pics/oh-cmll/h-rows.svg" alt="Hình H · Các hàng" width="96" height="96" loading="lazy" decoding="async"><b>H · Các hàng</b><br><code class="notr">F' L' U' L U L' U' L U L' U' L U F</code></li><li><img src="../../../pics/oh-cmll/h-column.svg" alt="Hình H · Cột" width="96" height="96" loading="lazy" decoding="async"><b>H · Cột</b><br><code class="notr">(U2) F' L' U' L U L' U L U' L' U' L F</code></li><li><img src="../../../pics/oh-cmll/h-row.svg" alt="Hình H · Row" width="96" height="96" loading="lazy" decoding="async"><b>H · Row</b><br><code class="notr">R' U' R U' R' U' z U z' U' R U z U' z'</code></li></ul>
+<h2>Pi</h2>
+<ul class="cases"><li><img src="../../../pics/oh-cmll/pi-right-bar.svg" alt="Hình Pi · Thanh phải" width="96" height="96" loading="lazy" decoding="async"><b>Pi · Thanh phải</b><br><code class="notr">(U2) L' U2 L2 U L2 U L2 U2 L'</code></li><li><img src="../../../pics/oh-cmll/pi-back-slash.svg" alt="Hình Pi · Chéo ngược" width="96" height="96" loading="lazy" decoding="async"><b>Pi · Chéo ngược</b><br><code class="notr">(U) L' U z' U L' D L U2 L' U L' U' L2 U z</code></li><li><img src="../../../pics/oh-cmll/pi-x-checkerboard.svg" alt="Hình Pi · Bàn cờ X" width="96" height="96" loading="lazy" decoding="async"><b>Pi · Bàn cờ X</b><br><code class="notr">(U') F' L' U L U L' U' L U' L' U L F</code></li><li><img src="../../../pics/oh-cmll/pi-forward-slash.svg" alt="Hình Pi · Chéo xuôi" width="96" height="96" loading="lazy" decoding="async"><b>Pi · Chéo xuôi</b><br><code class="notr">(U) z' U L' D' L U' L' z L2 U L' U L U2 L'</code></li><li><img src="../../../pics/oh-cmll/pi-columns.svg" alt="Hình Pi · Các cột" width="96" height="96" loading="lazy" decoding="async"><b>Pi · Các cột</b><br><code class="notr">z' U L' D' L U' z U L U L' U L</code></li><li><img src="../../../pics/oh-cmll/pi-left-bar.svg" alt="Hình Pi · Thanh trái" width="96" height="96" loading="lazy" decoding="async"><b>Pi · Thanh trái</b><br><code class="notr">(U2) L' U L U2 z' U L' D' L U' z L U2 L' U' L</code></li></ul>
+<h2>U</h2>
+<ul class="cases"><li><img src="../../../pics/oh-cmll/u-forward-slash.svg" alt="Hình U · Chéo xuôi" width="96" height="96" loading="lazy" decoding="async"><b>U · Chéo xuôi</b><br><code class="notr">(U2) L' U z' U' L D L' U z U2 L' U L</code></li><li><img src="../../../pics/oh-cmll/u-back-slash.svg" alt="Hình U · Chéo ngược" width="96" height="96" loading="lazy" decoding="async"><b>U · Chéo ngược</b><br><code class="notr">L z' L' U L' D' L U' z U2 L U' L'</code></li><li><img src="../../../pics/oh-cmll/u-front-row.svg" alt="Hình U · Hàng trước" width="96" height="96" loading="lazy" decoding="async"><b>U · Hàng trước</b><br><code class="notr">L U L' U L U2 L2 U' L U' L' U2 L</code></li><li><img src="../../../pics/oh-cmll/u-rows.svg" alt="Hình U · Các hàng" width="96" height="96" loading="lazy" decoding="async"><b>U · Các hàng</b><br><code class="notr">(U) z' U' L D L' U L2 x U L' U' x' z L'</code></li><li><img src="../../../pics/oh-cmll/u-x-checkerboard.svg" alt="Hình U · Bàn cờ X" width="96" height="96" loading="lazy" decoding="async"><b>U · Bàn cờ X</b><br><code class="notr">F' L' U L U' L' U' L U' L' U L F</code></li><li><img src="../../../pics/oh-cmll/u-back-row.svg" alt="Hình U · Hàng sau" width="96" height="96" loading="lazy" decoding="async"><b>U · Hàng sau</b><br><code class="notr">(U) F' L' U' L U F</code></li></ul>
+<h2>T</h2>
+<ul class="cases"><li><img src="../../../pics/oh-cmll/t-left-bar.svg" alt="Hình T · Thanh trái" width="96" height="96" loading="lazy" decoding="async"><b>T · Thanh trái</b><br><code class="notr">(U) L U L' U' x' L' U L U' x</code></li><li><img src="../../../pics/oh-cmll/t-right-bar.svg" alt="Hình T · Thanh phải" width="96" height="96" loading="lazy" decoding="async"><b>T · Thanh phải</b><br><code class="notr">(U) L' U' L U L x U' L' U x'</code></li><li><img src="../../../pics/oh-cmll/t-rows.svg" alt="Hình T · Các hàng" width="96" height="96" loading="lazy" decoding="async"><b>T · Các hàng</b><br><code class="notr">R U2 R' U' R U' R2 U2 R U R' U R</code></li><li><img src="../../../pics/oh-cmll/t-front-row.svg" alt="Hình T · Hàng trước" width="96" height="96" loading="lazy" decoding="async"><b>T · Hàng trước</b><br><code class="notr">r' U r U2' R2 F R F' R</code></li><li><img src="../../../pics/oh-cmll/t-back-row.svg" alt="Hình T · Hàng sau" width="96" height="96" loading="lazy" decoding="async"><b>T · Hàng sau</b><br><code class="notr">(U2) F' L' U' L U L' U L U L' U' L F</code></li><li><img src="../../../pics/oh-cmll/t-columns.svg" alt="Hình T · Các cột" width="96" height="96" loading="lazy" decoding="async"><b>T · Các cột</b><br><code class="notr">U' L' U2 L R U' L' U R' U L U' L' U2 L</code></li></ul>
+<h2>Sune</h2>
+<ul class="cases"><li><img src="../../../pics/oh-cmll/s-left-bar.svg" alt="Hình S · Thanh trái" width="96" height="96" loading="lazy" decoding="async"><b>S · Thanh trái</b><br><code class="notr">(U2) L' U2 L U L' U L</code></li><li><img src="../../../pics/oh-cmll/s-x-checkerboard.svg" alt="Hình S · Bàn cờ X" width="96" height="96" loading="lazy" decoding="async"><b>S · Bàn cờ X</b><br><code class="notr">(U) L' U2 L U2 x L U' L' U x'</code></li><li><img src="../../../pics/oh-cmll/s-forward-slash.svg" alt="Hình S · Chéo xuôi" width="96" height="96" loading="lazy" decoding="async"><b>S · Chéo xuôi</b><br><code class="notr">(U') x' U L' U' L x U2 L U2 L'</code></li><li><img src="../../../pics/oh-cmll/s-columns.svg" alt="Hình S · Các cột" width="96" height="96" loading="lazy" decoding="async"><b>S · Các cột</b><br><code class="notr">(U2) R' U' R U' R' U2 F R F' r U r'</code></li><li><img src="../../../pics/oh-cmll/s-right-bar.svg" alt="Hình S · Thanh phải" width="96" height="96" loading="lazy" decoding="async"><b>S · Thanh phải</b><br><code class="notr">(U) L U L' U z' U' L D L' U z U2 L'</code></li><li><img src="../../../pics/oh-cmll/s-back-slash.svg" alt="Hình S · Chéo ngược" width="96" height="96" loading="lazy" decoding="async"><b>S · Chéo ngược</b><br><code class="notr">(U) z' U L' D' L U' z U' L</code></li></ul>
+<h2>Antisune</h2>
+<ul class="cases"><li><img src="../../../pics/oh-cmll/as-right-bar.svg" alt="Hình As · Thanh phải" width="96" height="96" loading="lazy" decoding="async"><b>As · Thanh phải</b><br><code class="notr">(U') L' U' L U' L' U2 L</code></li><li><img src="../../../pics/oh-cmll/as-columns.svg" alt="Hình As · Các cột" width="96" height="96" loading="lazy" decoding="async"><b>As · Các cột</b><br><code class="notr">r U' r' F R' F' U2 R U R' U R</code></li><li><img src="../../../pics/oh-cmll/as-back-slash.svg" alt="Hình As · Chéo ngược" width="96" height="96" loading="lazy" decoding="async"><b>As · Chéo ngược</b><br><code class="notr">(U') x U' L U L' x' U2 L' U2 L</code></li><li><img src="../../../pics/oh-cmll/as-x-checkerboard.svg" alt="Hình As · Bàn cờ X" width="96" height="96" loading="lazy" decoding="async"><b>As · Bàn cờ X</b><br><code class="notr">(U') R U2 R' U2 R' F R F'</code></li><li><img src="../../../pics/oh-cmll/as-forward-slash.svg" alt="Hình As · Chéo xuôi" width="96" height="96" loading="lazy" decoding="async"><b>As · Chéo xuôi</b><br><code class="notr">(U') z U' z' U R U' z U z' U R'</code></li><li><img src="../../../pics/oh-cmll/as-left-bar.svg" alt="Hình As · Thanh trái" width="96" height="96" loading="lazy" decoding="async"><b>As · Thanh trái</b><br><code class="notr">(U) L' U' L U' z' U L' D' L U' z U2 L</code></li></ul>
+<h2>L</h2>
+<ul class="cases"><li><img src="../../../pics/oh-cmll/l-mirror.svg" alt="Hình L · Đối xứng gương" width="96" height="96" loading="lazy" decoding="async"><b>L · Đối xứng gương</b><br><code class="notr">(U') x U' L U L' x' U' L' U L</code></li><li><img src="../../../pics/oh-cmll/l-inverse.svg" alt="Hình L · Nghịch đảo" width="96" height="96" loading="lazy" decoding="async"><b>L · Nghịch đảo</b><br><code class="notr">(U') F' L' U L U L' U' L F</code></li><li><img src="../../../pics/oh-cmll/l-pure.svg" alt="Hình L · Thuần" width="96" height="96" loading="lazy" decoding="async"><b>L · Thuần</b><br><code class="notr">L' U2 L U L' U' L U L' U' L U L' U L</code></li><li><img src="../../../pics/oh-cmll/l-front-commutator.svg" alt="Hình L · Commutator trước" width="96" height="96" loading="lazy" decoding="async"><b>L · Commutator trước</b><br><code class="notr">L' U' L U2 z' U' L D' L' U z U' L</code></li><li><img src="../../../pics/oh-cmll/l-diagonal.svg" alt="Hình L · Đường chéo" width="96" height="96" loading="lazy" decoding="async"><b>L · Đường chéo</b><br><code class="notr">(U') L' U2 L z' U L' D' L U' L2 D z</code></li><li><img src="../../../pics/oh-cmll/l-back-commutator.svg" alt="Hình L · Commutator sau" width="96" height="96" loading="lazy" decoding="async"><b>L · Commutator sau</b><br><code class="notr">(U') L U L' U2 z' U L' D L U' L D' z</code></li></ul>
+<p><a href="../../../vi/trainer/">Luyện với công cụ luyện tập</a></p><footer><p><a href="../../../vi/about/">Giới thiệu</a><a href="../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../vi/contact/">Liên hệ</a><a href="../../../vi/privacy/">Quyền riêng tư</a><a href="../../../vi/site-notice/">Thông tin pháp lý</a><a href="../../../news/">Tin tức rubik</a><a href="../../../vi/the-cube/">Về khối rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../../algs/oh-cmll/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/oh-cmll/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/oh-cmll/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/oh-cmll/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../../hi/algs/oh-cmll/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/oh-cmll/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/oh-cmll/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
+      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1750,7 +1750,7 @@ window.TT_LANG = {
  "Tell us which set, case or step it is and what is wrong. Every report helps to keep the site correct.": "どのセット、パターン、ステップなのか、何がまちがっているのかを教えてください。報告のひとつひとつが、サイトを正しく保つ助けになります。",
  "Report a mistake": "まちがいを報告",
  "Privacy": "プライバシー",
- "TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistMentor にはアカウントも広告もクッキーもトラッキングもありません。あなたの進み具合、タイム、設定は、お使いの端末のこのブラウザにだけ保存され、どこにも送られません。",
+ "TwistMentor has no accounts, no ads and no cookies, and nothing follows you to other sites. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistMentorには、アカウントも広告もCookieもありません。ほかのサイトまであなたを追いかけるものもありません。進み具合、タイム、設定は、あなたの端末のこのブラウザーにだけ保存され、どこにも送られません。",
  "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "カメラスキャンはお使いの端末の中で動きます。画像は保存されず、どこにも送られません。",
  "The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.": "このサイトは Cloudflare Pages で公開されています。ほかのウェブサーバーと同じく、ページを読み込むとき Cloudflare には IP アドレスなどの技術的なデータが届きます。",
  "The site uses Cloudflare Web Analytics, run by Cloudflare. It counts visits and measures how fast the pages load. For this, a small script from Cloudflare loads with each page.": "このサイトは Cloudflare が運営する Cloudflare Web Analytics を使っています。訪問の数を数え、ページが読み込まれる速さを測ります。そのため、ページごとに Cloudflare の小さなスクリプトが読み込まれます。",

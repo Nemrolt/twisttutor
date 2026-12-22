@@ -247,7 +247,7 @@
   ];
   // the privacy lines: shown on Me > Help and on the privacy page (the hosting line must change with the host)
   const PRIVACY = [
-    'TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.',
+    'TwistMentor has no accounts, no ads and no cookies, and nothing follows you to other sites. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.',
     'The camera scan works on your device. Pictures are not saved and not sent anywhere.',
     'The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.',
     'The site uses Cloudflare Web Analytics, run by Cloudflare. It counts visits and measures how fast the pages load. For this, a small script from Cloudflare loads with each page.',

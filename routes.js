@@ -16,11 +16,12 @@
     '5x5': 'beginner', '6x6': 'beginner', Pyraminx: 'beginner', Skewb: 'beginner', Megaminx: 'beginner', 'Square-1': 'beginner',
     'Sq1-Vandenbergh': 'vandenbergh', Yau: 'yau', 'Mega-S2L': 's2l', 'Pyra-1flip': '1-flip' };
   // set ids whose word is not simply the id in small letters (no person's name; the puzzle in front for other puzzles)
-  const SET_SLUG = { 'Skewb-Sarah': 'skewb-advanced', 'LEG-1': '2x2-leg-1', TCLL: '2x2-tcll' };
+  const SET_SLUG = { 'Skewb-Sarah': 'skewb-advanced', 'LEG-1': '2x2-leg-1', TCLL: '2x2-tcll',
+    'COLL-OH': 'oh-coll', 'CMLL-OH': 'oh-cmll' }; // one-handed sets: 'oh-' in front, like oh-oll and oh-pll
   // the sets whose cases get an address of their own (site-plan §1.3, batch 1); the others show all cases on the set page
   const CASE_SETS = ['PLL', 'OLL', '2-Look-OLL', '2-Look-PLL'];
   // the tool screens of the app (ids of app.js) -> address
-  const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'solver/cross/', TRAIN: 'trainer/', DRILL: 'move-practice/', PLAY: 'free-play/', ANALYZE: 'analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
+  const TOOLS = { TIMER: 'timer/', FULL: 'solver/', SOLVER: 'cross-solver/', TRAIN: 'trainer/', DRILL: 'move-practice/', PLAY: 'free-play/', ANALYZE: 'solve-analysis/', GUIDE: 'guides/', FAV: 'favourites/' };
   // pages the app has no screen of its own for: the pre-made page stays on screen
   const PAGES = { 'about/': 'about', 'how-we-make-this/': 'how', 'contact/': 'contact', 'privacy/': 'privacy', 'site-notice/': 'notice', 'algs/': 'algs', 'notation/': 'notation', '3x3/methods/': 'methods', 'find-my-case/': 'findcase', 'challenge/': 'challenge', 'me/': 'me',
     // "About the cube": fact articles, made by the build from articles/<language>/*.md (no app screen: the pre-made page stays)
@@ -123,7 +124,7 @@
         if (!v) return 'buying-guide/';
         if (v === 'rules') return 'buying-guide/rules/';
         if (k && k[1] === 'cat') return 'buying-guide/' + slug(k[2]) + '/';
-        if (k) return 'buying-guide/guides/' + slug(k[2]) + '/';
+        if (k) { const g = 'buying-guide/guides/' + slug(k[2]) + '/'; return MOVED[g] || g; } // a guide renamed in v75: its new address
         const pr = gear && (gear.products || []).find((x) => x.id === v); // a product: a section of its category page
         return pr ? 'buying-guide/' + slug(pr.cat) + '/#' + slug(pr.id) : null;
       }
@@ -167,6 +168,22 @@
     // v74: the Practice and Solve tabs have no screen of their own; typed addresses go to the screen each tab opens first
     'practice/': 'algs/',
     'solve/': 'solver/',
+    // v75: the owner's address clean-up (flat tool addresses, 'oh-' in front, buying-guide guides named for what they are)
+    'solver/cross/': 'cross-solver/',
+    'analysis/': 'solve-analysis/',
+    'algs/coll-oh/': 'algs/oh-coll/',
+    'algs/cmll-oh/': 'algs/oh-cmll/',
+    'learn/': '', // the Learn tab has no screen of its own: home shows the courses
+    'buying-guide/guides/start/': 'buying-guide/guides/first-speed-cube/',
+    'buying-guide/guides/finish/': 'buying-guide/guides/uv-coating-and-finish/',
+    'buying-guide/guides/core/': 'buying-guide/guides/core-magnets-and-ball-core/',
+    'buying-guide/guides/size/': 'buying-guide/guides/cube-size/',
+    'buying-guide/guides/setup/': 'buying-guide/guides/factory-setup-and-weight/',
+    'buying-guide/guides/avoid/': 'buying-guide/guides/cubes-to-avoid/',
+    'buying-guide/guides/lube/': 'buying-guide/guides/kinds-of-cube-lube/',
+    'buying-guide/guides/lube-how/': 'buying-guide/guides/how-to-lube/',
+    'buying-guide/guides/lube-rules/': 'buying-guide/guides/which-lube-where/',
+    'buying-guide/guides/timers/': 'buying-guide/guides/timers-and-mats/',
     'practice/moves/': 'move-practice/',
     'practice/free-play/': 'free-play/',
     'the-cube/history/': 'rubiks-cube-history/',
