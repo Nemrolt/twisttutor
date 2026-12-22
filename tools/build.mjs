@@ -400,7 +400,7 @@ function buildAll() {
       const foot = '<footer><p>' + [['about/', ui.about], ['how-we-make-this/', ui.how], ['contact/', ui.contact], ['privacy/', ui.privacy], ['site-notice/', ui.notice]].map(([p, n]) => link(p, n)).join('') +
         '<a href="' + esc(relTo(own, 'news/')) + '">' + esc(ui.news) + '</a>' + link('the-cube/', ART.label(lang, 'area')) + '</p><p>' + esc(ui.langs) + ': ' + langLinks + '</p><p>' + esc(t('Free. No account. No ads. Works offline.')) + '</p></footer>';
       const pre = '<div id="pre"' + (r.kind === 'page' && r.page === 'notfound' ? '' : ' class="notr"') + '>' + crumbHtml + '<h1>' + esc(meta.h1) + '</h1>' + body.join('\n') + foot + '</div>';
-      const html = fill(SHELL, { code: lang, lang: R.HREFLANG[lang], R: own === '' ? '' : relTo(own, ''), home: relTo(own, at('')), head, pre, VV, path: own });
+      const html = fill(SHELL, { code: lang, lang: R.HREFLANG[lang], R: own === '' ? '' : relTo(own, ''), home: relTo(own, at('')), head, pre, VV, path: own, h1: meta.h1 });
       out.set(fileOf(own), html);
       pages.push({ lang, path: own, file: fileOf(own), listed: isListed, title: meta.title, description: meta.description, canonical, alternates: alts, kind: r.kind, textHash: crypto.createHash('sha1').update(meta.title + meta.description + body.join('')).digest('hex').slice(0, 12) });
     }
@@ -414,7 +414,7 @@ function buildAll() {
       '<h2>' + esc(ui.courses) + '</h2><ul class="links">' + pages.filter((p) => p.lang === 'en' && p.kind === 'hub').map((p) => '<li><a href="' + abs(p.path) + '">' + esc(p.title.replace(/ - TwistMentor$/, '')) + '</a></li>').join('') + '</ul>' +
       '<p>' + LANGS.filter((l) => l !== 'en').map((l) => '<a href="' + abs(l + '/') + '" hreflang="' + R.HREFLANG[l] + '" lang="' + R.HREFLANG[l] + '">' + esc(R.LANG_NAMES[l]) + '</a>').join(' · ') + '</p>';
     const head = '<meta name="description" content="' + esc(meta.description) + '">\n<meta name="robots" content="noindex">\n<title>' + esc(meta.title) + '</title>';
-    out.set('404.html', fill(SHELL, { code: 'en', lang: 'en', R: SITE_PATH, home: SITE_PATH, head, pre: '<div id="pre"><h1>' + esc(meta.h1) + '</h1>' + body + '</div>', VV, path: '' }));
+    out.set('404.html', fill(SHELL, { code: 'en', lang: 'en', R: SITE_PATH, home: SITE_PATH, head, pre: '<div id="pre"><h1>' + esc(meta.h1) + '</h1>' + body + '</div>', VV, path: '', h1: meta.h1 }));
   }
   // old step addresses (routes.js MOVED): a small page at each that forwards to the new address, in every language; not listed in search
   for (const [from, to] of Object.entries(ctxs.en.TT_ROUTES.MOVED)) {
@@ -436,7 +436,7 @@ function preloads(v, lang) {
 }
 function fill(shell, v) {
   shell = shell.replace('<!--PRELOAD-->', preloads(v, v.code));
-  return shell.replace('{LANG}', v.lang).replace(/\{R\}/g, v.R).replace('{HOME}', v.home).replace('<!--HEAD-->', v.head).replace('<!--PRE-->', v.pre)
+  return shell.replace('{LANG}', v.lang).replace(/\{R\}/g, v.R).replace('{HOME}', v.home).replace('<!--HEAD-->', v.head).replace('<!--PRE-->', v.pre).replace('{H1}', esc(v.h1 || ''))
     .replace(/\{V:([a-z.-]+)\}/g, (_, f) => v.VV[f] || '0').replace('data-tt-page>', 'data-tt-page data-tt-path="' + esc(v.path) + '">');
 }
 

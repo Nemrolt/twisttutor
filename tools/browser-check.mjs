@@ -141,7 +141,8 @@ function cases(origin, base) {
   }
   // real addresses (pre-made pages, tools/build.mjs)
   const shown = "(function(){var p=document.getElementById('pre');return !!p && p.offsetHeight > 0 && getComputedStyle(document.querySelector('body > main')).display === 'none' || 'pre hidden or app shown';})()";
-  const hidden = "(function(){var p=document.getElementById('pre');return !p || p.offsetHeight === 0 || 'pre still shown';})()";
+  // the pre-made text is hidden; its heading stays on screen as the one h1 (#pagehead)
+  const hidden = "(function(){var p=document.getElementById('pre'),h=document.querySelectorAll('h1'),v=[].filter.call(h,function(e){return e.offsetHeight>0;});return (!p || p.offsetHeight === 0 || 'pre still shown') === true && v.length === 1 && v[0].id === 'pagehead' && h.length === 1 ? true : 'pre shown or not exactly one h1: ' + v.length + '/' + h.length;})()";
   for (const phone of [false, true]) {
     const dev = phone ? 'phone' : 'desktop', st = { 'tt-lang': 'en' };
     list.push({ name: `${base} ${dev} en address algs/pll/`, url: u('algs/pll/'), phone, storage: st, ready: appUp,

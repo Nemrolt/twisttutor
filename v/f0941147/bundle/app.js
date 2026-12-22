@@ -6063,6 +6063,7 @@ if (r.kind === 'page' && /^cube/.test(r.page)) return; // "About the cube": the 
 const m = window.TT_SEO.meta(r, LANG, tr, { site: window.TT_SITE, gear: gearData(), routes: RT });
 if (!m) return;
 document.title = m.title;
+{ const h = $('pagehead'); if (h && m.h1 && h.textContent !== m.h1) h.textContent = m.h1; }
 const set = (sel, attr, v) => { const e = document.querySelector(sel); if (e && v) e.setAttribute(attr, v); };
 set('meta[name=description]', 'content', m.description);
 set('meta[property="og:title"]', 'content', m.title); set('meta[property="og:description"]', 'content', m.description);
@@ -6140,10 +6141,12 @@ const line = document.createElement('div'), sp = document.createElement('span');
 line.className = 'links'; sp.textContent = label;
 line.appendChild(sp);
 for (const x of to) {
-const b = document.createElement('button');
+const href = RT && (COURSES.includes(x) || ALGSETS.includes(x)) ? atPath(COURSES.includes(x) ? RT.coursePath(x) : RT.setPath(x)) : ''; // a real link to its page
+const b = document.createElement(href ? 'a' : 'button');
+if (href) b.href = href;
 b.className = 'link notr';
 b.textContent = COURSES.includes(x) || !ALGSETS.includes(x) ? tr(itemLabel(x)) : tr(x.n) + (famOf(x) !== fam ? ' · ' + famOf(x) : '');
-b.onclick = () => selectSet(x);
+b.onclick = (e) => { e.preventDefault(); selectSet(x); };
 line.appendChild(b);
 }
 box.appendChild(line);
@@ -6364,9 +6367,28 @@ go: (f) => pick('new', first(f))(),
 back: from,
 });
 }
+const swapHeading = () => {
+const app = document.documentElement.classList.contains('tt-app'), pre = $('pre'), ph = $('pagehead');
+const re = (el, tag, cls) => { if (!el || el.tagName === tag) return; const n = document.createElement(tag); n.innerHTML = el.innerHTML; if (el.id) n.id = el.id; if (cls) n.className = cls; el.replaceWith(n); };
+re(ph, app ? 'H1' : 'P');
+if (pre) re(pre.querySelector(':scope > h1, :scope > div.h1'), app ? 'DIV' : 'H1', app ? 'h1' : '');
+};
+new MutationObserver(swapHeading).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+swapHeading();
+let homeText = null; // the pre-made home page's overview, moved under the app's home (real text and links, as search engines read them)
+const homeOverview = () => {
+if (!homeText) {
+const pre = $('pre'), made = document.documentElement.getAttribute('data-tt-path');
+if (!pre || !RT || made !== window.TT_ROUTES.withLang(LANG, '')) return null;
+homeText = document.createElement('section'); homeText.className = 'pretext';
+[...pre.children].forEach((e) => { if (e.tagName !== 'H1' && !e.matches('div.h1, nav, .crumbs')) homeText.appendChild(e); });
+}
+return homeText;
+};
 function buildHome(box) {
 const wrap = document.createElement('div');
 wrap.className = 'home';
+setTimeout(() => { const o = homeOverview(); if (o && wrap.isConnected) wrap.appendChild(o); }, 0);
 const add = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (parent || wrap).appendChild(e); return e; };
 const choice = (parent, primary, title, sub, go) => {
 const b = add('button', 'choice' + (primary ? ' primary' : ''), '', parent), s = add('span', '', '', b);
@@ -6679,14 +6701,15 @@ const h = el('div', 'pickhead');
 el('h2', 'picktitle' + (notr ? ' notr' : ''), name, h);
 el('button', 'btn sharebtn', 'Copy link', h).onclick = () => copyGearLink(name);
 };
-const row = (to, pic, name, sub, go, mark) => { // one line of a list: picture or number, name, one line, arrow
-const b = el('button', 'step grow', '', el('li', '', '', to));
+const row = (to, pic, name, sub, go, mark, href) => { // one line of a list: picture or number, name, one line, arrow (href: a real link to its page)
+const b = el(href ? 'a' : 'button', 'step grow', '', el('li', '', '', to));
+if (href) b.href = href;
 if (pic) b.appendChild(pic); else if (mark) el('i', 'notr', mark, b);
 const sp = el('span', '', '', b);
 el('b', name.notr ? 'notr' : '', name.text, sp);
 if (sub) el('small', sub.notr ? 'notr' : '', sub.text, sp);
 el('em', 'arrow', '›', b).setAttribute('aria-hidden', 'true');
-b.onclick = go;
+b.onclick = href ? (e) => { e.preventDefault(); go(); } : go;
 return b;
 };
 const routed = (p, R) => routeShops(p, R.id, R.cc, gearRegions(), SHOP_LINKS);
@@ -6743,7 +6766,7 @@ const list = el('ul', 'glist');
 for (const c of mine) {
 const tops = gearList(c.picks).map((k) => gearProd(k.id)).filter(Boolean).map((p) => p.n).filter((n, i, all) => all.indexOf(n) === i).slice(0, 2);
 const count = gearProducts(c).length;
-row(list, gearPic(c.puzzle, c.group, c.id), { text: c.n }, tops.length ? { text: tops.join(' · '), notr: true } : count ? { text: count === 1 ? '1 product' : count + ' products' } : null, () => openGear('cat', c.id));
+row(list, gearPic(c.puzzle, c.group, c.id), { text: c.n }, tops.length ? { text: tops.join(' · '), notr: true } : count ? { text: count === 1 ? '1 product' : count + ' products' } : null, () => openGear('cat', c.id), null, RT ? atPath('buying-guide/' + gslug(c.id) + '/') : '');
 }
 }
 const guide = gearList(g.guide).filter((c) => c.id && c.n);
@@ -6751,7 +6774,7 @@ if (guide.length) {
 el('h3', 'ghead', 'Buying basics');
 el('p', 'gsub', 'What the words in the reviews mean and what to look for.');
 const list = el('ul', 'glist');
-guide.forEach((c, i) => row(list, null, { text: c.n }, null, () => openGear('guide', c.id), String(i + 1)));
+guide.forEach((c, i) => row(list, null, { text: c.n }, null, () => openGear('guide', c.id), String(i + 1), RT ? atPath('buying-guide/guides/' + gslug(c.id) + '/') : ''));
 }
 if (gearList(g.rules).length) {
 el('h3', 'ghead', 'Competitions');
@@ -8359,6 +8382,7 @@ const h = document.createElement('h2');
 const sk = course ? stepKey(CS, g) : '';
 h._g = g;
 h.textContent = (course && learned.has(sk) ? '✔ ' : '') + g.n;
+if (course && RT && RT.hasStepPage(CS, g)) { const a = document.createElement('a'); a.href = atPath(RT.stepPath(CS, g)); a.className = 'steplink'; a.textContent = h.textContent; h.textContent = ''; h.appendChild(a); } // the step's own page
 if (course && learned.has(sk)) h.className = 'done';
 const grid = document.createElement('div');
 grid.className = 'grid';
@@ -8368,7 +8392,9 @@ if (course && g.vtop) videoButtons(text, g.vtop, null, g.vtop[0].label || 'Watch
 (g.t || []).forEach((t, i) => { const p = document.createElement('p'); p.textContent = t; text.appendChild(p); lessonPics(g, i, text); });
 if (course && g.v) videoButtons(text, g.v, null, g.v[0].label || 'Watch this step');
 for (const k of cases) {
-const card = document.createElement('div');
+const href = RT && RT.hasCasePages(S.set) && !course ? atPath(RT.casePath(S.set, k)) : ''; // a case with a page of its own: a real link
+const card = document.createElement(href ? 'a' : 'div');
+if (href) card.href = href;
 card.className = 'card' + (k === S.kase ? ' on' : '');
 const cv = document.createElement('canvas');
 cv._kase = k;
@@ -8377,10 +8403,10 @@ const isFav = favs.has(favKey(k));
 star.className = 'star' + (isFav ? ' on' : '');
 star.textContent = isFav ? '★' : '☆';
 star.title = isFav ? 'Remove from favourites' : 'Add to favourites';
-star.onclick = (e) => { e.stopPropagation(); toggleFav(k); };
+star.onclick = (e) => { e.preventDefault(); e.stopPropagation(); toggleFav(k); };
 card.append(cv, k.n, star);
 if (stat[favKey(k)]) { const dot = document.createElement('span'); dot.className = 'dot ' + stat[favKey(k)]; dot.title = stat[favKey(k)] === 'learned' ? 'Learned' : 'Learning'; card.appendChild(dot); }
-card.onclick = () => { selectCase(k, g.n, card); showDetail(); };
+card.onclick = (e) => { e.preventDefault(); selectCase(k, g.n, card); showDetail(); };
 if (S.set === FAV) makeDraggable(card, k);
 grid.appendChild(card);
 observer.observe(cv);
