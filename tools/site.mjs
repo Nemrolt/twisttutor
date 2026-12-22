@@ -3,11 +3,11 @@
 
 // THE BASE ADDRESS: every canonical, hreflang, sitemap and social link starts with it.
 // Today: the GitHub address. On the day of the move: 'https://twistmentor.com' (and set HOST to 'cloudflare').
-export const SITE = 'https://nemrolt.github.io/twisttutor';
+export const SITE = 'https://twistmentor.com';
 
 // where the site is served: 'github' (GitHub Pages: 404.html, no _headers/_redirects)
 // or 'cloudflare' (Cloudflare Pages: also writes _headers and _redirects, see tools/build.mjs)
-export const HOST = 'github';
+export const HOST = 'cloudflare';
 
 // Languages that search engines may list. The other languages are built too and work for visitors,
 // but say "noindex" and are left out of the sitemaps until a native speaker has checked them (site-plan §0 #7).

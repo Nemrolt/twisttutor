@@ -1752,7 +1752,7 @@ window.TT_LANG = {
  "Privacy": "隐私",
  "TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistMentor 没有账号、没有广告、没有 Cookie，也没有跟踪。你的进度、用时和设置只保存在你设备上的这个浏览器中，不会发送到任何地方。",
  "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "相机扫描在你的设备上运行。图片不会被保存，也不会发送到任何地方。",
- "The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.": "本站托管在 GitHub Pages 上。和所有网络服务器一样，页面加载时 GitHub 会收到你的 IP 地址等技术数据。",
+ "The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.": "本站托管在 Cloudflare Pages 上。和所有网络服务器一样，页面加载时 Cloudflare 会收到你的 IP 地址等技术数据。",
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "视频来自 YouTube。在你点按视频之前，不会从 YouTube 加载任何内容。之后 YouTube 会收到你的 IP 地址，并可能设置自己的 Cookie。",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "报告错误会打开 GitHub，你需要一个免费账号。你在那里写的内容是公开的。",
  "Site notice": "网站声明",

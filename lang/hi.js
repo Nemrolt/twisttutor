@@ -1752,7 +1752,7 @@ window.TT_LANG = {
  "Privacy": "गोपनीयता",
  "TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistMentor में कोई अकाउंट, कोई विज्ञापन, कोई कुकी और कोई ट्रैकिंग नहीं है। आपकी प्रगति, समय और सेटिंग केवल आपके डिवाइस पर इसी ब्राउज़र में सेव होती हैं और कहीं भेजी नहीं जातीं।",
  "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "कैमरा स्कैन आपके डिवाइस पर ही चलता है। तस्वीरें सेव नहीं की जातीं और कहीं भेजी नहीं जातीं।",
- "The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.": "यह साइट GitHub Pages पर होस्ट की गई है। हर वेब सर्वर की तरह, पेज लोड होने पर GitHub को तकनीकी डेटा, जैसे आपका IP पता, मिलता है।",
+ "The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.": "यह साइट Cloudflare Pages पर होस्ट की गई है। हर वेब सर्वर की तरह, पेज लोड होने पर Cloudflare को तकनीकी डेटा, जैसे आपका IP पता, मिलता है।",
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "वीडियो YouTube से आते हैं। जब तक आप किसी वीडियो पर टैप नहीं करते, YouTube से कुछ भी लोड नहीं होता। तब YouTube को आपका IP पता मिलता है और वह अपनी कुकी सेट कर सकता है।",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "ग़लती बताने पर GitHub खुलता है, जहाँ आपको एक मुफ़्त अकाउंट चाहिए। वहाँ आप जो लिखते हैं वह सार्वजनिक होता है।",
  "Site notice": "साइट सूचना",

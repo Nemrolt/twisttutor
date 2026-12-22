@@ -1752,7 +1752,7 @@ window.TT_LANG = {
  "Privacy": "プライバシー",
  "TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistMentor にはアカウントも広告もクッキーもトラッキングもありません。あなたの進み具合、タイム、設定は、お使いの端末のこのブラウザにだけ保存され、どこにも送られません。",
  "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "カメラスキャンはお使いの端末の中で動きます。画像は保存されず、どこにも送られません。",
- "The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.": "このサイトは GitHub Pages で公開されています。ほかのウェブサーバーと同じく、ページを読み込むとき GitHub には IP アドレスなどの技術的なデータが届きます。",
+ "The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.": "このサイトは Cloudflare Pages で公開されています。ほかのウェブサーバーと同じく、ページを読み込むとき Cloudflare には IP アドレスなどの技術的なデータが届きます。",
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "動画は YouTube のものです。動画をタップするまで、YouTube からは何も読み込まれません。タップすると、YouTube にあなたの IP アドレスが届き、YouTube が独自のクッキーを設定することがあります。",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "まちがいを報告すると GitHub が開きます。無料のアカウントが必要です。そこに書いた内容は公開されます。",
  "Site notice": "サイト情報",

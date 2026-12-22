@@ -2407,7 +2407,7 @@ const WORDS = [
 const PRIVACY = [
 'TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.',
 'The camera scan works on your device. Pictures are not saved and not sent anywhere.',
-'The site is hosted on GitHub Pages. Like every web server, GitHub receives technical data such as your IP address when the pages load.',
+'The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.',
 'Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.',
 'Reporting a mistake opens GitHub, where you need a free account. What you write there is public.',
 ];

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nemrolt.github.io/twisttutor/sitemap.xml
+Sitemap: https://twistmentor.com/sitemap.xml

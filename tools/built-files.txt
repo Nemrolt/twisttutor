@@ -81,6 +81,8 @@
 6x6/beginner/9-match-the-cross-colours/index.html
 6x6/beginner/index.html
 6x6/index.html
+_headers
+_redirects
 about/index.html
 algs/2-look-cmll/index.html
 algs/2-look-oll/antisune/index.html
@@ -4779,8 +4781,6 @@ the-cube/pop-culture/index.html
 the-cube/speedcubing/index.html
 the-cube/world-record/index.html
 timer/index.html
-tools/cloudflare/_headers
-tools/cloudflare/_redirects
 trainer/index.html
 vi/2x2/beginner/1-white-layer/index.html
 vi/2x2/beginner/2-yellow-pieces-to-their-places/index.html
