@@ -1753,6 +1753,8 @@ window.TT_LANG = {
  "TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.": "TwistMentor 没有账号、没有广告、没有 Cookie，也没有跟踪。你的进度、用时和设置只保存在你设备上的这个浏览器中，不会发送到任何地方。",
  "The camera scan works on your device. Pictures are not saved and not sent anywhere.": "相机扫描在你的设备上运行。图片不会被保存，也不会发送到任何地方。",
  "The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.": "本站托管在 Cloudflare Pages 上。和所有网络服务器一样，页面加载时 Cloudflare 会收到你的 IP 地址等技术数据。",
+ "The site uses Cloudflare Web Analytics, run by Cloudflare. It counts visits and measures how fast the pages load. For this, a small script from Cloudflare loads with each page.": "本站使用由 Cloudflare 运营的 Cloudflare Web Analytics。它统计访问次数，并测量页面加载的速度。为此，每个页面都会加载一个来自 Cloudflare 的小脚本。",
+ "It sees which page is opened, which site you came from, your browser, your system and your country. It uses no cookies, saves nothing in your browser and does not follow you to other sites. Cloudflare says it does not collect personal data.": "它能看到打开的是哪个页面、你从哪个网站过来、你的浏览器、系统和所在国家。它不使用 Cookie，不在你的浏览器里保存任何东西，也不会在其他网站上跟踪你。Cloudflare 表示它不收集个人数据。",
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.": "视频来自 YouTube。在你点按视频之前，不会从 YouTube 加载任何内容。之后 YouTube 会收到你的 IP 地址，并可能设置自己的 Cookie。",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.": "报告错误会打开 GitHub，你需要一个免费账号。你在那里写的内容是公开的。",
  "Site notice": "网站声明",

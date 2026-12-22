@@ -1739,6 +1739,8 @@
  "TwistMentor has no accounts, no ads, no cookies and no tracking. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.",
  "The camera scan works on your device. Pictures are not saved and not sent anywhere.",
  "The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.",
+ "The site uses Cloudflare Web Analytics, run by Cloudflare. It counts visits and measures how fast the pages load. For this, a small script from Cloudflare loads with each page.",
+ "It sees which page is opened, which site you came from, your browser, your system and your country. It uses no cookies, saves nothing in your browser and does not follow you to other sites. Cloudflare says it does not collect personal data.",
  "Videos come from YouTube. Nothing is loaded from YouTube until you tap a video. Then YouTube receives your IP address and may set its own cookies.",
  "Reporting a mistake opens GitHub, where you need a free account. What you write there is public.",
  "Site notice",

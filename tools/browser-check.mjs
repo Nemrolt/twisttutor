@@ -61,7 +61,7 @@ async function visit(c) {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank', newWindow: false });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   const S = (m, p) => send(m, p, sessionId);
-  const problems = [], requests = new Map();
+  const problems = [], requests = new Map(), reqUrl = {};
   const h = (m) => {
     if (m.sessionId !== sessionId) return;
     if (m.method === 'Runtime.exceptionThrown') problems.push('script error: ' + (m.params.exceptionDetails.exception ? m.params.exceptionDetails.exception.description : m.params.exceptionDetails.text).split('\n').slice(0, 2).join(' '));
@@ -69,7 +69,9 @@ async function visit(c) {
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') problems.push('console error: ' + m.params.args.map((a) => a.value || a.description || '').join(' '));
     if (m.method === 'Network.responseReceived') { const r = m.params.response; requests.set(m.params.requestId, { url: r.url, status: r.status, type: m.params.type, bytes: 0, fromSW: r.fromServiceWorker }); if (r.status >= 400 && !c.allow404 && !(c.expect404 && r.url === c.url)) problems.push('missing file (' + r.status + '): ' + r.url); }
     if (m.method === 'Network.loadingFinished' && requests.has(m.params.requestId)) requests.get(m.params.requestId).bytes = m.params.encodedDataLength;
-    if (m.method === 'Network.loadingFailed' && !/ERR_ABORTED/.test(m.params.errorText)) problems.push('failed: ' + m.params.errorText);
+    if (m.method === 'Network.requestWillBeSent') reqUrl[m.params.requestId] = m.params.request.url;
+    // the Cloudflare Web Analytics beacon (script and /cdn-cgi/rum) is not part of the app: offline it simply fails
+    if (m.method === 'Network.loadingFailed' && !/ERR_ABORTED/.test(m.params.errorText) && !/\/cdn-cgi\/|cloudflareinsights\.com/.test(reqUrl[m.params.requestId] || '')) problems.push('failed: ' + m.params.errorText + ' ' + (reqUrl[m.params.requestId] || ''));
   };
   handlers.push(h);
   await S('Runtime.enable'); await S('Network.enable'); await S('Page.enable'); await S('Log.enable');
