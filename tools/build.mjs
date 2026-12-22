@@ -505,7 +505,11 @@ function cloudflare(out, moved, langs) {
   const redirects = '# Cloudflare Pages: old addresses -> new ones (301). Old # links are handled by the app itself.\n' +
     '# (Cloudflare itself sends .../index.html to .../ and x.html to x.) The old GitHub folder typed on the new domain:\n' +
     '/twisttutor / 301\n/twisttutor/* /:splat 301\n' +
-    MV.map(([from, to]) => langs.map((l) => '/' + (l === 'en' ? '' : l + '/') + from + ' /' + (l === 'en' ? '' : l + '/') + to + ' 301').join('\n')).join('\n') + (MV.length ? '\n' : '');
+    // one rule for English and one for all language folders together (:lang): Cloudflare applied only the first 100 rules of a
+    // 234-line file (live check, v71), so the list must stay short
+    MV.map(([from, to]) => '/' + from + ' /' + to + ' 301\n/:lang/' + from + ' /:lang/' + to + ' 301').join('\n') + (MV.length ? '\n' : '');
+  const rules = redirects.split('\n').filter((l) => l.trim() && !l.startsWith('#')).length;
+  if (rules > 100) throw new Error('_redirects has ' + rules + ' rules; Cloudflare Pages applies only the first 100');
   if (CFG.HOST === 'cloudflare') { out.set('_headers', headers); out.set('_redirects', redirects); }
   else { out.set('tools/cloudflare/_headers', headers); out.set('tools/cloudflare/_redirects', redirects); }
 }
