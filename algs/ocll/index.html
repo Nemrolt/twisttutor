@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwistMentor has moved to twistmentor.com</title>
+<script>
+// The old address (nemrolt.github.io/twisttutor/...) -> the same page at twistmentor.com, with the part after # kept:
+// old links like #set=PLL, #course=2x2 or #duel=... are understood by the new site. Saved progress is not touched.
+(function () {
+  var path = location.pathname.replace(/^\/twisttutor(\/|$)/, '/').replace(/\/index\.html$/, '/').replace(/^(\/news\/[a-z0-9-]+)\.html$/, '$1');
+  // addresses that moved on the new site too (its routes.js MOVED, 2026-12-22): straight to the newest one, in one step
+  var MOVED = {"5x5/beginner/2-first-two-centres/":"5x5/beginner/1-white-centre/","5x5/beginner/4-join-the-edges/":"5x5/beginner/4-edges/","5x5/beginner/5-last-edges/":"5x5/beginner/4-edges/","5x5/beginner/6-solve-it-like-a-3x3/":"5x5/beginner/5-white-cross/","5x5/beginner/1-first-two-centres/":"5x5/beginner/1-white-centre/","5x5/beginner/2-last-four-centres/":"5x5/beginner/3-last-four-centres/","5x5/beginner/3-join-the-edges/":"5x5/beginner/4-edges/","5x5/beginner/4-last-edges/":"5x5/beginner/4-edges/","6x6/beginner/2-first-two-centres/":"6x6/beginner/1-white-centre/","6x6/beginner/4-join-the-edges/":"6x6/beginner/4-edges/","6x6/beginner/5-last-edge/":"6x6/beginner/4-edges/","6x6/beginner/6-solve-it-like-a-3x3-with-parity/":"6x6/beginner/5-white-cross/","6x6/beginner/1-first-two-centres/":"6x6/beginner/1-white-centre/","6x6/beginner/2-last-four-centres/":"6x6/beginner/3-last-four-centres/","6x6/beginner/3-join-the-edges/":"6x6/beginner/4-edges/","6x6/beginner/4-last-edge/":"6x6/beginner/4-edges/","megaminx/beginner/2-first-layers/":"megaminx/beginner/1-white-star/","megaminx/beginner/3-edges-from-the-top/":"megaminx/beginner/3-one-face-after-another/","megaminx/beginner/4-star-on-top/":"megaminx/beginner/4-grey-star/","megaminx/beginner/5-top-edges-in-place/":"megaminx/beginner/5-line-up-the-star/","pyraminx/beginner/2-tips-and-corners/":"pyraminx/beginner/","pyraminx/beginner/3-bottom-edges/":"pyraminx/beginner/3-yellow-edges/","practice/":"algs/","solve/":"solver/","solver/cross/":"cross-solver/","analysis/":"solve-analysis/","algs/coll-oh/":"algs/oh-coll/","algs/cmll-oh/":"algs/oh-cmll/","learn/":"","buying-guide/guides/start/":"buying-guide/guides/first-speed-cube/","buying-guide/guides/finish/":"buying-guide/guides/uv-coating-and-finish/","buying-guide/guides/core/":"buying-guide/guides/core-magnets-and-ball-core/","buying-guide/guides/size/":"buying-guide/guides/cube-size/","buying-guide/guides/setup/":"buying-guide/guides/factory-setup-and-weight/","buying-guide/guides/avoid/":"buying-guide/guides/cubes-to-avoid/","buying-guide/guides/lube/":"buying-guide/guides/kinds-of-cube-lube/","buying-guide/guides/lube-how/":"buying-guide/guides/how-to-lube/","buying-guide/guides/lube-rules/":"buying-guide/guides/which-lube-where/","buying-guide/guides/timers/":"buying-guide/guides/timers-and-mats/","practice/moves/":"move-practice/","practice/free-play/":"free-play/","the-cube/history/":"rubiks-cube-history/","the-cube/pop-culture/":"rubiks-cube-pop-culture/","the-cube/speedcubing/":"speedcubing/","the-cube/world-record/":"rubiks-cube-world-record/","the-cube/fastest-woman/":"fastest-woman-rubiks-cube/"};
+  var lm = /^\/((?:de|es|pt|vi|hi|zh|ja)\/)?(.*)$/.exec(path);
+  if (lm && Object.prototype.hasOwnProperty.call(MOVED, lm[2])) path = '/' + (lm[1] || '') + MOVED[lm[2]];
+  var to = 'https://twistmentor.com' + path + location.search + location.hash;
+  var c = document.createElement('link'); c.rel = 'canonical'; c.href = 'https://twistmentor.com' + path; document.head.appendChild(c);
+  if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+    // the old offline copy would keep showing the old site: it is switched off (saved progress stays)
+    navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+  }
+  location.replace(to);
+  document.addEventListener('DOMContentLoaded', function () { var a = document.getElementById('go'); if (a) a.href = to; });
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://twistmentor.com/"></noscript>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:34em;margin:3em auto;padding:0 1em;background:#0d1220;color:#e8ecf5}a{color:#7cc4ff}</style>
+</head>
+<body>
+<h1>TwistMentor has moved</h1>
+<p>The site is now at <a id="go" href="https://twistmentor.com/">twistmentor.com</a>.</p>
+</body>
+</html>
