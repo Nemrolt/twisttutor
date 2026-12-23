@@ -5543,7 +5543,7 @@ if (COURSES.includes(set)) courseSet = set;
 for (const t of sec.tabs) {
 const link = t === 'FINDCASE'; // a page of its own
 const b = document.createElement(link ? 'a' : 'button');
-const on = own ? own[2] === t : !link && (tabSet(t) === set || (t === TIMER && set === ANALYZE) || (t === 'ALGS' && set === FAV)); // the analysis belongs to the Timer
+const on = own ? own[2] === t : !link && (tabSet(t) === set || (t === TIMER && set === ANALYZE) || (t === 'ALGS' && set === FAV) || (t === SOLVER && set === SETS[0])); // the analysis belongs to the Timer
 b.className = 'pill' + (on ? ' on' : '');
 if (on) b.setAttribute('aria-current', 'page');
 b.textContent = tabLabel(t);
@@ -5980,7 +5980,7 @@ if (T.on) stopTimer();
 if (D.on && D.running) drillToggle();
 S.page = name;
 document.body.classList.add('page');
-document.body.classList.remove('learnpick', 'flow', 'nocube', 'setflow', 'toolflow');
+document.body.classList.remove('learnpick', 'flow', 'nocube', 'setflow', 'toolflow', 'panelflow', 'entering');
 document.body.classList.remove('timer', 'solving'); // the timer's look does not belong to Home or Me
 showNav(S.set);
 const box = $('page');
@@ -8313,7 +8313,18 @@ box.textContent = '';
 $('steprail').textContent = ''; $('casetabs').textContent = ''; $('courseend').textContent = '';
 if (RET && RET.to !== S.set && RET.set !== S.set) RET = null; // left that screen some other way: no way back any more
 if (RET && RET.to === S.set) courseBackBar(box);
-if (S.set === SOLVER) { buildSolverPanel(box); return; }
+document.body.classList.toggle('entering', S.set === FULL && !X.result);
+{ // the name of the tool on top of its panel
+const hd = S.set === FULL ? (X.result ? null : ['My cube is mixed up', 'Show me your cube and I tell you the moves, one by one.']) : S.set === SOLVER ? ['Only the cross'] : S.set === DRILL ? ['Move practice'] : S.set === PLAY ? ['Free play'] : S.set === GUIDE ? ['Guides'] : null;
+if (hd) { const h = document.createElement('h2'); h.className = 'toolhead' + (S.set === SOLVER || S.set === PLAY ? ' dup' : ''); h.textContent = hd[0]; box.appendChild(h); if (hd[1]) { const p = document.createElement('p'); p.className = 'toollead'; p.textContent = hd[1]; box.appendChild(p); } }
+}
+if (S.set === SOLVER) {
+buildSolverPanel(box);
+const cc = document.createElement('button'); // the list of all cross cases opens from here
+cc.type = 'button'; cc.className = 'ul crosslink'; cc.textContent = 'Cross cases'; cc.onclick = () => selectSet(SETS[0]);
+box.appendChild(cc);
+return;
+}
 if (S.set === DRILL) { buildDrillPanel(box); return; }
 if (S.set === TIMER) { buildTimerPanel(box); return; }
 if (S.set === PLAY) { buildPlayPanel(box); return; }
@@ -8503,7 +8514,10 @@ askNext = false;
 listView = !!pageOf(set) && (askList || choosing); // the picker alone, or the course / set opened
 askList = false;
 if (pageOf(set)) wasList[pageOf(set)] = listView;
-document.body.classList.toggle('flow', (isList(set) && !listView) || set === TRAIN);
+const panelTool = [FULL, SOLVER, DRILL, PLAY, GUIDE, ANALYZE].includes(set);
+document.body.classList.toggle('flow', (isList(set) && !listView) || set === TRAIN || panelTool);
+document.body.classList.toggle('panelflow', panelTool);
+document.body.classList.toggle('entering', set === FULL && !X.result);
 document.body.classList.toggle('setflow', isList(set) && !COURSES.includes(set) && !listView);
 document.body.classList.toggle('toolflow', set === TRAIN);
 document.body.classList.remove('nocube');
@@ -8626,7 +8640,7 @@ me: '<path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4.5 20.5c.8-4 3.7-5.5 7.5-5.5s6.7 1
 const SECTIONS = [
 { id: 'home', label: 'Home' },
 { id: 'learn', label: 'Learn', tabs: ['COURSE', DRILL, GUIDE] },
-{ id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, 'FINDCASE', SETS[0]] },
+{ id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, 'FINDCASE'] }, // the cross cases open from Only the cross
 { id: 'practice', label: 'Practice', tabs: [TIMER, 'ALGS', TRAIN, PLAY] }, // the favourites open from the page of all sets
 { id: 'me', label: 'Me' },
 ];
@@ -8635,7 +8649,7 @@ const tabSet = (t) => (t === 'ALGS' ? algSet : t === 'COURSE' ? courseSet : t);
 const tabLabel = (t) => (t === 'ALGS' ? 'Algorithms' : t === 'COURSE' ? 'Courses' : t === FULL ? 'Solve my cube' : t === SOLVER ? 'Only the cross' : t === 'FINDCASE' ? 'Find my case' : itemLabel(t));
 const STATIC_TAB = [[/^find-my-case\/$/, 'solve', 'FINDCASE'], [/^algs\//, 'practice', 'ALGS'], [/^notation\/$/, 'learn', DRILL], [/^[^/]+\/$/, 'learn', 'COURSE']];
 const staticTab = () => (S.page === 'static' && STATIC_TAB.find((x) => x[0].test(staticPath) && (x[2] !== 'COURSE' || LEARN_FAMS.some((f) => window.TT_ROUTES.puzzleSlug(f) + '/' === staticPath)))) || null;
-const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) || set === FAV : t === 'COURSE' ? COURSES.includes(set) : t === set || (t === TIMER && set === ANALYZE))));
+const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) || set === FAV : t === 'COURSE' ? COURSES.includes(set) : t === set || (t === TIMER && set === ANALYZE) || (t === SOLVER && set === SETS[0]))));
 for (const s of SECTIONS) {
 s.button = document.createElement('button');
 s.button.className = 'tab';

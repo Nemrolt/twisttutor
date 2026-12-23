@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "My cube is mixed up": "キューブがバラバラです",
+ "Show me your cube and I tell you the moves, one by one.": "キューブを見せてください。動かし方を1手ずつ教えます。",
  "Every algorithm, with pictures": "すべての手順を、図つきで",
  "{1} sets and {2} cases. Each one plays on the 3D cube.": "{1}セット、{2}ケース。どれも3Dキューブで再生できます。",
  "Search the sets": "セットを検索",

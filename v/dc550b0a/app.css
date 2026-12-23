@@ -1517,3 +1517,49 @@ body.setflow #setpick .setinfo .links { display: inline-flex; align-items: basel
 body.setflow #searchrow .btn { min-height: 48px; padding: 6px 18px; font-size: 16px; }
 body.toolflow #cases .solver label { min-width: 0; }
 body.toolflow #cases .solver select { flex: 1 1 0; min-width: 0; width: 100%; max-width: 100% !important; }
+
+/* ---------- the tools with a panel (Solve, Only the cross, Move practice, Free play, Guides): a page that scrolls ---------- */
+body.flow #setpick:empty { display: none; }
+body.panelflow #stage { grid-row: 1 / span 3; }
+body.panelflow #cases { padding-top: 30px; font-size: 17px; }
+#cases .toolhead, #list #cases h2.toolhead { margin: 0 0 14px; font-family: var(--head); font-size: clamp(34px, 4.4vw, 62px); font-weight: 700; line-height: 1.06; letter-spacing: -.05em; color: var(--text); text-wrap: balance; overflow-wrap: break-word; }
+:is(:lang(zh), :lang(ja), :lang(hi)) #list #cases h2.toolhead { letter-spacing: 0; line-height: 1.25; }
+.toollead { margin: 0 0 22px; font-size: 21px; line-height: 1.45; color: var(--dim); max-width: 26em; }
+body.panelflow #cases .solver { max-width: none; }
+body.panelflow #cases .solver p, body.panelflow #cases .solver small { font-size: 16px; }
+body.panelflow #list #cases h2:not(.toolhead) { margin: 26px 0 10px; font-family: var(--head); font-size: 20px; font-weight: 700; letter-spacing: -.045em; color: var(--text); }
+.crosslink { margin-top: 18px; font-size: 17px; }
+body.panelflow #title { font-size: 22px; }
+/* the 3D cube stands on the page, not in a dark box */
+html:not([data-theme=dark]) body:not(.timer) #view { background: none; }
+html:not([data-theme=dark]) body:not(.timer):not(.flow) #cube { filter: drop-shadow(0 16px 12px rgba(14, 20, 36, .14)); }
+html:not([data-theme=dark]) #hint { color: var(--dim); }
+/* the timer: big letters and a very big time */
+#clocktime { font-family: var(--head); font-weight: 700; letter-spacing: -.07em; }
+body.timer #scrtext { font-family: var(--head); font-weight: 700; letter-spacing: -.02em; }
+:is(:lang(zh), :lang(ja), :lang(hi)) #clocktime { letter-spacing: -.02em; }
+
+@media (max-width: 900px) {
+  body.panelflow #cases { padding-top: 6px; }
+  .toollead { font-size: 18px; margin-bottom: 14px; }
+}
+
+body.entering #controls, body.entering #moves, body.entering #status { display: none !important; }
+body.flow #stage > * { min-width: 0; max-width: 100%; }
+body.panelflow #cases .solver button, body.panelflow #cases .solver > * { min-width: 0; }
+@media (max-width: 900px) {
+  body.flow #stage { align-self: stretch; min-width: 0; max-width: 100%; }
+  body.flow #grouprow { flex-wrap: wrap; }
+  body.panelflow #cases { display: contents; }
+  body.panelflow #cases > * { order: 3; }
+  body.panelflow #cases > .toolhead, body.panelflow #cases > .toollead { order: 0; }
+  body.panelflow #cases > .toolhead { margin-top: 18px; }
+  body.entering #cases > * { order: 0; }
+}
+
+@media (max-width: 900px) {
+  body.panelflow #cases > .toolhead.dup { display: none; }
+  body.panelflow #cases .solver button { flex-wrap: wrap; justify-content: center; font-size: 14px; padding-left: 8px; padding-right: 8px; row-gap: 0; }
+  body.panelflow #cases .solver button small { white-space: nowrap; }
+  body.panelflow #title { font-size: 26px; }
+}

@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "My cube is mixed up": "Mi cubo está mezclado",
+ "Show me your cube and I tell you the moves, one by one.": "Enséñame tu cubo y te digo los movimientos, uno por uno.",
  "Every algorithm, with pictures": "Todos los algoritmos, con imágenes",
  "{1} sets and {2} cases. Each one plays on the 3D cube.": "{1} sets y {2} casos. Cada uno se reproduce en el cubo 3D.",
  "Search the sets": "Buscar en los sets",

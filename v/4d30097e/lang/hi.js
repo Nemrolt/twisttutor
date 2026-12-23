@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "My cube is mixed up": "मेरा क्यूब मिला हुआ है",
+ "Show me your cube and I tell you the moves, one by one.": "मुझे अपना क्यूब दिखाएँ, मैं एक-एक करके मूव बताऊँगा।",
  "Every algorithm, with pictures": "हर एल्गोरिदम, चित्रों के साथ",
  "{1} sets and {2} cases. Each one plays on the 3D cube.": "{1} सेट और {2} केस। हर एक 3D क्यूब पर चलता है।",
  "Search the sets": "सेट में खोजें",

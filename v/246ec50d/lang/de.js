@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "My cube is mixed up": "Mein Würfel ist verdreht",
+ "Show me your cube and I tell you the moves, one by one.": "Zeig mir deinen Würfel, und ich sage dir die Züge, einen nach dem anderen.",
  "Every algorithm, with pictures": "Jeder Algorithmus, mit Bildern",
  "{1} sets and {2} cases. Each one plays on the 3D cube.": "{1} Sets und {2} Fälle. Jeden kannst du am 3D-Würfel abspielen.",
  "Search the sets": "Sets durchsuchen",

@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "My cube is mixed up": "Khối của mình bị xáo rồi",
+ "Show me your cube and I tell you the moves, one by one.": "Cho mình xem khối của bạn, mình sẽ chỉ từng bước xoay một.",
  "Every algorithm, with pictures": "Mọi công thức, có hình minh họa",
  "{1} sets and {2} cases. Each one plays on the 3D cube.": "{1} bộ và {2} trường hợp. Mỗi trường hợp đều chạy được trên khối 3D.",
  "Search the sets": "Tìm trong các bộ",
