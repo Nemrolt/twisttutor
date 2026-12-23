@@ -170,3 +170,18 @@ img { display: block; max-width: 100%; height: auto; }
 .grid3 .card.small { display: block; border-top: 3px solid var(--accent); padding: 4px 0 0; min-width: 0; }
 @media (max-width: 900px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .grid3 { grid-template-columns: minmax(0, 1fr); } .grid3 .card.small { display: block; padding: 4px 0 0; } }
+
+/* the four places of the app, as in the app's own top bar; on a phone they sit in a bar at the bottom */
+.nav { display: flex; gap: 30px; }
+.nav a { display: flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 500; color: var(--text); }
+.nav a:hover { color: var(--accent); text-decoration: none; }
+.nav svg { display: none; }
+@media (max-width: 900px) and (min-width: 701px) { .top { gap: 18px; } .nav { gap: 18px; } .nav a, .sec { font-size: 17px; } }
+@media (max-width: 700px) {
+  .sec { display: flex; font-size: 16px; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--bg); border-top: 1px solid var(--line);
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .nav a { flex-direction: column; justify-content: center; gap: 3px; min-height: 63px; min-width: 0; padding: 7px 2px 6px; font-size: 14px; line-height: 1.2; }
+  .nav svg { display: block; width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+}

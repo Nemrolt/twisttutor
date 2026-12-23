@@ -30,3 +30,11 @@
     share.onclick = function () { navigator.share({ title: document.title, url: location.href }).catch(function () {}); };
   }
 })();
+
+// the menu opens the app in the language the visitor uses there
+(function () {
+  var l = '';
+  try { l = localStorage.getItem('tt-lang') || ''; } catch (e) { /* private mode */ }
+  if (['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'].indexOf(l) < 0) return;
+  [].forEach.call(document.querySelectorAll('.nav a, .logo'), function (a) { a.setAttribute('href', a.getAttribute('href').replace(/^\.\.\//, '../' + l + '/')); });
+})();
