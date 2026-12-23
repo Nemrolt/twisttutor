@@ -5905,19 +5905,6 @@ function syncHead() {
 const ph = $('pagehead');
 if (S.page === 'home') { if (ph) { headLine = ph; ph.remove(); } } else if (!ph && headLine) { $('subnav').before(headLine); swapHeading(); }
 }
-let preText = null, preTextAt = null;
-const preOverview = (path) => {
-if (preTextAt === null) {
-const pre = $('pre');
-preTextAt = pre && RT ? document.documentElement.getAttribute('data-tt-path') || '' : false;
-if (preTextAt !== false) {
-preText = document.createElement('section'); preText.className = 'pretext';
-[...pre.children].forEach((e) => { if (e.tagName !== 'H1' && !e.matches('div.h1, nav, .crumbs')) preText.appendChild(e); });
-}
-}
-return preText && preTextAt === window.TT_ROUTES.withLang(LANG, path) ? preText : null;
-};
-const toolOverview = (box) => { const o = preOverview(routeNow()); if (o) (S.set === TIMER && timerView() === 'simple' && $('tafter') ? $('tafter') : box).appendChild(o); }; // the simple timer hides the list: under the times
 function buildHome(box) {
 const wrap = document.createElement('div');
 wrap.className = 'home';
@@ -7864,13 +7851,13 @@ box.textContent = '';
 { const f = $('coursefloat'); if (f) f.remove(); }
 if (RET && RET.to !== S.set && RET.set !== S.set) RET = null; // left that screen some other way: no way back any more
 if (RET && RET.to === S.set) courseBackBar(box);
-if (S.set === SOLVER) { buildSolverPanel(box); toolOverview(box); return; }
-if (S.set === DRILL) { buildDrillPanel(box); toolOverview(box); return; }
-if (S.set === TIMER) { buildTimerPanel(box); toolOverview(box); return; }
-if (S.set === PLAY) { buildPlayPanel(box); toolOverview(box); return; }
-if (S.set === ANALYZE) { buildAnalysePanel(box); toolOverview(box); return; }
-if (S.set === TRAIN) { buildTrainPanel(box); toolOverview(box); return; }
-if (S.set === FULL) { buildFullPanel(box); toolOverview(box); return; }
+if (S.set === SOLVER) { buildSolverPanel(box); return; }
+if (S.set === DRILL) { buildDrillPanel(box); return; }
+if (S.set === TIMER) { buildTimerPanel(box); return; }
+if (S.set === PLAY) { buildPlayPanel(box); return; }
+if (S.set === ANALYZE) { buildAnalysePanel(box); return; }
+if (S.set === TRAIN) { buildTrainPanel(box); return; }
+if (S.set === FULL) { buildFullPanel(box); return; }
 if (S.set === GUIDE) { buildGuidePanel(box); if (isPhone() && !guideOpen) { guideOpen = true; setTimeout(sheetUnderTabs); } return; }
 if (FIND.res && FIND.res.set === S.set && !q) findBox(box); // Find my case: the answer comes first
 if (SETS.includes(S.set) && !q) { // how much of this set is learned

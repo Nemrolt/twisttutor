@@ -1041,51 +1041,44 @@ html:not(.tt-app) #pagehead { display: none; }
 a.card { color: inherit; text-decoration: none; display: block; }
 h2 a.steplink { color: inherit; text-decoration: none; }
 h2 a.steplink:hover { text-decoration: underline; }
-/* the pre-made home overview under the app's home */
-.pretext { max-width: 880px; margin: 32px auto 0; line-height: 1.55; border-top: 1px solid var(--line); padding-top: 8px; }
-.pretext h2 { font-size: 20px; margin: 24px 0 8px; }
-.pretext a { color: var(--accent); }
-.pretext ul.links { padding-left: 18px; }
-.pretext ul.links li { margin: 6px 0; }
-.pretext .lead { font-size: 17px; opacity: .85; }
 html:not(.tt-app) body > main, html:not(.tt-app) #subnav, html:not(.tt-app) #page { display: none; }
-#pre h1, .pretext h1 { font-size: 28px; line-height: 1.2; margin: 10px 0; letter-spacing: -.02em; }
-#pre h2, .pretext h2 { font-size: 20px; margin: 28px 0 8px; }
-#pre h3, .pretext h3 { font-size: 16px; margin: 18px 0 6px; }
-#pre .lead, .pretext .lead { font-size: 17px; opacity: .85; }
-#pre a, .pretext a { color: var(--accent); }
-#pre .crumbs, .pretext .crumbs { font-size: 14px; opacity: .8; }
-#pre .crumbs a, .pretext .crumbs a { color: inherit; }
-#pre ul.links, .pretext ul.links { padding-left: 18px; }
-#pre ul.links li, .pretext ul.links li { margin: 6px 0; }
-#pre .cases, .pretext .cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 0; list-style: none; }
-#pre .cases li, .pretext .cases li { background: rgba(127, 127, 127, .08); border-radius: 12px; padding: 10px; text-align: center; font-size: 14px; }
-#pre .cases img, #pre figure img, .pretext .cases img, .pretext figure img { display: block; margin: 0 auto 6px; max-width: 100%; height: auto; }
-#pre figure, .pretext figure { margin: 10px 12px 10px 0; display: inline-block; text-align: center; font-size: 13px; opacity: .9; vertical-align: top; }
+#pre h1 { font-size: 28px; line-height: 1.2; margin: 10px 0; letter-spacing: -.02em; }
+#pre h2 { font-size: 20px; margin: 28px 0 8px; }
+#pre h3 { font-size: 16px; margin: 18px 0 6px; }
+#pre .lead { font-size: 17px; opacity: .85; }
+#pre a { color: var(--accent); }
+#pre .crumbs { font-size: 14px; opacity: .8; }
+#pre .crumbs a { color: inherit; }
+#pre ul.links { padding-left: 18px; }
+#pre ul.links li { margin: 6px 0; }
+#pre .cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+#pre .cases li { background: rgba(127, 127, 127, .08); border-radius: 12px; padding: 10px; text-align: center; font-size: 14px; }
+#pre .cases img, #pre figure img { display: block; margin: 0 auto 6px; max-width: 100%; height: auto; }
+#pre figure { margin: 10px 12px 10px 0; display: inline-block; text-align: center; font-size: 13px; opacity: .9; vertical-align: top; }
 
-#pre .pics figure, .pretext .pics figure { max-width: 110px; }
-#pre code, .pretext code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
-#pre table, .pretext table { border-collapse: collapse; margin: 8px 0; }
-#pre td, #pre th, .pretext td, .pretext th { border-bottom: 1px solid rgba(127, 127, 127, .25); padding: 6px 12px 6px 0; text-align: left; vertical-align: top; }
-#pre .draft, .pretext .draft { border: 2px dashed var(--accent); border-radius: 12px; padding: 10px 14px; }
-#pre .start, .pretext .start { display: inline-block; margin: 8px 0; padding: 10px 16px; border-radius: 12px; background: var(--accent); color: #111; font-weight: 600; text-decoration: none; }
+#pre .pics figure { max-width: 110px; }
+#pre code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+#pre table { border-collapse: collapse; margin: 8px 0; }
+#pre td, #pre th { border-bottom: 1px solid rgba(127, 127, 127, .25); padding: 6px 12px 6px 0; text-align: left; vertical-align: top; }
+#pre .draft { border: 2px dashed var(--accent); border-radius: 12px; padding: 10px 14px; }
+#pre .start { display: inline-block; margin: 8px 0; padding: 10px 16px; border-radius: 12px; background: var(--accent); color: #111; font-weight: 600; text-decoration: none; }
 /* "About the cube" articles */
-#pre .checked, .pretext .checked { font-size: 14px; opacity: .75; margin-top: -4px; }
-#pre .recbox, .pretext .recbox { border: 2px solid var(--accent); border-radius: 14px; padding: 10px 16px; margin: 16px 0; background: rgba(127, 127, 127, .06); }
-#pre .recbox p, .pretext .recbox p { margin: 6px 0; }
-#pre .recbox .big, .pretext .recbox .big { font-size: 18px; }
-#pre .small, #pre .finenote, .pretext .small, .pretext .finenote { font-size: 14px; opacity: .78; }
-#pre .finenote, .pretext .finenote { margin-top: 28px; }
-#pre .tablewrap, .pretext .tablewrap { overflow-x: auto; }
-#pre pre, .pretext pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; background: rgba(127, 127, 127, .1); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
-#pre .srcs, .pretext .srcs { font-size: 14px; padding-left: 18px; word-break: break-word; }
-#pre .srcs li, .pretext .srcs li { margin: 4px 0; }
-#pre .ytfact, .pretext .ytfact { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; justify-content: center; padding: 16px; border: 0; border-radius: 14px; background: #10182b; color: #fff; font: inherit; font-size: 15px; text-align: center; cursor: pointer; }
-#pre .ytfact .play, .pretext .ytfact .play { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #111; font-size: 22px; flex: none; }
-#pre .ytframe, .pretext .ytframe { width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
-#pre footer, .pretext footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid rgba(127, 127, 127, .25); font-size: 14px; opacity: .85; }
-#pre footer a, .pretext footer a { color: inherit; margin-right: 14px; display: inline-block; padding: 6px 0; }
-#pre footer p, .pretext footer p { margin: 6px 0; }
+#pre .checked { font-size: 14px; opacity: .75; margin-top: -4px; }
+#pre .recbox { border: 2px solid var(--accent); border-radius: 14px; padding: 10px 16px; margin: 16px 0; background: rgba(127, 127, 127, .06); }
+#pre .recbox p { margin: 6px 0; }
+#pre .recbox .big { font-size: 18px; }
+#pre .small, #pre .finenote { font-size: 14px; opacity: .78; }
+#pre .finenote { margin-top: 28px; }
+#pre .tablewrap { overflow-x: auto; }
+#pre pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; background: rgba(127, 127, 127, .1); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+#pre .srcs { font-size: 14px; padding-left: 18px; word-break: break-word; }
+#pre .srcs li { margin: 4px 0; }
+#pre .ytfact { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; justify-content: center; padding: 16px; border: 0; border-radius: 14px; background: #10182b; color: #fff; font: inherit; font-size: 15px; text-align: center; cursor: pointer; }
+#pre .ytfact .play { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #111; font-size: 22px; flex: none; }
+#pre .ytframe { width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
+#pre footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid rgba(127, 127, 127, .25); font-size: 14px; opacity: .85; }
+#pre footer a { color: inherit; margin-right: 14px; display: inline-block; padding: 6px 0; }
+#pre footer p { margin: 6px 0; }
 @media (max-width: 800px) { #pre { padding-bottom: calc(110px + env(safe-area-inset-bottom)); } #pre h1 { font-size: 25px; } }
 
 /* the language hint for first-time visitors (tt-load.js): sits in the header's free space, so nothing moves and nothing is covered */
@@ -1094,13 +1087,13 @@ html:not(.tt-app) body > main, html:not(.tt-app) #subnav, html:not(.tt-app) #pag
 #langhint button { background: none; border: 0; color: var(--dim); font-size: 18px; padding: 4px 8px; cursor: pointer; }
 html.tt-hint #find { margin-left: 0; }
 /* long set pages (up to 300 cases): lists below the first are only drawn when they come near the screen (plan §14 S10) */
-#pre ul.cases ~ ul.cases, .pretext ul.cases ~ ul.cases { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+#pre ul.cases ~ ul.cases { content-visibility: auto; contain-intrinsic-size: auto 480px; }
 
 /* a video box with YouTube's own preview picture (only where an article asks for it): the picture fills the fixed 16:9 box,
    the play button and the words sit on top; without the picture the drawn box shows as before */
-#pre .ytfact.thumb, .pretext .ytfact.thumb { position: relative; overflow: hidden; }
-#pre .ytfact.thumb img, .pretext .ytfact.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-#pre .ytfact.thumb img ~ .play, #pre .ytfact.thumb img ~ .ytlabel, .pretext .ytfact.thumb img ~ .play, .pretext .ytfact.thumb img ~ .ytlabel { position: relative; z-index: 1; }
-#pre .ytfact.thumb img ~ .ytlabel, .pretext .ytfact.thumb img ~ .ytlabel { background: rgba(0, 0, 0, .62); color: #fff; padding: 4px 10px; border-radius: 8px; }
-#pre .ytfact.thumb:has(img), .pretext .ytfact.thumb:has(img) { align-items: flex-end; padding-bottom: 12px; }
+#pre .ytfact.thumb { position: relative; overflow: hidden; }
+#pre .ytfact.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+#pre .ytfact.thumb img ~ .play, #pre .ytfact.thumb img ~ .ytlabel { position: relative; z-index: 1; }
+#pre .ytfact.thumb img ~ .ytlabel { background: rgba(0, 0, 0, .62); color: #fff; padding: 4px 10px; border-radius: 8px; }
+#pre .ytfact.thumb:has(img) { align-items: flex-end; padding-bottom: 12px; }
 a.step { color: inherit; text-decoration: none; }

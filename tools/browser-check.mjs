@@ -147,6 +147,15 @@ function cases(origin, base) {
   const shown = "(function(){var p=document.getElementById('pre');return !!p && p.offsetHeight > 0 && getComputedStyle(document.querySelector('body > main')).display === 'none' || 'pre hidden or app shown';})()";
   // the pre-made text is hidden; its heading stays on screen as the one h1 (#pagehead)
   const hidden = "(function(){var p=document.getElementById('pre'),h=document.querySelectorAll('h1'),v=[].filter.call(h,function(e){return e.offsetHeight>0;});return (!p || p.offsetHeight === 0 || 'pre still shown') === true && v.length === 1 && v[0].id === 'pagehead' && h.length === 1 ? true : 'pre shown or not exactly one h1: ' + v.length + '/' + h.length;})()";
+  // the tool screens too: the tool itself, never a block of pre-made text with its links under it. The limits are about 400 characters
+  // above what each screen shows today (English); such a block is 600 to 1200 more, with 20 links.
+  const TOOL_TEXT = { 'timer/': 1150, 'solver/': 1400, 'trainer/': 4700, 'free-play/': 1450, 'move-practice/': 1950, 'cross-solver/': 1600, 'solve-analysis/': 1300 };
+  for (const phone of [false, true]) for (const [path, max] of Object.entries(TOOL_TEXT)) {
+    list.push({ name: `${base} ${phone ? 'phone' : 'desktop'} tool screen stays short (${path})`, url: u(path), phone, storage: { 'tt-lang': 'en' }, ready: appUp,
+      steps: [{ name: 'tool shown', wait: "!!window.TT_SEO && !document.documentElement.classList.contains('tt-loading')" },
+        { name: 'visible text', check: `(function(){var n=document.body.innerText.length;return n <= ${max} || 'text ' + n + ' > ${max}';})()` },
+        { name: 'no link list', check: "(function(){var n=[].filter.call(document.querySelectorAll('main a[href], #page a[href]'),function(e){return e.offsetHeight>0;}).length;return n <= 6 || n + ' links';})()" }] });
+  }
   // the home stays short: what is on it after the start is the app's own screen, never a block of pre-made text under it.
   // (limits: today about 450 characters for a first visit and 250 for a returning one; a new long block is 1000 and more)
   for (const phone of [false, true]) for (const [who, max, more] of [['first visit', 700, {}], ['returning', 500, { 'tt-level': 'new' }]]) {
