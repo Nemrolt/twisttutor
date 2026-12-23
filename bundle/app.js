@@ -6581,8 +6581,9 @@ if (G.view === 'cat' && !gearCat(G.id)) G.view = 'home';
 if (G.view === 'guide' && !gearList(g.guide).some((c) => c.id === G.id)) G.view = 'home';
 if (G.view === 'rules' && !gearList(g.rules).length) G.view = 'home';
 if (G.view === 'home') {
-el('h2', 'gtitle', 'Which cube should I buy?');
-el('p', 'glead', 'A buying guide for cubes, other puzzles, timers and everything around them.');
+const hero = el('div', 'ghero'), hw = el('div', '', '', hero);
+el('h2', 'gtitle', 'Which cube should I buy?', hw);
+el('p', 'glead', 'A buying guide for cubes, other puzzles, timers and everything around them.', hw);
 const how = el('div', 'setinfo ghow');
 el('p', '', 'Research-based: the picks come from shop reviews, buyer feedback, maker information and what experienced cubers use. We have not tested the products ourselves. No prices: they change too often, so each product shows a price level and links to shops.', how);
 if (g.updated) { const u = el('p', 'gdate', '', how); el('span', '', 'Last reviewed:', u); el('span', 'notr', ' ' + g.updated, u); }
@@ -6598,7 +6599,7 @@ let first = null;
 for (const c of cats) for (const k of gearList(c.picks)) if (!first && k.level === 'first' && gearProd(k.id)) first = k;
 if (!first) { const c3 = cats.find((c) => c.puzzle === '3x3' && c.group === 'Cubes'); if (c3) first = gearList(c3.picks).find((k) => gearProd(k.id)) || null; }
 if (first) {
-const p = gearProd(first.id), b = el('button', 'choice primary gstart'), s = el('span', '', '', b);
+const p = gearProd(first.id), b = el('button', 'ybtn gstart', '', hw), s = el('span', '', '', b);
 el('b', '', 'First cube? Start here', s);
 el('small', 'notr', p.n, s);
 el('i', '', '›', b).setAttribute('aria-hidden', 'true');
@@ -6618,9 +6619,10 @@ row(list, gearPic(c.puzzle, c.group, c.id), { text: c.n }, tops.length ? { text:
 }
 const guide = gearList(g.guide).filter((c) => c.id && c.n);
 if (guide.length) {
-el('h3', 'ghead', 'Buying basics');
-el('p', 'gsub', 'What the words in the reviews mean and what to look for.');
-const list = el('ul', 'glist');
+const band = el('div', 'gband'), bw = el('div', '', '', band);
+el('h3', 'ghead', 'Buying basics', bw);
+el('p', 'gsub', 'What the words in the reviews mean and what to look for.', bw);
+const list = el('ul', 'glist', '', band);
 guide.forEach((c, i) => row(list, null, { text: c.n }, null, () => openGear('guide', c.id), String(i + 1), RT ? atPath('buying-guide/guides/' + gslug(c.id) + '/') : ''));
 }
 if (gearList(g.rules).length) {
@@ -6683,7 +6685,7 @@ const b = el('button', 'link notr', p.n, th);
 b.onclick = () => openGear('product', p.id);
 status(p, th);
 level(p.level, el('td', '', '', r));
-for (const col of cols) { const s = gearList(p.specs).find((x) => Array.isArray(x) && x[0] === col); el('td', '', s ? s[1] : '–', r); }
+for (const col of cols) { const s = gearList(p.specs).find((x) => Array.isArray(x) && x[0] === col); const td = el('td', '', '', r); el('span', 'gcl', col, td); el('span', '', s ? s[1] : '–', td); }
 }
 }
 const pickIds = new Set(picks.map((k) => k.id)), rest = items.filter((p) => !pickIds.has(p.id));
