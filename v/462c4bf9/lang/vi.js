@@ -1,4 +1,9 @@
 window.TT_LANG = {
+ "Next up": "Tiếp theo",
+ "Keep going": "Học tiếp",
+ "Can your friend beat your time?": "Bạn của bạn có thắng được thời gian của bạn không?",
+ "Settings and help": "Cài đặt và trợ giúp",
+ "Done": "Xong",
  "My cube is mixed up": "Khối của mình bị xáo rồi",
  "Show me your cube and I tell you the moves, one by one.": "Cho mình xem khối của bạn, mình sẽ chỉ từng bước xoay một.",
  "Every algorithm, with pictures": "Mọi công thức, có hình minh họa",

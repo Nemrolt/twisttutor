@@ -1,4 +1,9 @@
 window.TT_LANG = {
+ "Next up": "つぎは",
+ "Keep going": "つづける",
+ "Can your friend beat your time?": "友だちはきみのタイムに勝てるかな？",
+ "Settings and help": "設定とヘルプ",
+ "Done": "できた",
  "My cube is mixed up": "キューブがバラバラです",
  "Show me your cube and I tell you the moves, one by one.": "キューブを見せてください。動かし方を1手ずつ教えます。",
  "Every algorithm, with pictures": "すべての手順を、図つきで",

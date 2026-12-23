@@ -1,4 +1,9 @@
 window.TT_LANG = {
+ "Next up": "आगे",
+ "Keep going": "आगे बढ़ें",
+ "Can your friend beat your time?": "क्या आपका दोस्त आपका समय हरा सकता है?",
+ "Settings and help": "सेटिंग और मदद",
+ "Done": "हो गया",
  "My cube is mixed up": "मेरा क्यूब मिला हुआ है",
  "Show me your cube and I tell you the moves, one by one.": "मुझे अपना क्यूब दिखाएँ, मैं एक-एक करके मूव बताऊँगा।",
  "Every algorithm, with pictures": "हर एल्गोरिदम, चित्रों के साथ",

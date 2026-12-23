@@ -1,4 +1,9 @@
 window.TT_LANG = {
+ "Next up": "Ahora viene",
+ "Keep going": "Seguir",
+ "Can your friend beat your time?": "¿Puede tu amigo ganar a tu tiempo?",
+ "Settings and help": "Ajustes y ayuda",
+ "Done": "Hecho",
  "My cube is mixed up": "Mi cubo está mezclado",
  "Show me your cube and I tell you the moves, one by one.": "Enséñame tu cubo y te digo los movimientos, uno por uno.",
  "Every algorithm, with pictures": "Todos los algoritmos, con imágenes",

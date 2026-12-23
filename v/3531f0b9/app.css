@@ -1563,3 +1563,78 @@ body.panelflow #cases .solver button, body.panelflow #cases .solver > * { min-wi
   body.panelflow #cases .solver button small { white-space: nowrap; }
   body.panelflow #title { font-size: 26px; }
 }
+
+/* ---------- the Me page (new design) ---------- */
+#page:has(.me) { padding: 0 32px 0; }
+.vlist.me { max-width: 1320px; margin: 0 auto; padding-bottom: 60px; font-size: 17px; }
+.me .metabs { gap: 0 32px; margin: 0; padding: 0; border-bottom: 1px solid var(--line); box-shadow: 0 1px 0 var(--line), 100vmax 1px 0 var(--line), -100vmax 1px 0 var(--line); clip-path: inset(0 -100vmax); }
+.me .metabs .pill, .me .metabs .pill.on { background: none; color: var(--text); border: 0; border-radius: 0; min-height: 52px; padding: 0; font-size: 18px; font-weight: 500; border-bottom: 3px solid transparent; }
+.me .metabs .pill.on { font-weight: 700; border-bottom-color: var(--accent); }
+.me h2.big, .mehead { margin: 44px 0 20px; font-family: var(--head); font-size: clamp(40px, 5.6vw, 76px); font-weight: 700; line-height: 1.02; letter-spacing: -.05em; color: var(--text); text-wrap: balance; }
+:is(:lang(zh), :lang(ja), :lang(hi)) :is(.me h2.big, .mehead, .me h3.mebig, .yband h3) { letter-spacing: 0; line-height: 1.25; }
+.me h3 { margin: 40px 0 12px; font-family: var(--head); font-size: 22px; font-weight: 700; letter-spacing: -.045em; }
+.me h3.mebig { margin: 0 0 18px; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.1; }
+.mehero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 30px 60px; padding: 10px 0 36px; }
+.mewords { flex: 1 1 420px; min-width: 0; }
+.mehead { max-width: 9em; margin-top: 50px; }
+.melead { margin: 0 0 22px; font-size: 21px; color: var(--dim); }
+.mego1 { min-height: 60px; padding: 10px 34px; font-size: 20px; }
+.melevel { flex: 0 1 360px; min-width: 240px; }
+.melevel .melv { display: block; font-size: 18px; margin-bottom: 10px; }
+.melevel .progress, .metask .progress { height: 8px; margin: 0; border-radius: 99px; background: var(--panel); overflow: hidden; }
+.melevel .progress i, .metask .progress i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.melevel small { display: block; margin-top: 8px; color: var(--dim); font-size: 15px; }
+.me .meweek { display: flex; justify-content: space-between; gap: 4px; margin: 0 0 56px; padding: 0 4%; position: relative; }
+.me .meweek::before { content: ""; position: absolute; left: -100vmax; right: -100vmax; top: 27px; height: 2px; background: var(--line); }
+.me .meweek span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; flex: 1 1 0; min-width: 0; color: var(--dim); font-size: 16px; }
+.me .meweek span i { width: 56px; height: 56px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--edge); background: var(--bg); box-shadow: 0 0 0 8px var(--bg); display: grid; place-items: center; }
+.me .meweek span i svg { width: 24px; height: 24px; fill: none; stroke: #0E1424; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.me .meweek span.on i { background: #FFD14A; border-color: #FFD14A; } .me .meweek span.on i svg { opacity: 1; }
+.me .meweek span.now { color: var(--text); font-weight: 700; }
+.me .meweek span small { font-size: inherit; margin: 0; color: inherit; }
+.metwo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px 90px; margin-bottom: 30px; }
+.metask { margin-bottom: 20px; } .metask > div:first-child { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; font-size: 20px; }
+.metask.done .progress i { background: #F5B700; } .metask.done b { color: #7A5B00; }
+html[data-theme=dark] .metask.done b { color: #FFD14A; }
+.menums { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 30px; align-content: start; }
+.menums b { display: block; font-family: var(--head); font-size: clamp(34px, 4vw, 52px); line-height: 1; letter-spacing: -.05em; }
+.menums small { display: block; margin-top: 10px; color: var(--dim); font-size: 17px; }
+.yband { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin: 40px 0; padding: 56px 0; background: #FFD14A; box-shadow: 0 0 0 100vmax #FFD14A; clip-path: inset(0 -100vmax); color: #0E1424; }
+.yband h3, .me .yband h3 { margin: 0; font-family: var(--head); font-size: clamp(26px, 3.2vw, 42px); line-height: 1.1; letter-spacing: -.05em; color: #0E1424; }
+.yband p { margin: 10px 0 0; font-size: 18px; max-width: 34em; }
+.ybtns { display: flex; flex-wrap: wrap; gap: 12px; }
+.dbtn, .obtn { min-height: 60px; padding: 10px 32px; border-radius: 99px; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; }
+.dbtn { background: #0B1020; color: #fff; border: 2px solid #0B1020; } .obtn { background: none; color: #0E1424; border: 2px solid #0E1424; }
+.mepuz { display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; margin-bottom: 60px; }
+.mepz { display: flex; align-items: center; gap: 20px; min-height: 86px; padding: 12px 0; background: none; border: 0; border-top: 1px solid var(--line); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.mepz:hover b { color: var(--accent); }
+.mepzic { flex: none; width: 48px; height: 48px; } .mepzic svg { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.mepztx { flex: 0 0 150px; min-width: 0; } .mepztx b { font-size: 21px; font-weight: 500; } .mepztx small { display: block; white-space: pre-line; color: var(--dim); font-size: 14px; margin: 2px 0 0; }
+.medots { flex: 1 1 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; } .medots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); } .medots i.on { background: var(--accent); }
+.mepzn { flex: none; color: var(--dim); font-size: 16px; }
+.me .megroup { margin-bottom: 10px; }
+.me .buyband { margin-top: 20px; margin-bottom: -60px; }
+.meband { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 90px; margin: 50px 0 10px; padding: 60px 0; background: var(--panel); box-shadow: 0 0 0 100vmax var(--panel); clip-path: inset(0 -100vmax); }
+.meband .mecard { background: none; border: 0; padding: 0; } .meband .mecard small { font-size: 18px; line-height: 1.5; color: var(--text); display: block; margin-bottom: 18px; }
+.meband .btn { min-height: 56px; padding: 8px 30px; font-size: 18px; }
+@media (max-width: 900px) {
+  .metwo, .mepuz, .meband { grid-template-columns: minmax(0, 1fr); }
+  .me .meweek { padding: 0; } .me .meweek span i { width: 40px; height: 40px; } .me .meweek::before { top: 19px; } .me .meweek span { font-size: 14px; }
+  .mepztx { flex-basis: 110px; }
+}
+@media (max-width: 700px) {
+  #page:has(.me) { padding: 0 20px calc(var(--tabbar) + 8px); }
+  .me .metabs { gap: 0 22px; } .me .metabs .pill { font-size: 17px; }
+  .mehead { margin-top: 30px; } .yband { padding: 40px 0; } .ybtns { width: 100%; } .ybtns button { flex: 1 1 100%; }
+  .metask > div:first-child { font-size: 18px; }
+}
+.me .meweek::before { left: 0; right: 0; box-shadow: 100vmax 0 0 var(--line), -100vmax 0 0 var(--line); }
+.vlist.me { max-width: 1256px; }
+.me .melead { font-size: 21px; margin: 0 0 22px; color: var(--dim); }
+.me .mego1, .me .meband .btn.go { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.me .melevel .progress, .me .metask .progress { background: var(--line); display: block; }
+.me .buyband h3 { color: #fff; font-size: clamp(28px, 3.2vw, 44px); margin: 0; } .me .buyband p { color: #EEF1F8; }
+.me .mebadge, .me .merow { font-size: 17px; }
+.meband { background: #EEF2FA; box-shadow: 0 0 0 100vmax #EEF2FA; }
+html[data-theme=dark] .meband { background: #141C36; box-shadow: 0 0 0 100vmax #141C36; }
+@media (max-width: 420px) { .me .meweek span i { width: 34px; height: 34px; box-shadow: 0 0 0 3px var(--bg); border-width: 2px; } .me .meweek::before { top: 16px; } .me .meweek span i svg { width: 18px; height: 18px; } }
