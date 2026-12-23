@@ -208,3 +208,117 @@
 
   root.Move = { KEYS, checkData, merge, summary, apply };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+// ---------- the short code, packing, encryption (Web Crypto; nothing here talks to a server) ----------
+(function (root) {
+  const M = root.Move;
+  const C = () => (root.crypto && root.crypto.subtle ? root.crypto : null);
+  const ALPHA = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // 31 signs, none that look alike (no 0 O 1 I L)
+  const LABEL = new TextEncoder().encode('twistmentor-move-v1');
+  const LIMIT = 1048576, UNPACK_CAP = 8388608, ROUNDS = 300000;
+  const b64u = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unb64u = (text) => {
+    if (typeof text !== 'string' || !/^[A-Za-z0-9_-]*$/.test(text) || text.length % 4 === 1) return null;
+    const s = atob(text.replace(/-/g, '+').replace(/_/g, '/')), out = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  };
+  const random = (n) => C().getRandomValues(new Uint8Array(n));
+  const join = (...parts) => { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let at = 0; for (const p of parts) { out.set(p, at); at += p.length; } return out; };
+
+  function newCode() { // 8 signs, each drawn evenly
+    let out = '';
+    while (out.length < 8) for (const b of random(16)) if (b < 248 && out.length < 8) out += ALPHA[b % 31]; // 248 = 8 x 31: no sign is more likely than another
+    return out;
+  }
+  const showCode = (code) => code.slice(0, 4) + '-' + code.slice(4);
+  function readCode(text) { // typed by hand: any case, with or without the dash or spaces. null: not a code
+    const s = String(text || '').toUpperCase().replace(/[\s\-–.]/g, '');
+    return s.length === 8 && [...s].every((ch) => ALPHA.includes(ch)) ? s : null;
+  }
+  async function fromCode(code) { // the key that locks the small entry, and the name under which the server keeps it
+    const base = await C().subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+    const bits = new Uint8Array(await C().subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: LABEL, iterations: ROUNDS }, base, 512));
+    const key = await C().subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']);
+    return { key, b: b64u(new Uint8Array(await C().subtle.digest('SHA-256', bits.slice(32)))) };
+  }
+  const aes = (raw) => C().subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+  async function lock(key, bytes) { const iv = random(12); return join(iv, new Uint8Array(await C().subtle.encrypt({ name: 'AES-GCM', iv, additionalData: LABEL }, key, bytes))); }
+  async function unlock(key, bytes) { // null: wrong key or changed bytes
+    if (!(bytes instanceof Uint8Array) || bytes.length < 28) return null;
+    try { return new Uint8Array(await C().subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12), additionalData: LABEL }, key, bytes.slice(12))); } catch (e) { return null; }
+  }
+
+  // text -> bytes: first byte 1 = gzip, 0 = as it is (a browser without CompressionStream)
+  async function pack(text) {
+    const raw = new TextEncoder().encode(text);
+    if (typeof root.CompressionStream !== 'function') return join(new Uint8Array([0]), raw);
+    const zipped = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new root.CompressionStream('gzip'))).arrayBuffer());
+    return join(new Uint8Array([1]), zipped);
+  }
+  async function unpack(bytes, cap) { // null: not readable, or bigger than the cap once unpacked (read piece by piece, stopped beyond the cap)
+    cap = cap || UNPACK_CAP;
+    if (!(bytes instanceof Uint8Array) || bytes.length < 1) return null;
+    let raw;
+    if (bytes[0] === 0) raw = bytes.slice(1);
+    else if (bytes[0] === 1 && typeof root.DecompressionStream === 'function') {
+      try {
+        const reader = new Blob([bytes.slice(1)]).stream().pipeThrough(new root.DecompressionStream('gzip')).getReader(), parts = [];
+        let n = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          n += value.length;
+          if (n > cap) { reader.cancel().catch(() => {}); return null; }
+          parts.push(value);
+        }
+        raw = join(...parts);
+      } catch (e) { return null; }
+    } else return null;
+    if (raw.length > cap) return null;
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(raw); } catch (e) { return null; }
+  }
+
+  // The profile of this device, locked. data: { key: text }. Returns { a, dk, blob, link, code, b, w, trimmed } or { error }.
+  // If it is too big, the scramble text of the oldest solves is left out until it fits (times and dates stay).
+  async function seal(data, origin) {
+    if (!C()) return { error: 'nocrypto' };
+    const dkRaw = random(32), a = b64u(random(16)), key = await aes(dkRaw);
+    let blob = null, trimmed = false;
+    for (const keepScr of [Infinity, 5000, 1000, 100, 0]) {
+      let d = data;
+      if (keepScr !== Infinity) {
+        let t = null;
+        try { t = JSON.parse(data['tt-times']); } catch (e) { /* no times */ }
+        if (!t || typeof t !== 'object') break;
+        for (const r of Object.values(t)) if (r && Array.isArray(r.solves)) r.solves = r.solves.map((s, i) => { if (i < keepScr || !s || !s.sc) return s; const o = Object.assign({}, s); delete o.sc; return o; });
+        d = Object.assign({}, data, { 'tt-times': JSON.stringify(t) });
+        trimmed = true;
+      }
+      const packed = await pack(JSON.stringify({ v: 1, saved: Date.now(), data: d }));
+      if (packed.length + 28 <= LIMIT) { blob = await lock(key, packed); break; }
+    }
+    if (!blob) return { error: 'toobig' };
+    const code = newCode(), fc = await fromCode(code), dk = b64u(dkRaw);
+    const w = b64u(await lock(fc.key, join(unb64u(a), dkRaw)));
+    return { a, dk, blob, code, b: fc.b, w, trimmed, link: (origin || '') + '/#mv=' + a + '.' + dk };
+  }
+  const readLink = (hash) => { const m = /^#mv=([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})$/.exec(String(hash || '')); return m ? { a: m[1], dk: m[2] } : null; };
+  async function openWrap(code, w) { // the small entry behind a typed code -> { a, dk } or null
+    const bytes = unb64u(w);
+    if (!bytes) return null;
+    const plain = await unlock((await fromCode(code)).key, bytes);
+    return plain && plain.length === 48 ? { a: b64u(plain.slice(0, 16)), dk: b64u(plain.slice(16)) } : null;
+  }
+  async function open(blob, dk) { // the locked profile -> { saved, data } (data not yet checked: pass it through checkData) or null
+    const raw = unb64u(dk);
+    if (!raw || raw.length !== 32 || !(blob instanceof Uint8Array) || blob.length > LIMIT) return null;
+    const text = await unpack(await unlock(await aes(raw), blob));
+    if (text === null) return null;
+    let o = null;
+    try { o = JSON.parse(text); } catch (e) { return null; }
+    if (!o || typeof o !== 'object' || Array.isArray(o) || o.v !== 1 || !o.data || typeof o.data !== 'object' || Array.isArray(o.data)) return null;
+    return { saved: typeof o.saved === 'number' && isFinite(o.saved) ? o.saved : 0, data: o.data };
+  }
+  Object.assign(M, { ALPHA, LIMIT, newCode, showCode, readCode, fromCode, pack, unpack, seal, readLink, openWrap, open, b64u, unb64u, canMove: () => !!C() });
+})(typeof window !== 'undefined' ? window : globalThis);
