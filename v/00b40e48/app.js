@@ -876,6 +876,15 @@
       fb.onclick = () => { T.timesOpen = inner.hidden; inner.hidden = !T.timesOpen; fb.setAttribute('aria-expanded', String(T.timesOpen)); };
     }
     if (!n) { mk('p', 'tempty', 'No times yet. Your times will show up here after your first solve.', inner); return; }
+    if (simple) { // the last times as bars: newest on the right, the best one yellow
+      const lastT = r.solves.slice(0, 12).filter((x) => isFinite(eff(x)) && eff(x) > 0).reverse();
+      if (lastT.length > 1) {
+        const max = Math.max(...lastT.map(eff)), bars = mk('div', 'tbars notr', '', inner);
+        bars.setAttribute('aria-hidden', 'true');
+        for (const x of lastT) { const c = mk('span', eff(x) === st.best ? 'best' : '', '', bars); mk('small', '', fmtTime(eff(x)), c); mk('i', '', '', c).style.height = Math.max(6, Math.round(100 * eff(x) / max)) + '%'; }
+        mk('p', 'tbarnote', 'Newest on the right. Shorter is faster. Your best is yellow.', inner);
+      }
+    }
     // Select mode: tick several times, then delete them with one question
     if (T.sel && T.sel.r !== r) T.sel = null;
     if (n > 1) {
@@ -2275,6 +2284,7 @@
     for (let i = (list || []).length - 1; i >= 0; i--) if (inside(list[i].pts)) return list[i];
     return null;
   }
+  const PAD_WORDS = { R: 'Right side up', "R'": 'Right side down', U: 'Top to the left', "U'": 'Top to the right', F: 'Front to the right', "F'": 'Front to the left', L: 'Left side down', "L'": 'Left side up', D: 'Bottom to the right', "D'": 'Bottom to the left', B: 'Back to the left', "B'": 'Back to the right' };
   function paintPad() {
     const box = $('pad');
     if (!F.on) { box.textContent = ''; return; }
@@ -2304,6 +2314,7 @@
     for (const k of keys) for (const t of padTurns(k)) {
       const b = el('button', 'btn notr', t, grid);
       b.title = t;
+      if (PAD_WORDS[t] && (F.puz === '3x3' || playSize())) { b.classList.remove('notr'); b.textContent = ''; el('b', 'notr', t, b); el('small', '', PAD_WORDS[t], b); grid.classList.add('worded'); }
       b.onclick = () => playText(t);
     }
   }
@@ -3944,7 +3955,7 @@
     if (D.on && D.running) drillToggle();
     S.page = name;
     document.body.classList.add('page');
-    document.body.classList.remove('learnpick', 'flow', 'nocube', 'setflow', 'toolflow', 'panelflow', 'entering');
+    document.body.classList.remove('learnpick', 'flow', 'nocube', 'setflow', 'toolflow', 'panelflow', 'entering', 'drillflow', 'playflow');
     document.body.classList.remove('timer', 'solving'); // the timer's look does not belong to Home or Me
     showNav(S.set);
     const box = $('page');
@@ -6422,6 +6433,16 @@
     document.body.classList.toggle('entering', S.set === FULL && !X.result);
     { // the name of the tool on top of its panel
       const hd = S.set === FULL ? (X.result ? null : ['My cube is mixed up', 'Show me your cube and I tell you the moves, one by one.']) : S.set === SOLVER ? ['Only the cross'] : S.set === DRILL ? ['Move practice'] : S.set === PLAY ? ['Free play'] : S.set === GUIDE ? ['Guides'] : null;
+      if (hd && S.set === FULL) setTimeout(() => { // the camera first, and an example to see how it works
+        const lead = box.querySelector('.toollead'); if (!lead || box.querySelector('.camrow')) return;
+        const rowc = document.createElement('div'), cam = document.createElement('button'), ex = document.createElement('button');
+        rowc.className = 'camrow'; cam.type = ex.type = 'button'; cam.className = 'btn go'; ex.className = 'btn';
+        cam.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'; cam.appendChild(document.createElement('span')).textContent = 'Use my camera';
+        ex.textContent = 'Show an example';
+        cam.onclick = scanStart;
+        ex.onclick = () => { const inp = box.querySelector('.solver input[type=text]'); if (!inp) return; inp.value = inp.placeholder.replace(/^[^A-Za-z(]*e\.g\.\s*/, '').replace(/^[^RLUDFBrludfb(]*/, ''); const use = inp.parentNode.querySelector('button'); if (use) use.click(); };
+        rowc.append(cam, ex); lead.after(rowc);
+      }, 0);
       if (hd) { const h = document.createElement('h2'); h.className = 'toolhead' + (S.set === SOLVER || S.set === PLAY ? ' dup' : ''); h.textContent = hd[0]; box.appendChild(h); if (hd[1]) { const p = document.createElement('p'); p.className = 'toollead'; p.textContent = hd[1]; box.appendChild(p); } }
     }
     if (S.set === SOLVER) {
@@ -6623,6 +6644,8 @@
     const panelTool = [FULL, SOLVER, DRILL, PLAY, GUIDE, ANALYZE].includes(set);
     document.body.classList.toggle('flow', (isList(set) && !listView) || set === TRAIN || panelTool);
     document.body.classList.toggle('panelflow', panelTool);
+    document.body.classList.toggle('drillflow', set === DRILL);
+    document.body.classList.toggle('playflow', set === PLAY);
     document.body.classList.toggle('entering', set === FULL && !X.result);
     document.body.classList.toggle('setflow', isList(set) && !COURSES.includes(set) && !listView);
     document.body.classList.toggle('toolflow', set === TRAIN);

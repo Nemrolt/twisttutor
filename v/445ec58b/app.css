@@ -1721,3 +1721,100 @@ html[data-theme=dark] #pre .recbox { background: #141C36; }
   body.flow #stage .seg { flex-wrap: wrap; } body.flow #stage .seg > * { min-width: 0; flex: 1 1 auto; max-width: 100%; }
   .seg { max-width: 100%; }
 }
+
+/* ---------- Solve: camera and example ---------- */
+.camrow { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+.camrow .btn { min-height: 60px; padding: 10px 30px; font-size: 19px; display: inline-flex; align-items: center; gap: 12px; }
+.camrow .btn.go { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.camrow svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+body.entering #scanbtn { display: none !important; }
+body.entering #cases .solver button.go:not(:disabled) { background: #0B1020; border-color: #0B1020; }
+
+/* ---------- Move practice: the letter in big blue ---------- */
+body.drillflow #title { font-family: var(--head); font-size: clamp(90px, 12vw, 170px); line-height: .95; letter-spacing: -.05em; color: var(--accent); }
+
+/* ---------- Timer: the last times as bars ---------- */
+.tbars { display: flex; align-items: flex-end; gap: 8px; height: 220px; margin: 18px 0 0; border-bottom: 2px solid var(--text); }
+.tbars span { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+.tbars small { font-size: 14px; font-weight: 700; white-space: nowrap; }
+.tbars i { display: block; width: 100%; background: var(--accent); border-radius: 8px 8px 0 0; }
+.tbars .best i { background: #FFD14A; }
+.tbarnote { margin: 10px 0 16px; color: var(--dim); font-size: 16px; }
+@media (max-width: 700px) { .tbars span:nth-last-child(n+8) { display: none; } .tbars { height: 170px; gap: 6px; } .tbars small { font-size: 13px; } }
+
+/* ---------- Free play: a yellow band with the cube, the buttons with words below ---------- */
+body.playflow > main { display: block; }
+body.playflow #stage { position: relative; isolation: isolate; top: auto; display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 50px; row-gap: 0; max-height: none; overflow: visible; padding: 0 0 20px; align-items: start; color: #0E1424; }
+body.playflow #stage > * { grid-column: 1 / -1; }
+body.playflow #stage::before { content: ""; grid-column: 1 / -1; grid-row: 1 / span 4; align-self: stretch; z-index: -1; background: #FFD14A; box-shadow: 0 0 0 100vmax #FFD14A; clip-path: inset(0 -100vmax); }
+body.playflow #titlerow { grid-column: 1; grid-row: 1; padding-top: 70px; }
+body.playflow #title { font-family: var(--head); font-size: clamp(40px, 5.4vw, 74px); line-height: 1; letter-spacing: -.05em; color: #0E1424; }
+body.playflow #grouprow { grid-column: 1; grid-row: 2; color: #0E1424; font-size: 18px; }
+body.playflow #pad { display: contents; }
+body.playflow .padinfo { grid-column: 1; grid-row: 3; gap: 4px 40px; margin-top: 14px; font-size: 18px; min-height: 0; color: #0E1424; }
+body.playflow .padinfo > span { display: flex; flex-direction: column-reverse; }
+body.playflow .padinfo > span b { font-family: var(--head); font-size: clamp(40px, 4.6vw, 60px); line-height: 1; letter-spacing: -.05em; }
+body.playflow .padinfo small { flex-basis: 100%; order: -1; color: #0E1424; font-size: 20px; line-height: 1.45; margin-bottom: 14px; max-width: 22em; }
+body.playflow .padinfo .padwin { flex-basis: 100%; order: -2; font-family: var(--head); font-size: 30px; letter-spacing: -.045em; }
+body.playflow #pad .seg { grid-column: 1; grid-row: 4; max-width: none; margin: 24px 0 70px; display: flex; flex-wrap: wrap; gap: 12px; }
+body.playflow #pad .seg .btn { flex: 0 1 auto; min-height: 60px; padding: 10px 30px; font-size: 19px; background: none; border: 2px solid #0E1424; color: #0E1424; }
+body.playflow #pad .seg .btn.go { background: #0B1020; border-color: #0B1020; color: #fff; font-weight: 700; }
+body.playflow #view { grid-column: 2; grid-row: 1 / span 4; height: clamp(360px, 44vw, 560px); align-self: center; margin: 20px 0; }
+body.playflow #hint { color: #0E1424; }
+body.playflow .padkeys { margin-top: 34px; max-width: none; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+body.playflow .padkeys .btn { min-height: 56px; border: 0; border-radius: 16px; background: #EEF2FA; color: #0E1424; font: 700 20px var(--head); }
+body.playflow .padkeys.worded .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 104px; padding: 10px 6px; white-space: normal; }
+body.playflow .padkeys.worded .btn b { font: 700 28px/1 var(--head); letter-spacing: -.04em; }
+body.playflow .padkeys.worded .btn small { font: 400 15px/1.2 var(--ui); letter-spacing: 0; }
+html[data-theme=dark] body.playflow .padkeys .btn { background: #141C36; color: #EEF1F8; }
+body.playflow #controls, body.playflow #status { color: var(--text); margin-top: 20px; }
+body.playflow #cases { padding-top: 10px; }
+body.playflow #cases > .toolhead { display: none; }
+@media (max-width: 900px) {
+  body.playflow > main { display: flex; }
+  body.playflow #stage { grid-template-columns: minmax(0, 1fr); }
+  body.playflow #stage::before { grid-row: 1 / span 5; }
+  body.playflow #titlerow { grid-row: 1; padding-top: 26px; }
+  body.playflow #grouprow { grid-row: 2; }
+  body.playflow #view { grid-column: 1; grid-row: 3; height: clamp(225px, 36vh, 320px); margin: 6px 0; }
+  body.playflow .padinfo { grid-row: 4; }
+  body.playflow #pad .seg { grid-row: 5; margin: 18px 0 34px; }
+  body.playflow #pad .seg .btn.go { flex: 1 1 100%; }
+  body.playflow #pad .seg .btn { flex: 1 1 0; }
+  body.playflow .padkeys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body.playflow .padkeys.worded .btn small { font-size: 14px; }
+}
+body.playflow > main { display: flex; flex-direction: column; }
+body.playflow #stage { order: 0; } body.playflow #cases { order: 1; }
+body.playflow #stage > div:has(> #titlerow) { grid-column: 1; grid-row: 1 / span 2; padding-top: 70px; }
+body.playflow #titlerow { padding-top: 0; }
+body.playflow .padkeys { width: 100%; justify-self: stretch; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+body.playflow .padkeys:not(.worded) { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+@media (max-width: 1100px) { body.playflow .padkeys { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  body.playflow #stage > div:has(> #titlerow) { grid-row: 1 / span 2; padding-top: 26px; }
+  body.playflow .padkeys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+body.playflow #stage { grid-template-rows: 1fr auto auto 1fr; }
+body.playflow #stage > div:has(> #titlerow) { grid-row: 1; align-self: end; }
+body.playflow .padinfo { grid-row: 2; }
+body.playflow #pad .seg { grid-row: 3; margin: 24px 0 0; }
+body.playflow .padkeys { grid-column: 1 / -1; grid-row: 5; }
+body.playflow #stage #controls { display: none; }
+@media (max-width: 900px) {
+  body.playflow #stage { grid-template-rows: none; }
+  body.playflow #stage::before { grid-row: 1 / span 4; }
+  body.playflow #stage > div:has(> #titlerow) { grid-row: 1; align-self: auto; }
+  body.playflow #view { grid-row: 2; }
+  body.playflow .padinfo { grid-row: 3; }
+  body.playflow #pad .seg { grid-row: 4; margin: 18px 0 34px; }
+}
+body.playflow #stage { height: auto; min-height: 0; flex: none; }
+@media (max-width: 700px) { .tbars span:nth-last-child(n+7) { display: none; } .tbars small { font-size: 12px; } }
+body.playflow .padkeys .btn { min-width: 0; }
+body.playflow .padkeys.worded .btn small { max-width: 100%; hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 900px) {
+  body.playflow #pad .seg .btn { flex: 1 1 auto; padding: 10px 16px; min-width: 0; }
+  body.playflow .padkeys.worded .btn { padding: 10px 3px; }
+}
+@media (max-width: 380px) { body.playflow .padkeys.worded .btn small { font-size: 13px; } }
