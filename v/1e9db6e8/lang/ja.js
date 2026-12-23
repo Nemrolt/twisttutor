@@ -1,4 +1,9 @@
 window.TT_LANG = {
+ "TwistMentor publishes videos on its YouTube channel. To upload these videos, we use a small internal tool (\"TwistMentor Uploader\") that uses the YouTube API Services.": "TwistMentor は自分の YouTube チャンネルで動画を公開しています。動画のアップロードには、YouTube API Services を使う小さな内部ツール(「TwistMentor Uploader」)を使っています。",
+ "This tool is used only by the owner of TwistMentor to upload TwistMentor's own videos to TwistMentor's own YouTube channel. Visitors of this website do not use the tool. The tool does not collect, store or share any personal data of visitors or of other YouTube users.": "このツールは TwistMentor の運営者だけが使い、TwistMentor 自身の動画を TwistMentor 自身の YouTube チャンネルにアップロードします。このサイトの訪問者はこのツールを使いません。このツールは、訪問者やほかの YouTube ユーザーの個人データを集めたり、保存したり、共有したりしません。",
+ "YouTube is a service of Google. When you watch a YouTube video, Google may collect data as described in the Google Privacy Policy.": "YouTube は Google のサービスです。YouTube の動画を見ると、Google プライバシーポリシーに書かれているとおり、Google がデータを集めることがあります。",
+ "YouTube Terms of Service: https://www.youtube.com/t/terms": "YouTube 利用規約: https://www.youtube.com/t/terms",
+ "Google Privacy Policy: https://policies.google.com/privacy": "Google プライバシーポリシー: https://policies.google.com/privacy",
  "The maker of TwistMentor also uses a tool that works with the YouTube API Services. This tool is not part of the website. It does not read, save or share any data about visitors of this website.": "TwistMentor の作者は、YouTube API Services を使うツールも利用しています。このツールはサイトの一部ではありません。このサイトの訪問者のデータを読んだり、保存したり、共有したりしません。",
  "For everything that comes from YouTube, the YouTube Terms of Service (https://www.youtube.com/t/terms) and the Google Privacy Policy (https://policies.google.com/privacy) apply.": "YouTube から来るものすべてに、YouTube 利用規約 (https://www.youtube.com/t/terms) と Google プライバシーポリシー (https://policies.google.com/privacy) が適用されます。",
  "Questions about privacy? Write to us through the Contact page.": "プライバシーについて質問がありますか?お問い合わせページからご連絡ください。",

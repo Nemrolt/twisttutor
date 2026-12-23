@@ -1,4 +1,9 @@
 window.TT_LANG = {
+ "TwistMentor publishes videos on its YouTube channel. To upload these videos, we use a small internal tool (\"TwistMentor Uploader\") that uses the YouTube API Services.": "TwistMentor 在自己的 YouTube 频道上发布视频。为了上传这些视频,我们使用一个小型内部工具(“TwistMentor Uploader”),它使用 YouTube API Services。",
+ "This tool is used only by the owner of TwistMentor to upload TwistMentor's own videos to TwistMentor's own YouTube channel. Visitors of this website do not use the tool. The tool does not collect, store or share any personal data of visitors or of other YouTube users.": "这个工具只由 TwistMentor 的所有者使用,用来把 TwistMentor 自己的视频上传到 TwistMentor 自己的 YouTube 频道。本网站的访客不使用这个工具。这个工具不收集、不保存、也不分享访客或其他 YouTube 用户的任何个人数据。",
+ "YouTube is a service of Google. When you watch a YouTube video, Google may collect data as described in the Google Privacy Policy.": "YouTube 是 Google 的一项服务。当你观看 YouTube 视频时,Google 可能会按照 Google 隐私权政策所述收集数据。",
+ "YouTube Terms of Service: https://www.youtube.com/t/terms": "YouTube 服务条款: https://www.youtube.com/t/terms",
+ "Google Privacy Policy: https://policies.google.com/privacy": "Google 隐私权政策: https://policies.google.com/privacy",
  "The maker of TwistMentor also uses a tool that works with the YouTube API Services. This tool is not part of the website. It does not read, save or share any data about visitors of this website.": "TwistMentor 的制作者还使用一个与 YouTube API Services 配合的工具。这个工具不是网站的一部分。它不读取、不保存、也不分享本网站访客的任何数据。",
  "For everything that comes from YouTube, the YouTube Terms of Service (https://www.youtube.com/t/terms) and the Google Privacy Policy (https://policies.google.com/privacy) apply.": "凡是来自 YouTube 的内容,都适用 YouTube 服务条款 (https://www.youtube.com/t/terms) 和 Google 隐私权政策 (https://policies.google.com/privacy)。",
  "Questions about privacy? Write to us through the Contact page.": "对隐私有疑问?请通过联系页面写信给我们。",
