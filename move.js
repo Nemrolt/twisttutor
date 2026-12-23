@@ -322,3 +322,120 @@
   }
   Object.assign(M, { ALPHA, LIMIT, newCode, showCode, readCode, fromCode, pack, unpack, seal, readLink, openWrap, open, b64u, unb64u, canMove: () => !!C() });
 })(typeof window !== 'undefined' ? window : globalThis);
+
+// ---------- the QR picture: byte mode, error correction level M, versions 1 to 9 (up to 180 bytes), drawn by this code alone ----------
+(function (root) {
+  const EC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22]; // error-correction codewords per block (level M), by version
+  const BLOCKS = [0, [1, 16], [1, 28], [1, 44], [2, 32], [2, 43], [4, 27], [4, 31], [2, 38, 2, 39], [3, 36, 2, 37]]; // count, data codewords (, count, data codewords)
+  const ALIGN = [0, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46]];
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+  function ecBytes(data, n) { // Reed-Solomon: the n check bytes of a block
+    let gen = [1];
+    for (let i = 0; i < n; i++) { const next = new Array(gen.length + 1).fill(0); for (let j = 0; j < gen.length; j++) { next[j] ^= gen[j]; next[j + 1] ^= mul(gen[j], EXP[i]); } gen = next; }
+    const rem = new Array(n).fill(0);
+    for (const b of data) { const f = b ^ rem.shift(); rem.push(0); for (let j = 0; j < n; j++) rem[j] ^= mul(gen[j + 1], f); }
+    return rem;
+  }
+  const dataCount = (v) => { const b = BLOCKS[v]; return b[0] * b[1] + (b[2] || 0) * (b[3] || 0); };
+  const bch = (value, bits, poly) => { let r = value << bits; for (let i = Math.floor(Math.log2(r || 1)); i >= bits; i--) if (r >> i & 1) r ^= poly << (i - bits); return r; };
+
+  // text -> { size, dark(x, y) } or null when the text is too long
+  function qr(text) {
+    const bytes = [...new TextEncoder().encode(text)];
+    let v = 1;
+    while (v <= 9 && bytes.length + 2 > dataCount(v)) v++;
+    if (v > 9) return null;
+    const size = 17 + 4 * v, total = dataCount(v);
+    // the data codewords: mode 0100, length (8 bits), the bytes, end mark, filling
+    const bits = [];
+    const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push(val >> i & 1); };
+    put(4, 4); put(bytes.length, 8);
+    for (const b of bytes) put(b, 8);
+    put(0, Math.min(4, total * 8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((a, b) => a << 1 | b, 0));
+    for (let pad = 0xec; data.length < total; pad ^= 0xec ^ 0x11) data.push(pad);
+    // blocks, their check bytes, woven together
+    const spec = BLOCKS[v], blocks = [];
+    let at = 0;
+    for (let g = 0; g < spec.length; g += 2) for (let i = 0; i < spec[g]; i++) { const d = data.slice(at, at + spec[g + 1]); at += spec[g + 1]; blocks.push({ d, e: ecBytes(d, EC[v]) }); }
+    const stream = [];
+    for (let i = 0; i < Math.max(...blocks.map((b) => b.d.length)); i++) for (const b of blocks) if (i < b.d.length) stream.push(b.d[i]);
+    for (let i = 0; i < EC[v]; i++) for (const b of blocks) stream.push(b.e[i]);
+    // the fixed patterns
+    const m = Array.from({ length: size }, () => new Array(size).fill(false)), fn = Array.from({ length: size }, () => new Array(size).fill(false));
+    const set = (x, y, dark) => { if (x >= 0 && y >= 0 && x < size && y < size) { m[y][x] = !!dark; fn[y][x] = true; } };
+    const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)); set(cx + dx, cy + dy, d !== 2 && d !== 4); } };
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    for (let i = 8; i < size - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+    const al = ALIGN[v];
+    for (const cy of al) for (const cx of al) {
+      if ((cx === 6 && cy === 6) || (cx === 6 && cy === size - 7) || (cx === size - 7 && cy === 6)) continue;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }
+    const format = (mask) => { // level M (00) and the mask, with its check bits
+      const f = (mask << 10 | bch(mask, 10, 0x537)) ^ 0x5412, bit = (i) => f >> i & 1;
+      for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+      for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+      set(8, size - 8, true);
+    };
+    format(0); // reserves the places
+    if (v >= 7) { const f = v << 12 | bch(v, 12, 0x1f25); for (let i = 0; i < 18; i++) { const a = size - 11 + i % 3, b = Math.floor(i / 3), d = f >> i & 1; set(a, b, d); set(b, a, d); } }
+    // the data, in the zigzag from the bottom right
+    let k = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+        const x = right - j, y = ((right + 1) & 2) === 0 ? size - 1 - vert : vert;
+        if (!fn[y][x] && k < stream.length * 8) { m[y][x] = (stream[k >> 3] >> (7 - (k & 7)) & 1) === 1; k++; }
+      }
+    }
+    // the mask with the calmest picture
+    const MASK = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0,
+      (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+    const flip = (mask) => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && MASK[mask](x, y)) m[y][x] = !m[y][x]; };
+    const penalty = () => {
+      let p = 0, dark = 0;
+      const line = (get) => {
+        for (let a = 0; a < size; a++) {
+          let run = 1, row = '';
+          for (let b = 0; b < size; b++) {
+            const cur = get(a, b); row += cur ? '1' : '0';
+            if (b && cur === get(a, b - 1)) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1;
+          }
+          for (const pat of ['10111010000', '00001011101']) for (let i = row.indexOf(pat); i >= 0; i = row.indexOf(pat, i + 1)) p += 40;
+        }
+      };
+      line((a, b) => m[a][b]); line((a, b) => m[b][a]);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        if (m[y][x]) dark++;
+        if (x + 1 < size && y + 1 < size && m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) p += 3;
+      }
+      return p + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    };
+    let best = 0, low = Infinity;
+    for (let mask = 0; mask < 8; mask++) { flip(mask); format(mask); const p = penalty(); if (p < low) { low = p; best = mask; } flip(mask); }
+    flip(best); format(best);
+    return { size, version: v, mask: best, dark: (x, y) => m[y][x] };
+  }
+  // draw it: dark squares on white, with the quiet border of 4 squares a reader needs
+  function drawQr(canvas, text, px) {
+    const q = qr(text);
+    if (!q) return false;
+    const n = q.size + 8, cell = Math.max(2, Math.floor((px || 264) / n));
+    canvas.width = canvas.height = n * cell;
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, n * cell, n * cell);
+    g.fillStyle = '#000';
+    for (let y = 0; y < q.size; y++) for (let x = 0; x < q.size; x++) if (q.dark(x, y)) g.fillRect((x + 4) * cell, (y + 4) * cell, cell, cell);
+    return true;
+  }
+  Object.assign(root.Move, { qr, drawQr, qrCheckBytes: ecBytes });
+})(typeof window !== 'undefined' ? window : globalThis);
