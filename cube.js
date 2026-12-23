@@ -281,9 +281,9 @@
     yellow: { U: '#ffd500', D: '#f4f4f4', F: '#1565d8', B: '#1faa4b', R: '#d92b2b', L: '#ff8a1c' },
     white: { U: '#f4f4f4', D: '#ffd500', F: '#1faa4b', B: '#1565d8', R: '#d92b2b', L: '#ff8a1c' },
   };
-  const GREY = '#5d6470';
+  const GREY = '#454C5C';
   const LETTER = { '#ffd500': 'Y', '#f4f4f4': 'W', '#1565d8': 'B', '#1faa4b': 'G', '#d92b2b': 'R', '#ff8a1c': 'O' }; // for people who cannot tell the colours apart
-  const BODY = '#14161a';
+  const BODY = '#0B1020';
 
   const FACE_CORNERS = DIRS.map((d) => {
     // two in-plane unit vectors u, v with u x v = d
@@ -299,6 +299,18 @@
    * Draw the cube.
    * opts: { yaw, pitch, scheme, mask, anim: {axis, layers, angle} | null, zoom }
    */
+  // a sticker with round corners
+  function roundPath(ctx, p) {
+    ctx.beginPath();
+    if (!ctx.quadraticCurveTo) { p.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); return; } // the print sheet draws with plain lines
+    for (let i = 0; i < 4; i++) {
+      const at = p[i], a = p[(i + 3) % 4], b = p[(i + 1) % 4], k = 0.17;
+      const x1 = at[0] + (a[0] - at[0]) * k, y1 = at[1] + (a[1] - at[1]) * k, x2 = at[0] + (b[0] - at[0]) * k, y2 = at[1] + (b[1] - at[1]) * k;
+      if (i) ctx.lineTo(x1, y1); else ctx.moveTo(x1, y1);
+      ctx.quadraticCurveTo(at[0], at[1], x2, y2);
+    }
+    ctx.closePath();
+  }
   function draw3D(ctx, w, h, cubies, opts) {
     const yaw = opts.yaw, pitch = opts.pitch;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -373,13 +385,19 @@
         if (opts.hits && !anim) opts.hits.push({ pts: quad(0.5), pos: c.pos.slice(), d });
         const dim = opts.lit && opts.lit.layers.indexOf(c.pos[opts.lit.axis]) < 0; // a turn picture: only the layer that turns keeps its colours
         const col = opts.paint ? opts.paint(c.pos, d) || GREY : !dim && stickerShown(c, hd, mask) ? colors[FACE_OF_DIR[hd]] : GREY;
-        const pts = quad(0.4);
-        path(pts);
+        const pts = quad(0.44);
+        roundPath(ctx, pts);
         ctx.fillStyle = col;
-        ctx.strokeStyle = col;
-        ctx.lineWidth = Math.max(0.5, focal / dist * 0.09 * sc);
         ctx.fill();
-        ctx.stroke();
+        if (opts.glow && opts.glow(c, hd)) { // the parts a lesson teaches
+          ctx.save();
+          ctx.shadowColor = '#FFD14A';
+          ctx.shadowBlur = Math.max(4, focal / dist * 0.5 * sc);
+          ctx.strokeStyle = '#FFD14A';
+          ctx.lineWidth = Math.max(1.5, focal / dist * 0.07 * sc);
+          ctx.stroke();
+          ctx.restore();
+        }
         if (opts.ring && opts.ring(c.pos, d)) { // a sticker to check (camera scan): a white ring with a dark edge, seen on every colour
           const u = focal / dist * sc;
           path(quad(0.47)); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, u * 0.09); ctx.stroke();

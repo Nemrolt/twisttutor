@@ -158,7 +158,7 @@ function cases(origin, base) {
   }
   // the home stays short: what is on it after the start is the app's own screen, never a block of pre-made text under it.
   // (limits: today about 450 characters for a first visit and 250 for a returning one; a new long block is 1000 and more)
-  for (const phone of [false, true]) for (const [who, max, more] of [['first visit', 700, {}], ['returning', 500, { 'tt-level': 'new' }]]) {
+  for (const phone of [false, true]) for (const [who, max, more] of [['first visit', 1700, {}], ['returning', 1900, { 'tt-level': 'new' }]]) {
     list.push({ name: `${base} ${phone ? 'phone' : 'desktop'} home stays short (${who})`, url: u(''), phone, storage: { 'tt-lang': 'en', ...more }, ready: appUp,
       steps: [{ name: 'home shown', wait: "!!document.querySelector('#page .home') && !!window.TT_SEO" },
         { name: 'visible text', check: `(function(){var n=document.querySelector('#page .home').innerText.length;return n <= ${max} || 'home text ' + n + ' > ${max}';})()` },

@@ -418,9 +418,9 @@ const SCHEMES = {
 yellow: { U: '#ffd500', D: '#f4f4f4', F: '#1565d8', B: '#1faa4b', R: '#d92b2b', L: '#ff8a1c' },
 white: { U: '#f4f4f4', D: '#ffd500', F: '#1faa4b', B: '#1565d8', R: '#d92b2b', L: '#ff8a1c' },
 };
-const GREY = '#5d6470';
+const GREY = '#454C5C';
 const LETTER = { '#ffd500': 'Y', '#f4f4f4': 'W', '#1565d8': 'B', '#1faa4b': 'G', '#d92b2b': 'R', '#ff8a1c': 'O' }; // for people who cannot tell the colours apart
-const BODY = '#14161a';
+const BODY = '#0B1020';
 const FACE_CORNERS = DIRS.map((d) => {
 const axis = d[0] ? 0 : d[1] ? 1 : 2;
 const s = d[axis];
@@ -433,6 +433,17 @@ return { d, u, v };
 * Draw the cube.
 * opts: { yaw, pitch, scheme, mask, anim: {axis, layers, angle} | null, zoom }
 */
+function roundPath(ctx, p) {
+ctx.beginPath();
+if (!ctx.quadraticCurveTo) { p.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); return; } // the print sheet draws with plain lines
+for (let i = 0; i < 4; i++) {
+const at = p[i], a = p[(i + 3) % 4], b = p[(i + 1) % 4], k = 0.17;
+const x1 = at[0] + (a[0] - at[0]) * k, y1 = at[1] + (a[1] - at[1]) * k, x2 = at[0] + (b[0] - at[0]) * k, y2 = at[1] + (b[1] - at[1]) * k;
+if (i) ctx.lineTo(x1, y1); else ctx.moveTo(x1, y1);
+ctx.quadraticCurveTo(at[0], at[1], x2, y2);
+}
+ctx.closePath();
+}
 function draw3D(ctx, w, h, cubies, opts) {
 const yaw = opts.yaw, pitch = opts.pitch;
 const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -502,13 +513,19 @@ if (hd < 0) continue;
 if (opts.hits && !anim) opts.hits.push({ pts: quad(0.5), pos: c.pos.slice(), d });
 const dim = opts.lit && opts.lit.layers.indexOf(c.pos[opts.lit.axis]) < 0; // a turn picture: only the layer that turns keeps its colours
 const col = opts.paint ? opts.paint(c.pos, d) || GREY : !dim && stickerShown(c, hd, mask) ? colors[FACE_OF_DIR[hd]] : GREY;
-const pts = quad(0.4);
-path(pts);
+const pts = quad(0.44);
+roundPath(ctx, pts);
 ctx.fillStyle = col;
-ctx.strokeStyle = col;
-ctx.lineWidth = Math.max(0.5, focal / dist * 0.09 * sc);
 ctx.fill();
+if (opts.glow && opts.glow(c, hd)) { // the parts a lesson teaches
+ctx.save();
+ctx.shadowColor = '#FFD14A';
+ctx.shadowBlur = Math.max(4, focal / dist * 0.5 * sc);
+ctx.strokeStyle = '#FFD14A';
+ctx.lineWidth = Math.max(1.5, focal / dist * 0.07 * sc);
 ctx.stroke();
+ctx.restore();
+}
 if (opts.ring && opts.ring(c.pos, d)) { // a sticker to check (camera scan): a white ring with a dark edge, seen on every colour
 const u = focal / dist * sc;
 path(quad(0.47)); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, u * 0.09); ctx.stroke();
@@ -5537,6 +5554,7 @@ row.appendChild(b);
 }
 if (own) return;
 $('list').classList.toggle('choosing', listView && !!pageOf(set));
+document.body.classList.toggle('learnpick', listView && pageOf(set) === 'learn' && !(bootQuiet && location.hash)); // (an old # link opens its own screen right after)
 if (COURSES.includes(set)) { buildCoursePicker(set, pick); return; }
 if (!ALGSETS.includes(set)) return;
 buildSetPicker(set, pick);
@@ -5791,50 +5809,69 @@ const [main, alt, goal] = coursesOf(fam);
 return lastCourse[fam] || main.find((c) => stepsDone(c) < c.g.length) || main[0] || alt[0] || goal[0];
 }
 const courseLink = (id) => ({ DRILL, GUIDE, TIMER }[id] || linkTarget(id));
+function learnPicker(set, pick, fam) {
+const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
+const root = el('div', 'learn'), top = el('div', 'band', '', root);
+el('h2', 'learnhead', 'What do you want to learn?', top);
+const pz = el('div', 'pzrow', '', top);
+pz.setAttribute('role', 'group');
+for (const f of LEARN_FAMS.filter((x) => COURSES.some((c) => famOf(c) === x))) {
+const b = el('button', 'pzbtn notr' + (f === fam ? ' on' : ''), '', pz);
+b.type = 'button';
+b.innerHTML = glyph(f) + '<span>' + f + '</span>';
+b.setAttribute('aria-pressed', f === fam ? 'true' : 'false');
+if (f === fam) b.setAttribute('aria-current', 'true');
+b.onclick = () => { askList = true; selectSet(courseStart(f)); };
+}
+const body = el('div', 'band learnbody', '', root), art = el('div', 'learnart', '', body), main = el('div', 'learnlist', '', body);
+const cv = el('canvas', '', '', art);
+cv.setAttribute('role', 'img');
+cv.setAttribute('aria-label', 'A puzzle you can look around');
+const n = /^(\d)x\1$/.exec(fam);
+let model = null;
+if (!n) { try { model = Z.start(fam, [], '', false); } catch (e) { model = null; } }
+if (n || model) {
+const o = n ? { state: C.solved(+n[1]), yaw: -0.62, pitch: 0.5, zoom: 0.92 } : { model, yaw: 0, pitch: 0, zoom: 0.95 };
+const draw = cubePic(cv, o);
+let at = null;
+cv.onpointerdown = (e) => { at = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } };
+cv.onpointermove = (e) => { if (!at) return; o.yaw += (e.clientX - at[0]) * 0.01; o.pitch = Math.max(-1.2, Math.min(1.2, o.pitch + (e.clientY - at[1]) * 0.01)); at = [e.clientX, e.clientY]; draw(); };
+cv.onpointerup = cv.onpointercancel = () => { at = null; };
+} else art.innerHTML = glyph(fam);
+el('h3', 'learnfam notr', fam, main);
+const [first, alt, goal] = coursesOf(fam);
+const list = el('ol', 'path', '', main);
+[...first, ...alt, ...goal].forEach((c, i) => {
+const li = el('li', '', '', list), b = el('button', 'step learnrow', '', li), r = CPATH_OF[c.id], sp = el('span', '', '', b), done = stepsDone(c);
+b.type = 'button';
+el('b', 'notr', tr(itemLabel(c)), sp);
+if (r) el('small', '', r.line, sp);
+const tag = done ? done + ' of ' + c.g.length + ' steps done' : i === 0 && first.length ? 'Start here' : i === 1 && i < first.length ? 'Next step' : 'Open';
+el('em', tag === 'Start here' ? 'start' : tag === 'Next step' ? 'next' : '', tag, b);
+b.onclick = () => selectSet(c);
+});
+const sets = ALGSETS.filter((s) => famOf(s) === fam).slice(0, 8);
+if (sets.length) {
+el('h4', '', 'Algorithm sets', main);
+const row = el('div', 'learnsets', '', main);
+for (const s of sets) {
+const a = el('a', 'notr', tr(s.n), row);
+a.href = RT ? atPath(RT.setPath(s)) : '#set=' + s.id;
+}
+}
+const cta = el('div', 'learncta', '', root), inner = el('div', 'band', '', cta), words = el('div', '', '', inner);
+el('h2', '', 'Never solved a cube? Start with the 3x3', words);
+el('p', '', 'Eight small steps. One step a day is fine.', words);
+const go = el('button', 'ybtn', 'Start the beginner course', inner);
+go.type = 'button';
+go.onclick = () => selectSet(BEGIN);
+}
 function buildCoursePicker(set, pick) {
 const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
 const fam = famOf(set);
 lastCourse[fam] = set;
 if (!listView) { itemHead(pick, '‹ All courses', fam, tr(itemLabel(set)), CPATH_OF[set.id], fam); return; } // open: only the bar back to the list, then the course
-const top = el('div', 'fams'); // first the puzzle
-for (const f of LEARN_FAMS) {
-if (!COURSES.some((c) => famOf(c) === f)) continue;
-const b = el('button', 'pill notr' + (f === fam ? ' on' : ''), f, top);
-if (f === fam) b.setAttribute('aria-current', 'true');
-b.onclick = () => { askList = true; selectSet(courseStart(f)); };
-}
-const row = (c, mark, to) => { // one course: number, name, what it teaches, progress
-const li = el('li', '', '', to), b = el('button', 'step' + (c === set ? ' on' : ''), '', li), r = CPATH_OF[c.id];
-if (c === set) b.setAttribute('aria-current', 'true');
-el('i', 'notr', mark, b);
-const sp = el('span', '', '', b);
-el('b', 'notr', tr(itemLabel(c)), sp);
-if (r) el('small', '', r.line, sp);
-const done = stepsDone(c);
-el('em', '', done ? done + ' of ' + c.g.length + ' steps done' : c.g.length + ' steps', b);
-b.onclick = () => selectSet(c);
-};
-const [main, alt, goal] = coursesOf(fam);
-const list = el('ol', 'path');
-main.forEach((c, i) => row(c, String(i + 1), list));
-for (const [key, label, note, items] of [['alt', 'Other speed methods', 'Each one is a whole way to solve the cube, instead of CFOP. You need only one.', alt], ['goal', 'Special goals', '', goal]]) {
-if (!items.length) continue;
-const fk = 'learn|' + fam + '|' + key, open = openFold.has(fk) || items.includes(set);
-const fold = el('button', 'fold', label + ' (' + items.length + ')');
-const more = el('ul', 'path');
-more.id = 'learnfold-' + key;
-fold.setAttribute('aria-expanded', open ? 'true' : 'false');
-fold.setAttribute('aria-controls', more.id);
-more.hidden = !open;
-if (note) el('small', 'foldnote', note, el('li', '', '', more));
-items.forEach((c) => row(c, '•', more));
-fold.onclick = () => {
-const now = more.hidden;
-more.hidden = !now;
-fold.setAttribute('aria-expanded', now ? 'true' : 'false');
-if (now) openFold.add(fk); else openFold.delete(fk);
-};
-}
+learnPicker(set, pick, fam);
 }
 function showPage(name) {
 { const f = $('coursefloat'); if (f) f.remove(); } RET = null; // a page of its own: the way back to a course ends here
@@ -5846,6 +5883,7 @@ if (T.on) stopTimer();
 if (D.on && D.running) drillToggle();
 S.page = name;
 document.body.classList.add('page');
+document.body.classList.remove('learnpick');
 document.body.classList.remove('timer', 'solving'); // the timer's look does not belong to Home or Me
 showNav(S.set);
 const box = $('page');
@@ -5908,13 +5946,129 @@ function syncHead() {
 const ph = $('pagehead');
 if (S.page === 'home') { if (ph) { headLine = ph; ph.remove(); } } else if (!ph && headLine) { $('subnav').before(headLine); swapHeading(); }
 }
+const GLYPHS = (() => {
+const iso = [(u, v) => [24 + (u - v) * 18, 4 + (u + v) * 10], (u, v) => [6 + u * 18, 14 + u * 10 + v * 20], (u, v) => [24 + u * 18, 24 - u * 10 + v * 20]];
+const seg = (a, b) => 'M' + a.map((v) => v.toFixed(1)).join(' ') + 'L' + b.map((v) => v.toFixed(1)).join(' ');
+const cube = (n) => iso.map((F) => { let s = ''; for (let i = 0; i <= n; i++) s += seg(F(i / n, 0), F(i / n, 1)) + seg(F(0, i / n), F(1, i / n)); return s; }).join('');
+const poly = (n, r, a0) => Array.from({ length: n }, (_, i) => { const a = a0 + (i * 2 * Math.PI) / n; return [24 + r * Math.cos(a), 24 + r * Math.sin(a)]; });
+const ring = (p) => p.map((q, i) => seg(q, p[(i + 1) % p.length])).join('');
+const circ = (x, y, r) => 'M' + (x - r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0';
+const G = { '2x2': cube(2), '3x3': cube(3), '4x4': cube(4), '5x5': cube(5), '6x6': cube(6) };
+{ const A = [24, 5], B = [4, 41], D = [44, 41], m = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; let s = ring([A, B, D]); for (const t of [1 / 3, 2 / 3]) s += seg(m(A, B, t), m(A, D, t)) + seg(m(B, A, t), m(B, D, t)) + seg(m(D, A, t), m(D, B, t)); G.Pyraminx = s; }
+G.Skewb = cube(1) + iso.map((F) => ring([F(0.5, 0), F(1, 0.5), F(0.5, 1), F(0, 0.5)])).join('');
+{ const o = poly(10, 20.5, -Math.PI / 2), p = poly(5, 12.5, -Math.PI / 2), q = poly(5, 6, -Math.PI / 2 + Math.PI / 5); G.Megaminx = ring(o) + ring(p) + p.map((a, i) => seg(a, o[i * 2])).join('') + ring(q) + q.map((a, i) => seg(a, [(p[i][0] + p[(i + 1) % 5][0]) / 2, (p[i][1] + p[(i + 1) % 5][1]) / 2])).join(''); }
+{ const [T, L, R] = iso, c = T(0.5, 0.5); G['Square-1'] = cube(1) + [[0.3, 0], [0.7, 0], [1, 0.3], [1, 0.7], [0.7, 1], [0.3, 1], [0, 0.7], [0, 0.3]].map((p) => seg(c, T(...p))).join('') + seg(L(0, 1 / 3), L(1, 1 / 3)) + seg(L(0, 2 / 3), L(1, 2 / 3)) + seg(R(0, 1 / 3), R(1, 1 / 3)) + seg(R(0, 2 / 3), R(1, 2 / 3)) + seg(L(0.35, 0), L(0.35, 1)) + seg(R(0.65, 0), R(0.65, 1)); }
+G.Clock = circ(24, 24, 20.5) + [13, 24, 35].flatMap((x) => [13, 24, 35].map((y) => circ(x, y, 4) + seg([x, y], [x + (y - 24) / 5.5, y - 3]))).join('');
+return G;
+})();
+const glyph = (f) => '<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="' + (GLYPHS[f] || GLYPHS['3x3']) + '"/></svg>';
+function cubePic(cv, o) {
+cv._o = o;
+const draw = () => {
+const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+if (!w || !h) return;
+if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+const c = cv.getContext('2d');
+c.setTransform(dpr, 0, 0, dpr, 0, 0);
+c.clearRect(0, 0, w, h);
+const n = cv._o;
+if (n.model) Z.render(c, w, h, n.model, { yaw: n.yaw || 0, pitch: n.pitch || 0, zoom: n.zoom || 0.95 });
+else C.draw3D(c, w, h, n.state, { yaw: n.yaw === undefined ? -0.62 : n.yaw, pitch: n.pitch === undefined ? 0.5 : n.pitch, scheme: n.scheme || 'yellow', mask: n.mask || 'full', zoom: n.zoom || 0.95, anim: n.anim, hits: n.hits, glow: n.glow, letters: cb });
+};
+cv._draw = draw;
+if (window.ResizeObserver) new ResizeObserver(draw).observe(cv); else requestAnimationFrame(draw);
+return draw;
+}
+const stateOf = (text) => { const s = C.solved(); if (text) C.applyMoves(s, C.parseAlg(text)); return s; };
+function heroCube(cv, say) {
+const o = { state: stateOf("R U F' L"), yaw: -0.62, pitch: 0.5, zoom: 0.9, anim: null, hits: null };
+const draw = cubePic(cv, o);
+let log = C.parseAlg("R U F' L"), turned = [], queue = [], run = null, drag = null;
+const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const paint = () => { o.hits = o.anim ? null : []; draw(); if (o.hits) cv._hits = o.hits; };
+const step = () => {
+if (run || !queue.length) return;
+const q = queue.shift(), dur = still() ? 1 : q.fast ? 150 : 260;
+let t0 = null;
+run = q;
+const tick = (now) => {
+if (!cv.isConnected) return;
+if (t0 === null) t0 = now;
+const f = Math.min(1, (now - t0) / dur), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+o.anim = f < 1 ? { axis: q.mv.axis, layers: q.mv.layers, angle: (q.mv.q * Math.PI / 2) * e } : null;
+if (f === 1) C.applyMove(o.state, q.mv);
+paint();
+if (f < 1) { requestAnimationFrame(tick); return; }
+run = null;
+if (q.done) q.done();
+step();
+};
+requestAnimationFrame(tick);
+};
+const turn = (mv, fast, done) => { queue.push({ mv, fast, done }); step(); };
+const note = () => say(turned.length ? 'You turned' : 'Solved. Drag a side to turn it', turned.slice(-9).join('  '));
+const at = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', (e) => {
+const p = at(e);
+drag = { x: e.clientX, y: e.clientY, hit: queue.length || run ? null : hitAt(cv._hits, p[0], p[1]) };
+try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+});
+cv.addEventListener('pointermove', (e) => {
+if (!drag) return;
+const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+if (drag.hit) {
+if (Math.hypot(dx, dy) < 14) return;
+const mv = cubeDragMove(drag.hit, dx, dy, 3);
+drag = null;
+if (mv) { log.push(mv); turned.push(mv.text); turn(mv); note(); }
+return;
+}
+o.yaw += dx * 0.01; o.pitch = Math.max(-1.2, Math.min(1.2, o.pitch + dy * 0.01));
+drag.x = e.clientX; drag.y = e.clientY;
+if (!o.anim) paint();
+});
+const end = () => { drag = null; };
+cv.addEventListener('pointerup', end);
+cv.addEventListener('pointercancel', end);
+requestAnimationFrame(paint);
+return {
+scramble() {
+if (run || queue.length) return;
+const f = 'RULFDB';
+let l = '';
+for (let n = 0; n < 8;) {
+const m = f[Math.floor(Math.random() * 6)];
+if (m === l) continue;
+l = m; n++;
+const mv = C.parseAlg(m + ['', "'", '2'][Math.floor(Math.random() * 3)])[0];
+log.push(mv); turned.push(mv.text); turn(mv, true, n === 8 ? note : null);
+}
+},
+solve() {
+if (run || queue.length || !log.length) return;
+const back = C.invertMoves(log);
+log = []; turned = [];
+back.forEach((mv, i) => turn(mv, true, i === back.length - 1 ? note : null));
+},
+};
+}
+const HOME_STEPS = [
+[0, { turns: "R U R' U'", mask: 'full' }, 'Learn what R, U and F mean, and the four moves you need in almost every step.'],
+[1, { turns: 'z2', mask: 'cross', glow: (c) => Math.abs(c.home[0]) + Math.abs(c.home[1]) + Math.abs(c.home[2]) === 2 && c.home[1] < 0 }, 'A white plus sign on top, with each edge matching the centre next to it.'],
+[2, { turns: '', mask: 'layer1', glow: (c) => c.home[1] < 0 && !!c.home[0] && !!c.home[2] }, 'The whole white side is done, and the bottom row matches all around.'],
+[3, { turns: '', mask: 'f2l', glow: (c) => c.home[1] === 0 && !!c.home[0] && !!c.home[2] }, 'The four middle edges go in. Now two layers are finished.'],
+[4, { turns: '', mask: 'llcross', glow: (c) => c.home[1] > 0 && Math.abs(c.home[0]) + Math.abs(c.home[2]) === 1 }, 'A yellow plus sign on top. Only the edges matter here.'],
+[5, { turns: '', mask: 'lledges', glow: (c) => c.home[1] > 0 && Math.abs(c.home[0]) + Math.abs(c.home[2]) === 1 }, 'Each edge of the yellow cross also matches the centre of its side.'],
+[6, { turns: "R U R' U' R U R' U' D R U R' U' R U R' U' R U R' U' R U R' U' D'", mask: 'full', glow: (c) => c.home[1] > 0 && !!c.home[0] && !!c.home[2], pitch: -0.5 }, 'Every top corner sits in its right place, even if it is still turned.'],
+[7, { turns: '', mask: 'full', glow: (c) => c.home[1] > 0 && !!c.home[0] && !!c.home[2] }, 'Turn every corner until yellow is on top. The cube is solved.'],
+];
 function buildHome(box) {
 const wrap = document.createElement('div');
 wrap.className = 'home';
 const add = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (parent || wrap).appendChild(e); return e; };
-const press = (parent, cls, go, href) => {
-const b = add(href ? 'a' : 'button', cls, '', parent);
-if (!href) { b.onclick = go; return b; }
+const press = (parent, cls, go, href, text) => {
+const b = add(href ? 'a' : 'button', cls, text, parent);
+if (!href) { b.type = 'button'; b.onclick = go; return b; }
 b.href = href;
 b.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(); }; // a new tab or window: the browser follows the address
 return b;
@@ -5922,80 +6076,144 @@ return b;
 const to = (path) => (RT && path ? atPath(path) : '');
 const toTool = (id) => to(window.TT_ROUTES && window.TT_ROUTES.TOOLS[id]);
 const toSet = (s) => to(RT && (COURSES.includes(s) ? RT.coursePath(s) : ALGSETS.includes(s) ? RT.setPath(s) : ''));
-const gearHref = () => to('buying-guide/');
-const choice = (parent, primary, title, sub, go, href) => {
-const b = press(parent, 'choice' + (primary ? ' primary' : ''), go, href), s = add('span', '', '', b);
-add('b', '', title, s);
-add('small', '', sub, s);
-add('i', '', '›', b);
-return b;
-};
-const stage = document.createElement('div'), sbody = document.createElement('div'), cv = document.createElement('canvas');
-stage.className = 'stage'; sbody.className = 'stagebody';
-cv.id = 'hero'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'A turning cube');
-stage.appendChild(sbody); stage.appendChild(cv);
-window.LOGO.play(cv, { zoom: 0.72, loops: 2 }); // two rounds, then it rests (a tap plays it again)
-const main = (title, sub, go, word, href) => { const b = choice(sbody, true, title, sub, go, href); b.dataset.go = tr(word); return b; };
-if (!level) { // first visit: say what this is and ask one question
-add('h1', '', "Learn to solve a Rubik's cube", sbody);
-add('p', '', 'Free. No account. No ads. Works offline.', sbody);
-wrap.appendChild(stage);
-const ch = add('div', 'choices');
+const toStep = (co, g) => to(RT && (RT.hasStepPage(co, g) ? RT.stepPath(co, g) : RT.coursePath(co)));
+const band = (cls) => add('section', cls, '', add('div', 'band ' + cls + '-band'));
+const news = () => { location.href = BASE + 'news/'; };
+const hero = band('hero'), words = add('div', 'herowords', '', hero), cta = add('div', 'ctas');
 const pick = (lv, set) => () => { level = lv; keep('tt-level', lv); if (lv === 'new') keep('tt-first', set.id || 'Beginner'); askNext = true; selectSet(set); }; // tt-first: the course a new learner chose, which Home continues
-const newBtn = choice(ch, true, "I'm new", 'Teach me step by step', () => pickFirstPuzzle(newBtn, pick), toSet(BEGIN));
-choice(ch, false, 'I can solve it', 'I want to get faster', pick('fast', ALGSETS[0]), toSet(ALGSETS[0]));
-choice(ch, false, 'Solve my cube now', 'Enter the colours, get the moves', pick('new', FULL), toTool('FULL'));
-if (gearOn()) choice(ch, false, 'Which cube should I buy?', 'A buying guide for beginners and parents', () => openGear('home'), gearHref()).classList.add('slim');
-choice(ch, false, 'Cubing news', 'Competitions, records and new puzzles', () => { location.href = BASE + 'news/'; }, BASE + 'news/').classList.add('slim');
-if (window.i18n) { const row = add('label', 'setrow'); add('span', '', '🌐', row).style.flex = 'none'; add('span', '', 'Language', row); row.appendChild(langSelect()); }
-add('p', 'foot', 'Your progress is saved on this device only.');
+const NC = COURSES.find((c) => (c.id || 'Beginner') === raw('tt-first')) || BEGIN; // the course picked under "I'm new" (Skewb, 2x2, ...), else the 3x3 beginner course
+if (!level) { // first visit
+add('h1', '', 'Learn to solve the cube', words);
+add('p', 'lead', 'Watch a step on the big cube. Then do the same on your own cube.', words);
+words.appendChild(cta);
+const newBtn = press(cta, 'cta', () => pickFirstPuzzle(newBtn, pick), toSet(BEGIN), "I'm new. Teach me");
+press(cta, 'alt', () => { level = 'fast'; keep('tt-level', level); document.getElementById('puzzles').scrollIntoView({ behavior: 'smooth' }); }, '', 'I can solve it already');
+press(cta, 'alt', pick('new', FULL), toTool('FULL'), 'Help me solve my cube');
 } else {
 const n = streakNow();
-add('h1', '', 'Welcome back');
-add('p', '', n > 1 ? n + '-day streak' : 'Free. No account. No ads. Works offline.');
-wrap.appendChild(stage);
-const NC = COURSES.find((c) => (c.id || 'Beginner') === raw('tt-first')) || BEGIN; // the course picked under "I'm new" (Skewb, 2x2, ...), else the 3x3 beginner course
+add('h1', '', 'Welcome back', words);
+add('p', 'lead', n > 1 ? n + '-day streak' : 'Watch a step on the big cube. Then do the same on your own cube.', words);
+words.appendChild(cta);
 const next = level === 'new' ? NC.g.find((g) => !learned.has(stepKey(NC, g))) : null;
 let last = null;
 try { last = JSON.parse(localStorage.getItem('tt-last')); } catch (e) { /* ignore */ }
 const lastSet = last && [...COURSES, ...SETS].find((s) => s.id === last[0]);
+const main = (title, sub, go, href) => { const b = press(cta, 'cta two', go, href); add('span', '', title, b); add('small', '', sub, b); return b; };
 if (next) {
-const done = NC.g.filter((g) => learned.has(stepKey(NC, g))).length;
-main(next.n, done ? 'Continue the course' : 'Start the course', () => gotoStep(NC, next), done ? 'Continue' : 'Start', to(RT && (RT.hasStepPage(NC, next) ? RT.stepPath(NC, next) : RT.coursePath(NC))));
-add('div', 'progress', '', sbody).innerHTML = '<i style="width:' + Math.round(100 * done / NC.g.length) + '%"></i>';
-add('small', 'steps', done + ' of ' + NC.g.length + ' steps done', sbody);
-} else if (lastSet) main(lastSet.n + ' · ' + last[1], 'Continue where you left off', () => { selectSet(lastSet, last[1]); showDetail(); }, 'Continue', toSet(lastSet));
-else main('Browse algorithms', 'F2L, OLL, PLL', () => { askNext = true; selectSet(algSet); }, 'Open', toSet(algSet));
-const grid = add('div', 'tilegrid');
-const tile = (icon, big, label, go, href) => { // a drawn icon, a label, and a number when there is one; no go: shown, but greyed out and not clickable
-const b = press(grid, 'tile' + (big ? ' val' : '') + (go ? '' : ' off'), go, go ? href : '');
-b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true">' + TILE_ICONS[icon] + '</svg>');
-add('small', '', label, b);
-if (big) add('b', 'notr', big, b);
-if (!go) b.setAttribute('aria-disabled', 'true'); // stays in the tab order, so a screen reader still finds it and says it is unavailable
-};
-const due = dueCount(), mine = daily[dayKey()];
-tile(due ? 'review' : 'check', due ? String(due) : '', due ? 'Reviews due' : 'Nothing to review', due ? () => selectSet(TRAIN) : null, toTool('TRAIN'));
-tile('day', mine ? fmtTime(mine) : '', "Today's scramble", startDaily, toTool('TIMER'));
-tile('cube', '', 'Solve my cube', () => selectSet(FULL), toTool('FULL'));
-if (level === 'new') tile('turn', '', 'Move practice', () => selectSet(DRILL), toTool('DRILL')); else tile('timer', '', 'Timer', () => selectSet(TIMER), toTool('TIMER'));
-tile('play', '', 'Free play', () => selectSet(PLAY), toTool('PLAY'));
-if (level === 'new') tile('timer', '', 'Timer', () => selectSet(TIMER), toTool('TIMER')); else tile('chart', '', 'Solve analysis', () => selectSet(ANALYZE), toTool('ANALYZE'));
-if (gearOn()) choice(add('div', 'choices'), false, 'Which cube should I buy?', 'Cubes, timers and more, for every level', () => openGear('home'), gearHref()).classList.add('slim', 'gearhome');
-choice(add('div', 'choices'), false, 'Cubing news', 'Competitions, records and new puzzles', () => { location.href = BASE + 'news/'; }, BASE + 'news/').classList.add('slim', 'gearhome');
-if (days.length) {
-const done = today.d === dayKey() ? today.n : 0;
-add('small', 'goal', "Today's goal");
-add('div', 'progress').innerHTML = '<i style="width:' + Math.min(100, 100 * done / GOAL) + '%"></i>';
-add('small', 'goal', Math.min(done, GOAL) + ' of ' + GOAL + ' done' + (done >= GOAL ? ' ✔' : ''));
+const done = stepsDone(NC);
+main(next.n, done ? 'Continue the course' : 'Start the course', () => gotoStep(NC, next), toStep(NC, next));
+add('div', 'progress', '', cta).innerHTML = '<i style="width:' + Math.round(100 * done / NC.g.length) + '%"></i>';
+add('small', 'steps', done + ' of ' + NC.g.length + ' steps done', cta);
+} else if (lastSet) main(lastSet.n + ' · ' + last[1], 'Continue where you left off', () => { selectSet(lastSet, last[1]); showDetail(); }, toSet(lastSet));
+else main('Browse algorithms', 'F2L, OLL, PLL', () => { askNext = true; selectSet(algSet); }, toSet(algSet));
+press(cta, 'alt', () => selectSet(FULL), toTool('FULL'), 'Help me solve my cube');
 }
-const foot = add('p', 'foot');
-add('button', 'link', level === 'new' ? 'I can already solve the cube' : 'Show me the beginner course', foot).onclick = () => {
+const side = add('div', 'heroside', '', hero), big = add('canvas', 'herocube', '', side);
+big.setAttribute('role', 'img'); big.setAttribute('aria-label', 'A 3D cube you can turn');
+const under = add('div', 'herobar', '', side), trail = add('span', 'trail', '', under), said = add('span', '', 'Drag a side to turn it', trail), moves = add('b', 'notr', '', trail);
+const cube = heroCube(big, (text, m) => { said.textContent = text; moves.textContent = m ? ' ' + m : ''; });
+press(under, 'textbtn', cube.scramble, '', 'Scramble');
+press(under, 'textbtn', cube.solve, '', 'Solve it');
+if (level) {
+const t = band('today');
+add('h2', '', 'Today', t);
+const list = add('div', 'todaylist', '', t);
+const row = (label, value, go, href) => { const b = press(list, 'trow2' + (go ? '' : ' off'), go, go ? href : ''); add('span', '', label, b); if (value) add('b', 'notr', value, b); if (!go) b.setAttribute('aria-disabled', 'true'); };
+const due = dueCount(), mine = daily[dayKey()];
+row(due ? 'Reviews due' : 'Nothing to review', due ? String(due) : '', due ? () => selectSet(TRAIN) : null, toTool('TRAIN'));
+row("Today's scramble", mine ? fmtTime(mine) : '', startDaily, toTool('TIMER'));
+if (level === 'new') row('Move practice', '', () => selectSet(DRILL), toTool('DRILL')); else row('Solve analysis', '', () => selectSet(ANALYZE), toTool('ANALYZE'));
+row('Timer', '', () => selectSet(TIMER), toTool('TIMER'));
+row('Free play', '', () => selectSet(PLAY), toTool('PLAY'));
+if (days.length) {
+const done = today.d === dayKey() ? today.n : 0, goal = add('div', 'goalbox', '', t);
+add('span', '', "Today's goal", goal);
+add('div', 'progress', '', goal).innerHTML = '<i style="width:' + Math.min(100, 100 * done / GOAL) + '%"></i>';
+add('small', '', Math.min(done, GOAL) + ' of ' + GOAL + ' done' + (done >= GOAL ? ' ✔' : ''), goal);
+}
+press(t, 'textbtn', () => {
 level = level === 'new' ? 'fast' : 'new';
 keep('tt-level', level);
 if (level === 'new') keep('tt-first', ''); // asked for the beginner course: the 3x3 one
 showPage('home');
+}, '', level === 'new' ? 'I can already solve the cube' : 'Show me the beginner course');
+}
+const st = band('steps'), sh = add('div', 'stepshead', '', st);
+add('h2', '', 'Eight small steps to a solved 3x3 cube', sh);
+add('p', '', 'One step a day is fine. Being fast comes later.', sh);
+const scroll = add('div', 'stepscroll', '', st), rail = add('ol', 'steprail', '', scroll), goal = add('p', 'stepgoal', '', st);
+const items = [];
+let now = Math.min(HOME_STEPS.length - 1, Math.max(0, BEGIN.g.findIndex((g) => !learned.has(stepKey(BEGIN, g)))));
+const choose = (i) => {
+now = i;
+items.forEach((x, j) => {
+x.li.classList.toggle('on', j === i);
+x.li.classList.toggle('done', j <= i);
+x.cv._o.glow = j === i ? HOME_STEPS[j][1].glow || null : null;
+x.cv._draw();
+});
+goal.textContent = HOME_STEPS[i][2];
 };
+HOME_STEPS.forEach(([n, pic], i) => {
+const g = BEGIN.g[n];
+if (!g) return;
+const li = add('li', '', '', rail), a = press(li, 'stepcard', () => gotoStep(BEGIN, g), toStep(BEGIN, g));
+const cv = add('canvas', '', '', a);
+cv.setAttribute('aria-hidden', 'true');
+add('i', 'dot', '', a);
+add('span', '', tr(g.n).split(' · ').pop(), a).classList.add('notr');
+cubePic(cv, { state: stateOf(pic.turns), mask: pic.mask, pitch: pic.pitch, zoom: 0.95 });
+a.onmouseenter = a.onfocus = () => choose(i);
+items.push({ li, cv });
+});
+choose(now);
+const par = band('parents');
+add('h2', '', 'For parents', par);
+const pt = add('div', '', '', par);
+add('p', '', 'Everything is free. No account is needed, there are no ads, and it works offline. Your progress is saved on your device.', pt);
+const pl = add('div', 'plinks', '', pt);
+if (gearOn()) press(pl, 'ul', () => openGear('home'), to('buying-guide/'), 'Which cube should I buy?');
+add('a', 'ul', 'How we make this', pl).href = to('how-we-make-this/') || BASE + 'how-we-make-this/';
+add('a', 'ul', 'Cubing news', pl).href = BASE + 'news/';
+const pz = band('puzzles');
+pz.parentNode.id = 'puzzles';
+const left = add('div', 'pzleft', '', pz), right = add('div', 'pzright', '', pz);
+add('h2', '', 'Another puzzle?', left);
+const grid = add('div', 'pzgrid', '', left), name = add('span', 'pzname notr', '', right), courses = add('div', 'pzcourses', '', right), picks = [];
+const show = (f) => {
+picks.forEach(([x, b]) => { b.classList.toggle('on', x === f); b.setAttribute('aria-pressed', x === f ? 'true' : 'false'); });
+name.textContent = f;
+courses.textContent = '';
+for (const c of coursesOf(f).flat()) press(courses, 'notr', () => { askNext = true; selectSet(c); }, toSet(c), tr(itemLabel(c)));
+};
+for (const f of LEARN_FAMS.filter((x) => coursesOf(x).flat().length)) {
+const b = press(grid, 'pzbtn notr', () => show(f), '');
+b.innerHTML = glyph(f) + '<span>' + f + '</span>';
+b.onmouseenter = b.onfocus = () => show(f);
+picks.push([f, b]);
+}
+show('3x3');
+const doors = add('div', 'band doors-band'), dh = add('h2', 'doorshead', 'What do you want to do today?', doors), row = add('div', 'doors', '', doors);
+dh.id = 'doorshead';
+const door = (cls, go, href, title, text) => {
+const a = press(row, 'door ' + cls, go, href), art = add('span', 'art', '', a);
+art.setAttribute('aria-hidden', 'true');
+add('b', '', title, a);
+add('span', 'dtext', text, a);
+return art;
+};
+door('d-timer', () => selectSet(TIMER), toTool('TIMER'), 'Timer', 'Mix up your cube and beat your best time.').innerHTML = '<span class="zero notr">0.00</span>';
+const art = door('d-news', news, BASE + 'news/', 'Cubing news', 'Competitions, records and new puzzles');
+cubePic(add('canvas', 'topcube', '', art), { state: stateOf(''), zoom: 0.95 });
+art.insertAdjacentHTML('beforeend', '<svg class="podium" viewBox="0 0 280 160"><path d="M3 157V72h91V3h92v95h91v59zM94 72v85M186 98v59"/><g class="notr"><text x="140" y="96">1</text><text x="49" y="128">2</text><text x="231" y="141">3</text></g></svg>');
+if (gearOn()) {
+const trio = door('d-gear', () => openGear('home'), to('buying-guide/'), 'Which cube should I buy?', 'Cubes, timers and more, for every level');
+trio.classList.add('trio');
+cubePic(add('canvas', '', '', trio), { state: stateOf(''), zoom: 0.95 });
+for (const p of ['Pyraminx', 'Megaminx']) {
+const cv = add('canvas', '', '', trio);
+try { cubePic(cv, { model: Z.start(p, [], '', false), zoom: 0.95 }); } catch (e) { cv.remove(); }
+}
 }
 box.appendChild(wrap);
 }
@@ -8408,6 +8626,7 @@ openGear('home'); // shows that it is loading
 loadGear().then(() => { if (S.page === 'gear') { navBack = true; go(); setTimeout(() => { navBack = false; }, 0); } }, () => { /* buildGear says so */ });
 return true;
 }
+if (r.kind === 'hub' && COURSES.some((c) => famOf(c) === r.puzzle) && courseStart(r.puzzle)) { askList = true; selectSet(courseStart(r.puzzle)); return true; }
 showStatic(r.path); // a puzzle's overview, the list of all sets, About, privacy ...: the pre-made page
 return true;
 }
