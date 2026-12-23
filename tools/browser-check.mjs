@@ -147,6 +147,15 @@ function cases(origin, base) {
   const shown = "(function(){var p=document.getElementById('pre');return !!p && p.offsetHeight > 0 && getComputedStyle(document.querySelector('body > main')).display === 'none' || 'pre hidden or app shown';})()";
   // the pre-made text is hidden; its heading stays on screen as the one h1 (#pagehead)
   const hidden = "(function(){var p=document.getElementById('pre'),h=document.querySelectorAll('h1'),v=[].filter.call(h,function(e){return e.offsetHeight>0;});return (!p || p.offsetHeight === 0 || 'pre still shown') === true && v.length === 1 && v[0].id === 'pagehead' && h.length === 1 ? true : 'pre shown or not exactly one h1: ' + v.length + '/' + h.length;})()";
+  // the home stays short: what is on it after the start is the app's own screen, never a block of pre-made text under it.
+  // (limits: today about 450 characters for a first visit and 250 for a returning one; a new long block is 1000 and more)
+  for (const phone of [false, true]) for (const [who, max, more] of [['first visit', 700, {}], ['returning', 500, { 'tt-level': 'new' }]]) {
+    list.push({ name: `${base} ${phone ? 'phone' : 'desktop'} home stays short (${who})`, url: u(''), phone, storage: { 'tt-lang': 'en', ...more }, ready: appUp,
+      steps: [{ name: 'home shown', wait: "!!document.querySelector('#page .home') && !!window.TT_SEO" },
+        { name: 'visible text', check: `(function(){var n=document.querySelector('#page .home').innerText.length;return n <= ${max} || 'home text ' + n + ' > ${max}';})()` },
+        { name: 'one heading', check: "(function(){var h=[].filter.call(document.querySelectorAll('h1'),function(e){return e.offsetHeight>0;});return h.length === 1 && !!h[0].closest('.home') || 'h1: ' + h.length;})()" },
+        { name: 'real links', check: "document.querySelectorAll('#page .home a[href]').length >= 5 || document.querySelectorAll('#page .home a[href]').length" }] });
+  }
   for (const phone of [false, true]) {
     const dev = phone ? 'phone' : 'desktop', st = { 'tt-lang': 'en' };
     list.push({ name: `${base} ${dev} en address algs/pll/`, url: u('algs/pll/'), phone, storage: st, ready: appUp,

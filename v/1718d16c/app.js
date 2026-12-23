@@ -3828,6 +3828,7 @@
     document.body.classList.toggle('static', name === 'static');
     if (name !== 'static') { document.documentElement.classList.add('tt-app'); (name === 'home' ? buildHome : name === 'gear' ? buildGear : buildMe)(box); }
     box.scrollTop = 0;
+    syncHead();
   }
   function applyTheme() {
     const t = theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
@@ -3879,7 +3880,13 @@
   };
   new MutationObserver(swapHeading).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   swapHeading();
-  // the pre-made page's text, moved under the app's screen of the same address (the home, the trainer, the timer and the other tools):
+  // the home has its own title as the h1 (buildHome), so the line above the app is taken out there and put back on every other screen
+  let headLine = null;
+  function syncHead() {
+    const ph = $('pagehead');
+    if (S.page === 'home') { if (ph) { headLine = ph; ph.remove(); } } else if (!ph && headLine) { $('subnav').before(headLine); swapHeading(); }
+  }
+  // the pre-made page's text, moved under the app's screen of the same address (the trainer, the timer and the other tools; not the home):
   // real text and links, as search engines read them. Only the page that was opened has it; made once, then moved along.
   let preText = null, preTextAt = null;
   const preOverview = (path) => {
@@ -3893,19 +3900,28 @@
     }
     return preText && preTextAt === window.TT_ROUTES.withLang(LANG, path) ? preText : null;
   };
-  const homeOverview = () => preOverview('');
   const toolOverview = (box) => { const o = preOverview(routeNow()); if (o) (S.set === TIMER && timerView() === 'simple' && $('tafter') ? $('tafter') : box).appendChild(o); }; // the simple timer hides the list: under the times
   function buildHome(box) {
     const wrap = document.createElement('div');
     wrap.className = 'home';
-    setTimeout(() => { const o = homeOverview(); if (o && wrap.isConnected) wrap.appendChild(o); }, 0);
     const add = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (parent || wrap).appendChild(e); return e; };
-    const choice = (parent, primary, title, sub, go) => {
-      const b = add('button', 'choice' + (primary ? ' primary' : ''), '', parent), s = add('span', '', '', b);
+    // what leads to a page of its own is a real link with that page's address (search engines, "open in a new tab"); the app still switches in place
+    const press = (parent, cls, go, href) => {
+      const b = add(href ? 'a' : 'button', cls, '', parent);
+      if (!href) { b.onclick = go; return b; }
+      b.href = href;
+      b.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(); }; // a new tab or window: the browser follows the address
+      return b;
+    };
+    const to = (path) => (RT && path ? atPath(path) : '');
+    const toTool = (id) => to(window.TT_ROUTES && window.TT_ROUTES.TOOLS[id]);
+    const toSet = (s) => to(RT && (COURSES.includes(s) ? RT.coursePath(s) : ALGSETS.includes(s) ? RT.setPath(s) : ''));
+    const gearHref = () => to('buying-guide/');
+    const choice = (parent, primary, title, sub, go, href) => {
+      const b = press(parent, 'choice' + (primary ? ' primary' : ''), go, href), s = add('span', '', '', b);
       add('b', '', title, s);
       add('small', '', sub, s);
       add('i', '', '›', b);
-      b.onclick = go;
       return b;
     };
     // the stage: the animated logo on its dark ground, with the one main action beside it
@@ -3914,23 +3930,23 @@
     cv.id = 'hero'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'A turning cube');
     stage.appendChild(sbody); stage.appendChild(cv);
     window.LOGO.play(cv, { zoom: 0.72, loops: 2 }); // two rounds, then it rests (a tap plays it again)
-    const main = (title, sub, go, word) => { const b = choice(sbody, true, title, sub, go); b.dataset.go = tr(word); return b; };
+    const main = (title, sub, go, word, href) => { const b = choice(sbody, true, title, sub, go, href); b.dataset.go = tr(word); return b; };
     if (!level) { // first visit: say what this is and ask one question
-      add('h2', '', "Learn to solve a Rubik's cube", sbody);
+      add('h1', '', "Learn to solve a Rubik's cube", sbody);
       add('p', '', 'Free. No account. No ads. Works offline.', sbody);
       wrap.appendChild(stage);
       const ch = add('div', 'choices');
       const pick = (lv, set) => () => { level = lv; keep('tt-level', lv); if (lv === 'new') keep('tt-first', set.id || 'Beginner'); askNext = true; selectSet(set); }; // tt-first: the course a new learner chose, which Home continues
-      const newBtn = choice(ch, true, "I'm new", 'Teach me step by step', () => pickFirstPuzzle(newBtn, pick));
-      choice(ch, false, 'I can solve it', 'I want to get faster', pick('fast', ALGSETS[0]));
-      choice(ch, false, 'Solve my cube now', 'Enter the colours, get the moves', pick('new', FULL));
-      if (gearOn()) choice(ch, false, 'Which cube should I buy?', 'A buying guide for beginners and parents', () => openGear('home')).classList.add('slim');
-      choice(ch, false, 'Cubing news', 'Competitions, records and new puzzles', () => { location.href = BASE + 'news/'; }).classList.add('slim');
+      const newBtn = choice(ch, true, "I'm new", 'Teach me step by step', () => pickFirstPuzzle(newBtn, pick), toSet(BEGIN));
+      choice(ch, false, 'I can solve it', 'I want to get faster', pick('fast', ALGSETS[0]), toSet(ALGSETS[0]));
+      choice(ch, false, 'Solve my cube now', 'Enter the colours, get the moves', pick('new', FULL), toTool('FULL'));
+      if (gearOn()) choice(ch, false, 'Which cube should I buy?', 'A buying guide for beginners and parents', () => openGear('home'), gearHref()).classList.add('slim');
+      choice(ch, false, 'Cubing news', 'Competitions, records and new puzzles', () => { location.href = BASE + 'news/'; }, BASE + 'news/').classList.add('slim');
       if (window.i18n) { const row = add('label', 'setrow'); add('span', '', '🌐', row).style.flex = 'none'; add('span', '', 'Language', row); row.appendChild(langSelect()); }
       add('p', 'foot', 'Your progress is saved on this device only.');
     } else {
       const n = streakNow();
-      add('h2', '', 'Welcome back');
+      add('h1', '', 'Welcome back');
       add('p', '', n > 1 ? n + '-day streak' : 'Free. No account. No ads. Works offline.');
       wrap.appendChild(stage);
       const NC = COURSES.find((c) => (c.id || 'Beginner') === raw('tt-first')) || BEGIN; // the course picked under "I'm new" (Skewb, 2x2, ...), else the 3x3 beginner course
@@ -3940,28 +3956,28 @@
       const lastSet = last && [...COURSES, ...SETS].find((s) => s.id === last[0]);
       if (next) {
         const done = NC.g.filter((g) => learned.has(stepKey(NC, g))).length;
-        main(next.n, done ? 'Continue the course' : 'Start the course', () => gotoStep(NC, next), done ? 'Continue' : 'Start');
+        main(next.n, done ? 'Continue the course' : 'Start the course', () => gotoStep(NC, next), done ? 'Continue' : 'Start', to(RT && (RT.hasStepPage(NC, next) ? RT.stepPath(NC, next) : RT.coursePath(NC))));
         add('div', 'progress', '', sbody).innerHTML = '<i style="width:' + Math.round(100 * done / NC.g.length) + '%"></i>';
         add('small', 'steps', done + ' of ' + NC.g.length + ' steps done', sbody);
-      } else if (lastSet) main(lastSet.n + ' · ' + last[1], 'Continue where you left off', () => { selectSet(lastSet, last[1]); showDetail(); }, 'Continue');
-      else main('Browse algorithms', 'F2L, OLL, PLL', () => { askNext = true; selectSet(algSet); }, 'Open');
+      } else if (lastSet) main(lastSet.n + ' · ' + last[1], 'Continue where you left off', () => { selectSet(lastSet, last[1]); showDetail(); }, 'Continue', toSet(lastSet));
+      else main('Browse algorithms', 'F2L, OLL, PLL', () => { askNext = true; selectSet(algSet); }, 'Open', toSet(algSet));
       const grid = add('div', 'tilegrid');
-      const tile = (icon, big, label, go) => { // a drawn icon, a label, and a number when there is one; no go: shown, but greyed out and not clickable
-        const b = add('button', 'tile' + (big ? ' val' : '') + (go ? '' : ' off'), '', grid);
+      const tile = (icon, big, label, go, href) => { // a drawn icon, a label, and a number when there is one; no go: shown, but greyed out and not clickable
+        const b = press(grid, 'tile' + (big ? ' val' : '') + (go ? '' : ' off'), go, go ? href : '');
         b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true">' + TILE_ICONS[icon] + '</svg>');
         add('small', '', label, b);
         if (big) add('b', 'notr', big, b);
-        if (go) b.onclick = go; else b.setAttribute('aria-disabled', 'true'); // stays in the tab order, so a screen reader still finds it and says it is unavailable
+        if (!go) b.setAttribute('aria-disabled', 'true'); // stays in the tab order, so a screen reader still finds it and says it is unavailable
       };
       const due = dueCount(), mine = daily[dayKey()];
-      tile(due ? 'review' : 'check', due ? String(due) : '', due ? 'Reviews due' : 'Nothing to review', due ? () => selectSet(TRAIN) : null);
-      tile('day', mine ? fmtTime(mine) : '', "Today's scramble", startDaily);
-      tile('cube', '', 'Solve my cube', () => selectSet(FULL));
-      if (level === 'new') tile('turn', '', 'Move practice', () => selectSet(DRILL)); else tile('timer', '', 'Timer', () => selectSet(TIMER));
-      tile('play', '', 'Free play', () => selectSet(PLAY));
-      if (level === 'new') tile('timer', '', 'Timer', () => selectSet(TIMER)); else tile('chart', '', 'Solve analysis', () => selectSet(ANALYZE));
-      if (gearOn()) choice(add('div', 'choices'), false, 'Which cube should I buy?', 'Cubes, timers and more, for every level', () => openGear('home')).classList.add('slim', 'gearhome');
-      choice(add('div', 'choices'), false, 'Cubing news', 'Competitions, records and new puzzles', () => { location.href = BASE + 'news/'; }).classList.add('slim', 'gearhome');
+      tile(due ? 'review' : 'check', due ? String(due) : '', due ? 'Reviews due' : 'Nothing to review', due ? () => selectSet(TRAIN) : null, toTool('TRAIN'));
+      tile('day', mine ? fmtTime(mine) : '', "Today's scramble", startDaily, toTool('TIMER'));
+      tile('cube', '', 'Solve my cube', () => selectSet(FULL), toTool('FULL'));
+      if (level === 'new') tile('turn', '', 'Move practice', () => selectSet(DRILL), toTool('DRILL')); else tile('timer', '', 'Timer', () => selectSet(TIMER), toTool('TIMER'));
+      tile('play', '', 'Free play', () => selectSet(PLAY), toTool('PLAY'));
+      if (level === 'new') tile('timer', '', 'Timer', () => selectSet(TIMER), toTool('TIMER')); else tile('chart', '', 'Solve analysis', () => selectSet(ANALYZE), toTool('ANALYZE'));
+      if (gearOn()) choice(add('div', 'choices'), false, 'Which cube should I buy?', 'Cubes, timers and more, for every level', () => openGear('home'), gearHref()).classList.add('slim', 'gearhome');
+      choice(add('div', 'choices'), false, 'Cubing news', 'Competitions, records and new puzzles', () => { location.href = BASE + 'news/'; }, BASE + 'news/').classList.add('slim', 'gearhome');
       if (days.length) {
         const done = today.d === dayKey() ? today.n : 0;
         add('small', 'goal', "Today's goal");
@@ -6079,6 +6095,8 @@
     if (set !== GUIDE) { if (S.set === GUIDE && !S.page && guideOpen) collapseSheet(); guideOpen = false; } // the tall Guides panel does not follow to the next tab
     S.set = set;
     S.page = null;
+    { const h = $('page').querySelector(':scope > .home'); if (h) h.remove(); } // left the home: its heading and links do not stay behind
+    syncHead();
     document.body.classList.remove('page', 'detail', 'static');
     document.documentElement.classList.add('tt-app');
     document.body.classList.toggle('lists', isList(set));
