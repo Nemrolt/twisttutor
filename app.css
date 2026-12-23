@@ -1202,12 +1202,13 @@ body.page #page:has(> .home) { padding: 0; }
 .pzbtn { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 6px 0; background: none; border: 0; color: inherit; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
 .glyph { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
 .pzbtn .glyph { width: 72px; height: 72px; max-width: 100%; }
-#puzzles .pzbtn.on, #puzzles .pzbtn:hover { color: #FFD14A; }
+#puzzles .pzbtn.on { color: #FFD14A; }
+#puzzles .pzbtn:hover:not(.on) { color: #FFF1C2; }
 .pzname { display: block; font-family: var(--head); font-weight: 700; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -.05em; line-height: 1.1; color: #FFD14A; }
 .pzcourses { display: flex; flex-direction: column; margin-top: 14px; }
 .pzcourses > * { display: flex; align-items: center; min-height: 48px; padding: 8px 0; background: none; border: 0; border-bottom: 2px solid #3A4668; color: #fff; font: inherit; font-size: 20px; text-align: left; text-decoration: none; cursor: pointer; }
 .pzcourses > *:hover { color: #FFD14A; }
-.doors-band { max-width: none; padding: 90px 0 0; }
+.doors-band { max-width: none; padding: 0; }
 .doorshead { width: 100%; max-width: 1320px; margin: 0 auto !important; padding: 0 32px 40px; }
 .doors { display: flex; flex-wrap: wrap; }
 .door { flex: 1 1 300px; min-width: 0; height: 520px; display: flex; flex-direction: column; padding: 24px clamp(20px, 2.8vw, 40px) 36px; overflow: hidden; border: 0; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: flex-grow .5s cubic-bezier(.3, .8, .25, 1); }
@@ -1284,7 +1285,7 @@ body.learnpick #list #setpick small { display: block; }
   .pzleft, .pzright { flex-basis: 100%; min-height: 0; }
   .pzbtn { font-size: 13px; gap: 5px; }
   .pzbtn .glyph { width: 44px; height: 44px; }
-  .doors-band { padding: 46px 0 0; }
+  .doors-band { padding: 0; }
   .herobar .trail { flex-basis: 100%; text-align: center; margin-bottom: -6px; }
   .doorshead { padding: 0 20px 26px; }
   .door { flex-basis: 100%; height: 300px; padding: 16px 20px 24px; }
@@ -1818,3 +1819,23 @@ body.playflow .padkeys.worded .btn small { max-width: 100%; hyphens: auto; overf
   body.playflow .padkeys.worded .btn { padding: 10px 3px; }
 }
 @media (max-width: 380px) { body.playflow .padkeys.worded .btn small { font-size: 13px; } }
+
+/* the doors: the news cube floats while the pointer is on its door */
+@keyframes floatcube { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+@media (prefers-reduced-motion: no-preference) { .d-news:hover .topcube, .d-news:focus-visible .topcube { animation: floatcube 1.6s ease-in-out infinite; } }
+.zero { font-variant-numeric: tabular-nums; }
+
+/* course step: the examples as picture buttons under the text */
+.stepcases { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+.stepcases .card { position: relative; padding: 12px 8px 14px; border-radius: 16px; border: 2px solid transparent; background: var(--panel2); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; line-height: 1.25; }
+.stepcases .card canvas { width: 104px; height: 104px; margin: 0 auto 6px; }
+.stepcases .card:hover { border-color: var(--line); }
+.stepcases .card.on { border-color: var(--accent); background: var(--panel); }
+.stepcases .card .star { font-size: 20px; }
+@media (max-width: 700px) { .stepcases { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } .stepcases .card canvas { width: 88px; height: 88px; } }
+
+body.flow #casetabs { display: block; }
+#casetabs .stepcases { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; margin: 0 0 6px; }
+#casetabs .stepcases .card { padding: 8px 6px 10px; font-size: 15px; }
+#casetabs .stepcases .card canvas { width: 76px; height: 76px; margin-bottom: 4px; }
+@media (max-width: 700px) { #casetabs .stepcases { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); } }

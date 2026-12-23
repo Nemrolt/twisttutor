@@ -4042,6 +4042,20 @@
 
   // ---------- Home ----------
   // a small cube that draws itself (the site's own renderer); o: { state, scheme, mask, glow, yaw, pitch, zoom }
+  // Course pages on a wide screen: the 3D cube follows the text, but stops above the bands under the lesson (it must never lie on top of them)
+  (() => {
+    const cases = document.getElementById('cases'), stage = document.getElementById('stage');
+    if (!cases || !stage || !window.ResizeObserver) return;
+    let last = '';
+    const fit = () => {
+      const band = document.body.classList.contains('flow') && window.innerWidth > 900 ? document.getElementById('courseend') : null, main = stage.parentNode;
+      const v = band && band.offsetHeight ? Math.max(0, Math.round(main.getBoundingClientRect().bottom - parseFloat(getComputedStyle(main).paddingBottom) - band.getBoundingClientRect().top)) + 'px' : '';
+      if (v !== last) { last = v; stage.style.marginBottom = v; }
+    };
+    const ro = new ResizeObserver(fit); ro.observe(cases); ro.observe(stage.parentNode);
+    new MutationObserver(fit).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', fit);
+  })();
   function cubePic(cv, o) {
     cv._o = o;
     const draw = () => {
@@ -4282,14 +4296,21 @@
     for (const f of LEARN_FAMS.filter((x) => coursesOf(x).flat().length)) {
       const b = press(grid, 'pzbtn notr', () => show(f), '');
       b.innerHTML = glyph(f) + '<span>' + f + '</span>';
-      b.onmouseenter = b.onfocus = () => show(f);
       picks.push([f, b]);
     }
     show('3x3');
 
     // ----- what next: three doors -----
-    const doors = add('div', 'band doors-band'), dh = add('h2', 'doorshead', 'What do you want to do today?', doors), row = add('div', 'doors', '', doors);
-    dh.id = 'doorshead';
+    const doors = add('div', 'band doors-band'), row = add('div', 'doors', '', doors);
+    // while the pointer (or the keyboard focus) is on a door, its picture moves; it stops when the pointer leaves
+    const lively = (a, frame, rest) => {
+      let id = 0, t0 = 0;
+      const tick = (now) => { if (!t0) t0 = now; frame((now - t0) / 1000); id = requestAnimationFrame(tick); };
+      const on = () => { if (id || stillMotion.matches) return; t0 = 0; id = requestAnimationFrame(tick); };
+      const off = () => { if (!id) return; cancelAnimationFrame(id); id = 0; rest(); };
+      a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+      a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
+    };
     const door = (cls, go, href, title, text) => {
       const a = press(row, 'door ' + cls, go, href), art = add('span', 'art', '', a);
       art.setAttribute('aria-hidden', 'true');
@@ -4297,18 +4318,24 @@
       add('span', 'dtext', text, a);
       return art;
     };
-    door('d-timer', () => selectSet(TIMER), toTool('TIMER'), 'Timer', 'Mix up your cube and beat your best time.').innerHTML = '<span class="zero notr">0.00</span>';
+    const zart = door('d-timer', () => selectSet(TIMER), toTool('TIMER'), 'Timer', 'Mix up your cube and beat your best time.');
+    zart.innerHTML = '<span class="zero notr">0.00</span>';
+    { const z = zart.firstChild; lively(zart.parentNode, (s) => { z.textContent = Math.min(20, s).toFixed(2); }, () => { z.textContent = '0.00'; }); } // runs to 20 seconds, then waits
     const art = door('d-news', news, BASE + 'news/', 'Cubing news', 'Competitions, records and new puzzles');
     cubePic(add('canvas', 'topcube', '', art), { state: stateOf(''), zoom: 0.95 });
     art.insertAdjacentHTML('beforeend', '<svg class="podium" viewBox="0 0 280 160"><path d="M3 157V72h91V3h92v95h91v59zM94 72v85M186 98v59"/><g class="notr"><text x="140" y="96">1</text><text x="49" y="128">2</text><text x="231" y="141">3</text></g></svg>');
     if (gearOn()) {
       const trio = door('d-gear', () => openGear('home'), to('buying-guide/'), 'Which cube should I buy?', 'Cubes, timers and more, for every level');
       trio.classList.add('trio');
-      cubePic(add('canvas', '', '', trio), { state: stateOf(''), zoom: 0.95 });
+      const spin = [add('canvas', '', '', trio)];
+      cubePic(spin[0], { state: stateOf(''), zoom: 0.95 });
       for (const p of ['Pyraminx', 'Megaminx']) {
         const cv = add('canvas', '', '', trio);
-        try { cubePic(cv, { model: Z.start(p, [], '', false), zoom: 0.95 }); } catch (e) { cv.remove(); }
+        try { cubePic(cv, { model: Z.start(p, [], '', false), zoom: 0.95 }); spin.push(cv); } catch (e) { cv.remove(); }
       }
+      const yaw0 = spin.map((cv) => cv._o.yaw);
+      lively(trio.parentNode, (s) => { spin.forEach((cv, i) => { cv._o.yaw = (yaw0[i] === undefined ? (cv._o.model ? 0 : -0.62) : yaw0[i]) + s * 1.6; cv._draw(); }); },
+        () => { spin.forEach((cv, i) => { cv._o.yaw = yaw0[i]; cv._draw(); }); });
     }
     box.appendChild(wrap);
   }
@@ -6276,7 +6303,7 @@
     if (tl !== last) return tl;
     const tf = String(tr(full)); return tf !== full ? tf.split(/\s*[·・]\s*/).pop() : last;
   };
-  const openPics = new Set(); // the pictures the learner has opened (this visit)
+  const shutPics = new Set(); // pictures are open at first; these are the ones the learner has closed (this visit)
   const PIC_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
   function shareItem(name) {
     const link = itemLink(S.set);
@@ -6329,7 +6356,7 @@
     const row = el('div', 'steprow');
     el('small', '', done + ' of ' + CS.g.length + ' steps done', row);
     if (done === CS.g.length) { const cb = el('button', 'btn', 'Your certificate', row); cb.type = 'button'; cb.onclick = () => certificate(CS); }
-    // the text of the step; its pictures open on a tap
+    // the text of the step; its pictures are shown, and close on a tap
     const text = el('div', 'lesson steptext'), folds = [];
     if (g.vtop) videoButtons(text, g.vtop, null, g.vtop[0].label || 'Watch this step');
     (g.t || []).forEach((t, i) => {
@@ -6343,8 +6370,8 @@
       b.type = 'button';
       b.innerHTML = PIC_ICON + '<span></span>';
       w.append(...nodes);
-      const set = (open) => { w.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.lastChild.textContent = open ? (anim ? 'Hide moves' : 'Hide pictures') : anim ? 'Show moves' : 'Show pictures'; if (open) openPics.add(key); else openPics.delete(key); };
-      set(openPics.has(key));
+      const set = (open) => { w.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.lastChild.textContent = open ? (anim ? 'Hide moves' : 'Hide pictures') : anim ? 'Show moves' : 'Show pictures'; if (open) shutPics.delete(key); else shutPics.add(key); };
+      set(!shutPics.has(key));
       b.onclick = () => { set(w.hidden); sync(); };
       folds.push({ set, w });
     });
@@ -6357,12 +6384,21 @@
       sync();
     }
     if (g.v) videoButtons(text, g.v, null, g.v[0].label || 'Watch this step');
-    // the examples of this step: a row of names above the 3D cube
-    const tabs = $('casetabs');
-    if (g.c.length > 1) for (const k of g.c) {
-      const b = el('button', 'casetab' + (k === S.kase ? ' on' : ''), k.n, tabs);
-      b.type = 'button';
-      b.onclick = () => { selectCase(k, g.n, b); showDetail(); };
+    // the examples of this step: a picture button for each one, above the 3D cube; a tap shows it on the cube
+    if (g.c.length > 1) {
+      const grid = el('div', 'grid stepcases', '', $('casetabs'));
+      for (const k of g.c) {
+        const card = el('button', 'card' + (k === S.kase ? ' on' : ''), '', grid), cv = document.createElement('canvas'), star = document.createElement('span'), isFav = favs.has(favKey(k));
+        card.type = 'button';
+        cv._kase = k;
+        star.className = 'star' + (isFav ? ' on' : '');
+        star.textContent = isFav ? '★' : '☆';
+        star.title = isFav ? 'Remove from favourites' : 'Add to favourites';
+        star.onclick = (e) => { e.preventDefault(); e.stopPropagation(); toggleFav(k); };
+        card.append(cv, k.n, star);
+        card.onclick = () => { selectCase(k, g.n, card); showDetail(); };
+        if (observer) observer.observe(cv); else drawThumb(cv);
+      }
     }
     if (g.tool) box.appendChild(courseTool(g.tool));
     const foot = el('div', 'lesson foot steplinks');
