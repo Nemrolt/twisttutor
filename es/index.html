@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Cursos gratis paso a paso, 4207 algoritmos, entrenador, cronómetro y solucionador con cámara para el cubo de Rubik, 2x2, Pyraminx y más.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/">
@@ -40,7 +40,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -48,20 +48,24 @@
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" href="../icon.png">
-<script src="../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../v/1bde6c61/lang/es.js">
+<script src="../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../v/d19c57dd/lang/es.js">
 <link rel="preload" as="script" href="../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../es/" title="Home"><img src="../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><h1>Aprende el cubo de Rubik y otros puzles gratis</h1><p class="lead">Cursos gratis paso a paso, 4207 algoritmos, entrenador, cronómetro y solucionador con cámara para el cubo de Rubik, 2x2, Pyraminx y más.</p>
 <h2>Cursos</h2><ul class="links"><li><a href="../es/3x3/beginner/">Curso para principiantes</a> · ¿Nunca has resuelto un cubo? Empieza aquí y aprende a resolverlo capa por capa.</li><li><a href="../es/3x3/cfop/">Método CFOP</a> · ¿Ya sabes resolverlo y quieres ser más rápido? Este es el siguiente paso habitual.</li><li><a href="../es/3x3/roux/">Método Roux</a> · Dos bloques a los lados y luego la capa de arriba. Menos giros que CFOP y casi sin girar el cubo entero.</li><li><a href="../es/3x3/blindfolded/">Resolver a ciegas</a> · Mira el cubo una vez, memorízalo y luego resuélvelo con los ojos cerrados.</li><li><a href="../es/2x2/beginner/">Curso 2x2</a> · Resuelve el 2x2 en tres pasos.</li><li><a href="../es/4x4/beginner/">Curso 4x4</a> · Convierte el 4x4 en un 3x3 y luego resuélvelo como uno. No necesitas un 3x3 para eso.</li><li><a href="../es/4x4/yau/">Método Yau</a> · Después del curso: 2 trucos para ir más rápido con el método Yau.</li><li><a href="../es/5x5/beginner/">Curso 5x5</a> · Convierte el 5x5 en un 3x3 y luego resuélvelo como uno. No necesitas ningún otro curso antes.</li><li><a href="../es/6x6/beginner/">Curso de 6x6</a> · Convierte el 6x6 en un 3x3 y luego resuélvelo como uno, con los arreglos de paridad. No necesitas ningún otro curso antes.</li><li><a href="../es/pyraminx/beginner/">Curso de Pyraminx</a> · Más fácil que el 3x3: mucha gente lo resuelve el primer día.</li><li><a href="../es/pyraminx/1-flip/">Método 1-Flip</a> · Después del curso: una forma más rápida que empieza por arriba.</li><li><a href="../es/skewb/beginner/">Curso de Skewb</a> · Un cubo que gira alrededor de sus esquinas. Primero un lado, luego las esquinas de arriba y después los centros.</li><li><a href="../es/megaminx/beginner/">Curso de Megaminx</a> · Doce caras, hechas una a una, empezando por el blanco.</li><li><a href="../es/megaminx/s2l/">Megaminx S2L</a> · Después del curso: un orden claro para la parte del medio, sin algoritmos nuevos.</li><li><a href="../es/square-1/beginner/">Curso de Square-1</a> · Un puzle que cambia de forma. Primero de vuelta a un cubo, luego los colores.</li><li><a href="../es/square-1/vandenbergh/">Método Vandenbergh</a> · Después del curso: los mismos pasos, cada uno de una sola vez.</li><li><a href="../es/clock/beginner/">Curso de Rubik's Clock</a> · 18 relojes pequeños en dos lados. Aprende a poner cada reloj en las 12.</li></ul>
@@ -70,7 +74,7 @@
 <h2>Herramientas</h2><ul class="links"><li><a href="../es/timer/">Cronómetro para el cubo de Rubik con mezclas</a> · Un cronómetro gratis para speedcubing con mezclas para el 3x3 y otros nueve puzles, medias de 5 y 12, y tus tiempos guardados en tu dispositivo.</li><li><a href="../es/solver/">Solucionador del cubo de Rubik</a> · Enseña el cubo a la cámara o introduce los colores y obtén la solución paso a paso.</li><li><a href="../es/cross-solver/">Solucionador de la cruz</a> · Coloca las aristas blancas como en tu cubo y mira el camino más corto para hacer la cruz, movimiento a movimiento.</li><li><a href="../es/trainer/">Entrenador de algoritmos</a> · Un entrenador gratis que te pregunta los casos que aprendes justo antes de que los olvides.</li><li><a href="../es/move-practice/">Practica los movimientos</a> · Practica las letras de los movimientos con un cubo que gira hasta sabértelas de memoria.</li><li><a href="../es/free-play/">Simulador del cubo de Rubik online</a> · Un cubo virtual gratis: gíralo con botones o arrastrando, mézclalo y resuélvelo.</li><li><a href="../es/solve-analysis/">Análisis de resolución</a> · Introduce la mezcla y tu solución y mira los movimientos de cada paso de CFOP: cruz, los cuatro pares, OLL y PLL.</li><li><a href="../es/find-my-case/">Encuentra mi caso</a></li><li><a href="../es/challenge/">Reta a un amigo</a></li><li><a href="../es/notation/">Notación</a></li><li><a href="../es/3x3/methods/">Métodos</a></li></ul>
 <h2>Guía de compra</h2><p><a href="../es/buying-guide/">Qué cubo comprar: guía de compra de speedcubes</a></p>
 <p><a href="../news/">Noticias de cubos</a> · Competiciones, récords y nuevos puzles (en inglés)</p>
-<p><a href="../es/the-cube/">Sobre el cubo</a> · Historia, récords y speedcubing, en palabras simples</p><footer><p><a href="../es/about/">Sobre nosotros</a><a href="../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../es/contact/">Contacto</a><a href="../es/privacy/">Privacidad</a><a href="../es/site-notice/">Aviso legal</a><a href="../news/">Noticias de cubos</a><a href="../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../" hreflang="en" lang="en">English</a> <a href="../de/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../pt/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../ja/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<p><a href="../es/the-cube/">Sobre el cubo</a> · Historia, récords y speedcubing, en palabras simples</p></div>
 <p id="pagehead">Aprende el cubo de Rubik y otros puzles gratis</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -108,5 +112,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../news/">Noticias de cubos</a><a href="../es/buying-guide/">¿Qué cubo comprar?</a><a href="../es/the-cube/">Sobre el cubo</a><a href="../es/about/">Sobre nosotros</a><a href="../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../es/contact/">Contacto</a><a href="../es/privacy/">Privacidad</a><a href="../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../" hreflang="en" lang="en" data-lang="en">English</a><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../es/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

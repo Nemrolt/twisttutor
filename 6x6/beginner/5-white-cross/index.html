@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Step 5 of the 6x6 course: Goal: a white plus sign on top. Each white edge must also match the centre colour of the side next to it.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/6x6/beginner/5-white-cross/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,25 +47,29 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../../">Home</a> › <a href="../../../6x6/">6x6</a> › <a href="../../../6x6/beginner/">6x6 course</a> › <span aria-current="page">The white cross: 6x6 course, Step 5</span></nav><h1>The white cross: 6x6 course, Step 5</h1><p>Goal: a white plus sign on top. Each white edge must also match the centre colour of the side next to it.</p><p>From now on, turn only the outer layers: R, U, F, L, D and B. No wide turns and no inner turns.</p><p>Now your 6x6 works like a 3x3. Each big centre of 16 pieces is one centre. Each edge of 4 pieces is one edge.</p><p>Edges have 2 colours. Corners have 3 colours. The big centre of each side tells you the colour of that side. Outer turns never move it.</p><p>Hold the cube with the white centre on top.</p><p>Look first: is a white edge already on top, in its right place? White faces up, and its other colour matches the centre next to it. Leave it there. If all 4 are like that, this step is already done.</p><p>Find an edge with white on it in the bottom layer. Look at its other colour.</p><p>Turn the bottom layer until that edge is right under the centre with the same colour.</p><p>Now turn that side twice. The edge comes up to the top, next to the white centre.</p><p>Did it come up with white facing out to the side? Then it is flipped. Hold it at the front and do F U' R U. Now white faces up.</p><p>Is a white edge in the middle layer? Turn the cube so it is at the front right. Do R' D' R. Now it is in the bottom layer. Go on as above.</p><p>Is a white edge on top, but in the wrong place? Turn that side twice. Now it is in the bottom layer. Go on as above.</p><p>Do this for all 4 white edges. Always check both colours of each edge.</p><p>Does a white edge not fit next to its centre, even though the others do? Then 2 centres are in the wrong places. Go back to step 3 and check the colours. Those moves keep your edges joined.</p>
 <div class="pics"><figure><img src="../../../pics/6x6/beginner/5-white-cross-1.svg" alt="goal: the white cross" width="72" height="72" loading="lazy" decoding="async"><figcaption>goal: the white cross</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-2.svg" alt="edge: 2 colours" width="72" height="72" loading="lazy" decoding="async"><figcaption>edge: 2 colours</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-3.svg" alt="corner: 3 colours" width="72" height="72" loading="lazy" decoding="async"><figcaption>corner: 3 colours</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-4.svg" alt="centres" width="72" height="72" loading="lazy" decoding="async"><figcaption>centres</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-5.svg" alt="turn the bottom" width="72" height="72" loading="lazy" decoding="async"><figcaption>turn the bottom</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-6.svg" alt="under its colour" width="72" height="72" loading="lazy" decoding="async"><figcaption>under its colour</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-7.svg" alt="F2" width="72" height="72" loading="lazy" decoding="async"><figcaption>F2</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-8.svg" alt="done" width="72" height="72" loading="lazy" decoding="async"><figcaption>done</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-9.svg" alt="flipped" width="72" height="72" loading="lazy" decoding="async"><figcaption>flipped</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-10.svg" alt="after F U' R U" width="72" height="72" loading="lazy" decoding="async"><figcaption>after F U' R U</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-11.svg" alt="R' D' R" width="72" height="72" loading="lazy" decoding="async"><figcaption>R' D' R</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-12.svg" alt="now in the bottom layer" width="72" height="72" loading="lazy" decoding="async"><figcaption>now in the bottom layer</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-13.svg" alt="wrong place" width="72" height="72" loading="lazy" decoding="async"><figcaption>wrong place</figcaption></figure><figure><img src="../../../pics/6x6/beginner/5-white-cross-14.svg" alt="after R2" width="72" height="72" loading="lazy" decoding="async"><figcaption>after R2</figcaption></figure></div>
 <ul><li><b>Edge in the bottom</b>: <code class="notr">D' F2</code> · Turn the bottom until the edge is under its colour (here D'). Then turn that side twice (F2).</li><li><b>It came up flipped</b>: <code class="notr">F U' R U</code> · White faces you, not up. F U' R U turns it the right way.</li><li><b>Edge in the middle layer</b>: <code class="notr">R' D' R</code> · R' D' R moves it down into the bottom layer. Then solve it like the first example.</li><li><b>On top, wrong place</b>: <code class="notr">R2</code> · Turn that side twice (R2). Now the edge is in the bottom layer.</li></ul>
 <p>Watch the video in the app (it loads only when you tap it).</p>
-<p>‹ Previous: <a href="../../../6x6/beginner/4-edges/">The edges</a> · Next: <a href="../../../6x6/beginner/6-white-corners/">The white corners</a> ›</p><p><a href="../../../6x6/beginner/">Back to the whole course</a></p><footer><p><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a><a href="../../../news/">Cubing news</a><a href="../../../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../../../de/6x6/beginner/5-white-cross/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/6x6/beginner/5-white-cross/" hreflang="es" lang="es">Español</a> <a href="../../../pt/6x6/beginner/5-white-cross/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/6x6/beginner/5-white-cross/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/6x6/beginner/5-white-cross/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/6x6/beginner/5-white-cross/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/6x6/beginner/5-white-cross/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<p>‹ Previous: <a href="../../../6x6/beginner/4-edges/">The edges</a> · Next: <a href="../../../6x6/beginner/6-white-corners/">The white corners</a> ›</p><p><a href="../../../6x6/beginner/">Back to the whole course</a></p></div>
 <p id="pagehead">The white cross: 6x6 course, Step 5</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -103,5 +107,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Cubing news</a><a href="../../../buying-guide/">Which cube should I buy?</a><a href="../../../the-cube/">About the cube</a><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../../../6x6/beginner/5-white-cross/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../../../de/6x6/beginner/5-white-cross/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/6x6/beginner/5-white-cross/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/6x6/beginner/5-white-cross/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/6x6/beginner/5-white-cross/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/6x6/beginner/5-white-cross/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/6x6/beginner/5-white-cross/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/6x6/beginner/5-white-cross/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

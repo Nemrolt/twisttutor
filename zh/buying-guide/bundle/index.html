@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="套装把几个魔方，或者计时器和垫子，放在一个盒子里。它们很受欢迎，常作为礼物，也用来低成本地尝试几个 WCA 项目。商店很坦率地说，便宜的多魔方盒装比不上它们更好的竞速魔方，其中一些魔方需要上润滑油才能转得好。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/buying-guide/bundle/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/4c1cd80f/lang/zh.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/buying-guide/">选购指南</a> › <span aria-current="page">套装和礼盒：新手和速拧玩家的最佳选择</span></nav><h1>套装和礼盒：新手和速拧玩家的最佳选择</h1><p>套装把几个魔方，或者计时器和垫子，放在一个盒子里。它们很受欢迎，常作为礼物，也用来低成本地尝试几个 WCA 项目。商店很坦率地说，便宜的多魔方盒装比不上它们更好的竞速魔方，其中一些魔方需要上润滑油才能转得好。</p><p>买之前请查看内容：有些套装写明了具体的魔方型号，有些只写“2x2 到 5x5”。对新手来说，带磁力的套装通常是更好的选择。对打算参加比赛的人来说，Speed Stacks G5 计时器和垫子套装符合从 2027 年 1 月 2 日起比赛所用的设备。</p>
 <h2>我们的推荐</h2>
@@ -68,7 +72,7 @@
 <section id="cuboss-competition-package-most-popular-events"><h3 class="notr">Competition Package - Most Popular Events</h3><p>Cuboss 出售这个首次比赛套装，里面有 MoYu RS2M Evolution、RS3M V5、RS Skewb M、RS Pyraminx M、润滑油和一本指南；买家喜欢其中的 3x3，但觉得 2x2 有点发空，指南也过时了。</p></section>
 <section id="cuboss-speedcubing-kit-starter"><h3 class="notr">Speedcubing Kit - Starter</h3><p>Cuboss 出售这个入门套装，里面有一个 MoYu RS3 M、Luboss Drive 润滑油、一个 QiYi 计时器、一块 QiYi 垫子和教程。</p></section>
 <section id="cuboss-speedcubing-kit-cubes-accessories"><h3 class="notr">Speedcubing Kit - Cubes &amp; Accessories</h3><p>Cuboss 出售这个礼品套装，里面有四个没有写明型号的不同尺寸魔方、润滑油、一个 QiYi 计时器、垫子和教程；买家说这些魔方用来入门没问题，但品质不是顶级。</p></section>
-<section id="cuboss-qiyi-timer-mat"><h3 class="notr">Qiyi Timer &amp; Mat</h3><p>Cuboss 把 QiYi 计时器和 QiYi 垫子一起作为便宜的练习套装出售；买家称它性价比高，比手机计时器应用好得多。</p></section><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a><a href="../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../buying-guide/bundle/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/bundle/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/bundle/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/bundle/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/bundle/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/bundle/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/buying-guide/bundle/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<section id="cuboss-qiyi-timer-mat"><h3 class="notr">Qiyi Timer &amp; Mat</h3><p>Cuboss 把 QiYi 计时器和 QiYi 垫子一起作为便宜的练习套装出售；买家称它性价比高，比手机计时器应用好得多。</p></section></div>
 <p id="pagehead">套装和礼盒：新手和速拧玩家的最佳选择</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -106,5 +110,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">魔方新闻</a><a href="../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../zh/the-cube/">关于魔方</a><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../buying-guide/bundle/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/bundle/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/bundle/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/bundle/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/bundle/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/bundle/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/bundle/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../ja/buying-guide/bundle/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

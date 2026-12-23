@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="练习时，任何计时器都可以。很多人只是用手机或电脑上的免费计时器给自己计时。感应片计时器增添了比赛的感觉：你把手放在感应片上启动和停止它。蓝牙计时器还会把你的成绩发送到应用，但 GAN 的蓝牙计时器只适用于 GAN 的垫子。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/buying-guide/timer/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/4c1cd80f/lang/zh.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/buying-guide/">选购指南</a> › <span aria-current="page">计时器：新手和速拧玩家的最佳选择</span></nav><h1>计时器：新手和速拧玩家的最佳选择</h1><p>练习时，任何计时器都可以。很多人只是用手机或电脑上的免费计时器给自己计时。感应片计时器增添了比赛的感觉：你把手放在感应片上启动和停止它。蓝牙计时器还会把你的成绩发送到应用，但 GAN 的蓝牙计时器只适用于 GAN 的垫子。</p><p>比赛的规则正在变化。从 2027 年 1 月 2 日起，WCA 比赛要求计时器设为 4-Pad 模式，实际上就是 Speed Stacks G5。较旧的 G3 和 G4 计时器没有 4-Pad 模式，G5 计时器也不适用于 G3/G4 垫子，所以想完全按比赛的方式练习的人需要一个 G5 计时器和一块 G5 垫子。其他品牌的计时器是练习用计时器：2019 年，WCA 取消了用 YuXin 计时器计时的轮次的成绩。</p>
 <h2>我们的推荐</h2>
@@ -66,7 +70,7 @@
 <section id="speed-stacks-g3-g4-stackmat-pro-timer"><h3 class="notr">StackMat Pro Timer Gen 3 / Gen 4</h3><p>之前的 Speed Stacks 比赛计时器，已被 G5 取代，没有比赛从 2027 年起要求的 4-Pad 模式。</p><p>已经拥有的用户用于在家练习；不要为了比赛再买新的。</p><table><tr><th>类型</th><td>感应片计时器，2 个感应片，中间有重置按钮</td></tr><tr><th>4-Pad 模式</th><td>否</td></tr><tr><th>精度</th><td>0.001 s（G4，Atoutcubes）</td></tr><tr><th>显示屏</th><td>可连接显示屏</td></tr></table><ul><li>+ G4：灵敏的手掌感应片和倾斜的触摸传感器</li><li>+ G4 比 G3 有升级</li><li>+ 固定在垫子上，可连接显示屏</li></ul><ul><li>− 没有 4-Pad 模式，而 WCA 比赛从 2027 年 1 月 2 日起要求使用</li><li>− 已被 Speed Stacks G5 取代</li><li>− G5 垫子不适用于 G3/G4 计时器</li><li>− G4 Pro 被认为很贵</li></ul></section>
 <section id="yuxin-speed-cube-timer-new-version"><h3 class="notr">YuXin Speed Cube Timer New Version</h3><p>一款便宜的练习计时器，可靠性记录不佳，也提醒大家比赛中只有获批的计时器才算数。</p></section>
 <section id="shengshou-timer"><h3 class="notr">ShengShou Timer</h3><p>SpeedCubeShop 出售这款平价的 ShengShou 练习计时器，在那里平均 4.65 分（满分 5 分），共 46 条评价；不是比赛计时器。</p></section>
-<section id="moyu-timer"><h3 class="notr">MoYu Timer (White)</h3><p>Cubezz 出售这款便宜的 MoYu 练习计时器，用两颗纽扣电池，带用于固定在垫子上的感应片；它没有评价，也不是比赛计时器。</p></section><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a><a href="../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../buying-guide/timer/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/timer/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/timer/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/timer/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/timer/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/timer/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/buying-guide/timer/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<section id="moyu-timer"><h3 class="notr">MoYu Timer (White)</h3><p>Cubezz 出售这款便宜的 MoYu 练习计时器，用两颗纽扣电池，带用于固定在垫子上的感应片；它没有评价，也不是比赛计时器。</p></section></div>
 <p id="pagehead">计时器：新手和速拧玩家的最佳选择</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -104,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">魔方新闻</a><a href="../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../zh/the-cube/">关于魔方</a><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../buying-guide/timer/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/timer/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/timer/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/timer/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/timer/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/timer/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/timer/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../ja/buying-guide/timer/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

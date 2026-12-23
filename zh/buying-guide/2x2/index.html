@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="2x2 的主要区别在尺寸、磁铁和调节。目前大多数竞速 2x2 约为 50-52 mm：GAN 251 M 系列是 51 mm，MoYu WeiPo V5 约 50 mm，稍小一点。核心磁铁（Ball Core：中间的一个小磁力球，把角块拉到位）增加稳定性，帮助各层对齐。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/buying-guide/2x2/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/4c1cd80f/lang/zh.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/buying-guide/">选购指南</a> › <span aria-current="page">2x2 魔方：新手和速拧玩家的最佳选择</span></nav><h1>2x2 魔方：新手和速拧玩家的最佳选择</h1><p>2x2 的主要区别在尺寸、磁铁和调节。目前大多数竞速 2x2 约为 50-52 mm：GAN 251 M 系列是 51 mm，MoYu WeiPo V5 约 50 mm，稍小一点。核心磁铁（Ball Core：中间的一个小磁力球，把角块拉到位）增加稳定性，帮助各层对齐。</p><p>第一个 2x2，Cuboss 员工选的是带磁力的 MoYu RS2 M Evolution，不带磁力的 QiYi QiDi S2 是最便宜的可用之选。YJ MGC Beta 和 QiYi M Pro 多花一点钱就有核心磁铁。在顶端，GAN 251 M 系列和 MoYu WeiPo V5 是两条旗舰产品线；一篇商店文章说，世界前十的 2x2 玩家大多使用 GAN 251 的某个版本。</p><p>WeiPo WRS/WRM 和 YJ MGC V1 及 Elite 等较老的名字都有了较新的替代款。GAN 还出售智能 2x2（GAN 251 M UI，2026）。智能魔方永远不允许用于 WCA 比赛；从 2027 年 1 月 2 日起，连关掉电子元件也不行。</p>
 <h2>我们的推荐</h2>
@@ -63,7 +67,7 @@
 <section id="gan-251-m-pro"><h3 class="notr">GAN251 M Pro (family: Air, Pro, Leap, Leap UV)</h3><p>标准的旗舰 2x2：Cuboss 团队的头号之选，据一篇商店文章，也是大多数顶级玩家使用的。</p><p>认真的竞速玩家和选手；Air 版适合预算更紧的人。</p><table><tr><th>尺寸</th><td>51 mm</td></tr><tr><th>重量</th><td>60 g（Air 约 50 g）</td></tr><tr><th>磁力</th><td>角块和棱块磁铁</td></tr><tr><th>核心磁铁</th><td>Pro、Leap 和 Leap UV；Leap 上更强</td></tr><tr><th>调节</th><td>磁力强度可调（Pro）</td></tr><tr><th>表面处理</th><td>只有 Leap UV 有 UV 涂层</td></tr><tr><th>发布时间</th><td>2021</td></tr></table><ul><li>+ 顺滑的角切</li><li>+ Pro 是受欢迎的万能之选，核心磁铁可调</li><li>+ 评测者说磨合之后它变得又快又可控</li><li>+ 在 Cuboss 上平均 4.8 分（满分 5 分），共 60 条评价</li></ul><ul><li>− Cuboss 评测者给它的性价比评分低于其他方面</li></ul></section>
 <section id="moyu-weipo-v5"><h3 class="notr">MoYu WeiPo V5 2x2 (Magnetic, 20-Magnet Ball-Core, UV)</h3><p>一款紧凑、安静的旗舰 2x2，有 20 磁铁 Ball Core，据一篇商店文章，2x2 世界纪录保持者在用。</p><p>喜欢稍小、快速的 2x2、能接受旗舰价格的有经验玩家。</p><table><tr><th>尺寸</th><td>约 50 mm（据一家商店为 49.8 mm）</td></tr><tr><th>重量</th><td>54 g</td></tr><tr><th>磁力</th><td>有</td></tr><tr><th>核心磁铁</th><td>20 磁铁 Ball Core</td></tr><tr><th>调节</th><td>松紧度</td></tr><tr><th>表面处理</th><td>UV 涂层</td></tr><tr><th>发布时间</th><td>2025</td></tr></table><ul><li>+ 快、顺滑、安静</li><li>+ 可调松紧度</li><li>+ 一段开箱视频称角切非常好</li><li>+ 据一篇商店文章，世界纪录保持者在用</li></ul><ul><li>− 作为 2x2 来说价格偏高</li><li>− 有一位买家觉得它发干，角切很差，直到调松之后才好</li><li>− 目前评价很少；对性价比的看法不一</li></ul></section>
 <section id="qiyi-m-pro-2x2"><h3 class="notr">QiYi M Pro 2x2 (Standard / Ball-Core)</h3><p>一款平价 2x2，可选 Ball Core，被一篇商店文章评为最佳平价之选。</p><p>进入竞速魔方领域的新手，以及想要核心磁铁的预算有限的买家。</p><table><tr><th>尺寸</th><td>50.8 mm</td></tr><tr><th>重量</th><td>65 g</td></tr><tr><th>磁力</th><td>有</td></tr><tr><th>核心磁铁</th><td>仅 Ball-Core 版</td></tr><tr><th>发布时间</th><td>2024</td></tr></table><ul><li>+ 被一篇商店文章评为最佳平价之选</li><li>+ 稳定；比较老的 2x2 有很大提升</li><li>+ 以这个价格来说，手感和可调性都不错</li><li>+ 在 SpeedCubeShop 上平均 4.57 分（满分 5 分），共 30 条评价</li></ul><ul><li>− 有一位评测者反映角块扭转得太频繁</li><li>− 磁力一开始可能觉得太强</li></ul></section>
-<section id="qiyi-qidi-s2"><h3 class="notr">QiYi QiDi S2 2x2</h3><p>一款不带磁力的 2x2，商店推荐它作为最便宜的可用之选，尤其适合孩子。</p><p>纯新手和孩子；经常还原之后再升级到带磁力的型号。</p><table><tr><th>尺寸</th><td>50 mm</td></tr><tr><th>重量</th><td>56 g</td></tr><tr><th>磁力</th><td>无</td></tr><tr><th>发布时间</th><td>2021</td></tr></table><ul><li>+ 顺滑、结实</li><li>+ 不用润滑油也能用</li><li>+ 被推荐为最便宜的可用 2x2</li><li>+ 在 Cuboss 上平均 4.6 分（满分 5 分），共 34 条评价</li></ul><ul><li>− 更适合孩子，不太适合认真的竞速还原</li><li>− 没有磁铁</li></ul></section><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a><a href="../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../buying-guide/2x2/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/2x2/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/2x2/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/2x2/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/2x2/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/2x2/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/buying-guide/2x2/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<section id="qiyi-qidi-s2"><h3 class="notr">QiYi QiDi S2 2x2</h3><p>一款不带磁力的 2x2，商店推荐它作为最便宜的可用之选，尤其适合孩子。</p><p>纯新手和孩子；经常还原之后再升级到带磁力的型号。</p><table><tr><th>尺寸</th><td>50 mm</td></tr><tr><th>重量</th><td>56 g</td></tr><tr><th>磁力</th><td>无</td></tr><tr><th>发布时间</th><td>2021</td></tr></table><ul><li>+ 顺滑、结实</li><li>+ 不用润滑油也能用</li><li>+ 被推荐为最便宜的可用 2x2</li><li>+ 在 Cuboss 上平均 4.6 分（满分 5 分），共 34 条评价</li></ul><ul><li>− 更适合孩子，不太适合认真的竞速还原</li><li>− 没有磁铁</li></ul></section></div>
 <p id="pagehead">2x2 魔方：新手和速拧玩家的最佳选择</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -101,5 +105,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">魔方新闻</a><a href="../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../zh/the-cube/">关于魔方</a><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../buying-guide/2x2/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/2x2/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/2x2/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/2x2/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/2x2/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/2x2/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/2x2/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../ja/buying-guide/2x2/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

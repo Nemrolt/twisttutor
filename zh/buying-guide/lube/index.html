@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="润滑油让魔方转得更顺滑，也会改变它感觉上的速度。主要有三种。硅油润滑油最常见：最持久，对螺丝和弹簧也安全。水基润滑油立刻提速，但几天内就会变干，还可能让金属部件生锈，所以要避开螺丝和弹簧。植物或芦荟基润滑油手感灵活，但可能干得不可预测。不要在同一个魔方里混用水基润滑油和硅油润滑油。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/buying-guide/lube/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/4c1cd80f/lang/zh.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/buying-guide/">选购指南</a> › <span aria-current="page">润滑油：新手和速拧玩家的最佳选择</span></nav><h1>润滑油：新手和速拧玩家的最佳选择</h1><p>润滑油让魔方转得更顺滑，也会改变它感觉上的速度。主要有三种。硅油润滑油最常见：最持久，对螺丝和弹簧也安全。水基润滑油立刻提速，但几天内就会变干，还可能让金属部件生锈，所以要避开螺丝和弹簧。植物或芦荟基润滑油手感灵活，但可能干得不可预测。不要在同一个魔方里混用水基润滑油和硅油润滑油。</p><p>每一类里，润滑油从稀而快到稠而可控不等。各商店用的标准不同：Cubelelo 用 1 到 5 的数字表示重量（1-2 用于块，3 用于块或核心，4-5 只用于核心），而 speedcube.nl 用粘度数值（块上约 10k 求速度，30k-50k 求控制）。这些标准不能互换。常见的入门组合是一瓶稠的和一瓶稀的硅油润滑油，或者一瓶平衡型硅油润滑油加一小瓶快速润滑油。</p><p>千万不要用家用产品，比如 WD-40、凡士林或食用油：它们可能损坏塑料，还会吸灰。先从几滴开始，因为多了的润滑油要去掉，就得重新清洁魔方。对于 MagLev 核心，各来源意见不一：SpeedCubeShop 说只给块上润滑油，不要动核心，而 Cubelelo 给出了 MagLev 核心的步骤。请按厂商的说明书来，对复杂的可调核心要小心，润滑油可能损坏它们。</p>
 <h2>我们的推荐</h2>
@@ -71,7 +75,7 @@
 <section id="gan-lube-i-ii-iii"><h3 class="notr">GAN Lube I Maintenance / II Accel / III Mastery</h3><p>GAN 自己的三款润滑油，有轻、中、重三个等级，商店评分褒贬不一。</p><p>想要厂商自己润滑油的 GAN 用户；其他人有评价更好的选择。</p><table><tr><th>类型</th><td>硅油</td></tr><tr><th>等级</th><td>I 中等，II 很轻，III 重</td></tr><tr><th>瓶子</th><td>18 g，20 x 20 x 75 mm</td></tr></table><ul><li>+ GAN Lube II 是追求速度的很轻的硅油</li><li>+ GAN Lube III 是更重的硅油，增加稳定性和控制</li><li>+ 厂商为 GAN 魔方做了匹配</li></ul><ul><li>− speedcube.nl 上评分褒贬不一，Lube I 约 3.5 星</li><li>− speedcube.nl 上 Lube I 和 II 缺货</li></ul></section>
 <section id="luboss-drive"><h3 class="notr">Luboss Drive</h3><p>Cuboss 出售自己的 Luboss Drive，是一款快速硅油润滑油，比 DNM-37 稠，买家觉得它快而可控；它在那里平均 4.6 分（满分 5 分），共 126 条评价。</p></section>
 <section id="qiyi-xmd-silicone-lubricant"><h3 class="notr">QiYi XMD Silicone Lubricant</h3><p>speedcube.nl 出售 QiYi 自己的 5 ml 硅油润滑油，称它能让魔方更顺滑、更快、更安静。</p></section>
-<section id="cosmic-lube-sampler"><h3 class="notr">Cosmic Lube Sampler</h3><p>SpeedCubeShop 出售它的 Cosmic 系列润滑油的试用装；在那里平均 4.87 分（满分 5 分），共 208 条评价。</p></section><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a><a href="../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../buying-guide/lube/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/lube/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/lube/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/lube/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/lube/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/lube/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/buying-guide/lube/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<section id="cosmic-lube-sampler"><h3 class="notr">Cosmic Lube Sampler</h3><p>SpeedCubeShop 出售它的 Cosmic 系列润滑油的试用装；在那里平均 4.87 分（满分 5 分），共 208 条评价。</p></section></div>
 <p id="pagehead">润滑油：新手和速拧玩家的最佳选择</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -109,5 +113,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">魔方新闻</a><a href="../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../zh/the-cube/">关于魔方</a><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../buying-guide/lube/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/lube/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/lube/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/lube/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/lube/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/lube/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/lube/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../ja/buying-guide/lube/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

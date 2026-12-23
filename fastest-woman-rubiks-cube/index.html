@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="The best 3x3 average by a woman is 4.22 seconds by Yunzhi Lian; the best single is 3.24 seconds by Qixian Cao. Why the WCA keeps no separate women's records.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/fastest-woman-rubiks-cube/">
@@ -40,7 +40,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -48,19 +48,23 @@
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" href="../icon.png">
-<script src="../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../v/03535645/i18n.js">
+<script src="../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../v/875b0164/i18n.js">
 <link rel="preload" as="script" href="../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../" title="Home"><img src="../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../">Home</a> › <a href="../the-cube/">About the cube</a> › <span aria-current="page">The fastest woman on the Rubik's Cube</span></nav><h1>The fastest woman on the Rubik's Cube</h1><p class="checked"><time datetime="2026-12-22">Facts checked: 22 December 2026</time></p>
 <p>Who is the fastest woman on the Rubik's Cube? It depends on how you count: the best <b>average</b> of five solves, or the best <b>single</b> solve. Right now, two different speedcubers are first.</p>
@@ -92,7 +96,7 @@
 <h2>Try it yourself</h2>
 <ul><li>How fast is your average of five? Use the <a href="../timer/">Rubik's Cube timer</a>.</li><li>Still learning? Start with the <a href="../3x3/beginner/">beginner course</a>.</li><li>The fastest single solve ever: <a href="../rubiks-cube-world-record/">The Rubik's Cube world record</a>.</li></ul>
 <h2>Sources</h2><ul class="srcs notr"><li><a href="https://www.worldcubeassociation.org/persons/2025LIAN01">WCA, results of Yunzhi Lian</a></li><li><a href="https://www.worldcubeassociation.org/persons/2025LIAN01">WCA, Yunzhi Lian and the competitions Deqing Winter 2026, Nanchang Winter 2026, Wuhan Crimson Autumn 2026, Guangzhou GraDUAL 3x3 IV 2026</a></li><li><a href="https://www.worldcubeassociation.org/results/rankings/333/average">WCA rankings, 3x3 average and single, filter &quot;Female&quot; (read by hand)</a></li><li><a href="https://www.worldcubeassociation.org/regulations/">WCA Regulations, version 1 April 2026</a></li><li><a href="https://www.ctvnews.ca/lifestyle/article/6-year-old-chinese-girl-sets-womens-rubiks-cube-speed-record">AP via CTV News, &quot;A Rubik's cube speed record was just set by a 6-year-old&quot; (23 Sep 2026)</a></li><li><a href="https://globalnews.ca/news/12070453/rubiks-cube-record-lian-yunzhi-china/">Global News, &quot;6-year-old girl from China breaks women's Rubik's Cube speed record&quot; (23 Sep 2026)</a></li><li><a href="https://www.worldcubeassociation.org/persons/2023CAOQ01">WCA, results of Qixian Cao</a></li><li><a href="https://www.worldcubeassociation.org/competitions/HangzhouWinter2025">WCA, Hangzhou Winter 2025</a></li><li>WCA, published scrambles of Nanchang Winter 2026 and other rounds</li></ul>
-<div class="finenote"><p><i>Why no photos? We only show pictures we have the rights to. Many people in these stories are children, so we do not show photos of them.</i></p><p><i>Rubik's Cube is a brand name of its owner. TwistMentor is a free learning site and is not connected to the brand or to the World Cube Association.</i></p></div><footer><p><a href="../about/">About</a><a href="../how-we-make-this/">How we make this</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../site-notice/">Site notice</a><a href="../news/">Cubing news</a><a href="../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../de/fastest-woman-rubiks-cube/" hreflang="de" lang="de">Deutsch</a> <a href="../es/fastest-woman-rubiks-cube/" hreflang="es" lang="es">Español</a> <a href="../pt/fastest-woman-rubiks-cube/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../vi/fastest-woman-rubiks-cube/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../hi/fastest-woman-rubiks-cube/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../zh/fastest-woman-rubiks-cube/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../ja/fastest-woman-rubiks-cube/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<div class="finenote"><p><i>Why no photos? We only show pictures we have the rights to. Many people in these stories are children, so we do not show photos of them.</i></p><p><i>Rubik's Cube is a brand name of its owner. TwistMentor is a free learning site and is not connected to the brand or to the World Cube Association.</i></p></div></div>
 <p id="pagehead">The fastest woman on the Rubik's Cube</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -130,5 +134,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../news/">Cubing news</a><a href="../buying-guide/">Which cube should I buy?</a><a href="../the-cube/">About the cube</a><a href="../about/">About</a><a href="../how-we-make-this/">How we make this</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../fastest-woman-rubiks-cube/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../de/fastest-woman-rubiks-cube/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../es/fastest-woman-rubiks-cube/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../pt/fastest-woman-rubiks-cube/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../vi/fastest-woman-rubiks-cube/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../hi/fastest-woman-rubiks-cube/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../zh/fastest-woman-rubiks-cube/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../ja/fastest-woman-rubiks-cube/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

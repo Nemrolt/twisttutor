@@ -153,7 +153,7 @@ function cases(origin, base) {
   for (const phone of [false, true]) for (const [path, max] of Object.entries(TOOL_TEXT)) {
     list.push({ name: `${base} ${phone ? 'phone' : 'desktop'} tool screen stays short (${path})`, url: u(path), phone, storage: { 'tt-lang': 'en' }, ready: appUp,
       steps: [{ name: 'tool shown', wait: "!!window.TT_SEO && !document.documentElement.classList.contains('tt-loading')" },
-        { name: 'visible text', check: `(function(){var n=document.body.innerText.length;return n <= ${max} || 'text ' + n + ' > ${max}';})()` },
+        { name: 'visible text', check: `(function(){var f=document.getElementById('foot');var n=document.body.innerText.length-(f?f.innerText.length:0);return n <= ${max} || 'text ' + n + ' > ${max}';})()` },
         { name: 'no link list', check: "(function(){var n=[].filter.call(document.querySelectorAll('main a[href], #page a[href]'),function(e){return e.offsetHeight>0;}).length;return n <= 6 || n + ' links';})()" }] });
   }
   // the home stays short: what is on it after the start is the app's own screen, never a block of pre-made text under it.

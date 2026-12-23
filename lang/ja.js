@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "Enter your cube and find the case you have.": "キューブを入力して、自分のパターンを見つけよう。",
+ "Only the cross": "クロスだけ",
  "7": "7",
  "20": "20",
  "48": "48",

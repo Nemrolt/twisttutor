@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="क्यूब को एक बार देखें, याद करें, फिर आँखें बंद करके हल करें। अंत में आप बिना देखे क्यूब हल कर सकते हैं, तीन एल्गोरिदम और याद रखने में मदद करने वाले चित्रों के…">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/3x3/blindfolded/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/ebaee75b/lang/hi.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/348fa2d7/lang/hi.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../hi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/3x3/">रूबिक क्यूब (3x3)</a> › <span aria-current="page">आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स</span></nav><h1>आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स</h1><p class="lead">क्यूब को एक बार देखें, याद करें, फिर आँखें बंद करके हल करें। अंत में आप बिना देखे क्यूब हल कर सकते हैं, तीन एल्गोरिदम और याद रखने में मदद करने वाले चित्रों के…</p>
 <p>आँखें बंद करके क्यूब हल करना जादू जैसा लगता है, लेकिन शुरुआती तरीके में सिर्फ़ तीन एल्गोरिदम चाहिए। असली मेहनत याददाश्त की है: आप क्यूब को एक बार देखते हैं, अक्षरों की एक कड़ी याद करते हैं, आँखें बंद करते हैं और हल करते हैं।</p><p>आपको क्यूब सामान्य तरह से हल करना आना चाहिए और घुमाव के अक्षर पता होने चाहिए। क्यूब को हमेशा एक ही तरह पकड़ें: ऊपर सफ़ेद, सामने हरा।</p>
@@ -101,7 +105,7 @@
 <p>अपना क्यूब चित्र जैसा स्क्रैम्बल करें (ऊपर सफ़ेद, सामने हरा), अपने अक्षर निकालें और उन्हें लिखें। चेकर बताता है कि आपके अक्षर सच में क्यूब हल करते हैं या नहीं। एक से ज़्यादा सही जवाब हो सकते हैं, क्योंकि नया चक्कर कहाँ से शुरू हो, यह आप चुनते हैं।</p><p>जब आपके अक्षर सही हों, तो आँखें बंद करें और हल करें।</p>
 
 </section>
-<h2>आगे क्या सीखें</h2><ul class="links"><li><a href="../../../hi/3x3/blindfolded-3-style/">3-Style (आँखें बंद)</a></li></ul><footer><p><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a><a href="../../../news/">क्यूबिंग समाचार</a><a href="../../../hi/the-cube/">क्यूब के बारे में</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../3x3/blindfolded/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/blindfolded/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/blindfolded/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/blindfolded/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/blindfolded/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../zh/3x3/blindfolded/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/blindfolded/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<h2>आगे क्या सीखें</h2><ul class="links"><li><a href="../../../hi/3x3/blindfolded-3-style/">3-Style (आँखें बंद)</a></li></ul></div>
 <p id="pagehead">आँखें बंद करके सॉल्व: रूबिक क्यूब के लिए कदम दर कदम कोर्स</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -139,5 +143,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">क्यूबिंग समाचार</a><a href="../../../hi/buying-guide/">मुझे कौन-सा क्यूब खरीदना चाहिए?</a><a href="../../../hi/the-cube/">क्यूब के बारे में</a><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a></nav><nav aria-label="यह पेज दूसरी भाषाओं में"><a href="../../../3x3/blindfolded/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/blindfolded/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/blindfolded/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/blindfolded/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/blindfolded/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/blindfolded/" hreflang="hi" lang="hi" data-lang="hi" aria-current="page">हिन्दी</a><a href="../../../zh/3x3/blindfolded/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/blindfolded/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer>
 </body>
 </html>

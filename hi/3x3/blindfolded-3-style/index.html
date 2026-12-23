@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="ब्लाइंडफोल्ड कोर्स के बाद: तेज़ होने के लिए एक साथ तीन पीस हिलाएँ। आप एक सरल विचार, कम्यूटेटर, से अपने खुद के एल्गोरिदम बनाना सीखते हैं।">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/3x3/blindfolded-3-style/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/ebaee75b/lang/hi.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/348fa2d7/lang/hi.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../hi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/3x3/">रूबिक क्यूब (3x3)</a> › <span aria-current="page">3-Style (आँखें बंद): रूबिक क्यूब के लिए कदम दर कदम कोर्स</span></nav><h1>3-Style (आँखें बंद): रूबिक क्यूब के लिए कदम दर कदम कोर्स</h1><p class="lead">ब्लाइंडफोल्ड कोर्स के बाद: तेज़ होने के लिए एक साथ तीन पीस हिलाएँ। आप एक सरल विचार, कम्यूटेटर, से अपने खुद के एल्गोरिदम बनाना सीखते हैं।</p>
 <p>3-style वह ब्लाइंडफोल्ड तरीका है जो सबसे तेज़ ब्लाइंड सॉल्वर इस्तेमाल करते हैं। ब्लाइंडफोल्ड कोर्स में आप एक बार में दो पीस बदलते हैं, इसलिए हर अक्षर के लिए एक एल्गोरिदम चाहिए। 3-style में एक एल्गोरिदम एक साथ तीन पीस हिलाता है, इसलिए वह दो अक्षर हल करता है।</p><p>आप ये एल्गोरिदम खुद बनाते हैं, कम्यूटेटर नाम के एक सरल विचार से। यह कोर्स इस विचार को असली उदाहरणों से समझाता है। यह सारे केसों की सूची नहीं है: सैकड़ों केस हैं, और सॉल्वर उन्हें खुद निकालते हैं या सूची में देखते हैं।</p><p>पहले ब्लाइंडफोल्ड कोर्स सीखें। कम्यूटेटर अपने आप में भी मज़ेदार हैं, लेकिन ब्लाइंडफोल्ड सॉल्विंग में इनकी ज़रूरत तभी पड़ती है जब आप सच में बहुत तेज़ होना चाहते हों।</p>
@@ -92,7 +96,7 @@
 <section id="step-6-how-to-go-on"><h2>3-style · स्टेप 6 · आगे कैसे बढ़ें</h2>
 <p>एक बफ़र से सैकड़ों 3-साइकल बनते हैं: कॉर्नर के लगभग 378 और एज के 440। इन्हें कोई एक बार में नहीं सीखता। उन केसों से शुरू करें जहाँ पीस पास-पास हैं, सुलझे क्यूब पर कम्यूटेटर खुद निकालें, और जाँचें कि सिर्फ़ तीन पीस हिले।</p><p>&quot;3-style&quot; का मतलब है फ़्रीस्टाइल 3-साइकल: आप कोई भी एल्गोरिदम चुन सकते हैं जो काम कर दे। कई सॉल्वर छोटे कम्यूटेटर को अपने पसंदीदा दूसरे एल्गोरिदम के साथ मिलाते हैं।</p><p>ऑनलाइन सूचियाँ हैं जिनमें हर केस का एल्गोरिदम है। अपने विचार जाँचने के लिए उन्हें इस्तेमाल करें।</p>
 
-</section><footer><p><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a><a href="../../../news/">क्यूबिंग समाचार</a><a href="../../../hi/the-cube/">क्यूब के बारे में</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../3x3/blindfolded-3-style/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/blindfolded-3-style/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/blindfolded-3-style/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/blindfolded-3-style/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/blindfolded-3-style/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../zh/3x3/blindfolded-3-style/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/blindfolded-3-style/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+</section></div>
 <p id="pagehead">3-Style (आँखें बंद): रूबिक क्यूब के लिए कदम दर कदम कोर्स</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -130,5 +134,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">क्यूबिंग समाचार</a><a href="../../../hi/buying-guide/">मुझे कौन-सा क्यूब खरीदना चाहिए?</a><a href="../../../hi/the-cube/">क्यूब के बारे में</a><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a></nav><nav aria-label="यह पेज दूसरी भाषाओं में"><a href="../../../3x3/blindfolded-3-style/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/blindfolded-3-style/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/blindfolded-3-style/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/blindfolded-3-style/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/blindfolded-3-style/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/blindfolded-3-style/" hreflang="hi" lang="hi" data-lang="hi" aria-current="page">हिन्दी</a><a href="../../../zh/3x3/blindfolded-3-style/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/blindfolded-3-style/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer>
 </body>
 </html>

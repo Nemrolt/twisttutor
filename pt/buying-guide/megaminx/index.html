@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Um Megaminx tem doze faces, então é maior e mais pesado que um 3x3 e custa mais. Os modelos baratos têm ímãs fracos ou nenhum; os de gama mais alta…">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/pt/buying-guide/megaminx/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/80f64d6f/lang/pt.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/71a9bfd3/lang/pt.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../pt/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Você está aqui"><a href="../../../pt/">Início</a> › <a href="../../../pt/buying-guide/">Guia de compra</a> › <span aria-current="page">Megaminx: os melhores para iniciantes e speedcubers</span></nav><h1>Megaminx: os melhores para iniciantes e speedcubers</h1><p>Um Megaminx tem doze faces, então é maior e mais pesado que um 3x3 e custa mais. Os modelos baratos têm ímãs fracos ou nenhum; os de gama mais alta acrescentam MagLev, um Ball Core magnético e mais ajustes.</p><p>Para a maioria das pessoas, o YJ YuHu Megaminx V3 é o que se deve comprar: é barato, os compradores o chamam de suave, leve e estável, e é uma opção confiável tanto para treino quanto para competição. Os modelos mais baratos para iniciantes têm pouquíssimas avaliações, então as evidências sobre eles são escassas.</p>
 <h2>Nossas indicações</h2>
@@ -68,7 +72,7 @@
 <section id="yj-yuhu-megaminx-v3"><h3 class="notr">YJ YuHu Megaminx V3 (Magnetic)</h3><p>O Megaminx que a maioria das pessoas deve comprar: barato, suave, leve e estável.</p><p>Quase qualquer pessoa, de um primeiro Megaminx a treino regular e competição.</p><table><tr><th>Tamanho</th><td>31 mm (conforme listado)</td></tr><tr><th>Peso</th><td>104 g</td></tr><tr><th>Ímãs</th><td>Média a fraca</td></tr><tr><th>MagLev</th><td>Versão opcional MagLev + Ball Core</td></tr><tr><th>Ajuste</th><td>Só tensão por parafuso</td></tr><tr><th>Lançamento</th><td>2026</td></tr></table><ul><li>+ Suave e leve</li><li>+ Estável, sem pops</li><li>+ Bom custo-benefício</li><li>+ Nota média de 4,75 de 5 em 235 avaliações na SpeedCubeShop</li><li>+ Nota média de 4,97 de 5 em 33 avaliações na TheCubicle</li></ul><ul><li>− O corner cutting recebe a pior nota dos avaliadores da Cuboss</li><li>− Um avaliador notou corner cutting desigual entre as faces</li><li>− Outro não viu melhora nos tempos</li></ul></section>
 <section id="gan-megaminx-v2-maglev"><h3 class="notr">GAN Megaminx V2 (MagLev / MagLev UV, Ball-Core)</h3><p>Um Megaminx topo de linha leve, suave e muito ajustável, com MagLev e um Ball Core magnético.</p><p>Solvers sérios de Megaminx que querem a opção mais leve e mais ajustável e aceitam o preço alto.</p><table><tr><th>Tamanho</th><td>30 mm (Cuboss)</td></tr><tr><th>Peso</th><td>119 g (a Atout Cubes mediu 119,8 g)</td></tr><tr><th>Ímãs</th><td>Sim</td></tr><tr><th>Ímãs do núcleo</th><td>Ball Core magnético</td></tr><tr><th>MagLev</th><td>Sim</td></tr><tr><th>Ajuste</th><td>Várias opções de molas e de tensão</td></tr><tr><th>Acabamento</th><td>Revestimento UV na versão UV</td></tr><tr><th>Lançamento</th><td>Março de 2024</td></tr></table><ul><li>+ Leve e suave</li><li>+ Muitos ajustes</li><li>+ Um avaliador disse que aliviou o esforço no pulso</li><li>+ Os avaliadores da Cuboss dão notas muito altas a resistência a pops, sensação e qualidade</li><li>+ Nota média de 4,93 de 5 em 58 avaliações na SpeedCubeShop</li></ul><ul><li>− Preço alto</li><li>− Relatos de desgaste do plástico nos cantos e nas arestas</li><li>− O corner cutting é menor que o de um 3x3</li><li>− O acabamento UV mostra impressões digitais; o MagLev parece estranho no começo</li></ul></section>
 <section id="dayan-megaminx-pro-plus"><h3 class="notr">DaYan Megaminx Pro+ (Magnetic / MagLev)</h3><p>Um Megaminx DaYan muito ajustável, com muitos ímãs, mas pouquíssimas avaliações públicas.</p><p>Cubers que querem um Megaminx ajustável abaixo do preço da GAN e gostam de ajustá-lo.</p><table><tr><th>Tamanho</th><td>30,38 mm (conforme listado)</td></tr><tr><th>Ímãs</th><td>160 (Magnetic) ou 220 (MagLev)</td></tr><tr><th>Ímãs do núcleo</th><td>20</td></tr><tr><th>MagLev</th><td>Versão MagLev separada</td></tr><tr><th>Ajuste</th><td>Sistema de tensão numerado; ímãs ajustáveis entre núcleo e cantos</td></tr><tr><th>Acabamento</th><td>Fosco, resistente a riscos</td></tr><tr><th>Extras</th><td>Peças pretas de reposição incluídas</td></tr></table><ul><li>+ Sistema de tensão numerado e ímãs do núcleo ajustáveis</li><li>+ Acabamento fosco, resistente a riscos</li><li>+ Vem com peças pretas para mudar o esquema de cores</li><li>+ A única avaliação visível na TheCubicle elogiou sua durabilidade e sensação</li></ul><ul><li>− As tampas dos centros são difíceis de tirar, segundo um avaliador</li><li>− Sem instruções para trocar pelas peças pretas</li><li>− Ruído de mola de um lado, segundo o mesmo avaliador</li><li>− Pouquíssimas avaliações públicas</li></ul></section>
-<section id="moyu-meilong-mfjs-megaminx-v2-m"><h3 class="notr">MoYu MeiLong MFJS Megaminx V2 M</h3><p>Um Megaminx magnético muito barato que serve para uma primeira experiência, com avaliações variadas e limitadas.</p><p>Iniciantes que querem um Megaminx magnético muito barato; considere o YuHu V3 se puder gastar um pouco mais.</p><table><tr><th>Peso</th><td>149 g</td></tr><tr><th>Ímãs</th><td>Ímãs fracos</td></tr><tr><th>MagLev</th><td>Não</td></tr><tr><th>Lançamento</th><td>2024</td></tr></table><ul><li>+ Muito barato para um Megaminx magnético</li><li>+ Um dono de primeiro Megaminx o achou ideal para começar</li><li>+ A loja o descreve como estável e sem pops</li></ul><ul><li>− Um avaliador o achou fraco para o preço e não gostou do formato convexo</li><li>− Outro diz que quebrou quando foi mal manuseado</li><li>− A única avaliação detalhada deu 5 de 10 ao corner cutting</li></ul></section><footer><p><a href="../../../pt/about/">Sobre</a><a href="../../../pt/how-we-make-this/">Como fazemos o TwistMentor</a><a href="../../../pt/contact/">Contato</a><a href="../../../pt/privacy/">Privacidade</a><a href="../../../pt/site-notice/">Informações legais</a><a href="../../../news/">Notícias de cubo</a><a href="../../../pt/the-cube/">Sobre o cubo mágico</a></p><p>Esta página em outros idiomas: <a href="../../../buying-guide/megaminx/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/megaminx/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/megaminx/" hreflang="es" lang="es">Español</a> <b>Português</b> <a href="../../../vi/buying-guide/megaminx/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/megaminx/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/buying-guide/megaminx/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/buying-guide/megaminx/" hreflang="ja" lang="ja">日本語</a></p><p>Grátis. Sem cadastro. Sem anúncios. Funciona offline.</p></footer></div>
+<section id="moyu-meilong-mfjs-megaminx-v2-m"><h3 class="notr">MoYu MeiLong MFJS Megaminx V2 M</h3><p>Um Megaminx magnético muito barato que serve para uma primeira experiência, com avaliações variadas e limitadas.</p><p>Iniciantes que querem um Megaminx magnético muito barato; considere o YuHu V3 se puder gastar um pouco mais.</p><table><tr><th>Peso</th><td>149 g</td></tr><tr><th>Ímãs</th><td>Ímãs fracos</td></tr><tr><th>MagLev</th><td>Não</td></tr><tr><th>Lançamento</th><td>2024</td></tr></table><ul><li>+ Muito barato para um Megaminx magnético</li><li>+ Um dono de primeiro Megaminx o achou ideal para começar</li><li>+ A loja o descreve como estável e sem pops</li></ul><ul><li>− Um avaliador o achou fraco para o preço e não gostou do formato convexo</li><li>− Outro diz que quebrou quando foi mal manuseado</li><li>− A única avaliação detalhada deu 5 de 10 ao corner cutting</li></ul></section></div>
 <p id="pagehead">Megaminx: os melhores para iniciantes e speedcubers</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -106,5 +110,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Notícias de cubo</a><a href="../../../pt/buying-guide/">Qual cubo comprar?</a><a href="../../../pt/the-cube/">Sobre o cubo mágico</a><a href="../../../pt/about/">Sobre</a><a href="../../../pt/how-we-make-this/">Como fazemos o TwistMentor</a><a href="../../../pt/contact/">Contato</a><a href="../../../pt/privacy/">Privacidade</a><a href="../../../pt/site-notice/">Informações legais</a></nav><nav aria-label="Esta página em outros idiomas"><a href="../../../buying-guide/megaminx/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/megaminx/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/megaminx/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/megaminx/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="page">Português</a><a href="../../../vi/buying-guide/megaminx/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/megaminx/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/megaminx/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/buying-guide/megaminx/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Grátis. Sem cadastro. Sem anúncios. Funciona offline.</p></footer>
 </body>
 </html>

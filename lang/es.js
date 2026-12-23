@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "Enter your cube and find the case you have.": "Pon tu cubo y encuentra tu caso.",
+ "Only the cross": "Solo la cruz",
  "7": "7",
  "20": "20",
  "48": "48",

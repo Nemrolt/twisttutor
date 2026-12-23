@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="ルービックキューブをつくったのはだれ？ どうやって世界に広がった？ 1974年の先生の木のモデルから今までの話を、やさしい言葉で。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/rubiks-cube-history/">
@@ -40,7 +40,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -48,20 +48,24 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../v/d190d67d/lang/ja.js">
+<script src="../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../v/bea06bfe/lang/ja.js">
 <link rel="preload" as="script" href="../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../ja/" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../ja/">ホーム</a> › <a href="../../ja/the-cube/">キューブについて</a> › <span aria-current="page">ルービックキューブの歴史</span></nav><h1>ルービックキューブの歴史</h1><p class="checked"><time datetime="2026-12-21">事実を確認した日：2026年12月21日</time></p>
 <p>ルービックキューブは、1974年にハンガリーのブダペストの先生がつくりました。それから、世界でいちばん有名なおもちゃのひとつになりました。その話を、順番に見ていきましょう。</p>
@@ -95,7 +99,7 @@
 <h2>自分で揃えてみたい？</h2>
 <p>天才でなくても大丈夫です。まずは、無料の<a href="../../ja/3x3/beginner/">ルービックキューブ 初心者コース</a>から始めましょう。すべてのステップを、絵と3Dキューブで見せます。RやU'のような文字が初めてなら、先に<a href="../../ja/notation/">ルービックキューブの記号</a>を読んでください。</p>
 <h2>出どころ（ソース）</h2><ul class="srcs notr"><li><a href="https://lemelson.mit.edu/resources/erno-rubik">Lemelson-MIT, &quot;Erno Rubik&quot;</a></li><li><a href="https://www.wallpaper.com/design-interiors/rubiks-cube-anniversary-interview-erno-rubik">Wallpaper*, &quot;Rubik's Cube inventor on 50 years&quot; (2024)</a></li><li><a href="https://www.mentalfloss.com/article/58162/how-erno-rubik-created-rubiks-cube">Mental Floss, &quot;How Erno Rubik Created Rubik's Cube&quot;</a></li><li><a href="https://www.museumofplay.org/toys/rubiks-cube/">The Strong National Museum of Play, &quot;Rubik's Cube&quot; (National Toy Hall of Fame)</a></li><li><a href="https://patents.google.com/patent/HU170062B/en">Google Patents, HU170062B</a></li><li><a href="https://en.wikipedia.org/wiki/Rubik%27s_Cube">Wikipedia, &quot;Rubik's Cube&quot;</a></li><li><a href="https://www.pbs.org/newshour/nation/twist-shout-rubiks-cube-continues-puzzle-40-years-later">PBS NewsHour, &quot;Twist and shout: Rubik's Cube continues to puzzle 40 years later&quot; (2014)</a></li><li><a href="https://patents.google.com/patent/US3655201A/en">Google Patents, US3655201A (Larry D. Nichols, Moleculon Research Corp.)</a></li><li><a href="https://www.cube20.org/">cube20.org, &quot;God's Number is 20&quot;</a></li><li><a href="https://www.cube20.org/qtm/">cube20.org, &quot;God's Number is 26 in the Quarter-Turn Metric&quot;</a></li><li><a href="https://www.worldcubeassociation.org/competitions/WC1982/results/all">WCA, World Championship 1982 and its results</a></li><li><a href="https://www.worldcubeassociation.org/speedcubing-history">WCA, &quot;Speedcubing history&quot;</a></li><li><a href="https://www.pbs.org/newshour/nation/little-green-army-men-rubiks-cube-bubbles-join-national-hall-fame">PBS NewsHour, &quot;Little green army men, Rubik's Cube, bubbles join National Toy Hall of Fame&quot; (6 Nov 2014)</a></li><li><a href="https://blog.google/company-news/inside-google/doodles/bringing-rubiks-cube-to-next-generation/">Google blog, &quot;Bringing the Rubik's Cube to the next generation of problem solvers&quot; (19 May 2014)</a></li><li>Publishers Weekly listing and NPR interview (8 October 2020) for &quot;Cubed: The Puzzle of Us All&quot;, Flatiron Books, 2020</li><li><a href="https://www.ctvnews.ca/business/spin-master-signs-us-50m-deal-to-buy-rubik-s-brand-ltd-owner-of-the-rubik-s-cube-1.5162406">CTV News, &quot;Spin Master signs US$50M deal to buy Rubik's Brand Ltd.&quot; (27 Oct 2020)</a></li></ul>
-<div class="finenote"><p><i>ルービックキューブは、持ち主の商標（ブランド名）です。TwistMentorは無料の学習サイトで、このブランドとは関係ありません。</i></p></div><footer><p><a href="../../ja/about/">TwistMentorについて</a><a href="../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../ja/contact/">お問い合わせ</a><a href="../../ja/privacy/">プライバシー</a><a href="../../ja/site-notice/">運営者情報</a><a href="../../news/">キューブニュース</a><a href="../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../rubiks-cube-history/" hreflang="en" lang="en">English</a> <a href="../../de/rubiks-cube-history/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/rubiks-cube-history/" hreflang="es" lang="es">Español</a> <a href="../../pt/rubiks-cube-history/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/rubiks-cube-history/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/rubiks-cube-history/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/rubiks-cube-history/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<div class="finenote"><p><i>ルービックキューブは、持ち主の商標（ブランド名）です。TwistMentorは無料の学習サイトで、このブランドとは関係ありません。</i></p></div></div>
 <p id="pagehead">ルービックキューブの歴史</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -133,5 +137,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">キューブニュース</a><a href="../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../ja/the-cube/">キューブについて</a><a href="../../ja/about/">TwistMentorについて</a><a href="../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../ja/contact/">お問い合わせ</a><a href="../../ja/privacy/">プライバシー</a><a href="../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../rubiks-cube-history/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/rubiks-cube-history/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/rubiks-cube-history/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/rubiks-cube-history/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/rubiks-cube-history/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/rubiks-cube-history/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/rubiks-cube-history/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/rubiks-cube-history/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="A display shows the time from a pad timer in large digits, so an audience can follow along.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/buying-guide/display/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,25 +47,29 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
+<script src="../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/875b0164/i18n.js">
 <link rel="preload" as="script" href="../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../">Home</a> › <a href="../../buying-guide/">Buying guide</a> › <span aria-current="page">Best Timer displays for Beginners and Speedcubers</span></nav><h1>Best Timer displays for Beginners and Speedcubers</h1><p>A display shows the time from a pad timer in large digits, so an audience can follow along. It is mainly a purchase for clubs and organisers, not for personal practice.</p><p>A display needs a timer with a data port or display socket: the Speed Stacks G5 has a data port, the GAN Bluetooth Smart Timer has a socket for a display, and the YuXin timer can also connect to one. Check that the display and timer work together before buying.</p>
 <h2>Our picks</h2>
 <section id="speed-stacks-tournament-display-pro"><h3 class="notr">Speed Stacks Tournament Display Pro</h3><p>Speed Stacks' own large display for showing timer results at events.</p><p>Clubs and competition organisers; not a personal practice purchase.</p><table><tr><th>Type</th><td>Tournament display</td></tr><tr><th>Power</th><td>Battery or AC adapter</td></tr></table><ul><li>+ Big, readable digits</li><li>+ Easy to set up</li><li>+ Light, with a battery power option</li></ul><ul><li>− The clamp takes time to attach</li><li>− One reviewer missed a carrying bag</li><li>− Very few reviews</li></ul></section>
 <section id="moyu-display"><h3 class="notr">MoYu Display (White)</h3><p>A cheaper MoYu tournament display with an adjustable pole, but no reviews and unclear timer compatibility.</p><p>Small local events or home use, if it works with your timer.</p><table><tr><th>Weight</th><td>875 g</td></tr><tr><th>Mounting</th><td>Adjustable pole</td></tr><tr><th>Power</th><td>8 AA or AC transformer</td></tr><tr><th>Contents</th><td>USB cord and data cord</td></tr></table><ul><li>+ Costs less than the Speed Stacks display</li><li>+ Adjustable mounting pole</li><li>+ Runs on batteries or mains power</li></ul><ul><li>− No reviews at Cubezz</li><li>− Compatibility with Speed Stacks timers not stated</li><li>− Listed as out of stock at Cubezz in December 2026</li></ul></section>
-<section id="rubiks-mini-timer-display"><h3 class="notr">Rubik's Mini Timer Display &amp; Stand</h3><p>TheCubicle sells this Rubik's mini timer display and stand; no further details are available.</p></section><footer><p><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a><a href="../../news/">Cubing news</a><a href="../../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../../de/buying-guide/display/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/buying-guide/display/" hreflang="es" lang="es">Español</a> <a href="../../pt/buying-guide/display/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/buying-guide/display/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/buying-guide/display/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/buying-guide/display/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/buying-guide/display/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<section id="rubiks-mini-timer-display"><h3 class="notr">Rubik's Mini Timer Display &amp; Stand</h3><p>TheCubicle sells this Rubik's mini timer display and stand; no further details are available.</p></section></div>
 <p id="pagehead">Best Timer displays for Beginners and Speedcubers</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -103,5 +107,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Cubing news</a><a href="../../buying-guide/">Which cube should I buy?</a><a href="../../the-cube/">About the cube</a><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../../buying-guide/display/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../../de/buying-guide/display/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/buying-guide/display/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/buying-guide/display/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/buying-guide/display/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/buying-guide/display/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/buying-guide/display/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/buying-guide/display/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

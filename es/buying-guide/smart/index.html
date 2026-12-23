@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Un cubo inteligente lleva sensores Bluetooth. Envía cada giro a una app, así que puedes seguir tutoriales, repetir tus resoluciones y ver dónde pierdes…">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/buying-guide/smart/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/1bde6c61/lang/es.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/d19c57dd/lang/es.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/buying-guide/">Guía de compra</a> › <span aria-current="page">Cubos inteligentes: los mejores para principiantes y speedcubers</span></nav><h1>Cubos inteligentes: los mejores para principiantes y speedcubers</h1><p>Un cubo inteligente lleva sensores Bluetooth. Envía cada giro a una app, así que puedes seguir tutoriales, repetir tus resoluciones y ver dónde pierdes tiempo. Los cubos inteligentes son solo para practicar y aprender: nunca se permiten en las competiciones de la WCA (el Reglamento 3a4 prohíbe la electrónica), y desde el 2 de enero de 2027 eso vale incluso con la electrónica apagada.</p><p>Antes de comprar, comprueba qué apps admiten el cubo. Los cronos en línea gratuitos y las apps de análisis tienen compatibilidad con cubos de GAN, GiiKER, GoCube y Rubik's Connected, MoYu y QiYi. Fíjate también en la duración de la batería y en la carga: algunos cubos tienen batería integrada y otros vienen con un estuche de carga.</p><p>Los cubos inteligentes se dirigen a compradores distintos. Las tiendas venden el GAN 12 ui y el MoYu WeiLong V10 AI a cuberos en serio que quieren un cubo que además gire como un speedcube, mientras que GoCube y Rubik's Connected se dirigen a principiantes y usuarios casuales; un reseñador de apps encontró el GoCube Edge demasiado seco en el giro y con imanes demasiado fuertes para resolver rápido. Las quejas sobre las apps son comunes en las reseñas de compradores de todas las marcas.</p>
 <h2>Nuestras recomendaciones</h2>
@@ -72,7 +76,7 @@
 <section id="moyu-weilong-v10-ai"><h3 class="notr">MoYu WeiLong V10 AI 3x3 Bluetooth Smart Cube</h3><p>La versión inteligente del WeiLong V10 de MoYu, que los compradores valoran como cubo, pero más débil que el V10 normal en velocidad pura.</p><p>Speedcubers que quieren un cubo inteligente con el tacto del WeiLong; las tiendas ya incluyen cubos MoYu AI más nuevos.</p><table><tr><th>Tipo</th><td>Cubo inteligente Bluetooth 3x3</td></tr><tr><th>Imanes</th><td>76</td></tr><tr><th>MagLev</th><td>No</td></tr><tr><th>Giroscopio</th><td>Sí</td></tr><tr><th>Batería</th><td>Unas 30 h (speedcube.nl); base de carga incluida</td></tr><tr><th>App</th><td>WCU Cube (iOS/Android, inglés/chino)</td></tr><tr><th>Lanzamiento</th><td>2024</td></tr></table><ul><li>+ Rápido pero controlable y rara vez se bloquea, dice un comprador de Cuboss</li><li>+ El blog de un vendedor elogia su giro suave, su Bluetooth estable y su análisis con IA</li><li>+ Giroscopio integrado</li><li>+ Un comprador encuentra la app mejor que otras apps de cubos inteligentes que tiene</li></ul><ul><li>− No se permite en las competiciones de la WCA (Reglamento 3a4), ni siquiera con la electrónica apagada desde el 2 de enero de 2027</li><li>− Un comprador lo llama un gran cubo inteligente pero no un speedcube extremadamente bueno, con peor corner cutting que el V10 normal</li><li>− Sin MagLev</li><li>− Las opiniones sobre la app son mixtas</li></ul></section>
 <section id="gocube-edge"><h3 class="notr">GoCube Edge</h3><p>Un cubo inteligente apto para principiantes con una app potente de tutoriales y juegos, pero que los reseñadores encuentran demasiado seco en el giro para resolver rápido de verdad.</p><p>Principiantes y jugadores casuales a quienes les importa más la app que un giro de nivel de competición; quienes resuelven rápido deberían buscar otra cosa.</p><table><tr><th>Tipo</th><td>Cubo inteligente Bluetooth 3x3</td></tr><tr><th>Imanes</th><td>48</td></tr><tr><th>Pegatinas</th><td>Sin pegatinas</td></tr><tr><th>Carga</th><td>USB, conector propietario, batería no sustituible</td></tr><tr><th>App</th><td>App GoCube</td></tr><tr><th>Batería</th><td>30 h o unas 60 h, según la reseña</td></tr></table><ul><li>+ Tutoriales en la app, seguimiento en tiempo real, minijuegos, clasificaciones y partidas en línea</li><li>+ Sensores descritos como rápidos y precisos</li><li>+ Funciona como un cubo normal sin la app</li><li>+ Los bordes redondeados lo hacen cómodo de girar</li><li>+ Las instrucciones de la app coinciden con el cubo y corrigen los errores</li></ul><ul><li>− No se permite en las competiciones de la WCA (Reglamento 3a4), ni siquiera con la electrónica apagada desde el 2 de enero de 2027</li><li>− Un reseñador de apps encontró los imanes demasiado fuertes y el cubo demasiado seco en el giro para el speedcubing competitivo</li><li>− Conector de carga propietario, batería no sustituible y sin interruptor de apagado; la carga confundió a un reseñador</li><li>− La calibración con la app resultó confusa para algunos, y en una reseña de 2021 la app a veces respondía con lentitud</li></ul></section>
 <section id="gan-356-i-carry-2"><h3 class="notr">GAN 356 i Carry 2 3x3 Bluetooth Smart Cube</h3><p>Un cubo inteligente GAN antiguo y portátil que el blog de un vendedor presenta como la alternativa más barata al GAN 12 ui.</p><p>Quienes quieren un cubo inteligente con la app de GAN por menos que el 12 ui; mira antes el i Carry 4, más nuevo.</p><table><tr><th>Tipo</th><td>Cubo inteligente Bluetooth 3x3</td></tr><tr><th>Carga</th><td>No necesita cargador ni base externos</td></tr><tr><th>App</th><td>App de GAN</td></tr></table><ul><li>+ Registra las resoluciones en la app de GAN</li><li>+ Portátil; no necesita cargador ni base, según un blog de SpeedCubeShop</li><li>+ Cuesta menos que el GAN 12 ui</li></ul><ul><li>− No se permite en las competiciones de la WCA (Reglamento 3a4), ni siquiera con la electrónica apagada desde el 2 de enero de 2027</li><li>− Poca información independiente: solo el blog promocional de un vendedor habla de este modelo exacto</li></ul></section>
-<section id="gan-251-m-ui-smart"><h3 class="notr">GAN 251 M UI 2x2 Smart Cube (Ball Core + UV)</h3><p>Cuboss vende este 2x2 inteligente de GAN de 2026 con Ball Core, recubrimiento UV y carga inalámbrica; solo dos reseñas por ahora. No se permite en las competiciones de la WCA.</p></section><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a><a href="../../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../../buying-guide/smart/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/smart/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/buying-guide/smart/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/smart/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/smart/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/buying-guide/smart/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/buying-guide/smart/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<section id="gan-251-m-ui-smart"><h3 class="notr">GAN 251 M UI 2x2 Smart Cube (Ball Core + UV)</h3><p>Cuboss vende este 2x2 inteligente de GAN de 2026 con Ball Core, recubrimiento UV y carga inalámbrica; solo dos reseñas por ahora. No se permite en las competiciones de la WCA.</p></section></div>
 <p id="pagehead">Cubos inteligentes: los mejores para principiantes y speedcubers</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -110,5 +114,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Noticias de cubos</a><a href="../../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../../es/the-cube/">Sobre el cubo</a><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../../buying-guide/smart/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/smart/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/smart/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../../pt/buying-guide/smart/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/smart/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/smart/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/smart/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/buying-guide/smart/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Pon amarilla la parte de arriba en dos pasos fáciles. Los 10 casos de 2-Look OLL para el cubo de Rubik con imágenes y los mejores algoritmos.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/algs/2-look-oll/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/1bde6c61/lang/es.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/d19c57dd/lang/es.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/3x3/">Cubo de Rubik (3x3)</a> › <a href="../../../es/algs/">Algoritmos</a> › <span aria-current="page">Algoritmos 2-Look OLL: los 10 casos con imágenes</span></nav><h1>Algoritmos 2-Look OLL: los 10 casos con imágenes</h1><p class="lead">Pon amarilla la parte de arriba en dos pasos fáciles.</p><p>OLL significa poner amarillas todas las pegatinas de arriba. La forma en dos miradas lo hace en dos miradas. Mirada 1: mira solo las 4 aristas de arriba, no las esquinas. Ves un punto, una L o una barra. Haz ese caso y tendrás una cruz amarilla. Mirada 2: ahora mira solo las esquinas y busca el dibujo que coincide. 10 algoritmos en total.</p>
 <h2>Mirada 1: las aristas</h2><p>Mira solo las 4 aristas de arriba. Todavía no mires las esquinas.</p><p>Ves un punto, una L o una barra de amarillo. Busca ese dibujo, sujeta tu cubo igual y haz sus movimientos. Ahora tienes una cruz amarilla.</p><p>Las esquinas de tu cubo se verán distintas de los dibujos. Está bien. En los dibujos las esquinas son grises porque todavía no importan.</p>
@@ -68,7 +72,7 @@
 <h2>Mirada 2: las esquinas</h2><p>Ahora tienes una cruz amarilla. Mira solo las esquinas.</p><p>Busca el dibujo con el amarillo en los mismos sitios que en tu cubo. Gira la capa de arriba hasta que coincida y luego haz los movimientos. Ahora toda la parte de arriba es amarilla.</p>
 <ul class="cases"><li><a href="../../../es/algs/2-look-oll/h-oll/"><img src="../../../pics/2-look-oll/h-oll.svg" alt="Imagen de H OLL" width="96" height="96" loading="lazy" decoding="async"><b>H OLL</b><br><code class="notr">R U R' U R U' R' U R U2 R'</code></a></li><li><a href="../../../es/algs/2-look-oll/pi-oll/"><img src="../../../pics/2-look-oll/pi-oll.svg" alt="Imagen de Pi OLL" width="96" height="96" loading="lazy" decoding="async"><b>Pi OLL</b><br><code class="notr">R U2 (R2 U' R2 U' R2) U2 R</code></a></li><li><a href="../../../es/algs/2-look-oll/u-oll/"><img src="../../../pics/2-look-oll/u-oll.svg" alt="Imagen de U OLL" width="96" height="96" loading="lazy" decoding="async"><b>U OLL</b><br><code class="notr">R2 D R' U2 R D' R' U2 R'</code></a></li><li><a href="../../../es/algs/2-look-oll/t-oll/"><img src="../../../pics/2-look-oll/t-oll.svg" alt="Imagen de T OLL" width="96" height="96" loading="lazy" decoding="async"><b>T OLL</b><br><code class="notr">r U R' U' r' F R F'</code></a></li><li><a href="../../../es/algs/2-look-oll/l-oll/"><img src="../../../pics/2-look-oll/l-oll.svg" alt="Imagen de L OLL" width="96" height="96" loading="lazy" decoding="async"><b>L OLL</b><br><code class="notr">F R' F' r U R U' r'</code></a></li><li><a href="../../../es/algs/2-look-oll/antisune/"><img src="../../../pics/2-look-oll/antisune.svg" alt="Imagen de Antisune" width="96" height="96" loading="lazy" decoding="async"><b>Antisune</b><br><code class="notr">R U2 R' U' R U' R'</code></a></li><li><a href="../../../es/algs/2-look-oll/sune/"><img src="../../../pics/2-look-oll/sune.svg" alt="Imagen de Sune" width="96" height="96" loading="lazy" decoding="async"><b>Sune</b><br><code class="notr">R U R' U R U2 R'</code></a></li></ul>
 <p><a href="../../../es/trainer/">Practícalo en el entrenador</a> · <a href="../../../es/print/2-look-oll/">Hoja para imprimir (PDF)</a></p>
-<h2>Qué aprender después</h2><ul class="links"><li><a href="../../../es/algs/2-look-pll/">2-Look PLL</a> <small>(6 casos)</small> · Lleva las piezas de arriba a su sitio en dos pasos.</li></ul><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a><a href="../../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../../algs/2-look-oll/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/2-look-oll/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/algs/2-look-oll/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/2-look-oll/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/2-look-oll/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/2-look-oll/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/2-look-oll/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<h2>Qué aprender después</h2><ul class="links"><li><a href="../../../es/algs/2-look-pll/">2-Look PLL</a> <small>(6 casos)</small> · Lleva las piezas de arriba a su sitio en dos pasos.</li></ul></div>
 <p id="pagehead">Algoritmos 2-Look OLL: los 10 casos con imágenes</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -106,5 +110,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Noticias de cubos</a><a href="../../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../../es/the-cube/">Sobre el cubo</a><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../../algs/2-look-oll/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/algs/2-look-oll/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/algs/2-look-oll/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../../pt/algs/2-look-oll/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/algs/2-look-oll/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/algs/2-look-oll/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/algs/2-look-oll/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/algs/2-look-oll/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

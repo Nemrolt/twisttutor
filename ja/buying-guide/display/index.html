@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="ディスプレイは、パッド式タイマーのタイムを大きな数字で表示するので、観客も見られます。おもにクラブや主催者が買うもので、個人の練習用ではありません。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/buying-guide/display/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,26 +47,30 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/d190d67d/lang/ja.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bea06bfe/lang/ja.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/buying-guide/">選び方ガイド</a> › <span aria-current="page">タイマーのディスプレイ：初心者とスピードキューバーにおすすめ</span></nav><h1>タイマーのディスプレイ：初心者とスピードキューバーにおすすめ</h1><p>ディスプレイは、パッド式タイマーのタイムを大きな数字で表示するので、観客も見られます。おもにクラブや主催者が買うもので、個人の練習用ではありません。</p><p>ディスプレイには、データポートかディスプレイ用のソケットがあるタイマーが必要です。Speed StacksのG5にはデータポートがあり、GAN Bluetooth Smart Timerにはディスプレイ用のソケットがあり、YuXinのタイマーもつなげられます。買う前に、ディスプレイとタイマーがいっしょに動くか確認しましょう。</p>
 <h2>おすすめ</h2>
 <section id="speed-stacks-tournament-display-pro"><h3 class="notr">Speed Stacks Tournament Display Pro</h3><p>Speed Stacks自身の、イベントでタイマーの結果を見せる大きなディスプレイです。</p><p>クラブや大会の主催者。個人の練習用に買うものではありません。</p><table><tr><th>種類</th><td>大会用ディスプレイ</td></tr><tr><th>電源</th><td>電池、またはACアダプター</td></tr></table><ul><li>+ 大きくて読みやすい数字</li><li>+ 設置がかんたんです</li><li>+ 軽くて、電池でも使えます</li></ul><ul><li>− クランプの取りつけに時間がかかります</li><li>− 持ち運びバッグがほしかったと言うレビューがあります</li><li>− レビューがとても少ないです</li></ul></section>
 <section id="moyu-display"><h3 class="notr">MoYu Display (White)</h3><p>高さを調整できるポールがついた、より安いMoYuの大会用ディスプレイですが、レビューはなく、タイマーとの互換性もはっきりしません。</p><p>小さな地域のイベントや家での使用で、タイマーと合うなら。</p><table><tr><th>重さ</th><td>875 g</td></tr><tr><th>取りつけ</th><td>高さを調整できるポール</td></tr><tr><th>電源</th><td>単3電池8本、またはACトランス</td></tr><tr><th>内容</th><td>USBコードとデータコード</td></tr></table><ul><li>+ Speed Stacksのディスプレイより安いです</li><li>+ 高さを調整できる取りつけポール</li><li>+ 電池でも、電源コードでも動きます</li></ul><ul><li>− Cubezzにレビューはありません</li><li>− Speed Stacksのタイマーとの互換性は書かれていません</li><li>− 2026年12月に、Cubezzで在庫切れと載っていました</li></ul></section>
-<section id="rubiks-mini-timer-display"><h3 class="notr">Rubik's Mini Timer Display &amp; Stand</h3><p>TheCubicleは、このRubik'sのミニタイマーディスプレイとスタンドを売っています。これ以上の詳しい情報はありません。</p></section><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a><a href="../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../buying-guide/display/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/display/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/display/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/display/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/display/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/display/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/buying-guide/display/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<section id="rubiks-mini-timer-display"><h3 class="notr">Rubik's Mini Timer Display &amp; Stand</h3><p>TheCubicleは、このRubik'sのミニタイマーディスプレイとスタンドを売っています。これ以上の詳しい情報はありません。</p></section></div>
 <p id="pagehead">タイマーのディスプレイ：初心者とスピードキューバーにおすすめ</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -104,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">キューブニュース</a><a href="../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../ja/the-cube/">キューブについて</a><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../buying-guide/display/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/display/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/display/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/display/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/display/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/display/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/display/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/buying-guide/display/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

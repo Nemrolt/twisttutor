@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Paso 9 del curso del 5x5: Meta: cada arista de la cruz amarilla también coincide con el centro de su cara.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/es/5x5/beginner/9-match-the-cross-colours/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,26 +41,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/1bde6c61/lang/es.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/d19c57dd/lang/es.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../es/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../../es/">Inicio</a> › <a href="../../../../es/5x5/">5x5</a> › <a href="../../../../es/5x5/beginner/">Curso 5x5</a> › <span aria-current="page">Haz coincidir los colores de la cruz: Curso 5x5, paso 9</span></nav><h1>Haz coincidir los colores de la cruz: Curso 5x5, paso 9</h1><p>Meta: cada arista de la cruz amarilla también coincide con el centro de su cara.</p><p>Gira la capa de arriba hasta que 2 aristas coincidan con los centros de sus caras. Si coinciden las 4, este paso ya está hecho.</p><p>Sujeta el cubo de modo que las 2 aristas que coinciden queden detrás y a la derecha.</p><p>¿Las 2 aristas que coinciden están una enfrente de la otra? Entonces sujeta el cubo como quieras.</p><p>Haz R U R' U R U2 R' U. Empieza como los 4 movimientos: R U R'. Luego U, luego R U2 R', y al final U.</p><p>Ahora gira la capa de arriba hasta que los colores coincidan. ¿Solo coinciden 2? Ponlas detrás y a la derecha y haz otra vez los movimientos.</p>
 <div class="pics"><figure><img src="../../../../pics/5x5/beginner/9-match-the-cross-colours-1.svg" alt="meta: los colores de la cruz coinciden" width="72" height="72" loading="lazy" decoding="async"><figcaption>meta: los colores de la cruz coinciden</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/9-match-the-cross-colours-2.svg" alt="coinciden: detrás y derecha" width="72" height="72" loading="lazy" decoding="async"><figcaption>coinciden: detrás y derecha</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/9-match-the-cross-colours-3.svg" alt="coinciden: enfrentadas" width="72" height="72" loading="lazy" decoding="async"><figcaption>coinciden: enfrentadas</figcaption></figure></div>
 <ul><li><b>Coinciden detrás y a la derecha</b>: <code class="notr">R U R' U R U2 R' U</code> · Después de los movimientos coinciden las 4 aristas.</li><li><b>Una enfrente de la otra</b>: <code class="notr">R U R' U R U2 R' U</code> · Después de los movimientos coinciden 2 aristas que están una al lado de la otra. Ponlas detrás y a la derecha y repite.</li></ul>
 <p>El vídeo está en la app (solo se carga cuando lo tocas).</p>
-<p>‹ Anterior: <a href="../../../../es/5x5/beginner/8-yellow-cross/">La cruz amarilla</a> · Siguiente: <a href="../../../../es/5x5/beginner/10-yellow-corners-to-their-places/">Esquinas amarillas a su sitio</a> ›</p><p><a href="../../../../es/5x5/beginner/">Volver al curso completo</a></p><footer><p><a href="../../../../es/about/">Sobre nosotros</a><a href="../../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../../es/contact/">Contacto</a><a href="../../../../es/privacy/">Privacidad</a><a href="../../../../es/site-notice/">Aviso legal</a><a href="../../../../news/">Noticias de cubos</a><a href="../../../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../../../5x5/beginner/9-match-the-cross-colours/" hreflang="en" lang="en">English</a> <a href="../../../../de/5x5/beginner/9-match-the-cross-colours/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../../pt/5x5/beginner/9-match-the-cross-colours/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/5x5/beginner/9-match-the-cross-colours/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/5x5/beginner/9-match-the-cross-colours/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/5x5/beginner/9-match-the-cross-colours/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/5x5/beginner/9-match-the-cross-colours/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<p>‹ Anterior: <a href="../../../../es/5x5/beginner/8-yellow-cross/">La cruz amarilla</a> · Siguiente: <a href="../../../../es/5x5/beginner/10-yellow-corners-to-their-places/">Esquinas amarillas a su sitio</a> ›</p><p><a href="../../../../es/5x5/beginner/">Volver al curso completo</a></p></div>
 <p id="pagehead">Haz coincidir los colores de la cruz: Curso 5x5, paso 9</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -98,5 +102,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Noticias de cubos</a><a href="../../../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../../../es/the-cube/">Sobre el cubo</a><a href="../../../../es/about/">Sobre nosotros</a><a href="../../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../../es/contact/">Contacto</a><a href="../../../../es/privacy/">Privacidad</a><a href="../../../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../../../5x5/beginner/9-match-the-cross-colours/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/5x5/beginner/9-match-the-cross-colours/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/5x5/beginner/9-match-the-cross-colours/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../../../pt/5x5/beginner/9-match-the-cross-colours/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/5x5/beginner/9-match-the-cross-colours/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/5x5/beginner/9-match-the-cross-colours/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/5x5/beginner/9-match-the-cross-colours/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/5x5/beginner/9-match-the-cross-colours/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="用会转动的魔方练习转动字母，直到熟记。免费，适用于三阶和其他魔方。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/move-practice/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,25 +41,29 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../v/4c1cd80f/lang/zh.js">
+<script src="../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../zh/" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../zh/">首页</a> › <span aria-current="page">转动练习：学会R、U、F等字母</span></nav><h1>转动练习：学会R、U、F等字母</h1><p class="lead">用会转动的魔方练习转动字母，直到熟记。免费，适用于三阶和其他魔方。</p>
 <h2>使用方法</h2><ul><li>跟着转，学会 R 和 U′ 这些字母的意思。</li><li>每个字母转动魔方的一部分。这个魔方课程的第 1 步会讲解这些字母。</li></ul>
 <p><a href="../../zh/notation/">公式符号</a></p>
-<h2>工具</h2><ul class="links"><li><a href="../../zh/timer/">魔方计时器（带打乱）</a></li><li><a href="../../zh/solver/">魔方在线还原</a></li><li><a href="../../zh/cross-solver/">底十字求解器</a></li><li><a href="../../zh/trainer/">公式训练器</a></li><li><a href="../../zh/free-play/">在线魔方模拟器</a></li><li><a href="../../zh/solve-analysis/">还原分析</a></li></ul><footer><p><a href="../../zh/about/">关于</a><a href="../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../zh/contact/">联系</a><a href="../../zh/privacy/">隐私</a><a href="../../zh/site-notice/">网站信息</a><a href="../../news/">魔方新闻</a><a href="../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../move-practice/" hreflang="en" lang="en">English</a> <a href="../../de/move-practice/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/move-practice/" hreflang="es" lang="es">Español</a> <a href="../../pt/move-practice/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/move-practice/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/move-practice/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../ja/move-practice/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<h2>工具</h2><ul class="links"><li><a href="../../zh/timer/">魔方计时器（带打乱）</a></li><li><a href="../../zh/solver/">魔方在线还原</a></li><li><a href="../../zh/cross-solver/">底十字求解器</a></li><li><a href="../../zh/trainer/">公式训练器</a></li><li><a href="../../zh/free-play/">在线魔方模拟器</a></li><li><a href="../../zh/solve-analysis/">还原分析</a></li></ul></div>
 <p id="pagehead">转动练习：学会R、U、F等字母</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -97,5 +101,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">魔方新闻</a><a href="../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../zh/the-cube/">关于魔方</a><a href="../../zh/about/">关于</a><a href="../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../zh/contact/">联系</a><a href="../../zh/privacy/">隐私</a><a href="../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../move-practice/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/move-practice/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/move-practice/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/move-practice/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/move-practice/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/move-practice/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/move-practice/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../ja/move-practice/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

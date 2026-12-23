@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="キューブを1回見ておぼえて、目を閉じたまま解きます。 おわりには、3つの手順と、おぼえやすくなる絵を使って、見ないでキューブを解けます。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/3x3/blindfolded/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/d190d67d/lang/ja.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bea06bfe/lang/ja.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">目隠し：ルービックキューブのステップごとのコース</span></nav><h1>目隠し：ルービックキューブのステップごとのコース</h1><p class="lead">キューブを1回見ておぼえて、目を閉じたまま解きます。 おわりには、3つの手順と、おぼえやすくなる絵を使って、見ないでキューブを解けます。</p>
 <p>目をとじてキューブを解くのは魔法のように見えますが、ビギナー向けの方法に必要な手順は3つだけです。ほんとうに大変なのは記憶です。キューブを1回見て、文字の列をおぼえ、目をとじて解きます。</p><p>キューブを普通に解けて、回す文字を知っている必要があります。いつも同じ持ち方にします。白が上、緑が前です。</p>
@@ -101,7 +105,7 @@
 <p>図のとおりにキューブをスクランブルして（白が上、緑が前）、自分の文字を考えて、入力します。チェッカーが、その文字で本当にキューブが解けるかを教えてくれます。新しいラウンドをどこから始めるかは自分で選ぶので、正しい答えは1つとはかぎりません。</p><p>文字が正しいなら、目をとじて解きます。</p>
 
 </section>
-<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/3x3/blindfolded-3-style/">3-Style（目隠し）</a></li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a><a href="../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../3x3/blindfolded/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/blindfolded/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/blindfolded/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/blindfolded/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/blindfolded/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/blindfolded/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/blindfolded/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/3x3/blindfolded-3-style/">3-Style（目隠し）</a></li></ul></div>
 <p id="pagehead">目隠し：ルービックキューブのステップごとのコース</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -139,5 +143,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">キューブニュース</a><a href="../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../ja/the-cube/">キューブについて</a><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../3x3/blindfolded/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/blindfolded/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/blindfolded/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/blindfolded/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/blindfolded/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/blindfolded/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/blindfolded/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/blindfolded/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

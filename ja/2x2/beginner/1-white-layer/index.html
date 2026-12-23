@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="2x2のコース ステップ1：目標：4つの白いピースが全部下にあって、白が下を向いています。下の層の横の色も合っています。 まず見てみよう：4つの白いピースが、もう全部下にあって、白が下を向き、横の色も合っていますか？それなら、このステップはもう終わりです。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/2x2/beginner/1-white-layer/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,26 +47,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/d190d67d/lang/ja.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/bea06bfe/lang/ja.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../ja/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../../ja/">ホーム</a> › <a href="../../../../ja/2x2/">2x2</a> › <a href="../../../../ja/2x2/beginner/">2x2 コース</a> › <span aria-current="page">白い層：2x2 コース ステップ1</span></nav><h1>白い層：2x2 コース ステップ1</h1><p>目標：4つの白いピースが全部下にあって、白が下を向いています。下の層の横の色も合っています。</p><p>まず見てみよう：4つの白いピースが、もう全部下にあって、白が下を向き、横の色も合っていますか？それなら、このステップはもう終わりです。</p><p>2x2のピースは、どれもコーナーです。色が3つあります。</p><p>まず4手をおぼえましょう。ステップ1とステップ3で使います。</p><p>どの面にも文字があります。R は右の面です。U は上（英語の up）です。文字だけのときは、その面を4分の1回します。</p><p>どっちに回す？その面をまっすぐ見ます。時計の針と同じ向きに回します。</p><p>R（右）：右の面が回ります。手前のほうが上へ動きます。</p><p>U（上）：上の面が回ります。手前のほうが左へ動きます。</p><p>ダッシュ（'）は、反対向きに回すという意味です。「prime」と読みます。R' は「R prime」です。</p><p>右手の4手：R U R' U'。右の面を上へ、上の層を左へ、右の面を下へ、上の層を右へ。</p><p>右手の4手を6回続けてやると、キューブは元どおりになります。手が回し方をおぼえるまで練習しましょう。</p><p>つぎは白い層です。白いピースをどれでもいいので1つ見つけます。その白が下を向くようにキューブを持ちます。このピースはもうそろいました。これが1つ目のピースです。</p><p>この1つ目のピースは、ずっと下に置いたままにします。上の層で、べつの白いピースを見つけます。</p><p>どこに入れる？そのピースのほかの2色と、1つ目のピースのほかの2色を見ます。</p><p>同じ色が1つありますか？それなら、新しいピースは1つ目のピースのとなり、その色がある側に入れます。</p><p>同じ色が1つもありませんか？それなら、新しいピースは1つ目のピースのななめ向かい、いちばん遠いコーナーに入れます。</p><p>新しいピースが入る場所のすぐ上に来るまで、上の層を回します。それから、新しいピースが右の前の上に来るようにキューブを持ちます。</p><p>新しいピースが白を下にして場所に入るまで、右手の4手を何度もくり返します。1回、3回、5回のどれかで入ります。</p><p>白いピースが、もう白を下にして、色も合って、正しい場所に入っていますか？そのままにします。</p><p>4つ全部できるまで、白いピースごとに同じことをします。</p><p>白いピースが下の層にはまっていて、場所がちがう、または向きがちがう？ そのピースを右の前に持って、4手を1回します。これで上の層に来ます。あとは上と同じです。</p>
 <div class="pics"><figure><img src="../../../../pics/2x2/beginner/1-white-layer-1.svg" alt="コーナー：3色" width="72" height="72" loading="lazy" decoding="async"><figcaption>コーナー：3色</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-2.svg" alt="R 右" width="72" height="72" loading="lazy" decoding="async"><figcaption>R 右</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-3.svg" alt="U 上" width="72" height="72" loading="lazy" decoding="async"><figcaption>U 上</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-4.svg" alt="R'" width="72" height="72" loading="lazy" decoding="async"><figcaption>R'</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-5.svg" alt="U'" width="72" height="72" loading="lazy" decoding="async"><figcaption>U'</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-6.svg" alt="R" width="72" height="72" loading="lazy" decoding="async"><figcaption>R</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-7.svg" alt="U" width="72" height="72" loading="lazy" decoding="async"><figcaption>U</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-8.svg" alt="R'" width="72" height="72" loading="lazy" decoding="async"><figcaption>R'</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-9.svg" alt="U'" width="72" height="72" loading="lazy" decoding="async"><figcaption>U'</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-10.svg" alt="白いピース" width="72" height="72" loading="lazy" decoding="async"><figcaption>白いピース</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-11.svg" alt="白が下：1つ目のピース" width="72" height="72" loading="lazy" decoding="async"><figcaption>白が下：1つ目のピース</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-12.svg" alt="同じ色がある" width="72" height="72" loading="lazy" decoding="async"><figcaption>同じ色がある</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-13.svg" alt="となり" width="72" height="72" loading="lazy" decoding="async"><figcaption>となり</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-14.svg" alt="同じ色がない" width="72" height="72" loading="lazy" decoding="async"><figcaption>同じ色がない</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-15.svg" alt="ななめ向かい" width="72" height="72" loading="lazy" decoding="async"><figcaption>ななめ向かい</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-16.svg" alt="上を回す" width="72" height="72" loading="lazy" decoding="async"><figcaption>上を回す</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-17.svg" alt="入る場所の上" width="72" height="72" loading="lazy" decoding="async"><figcaption>入る場所の上</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-18.svg" alt="白が右：1回" width="72" height="72" loading="lazy" decoding="async"><figcaption>白が右：1回</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-19.svg" alt="白が上：3回" width="72" height="72" loading="lazy" decoding="async"><figcaption>白が上：3回</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-20.svg" alt="白が前：5回" width="72" height="72" loading="lazy" decoding="async"><figcaption>白が前：5回</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-21.svg" alt="はまっている" width="72" height="72" loading="lazy" decoding="async"><figcaption>はまっている</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/1-white-layer-22.svg" alt="上に来た" width="72" height="72" loading="lazy" decoding="async"><figcaption>上に来た</figcaption></figure></div>
 <ul><li><b>右手の4手</b>: <code class="notr">R U R' U'</code> · R U R' U'。6回やると、キューブが元にもどります。</li><li><b>白が右を向いている</b>: <code class="notr">R U R' U'</code> · 4手を1回。</li><li><b>白が上を向いている</b>: <code class="notr">(R U R' U') (R U R' U') (R U R' U')</code> · 4手を3回。</li><li><b>白が自分のほうを向いている</b>: <code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U') (R U R' U')</code> · 4手を5回。</li><li><b>下にはまっている</b>: <code class="notr">R U R' U'</code> · 4手を1回すると、上に出てきます。それから、入る場所の上に来るまで上の層を回して、続けます。</li></ul>
 <p>動画はアプリにあります（タップしたときだけ読み込まれます）。</p>
-<p>次へ: <a href="../../../../ja/2x2/beginner/2-yellow-pieces-to-their-places/">黄色いピースを正しい場所へ</a> ›</p><p><a href="../../../../ja/2x2/beginner/">コース全体に戻る</a></p><footer><p><a href="../../../../ja/about/">TwistMentorについて</a><a href="../../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../../ja/contact/">お問い合わせ</a><a href="../../../../ja/privacy/">プライバシー</a><a href="../../../../ja/site-notice/">運営者情報</a><a href="../../../../news/">キューブニュース</a><a href="../../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../../2x2/beginner/1-white-layer/" hreflang="en" lang="en">English</a> <a href="../../../../de/2x2/beginner/1-white-layer/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/2x2/beginner/1-white-layer/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/2x2/beginner/1-white-layer/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/2x2/beginner/1-white-layer/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/2x2/beginner/1-white-layer/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/2x2/beginner/1-white-layer/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<p>次へ: <a href="../../../../ja/2x2/beginner/2-yellow-pieces-to-their-places/">黄色いピースを正しい場所へ</a> ›</p><p><a href="../../../../ja/2x2/beginner/">コース全体に戻る</a></p></div>
 <p id="pagehead">白い層：2x2 コース ステップ1</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -104,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">キューブニュース</a><a href="../../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../../ja/the-cube/">キューブについて</a><a href="../../../../ja/about/">TwistMentorについて</a><a href="../../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../../ja/contact/">お問い合わせ</a><a href="../../../../ja/privacy/">プライバシー</a><a href="../../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../../2x2/beginner/1-white-layer/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/2x2/beginner/1-white-layer/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/2x2/beginner/1-white-layer/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/2x2/beginner/1-white-layer/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/2x2/beginner/1-white-layer/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/2x2/beginner/1-white-layer/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/2x2/beginner/1-white-layer/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/2x2/beginner/1-white-layer/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

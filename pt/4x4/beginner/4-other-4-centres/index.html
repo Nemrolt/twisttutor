@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Passo 4 do curso do 4x4: Objetivo: os 6 centros estão prontos. As 3 arestas brancas continuam no lugar.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/pt/4x4/beginner/4-other-4-centres/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,26 +47,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/80f64d6f/lang/pt.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/71a9bfd3/lang/pt.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../pt/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Você está aqui"><a href="../../../../pt/">Início</a> › <a href="../../../../pt/4x4/">4x4</a> › <a href="../../../../pt/4x4/beginner/">Curso de 4x4</a> › <span aria-current="page">Os outros 4 centros: Curso de 4x4, passo 4</span></nav><h1>Os outros 4 centros: Curso de 4x4, passo 4</h1><p>Objetivo: os 6 centros estão prontos. As 3 arestas brancas continuam no lugar.</p><p>Olhe primeiro: os 6 centros estão prontos? Então este passo já está pronto.</p><p>Segure o cubo como no passo 3: branco à esquerda, amarelo à direita. O lugar livre para a 4ª aresta branca está em cima.</p><p>Deixe o lugar livre em cima o tempo todo.</p><p>Cada centro fica ao lado da aresta branca da sua cor. Olhe a ordem das cores no passo 3.</p><p>Faça uma barra de 2 de qualquer cor. Gire ela para ficar em pé, de cima para baixo.</p><p>Duas peças soltas? Tire uma do lugar para esconder, depois mexa a outra. Quando você voltar, elas se juntam como barra.</p><p>Já tem 3 peças de uma cor juntas? Isso é ainda melhor que uma barra. Use como barra as 2 que estão em pé, e traga a 4ª peça junto com uma parceira.</p><p>Não quebre as 3 arestas brancas. R, Rw, 2R, 2L, L e Lw nunca quebram. U está bem porque o lugar livre está em cima. F, D e B mexem arestas brancas: use só quando o lugar livre estiver naquele lado.</p><p>No exemplo abaixo, Lw leva o lugar livre para a frente. Assim F2 não quebra nenhuma aresta branca. Depois Lw' leva tudo de volta.</p><p>Para ver o próximo centro, não gire o cubo inteiro. Gire juntas as 3 camadas da direita (3Rw): tudo menos o lado branco. As arestas brancas ficam onde estão.</p><p>Você já terminou um desses centros? Então conserte ele toda vez que quebrar, como o quadrado branco no passo 2.</p><p>Faça uma segunda barra da mesma cor. Este é o primeiro dos 4 centros? Então é só juntar as 2 barras.</p><p>Outros centros já estão prontos? Então coloque as 2 barras no mesmo lado primeiro e junte as duas lá. No exemplo: Lw, F2, Lw'.</p><p>Faça os outros centros do mesmo jeito, na ordem das cores: depois do laranja vem o verde, depois o vermelho.</p><p>Os 2 últimos centros: coloque uma barra de uma cor no mesmo lado da outra barra. Suba uma barra, gire o topo duas vezes e desça de novo, como no centro amarelo.</p>
 <div class="pics"><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-1.svg" alt="objetivo: os 6 centros" width="72" height="72" loading="lazy" decoding="async"><figcaption>objetivo: os 6 centros</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-2.svg" alt="antes" width="72" height="72" loading="lazy" decoding="async"><figcaption>antes</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-3.svg" alt="U2 Rw: uma barra" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2 Rw: uma barra</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-4.svg" alt="U: em pé" width="72" height="72" loading="lazy" decoding="async"><figcaption>U: em pé</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-5.svg" alt="3Rw" width="72" height="72" loading="lazy" decoding="async"><figcaption>3Rw</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-6.svg" alt="o próximo centro, as arestas brancas ficam" width="72" height="72" loading="lazy" decoding="async"><figcaption>o próximo centro, as arestas brancas ficam</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-7.svg" alt="2 barras" width="72" height="72" loading="lazy" decoding="async"><figcaption>2 barras</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-8.svg" alt="Rw: juntas" width="72" height="72" loading="lazy" decoding="async"><figcaption>Rw: juntas</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-9.svg" alt="2 barras" width="72" height="72" loading="lazy" decoding="async"><figcaption>2 barras</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-10.svg" alt="Lw" width="72" height="72" loading="lazy" decoding="async"><figcaption>Lw</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-11.svg" alt="F2" width="72" height="72" loading="lazy" decoding="async"><figcaption>F2</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-12.svg" alt="Lw': juntas" width="72" height="72" loading="lazy" decoding="async"><figcaption>Lw': juntas</figcaption></figure></div>
 <ul><li><b>Faça uma barra e deixe ela em pé</b>: <code class="notr">U2 Rw U</code> · U2 e Rw fazem uma barra laranja em cima. U gira ela para ficar em pé, de cima para baixo.</li><li><b>Junte 2 barras: o primeiro centro</b>: <code class="notr">Rw</code> · Uma barra laranja está em cima, uma na frente. Rw junta as duas.</li><li><b>Junte 2 barras no mesmo lado</b>: <code class="notr">Lw F2 Lw'</code> · Lw leva a barra de cima para a frente. F2 move ela para a outra metade da frente. Lw' traz a segunda barra de volta, ao lado dela.</li></ul>
 <p>O vídeo está no app (ele só carrega quando você toca).</p>
-<p>‹ Anterior: <a href="../../../../pt/4x4/beginner/3-3-white-edges/">3 arestas brancas</a> · Próximo: <a href="../../../../pt/4x4/beginner/5-edges/">As arestas</a> ›</p><p><a href="../../../../pt/4x4/beginner/">Voltar ao curso completo</a></p><footer><p><a href="../../../../pt/about/">Sobre</a><a href="../../../../pt/how-we-make-this/">Como fazemos o TwistMentor</a><a href="../../../../pt/contact/">Contato</a><a href="../../../../pt/privacy/">Privacidade</a><a href="../../../../pt/site-notice/">Informações legais</a><a href="../../../../news/">Notícias de cubo</a><a href="../../../../pt/the-cube/">Sobre o cubo mágico</a></p><p>Esta página em outros idiomas: <a href="../../../../4x4/beginner/4-other-4-centres/" hreflang="en" lang="en">English</a> <a href="../../../../de/4x4/beginner/4-other-4-centres/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/4x4/beginner/4-other-4-centres/" hreflang="es" lang="es">Español</a> <b>Português</b> <a href="../../../../vi/4x4/beginner/4-other-4-centres/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/4x4/beginner/4-other-4-centres/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/4x4/beginner/4-other-4-centres/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/4x4/beginner/4-other-4-centres/" hreflang="ja" lang="ja">日本語</a></p><p>Grátis. Sem cadastro. Sem anúncios. Funciona offline.</p></footer></div>
+<p>‹ Anterior: <a href="../../../../pt/4x4/beginner/3-3-white-edges/">3 arestas brancas</a> · Próximo: <a href="../../../../pt/4x4/beginner/5-edges/">As arestas</a> ›</p><p><a href="../../../../pt/4x4/beginner/">Voltar ao curso completo</a></p></div>
 <p id="pagehead">Os outros 4 centros: Curso de 4x4, passo 4</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -104,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Notícias de cubo</a><a href="../../../../pt/buying-guide/">Qual cubo comprar?</a><a href="../../../../pt/the-cube/">Sobre o cubo mágico</a><a href="../../../../pt/about/">Sobre</a><a href="../../../../pt/how-we-make-this/">Como fazemos o TwistMentor</a><a href="../../../../pt/contact/">Contato</a><a href="../../../../pt/privacy/">Privacidade</a><a href="../../../../pt/site-notice/">Informações legais</a></nav><nav aria-label="Esta página em outros idiomas"><a href="../../../../4x4/beginner/4-other-4-centres/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/4x4/beginner/4-other-4-centres/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/4x4/beginner/4-other-4-centres/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/4x4/beginner/4-other-4-centres/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="page">Português</a><a href="../../../../vi/4x4/beginner/4-other-4-centres/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/4x4/beginner/4-other-4-centres/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/4x4/beginner/4-other-4-centres/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/4x4/beginner/4-other-4-centres/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Grátis. Sem cadastro. Sem anúncios. Funciona offline.</p></footer>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // First-visit guide: where things are.
-// 1) On the first visit, Home gets a dimmed layer with one short line above each of the five tabs (below them on a computer).
+// 1) On the first visit, Home gets a dimmed layer with one short line above each of the four tabs (below them on a computer).
 // 2) The first time Learn, Solve, Practice or Me is opened from the tab bar, a light card under the bright row of small tabs says what each one is for.
 // A tap anywhere closes it. Each layer shows once, never right after another tip, and never for someone who used the site before.
 // Me > Help > "Show the guide again" brings it back. State: localStorage 'tt-guide'.
@@ -8,20 +8,19 @@
 (function () {
   'use strict';
   const KEY = 'tt-guide';
-  const SECS = ['home', 'learn', 'solve', 'practice', 'me']; // the order of the buttons in #sets
+  const SECS = ['learn', 'solve', 'practice', 'me']; // the order of the buttons in #sets
   const TABS = {
-    home: ['Start here', 'Your next step and quick links.'],
     learn: ['Courses, step by step', 'Courses that teach you to solve, step by step.'],
     solve: ['Solve your own cube', 'Enter your scrambled cube and get the moves.'],
     practice: ['Algorithms and timer', 'Look up algorithms, train them, time your solves.'],
     me: ['Progress and settings', 'Your progress, badges, settings and help.'],
   };
-  const NAMES = { home: 'Home', learn: 'Learn', solve: 'Solve', practice: 'Practice', me: 'Me' };
+  const NAMES = { learn: 'Learn', solve: 'Solve', practice: 'Practice', me: 'Me' };
   // the small tabs, in the order the site shows them, with one line each
   const SUBS = {
     learn: [['Courses', 'Lessons for each puzzle, step by step. Start here if you are new.'], ['Move practice', 'Learn what letters like R and U′ mean by turning along.'], ['Guides', 'What to learn next, sheets to print, patterns and more.']],
-    solve: [['Whole cube', 'Enter the colours of your cube and get every move to solve it.'], ['Cross solver', 'Only the first step: the shortest way to make the white cross.'], ['Cross cases', 'Common white-cross positions and how to solve each one.']],
-    practice: [['Algorithms', 'Look up and watch every algorithm, by puzzle and method.'], ['Trainer', 'Quizzes you on the algorithms you are learning.'], ['Timer', 'Time your solves and see yourself get faster.'], ['Free play', 'A cube on the screen to turn and try things.'], ['Favourites', 'The cases you starred, in one place.']],
+    solve: [['Solve my cube', 'Enter the colours of your cube and get every move to solve it.'], ['Only the cross', 'Only the first step: the shortest way to make the white cross.'], ['Find my case', 'Enter your cube and find the case you have.'], ['Cross cases', 'Common white-cross positions and how to solve each one.']],
+    practice: [['Timer', 'Time your solves and see yourself get faster.'], ['Algorithms', 'Look up and watch every algorithm, by puzzle and method.'], ['Trainer', 'Quizzes you on the algorithms you are learning.'], ['Free play', 'A cube on the screen to turn and try things.'], ['Favourites', 'The cases you starred, in one place.']],
     me: [['Overview', 'Your streak, learned cases and best times.'], ['Badges', 'Rewards you earn while you learn and practise.'], ['Settings', 'Language, light or dark look, and other options.'], ['Help', 'Cube words explained, and this guide again.']],
   };
   const TITLE = { learn: 'What you find in Learn', solve: 'What you find in Solve', practice: 'What you find in Practice', me: 'What you find in Me' };
@@ -46,7 +45,7 @@
 #gov:focus { outline: none; }
 body.gov-on .gov-lift { position: relative; z-index: 89; pointer-events: none; }
 body.gov-on #sets.gov-lift, body.gov-on header.gov-lift { z-index: 89; }
-@media (max-width: 800px) { body.gov-on #sets { z-index: 89; } }
+@media (max-width: 700px) { body.gov-on #sets { z-index: 89; } }
 body.gov-on #subnav.gov-lift { border-radius: 0 0 16px 16px; }
 body.gov-on .metabs.gov-lift { background: var(--bg); border-radius: 16px; box-shadow: 0 0 0 8px var(--bg); }
 body.gov-phone header.gov-lift { border-bottom-color: transparent; }
@@ -55,16 +54,16 @@ body.gov-phone header.gov-lift > :not(#sets) { opacity: 0; }
 .gov-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .gov-tabs { list-style: none; margin: 0; padding: 0; }
 .gov-tabs li { position: absolute; text-align: center; font-size: 15px; line-height: 1.3; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); overflow-wrap: normal; word-break: normal; hyphens: auto; }
-@media (max-width: 800px) { .gov-tabs li { font-size: 13px; } }
+@media (max-width: 700px) { .gov-tabs li { font-size: 13px; } }
 .gov-chev, .gov-arrow { position: absolute; display: block; width: 22px; height: 13px; color: rgba(225, 235, 255, .62); pointer-events: none;
   filter: drop-shadow(0 0 4px rgba(120, 170, 255, .85)) drop-shadow(0 0 10px rgba(120, 170, 255, .45)) blur(.4px); }
 .gov-chev svg, .gov-arrow svg { display: block; }
 .gov-chev { left: var(--n, 50%); margin-left: -11px; top: calc(100% + 8px); }
-@media (min-width: 801px) { .gov-chev { top: auto; bottom: calc(100% + 8px); transform: rotate(180deg); } }
+@media (min-width: 701px) { .gov-chev { top: auto; bottom: calc(100% + 8px); transform: rotate(180deg); } }
 .gov-arrow { margin-left: -11px; transform: rotate(180deg); }
 .gov-card { position: absolute; left: 12px; right: 12px; background: #FFFFFF; color: #0E1424; border-radius: 18px; box-shadow: 0 2px 6px rgba(14, 20, 36, .08), 0 24px 60px -12px rgba(0, 0, 0, .5); text-align: left; }
 html:not([data-theme=light]) .gov-card { background: #EEF1F8; }
-@media (min-width: 801px) { .gov-card { right: auto; width: 440px; } }
+@media (min-width: 701px) { .gov-card { right: auto; width: 440px; } }
 .gov-card ul { list-style: none; margin: 0; padding: 4px 0; }
 .gov-card li { padding: 11px 18px 12px; }
 .gov-card li + li { border-top: 1px solid rgba(14, 20, 36, .11); margin-left: 18px; padding-left: 0; }
@@ -79,7 +78,7 @@ html:not([data-theme=light]) .gov-card { background: #EEF1F8; }
 .gov-tabs li, .gov-card, .gov-arrow { animation: gov-pull 2.8s cubic-bezier(.45, 0, .35, 1) infinite; }
 .gov-chev, .gov-arrow svg { animation: gov-glow 2.8s cubic-bezier(.45, 0, .35, 1) infinite; }
 .gov-tabs li { --dir: 1; }
-@media (min-width: 801px) { .gov-tabs li { --dir: -1; } }
+@media (min-width: 701px) { .gov-tabs li { --dir: -1; } }
 .gov-card, .gov-arrow { --dir: -1; }
 @media (prefers-reduced-motion: reduce) { .gov-tabs li, .gov-card, .gov-arrow, .gov-chev, .gov-arrow svg { animation: none; } }
 @media (prefers-reduced-transparency: reduce) { #gov { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5, 8, 18, .9); } }
@@ -110,9 +109,9 @@ html:not([data-theme=light]) .gpk-grid button { background: #FFFFFF; }
   // ---------- the layer ----------
   let ov = null, kind = null, pending = null, back = null, pk = null, pkBack = null;
   const $ = (s) => document.querySelector(s);
-  const phone = () => window.matchMedia('(max-width: 800px)').matches;
+  const phone = () => window.matchMedia('(max-width: 700px)').matches;
   const tabButtons = () => [...document.querySelectorAll('#sets .tab')];
-  const current = () => SECS[tabButtons().findIndex((b) => b.classList.contains('on'))] || null;
+  const current = () => ($('#page .home') ? 'home' : SECS[tabButtons().findIndex((b) => b.classList.contains('on'))] || null); // Home has no tab: the logo leads there
   const shown = (el) => !!el && el.getClientRects().length > 0 && el.getBoundingClientRect().height > 0;
   const row = () => (kind === 'me' || (!kind && current() === 'me') ? $('#page .metabs') : $('#subnav'));
   // another window is open (a video, the camera scan, the solve clock): no guide now, it waits
@@ -141,7 +140,7 @@ html:not([data-theme=light]) .gpk-grid button { background: #FFFFFF; }
         SUBS[k].map(([n, l], i) => '<li' + (i === cur ? ' class="cur"' : '') + '><b>' + (n === 'Favourites' ? '★ ' : '') + esc(n) + '</b><span>' + esc(l) + '</span></li>').join('') + '</ul></div>';
     }
     ov.insertAdjacentHTML('beforeend', '<button class="gov-close" type="button">Close the tips</button>');
-    back = k === 'tabs' ? tabButtons()[SECS.indexOf(current())] : row().querySelector('.pill.on');
+    back = k === 'tabs' ? $('#logo') : row().querySelector('.pill.on');
     document.body.appendChild(ov);
     document.body.classList.add('gov-on');
     document.body.classList.toggle('gov-phone', k === 'tabs' && phone());
@@ -175,9 +174,9 @@ html:not([data-theme=light]) .gpk-grid button { background: #FFFFFF; }
       for (const li of ov.querySelectorAll('.gov-tabs li')) {
         const k = SECS.indexOf(li.dataset.s), r = bs[k].getBoundingClientRect();
         let halfL = k > 0 ? (mids[k] - mids[k - 1]) / 2 - 4 : Math.min(90, mids[k] - 4);
-        let halfR = k < 4 ? (mids[k + 1] - mids[k]) / 2 - 4 : Math.min(90, W - mids[k] - 4);
+        let halfR = k < 3 ? (mids[k + 1] - mids[k]) / 2 - 4 : Math.min(90, W - mids[k] - 4);
         if (k === 0) halfL = Math.min(halfL, halfR); // the outer lines centred on their tabs
-        if (k === 4) halfR = Math.min(halfR, halfL);
+        if (k === 3) halfR = Math.min(halfR, halfL);
         li.style.left = (mids[k] - halfL) + 'px';
         li.style.width = (halfL + halfR) + 'px';
         li.style.setProperty('--n', halfL + 'px');
@@ -265,7 +264,7 @@ html:not([data-theme=light]) .gpk-grid button { background: #FFFFFF; }
       if (current() === p && !G[p]) open(p);
     }), 0);
   }
-  // Home after a shared link: the five lines come the first time the visitor reaches Home on their own
+  // Home after a shared link: the four lines come the first time the visitor reaches Home on their own
   function homeWatch() {
     if (G.bar || ov || pk || pending) return;
     if (current() === 'home') setTimeout(() => { if (!G.bar && !ov && current() === 'home') open('tabs'); }, 250);
@@ -288,6 +287,7 @@ html:not([data-theme=light]) .gpk-grid button { background: #FFFFFF; }
     });
     $('#sets').addEventListener('click', onTabTap, true);
     window.addEventListener('resize', place);
+    new MutationObserver(homeWatch).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     new MutationObserver(homeWatch).observe($('#sets'), { subtree: true, attributes: true, attributeFilter: ['class'] });
     if (!G.bar) {
       if (startHash) return; // opened from a link: the link's content first; the lines wait for Home
@@ -298,7 +298,7 @@ html:not([data-theme=light]) .gpk-grid button { background: #FFFFFF; }
   window.TTGuide = {
     busy: () => !!(ov || pk || pending), // the site's own tips wait while the guide speaks
     pick, // Home > I'm new: which puzzle first
-    again() { // Me > Help > Show the guide again: the five lines now, each card once more
+    again() { // Me > Help > Show the guide again: the four lines now, each card once more
       G = { v: 1, me: 1 };
       save();
       open('tabs');

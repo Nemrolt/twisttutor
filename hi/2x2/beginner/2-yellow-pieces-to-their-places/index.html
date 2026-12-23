@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="2x2 कोर्स का कदम 2: लक्ष्य: हर पीला पीस अपनी सही जगह पर हो। हो सकता है वह अभी गलत घूमा हो। अभी के लिए यह ठीक है। सफ़ेद को नीचे रखें। अब पीला ऊपर है।">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/2x2/beginner/2-yellow-pieces-to-their-places/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,26 +47,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/ebaee75b/lang/hi.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/348fa2d7/lang/hi.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../hi/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../../hi/">होम</a> › <a href="../../../../hi/2x2/">2x2</a> › <a href="../../../../hi/2x2/beginner/">2x2 कोर्स</a> › <span aria-current="page">पीले पीस अपनी जगह पर: 2x2 कोर्स, कदम 2</span></nav><h1>पीले पीस अपनी जगह पर: 2x2 कोर्स, कदम 2</h1><p>लक्ष्य: हर पीला पीस अपनी सही जगह पर हो। हो सकता है वह अभी गलत घूमा हो। अभी के लिए यह ठीक है।</p><p>सफ़ेद को नीचे रखें। अब पीला ऊपर है।</p><p>ऊपर का कोई पीस अपनी सही जगह पर तब है जब उसके 2 किनारे के रंग ठीक नीचे वाली परत के रंगों से मेल खाते हों। पीला किसी भी तरफ़ हो सकता है।</p><p>गिनें कि ऊपर के कितने पीस अपनी सही जगह पर हैं।</p><p>चारों? तो यह स्टेप पहले से पूरा है। अगले स्टेप पर जाएँ।</p><p>एक भी नहीं? ऊपर की परत तब तक घुमाएँ जब तक कम से कम 1 अपनी सही जगह पर न आ जाए।</p><p>सिर्फ़ 1? उसे सामने दाईं ओर रखें।</p><p>दो एक-दूसरे के बगल में? ऊपर की परत तब तक घुमाएँ जब तक सिर्फ़ 1 अपनी सही जगह पर न रहे। उसे सामने दाईं ओर रखें।</p><p>दो तिरछे आमने-सामने? तब ऊपर की परत घुमाकर आप ठीक 1 नहीं पा सकते। कोई भी पीस सामने दाईं ओर रखें। कौन-सा, इससे फ़र्क नहीं पड़ता। नीचे की चालें करें, फिर से गिनें।</p><p>नीचे की चालों में एक नया अक्षर है: L, बाईं तरफ़ के लिए। ये रहे L और L'।</p><p>L: बाईं तरफ़ घूमती है, उसका सामने वाला हिस्सा नीचे जाता है। L': वह उल्टी तरफ़ घूमती है, उसका सामने वाला हिस्सा ऊपर जाता है।</p><p>U R U' L' U R' U' L करें। इसका मतलब है: ऊपरी परत बाईं ओर, दाईं तरफ़ ऊपर। ऊपरी परत दाईं ओर, बाईं तरफ़ ऊपर। ऊपरी परत बाईं ओर, दाईं तरफ़ नीचे। ऊपरी परत दाईं ओर, बाईं तरफ़ नीचे।</p><p>ये चालें क्या करती हैं: सामने दाईं ओर वाला पीस अपनी जगह पर रहता है। ऊपर के बाकी 3 पीस चक्कर लगाकर नई जगहों पर जाते हैं।</p><p>याद रखने का आसान तरीका: दायाँ हाथ ऊपर की परत घुमाता है, फिर दाईं तरफ़ ऊपर जाती है। बायाँ हाथ ऊपर की परत घुमाता है, फिर बाईं तरफ़ ऊपर जाती है। फिर यही दोबारा, पर तरफ़ें नीचे जाती हैं।</p><p>चालों के बाद फिर से देखें। क्या चारों पीस अपनी जगह पर हैं? तो यह स्टेप पूरा हुआ। अगर नहीं, तो फिर से गिनें और यह स्टेप फिर से शुरू से करें।</p>
 <div class="pics"><figure><img src="../../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-1.svg" alt="अपनी जगह पर, बस घूमा हुआ" width="72" height="72" loading="lazy" decoding="async"><figcaption>अपनी जगह पर, बस घूमा हुआ</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-2.svg" alt="अपनी जगह पर नहीं" width="72" height="72" loading="lazy" decoding="async"><figcaption>अपनी जगह पर नहीं</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-3.svg" alt="L सामने नीचे जाता है" width="72" height="72" loading="lazy" decoding="async"><figcaption>L सामने नीचे जाता है</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-4.svg" alt="L' सामने ऊपर जाता है" width="72" height="72" loading="lazy" decoding="async"><figcaption>L' सामने ऊपर जाता है</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-5.svg" alt="U" width="72" height="72" loading="lazy" decoding="async"><figcaption>U</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-6.svg" alt="R" width="72" height="72" loading="lazy" decoding="async"><figcaption>R</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-7.svg" alt="U'" width="72" height="72" loading="lazy" decoding="async"><figcaption>U'</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-8.svg" alt="L'" width="72" height="72" loading="lazy" decoding="async"><figcaption>L'</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-9.svg" alt="पहले: सिर्फ़ सामने दाईं ओर वाला अपनी जगह पर है" width="72" height="72" loading="lazy" decoding="async"><figcaption>पहले: सिर्फ़ सामने दाईं ओर वाला अपनी जगह पर है</figcaption></figure><figure><img src="../../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-10.svg" alt="बाद में: बाकी 3 ने चक्कर लगाया" width="72" height="72" loading="lazy" decoding="async"><figcaption>बाद में: बाकी 3 ने चक्कर लगाया</figcaption></figure></div>
 <ul><li><b>कोई भी अपनी जगह पर नहीं</b>: <code class="notr">U</code> · ऊपर की परत घुमाएँ (यहाँ U)। अब 1 पीस अपनी जगह पर है: सामने दाईं ओर वाला।</li><li><b>एक अपनी जगह पर</b>: <code class="notr">U R U' L' U R' U' L</code> · वह सामने दाईं ओर रहता है। बाकी 3 चक्कर लगाते हैं। चालों के बाद चारों अपनी जगह पर हैं।</li><li><b>एक अपनी जगह पर, फिर से</b>: <code class="notr">U R U' L' U R' U' L</code> · चालों के बाद भी सिर्फ़ 1 अपनी जगह पर है। चालें एक बार और करें।</li><li><b>दो एक-दूसरे के बगल में</b>: <code class="notr">U</code> · ऊपर की परत घुमाएँ (यहाँ U)। अब सिर्फ़ 1 अपनी जगह पर है। उसे सामने दाईं ओर रखें।</li><li><b>दो तिरछे आमने-सामने</b>: <code class="notr">U R U' L' U R' U' L</code> · चालों के बाद 2 पीस एक-दूसरे के बगल में अपनी जगह पर हैं। ऊपर की परत तब तक घुमाएँ जब तक सिर्फ़ 1 न रहे, और आगे बढ़ें।</li></ul>
 <p>वीडियो ऐप में है (यह तभी लोड होता है जब आप उसे टैप करें)।</p>
-<p>‹ पीछे: <a href="../../../../hi/2x2/beginner/1-white-layer/">सफ़ेद परत</a> · आगे: <a href="../../../../hi/2x2/beginner/3-turn-the-yellow-pieces/">पीले पीस घुमाएँ</a> ›</p><p><a href="../../../../hi/2x2/beginner/">पूरे कोर्स पर वापस</a></p><footer><p><a href="../../../../hi/about/">हमारे बारे में</a><a href="../../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../../hi/contact/">संपर्क</a><a href="../../../../hi/privacy/">प्राइवेसी</a><a href="../../../../hi/site-notice/">साइट जानकारी</a><a href="../../../../news/">क्यूबिंग समाचार</a><a href="../../../../hi/the-cube/">क्यूब के बारे में</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../../2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="en" lang="en">English</a> <a href="../../../../de/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../../zh/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<p>‹ पीछे: <a href="../../../../hi/2x2/beginner/1-white-layer/">सफ़ेद परत</a> · आगे: <a href="../../../../hi/2x2/beginner/3-turn-the-yellow-pieces/">पीले पीस घुमाएँ</a> ›</p><p><a href="../../../../hi/2x2/beginner/">पूरे कोर्स पर वापस</a></p></div>
 <p id="pagehead">पीले पीस अपनी जगह पर: 2x2 कोर्स, कदम 2</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -104,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">क्यूबिंग समाचार</a><a href="../../../../hi/buying-guide/">मुझे कौन-सा क्यूब खरीदना चाहिए?</a><a href="../../../../hi/the-cube/">क्यूब के बारे में</a><a href="../../../../hi/about/">हमारे बारे में</a><a href="../../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../../hi/contact/">संपर्क</a><a href="../../../../hi/privacy/">प्राइवेसी</a><a href="../../../../hi/site-notice/">साइट जानकारी</a></nav><nav aria-label="यह पेज दूसरी भाषाओं में"><a href="../../../../2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="hi" lang="hi" data-lang="hi" aria-current="page">हिन्दी</a><a href="../../../../zh/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer>
 </body>
 </html>

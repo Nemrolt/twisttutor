@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Die letzten fünf Mitten auf einmal. Alle 9 Skewb L5C-Fälle für den Skewb mit Bildern und den besten Algorithmen. Übe sie im kostenlosen Trainer.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/de/algs/skewb-l5c/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/db957ccd/lang/de.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/67cebf23/lang/de.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../de/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../../de/">Start</a> › <a href="../../../de/skewb/">Skewb</a> › <a href="../../../de/algs/">Algorithmen</a> › <span aria-current="page">Skewb L5C Algorithmen: alle 9 Fälle mit Bildern</span></nav><h1>Skewb L5C Algorithmen: alle 9 Fälle mit Bildern</h1><p class="lead">Die letzten fünf Mitten auf einmal.</p><p>L5C heißt „last five centres“, also die letzten fünf Mitten. Wenn alle Ecken gelöst sind und nur noch Mitten falsch stehen, bringt ein Algorithmus sie an ihren Platz. Manche Fälle brauchen vorher einen Setup-Zug. Es ersetzt die zwei Mitten-Schritte des Kurses.</p>
 <h2>Drei Mitten</h2>
@@ -64,7 +68,7 @@
 <h2>Fünf Mitten</h2>
 <ul class="cases"><li><img src="../../../pics/skewb-l5c/x-perm-1.svg" alt="Bild von X Perm 1" width="96" height="96" loading="lazy" decoding="async"><b>X Perm 1</b><br><code class="notr">R U' L R L R' L U' R' U'</code></li><li><img src="../../../pics/skewb-l5c/x-perm-2.svg" alt="Bild von X Perm 2" width="96" height="96" loading="lazy" decoding="async"><b>X Perm 2</b><br><code class="notr">z' x L R L R' L U' R' U' R U'</code></li><li><img src="../../../pics/skewb-l5c/swirl-perm-1.svg" alt="Bild von Swirl Perm 1" width="96" height="96" loading="lazy" decoding="async"><b>Swirl Perm 1</b><br><code class="notr">z' x U' L R L R' L U' R' U' R</code></li><li><img src="../../../pics/skewb-l5c/swirl-perm-2.svg" alt="Bild von Swirl Perm 2" width="96" height="96" loading="lazy" decoding="async"><b>Swirl Perm 2</b><br><code class="notr">y z' L U' R' U' R U' L R L R'</code></li><li><img src="../../../pics/skewb-l5c/wat-perm-1.svg" alt="Bild von Wat Perm 1" width="96" height="96" loading="lazy" decoding="async"><b>Wat Perm 1</b><br><code class="notr">z' R L R' L U' R' U' R U' L</code></li><li><img src="../../../pics/skewb-l5c/wat-perm-2.svg" alt="Bild von Wat Perm 2" width="96" height="96" loading="lazy" decoding="async"><b>Wat Perm 2</b><br><code class="notr">x' L R' L U' R' U' R U' L R</code></li></ul>
 <p><a href="../../../de/trainer/">Im Trainer üben</a></p>
-<h2>Was du als Nächstes lernst</h2><ul class="links"><li><a href="../../../de/algs/skewb-intermediate/">Skewb Methode für die Mittelstufe</a> <small>(10 Fälle)</small> · Kurze Ketten aus Sledgehammern und Hedgeslammern.</li></ul><footer><p><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a><a href="../../../news/">Cubing-News</a><a href="../../../de/the-cube/">Über den Würfel</a></p><p>Diese Seite in anderen Sprachen: <a href="../../../algs/skewb-l5c/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../../es/algs/skewb-l5c/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/skewb-l5c/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/skewb-l5c/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/skewb-l5c/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/skewb-l5c/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/skewb-l5c/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<h2>Was du als Nächstes lernst</h2><ul class="links"><li><a href="../../../de/algs/skewb-intermediate/">Skewb Methode für die Mittelstufe</a> <small>(10 Fälle)</small> · Kurze Ketten aus Sledgehammern und Hedgeslammern.</li></ul></div>
 <p id="pagehead">Skewb L5C Algorithmen: alle 9 Fälle mit Bildern</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -102,5 +106,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Cubing-News</a><a href="../../../de/buying-guide/">Welchen Würfel soll ich kaufen?</a><a href="../../../de/the-cube/">Über den Würfel</a><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a></nav><nav aria-label="Diese Seite in anderen Sprachen"><a href="../../../algs/skewb-l5c/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/algs/skewb-l5c/" hreflang="de" lang="de" data-lang="de" aria-current="page">Deutsch</a><a href="../../../es/algs/skewb-l5c/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/algs/skewb-l5c/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/algs/skewb-l5c/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/algs/skewb-l5c/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/algs/skewb-l5c/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/algs/skewb-l5c/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer>
 </body>
 </html>

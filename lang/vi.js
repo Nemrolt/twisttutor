@@ -1,4 +1,6 @@
 window.TT_LANG = {
+ "Enter your cube and find the case you have.": "Nhập khối của bạn và tìm trường hợp của bạn.",
+ "Only the cross": "Chỉ dấu thập",
  "7": "7",
  "20": "20",
  "48": "48",

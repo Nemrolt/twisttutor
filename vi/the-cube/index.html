@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Những câu chuyện có thật về khối rubik, kể bằng lời đơn giản: lịch sử, khối rubik trong phim và nghệ thuật, các cuộc thi speedcubing và kỷ lục thế giới.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/vi/the-cube/">
@@ -34,7 +34,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -42,20 +42,27 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../v/89aeb0e6/lang/vi.js">
+<script src="../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-vietnamese-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-vietnamese-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-vietnamese-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../v/75e820c8/lang/vi.js">
 <link rel="preload" as="script" href="../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../vi/" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../vi/">Trang chủ</a> › <span aria-current="page">Về khối rubik</span></nav><h1>Về khối rubik</h1><p class="checked"><time datetime="2026-12-21">Sự thật được kiểm tra: 21 tháng 12, 2026</time></p>
 <p>Khối rubik đến từ đâu? Ai giải nhanh nhất thế giới? Và một cuộc thi speedcubing thật sự như thế nào? Ở đây bạn sẽ thấy những câu chuyện ngắn, có thật về khối rubik, viết bằng lời đơn giản. Chúng tôi kiểm tra từng sự thật và ghi rõ nguồn.</p>
@@ -64,7 +71,7 @@
 <h2>Học</h2>
 <p>Đọc về khối rubik rất vui. Tự giải còn vui hơn. Hãy bắt đầu ở đây:</p>
 <ul><li><a href="../../vi/3x3/beginner/">Khóa học khối rubik cho người mới</a></li><li><a href="../../vi/timer/">Đồng hồ bấm giờ cho khối rubik</a></li><li><a href="../../news/">Tin tức về cubing</a></li></ul>
-<div class="finenote"><p><i>Vì sao không có ảnh của người thật? Chúng tôi không tự đăng ảnh của người thật. Nhiều người trong những câu chuyện này là trẻ em. Khi có video của một lần giải, chúng tôi dẫn liên kết đến video đó; trên trang kỷ lục thế giới, chúng tôi còn hiện ảnh xem trước từ YouTube.</i></p><p><i>Rubik's Cube là tên thương hiệu của chủ sở hữu. TwistMentor là trang học miễn phí và không có liên hệ với thương hiệu này hay với World Cube Association.</i></p></div><footer><p><a href="../../vi/about/">Giới thiệu</a><a href="../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../vi/contact/">Liên hệ</a><a href="../../vi/privacy/">Quyền riêng tư</a><a href="../../vi/site-notice/">Thông tin pháp lý</a><a href="../../news/">Tin tức rubik</a><a href="../../vi/the-cube/">Về khối rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../the-cube/" hreflang="en" lang="en">English</a> <a href="../../de/the-cube/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/the-cube/" hreflang="es" lang="es">Español</a> <a href="../../pt/the-cube/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../hi/the-cube/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/the-cube/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/the-cube/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<div class="finenote"><p><i>Vì sao không có ảnh của người thật? Chúng tôi không tự đăng ảnh của người thật. Nhiều người trong những câu chuyện này là trẻ em. Khi có video của một lần giải, chúng tôi dẫn liên kết đến video đó; trên trang kỷ lục thế giới, chúng tôi còn hiện ảnh xem trước từ YouTube.</i></p><p><i>Rubik's Cube là tên thương hiệu của chủ sở hữu. TwistMentor là trang học miễn phí và không có liên hệ với thương hiệu này hay với World Cube Association.</i></p></div></div>
 <p id="pagehead">Về khối rubik</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -102,5 +109,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Tin tức rubik</a><a href="../../vi/buying-guide/">Nên mua khối nào?</a><a href="../../vi/the-cube/">Về khối rubik</a><a href="../../vi/about/">Giới thiệu</a><a href="../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../vi/contact/">Liên hệ</a><a href="../../vi/privacy/">Quyền riêng tư</a><a href="../../vi/site-notice/">Thông tin pháp lý</a></nav><nav aria-label="Trang này bằng ngôn ngữ khác"><a href="../../the-cube/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/the-cube/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/the-cube/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/the-cube/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/the-cube/" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">Tiếng Việt</a><a href="../../hi/the-cube/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/the-cube/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/the-cube/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer>
 </body>
 </html>

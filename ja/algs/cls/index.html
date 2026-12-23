@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="さいごのコーナーを入れながら、上のコーナーも黄色にします。 ルービックキューブのCLS全104パターンを図と最良の手順で。無料のトレーナーで練習できます。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/algs/cls/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/d190d67d/lang/ja.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bea06bfe/lang/ja.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <a href="../../../ja/algs/">手順</a> › <span aria-current="page">CLS 手順一覧：全104パターン図解</span></nav><h1>CLS 手順一覧：全104パターン図解</h1><p class="lead">さいごのコーナーを入れながら、上のコーナーも黄色にします。</p><p>さいごのF2Lのエッジがもう自分の場所にあって、コーナーはまだで、上に黄色い十字があるときに使います。1つの手順でコーナーを入れて、上のコーナーを黄色にするので、上の面がぜんぶ黄色になります。上級者向けです。</p>
 <h2>C · コーナーがスロットの中、白が下</h2>
@@ -76,7 +80,7 @@
 <h2>O · コーナーが上の層、白が上</h2>
 <ul class="cases"><li><img src="../../../pics/cls/cls-ufr00.svg" alt="CLS UFR00の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR00</b><br><code class="notr">R2 U R2 U R2 U2 R2</code></li><li><img src="../../../pics/cls/cls-ufr01.svg" alt="CLS UFR01の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR01</b><br><code class="notr">D R' U' R U R' U' R U' R' U R D'</code></li><li><img src="../../../pics/cls/cls-ufr02.svg" alt="CLS UFR02の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR02</b><br><code class="notr">y' U' R' U2 R U R' U2 R U R' U2 R</code></li><li><img src="../../../pics/cls/cls-ufr03.svg" alt="CLS UFR03の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR03</b><br><code class="notr">U2 R U' R' U R U R' U R U' R'</code></li><li><img src="../../../pics/cls/cls-ufr04.svg" alt="CLS UFR04の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR04</b><br><code class="notr">R U' R2 U' R U' R' U2 R2 U R'</code></li><li><img src="../../../pics/cls/cls-ufr05.svg" alt="CLS UFR05の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR05</b><br><code class="notr">U R U R' U' R U2 R' U R U' R'</code></li><li><img src="../../../pics/cls/cls-ufr06.svg" alt="CLS UFR06の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR06</b><br><code class="notr">y' U2 R' U R U' R' U' R U' R' U R</code></li><li><img src="../../../pics/cls/cls-ufr07.svg" alt="CLS UFR07の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR07</b><br><code class="notr">U R U' R' U R U' R' U R U' R'</code></li><li><img src="../../../pics/cls/cls-ufr08.svg" alt="CLS UFR08の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR08</b><br><code class="notr">U2 R U' R' U' R U' R' U2 R U R'</code></li><li><img src="../../../pics/cls/cls-ufr09.svg" alt="CLS UFR09の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR09</b><br><code class="notr">U R U2 R' U' R U2 R' U' R U2 R'</code></li><li><img src="../../../pics/cls/cls-ufr10.svg" alt="CLS UFR10の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR10</b><br><code class="notr">U' R U R' U R U' R' U2 R U R'</code></li><li><img src="../../../pics/cls/cls-ufr11.svg" alt="CLS UFR11の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR11</b><br><code class="notr">U R' U R U' R2 U' R2 U2 R2 U' R U' R</code></li><li><img src="../../../pics/cls/cls-ufr12.svg" alt="CLS UFR12の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR12</b><br><code class="notr">y' U2 R' U R U R' U R U2 R' U' R</code></li><li><img src="../../../pics/cls/cls-ufr13.svg" alt="CLS UFR13の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR13</b><br><code class="notr">U2 R U2 R' U2 R U' R' U R U' R'</code></li><li><img src="../../../pics/cls/cls-ufr14.svg" alt="CLS UFR14の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR14</b><br><code class="notr">y' U' R' U R U' R' U R U' R' U' R U R' U R</code></li><li><img src="../../../pics/cls/cls-ufr15.svg" alt="CLS UFR15の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR15</b><br><code class="notr">y' U' R' U' R U R' U2 R U' R' U R</code></li><li><img src="../../../pics/cls/cls-ufr16.svg" alt="CLS UFR16の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR16</b><br><code class="notr">y' R' U' R U2 R' U2 R U2 R' U' R</code></li><li><img src="../../../pics/cls/cls-ufr17.svg" alt="CLS UFR17の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR17</b><br><code class="notr">U R U' R' U R U' R' U R U R' U' R U' R'</code></li><li><img src="../../../pics/cls/cls-ufr18.svg" alt="CLS UFR18の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR18</b><br><code class="notr">U' R U R' U' R U R' U R U' R'</code></li><li><img src="../../../pics/cls/cls-ufr19.svg" alt="CLS UFR19の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR19</b><br><code class="notr">U R U R' U' R U2 R' U2 R U2 R'</code></li><li><img src="../../../pics/cls/cls-ufr20.svg" alt="CLS UFR20の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR20</b><br><code class="notr">y' U R' U' R U' R' U R U2 R' U' R</code></li><li><img src="../../../pics/cls/cls-ufr21.svg" alt="CLS UFR21の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR21</b><br><code class="notr">y' R' U' R U R' U' R U R' U' R</code></li><li><img src="../../../pics/cls/cls-ufr22.svg" alt="CLS UFR22の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR22</b><br><code class="notr">U R U2 R' U' R U2 R' U2 R U' R'</code></li><li><img src="../../../pics/cls/cls-ufr23.svg" alt="CLS UFR23の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR23</b><br><code class="notr">R U R' U2 R U2 R' U2 R U R'</code></li><li><img src="../../../pics/cls/cls-ufr24.svg" alt="CLS UFR24の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR24</b><br><code class="notr">y' R' U R2 U R' U R U2 R2 U' R</code></li><li><img src="../../../pics/cls/cls-ufr25.svg" alt="CLS UFR25の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR25</b><br><code class="notr">y' U' R' U2 R U R' U2 R U2 R' U R</code></li><li><img src="../../../pics/cls/cls-ufr26.svg" alt="CLS UFR26の図" width="96" height="96" loading="lazy" decoding="async"><b>CLS UFR26</b><br><code class="notr">y' U2 R' U2 R U2 R' U R U' R' U R</code></li></ul>
 <p><a href="../../../ja/trainer/">トレーナーで練習</a></p>
-<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/pll/">PLL</a> <small>(21 パターン)</small> · 上のピースぜんぶを、1回で場所に動かします。</li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a><a href="../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../algs/cls/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/cls/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/cls/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/cls/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/cls/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/cls/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/cls/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/pll/">PLL</a> <small>(21 パターン)</small> · 上のピースぜんぶを、1回で場所に動かします。</li></ul></div>
 <p id="pagehead">CLS 手順一覧：全104パターン図解</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -114,5 +118,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">キューブニュース</a><a href="../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../ja/the-cube/">キューブについて</a><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../algs/cls/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/algs/cls/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/algs/cls/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/algs/cls/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/algs/cls/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/algs/cls/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/algs/cls/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/algs/cls/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

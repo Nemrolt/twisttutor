@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Paso 1 del curso del Megaminx: Meta: una estrella blanca arriba. Es el centro blanco con sus 5 aristas blancas alrededor.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/megaminx/beginner/1-white-star/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,26 +47,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/1bde6c61/lang/es.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/d19c57dd/lang/es.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../es/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../../es/">Inicio</a> › <a href="../../../../es/megaminx/">Megaminx</a> › <a href="../../../../es/megaminx/beginner/">Curso de Megaminx</a> › <span aria-current="page">La estrella blanca: Curso de Megaminx, paso 1</span></nav><h1>La estrella blanca: Curso de Megaminx, paso 1</h1><p>Meta: una estrella blanca arriba. Es el centro blanco con sus 5 aristas blancas alrededor. Cada arista blanca también debe coincidir con el centro de la cara de al lado.</p><p>Las aristas tienen 2 colores. Las esquinas tienen 3 colores. La pieza del medio de cada cara es el centro. Los centros nunca se mueven a otro sitio, así que el centro te dice el color de su cara.</p><p>Sujeta el Megaminx con el centro blanco arriba.</p><p>Mira primero: ¿hay una arista blanca ya arriba, en su sitio correcto? El blanco mira hacia arriba y su otro color coincide con el centro de al lado. Déjala ahí. Si las 5 están así, este paso ya está hecho.</p><p>Elige una arista blanca. Mira su otro color, por ejemplo verde. Su sitio está entre el centro blanco y el centro verde.</p><p>¿Está la arista en la cara verde? Gira la cara verde hasta que la arista suba junto al centro blanco.</p><p>¿Está la arista lejos? Gira las caras de abajo (nunca la cara blanca de arriba) para llevarla a la cara verde. Luego súbela.</p><p>¿Ha subido con el blanco mirando hacia el lado? Entonces está al revés. Ponla delante y haz F U' R U. Ahora el blanco mira hacia arriba.</p><p>¿Hay una arista blanca atascada entre dos caras, a media altura? Ponla delante a la derecha y haz R' D' R. Ahora está más abajo. Sigue como arriba.</p><p>¿Hay una arista blanca arriba, pero en el sitio equivocado? Gira esa cara dos pasos. Ahora está más abajo. Sigue como arriba.</p><p>Haz esto con las 5 aristas blancas, una a una. Mira siempre los dos colores de cada arista.</p>
 <div class="pics"><figure><img src="../../../../pics/megaminx/beginner/1-white-star-1.svg" alt="arista: 2 colores" width="72" height="72" loading="lazy" decoding="async"><figcaption>arista: 2 colores</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-2.svg" alt="esquina: 3 colores" width="72" height="72" loading="lazy" decoding="async"><figcaption>esquina: 3 colores</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-3.svg" alt="centros" width="72" height="72" loading="lazy" decoding="async"><figcaption>centros</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-4.svg" alt="listo" width="72" height="72" loading="lazy" decoding="async"><figcaption>listo</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-5.svg" alt="D" width="72" height="72" loading="lazy" decoding="async"><figcaption>D</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-6.svg" alt="en la cara verde" width="72" height="72" loading="lazy" decoding="async"><figcaption>en la cara verde</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-7.svg" alt="al revés" width="72" height="72" loading="lazy" decoding="async"><figcaption>al revés</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-8.svg" alt="después de F U' R U" width="72" height="72" loading="lazy" decoding="async"><figcaption>después de F U' R U</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-9.svg" alt="atascada" width="72" height="72" loading="lazy" decoding="async"><figcaption>atascada</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-10.svg" alt="después de R' D' R" width="72" height="72" loading="lazy" decoding="async"><figcaption>después de R' D' R</figcaption></figure></div>
 <ul><li><b>Arista en la cara verde</b>: <code class="notr">F'2</code> · El verde mira hacia ti, el blanco mira hacia abajo. F'2 la sube.</li><li><b>Arista lejos</b>: <code class="notr">D F'2</code> · D la lleva a la cara verde. Luego F'2 la sube.</li><li><b>Subió al revés</b>: <code class="notr">F U' R U</code> · El blanco te mira a ti, no hacia arriba. F U' R U la pone bien.</li><li><b>Atascada a media altura</b>: <code class="notr">R' D' R F'2</code> · R' D' R la baja a la cara verde. Luego F'2 la sube.</li><li><b>Arriba en el sitio equivocado</b>: <code class="notr">R'2 D' F'2</code> · R'2 la baja. D' la lleva a la cara verde. F'2 la sube.</li></ul>
 <p>El vídeo está en la app (solo se carga cuando lo tocas).</p>
-<p>‹ Anterior: <a href="../../../../es/megaminx/beginner/#step-0-letters-and-the-4-moves">Las letras y los 4 movimientos</a> · Siguiente: <a href="../../../../es/megaminx/beginner/2-white-corners-and-the-next-edges/">Esquinas blancas y las aristas siguientes</a> ›</p><p><a href="../../../../es/megaminx/beginner/">Volver al curso completo</a></p><footer><p><a href="../../../../es/about/">Sobre nosotros</a><a href="../../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../../es/contact/">Contacto</a><a href="../../../../es/privacy/">Privacidad</a><a href="../../../../es/site-notice/">Aviso legal</a><a href="../../../../news/">Noticias de cubos</a><a href="../../../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../../../megaminx/beginner/1-white-star/" hreflang="en" lang="en">English</a> <a href="../../../../de/megaminx/beginner/1-white-star/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../../pt/megaminx/beginner/1-white-star/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/megaminx/beginner/1-white-star/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/megaminx/beginner/1-white-star/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/megaminx/beginner/1-white-star/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/megaminx/beginner/1-white-star/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<p>‹ Anterior: <a href="../../../../es/megaminx/beginner/#step-0-letters-and-the-4-moves">Las letras y los 4 movimientos</a> · Siguiente: <a href="../../../../es/megaminx/beginner/2-white-corners-and-the-next-edges/">Esquinas blancas y las aristas siguientes</a> ›</p><p><a href="../../../../es/megaminx/beginner/">Volver al curso completo</a></p></div>
 <p id="pagehead">La estrella blanca: Curso de Megaminx, paso 1</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -104,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Noticias de cubos</a><a href="../../../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../../../es/the-cube/">Sobre el cubo</a><a href="../../../../es/about/">Sobre nosotros</a><a href="../../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../../es/contact/">Contacto</a><a href="../../../../es/privacy/">Privacidad</a><a href="../../../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../../../megaminx/beginner/1-white-star/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/megaminx/beginner/1-white-star/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/megaminx/beginner/1-white-star/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../../../pt/megaminx/beginner/1-white-star/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/megaminx/beginner/1-white-star/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/megaminx/beginner/1-white-star/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/megaminx/beginner/1-white-star/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/megaminx/beginner/1-white-star/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

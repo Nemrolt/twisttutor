@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="6x6教程第6步：目标：整个白色面，而且每一面的最下面一行都和中心块一致。 把魔方翻过来：白色十字到底部，黄色在顶上。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/6x6/beginner/6-white-corners/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,26 +41,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/4c1cd80f/lang/zh.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../zh/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../../zh/">首页</a> › <a href="../../../../zh/6x6/">6x6</a> › <a href="../../../../zh/6x6/beginner/">6x6 教程</a> › <span aria-current="page">白色角块：6x6 教程第6步</span></nav><h1>白色角块：6x6 教程第6步</h1><p>目标：整个白色面，而且每一面的最下面一行都和中心块一致。</p><p>把魔方翻过来：白色十字到底部，黄色在顶上。</p><p>每个角块有 3 种颜色。它的位置在同样颜色的 3 个中心块之间。</p><p>有没有白色角块已经在它的位置上，白色朝下，颜色和侧面一样？别动它。如果 4 个都是这样，这一步就已经完成了。</p><p>在顶层找一个带白色的角块。</p><p>转动顶层，直到这个角块正好在它位置的上方。</p><p>拿好魔方，让这个角块在右前方的上面。</p><p>做右手 4 个转动。角块现在到位了吗，白色在下面吗？如果没有，就再做一次 4 个转动。一直做，直到它到位。需要 1 次、3 次或 5 次。</p><p>你也可以把角块放在左前方，用左手 4 个转动。</p><p>有白色角块卡在底层，位置不对或者方向转错了吗？把它放在右前方，做一次右手 4 个转动。现在它在顶层了。按上面的方法继续。</p><p>4 个白色角块都这样做。</p>
 <div class="pics"><figure><img src="../../../../pics/6x6/beginner/6-white-corners-1.svg" alt="目标：白色层" width="72" height="72" loading="lazy" decoding="async"><figcaption>目标：白色层</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-2.svg" alt="一个角块和它的 3 个中心块" width="72" height="72" loading="lazy" decoding="async"><figcaption>一个角块和它的 3 个中心块</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-3.svg" alt="转动顶层" width="72" height="72" loading="lazy" decoding="async"><figcaption>转动顶层</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-4.svg" alt="在它位置的上方" width="72" height="72" loading="lazy" decoding="async"><figcaption>在它位置的上方</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-5.svg" alt="白色朝右：1 次" width="72" height="72" loading="lazy" decoding="async"><figcaption>白色朝右：1 次</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-6.svg" alt="白色朝上：3 次" width="72" height="72" loading="lazy" decoding="async"><figcaption>白色朝上：3 次</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-7.svg" alt="白色朝前：5 次" width="72" height="72" loading="lazy" decoding="async"><figcaption>白色朝前：5 次</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-8.svg" alt="卡住了" width="72" height="72" loading="lazy" decoding="async"><figcaption>卡住了</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-9.svg" alt="现在在顶层" width="72" height="72" loading="lazy" decoding="async"><figcaption>现在在顶层</figcaption></figure></div>
 <ul><li><b>白色朝右</b>: <code class="notr">R U R' U'</code> · 4 个转动做 1 次。</li><li><b>白色朝上</b>: <code class="notr">(R U R' U') (R U R' U') (R U R' U')</code> · 4 个转动做 3 次。</li><li><b>白色朝向你</b>: <code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U') (R U R' U')</code> · 4 个转动做 5 次。</li><li><b>卡在底层</b>: <code class="notr">R U R' U'</code> · 4 个转动做 1 次，就把它带上来。然后转动顶层，直到它在自己位置的上方，再继续。</li></ul>
 <p>视频在应用里（点一下才会加载）。</p>
-<p>‹ 上一个: <a href="../../../../zh/6x6/beginner/5-white-cross/">白色十字</a> · 下一个: <a href="../../../../zh/6x6/beginner/7-middle-layer/">中层</a> ›</p><p><a href="../../../../zh/6x6/beginner/">返回完整教程</a></p><footer><p><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../../6x6/beginner/6-white-corners/" hreflang="en" lang="en">English</a> <a href="../../../../de/6x6/beginner/6-white-corners/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/6x6/beginner/6-white-corners/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/6x6/beginner/6-white-corners/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/6x6/beginner/6-white-corners/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/6x6/beginner/6-white-corners/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../../ja/6x6/beginner/6-white-corners/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<p>‹ 上一个: <a href="../../../../zh/6x6/beginner/5-white-cross/">白色十字</a> · 下一个: <a href="../../../../zh/6x6/beginner/7-middle-layer/">中层</a> ›</p><p><a href="../../../../zh/6x6/beginner/">返回完整教程</a></p></div>
 <p id="pagehead">白色角块：6x6 教程第6步</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -98,5 +102,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../../zh/the-cube/">关于魔方</a><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../../6x6/beginner/6-white-corners/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/6x6/beginner/6-white-corners/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/6x6/beginner/6-white-corners/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/6x6/beginner/6-white-corners/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/6x6/beginner/6-white-corners/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/6x6/beginner/6-white-corners/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/6x6/beginner/6-white-corners/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../../ja/6x6/beginner/6-white-corners/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

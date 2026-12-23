@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Có ít thông tin về khối 6x6 hơn so với các khối nhỏ hơn: hầu hết đánh giá viết ra đến từ một cửa hàng, Cuboss.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/vi/buying-guide/6x6/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,26 +41,33 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/89aeb0e6/lang/vi.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-vietnamese-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-vietnamese-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-vietnamese-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/75e820c8/lang/vi.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../vi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../../vi/">Trang chủ</a> › <a href="../../../vi/buying-guide/">Hướng dẫn mua</a> › <span aria-current="page">Khối 6x6: tốt nhất cho người mới và speedcuber</span></nav><h1>Khối 6x6: tốt nhất cho người mới và speedcuber</h1><p>Có ít thông tin về khối 6x6 hơn so với các khối nhỏ hơn: hầu hết đánh giá viết ra đến từ một cửa hàng, Cuboss. Khác biệt chính là kích thước (từ khoảng 60.5 mm của QiYi Warrior đến 65.6 mm của YJ MGC), nam châm, và khả năng chống bung viên và kẹt.</p><p>QiYi Warrior là lựa chọn khởi đầu rẻ, YJ MGC là lựa chọn tầm trung đã được kiểm chứng, và MoYu AoShi WR M là khối 6x6 hàng đầu của đội Cuboss. MoYu cũng ra mắt AoShi 6x6 V4 vào cuối năm 2025. Cho đến nay nó có rất ít đánh giá; xem mục AoShi WR M.</p>
 <h2>Gợi ý của chúng tôi</h2>
 <section id="qiyi-warrior-6x6"><h3 class="notr">QiYi Warrior 6x6</h3><p>Khối 6x6 cho người mới của Cuboss: giá phải chăng, dễ cầm và bền, nhưng không được làm để chạy tốc độ.</p><p>Người mới làm quen khối lớn với ngân sách thấp; speedcuber 6x6 nghiêm túc nên xem loại cao hơn.</p><table><tr><th>Kích thước</th><td>60.5 mm</td></tr><tr><th>Cân nặng</th><td>140 g</td></tr><tr><th>Nam châm</th><td>Phiên bản Magnetic UV được liệt kê tại SpeedCubeShop</td></tr><tr><th>Ra mắt</th><td>2025</td></tr></table><ul><li>+ Cuboss chọn nó làm khối 6x6 cho người mới</li><li>+ Hiệu năng mạnh so với giá</li><li>+ Xoay mượt; nam châm giúp định vị</li><li>+ Người đánh giá của Cuboss chấm cao độ đáng giá và chống xoắn góc</li></ul><ul><li>− Cắt góc kém</li><li>− Kẹt hoặc vô tình xoay nhiều tầng khi xoay nhanh</li><li>− Nhiều dầu và chặt ngay khi lấy ra khỏi túi</li></ul></section>
 <section id="yj-mgc-6x6"><h3 class="notr">YJ MGC 6x6 (magnetic)</h3><p>Một khối 6x6 có nam châm đã được kiểm chứng mà người đánh giá gọi là nhanh, ổn định và đáng giá, dù là thiết kế cũ hơn và lớn hơn.</p><p>Cuber muốn khối 6x6 có nam châm mà không phải trả giá flagship.</p><table><tr><th>Kích thước</th><td>65.6 mm</td></tr><tr><th>Cân nặng</th><td>178 g</td></tr><tr><th>Nam châm</th><td>Có</td></tr><tr><th>Ra mắt</th><td>2020</td></tr></table><ul><li>+ Nhanh và ổn định với một khối 6x6</li><li>+ Yên tĩnh, cảm giác chắc chắn</li><li>+ Bước nâng cấp rõ ràng so với MGC 5x5</li><li>+ Trung bình 4.75 trên 5 từ 132 đánh giá tại SpeedCubeShop</li></ul><ul><li>− Một số báo cáo hay bung viên và khó lắp lại</li><li>− Có thể lỏng cho đến khi vặn chặt độ căng</li><li>− Một người mua nhận được khối có nam châm lắp ngược</li></ul></section>
-<section id="moyu-aoshi-wr-m-6x6"><h3 class="notr">MoYu AoShi WR M 6x6</h3><p>Khối 6x6 hàng đầu của đội Cuboss: nhanh, ổn định và rất ít bung viên hay xoắn góc.</p><p>Người giải 6x6 nghiêm túc muốn flagship được cộng đồng ưa chuộng.</p><table><tr><th>Kích thước</th><td>63.3 mm</td></tr><tr><th>Cân nặng</th><td>150 g</td></tr><tr><th>Nam châm</th><td>Có</td></tr><tr><th>Ra mắt</th><td>2022</td></tr></table><ul><li>+ Đội Cuboss đã bầu nó là khối 6x6 hàng đầu</li><li>+ Nhanh, ổn định, cân nặng thoải mái</li><li>+ Ít bung viên và kẹt, hầu như không xoắn góc</li><li>+ Một người đánh giá thấy nó tốt hơn YJ MGC 6x6</li></ul><ul><li>− Cắt góc, chống kẹt và độ đáng giá là các điểm Cuboss thấp nhất của nó</li><li>− Hiện đã có mẫu mới hơn, AoShi V4</li></ul></section><footer><p><a href="../../../vi/about/">Giới thiệu</a><a href="../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../vi/contact/">Liên hệ</a><a href="../../../vi/privacy/">Quyền riêng tư</a><a href="../../../vi/site-notice/">Thông tin pháp lý</a><a href="../../../news/">Tin tức rubik</a><a href="../../../vi/the-cube/">Về khối rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../../buying-guide/6x6/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/6x6/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/6x6/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/6x6/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../../hi/buying-guide/6x6/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/buying-guide/6x6/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/buying-guide/6x6/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<section id="moyu-aoshi-wr-m-6x6"><h3 class="notr">MoYu AoShi WR M 6x6</h3><p>Khối 6x6 hàng đầu của đội Cuboss: nhanh, ổn định và rất ít bung viên hay xoắn góc.</p><p>Người giải 6x6 nghiêm túc muốn flagship được cộng đồng ưa chuộng.</p><table><tr><th>Kích thước</th><td>63.3 mm</td></tr><tr><th>Cân nặng</th><td>150 g</td></tr><tr><th>Nam châm</th><td>Có</td></tr><tr><th>Ra mắt</th><td>2022</td></tr></table><ul><li>+ Đội Cuboss đã bầu nó là khối 6x6 hàng đầu</li><li>+ Nhanh, ổn định, cân nặng thoải mái</li><li>+ Ít bung viên và kẹt, hầu như không xoắn góc</li><li>+ Một người đánh giá thấy nó tốt hơn YJ MGC 6x6</li></ul><ul><li>− Cắt góc, chống kẹt và độ đáng giá là các điểm Cuboss thấp nhất của nó</li><li>− Hiện đã có mẫu mới hơn, AoShi V4</li></ul></section></div>
 <p id="pagehead">Khối 6x6: tốt nhất cho người mới và speedcuber</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -98,5 +105,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Tin tức rubik</a><a href="../../../vi/buying-guide/">Nên mua khối nào?</a><a href="../../../vi/the-cube/">Về khối rubik</a><a href="../../../vi/about/">Giới thiệu</a><a href="../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../vi/contact/">Liên hệ</a><a href="../../../vi/privacy/">Quyền riêng tư</a><a href="../../../vi/site-notice/">Thông tin pháp lý</a></nav><nav aria-label="Trang này bằng ngôn ngữ khác"><a href="../../../buying-guide/6x6/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/6x6/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/6x6/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/6x6/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/6x6/" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">Tiếng Việt</a><a href="../../../hi/buying-guide/6x6/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/6x6/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/buying-guide/6x6/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer>
 </body>
 </html>

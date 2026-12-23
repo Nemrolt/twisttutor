@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Un buen cubo para principiantes gira con suavidad, resiste los lockups, tiene tensión ajustable y colores claros, y es lo bastante resistente para giros…">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/buying-guide/guides/beginner/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,23 +47,27 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/1bde6c61/lang/es.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/d19c57dd/lang/es.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../es/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../../es/">Inicio</a> › <a href="../../../../es/buying-guide/">Guía de compra</a> › <span aria-current="page">El cubo de un principiante y el de quien resuelve rápido</span></nav><h1>El cubo de un principiante y el de quien resuelve rápido</h1><p>Un buen cubo para principiantes gira con suavidad, resiste los lockups, tiene tensión ajustable y colores claros, y es lo bastante resistente para giros bruscos. Elige control antes que velocidad pura.</p><p>La marca importa menos que antes. GAN, MoYu, QiYi y YJ fabrican buenos cubos en muchos niveles de precio.</p><p>Cambia de cubo cuando resuelvas de forma constante en menos de unos 30 segundos, o cuando el cubo te frene claramente. Un cubo económico puede durar meses, y después pasa a ser tu cubo de reserva.</p><p>Quien resuelve rápido paga por MagLev, imanes de núcleo, imanes ajustables, recubrimiento UV y ajuste fino. Eso cambia el tacto y permite afinar el cubo con precisión, algo que importa cuando cada décima de segundo cuenta.</p><p>Un mito común dice que los principiantes deben aprender con un cubo malo y comprar uno bueno solo cuando sean más rápidos. La comunidad cubera lo considera un error: un cubo peor no da ninguna ventaja, puede enseñar malos hábitos al girar y hace más difícil el cambio posterior. Al mismo tiempo, el último cubo de gama alta no es lo que hace más rápido a un principiante. Lo que ayuda es sentirte cómodo con un buen cubo.</p>
-<p><a href="../../../../es/buying-guide/">Guía de compra</a></p><footer><p><a href="../../../../es/about/">Sobre nosotros</a><a href="../../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../../es/contact/">Contacto</a><a href="../../../../es/privacy/">Privacidad</a><a href="../../../../es/site-notice/">Aviso legal</a><a href="../../../../news/">Noticias de cubos</a><a href="../../../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../../../buying-guide/guides/beginner/" hreflang="en" lang="en">English</a> <a href="../../../../de/buying-guide/guides/beginner/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../../pt/buying-guide/guides/beginner/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/buying-guide/guides/beginner/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/buying-guide/guides/beginner/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/buying-guide/guides/beginner/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/buying-guide/guides/beginner/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<p><a href="../../../../es/buying-guide/">Guía de compra</a></p></div>
 <p id="pagehead">El cubo de un principiante y el de quien resuelve rápido</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -101,5 +105,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Noticias de cubos</a><a href="../../../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../../../es/the-cube/">Sobre el cubo</a><a href="../../../../es/about/">Sobre nosotros</a><a href="../../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../../es/contact/">Contacto</a><a href="../../../../es/privacy/">Privacidad</a><a href="../../../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../../../buying-guide/guides/beginner/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/buying-guide/guides/beginner/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/buying-guide/guides/beginner/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../../../pt/buying-guide/guides/beginner/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/buying-guide/guides/beginner/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/buying-guide/guides/beginner/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/buying-guide/guides/beginner/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/buying-guide/guides/beginner/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

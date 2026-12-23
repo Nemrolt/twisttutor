@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="先搭一个块，再让它越长越大，这样每一次转动都有用。公式很少，更需要动脑。 用六步完成一次完整的 Petrus 解法，公式比新手教程更少。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/3x3/petrus/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/4c1cd80f/lang/zh.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/3x3/">三阶魔方</a> › <span aria-current="page">Petrus法：魔方分步教程</span></nav><h1>Petrus法：魔方分步教程</h1><p class="lead">先搭一个块，再让它越长越大，这样每一次转动都有用。公式很少，更需要动脑。 用六步完成一次完整的 Petrus 解法，公式比新手教程更少。</p>
 <p>Petrus 方法以发明它的魔方玩家命名。他在 1981 年用它赢得了瑞典锦标赛冠军。它曾经是第二常用的速拧方法。现在 CFOP、Roux 和 ZZ 更流行，但它搭块的方式仍然有人用，比如一开始不只做十字的 CFOP 玩家。</p><p>想法是：初学者先还原第一层，然后为了做别的，不得不一次又一次地把它拆掉。Petrus 先搭一个坚固的块再慢慢扩大，让每一步转动都有用。速拧的一次还原大约需要 55 到 60 步；如果追求步数少，大约 40 到 45 步。</p><p>Petrus 需要的公式非常少，比初学者方法还少。作为代价，它需要更多思考。开始之前你应该先认识转动字母。</p>
@@ -87,7 +91,7 @@
 
 <ul><li><b>交换顶层两个角块</b>: <code class="notr">L U' R' U L' U' R U2</code> · 顶层棱块的方向保持正确。这里只看角块的位置，不看它们有没有扭转。</li><li><b>扭转顶层三个角块（Sune）</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>扭转顶层三个角块，镜像</b>: <code class="notr">L' U' L U' L' U2 L</code></li><li><b>三个棱块顺时针转一圈（Ua）</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>三个棱块逆时针转一圈（Ub）</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>对面的棱块交换（H）</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>相邻的棱块交换（Z）</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
 </section>
-<h2>接下来学什么</h2><ul class="links"><li><a href="../../../zh/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../zh/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a><a href="../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../3x3/petrus/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/petrus/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/petrus/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/petrus/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/petrus/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/petrus/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/3x3/petrus/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<h2>接下来学什么</h2><ul class="links"><li><a href="../../../zh/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../zh/algs/2-look-pll/">2-Look PLL</a></li></ul></div>
 <p id="pagehead">Petrus法：魔方分步教程</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -125,5 +129,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">魔方新闻</a><a href="../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../zh/the-cube/">关于魔方</a><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../3x3/petrus/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/petrus/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/petrus/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/petrus/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/petrus/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/petrus/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/petrus/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../ja/3x3/petrus/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

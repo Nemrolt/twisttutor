@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="El récord mundial del 3x3 es 2,51 segundos, de Xuanyi Geng (6 de octubre de 2026). Mira la mezcla oficial y repite la resolución movimiento a movimiento en un cubo 3D.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/rubiks-cube-world-record/">
@@ -40,7 +40,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -48,20 +48,24 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../v/1bde6c61/lang/es.js">
+<script src="../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../v/d19c57dd/lang/es.js">
 <link rel="preload" as="script" href="../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../es/" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../es/">Inicio</a> › <a href="../../es/the-cube/">Sobre el cubo</a> › <span aria-current="page">El récord mundial del cubo de Rubik</span></nav><h1>El récord mundial del cubo de Rubik</h1><p class="checked"><time datetime="2026-12-21">Datos comprobados: 21 de diciembre de 2026</time></p>
 <aside class="recbox" id="record-single333"><p><b>Récord mundial del 3x3, resolución individual — a fecha de 21 de diciembre de 2026</b></p><p class="big"><b>2,51 segundos</b>, de <b>Xuanyi Geng</b> (China), en el <b>Guangzhou Grand Open 2026</b> en Guangzhou, China, el <b>6 de octubre de 2026</b>.</p><p class="small">Los récords cambian. Este recuadro es el único lugar donde está escrito el récord. Lo comprobamos con los resultados de la World Cube Association antes de cada actualización.</p></aside>
@@ -98,7 +102,7 @@ R' U R U R' U2' R U R D R' U2 R D' R' // última capa, en un solo algoritmo</cod
 <h2>Pruébalo tú</h2>
 <ul><li>Mide el tiempo de tus propias resoluciones con el <a href="../../es/timer/">cronómetro para el cubo de Rubik</a>.</li><li>Pega tu propia resolución en el <a href="../../es/solve-analysis/">análisis de resoluciones</a> y mira tus pasos.</li><li>Aprende más sobre los torneos: <a href="../../es/speedcubing/">Speedcubing: el pasatiempo y el deporte</a>.</li></ul>
 <h2>Fuentes</h2><ul class="srcs notr"><li><a href="https://www.worldcubeassociation.org/persons/2023GENG02">WCA, results of Xuanyi Geng</a></li><li><a href="https://www.worldcubeassociation.org/competitions/GuangzhouGrandOpen2026">WCA, Guangzhou Grand Open 2026</a></li><li><a href="https://www.guinnessworldrecords.com/world-records/72863-fastest-time-to-solve-a-rubiks-cube">Guinness World Records, &quot;Fastest time to solve a 3x3x3 rotating puzzle cube&quot;</a></li><li><a href="https://www.worldcubeassociation.org/regulations/">WCA Regulations, version 1 April 2026</a></li><li><a href="https://www.worldcubeassociation.org/competitions/GLSBigCubesGdansk2026/results/all">WCA, results of GLS Big Cubes Gdańsk 2026</a></li><li><a href="https://www.worldcubeassociation.org/competitions/GuangzhouGrandOpen2026/scrambles">WCA, official scrambles of Guangzhou Grand Open 2026</a></li><li><a href="https://reco.nz/solve/14240">reco.nz, reconstruction by &quot;Stewy&quot;</a></li><li><a href="https://cuberoot.me/recon/2795-xuanyi-geng-3-3-2026-2">cuberoot.me, reconstruction 2795</a></li><li><a href="https://www.youtube.com/watch?v=pKGnGfDK5mM">YouTube, BREAKING! 2.51 3x3 WR Single Xuanyi Geng | Guangzhou Grand Open 2026 | Rubik's Cube World Record, channel CubeRoot</a></li><li><a href="https://www.youtube.com/watch?v=wGVnQ2lRa4w">YouTube, [100FPS] 2.51 3x3 WR Single Xuanyi Geng | Guangzhou Grand Open 2026 | Rubik's Cube World Record, channel CubeRoot</a></li></ul>
-<div class="finenote"><p><i>¿Por qué no hay fotos? Nosotros no publicamos fotos de personas. Muchas personas de estas historias son niños. Donde hay un vídeo de una resolución, mostramos su imagen de vista previa de YouTube y enlazamos al vídeo.</i></p><p><i>Rubik's Cube es una marca de su propietario. TwistMentor es un sitio gratuito para aprender y no tiene relación con la marca ni con la World Cube Association.</i></p></div><footer><p><a href="../../es/about/">Sobre nosotros</a><a href="../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../es/contact/">Contacto</a><a href="../../es/privacy/">Privacidad</a><a href="../../es/site-notice/">Aviso legal</a><a href="../../news/">Noticias de cubos</a><a href="../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../rubiks-cube-world-record/" hreflang="en" lang="en">English</a> <a href="../../de/rubiks-cube-world-record/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../pt/rubiks-cube-world-record/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/rubiks-cube-world-record/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/rubiks-cube-world-record/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/rubiks-cube-world-record/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/rubiks-cube-world-record/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<div class="finenote"><p><i>¿Por qué no hay fotos? Nosotros no publicamos fotos de personas. Muchas personas de estas historias son niños. Donde hay un vídeo de una resolución, mostramos su imagen de vista previa de YouTube y enlazamos al vídeo.</i></p><p><i>Rubik's Cube es una marca de su propietario. TwistMentor es un sitio gratuito para aprender y no tiene relación con la marca ni con la World Cube Association.</i></p></div></div>
 <p id="pagehead">El récord mundial del cubo de Rubik</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -136,5 +140,6 @@ R' U R U R' U2' R U R D R' U2 R D' R' // última capa, en un solo algoritmo</cod
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Noticias de cubos</a><a href="../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../es/the-cube/">Sobre el cubo</a><a href="../../es/about/">Sobre nosotros</a><a href="../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../es/contact/">Contacto</a><a href="../../es/privacy/">Privacidad</a><a href="../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../rubiks-cube-world-record/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/rubiks-cube-world-record/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/rubiks-cube-world-record/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../pt/rubiks-cube-world-record/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/rubiks-cube-world-record/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/rubiks-cube-world-record/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/rubiks-cube-world-record/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/rubiks-cube-world-record/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

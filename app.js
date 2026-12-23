@@ -157,7 +157,7 @@
   const raw = (key) => { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } };
   const keep = (key, value) => { try { if (value) localStorage.setItem(key, value); else localStorage.removeItem(key); } catch (e) { /* ignore */ } };
   let bootQuiet = false; // true while the start screen is prepared: opening the first case is not a visit (else a first visitor is "back" after a language change)
-  let theme = raw('tt-theme') || 'auto', cb = !!raw('tt-cb'), level = raw('tt-level');
+  let theme = raw('tt-theme') || 'light', cb = !!raw('tt-cb'), level = raw('tt-level');
   const seen = load('tt-hints', []);
   if (!level && raw('tt-last')) level = raw('tt-status').length > 2 ? 'fast' : 'new'; // people who used the app before the welcome screen existed
   let installEvt = null;
@@ -3470,7 +3470,8 @@
   // full label for wide screens, short one for phones (CSS shows one of the two)
   // highlight the current place and build its row of tabs
   function showNav(set) {
-    const sec = S.page ? SECTIONS.find((s) => s.id === (S.page === 'gear' ? 'me' : S.page)) : sectionOf(set); // the buying guide belongs to Me
+    const own = staticTab();
+    const sec = S.page ? SECTIONS.find((s) => s.id === (own ? own[1] : S.page === 'gear' ? 'me' : S.page)) : sectionOf(set); // the buying guide belongs to Me
     for (const s of SECTIONS) {
       s.button.classList.toggle('on', s === sec);
       if (s === sec) s.button.setAttribute('aria-current', 'page'); else s.button.removeAttribute('aria-current');
@@ -3482,17 +3483,18 @@
     if (ALGSETS.includes(set)) algSet = set;
     if (COURSES.includes(set)) courseSet = set;
     for (const t of sec.tabs) {
-      const b = document.createElement('button');
-      b.className = 'pill' + (tabSet(t) === set || (t === TIMER && set === ANALYZE) ? ' on' : ''); // the analysis belongs to the Timer
+      const link = t === 'FINDCASE'; // a page of its own
+      const b = document.createElement(link ? 'a' : 'button');
+      const on = own ? own[2] === t : !link && (tabSet(t) === set || (t === TIMER && set === ANALYZE)); // the analysis belongs to the Timer
+      b.className = 'pill' + (on ? ' on' : '');
+      if (on) b.setAttribute('aria-current', 'page');
       b.textContent = tabLabel(t);
-      b.onclick = () => { askNext = true; const to = tabSet(t), pg = pageOf(to); if (pg) askList = pageOf(set) === pg || wasList[pg]; againFull(to); selectSet(to); };
-      if (tabSet(t) === set) sec.last = t;
+      if (link) b.href = atPath('find-my-case/');
+      else b.onclick = () => { askNext = true; const to = tabSet(t), pg = pageOf(to); if (pg) askList = pageOf(set) === pg || wasList[pg]; againFull(to); selectSet(to); };
+      if (!own && !link && tabSet(t) === set) sec.last = t;
       row.appendChild(b);
     }
-    const on = row.querySelector('.on'); // keep the current tab in view when the row scrolls
-    if (on) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
-    const fade = () => row.classList.toggle('more', row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
-    fade(); row.onscroll = fade;
+    if (own) return;
     $('list').classList.toggle('choosing', listView && !!pageOf(set));
     if (COURSES.includes(set)) { buildCoursePicker(set, pick); return; }
     if (!ALGSETS.includes(set)) return;
@@ -3828,13 +3830,14 @@
     document.body.classList.toggle('static', name === 'static');
     if (name !== 'static') { document.documentElement.classList.add('tt-app'); (name === 'home' ? buildHome : name === 'gear' ? buildGear : buildMe)(box); }
     box.scrollTop = 0;
+    window.scrollTo(0, 0);
     syncHead();
   }
   function applyTheme() {
     const t = theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
     document.documentElement.dataset.theme = t;
     const meta = document.querySelector('meta[name=theme-color]');
-    if (meta) meta.content = t === 'light' ? '#F5F6F8' : '#0B1020';
+    if (meta) meta.content = t === 'light' ? '#FFFFFF' : '#0B1020';
   }
   function langSelect() {
     const sel = document.createElement('select');
@@ -4948,7 +4951,7 @@
   }
   function paintStreak() {
     const n = streakNow(), done = today.d === dayKey() ? today.n : 0;
-    $('streak').textContent = '🔥 ' + n;
+    $('streak').innerHTML = meIcon('flame') + '<b>' + (+n || 0) + '</b>';
     $('streak').style.display = days.length ? '' : 'none';
     $('streak').classList.toggle('lit', days[days.length - 1] === dayKey());
     $('streak').title = n + '-day streak · today ' + Math.min(done, GOAL) + ' / ' + GOAL;
@@ -6153,6 +6156,49 @@
     backToCourseDone();
   }
 
+  // ---------- the flag at the top (the language button) and the footer ----------
+  const bars = (c) => c.map((f, i) => '<path fill="' + f + '" d="M0 ' + (i * 40) / c.length + 'h60v' + 40 / c.length + 'H0z"/>').join('');
+  const star = (x, y, r, f) => '<path fill="' + f + '" d="M' + [0, 1, 2, 3, 4].map((i) => (x + r * Math.sin((i * 4 * Math.PI) / 5)).toFixed(1) + ' ' + (y - r * Math.cos((i * 4 * Math.PI) / 5)).toFixed(1)).join('L') + 'z"/>';
+  const FLAGS = {
+    en: bars(['#B22234', '#fff', '#B22234', '#fff', '#B22234', '#fff', '#B22234']) + '<path fill="#3C3B6E" d="M0 0h28v22.9H0z"/>' + [4, 11, 18].map((y) => [4, 11, 18, 25].map((x) => star(x - 1, y, 2, '#fff')).join('')).join(''),
+    de: bars(['#000', '#D00000', '#FFCE00']),
+    es: '<path fill="#AA151B" d="M0 0h60v40H0z"/><path fill="#F1BF00" d="M0 10h60v20H0z"/>',
+    pt: '<path fill="#009C3B" d="M0 0h60v40H0z"/><path fill="#FFDF00" d="M30 4 55 20 30 36 5 20z"/><circle cx="30" cy="20" r="8.5" fill="#002776"/>',
+    vi: '<path fill="#DA251D" d="M0 0h60v40H0z"/>' + star(30, 21, 11, '#FF0'),
+    hi: bars(['#FF9933', '#fff', '#138808']) + '<circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="30" cy="20" r="1.4" fill="#000080"/>',
+    zh: '<path fill="#DE2910" d="M0 0h60v40H0z"/>' + star(11, 11, 7, '#FFDE00') + [[21, 4], [25, 9], [25, 16], [21, 21]].map((p) => star(p[0], p[1], 2.4, '#FFDE00')).join(''),
+    ja: '<path fill="#fff" d="M0 0h60v40H0z"/><circle cx="30" cy="20" r="12" fill="#BC002D"/>',
+  };
+  const flag = (code) => '<svg class="flag" viewBox="0 0 60 40" aria-hidden="true">' + (FLAGS[code] || '') + '</svg>';
+  function wireLang() {
+    const btn = $('langbtn');
+    if (!window.i18n || !btn) return;
+    const L = window.i18n.LANGS, now = window.i18n.lang;
+    btn.innerHTML = flag(now) + '<span>' + L[now] + '</span>';
+    btn.setAttribute('aria-label', 'Language: ' + L[now]);
+    const menu = document.createElement('div');
+    menu.id = 'langmenu'; menu.className = 'notr'; menu.hidden = true;
+    for (const code in L) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.lang = code; b.innerHTML = flag(code) + '<span>' + L[code] + '</span>';
+      if (code === now) b.setAttribute('aria-current', 'true');
+      b.onclick = () => (code === now ? shut() : window.i18n.set(code));
+      menu.appendChild(b);
+    }
+    document.querySelector('header').appendChild(menu);
+    const shut = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    btn.onclick = () => { menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden)); };
+    document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) shut(); });
+    document.addEventListener('keydown', (e) => { if (e.code === 'Escape' && !menu.hidden) { shut(); btn.focus(); } }, true);
+  }
+  // the footer is part of the pre-made page: its addresses are made whole, so they stay right when the app changes the address
+  for (const a of document.querySelectorAll('#foot a')) {
+    a.setAttribute('href', a.href);
+    const code = a.getAttribute('data-lang');
+    if (code && window.i18n) a.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); window.i18n.set(code); };
+  }
+  wireLang();
+
   // ---------- wiring ----------
   // The five places. Each one (except Home and Me) has a row of tabs under the header.
   const ALGSETS = window.TT_SITE.ALGSETS;
@@ -6160,21 +6206,24 @@
   let courseSet = courseStart(LEARN_FAMS.includes(raw('tt-learnpuz')) ? raw('tt-learnpuz') : '3x3') || BEGIN; // the course the Learn tab opens: on the puzzle chosen last time
   const ICON = {
     home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-    learn: '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13"/>',
-    solve: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
-    practice: '<circle cx="12" cy="14" r="8"/><path d="M12 14V9M9 2h6M12 2v4"/>',
-    me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+    learn: '<path d="M4 5.5c3-1.3 5.5-1 8 1 2.5-2 5-2.3 8-1v13c-3-1.3-5.5-1-8 1-2.5-2-5-2.3-8-1zM12 6.5v13"/>',
+    solve: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    practice: '<path d="M12 7a7 7 0 100 14 7 7 0 000-14zM12 10.5V14l2.5 1.5M9.5 3h5M12 3v4"/>',
+    me: '<path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4.5 20.5c.8-4 3.7-5.5 7.5-5.5s6.7 1.5 7.5 5.5"/>',
   };
   const SECTIONS = [
     { id: 'home', label: 'Home' },
     { id: 'learn', label: 'Learn', tabs: ['COURSE', DRILL, GUIDE] },
-    { id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, SETS[0]] },
-    { id: 'practice', label: 'Practice', tabs: ['ALGS', TRAIN, TIMER, PLAY, FAV] },
+    { id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, 'FINDCASE', SETS[0]] },
+    { id: 'practice', label: 'Practice', tabs: [TIMER, 'ALGS', TRAIN, PLAY, FAV] },
     { id: 'me', label: 'Me' },
   ];
   const itemLabel = (set) => (set === SETS[0] ? 'Cross cases' : set === SOLVER ? 'Cross solver' : set === FULL ? 'Whole cube' : set === BEGIN ? '3x3 beginner course' : set.n);
   const tabSet = (t) => (t === 'ALGS' ? algSet : t === 'COURSE' ? courseSet : t);
-  const tabLabel = (t) => (t === 'ALGS' ? 'Algorithms' : t === 'COURSE' ? 'Courses' : itemLabel(t));
+  const tabLabel = (t) => (t === 'ALGS' ? 'Algorithms' : t === 'COURSE' ? 'Courses' : t === FULL ? 'Solve my cube' : t === SOLVER ? 'Only the cross' : t === 'FINDCASE' ? 'Find my case' : itemLabel(t));
+  // pre-made pages that belong to one of the four places (they show its second row too)
+  const STATIC_TAB = [[/^find-my-case\/$/, 'solve', 'FINDCASE'], [/^algs\//, 'practice', 'ALGS'], [/^notation\/$/, 'learn', DRILL], [/^[^/]+\/$/, 'learn', 'COURSE']];
+  const staticTab = () => (S.page === 'static' && STATIC_TAB.find((x) => x[0].test(staticPath) && (x[2] !== 'COURSE' || LEARN_FAMS.some((f) => window.TT_ROUTES.puzzleSlug(f) + '/' === staticPath)))) || null;
   const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) : t === 'COURSE' ? COURSES.includes(set) : t === set || (t === TIMER && set === ANALYZE))));
   for (const s of SECTIONS) {
     s.button = document.createElement('button');
@@ -6186,12 +6235,12 @@
     s.button.onclick = () => {
       if (!s.tabs) { showPage(s.id); return; }
       askNext = true;
-      const to = tabSet(s.last || s.tabs[0]), pg = pageOf(to);
+      const to = tabSet(s.last || (s.id === 'practice' ? 'ALGS' : s.tabs[0])), pg = pageOf(to);
       againFull(to);
       if (pg) askList = (!S.page && pageOf(S.set) === pg) || wasList[pg]; // a second tap goes back to the list; coming back shows it as it was left
       selectSet(to);
     };
-    $('sets').appendChild(s.button);
+    if (s.id !== 'home') $('sets').appendChild(s.button); // the logo is the way home
   }
   $('logo').onclick = (e) => { e.preventDefault(); showPage('home'); };
   $('find').onclick = openSearch;

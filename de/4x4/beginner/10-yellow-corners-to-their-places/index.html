@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Schritt 10 des Kurses (4x4): Ziel: Jede obere Ecke ist an ihrem richtigen Platz. Sie kann noch falsch gedreht sein. Das ist erst mal okay.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/de/4x4/beginner/10-yellow-corners-to-their-places/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,26 +41,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/db957ccd/lang/de.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/67cebf23/lang/de.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../de/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../../../de/">Start</a> › <a href="../../../../de/4x4/">4x4</a> › <a href="../../../../de/4x4/beginner/">4x4-Kurs</a> › <span aria-current="page">Gelbe Ecken an ihren Platz: 4x4-Kurs, Schritt 10</span></nav><h1>Gelbe Ecken an ihren Platz: 4x4-Kurs, Schritt 10</h1><p>Ziel: Jede obere Ecke ist an ihrem richtigen Platz. Sie kann noch falsch gedreht sein. Das ist erst mal okay.</p><p>Eine Ecke ist an ihrem richtigen Platz, wenn ihre 3 Farben dieselben sind wie die 3 Mitten um sie herum, auch wenn sie in die falsche Richtung zeigen.</p><p>Such dir eine Ecke, die an ihrem richtigen Platz ist. Halte sie vorne rechts.</p><p>Keine Ecke an ihrem richtigen Platz? Halte irgendeine Ecke vorne rechts.</p><p>Prüf zuerst: Sind alle 4 Ecken schon an ihrem richtigen Platz? Dann ist dieser Schritt schon fertig. Mach die Züge nicht. Geh zum nächsten Schritt.</p><p>Mach U R U' L' U R' U' L. Das heißt: oben nach links, rechte Seite hoch. Oben nach rechts, linke Seite hoch. Oben nach links, rechte Seite runter. Oben nach rechts, linke Seite runter.</p><p>Schau noch einmal hin. Sind alle 4 Ecken an ihrem Platz? Wenn nicht, halte eine Ecke, die an ihrem Platz ist, vorne rechts und mach die Züge noch einmal.</p><p>Sind genau 2 Ecken an ihrem Platz und die anderen 2 nicht? Das kann beim 3x3 nicht passieren, aber beim 4x4 schon. Das ist wieder Parität.</p><p>Mach 2R2 U2 2R2 Uw2 2R2 Uw2 einmal. 2R2 heißt: die zweite Schicht von rechts, 2-mal. Uw2 heißt: die oberen 2 Schichten, 2-mal.</p><p>Jetzt sind oben die linke und die rechte Kante vertauscht. Geh zurück zu Schritt 9 und mach die Kreuzfarben wieder passend. Mach dann diesen Schritt noch einmal.</p>
 <div class="pics"><figure><img src="../../../../pics/4x4/beginner/10-yellow-corners-to-their-places-1.svg" alt="Ziel: Ecken an ihrem Platz" width="72" height="72" loading="lazy" decoding="async"><figcaption>Ziel: Ecken an ihrem Platz</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/10-yellow-corners-to-their-places-2.svg" alt="alle 4 an ihrem Platz: fertig" width="72" height="72" loading="lazy" decoding="async"><figcaption>alle 4 an ihrem Platz: fertig</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/10-yellow-corners-to-their-places-3.svg" alt="am Platz, nur gedreht" width="72" height="72" loading="lazy" decoding="async"><figcaption>am Platz, nur gedreht</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/10-yellow-corners-to-their-places-4.svg" alt="nicht am Platz" width="72" height="72" loading="lazy" decoding="async"><figcaption>nicht am Platz</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/10-yellow-corners-to-their-places-5.svg" alt="nur 2 am Platz: Parität" width="72" height="72" loading="lazy" decoding="async"><figcaption>nur 2 am Platz: Parität</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/10-yellow-corners-to-their-places-6.svg" alt="vorher" width="72" height="72" loading="lazy" decoding="async"><figcaption>vorher</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/10-yellow-corners-to-their-places-7.svg" alt="nach den Zügen: 2 Kanten vertauscht" width="72" height="72" loading="lazy" decoding="async"><figcaption>nach den Zügen: 2 Kanten vertauscht</figcaption></figure></div>
 <ul><li><b>Eine Ecke am Platz</b>: <code class="notr">U R U' L' U R' U' L</code> · Sie bleibt vorne rechts. Die anderen 3 Ecken wandern im Kreis. Vielleicht brauchst du die Züge noch einmal.</li><li><b>Keine Ecke am Platz</b>: <code class="notr">U R U' L' U R' U' L</code> · Nach den Zügen ist eine Ecke an ihrem Platz. Halte sie vorne rechts und mach es noch einmal.</li><li><b>Genau 2 Ecken am Platz (PLL-Parität)</b>: <code class="notr">2R2 U2 2R2 Uw2 2R2 Uw2</code> · Nur 2 Ecken sind an ihrem Platz. Nach den Zügen sind oben 2 Kanten vertauscht: Geh zurück zu Schritt 9 und mach dann diesen Schritt noch einmal.</li></ul>
 <p>Das Video gibt es in der App (es lädt erst, wenn du es antippst).</p>
-<p>‹ Zurück: <a href="../../../../de/4x4/beginner/9-match-the-cross-colours/">Kreuzfarben passend machen</a> · Weiter: <a href="../../../../de/4x4/beginner/11-turn-the-last-corners/">Die letzten Ecken drehen</a> ›</p><p><a href="../../../../de/4x4/beginner/">Zurück zum ganzen Kurs</a></p><footer><p><a href="../../../../de/about/">Über uns</a><a href="../../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../../de/contact/">Kontakt</a><a href="../../../../de/privacy/">Datenschutz</a><a href="../../../../de/site-notice/">Impressum</a><a href="../../../../news/">Cubing-News</a><a href="../../../../de/the-cube/">Über den Würfel</a></p><p>Diese Seite in anderen Sprachen: <a href="../../../../4x4/beginner/10-yellow-corners-to-their-places/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../../../es/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<p>‹ Zurück: <a href="../../../../de/4x4/beginner/9-match-the-cross-colours/">Kreuzfarben passend machen</a> · Weiter: <a href="../../../../de/4x4/beginner/11-turn-the-last-corners/">Die letzten Ecken drehen</a> ›</p><p><a href="../../../../de/4x4/beginner/">Zurück zum ganzen Kurs</a></p></div>
 <p id="pagehead">Gelbe Ecken an ihren Platz: 4x4-Kurs, Schritt 10</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -98,5 +102,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Cubing-News</a><a href="../../../../de/buying-guide/">Welchen Würfel soll ich kaufen?</a><a href="../../../../de/the-cube/">Über den Würfel</a><a href="../../../../de/about/">Über uns</a><a href="../../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../../de/contact/">Kontakt</a><a href="../../../../de/privacy/">Datenschutz</a><a href="../../../../de/site-notice/">Impressum</a></nav><nav aria-label="Diese Seite in anderen Sprachen"><a href="../../../../4x4/beginner/10-yellow-corners-to-their-places/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="de" lang="de" data-lang="de" aria-current="page">Deutsch</a><a href="../../../../es/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/4x4/beginner/10-yellow-corners-to-their-places/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer>
 </body>
 </html>

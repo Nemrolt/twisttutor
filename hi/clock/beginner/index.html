@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Clock को 8 आसान कदमों में सॉल्व करें, चित्रों और एनिमेशन और वीडियो के साथ। शुरुआती लोगों और बच्चों के लिए। मुफ़्त, बिना साइन-अप।">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/clock/beginner/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/ebaee75b/lang/hi.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/348fa2d7/lang/hi.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../hi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/clock/">Clock</a> › <span aria-current="page">Clock कैसे सॉल्व करें: आसान तरीका (beginner)</span></nav><h1>Clock कैसे सॉल्व करें: आसान तरीका (beginner)</h1><p class="lead">Clock को 8 आसान कदमों में सॉल्व करें, चित्रों और एनिमेशन और वीडियो के साथ। शुरुआती लोगों और बच्चों के लिए। मुफ़्त, बिना साइन-अप।</p>
 <p>रुबिक्स क्लॉक में 18 घड़ियाँ होती हैं, हर तरफ 9। लक्ष्य है कि सभी घड़ियाँ एक साथ 12 बजाएँ। सुनने में आसान लगता है, पर कोई घड़ी कभी अकेले नहीं घूमती: एक को घुमाने से दूसरी भी हिलती हैं।</p><p>आपको कोई एल्गोरिदम सीखने की ज़रूरत नहीं है। आप पिनों से चुनते हैं कि कौन-सी घड़ियाँ साथ घूमेंगी, फिर एक पहिया घुमाते हैं। इस कोर्स के तरीक़े में लगभग 14 घुमाव लगते हैं।</p><p>पहले आप एक तरफ़ क्रॉस बनाते हैं, फिर दूसरी तरफ़ क्रॉस बनाते हैं, फिर चारों कोने ठीक करते हैं। आख़िर में आप जानेंगे कि सबसे तेज़ सॉल्वर यह कैसे करते हैं।</p>
@@ -94,7 +98,7 @@
 <section id="step-8-what-to-learn-next"><h2>क्लॉक · स्टेप 8 · आगे क्या सीखें</h2>
 <p>हर Clock 12 या उससे कम घुमावों में हल हो सकती है। आपके तरीक़े में लगभग 14 लगते हैं। तेज़ सॉल्वर पूरा हल दिमाग़ में सोच लेते हैं और कम घुमाव लगाते हैं।</p><p>कुछ तरीक़े हर तरफ़ एक पहिया एक ही समय में घुमाते हैं, हर हाथ से एक। सबसे मशहूर का नाम 7-Simul है: इसमें घुमावों के सात जोड़े लगते हैं और आप शुरू करने से पहले उन्हें सोच लेते हैं। आपको पज़ल पलटना नहीं पड़ता।</p><p>दूसरे तरीक़े पलटना रखते हैं, लेकिन सबसे मुश्किल घुमाव हटा देते हैं। जो लोग Clock को कुछ सेकंड में हल करते हैं, वे इनमें से एक इस्तेमाल करते हैं।</p><p>तेज़ होने के लिए क्रॉस का अभ्यास करें जब तक उसमें सोचना न पड़े, और पिछला घुमाव करते हुए अगला घुमाव सोच लें।</p><p>अपना समय नापें। इस साइट का टाइमर आपको Clock के लिए स्क्रैम्बल दे सकता है, उन्हीं अक्षरों में जो आपने अभी सीखे।</p>
 
-</section><footer><p><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a><a href="../../../news/">क्यूबिंग समाचार</a><a href="../../../hi/the-cube/">क्यूब के बारे में</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../clock/beginner/" hreflang="en" lang="en">English</a> <a href="../../../de/clock/beginner/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/clock/beginner/" hreflang="es" lang="es">Español</a> <a href="../../../pt/clock/beginner/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/clock/beginner/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../zh/clock/beginner/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/clock/beginner/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+</section></div>
 <p id="pagehead">Clock कैसे सॉल्व करें: आसान तरीका (beginner)</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -132,5 +136,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">क्यूबिंग समाचार</a><a href="../../../hi/buying-guide/">मुझे कौन-सा क्यूब खरीदना चाहिए?</a><a href="../../../hi/the-cube/">क्यूब के बारे में</a><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a></nav><nav aria-label="यह पेज दूसरी भाषाओं में"><a href="../../../clock/beginner/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/clock/beginner/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/clock/beginner/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/clock/beginner/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/clock/beginner/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/clock/beginner/" hreflang="hi" lang="hi" data-lang="hi" aria-current="page">हिन्दी</a><a href="../../../zh/clock/beginner/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/clock/beginner/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer>
 </body>
 </html>

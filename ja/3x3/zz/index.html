@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="まず全部のエッジを正しい向きにして、そのあとは右・上・左のターンだけで解きます。 6ステップでZZの解き方を最後まで。最初のステップは練習が必要なので、かんたんな始め方も紹介します。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/3x3/zz/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/d190d67d/lang/ja.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bea06bfe/lang/ja.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <span aria-current="page">ZZ法：ルービックキューブのステップごとのコース</span></nav><h1>ZZ法：ルービックキューブのステップごとのコース</h1><p class="lead">まず全部のエッジを正しい向きにして、そのあとは右・上・左のターンだけで解きます。 6ステップでZZの解き方を最後まで。最初のステップは練習が必要なので、かんたんな始め方も紹介します。</p>
 <p>ZZ は2006年に生まれたスピードキューブの方法です。名前は、これを考えたポーランドのキューバーの名前の頭文字からきています。大きなアイデアは、最初にぜんぶのエッジを正しい向きにしてしまうこと。そうすると、最初の2層は3つの面、右（R）、上（U）、左（L）だけで作れます。</p><p>前や後ろを回さず、キューブ全体も回さないので、手はずっと横にあって、速く回せます。そのため ZZ は片手で解くのにも向いています。1回の解き方は、さいごの層のやり方しだいで、およそ45〜60手です。</p><p>むずかしいのは最初のステップです。15秒の観察の間にこれを計画できるようになるには、何か月も練習が必要です。それまでは2つに分けてもかまいません。コースでやり方を見せます。</p>
@@ -94,7 +98,7 @@
 
 <ul><li><b>Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>H</b>: <code class="notr">R U R' U R U' R' U R U2 R'</code></li><li><b>Pi</b>: <code class="notr">R U2 R2 U' R2 U' R2 U2 R</code></li></ul>
 </section>
-<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/ocll/">OCLL</a></li><li><a href="../../../ja/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../ja/algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a><a href="../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../3x3/zz/" hreflang="en" lang="en">English</a> <a href="../../../de/3x3/zz/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/3x3/zz/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/zz/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/zz/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/zz/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/zz/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/ocll/">OCLL</a></li><li><a href="../../../ja/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../ja/algs/2-look-pll/">2-Look PLL</a></li></ul></div>
 <p id="pagehead">ZZ法：ルービックキューブのステップごとのコース</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -132,5 +136,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">キューブニュース</a><a href="../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../ja/the-cube/">キューブについて</a><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../3x3/zz/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/zz/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/zz/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/zz/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/zz/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/zz/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/zz/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/zz/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

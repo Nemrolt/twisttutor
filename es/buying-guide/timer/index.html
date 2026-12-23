@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Para practicar, sirve cualquier crono. Mucha gente simplemente se cronometra con un crono gratuito en el móvil o en el ordenador.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/buying-guide/timer/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/1bde6c61/lang/es.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/d19c57dd/lang/es.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/buying-guide/">Guía de compra</a> › <span aria-current="page">Cronos: los mejores para principiantes y speedcubers</span></nav><h1>Cronos: los mejores para principiantes y speedcubers</h1><p>Para practicar, sirve cualquier crono. Mucha gente simplemente se cronometra con un crono gratuito en el móvil o en el ordenador. Un crono de almohadillas añade la sensación de una competición: lo inicias y lo detienes con las manos sobre las almohadillas. Los cronos Bluetooth también envían tus tiempos a una app, pero los cronos Bluetooth de GAN solo encajan en alfombrillas GAN.</p><p>Para las competiciones, las reglas están cambiando. Desde el 2 de enero de 2027, las competiciones de la WCA exigen que el crono esté en modo 4-Pad, lo que en la práctica significa el Speed Stacks G5. Los cronos G3 y G4, más antiguos, no tienen modo 4-Pad, y el crono G5 no encaja en las alfombrillas G3/G4, así que quien quiera practicar exactamente como en las competiciones necesita un crono G5 y una alfombrilla G5. Los cronos de otras marcas son cronos de práctica: en 2019 la WCA descalificó rondas que se cronometraron con cronos YuXin.</p>
 <h2>Nuestras recomendaciones</h2>
@@ -72,7 +76,7 @@
 <section id="speed-stacks-g3-g4-stackmat-pro-timer"><h3 class="notr">StackMat Pro Timer Gen 3 / Gen 4</h3><p>Los anteriores cronos de competición de Speed Stacks, sustituidos por el G5 y sin el modo 4-Pad que exigen las competiciones desde 2027.</p><p>Quienes ya tienen uno, solo para practicar en casa; no compres uno nuevo para competir.</p><table><tr><th>Tipo</th><td>Crono de almohadillas, 2 almohadillas con un botón de reinicio entre ellas</td></tr><tr><th>Modo 4-Pad</th><td>No</td></tr><tr><th>Precisión</th><td>0,001 s (G4, Atoutcubes)</td></tr><tr><th>Pantalla</th><td>Se conecta a una pantalla</td></tr></table><ul><li>+ G4: almohadillas de palma sensibles y sensores táctiles inclinados</li><li>+ El G4 es una mejora respecto al G3</li><li>+ Se monta en la alfombrilla y se conecta a una pantalla</li></ul><ul><li>− Sin modo 4-Pad, que exigen las competiciones de la WCA desde el 2 de enero de 2027</li><li>− Sustituido por el Speed Stacks G5</li><li>− Las alfombrillas G5 no encajan en los cronos G3/G4</li><li>− El G4 Pro se consideró caro</li></ul></section>
 <section id="yuxin-speed-cube-timer-new-version"><h3 class="notr">YuXin Speed Cube Timer New Version</h3><p>Un crono de práctica barato con un mal historial de fiabilidad, y un recordatorio de que en las competiciones solo cuentan los cronos aprobados.</p></section>
 <section id="shengshou-timer"><h3 class="notr">ShengShou Timer</h3><p>SpeedCubeShop vende este crono de práctica económico de ShengShou, que tiene una media de 4,65 sobre 5 con 46 reseñas; no es un crono de competición.</p></section>
-<section id="moyu-timer"><h3 class="notr">MoYu Timer (White)</h3><p>Cubezz vende este crono de práctica barato de MoYu con dos pilas de botón y almohadillas para sujetarlo a las alfombrillas; no tiene reseñas y no es un crono de competición.</p></section><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a><a href="../../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../../buying-guide/timer/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/timer/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/buying-guide/timer/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/timer/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/timer/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/buying-guide/timer/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/buying-guide/timer/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<section id="moyu-timer"><h3 class="notr">MoYu Timer (White)</h3><p>Cubezz vende este crono de práctica barato de MoYu con dos pilas de botón y almohadillas para sujetarlo a las alfombrillas; no tiene reseñas y no es un crono de competición.</p></section></div>
 <p id="pagehead">Cronos: los mejores para principiantes y speedcubers</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -110,5 +114,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Noticias de cubos</a><a href="../../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../../es/the-cube/">Sobre el cubo</a><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../../buying-guide/timer/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/timer/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/timer/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../../pt/buying-guide/timer/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/timer/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/timer/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/timer/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/buying-guide/timer/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

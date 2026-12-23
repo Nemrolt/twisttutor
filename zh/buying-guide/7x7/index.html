@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="7x7 的尺寸差别很大。YJ MGC 很大，约 67 mm，MoYu AoFu V5 约 61.5 mm，有一家商店称 56 mm 的 7x7 对认真的竞速还原来说太小。大魔方的块可能会爆，所以稳定性很重要。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/buying-guide/7x7/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/4c1cd80f/lang/zh.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/buying-guide/">选购指南</a> › <span aria-current="page">7x7 魔方：新手和速拧玩家的最佳选择</span></nav><h1>7x7 魔方：新手和速拧玩家的最佳选择</h1><p>7x7 的尺寸差别很大。YJ MGC 很大，约 67 mm，MoYu AoFu V5 约 61.5 mm，有一家商店称 56 mm 的 7x7 对认真的竞速还原来说太小。大魔方的块可能会爆，所以稳定性很重要。</p><p>关于 7x7 的信息比小魔方少。一篇商店指南把 MoYu AoFu V5 列为头号 7x7，把 YJ MGC 列为中档之选。Cuboss 把 QiYi Warrior 选为新手之选。较老的 AoFu WRM 已被 AoFu V5 取代。</p>
 <h2>我们的推荐</h2>
@@ -62,7 +66,7 @@
 <section id="yj-mgc-7x7"><h3 class="notr">YJ MGC 7x7</h3><p>一款快速、可靠的中档 7x7，大尺寸适合较大的手。</p><p>想要可靠的中档 7x7 的玩家，尤其是手较大的；手小的人可能更喜欢 AoFu V5。</p><table><tr><th>尺寸</th><td>约 67 mm</td></tr></table><ul><li>+ 快而灵活</li><li>+ 大尺寸适合较大的手</li><li>+ 据 2023 年的一篇商店文章，比 X-Man Spark 更快，价格也稍低</li><li>+ 在 SpeedCubeShop 上平均 4.93 分（满分 5 分），共 102 条评价</li></ul><ul><li>− 比较新的小型 7x7 更大、更生硬</li><li>− 块可能会爆</li></ul></section>
 <section id="moyu-aofu-v5-7x7"><h3 class="notr">MoYu AoFu V5 7x7</h3><p>最新的顶级 7x7：紧凑，开箱就转得很好，有三个磁力等级。</p><p>认真的 7x7 玩家，包括手小的人。</p><table><tr><th>尺寸</th><td>61.7 mm（据一家商店为 61.5 mm）</td></tr><tr><th>重量</th><td>143 g</td></tr><tr><th>磁力</th><td>单轨 144，双轨 160，三轨 232</td></tr><tr><th>表面处理</th><td>三轨 UV 版有 UV 涂层</td></tr><tr><th>发布时间</th><td>2025</td></tr></table><ul><li>+ 据 Cuboss 评测者，开箱就转得很好，没有卡死或爆块</li><li>+ 紧凑；适合小手</li><li>+ 连单轨也被称为非常好</li><li>+ 在 Cuboss 上平均 4.9 分（满分 5 分），共 7 条评价</li></ul><ul><li>− 有一位评测者发现内层一开始不稳定，上了润滑油后反而发黏</li><li>− 另一位发现磨合之前很紧</li></ul></section>
 <section id="qiyi-warrior-7x7"><h3 class="notr">QiYi Warrior 7x7 / Warrior 7x7 M UV</h3><p>最便宜又合理的 7x7，也是 Cuboss 的新手之选；商店称赞的是磁力 UV 版。</p><p>预算不多、想要第一个 7x7 的新手。</p><table><tr><th>尺寸</th><td>63 mm</td></tr><tr><th>重量</th><td>149 g</td></tr><tr><th>磁力</th><td>M UV 版</td></tr><tr><th>表面处理</th><td>M UV 版有 UV 涂层</td></tr><tr><th>发布时间</th><td>2025</td></tr></table><ul><li>+ Cuboss 把它列为新手 7x7</li><li>+ Cuboss 买家给抗爆、手感和性价比打分很高</li><li>+ 强磁力和亮闪闪的 UV 涂层（M UV）</li><li>+ speedcubing.org 称它非常顺滑，很可能是 QiYi 性能最好的 7x7</li></ul><ul><li>− M UV 早期的一些批次，角块上有一个标志，不符合比赛规定</li><li>− 抗卡死是它在 Cuboss 评分中最低的一项</li></ul></section>
-<section id="moyu-aofu-wrm-7x7"><h3 class="notr">MoYu AoFu WRM 7x7</h3><p>一款稳定、紧凑的经典专业 7x7，已被 AoFu V5 取代，越来越难找到。</p><p>特别想要经典 WRM、而且还能找到现货的玩家；其他人应该买 AoFu V5。</p><table><tr><th>尺寸</th><td>64 mm</td></tr><tr><th>贴纸</th><td>无贴纸</td></tr></table><ul><li>+ 相当快，稳定性非常好</li><li>+ 很少卡死，即使转得不准也是</li><li>+ 舒适的经典小尺寸</li></ul><ul><li>− 已被 AoFu V5 取代；是否有货不明</li><li>− Cuboss 已不再进货</li></ul></section><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a><a href="../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../buying-guide/7x7/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/7x7/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/7x7/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/7x7/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/7x7/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/7x7/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/buying-guide/7x7/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<section id="moyu-aofu-wrm-7x7"><h3 class="notr">MoYu AoFu WRM 7x7</h3><p>一款稳定、紧凑的经典专业 7x7，已被 AoFu V5 取代，越来越难找到。</p><p>特别想要经典 WRM、而且还能找到现货的玩家；其他人应该买 AoFu V5。</p><table><tr><th>尺寸</th><td>64 mm</td></tr><tr><th>贴纸</th><td>无贴纸</td></tr></table><ul><li>+ 相当快，稳定性非常好</li><li>+ 很少卡死，即使转得不准也是</li><li>+ 舒适的经典小尺寸</li></ul><ul><li>− 已被 AoFu V5 取代；是否有货不明</li><li>− Cuboss 已不再进货</li></ul></section></div>
 <p id="pagehead">7x7 魔方：新手和速拧玩家的最佳选择</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -100,5 +104,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">魔方新闻</a><a href="../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../zh/the-cube/">关于魔方</a><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../buying-guide/7x7/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/7x7/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/7x7/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/7x7/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/7x7/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/7x7/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/7x7/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../ja/buying-guide/7x7/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

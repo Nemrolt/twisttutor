@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="5x5のコース ステップ4：ゴール：どのエッジも、3つのピースが1列にならんでいます。真ん中のピースと、そのとなりの2つのピースで、どれも同じ2色です。 まず見てみよう：3つのピースがもう1列にならんでいるエッジは、できています。12本全部できていますか？ それなら、このステップはもう終わりです。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/5x5/beginner/4-edges/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,26 +47,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/d190d67d/lang/ja.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/bea06bfe/lang/ja.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../ja/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../../ja/">ホーム</a> › <a href="../../../../ja/5x5/">5x5</a> › <a href="../../../../ja/5x5/beginner/">5x5 コース</a> › <span aria-current="page">エッジ：5x5 コース ステップ4</span></nav><h1>エッジ：5x5 コース ステップ4</h1><p>ゴール：どのエッジも、3つのピースが1列にならんでいます。真ん中のピースと、そのとなりの2つのピースで、どれも同じ2色です。</p><p>まず見てみよう：3つのピースがもう1列にならんでいるエッジは、できています。12本全部できていますか？ それなら、このステップはもう終わりです。</p><p>エッジは3つのピースでできています。真ん中のピースと、その両がわのウイングです。</p><p>真ん中の層でやります：上と下の間にある4本のエッジです。</p><p>真ん中のピースと、同じ2色のピースを見つけます。真ん中のピースを前の右に持ちます。たりないピースを、前の左の、ピースがかけている段に置きます。</p><p>1. つなぐ：上の段なら Uw'、下の段なら Dw。ピースが前の右に移ります。</p><p>ピースが、もううまっている段にしか合わない？ それなら、さきに前の右のエッジをうら返します：R U R' F R' F' R。これでその段があきます。</p><p>2. エッジをしまう：R U R'。つないだエッジが上に行きます。上のうしろから、まだのエッジがおりてきます。上のうしろのエッジが、もうできている？ それなら、さきに上（U）を回します。</p><p>3. つなぐ動き（Uw か Dw'）をもどします。センターがまたそろいます。</p><p>つぎのエッジも同じようにします。上のエッジが全部できた？ キューブを上下さかさまにします。これで、下のまだのエッジが上に来ます。</p><p>さいごのエッジ：上にも下にも、まだのエッジがのこっていません。そのときは、スライス、うら返し、スライス：つないで（Uw'）、R U R' のかわりにうら返しの手順 R U R' F R' F' R をして、つなぐ動きをもどします（Uw）。</p><p>いちばんさいごに、2つのウイングが入れかわったエッジが1本のこっていますか？ それを上の前に持ちます。それから Rw U2 x Rw U2 Rw U2 3Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw' をします。長いので、おぼえるあいだはこのページを開いたままにしましょう。</p><p>この手順は、上の左と右のエッジも入れかえます。でもだいじょうぶです：ステップ5から11でそろいます。</p>
 <div class="pics"><figure><img src="../../../../pics/5x5/beginner/4-edges-1.svg" alt="ゴール：エッジが全部つながった" width="72" height="72" loading="lazy" decoding="async"><figcaption>ゴール：エッジが全部つながった</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-2.svg" alt="エッジ1本：ピース3つ" width="72" height="72" loading="lazy" decoding="async"><figcaption>エッジ1本：ピース3つ</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-3.svg" alt="真ん中の層" width="72" height="72" loading="lazy" decoding="async"><figcaption>真ん中の層</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-4.svg" alt="上が1つたりない" width="72" height="72" loading="lazy" decoding="async"><figcaption>上が1つたりない</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-5.svg" alt="Uw'：くっついた" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw'：くっついた</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-6.svg" alt="下にしか合わない" width="72" height="72" loading="lazy" decoding="async"><figcaption>下にしか合わない</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-7.svg" alt="うら返った：下があいた" width="72" height="72" loading="lazy" decoding="async"><figcaption>うら返った：下があいた</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-8.svg" alt="Dw：つながった" width="72" height="72" loading="lazy" decoding="async"><figcaption>Dw：つながった</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-9.svg" alt="うしろのまだのエッジ" width="72" height="72" loading="lazy" decoding="async"><figcaption>うしろのまだのエッジ</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-10.svg" alt="R U R'：上がって、おりる" width="72" height="72" loading="lazy" decoding="async"><figcaption>R U R'：上がって、おりる</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-11.svg" alt="Uw：センターがそろう" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw：センターがそろう</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-12.svg" alt="さいごの2本のエッジ" width="72" height="72" loading="lazy" decoding="async"><figcaption>さいごの2本のエッジ</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-13.svg" alt="Uw'" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw'</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-14.svg" alt="うら返す" width="72" height="72" loading="lazy" decoding="async"><figcaption>うら返す</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-15.svg" alt="Uw：2本ともできた" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw：2本ともできた</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-16.svg" alt="ウイングが入れかわる" width="72" height="72" loading="lazy" decoding="async"><figcaption>ウイングが入れかわる</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-17.svg" alt="手順のあと" width="72" height="72" loading="lazy" decoding="async"><figcaption>手順のあと</figcaption></figure></div>
 <ul><li><b>つなぐ、しまう、もどす</b>: <code class="notr">Uw' R U R' Uw</code> · 前の右では、真ん中のピースと下のピースが合っています。必要な上のピースは、前の左の上の段にあります。Uw' でつなぎ、R U R' でエッジをしまって、まだのエッジをおろし、Uw でセンターをそろえます。</li><li><b>うまっている段：さきにうら返す</b>: <code class="notr">R U R' F R' F' R Dw R U R' Dw'</code> · 前の左のピースは下にしか合いませんが、その段はうまっています。うら返しの手順で、前の右のエッジをうら返します。これで下があきます。Dw でつなぎ、R U R' でしまって、Dw' でセンターをそろえます。</li><li><b>さいごの2本のエッジ：スライス、うら返し、スライス</b>: <code class="notr">Uw' R U R' F R' F' R Uw</code> · まだなのは、前の右と前の左のエッジだけです。Uw' でピースを移し、うら返しの手順で前の右のエッジをうら返し、Uw でまちがったピースをもどします。2本ともできました。</li><li><b>エッジ直し</b>: <code class="notr">Rw U2 x Rw U2 Rw U2 3Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'</code> · 上の前のエッジの2つのウイングが入れかわっています。この手順でもとにもどします。上の左と右のエッジも入れかわりますが、ステップ5から11でそろいます。</li></ul>
 <p>動画はアプリにあります（タップしたときだけ読み込まれます）。</p>
-<p>‹ 前へ: <a href="../../../../ja/5x5/beginner/3-last-four-centres/">のこり4つのセンター</a> · 次へ: <a href="../../../../ja/5x5/beginner/5-white-cross/">白のクロス</a> ›</p><p><a href="../../../../ja/5x5/beginner/">コース全体に戻る</a></p><footer><p><a href="../../../../ja/about/">TwistMentorについて</a><a href="../../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../../ja/contact/">お問い合わせ</a><a href="../../../../ja/privacy/">プライバシー</a><a href="../../../../ja/site-notice/">運営者情報</a><a href="../../../../news/">キューブニュース</a><a href="../../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../../5x5/beginner/4-edges/" hreflang="en" lang="en">English</a> <a href="../../../../de/5x5/beginner/4-edges/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/5x5/beginner/4-edges/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/5x5/beginner/4-edges/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/5x5/beginner/4-edges/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/5x5/beginner/4-edges/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/5x5/beginner/4-edges/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<p>‹ 前へ: <a href="../../../../ja/5x5/beginner/3-last-four-centres/">のこり4つのセンター</a> · 次へ: <a href="../../../../ja/5x5/beginner/5-white-cross/">白のクロス</a> ›</p><p><a href="../../../../ja/5x5/beginner/">コース全体に戻る</a></p></div>
 <p id="pagehead">エッジ：5x5 コース ステップ4</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -104,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">キューブニュース</a><a href="../../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../../ja/the-cube/">キューブについて</a><a href="../../../../ja/about/">TwistMentorについて</a><a href="../../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../../ja/contact/">お問い合わせ</a><a href="../../../../ja/privacy/">プライバシー</a><a href="../../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../../5x5/beginner/4-edges/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/5x5/beginner/4-edges/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/5x5/beginner/4-edges/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/5x5/beginner/4-edges/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/5x5/beginner/4-edges/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/5x5/beginner/4-edges/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/5x5/beginner/4-edges/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/5x5/beginner/4-edges/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

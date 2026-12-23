@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Resuelve el Skewb en 5 pasos fáciles con imágenes y animaciones y un vídeo. Para principiantes y niños. Gratis, sin registro.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/skewb/beginner/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/1bde6c61/lang/es.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/d19c57dd/lang/es.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/skewb/">Skewb</a> › <span aria-current="page">Cómo resolver el Skewb: método para principiantes</span></nav><h1>Cómo resolver el Skewb: método para principiantes</h1><p class="lead">Resuelve el Skewb en 5 pasos fáciles con imágenes y animaciones y un vídeo. Para principiantes y niños. Gratis, sin registro.</p>
 <p>El Skewb parece un cubo, pero gira alrededor de sus esquinas: cada movimiento gira la mitad del puzle. Tiene solo 8 esquinas y 6 centros.</p><p>Primero hacemos la capa blanca, luego arreglamos las esquinas de arriba y por último los centros.</p>
@@ -87,7 +91,7 @@
 <section id="step-5-last-centres"><h2>Skewb · Paso 5 · Los últimos centros</h2>
 <p>Inclina el Skewb de modo que el blanco quede delante a la izquierda y el amarillo atrás a la derecha. Quedan cuatro centros. Compara el centro de arriba y el centro de delante a la derecha con las imágenes.</p><p>Cada caso usa el mismo truco que el paso 4, una o dos veces. Las letras x y z también giran todo el Skewb: z un cuarto de vuelta en sentido horario mirando la cara de delante a la derecha, x un cuarto de vuelta en sentido antihorario mirando la cara de delante a la izquierda.</p><p><a href="../../../es/skewb/beginner/5-last-centres/">Leer el paso completo ›</a></p>
 </section>
-<h2>Qué aprender después</h2><ul class="links"><li><a href="../../../es/algs/skewb-l5c/">Skewb L5C</a></li></ul><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a><a href="../../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../../skewb/beginner/" hreflang="en" lang="en">English</a> <a href="../../../de/skewb/beginner/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/skewb/beginner/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/skewb/beginner/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/skewb/beginner/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/skewb/beginner/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/skewb/beginner/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<h2>Qué aprender después</h2><ul class="links"><li><a href="../../../es/algs/skewb-l5c/">Skewb L5C</a></li></ul></div>
 <p id="pagehead">Cómo resolver el Skewb: método para principiantes</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -125,5 +129,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Noticias de cubos</a><a href="../../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../../es/the-cube/">Sobre el cubo</a><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../../skewb/beginner/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/skewb/beginner/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/skewb/beginner/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../../pt/skewb/beginner/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/skewb/beginner/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/skewb/beginner/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/skewb/beginner/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/skewb/beginner/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

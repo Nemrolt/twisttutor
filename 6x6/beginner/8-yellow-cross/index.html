@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Step 8 of the 6x6 course: Goal: a yellow plus sign on top. Only look at the 4 edges on top. Do not look at the corners.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/6x6/beginner/8-yellow-cross/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,25 +47,29 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../../">Home</a> › <a href="../../../6x6/">6x6</a> › <a href="../../../6x6/beginner/">6x6 course</a> › <span aria-current="page">The yellow cross: 6x6 course, Step 8</span></nav><h1>The yellow cross: 6x6 course, Step 8</h1><p>Goal: a yellow plus sign on top. Only look at the 4 edges on top. Do not look at the corners.</p><p>You see one of 3 shapes: a dot (only the centre is yellow), an L, or a line.</p><p>Is the yellow cross already there? Then this step is already done. Go to the next step.</p><p>Hold the cube so the shape looks like in the picture. Look down at the yellow top. For the L, one yellow edge points away from you and one points to the left. The line goes from left to right.</p><p>Now do F R U R' U' F'. That means: turn the front once, do the right 4 moves, turn the front back.</p><p>Look at the top again. The dot turns into an L. The L turns into a line. The line turns into the cross.</p><p>Hold the new shape the right way, like in the picture, and do the same moves again. Stop when you have the cross.</p><p>Do you see exactly 1 or 3 yellow edges on top? That cannot happen on a 3x3, but it can on a 6x6. It is called parity.</p><p>Turn the top so an edge without yellow on top is at the front. Then do 3Rw U2 x 3Rw U2 3Rw U2 3Rw' U2 3Lw U2 3Rw' U2 3Rw U2 3Rw' U2 3Rw'. Now that edge has yellow on top.</p><p>The moves also move 2 top corners. That is fine. Now go on with this step.</p>
 <div class="pics"><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-1.svg" alt="goal: the yellow cross" width="72" height="72" loading="lazy" decoding="async"><figcaption>goal: the yellow cross</figcaption></figure><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-2.svg" alt="dot" width="72" height="72" loading="lazy" decoding="async"><figcaption>dot</figcaption></figure><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-3.svg" alt="L: top left" width="72" height="72" loading="lazy" decoding="async"><figcaption>L: top left</figcaption></figure><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-4.svg" alt="line: left to right" width="72" height="72" loading="lazy" decoding="async"><figcaption>line: left to right</figcaption></figure><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-5.svg" alt="dot" width="72" height="72" loading="lazy" decoding="async"><figcaption>dot</figcaption></figure><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-6.svg" alt="L" width="72" height="72" loading="lazy" decoding="async"><figcaption>L</figcaption></figure><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-7.svg" alt="turn the top: U2" width="72" height="72" loading="lazy" decoding="async"><figcaption>turn the top: U2</figcaption></figure><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-8.svg" alt="line" width="72" height="72" loading="lazy" decoding="async"><figcaption>line</figcaption></figure><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-9.svg" alt="3 yellow edges: parity" width="72" height="72" loading="lazy" decoding="async"><figcaption>3 yellow edges: parity</figcaption></figure><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-10.svg" alt="no yellow on top: at the front" width="72" height="72" loading="lazy" decoding="async"><figcaption>no yellow on top: at the front</figcaption></figure><figure><img src="../../../pics/6x6/beginner/8-yellow-cross-11.svg" alt="after the moves" width="72" height="72" loading="lazy" decoding="async"><figcaption>after the moves</figcaption></figure></div>
 <ul><li><b>Dot</b>: <code class="notr">F R U R' U' F'</code> · After the moves you see an L at the front right. Turn the top twice so the L is at the top left. Then go on.</li><li><b>L at the top left</b>: <code class="notr">F R U R' U' F'</code> · After the moves you see a line from left to right. Do the moves once more.</li><li><b>Line from left to right</b>: <code class="notr">F R U R' U' F'</code> · After the moves the yellow cross is done.</li><li><b>One edge flipped (OLL parity)</b>: <code class="notr">3Rw U2 x 3Rw U2 3Rw U2 3Rw' U2 3Lw U2 3Rw' U2 3Rw U2 3Rw' U2 3Rw'</code> · The edge at the front has no yellow on top. After the moves it has. 2 top corners move too. That is fine: the next steps solve them.</li></ul>
 <p>Watch the video in the app (it loads only when you tap it).</p>
-<p>‹ Previous: <a href="../../../6x6/beginner/7-middle-layer/">The middle layer</a> · Next: <a href="../../../6x6/beginner/9-match-the-cross-colours/">Match the cross colours</a> ›</p><p><a href="../../../6x6/beginner/">Back to the whole course</a></p><footer><p><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a><a href="../../../news/">Cubing news</a><a href="../../../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../../../de/6x6/beginner/8-yellow-cross/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/6x6/beginner/8-yellow-cross/" hreflang="es" lang="es">Español</a> <a href="../../../pt/6x6/beginner/8-yellow-cross/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/6x6/beginner/8-yellow-cross/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/6x6/beginner/8-yellow-cross/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/6x6/beginner/8-yellow-cross/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/6x6/beginner/8-yellow-cross/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<p>‹ Previous: <a href="../../../6x6/beginner/7-middle-layer/">The middle layer</a> · Next: <a href="../../../6x6/beginner/9-match-the-cross-colours/">Match the cross colours</a> ›</p><p><a href="../../../6x6/beginner/">Back to the whole course</a></p></div>
 <p id="pagehead">The yellow cross: 6x6 course, Step 8</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -103,5 +107,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Cubing news</a><a href="../../../buying-guide/">Which cube should I buy?</a><a href="../../../the-cube/">About the cube</a><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../../../6x6/beginner/8-yellow-cross/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../../../de/6x6/beginner/8-yellow-cross/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/6x6/beginner/8-yellow-cross/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/6x6/beginner/8-yellow-cross/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/6x6/beginner/8-yellow-cross/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/6x6/beginner/8-yellow-cross/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/6x6/beginner/8-yellow-cross/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/6x6/beginner/8-yellow-cross/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

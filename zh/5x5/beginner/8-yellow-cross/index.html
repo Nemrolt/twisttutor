@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="5x5教程第8步：目标：顶上一个黄色的加号。只看顶上的 4 个棱块。不要看角块。 你会看到 3 种形状之一：一个点（只有中心块是黄色）、一个 L，或者一条线。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/5x5/beginner/8-yellow-cross/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,26 +41,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/4c1cd80f/lang/zh.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../zh/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../../zh/">首页</a> › <a href="../../../../zh/5x5/">5x5</a> › <a href="../../../../zh/5x5/beginner/">5x5 教程</a> › <span aria-current="page">黄色十字：5x5 教程第8步</span></nav><h1>黄色十字：5x5 教程第8步</h1><p>目标：顶上一个黄色的加号。只看顶上的 4 个棱块。不要看角块。</p><p>你会看到 3 种形状之一：一个点（只有中心块是黄色）、一个 L，或者一条线。</p><p>黄色十字已经有了吗？那这一步就已经完成了。去下一步。</p><p>拿好魔方，让形状和图片里一样。从上往下看黄色的顶面。L 的一个黄色棱块指向离你远的一边，另一个指向左边。线是从左到右。</p><p>现在做 F R U R' U' F'。意思是：前面转一下，做右手 4 个转动，再把前面转回来。</p><p>再看顶面。点会变成 L。L 会变成线。线会变成十字。</p><p>像图片里那样把新形状摆好，再做一遍同样的转法。出现十字就停下。</p>
 <div class="pics"><figure><img src="../../../../pics/5x5/beginner/8-yellow-cross-1.svg" alt="目标：黄色十字" width="72" height="72" loading="lazy" decoding="async"><figcaption>目标：黄色十字</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/8-yellow-cross-2.svg" alt="点" width="72" height="72" loading="lazy" decoding="async"><figcaption>点</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/8-yellow-cross-3.svg" alt="L：左上" width="72" height="72" loading="lazy" decoding="async"><figcaption>L：左上</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/8-yellow-cross-4.svg" alt="线：从左到右" width="72" height="72" loading="lazy" decoding="async"><figcaption>线：从左到右</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/8-yellow-cross-5.svg" alt="点" width="72" height="72" loading="lazy" decoding="async"><figcaption>点</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/8-yellow-cross-6.svg" alt="L" width="72" height="72" loading="lazy" decoding="async"><figcaption>L</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/8-yellow-cross-7.svg" alt="转动顶层：U2" width="72" height="72" loading="lazy" decoding="async"><figcaption>转动顶层：U2</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/8-yellow-cross-8.svg" alt="线" width="72" height="72" loading="lazy" decoding="async"><figcaption>线</figcaption></figure></div>
 <ul><li><b>一个点</b>: <code class="notr">F R U R' U' F'</code> · 做完转法后，你看到 L 在右前方。把顶层转两次，让 L 到左上。然后继续。</li><li><b>L 在左上</b>: <code class="notr">F R U R' U' F'</code> · 做完转法后，你看到一条从左到右的线。再做一次转法。</li><li><b>从左到右的线</b>: <code class="notr">F R U R' U' F'</code> · 做完转法后，黄色十字就完成了。</li></ul>
 <p>视频在应用里（点一下才会加载）。</p>
-<p>‹ 上一个: <a href="../../../../zh/5x5/beginner/7-middle-layer/">中层</a> · 下一个: <a href="../../../../zh/5x5/beginner/9-match-the-cross-colours/">对齐十字的颜色</a> ›</p><p><a href="../../../../zh/5x5/beginner/">返回完整教程</a></p><footer><p><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../../5x5/beginner/8-yellow-cross/" hreflang="en" lang="en">English</a> <a href="../../../../de/5x5/beginner/8-yellow-cross/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/5x5/beginner/8-yellow-cross/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/5x5/beginner/8-yellow-cross/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/5x5/beginner/8-yellow-cross/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/5x5/beginner/8-yellow-cross/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../../ja/5x5/beginner/8-yellow-cross/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<p>‹ 上一个: <a href="../../../../zh/5x5/beginner/7-middle-layer/">中层</a> · 下一个: <a href="../../../../zh/5x5/beginner/9-match-the-cross-colours/">对齐十字的颜色</a> ›</p><p><a href="../../../../zh/5x5/beginner/">返回完整教程</a></p></div>
 <p id="pagehead">黄色十字：5x5 教程第8步</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -98,5 +102,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../../zh/the-cube/">关于魔方</a><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../../5x5/beginner/8-yellow-cross/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/5x5/beginner/8-yellow-cross/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/5x5/beginner/8-yellow-cross/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/5x5/beginner/8-yellow-cross/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/5x5/beginner/8-yellow-cross/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/5x5/beginner/8-yellow-cross/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/5x5/beginner/8-yellow-cross/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../../ja/5x5/beginner/8-yellow-cross/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

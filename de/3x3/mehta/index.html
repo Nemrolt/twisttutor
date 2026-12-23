@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Fast nur Algorithmen: weniger denken, mehr drehen. Du drehst nie den ganzen Würfel.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/de/3x3/mehta/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/db957ccd/lang/de.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/67cebf23/lang/de.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../de/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../../de/">Start</a> › <a href="../../../de/3x3/">Zauberwürfel (3x3)</a> › <span aria-current="page">Mehta-Methode: Kurs Schritt für Schritt (Zauberwürfel)</span></nav><h1>Mehta-Methode: Kurs Schritt für Schritt (Zauberwürfel)</h1><p class="lead">Fast nur Algorithmen: weniger denken, mehr drehen. Du drehst nie den ganzen Würfel.</p>
 <p>Mehta ist eine Speedmethode von 2020, benannt nach dem Cuber, der sie entwickelt hat. Sie stützt sich bei fast der ganzen Lösung auf Algorithmen. Algorithmen kann man auswendig lernen und sehr schnell drehen, die Idee ist also, weniger zu denken und mehr zu drehen.</p><p>Sie braucht ungefähr so wenige Züge wie Roux (45 bis 50) und weniger als CFOP. Du drehst während einer Lösung nie den ganzen Würfel.</p><p>Die ganze Methode hat weit über 100 Algorithmen. Dieser Kurs lehrt den Anfängerweg mit etwa 20 kurzen Algorithmen. Viele davon sind dieselben wie in der letzten Schicht von CFOP. Wenn du also etwas CFOP kannst, hast du die Hälfte schon geschafft. Du solltest die Drehbuchstaben kennen, bevor du anfängst.</p>
@@ -96,7 +100,7 @@
 
 <ul><li><b>Drei Kanten wandern im Uhrzeigersinn (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>Drei Kanten wandern gegen den Uhrzeigersinn (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>Gegenüberliegende Kanten tauschen (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>Benachbarte Kanten tauschen (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li><li><b>Die mittlere Schicht ist eine Vierteldrehung versetzt</b>: <code class="notr">u U'</code> · u dreht die oberen zwei Schichten, U' dreht die Oberseite zurück. Zusammen drehen sie nur die mittlere Schicht.</li></ul>
 </section>
-<h2>Was du als Nächstes lernst</h2><ul class="links"><li><a href="../../../de/algs/mehta-6co/">Mehta 6CO</a></li></ul><footer><p><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a><a href="../../../news/">Cubing-News</a><a href="../../../de/the-cube/">Über den Würfel</a></p><p>Diese Seite in anderen Sprachen: <a href="../../../3x3/mehta/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../../es/3x3/mehta/" hreflang="es" lang="es">Español</a> <a href="../../../pt/3x3/mehta/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/3x3/mehta/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/3x3/mehta/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/3x3/mehta/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/3x3/mehta/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<h2>Was du als Nächstes lernst</h2><ul class="links"><li><a href="../../../de/algs/mehta-6co/">Mehta 6CO</a></li></ul></div>
 <p id="pagehead">Mehta-Methode: Kurs Schritt für Schritt (Zauberwürfel)</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -134,5 +138,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Cubing-News</a><a href="../../../de/buying-guide/">Welchen Würfel soll ich kaufen?</a><a href="../../../de/the-cube/">Über den Würfel</a><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a></nav><nav aria-label="Diese Seite in anderen Sprachen"><a href="../../../3x3/mehta/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/mehta/" hreflang="de" lang="de" data-lang="de" aria-current="page">Deutsch</a><a href="../../../es/3x3/mehta/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/mehta/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/mehta/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/mehta/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/mehta/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/mehta/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer>
 </body>
 </html>

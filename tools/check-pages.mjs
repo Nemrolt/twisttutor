@@ -57,7 +57,7 @@ export async function check(opts = {}) {
   const base = new URL(SITE + '/');
   for (const p of pages) {
     const h = html.get(p.path), from = new URL(p.path, base);
-    const pre = (/<div id="pre"[\s\S]*<\/div>/.exec(h) || [''])[0];
+    const pre = (/<div id="pre"[\s\S]*<\/div>/.exec(h) || [''])[0] + (/<footer id="foot"[\s\S]*?<\/footer>/.exec(h) || [''])[0];
     for (const m of h.matchAll(/<a [^>]*href="([^"]+)"/g)) {
       const href = unesc(m[1]);
       if (/^(https?:|mailto:)/.test(href) && !href.startsWith(SITE + '/')) continue;

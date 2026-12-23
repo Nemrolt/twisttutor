@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Paso 4 del curso del Pyraminx: Deja el amarillo abajo. Primero gira la parte de arriba (U) para alinear sus centros con los colores de los lados.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/pyraminx/beginner/4-last-three-edges/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,26 +47,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/1bde6c61/lang/es.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/d19c57dd/lang/es.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../es/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../../es/">Inicio</a> › <a href="../../../../es/pyraminx/">Pyraminx</a> › <a href="../../../../es/pyraminx/beginner/">Curso de Pyraminx</a> › <span aria-current="page">Las tres últimas aristas: Curso de Pyraminx, paso 4</span></nav><h1>Las tres últimas aristas: Curso de Pyraminx, paso 4</h1><p>Deja el amarillo abajo. Primero gira la parte de arriba (U) para alinear sus centros con los colores de los lados.</p><p>Solo quedan las tres aristas de arriba. Mira cada una: ¿cuántos de sus dos colores coinciden con las caras?</p><p>Todo coincide: ¡el Pyraminx está resuelto!</p><p>Caso 1: una arista no coincide con nada y las otras dos coinciden con un color cada una. Pon atrás la arista que no coincide con nada.</p><p>Ahora mira la cara que te mira. Una de sus dos aristas está mal en esta cara: a la derecha o a la izquierda.</p><p>La mala está a la derecha: haz la versión derecha (R' L R L'). Saca una arista amarilla. Ahora gira la parte de arriba para que esta arista vaya al otro lado (U'). Sube el centro amarillo hasta ella (L'), gira la parte de arriba de vuelta (U) y vuelve a bajar el centro (L). Resuelto.</p><p>La mala está a la izquierda: al revés como en un espejo. Versión izquierda (L R' L' R), luego U, R, U', R'. Resuelto.</p><p>Caso 2: una arista está resuelta y las otras dos solo hay que voltearlas. Pon delante la arista resuelta y una arista mala. Si la mala está a la derecha: los movimientos de la derecha del caso 1. Si está a la izquierda: los movimientos de la izquierda. Ahora tienes el caso 1: resuélvelo.</p><p>Caso 3: ninguna arista coincide con nada. Las tres aristas tienen que dar la vuelta. Haz una vez los movimientos de la derecha del caso 1. Ahora tienes el caso 1 (a veces antes el caso 2). Resuélvelo.</p><p>En este paso nunca necesitas más de 3 de estos grupos de movimientos.</p>
 <div class="pics"><figure><img src="../../../../pics/pyraminx/beginner/4-last-three-edges-1.svg" alt="caso 1" width="72" height="72" loading="lazy" decoding="async"><figcaption>caso 1</figcaption></figure></div>
 <ul><li><b>Alinea la parte de arriba</b>: <code class="notr">U</code> · Gira la parte de arriba hasta que sus centros coincidan con los lados.</li><li><b>Caso 1, derecha</b>: <code class="notr">R' L R L' U' L' U L</code> · La mala está a la derecha de la cara de delante.</li><li><b>Caso 1, izquierda</b>: <code class="notr">L R' L' R U R U' R'</code> · La mala está a la izquierda de la cara de delante.</li><li><b>Caso 2</b>: <code class="notr">L R' L' R U R U' R' R' L R L' U' L' U L</code> · Arista resuelta a la derecha, la mala a la izquierda: movimientos de la izquierda, luego caso 1 derecha.</li><li><b>Caso 3</b>: <code class="notr">R' L R L' U' L' U L</code> · Una vez los movimientos de la derecha del caso 1. Ahora es el caso 1.</li></ul>
 <p>El vídeo está en la app (solo se carga cuando lo tocas).</p>
-<p>‹ Anterior: <a href="../../../../es/pyraminx/beginner/3-yellow-edges/">Las aristas amarillas</a></p><p><a href="../../../../es/pyraminx/beginner/">Volver al curso completo</a></p><footer><p><a href="../../../../es/about/">Sobre nosotros</a><a href="../../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../../es/contact/">Contacto</a><a href="../../../../es/privacy/">Privacidad</a><a href="../../../../es/site-notice/">Aviso legal</a><a href="../../../../news/">Noticias de cubos</a><a href="../../../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../../../pyraminx/beginner/4-last-three-edges/" hreflang="en" lang="en">English</a> <a href="../../../../de/pyraminx/beginner/4-last-three-edges/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../../pt/pyraminx/beginner/4-last-three-edges/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/pyraminx/beginner/4-last-three-edges/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/pyraminx/beginner/4-last-three-edges/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/pyraminx/beginner/4-last-three-edges/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/pyraminx/beginner/4-last-three-edges/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<p>‹ Anterior: <a href="../../../../es/pyraminx/beginner/3-yellow-edges/">Las aristas amarillas</a></p><p><a href="../../../../es/pyraminx/beginner/">Volver al curso completo</a></p></div>
 <p id="pagehead">Las tres últimas aristas: Curso de Pyraminx, paso 4</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -104,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Noticias de cubos</a><a href="../../../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../../../es/the-cube/">Sobre el cubo</a><a href="../../../../es/about/">Sobre nosotros</a><a href="../../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../../es/contact/">Contacto</a><a href="../../../../es/privacy/">Privacidad</a><a href="../../../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../../../pyraminx/beginner/4-last-three-edges/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/pyraminx/beginner/4-last-three-edges/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/pyraminx/beginner/4-last-three-edges/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../../../pt/pyraminx/beginner/4-last-three-edges/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/pyraminx/beginner/4-last-three-edges/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/pyraminx/beginner/4-last-three-edges/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/pyraminx/beginner/4-last-three-edges/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/pyraminx/beginner/4-last-three-edges/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

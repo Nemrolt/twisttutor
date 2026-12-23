@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="पहली साइड के बाद सब कुछ एक ही बार में। Skewb के सभी 116 Skewb उन्नत तरीका केस चित्रों और सबसे अच्छे एल्गोरिदम के साथ। मुफ़्त ट्रेनर में अभ्यास करें।">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/algs/skewb-advanced/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/ebaee75b/lang/hi.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/348fa2d7/lang/hi.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../hi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/skewb/">Skewb</a> › <a href="../../../hi/algs/">एल्गोरिदम</a> › <span aria-current="page">Skewb उन्नत तरीका फार्मूले: सभी 116 केस चित्रों के साथ</span></nav><h1>Skewb उन्नत तरीका फार्मूले: सभी 116 केस चित्रों के साथ</h1><p class="lead">पहली साइड के बाद सब कुछ एक ही बार में।</p><p>पहली साइड के बाद एक एल्गोरिदम बाक़ी पूरा Skewb हल कर देता है: ऊपर के कॉर्नर और सेंटर साथ-साथ। सौ से ज़्यादा केस, एक्सपर्ट के लिए।</p>
 <h2>छोटे और आसान केस</h2>
@@ -103,7 +107,7 @@
 <ul class="cases"><li><img src="../../../pics/skewb-advanced/l5c-1.svg" alt="L5C 1 का चित्र" width="96" height="96" loading="lazy" decoding="async"><b>L5C 1</b><br><code class="notr">x' F' L F L' y2 F' L F L'</code></li><li><img src="../../../pics/skewb-advanced/l5c-2.svg" alt="L5C 2 का चित्र" width="96" height="96" loading="lazy" decoding="async"><b>L5C 2</b><br><code class="notr">y F' L F L' F' L F L' F' L F L'</code></li></ul>
 <h2>Pi + Triple Sledge</h2>
 <ul class="cases"><li><img src="../../../pics/skewb-advanced/pi-triple-sledge-1.svg" alt="Pi + Triple Sledge 1 का चित्र" width="96" height="96" loading="lazy" decoding="async"><b>Pi + Triple Sledge 1</b><br><code class="notr">F' L F L' F' L F L' y F' L F L' F' L F L' F' L F L'</code></li><li><img src="../../../pics/skewb-advanced/pi-triple-sledge-2.svg" alt="Pi + Triple Sledge 2 का चित्र" width="96" height="96" loading="lazy" decoding="async"><b>Pi + Triple Sledge 2</b><br><code class="notr">y' F' L F L' F' L F L' y' F' L F L' F' L F L' F' L F L'</code></li></ul>
-<p><a href="../../../hi/trainer/">ट्रेनर में अभ्यास करें</a></p><footer><p><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a><a href="../../../news/">क्यूबिंग समाचार</a><a href="../../../hi/the-cube/">क्यूब के बारे में</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../algs/skewb-advanced/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/skewb-advanced/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/skewb-advanced/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/skewb-advanced/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/skewb-advanced/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../zh/algs/skewb-advanced/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/skewb-advanced/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<p><a href="../../../hi/trainer/">ट्रेनर में अभ्यास करें</a></p></div>
 <p id="pagehead">Skewb उन्नत तरीका फार्मूले: सभी 116 केस चित्रों के साथ</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -141,5 +145,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">क्यूबिंग समाचार</a><a href="../../../hi/buying-guide/">मुझे कौन-सा क्यूब खरीदना चाहिए?</a><a href="../../../hi/the-cube/">क्यूब के बारे में</a><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a></nav><nav aria-label="यह पेज दूसरी भाषाओं में"><a href="../../../algs/skewb-advanced/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/algs/skewb-advanced/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/algs/skewb-advanced/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/algs/skewb-advanced/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/algs/skewb-advanced/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/algs/skewb-advanced/" hreflang="hi" lang="hi" data-lang="hi" aria-current="page">हिन्दी</a><a href="../../../zh/algs/skewb-advanced/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/algs/skewb-advanced/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer>
 </body>
 </html>

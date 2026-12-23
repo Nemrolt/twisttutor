@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Solve the Megaminx in 8 easy steps with pictures and animations and a video. Made for beginners and kids. Free, no sign-up.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/megaminx/beginner/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,19 +47,23 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
+<script src="../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/875b0164/i18n.js">
 <link rel="preload" as="script" href="../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../">Home</a> › <a href="../../megaminx/">Megaminx</a> › <span aria-current="page">How to Solve a Megaminx: Easy Beginner Method</span></nav><h1>How to Solve a Megaminx: Easy Beginner Method</h1><p class="lead">Solve the Megaminx in 8 easy steps with pictures and animations and a video. Made for beginners and kids. Free, no sign-up.</p>
 <p>The Megaminx has 12 faces. Each face has five sides. It looks hard, but you only need a few short move groups, and you learn all of them here. You need no other puzzle first.</p><p>You start with white. Then you build the faces next to it, one after another. The grey face comes last.</p>
@@ -91,7 +95,7 @@
 <section id="step-7-corners-to-their-places"><h2>Megaminx · Step 7 · Corners to their places</h2>
 <p>Goal: every grey corner in its place. Then the puzzle is solved. Keep grey at the bottom.</p><p>You use two short move groups. Forward: R U R'. That is the first 3 of the 4 moves. It takes the corner at the front right of the bottom up.</p><p><a href="../../megaminx/beginner/7-corners-to-their-places/">Read the whole step ›</a></p>
 </section>
-<h2>What to learn next</h2><ul class="links"><li><a href="../../megaminx/s2l/">Megaminx S2L</a></li><li><a href="../../algs/megaminx-4lll/">Megaminx Last layer in four steps</a></li></ul><footer><p><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a><a href="../../news/">Cubing news</a><a href="../../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../../de/megaminx/beginner/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/megaminx/beginner/" hreflang="es" lang="es">Español</a> <a href="../../pt/megaminx/beginner/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/megaminx/beginner/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/megaminx/beginner/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/megaminx/beginner/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/megaminx/beginner/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<h2>What to learn next</h2><ul class="links"><li><a href="../../megaminx/s2l/">Megaminx S2L</a></li><li><a href="../../algs/megaminx-4lll/">Megaminx Last layer in four steps</a></li></ul></div>
 <p id="pagehead">How to Solve a Megaminx: Easy Beginner Method</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -129,5 +133,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Cubing news</a><a href="../../buying-guide/">Which cube should I buy?</a><a href="../../the-cube/">About the cube</a><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../../megaminx/beginner/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../../de/megaminx/beginner/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/megaminx/beginner/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/megaminx/beginner/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/megaminx/beginner/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/megaminx/beginner/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/megaminx/beginner/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/megaminx/beginner/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

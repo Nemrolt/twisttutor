@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="4x4教程第4步：目标：6 个中心都做好了。3 个白色棱块还在原来的位置。 先看一看：6 个中心都做好了吗？那这一步就已经完成了。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/4x4/beginner/4-other-4-centres/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,26 +41,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/4c1cd80f/lang/zh.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../zh/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../../zh/">首页</a> › <a href="../../../../zh/4x4/">4x4</a> › <a href="../../../../zh/4x4/beginner/">4x4 教程</a> › <span aria-current="page">另外 4 个中心：4x4 教程第4步</span></nav><h1>另外 4 个中心：4x4 教程第4步</h1><p>目标：6 个中心都做好了。3 个白色棱块还在原来的位置。</p><p>先看一看：6 个中心都做好了吗？那这一步就已经完成了。</p><p>像第 3 步那样拿好魔方：白色在左边，黄色在右边。第 4 个白色棱块的空位在顶上。</p><p>空位一直留在顶上。</p><p>每个中心要在和它同色的白色棱块旁边。看第 3 步里的颜色顺序。</p><p>拼一根任意颜色的 2 块的条。转它，让它上下竖着。</p><p>两块散着？先把一块移开藏起来，再移动另一块。转回来时，它们就拼成一根条。</p><p>已经有同一种颜色的 3 块在一起了吗？那比一根条还好。用竖着的 2 块当作条，再把第 4 块和一个伙伴一起带进来。</p><p>不要弄乱 3 个白色棱块。R、Rw、2R、2L、L 和 Lw 永远不会弄乱它们。U 没问题，因为空位在顶上。F、D 和 B 会移动白色棱块：只有空位在那一面时才用它们。</p><p>在下面的例子里，Lw 把空位转到前面。所以 F2 不会弄乱白色棱块。然后 Lw' 把一切转回来。</p><p>想看下一个中心，不要转整个魔方。把右边 3 层一起转（3Rw）：除了白色那一面，其他都转。白色棱块留在原地。</p><p>你已经做好其中一个中心了吗？那每次弄乱它，都要修好，就像第 2 步里的白色方块。</p><p>再拼一根同样颜色的条。这是 4 个中心里的第一个吗？那就直接把 2 根条拼在一起。</p><p>别的中心已经做好了吗？那就先把 2 根条放到同一面上，在那里把它们拼起来。在例子里：Lw、F2、Lw'。</p><p>用同样的方法拼其他中心，按颜色的顺序：橙色后面是绿色，然后是红色。</p><p>最后 2 个中心：把一种颜色的一根条放到另一根条所在的那一面。把一根条转上去，顶层转两次，再转下来，就像拼黄色中心那样。</p>
 <div class="pics"><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-1.svg" alt="目标：6 个中心全部做好" width="72" height="72" loading="lazy" decoding="async"><figcaption>目标：6 个中心全部做好</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-2.svg" alt="之前" width="72" height="72" loading="lazy" decoding="async"><figcaption>之前</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-3.svg" alt="U2 Rw：一根条" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2 Rw：一根条</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-4.svg" alt="U：竖起来" width="72" height="72" loading="lazy" decoding="async"><figcaption>U：竖起来</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-5.svg" alt="3Rw" width="72" height="72" loading="lazy" decoding="async"><figcaption>3Rw</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-6.svg" alt="下一个中心，白色棱块不动" width="72" height="72" loading="lazy" decoding="async"><figcaption>下一个中心，白色棱块不动</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-7.svg" alt="2 根条" width="72" height="72" loading="lazy" decoding="async"><figcaption>2 根条</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-8.svg" alt="Rw：拼好了" width="72" height="72" loading="lazy" decoding="async"><figcaption>Rw：拼好了</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-9.svg" alt="2 根条" width="72" height="72" loading="lazy" decoding="async"><figcaption>2 根条</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-10.svg" alt="Lw" width="72" height="72" loading="lazy" decoding="async"><figcaption>Lw</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-11.svg" alt="F2" width="72" height="72" loading="lazy" decoding="async"><figcaption>F2</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/4-other-4-centres-12.svg" alt="Lw'：拼好了" width="72" height="72" loading="lazy" decoding="async"><figcaption>Lw'：拼好了</figcaption></figure></div>
 <ul><li><b>拼一根条，把它竖起来</b>: <code class="notr">U2 Rw U</code> · U2 和 Rw 在顶上拼出一根橙色条。U 转它，让它上下竖着。</li><li><b>拼起 2 根条：第一个中心</b>: <code class="notr">Rw</code> · 一根橙色条在顶上，一根在前面。Rw 把它们拼在一起。</li><li><b>在同一面上拼起 2 根条</b>: <code class="notr">Lw F2 Lw'</code> · Lw 把顶上的条带到前面。F2 把它移到前面的另一半。Lw' 把第二根条带回它旁边。</li></ul>
 <p>视频在应用里（点一下才会加载）。</p>
-<p>‹ 上一个: <a href="../../../../zh/4x4/beginner/3-3-white-edges/">3 个白色棱块</a> · 下一个: <a href="../../../../zh/4x4/beginner/5-edges/">棱</a> ›</p><p><a href="../../../../zh/4x4/beginner/">返回完整教程</a></p><footer><p><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../../4x4/beginner/4-other-4-centres/" hreflang="en" lang="en">English</a> <a href="../../../../de/4x4/beginner/4-other-4-centres/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/4x4/beginner/4-other-4-centres/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/4x4/beginner/4-other-4-centres/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/4x4/beginner/4-other-4-centres/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/4x4/beginner/4-other-4-centres/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../../ja/4x4/beginner/4-other-4-centres/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<p>‹ 上一个: <a href="../../../../zh/4x4/beginner/3-3-white-edges/">3 个白色棱块</a> · 下一个: <a href="../../../../zh/4x4/beginner/5-edges/">棱</a> ›</p><p><a href="../../../../zh/4x4/beginner/">返回完整教程</a></p></div>
 <p id="pagehead">另外 4 个中心：4x4 教程第4步</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -98,5 +102,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../../zh/the-cube/">关于魔方</a><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../../4x4/beginner/4-other-4-centres/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/4x4/beginner/4-other-4-centres/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/4x4/beginner/4-other-4-centres/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/4x4/beginner/4-other-4-centres/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/4x4/beginner/4-other-4-centres/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/4x4/beginner/4-other-4-centres/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/4x4/beginner/4-other-4-centres/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../../ja/4x4/beginner/4-other-4-centres/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

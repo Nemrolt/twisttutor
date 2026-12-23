@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Bước 1 của khóa học 4x4: Mục tiêu: 4 viên tâm trắng nằm cạnh nhau. Chúng tạo thành một ô vuông trắng.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/vi/4x4/beginner/1-white-centre/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,26 +41,33 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/89aeb0e6/lang/vi.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-vietnamese-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-vietnamese-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-vietnamese-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/75e820c8/lang/vi.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../vi/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../../../vi/">Trang chủ</a> › <a href="../../../../vi/4x4/">4x4</a> › <a href="../../../../vi/4x4/beginner/">Khóa học 4x4</a> › <span aria-current="page">Tâm trắng: Khóa học 4x4, bước 1</span></nav><h1>Tâm trắng: Khóa học 4x4, bước 1</h1><p>Mục tiêu: 4 viên tâm trắng nằm cạnh nhau. Chúng tạo thành một ô vuông trắng.</p><p>Nhìn trước: đã có ô vuông trắng 4 viên chưa? Vậy là bước này đã xong rồi.</p><p>Các viên tâm là 4 viên ở giữa mỗi mặt. Ở 4x4, chúng có thể đi sang mặt khác. Điều đó là mới.</p><p>Khi chỉ xoay một mặt, như F hoặc U, các viên tâm của nó đi vòng trên mặt đó. Chúng vẫn ở trên mặt đó.</p><p>Một lần xoay rộng, như Rw hoặc Uw, đưa các viên tâm sang mặt khác.</p><p>Tìm 2 viên tâm trắng. Đặt chúng cạnh nhau trên một mặt. Giờ bạn có một thanh trắng 2 viên.</p><p>Trong ví dụ, R2 xoay mặt phải: viên trắng của nó lên hàng trên cùng. Uw xoay 2 tầng trên: viên đó đến mặt trước, ngay trên viên trắng kia. Giờ mặt trước có một thanh trắng.</p><p>Làm một thanh trắng thứ hai ở chỗ khác trên khối. Giữ an toàn cho thanh đầu tiên: Rw và Rw' chỉ di chuyển nửa bên phải. Một thanh ở nửa bên trái vẫn nằm yên.</p><p>Rồi ghép 2 thanh lại. Giờ bạn có ô vuông trắng.</p><p>Trong ví dụ, U' xoay tầng trên: thanh ở trên giờ nằm ở nửa bên phải. F2 xoay mặt trước: thanh ở mặt trước sang nửa bên trái, tránh đường. Rw' đưa thanh ở trên xuống, ngay cạnh nó.</p><p>Một thanh bị vỡ? Không sao. Làm lại. Mỗi lần sẽ dễ hơn.</p><p>Bước này không có nước cố định. Hãy chạy 2 ví dụ bên dưới và xem các viên trắng đi đâu.</p>
 <div class="pics"><figure><img src="../../../../pics/4x4/beginner/1-white-centre-1.svg" alt="mục tiêu: một ô vuông trắng" width="72" height="72" loading="lazy" decoding="async"><figcaption>mục tiêu: một ô vuông trắng</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-2.svg" alt="4 viên tâm" width="72" height="72" loading="lazy" decoding="async"><figcaption>4 viên tâm</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-3.svg" alt="F: chúng đi vòng" width="72" height="72" loading="lazy" decoding="async"><figcaption>F: chúng đi vòng</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-4.svg" alt="vẫn ở mặt trước" width="72" height="72" loading="lazy" decoding="async"><figcaption>vẫn ở mặt trước</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-5.svg" alt="Rw': từ trên xuống" width="72" height="72" loading="lazy" decoding="async"><figcaption>Rw': từ trên xuống</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-6.svg" alt="tới mặt trước" width="72" height="72" loading="lazy" decoding="async"><figcaption>tới mặt trước</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-7.svg" alt="trước" width="72" height="72" loading="lazy" decoding="async"><figcaption>trước</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-8.svg" alt="R2: lên hàng trên" width="72" height="72" loading="lazy" decoding="async"><figcaption>R2: lên hàng trên</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-9.svg" alt="Uw: một thanh trắng" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw: một thanh trắng</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-10.svg" alt="một thanh ở nửa bên trái" width="72" height="72" loading="lazy" decoding="async"><figcaption>một thanh ở nửa bên trái</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-11.svg" alt="Rw: nó ở yên" width="72" height="72" loading="lazy" decoding="async"><figcaption>Rw: nó ở yên</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-12.svg" alt="2 thanh" width="72" height="72" loading="lazy" decoding="async"><figcaption>2 thanh</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-13.svg" alt="U': thanh trên ở nửa bên phải" width="72" height="72" loading="lazy" decoding="async"><figcaption>U': thanh trên ở nửa bên phải</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-14.svg" alt="F2: thanh trước tránh đường" width="72" height="72" loading="lazy" decoding="async"><figcaption>F2: thanh trước tránh đường</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/1-white-centre-15.svg" alt="đã ghép" width="72" height="72" loading="lazy" decoding="async"><figcaption>đã ghép</figcaption></figure></div>
 <ul><li><b>Làm một thanh trắng</b>: <code class="notr">R2 Uw</code> · R2 xoay mặt phải: viên trắng lên hàng trên cùng của nó. Uw đưa nó tới mặt trước, ngay trên viên trắng kia. Giờ mặt trước có một thanh trắng.</li><li><b>Ghép 2 thanh trắng</b>: <code class="notr">U' F2 Rw'</code> · U' xoay thanh ở trên sang nửa bên phải. F2 đưa thanh ở mặt trước sang nửa bên trái, tránh đường. Rw' đưa thanh ở trên xuống cạnh nó. Ô vuông trắng ở mặt trước.</li></ul>
 <p>Video có trong ứng dụng (chỉ tải khi bạn chạm vào).</p>
-<p>‹ Trước: <a href="../../../../vi/4x4/beginner/#step-0-letters-and-the-4-moves">Các chữ cái và bộ 4 nước</a> · Tiếp: <a href="../../../../vi/4x4/beginner/2-yellow-centre/">Tâm vàng</a> ›</p><p><a href="../../../../vi/4x4/beginner/">Quay lại cả khóa học</a></p><footer><p><a href="../../../../vi/about/">Giới thiệu</a><a href="../../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../../vi/contact/">Liên hệ</a><a href="../../../../vi/privacy/">Quyền riêng tư</a><a href="../../../../vi/site-notice/">Thông tin pháp lý</a><a href="../../../../news/">Tin tức rubik</a><a href="../../../../vi/the-cube/">Về khối rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../../../4x4/beginner/1-white-centre/" hreflang="en" lang="en">English</a> <a href="../../../../de/4x4/beginner/1-white-centre/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/4x4/beginner/1-white-centre/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/4x4/beginner/1-white-centre/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../../../hi/4x4/beginner/1-white-centre/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/4x4/beginner/1-white-centre/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/4x4/beginner/1-white-centre/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<p>‹ Trước: <a href="../../../../vi/4x4/beginner/#step-0-letters-and-the-4-moves">Các chữ cái và bộ 4 nước</a> · Tiếp: <a href="../../../../vi/4x4/beginner/2-yellow-centre/">Tâm vàng</a> ›</p><p><a href="../../../../vi/4x4/beginner/">Quay lại cả khóa học</a></p></div>
 <p id="pagehead">Tâm trắng: Khóa học 4x4, bước 1</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -98,5 +105,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Tin tức rubik</a><a href="../../../../vi/buying-guide/">Nên mua khối nào?</a><a href="../../../../vi/the-cube/">Về khối rubik</a><a href="../../../../vi/about/">Giới thiệu</a><a href="../../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../../vi/contact/">Liên hệ</a><a href="../../../../vi/privacy/">Quyền riêng tư</a><a href="../../../../vi/site-notice/">Thông tin pháp lý</a></nav><nav aria-label="Trang này bằng ngôn ngữ khác"><a href="../../../../4x4/beginner/1-white-centre/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/4x4/beginner/1-white-centre/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/4x4/beginner/1-white-centre/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/4x4/beginner/1-white-centre/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/4x4/beginner/1-white-centre/" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">Tiếng Việt</a><a href="../../../../hi/4x4/beginner/1-white-centre/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/4x4/beginner/1-white-centre/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/4x4/beginner/1-white-centre/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer>
 </body>
 </html>

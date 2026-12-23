@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Step 2 of the 2x2 course: Goal: every yellow piece is in its right place. It may still be turned the wrong way. That is fine for now.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/2x2/beginner/2-yellow-pieces-to-their-places/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,25 +47,29 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../../">Home</a> › <a href="../../../2x2/">2x2</a> › <a href="../../../2x2/beginner/">2x2 course</a> › <span aria-current="page">Yellow pieces to their places: 2x2 course, Step 2</span></nav><h1>Yellow pieces to their places: 2x2 course, Step 2</h1><p>Goal: every yellow piece is in its right place. It may still be turned the wrong way. That is fine for now.</p><p>Keep white at the bottom. Yellow is on top now.</p><p>A top piece is in its right place when its 2 side colours match the colours of the bottom layer right under it. Yellow may point any way.</p><p>Count how many top pieces are in their right place.</p><p>All 4? Then this step is already done. Go to the next step.</p><p>None? Turn the top until at least 1 is in its right place.</p><p>Only 1? Hold it at the front right.</p><p>Two next to each other? Turn the top until only 1 is in its right place. Hold that one at the front right.</p><p>Two across from each other? Then turning the top cannot give you exactly 1. Hold any piece at the front right. It does not matter which one. Do the moves below, then count again.</p><p>The moves below use a new letter: L, for the left side. Here are L and L'.</p><p>L: the left side turns, its front goes down. L': it turns the other way, its front goes up.</p><p>Do U R U' L' U R' U' L. That means: top left, right side up. Top right, left side up. Top left, right side down. Top right, left side down.</p><p>What the moves do: the piece at the front right stays in its place. The other 3 top pieces move round to new places.</p><p>An easy way to remember it: the right hand turns the top, then the right side goes up. The left hand turns the top, then the left side goes up. Then the same again, but the sides go down.</p><p>After the moves, look again. Are all 4 pieces in their places? Then this step is done. If not, count again and start this step again from the top.</p>
 <div class="pics"><figure><img src="../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-1.svg" alt="in its place, only turned" width="72" height="72" loading="lazy" decoding="async"><figcaption>in its place, only turned</figcaption></figure><figure><img src="../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-2.svg" alt="not in its place" width="72" height="72" loading="lazy" decoding="async"><figcaption>not in its place</figcaption></figure><figure><img src="../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-3.svg" alt="L front goes down" width="72" height="72" loading="lazy" decoding="async"><figcaption>L front goes down</figcaption></figure><figure><img src="../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-4.svg" alt="L' front goes up" width="72" height="72" loading="lazy" decoding="async"><figcaption>L' front goes up</figcaption></figure><figure><img src="../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-5.svg" alt="U" width="72" height="72" loading="lazy" decoding="async"><figcaption>U</figcaption></figure><figure><img src="../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-6.svg" alt="R" width="72" height="72" loading="lazy" decoding="async"><figcaption>R</figcaption></figure><figure><img src="../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-7.svg" alt="U'" width="72" height="72" loading="lazy" decoding="async"><figcaption>U'</figcaption></figure><figure><img src="../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-8.svg" alt="L'" width="72" height="72" loading="lazy" decoding="async"><figcaption>L'</figcaption></figure><figure><img src="../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-9.svg" alt="before: only the front right one is in its place" width="72" height="72" loading="lazy" decoding="async"><figcaption>before: only the front right one is in its place</figcaption></figure><figure><img src="../../../pics/2x2/beginner/2-yellow-pieces-to-their-places-10.svg" alt="after: the other 3 moved round" width="72" height="72" loading="lazy" decoding="async"><figcaption>after: the other 3 moved round</figcaption></figure></div>
 <ul><li><b>None in its place</b>: <code class="notr">U</code> · Turn the top (here U). Now 1 piece is in its place: the one at the front right.</li><li><b>One in its place</b>: <code class="notr">U R U' L' U R' U' L</code> · It stays at the front right. The other 3 move round. After the moves all 4 are in their places.</li><li><b>One in its place, again</b>: <code class="notr">U R U' L' U R' U' L</code> · After the moves still only 1 is in its place. Do the moves once more.</li><li><b>Two next to each other</b>: <code class="notr">U</code> · Turn the top (here U). Now only 1 is in its place. Hold it at the front right.</li><li><b>Two across</b>: <code class="notr">U R U' L' U R' U' L</code> · After the moves 2 next to each other are in their places. Turn the top until only 1 is, and go on.</li></ul>
 <p>Watch the video in the app (it loads only when you tap it).</p>
-<p>‹ Previous: <a href="../../../2x2/beginner/1-white-layer/">The white layer</a> · Next: <a href="../../../2x2/beginner/3-turn-the-yellow-pieces/">Turn the yellow pieces</a> ›</p><p><a href="../../../2x2/beginner/">Back to the whole course</a></p><footer><p><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a><a href="../../../news/">Cubing news</a><a href="../../../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../../../de/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="es" lang="es">Español</a> <a href="../../../pt/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<p>‹ Previous: <a href="../../../2x2/beginner/1-white-layer/">The white layer</a> · Next: <a href="../../../2x2/beginner/3-turn-the-yellow-pieces/">Turn the yellow pieces</a> ›</p><p><a href="../../../2x2/beginner/">Back to the whole course</a></p></div>
 <p id="pagehead">Yellow pieces to their places: 2x2 course, Step 2</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -103,5 +107,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Cubing news</a><a href="../../../buying-guide/">Which cube should I buy?</a><a href="../../../the-cube/">About the cube</a><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../../../2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../../../de/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/2x2/beginner/2-yellow-pieces-to-their-places/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

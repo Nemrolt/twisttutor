@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="显示屏用大号数字显示感应片计时器的时间，让观众能跟着看。它主要是给俱乐部和组织者买的，不是个人练习用的。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/buying-guide/display/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,26 +41,30 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/4c1cd80f/lang/zh.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bf8f5ea5/lang/zh.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/buying-guide/">选购指南</a> › <span aria-current="page">计时器显示屏：新手和速拧玩家的最佳选择</span></nav><h1>计时器显示屏：新手和速拧玩家的最佳选择</h1><p>显示屏用大号数字显示感应片计时器的时间，让观众能跟着看。它主要是给俱乐部和组织者买的，不是个人练习用的。</p><p>显示屏需要带数据接口或显示屏接口的计时器：Speed Stacks G5 有数据接口，GAN Bluetooth Smart Timer 有显示屏接口，YuXin 计时器也可以连接显示屏。购买前请确认显示屏和计时器能一起使用。</p>
 <h2>我们的推荐</h2>
 <section id="speed-stacks-tournament-display-pro"><h3 class="notr">Speed Stacks Tournament Display Pro</h3><p>Speed Stacks 自己的大型显示屏，用于在比赛中显示计时器的成绩。</p><p>俱乐部和比赛组织者；不是个人练习用的。</p><table><tr><th>类型</th><td>比赛显示屏</td></tr><tr><th>供电</th><td>电池或交流适配器</td></tr></table><ul><li>+ 数字大而易读</li><li>+ 安装简单</li><li>+ 轻，可用电池供电</li></ul><ul><li>− 夹具要花时间安装</li><li>− 有一位评测者觉得缺一个携带包</li><li>− 评价很少</li></ul></section>
 <section id="moyu-display"><h3 class="notr">MoYu Display (White)</h3><p>一款较便宜的 MoYu 比赛显示屏，有可调节的立杆，但没有评价，与计时器的兼容性也不明确。</p><p>小型本地比赛或在家使用，前提是它能配合你的计时器。</p><table><tr><th>重量</th><td>875 g</td></tr><tr><th>固定方式</th><td>可调节的立杆</td></tr><tr><th>供电</th><td>8 节 AA 电池或交流变压器</td></tr><tr><th>内容</th><td>USB 线和数据线</td></tr></table><ul><li>+ 比 Speed Stacks 显示屏便宜</li><li>+ 可调节的固定立杆</li><li>+ 可用电池或市电</li></ul><ul><li>− Cubezz 上没有评价</li><li>− 没有写明与 Speed Stacks 计时器的兼容性</li><li>− 2026 年 12 月 Cubezz 列为缺货</li></ul></section>
-<section id="rubiks-mini-timer-display"><h3 class="notr">Rubik's Mini Timer Display &amp; Stand</h3><p>TheCubicle 出售这款 Rubik's 迷你计时器显示屏和支架；没有更多细节。</p></section><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a><a href="../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../buying-guide/display/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/display/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/display/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/display/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/display/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/display/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/buying-guide/display/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<section id="rubiks-mini-timer-display"><h3 class="notr">Rubik's Mini Timer Display &amp; Stand</h3><p>TheCubicle 出售这款 Rubik's 迷你计时器显示屏和支架；没有更多细节。</p></section></div>
 <p id="pagehead">计时器显示屏：新手和速拧玩家的最佳选择</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -98,5 +102,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">魔方新闻</a><a href="../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../zh/the-cube/">关于魔方</a><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../buying-guide/display/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/display/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/display/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/display/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/display/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/display/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/display/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../ja/buying-guide/display/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

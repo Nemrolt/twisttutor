@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="さいごのペアを入れながら、上のエッジを黄色にします。 ルービックキューブのVHLS全32パターンを図と最良の手順で。無料のトレーナーで練習できます。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/algs/vhls/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/d190d67d/lang/ja.js">
+<script src="../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../v/bea06bfe/lang/ja.js">
 <link rel="preload" as="script" href="../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/3x3/">ルービックキューブ（3x3）</a> › <a href="../../../ja/algs/">手順</a> › <span aria-current="page">VHLS 手順一覧：全32パターン図解</span></nav><h1>VHLS 手順一覧：全32パターン図解</h1><p class="lead">さいごのペアを入れながら、上のエッジを黄色にします。</p><p>さいごのF2Lのペアを入れるあいだに、手順が上の4つのエッジも黄色にするので、黄色のクロスがおまけでできます。そのあとCOLLやZBLLのようなセットで上をそろえます。上級者むけです。</p>
 <h2>ペアがつながっている</h2>
@@ -68,7 +72,7 @@
 <h2>ペアがはなれている</h2>
 <ul class="cases"><li><img src="../../../pics/vhls/vhls-17.svg" alt="VHLS 17の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 17</b><br><code class="notr">R U R'</code></li><li><img src="../../../pics/vhls/vhls-18.svg" alt="VHLS 18の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 18</b><br><code class="notr">U' F' U2 F U R U' R'</code></li><li><img src="../../../pics/vhls/vhls-19.svg" alt="VHLS 19の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 19</b><br><code class="notr">(R U' R') U2 (R' F R F')</code></li><li><img src="../../../pics/vhls/vhls-20.svg" alt="VHLS 20の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 20</b><br><code class="notr">S' R U R' S</code></li><li><img src="../../../pics/vhls/vhls-21.svg" alt="VHLS 21の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 21</b><br><code class="notr">R U' R2' F R F' R U2 R'</code></li><li><img src="../../../pics/vhls/vhls-22.svg" alt="VHLS 22の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 22</b><br><code class="notr">R U2 B U' B' R'</code></li><li><img src="../../../pics/vhls/vhls-23.svg" alt="VHLS 23の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 23</b><br><code class="notr">S R U R' U' S'</code></li><li><img src="../../../pics/vhls/vhls-24.svg" alt="VHLS 24の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 24</b><br><code class="notr">R U' R2' F R F' U2 R' F R F'</code></li><li><img src="../../../pics/vhls/vhls-25.svg" alt="VHLS 25の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 25</b><br><code class="notr">y' R' U' R</code></li><li><img src="../../../pics/vhls/vhls-26.svg" alt="VHLS 26の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 26</b><br><code class="notr">U R U2 R' U' y' R' U R</code></li><li><img src="../../../pics/vhls/vhls-27.svg" alt="VHLS 27の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 27</b><br><code class="notr">y' U2 r' U r U r' U' r</code></li><li><img src="../../../pics/vhls/vhls-28.svg" alt="VHLS 28の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 28</b><br><code class="notr">U R U2 R' F R' F' R</code></li><li><img src="../../../pics/vhls/vhls-29.svg" alt="VHLS 29の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 29</b><br><code class="notr">F' U' L' U' L U F</code></li><li><img src="../../../pics/vhls/vhls-30.svg" alt="VHLS 30の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 30</b><br><code class="notr">F' U2 L' U L F</code></li><li><img src="../../../pics/vhls/vhls-31.svg" alt="VHLS 31の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 31</b><br><code class="notr">U2 F' U' L' U L U F</code></li><li><img src="../../../pics/vhls/vhls-32.svg" alt="VHLS 32の図" width="96" height="96" loading="lazy" decoding="async"><b>VHLS 32</b><br><code class="notr">y' R D r' U' r D' R2 U' R</code></li></ul>
 <p><a href="../../../ja/trainer/">トレーナーで練習</a></p>
-<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/coll/">COLL</a> <small>(40 パターン)</small> · 上のコーナーを、1回で完全にそろえます。</li><li><a href="../../../ja/algs/zbll/">ZBLL</a> <small>(472 パターン)</small> · 黄色のクロスのあと、上の層ぜんぶを1回でそろえます。</li></ul><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a><a href="../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../algs/vhls/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/vhls/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/vhls/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/vhls/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/vhls/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/vhls/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/vhls/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<h2>次に学ぶこと</h2><ul class="links"><li><a href="../../../ja/algs/coll/">COLL</a> <small>(40 パターン)</small> · 上のコーナーを、1回で完全にそろえます。</li><li><a href="../../../ja/algs/zbll/">ZBLL</a> <small>(472 パターン)</small> · 黄色のクロスのあと、上の層ぜんぶを1回でそろえます。</li></ul></div>
 <p id="pagehead">VHLS 手順一覧：全32パターン図解</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -106,5 +110,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">キューブニュース</a><a href="../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../ja/the-cube/">キューブについて</a><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../algs/vhls/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/algs/vhls/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/algs/vhls/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/algs/vhls/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/algs/vhls/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/algs/vhls/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/algs/vhls/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/algs/vhls/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

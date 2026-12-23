@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Passo 5 do curso do 6x6: Objetivo: um sinal de mais branco em cima. Cada aresta branca também precisa combinar com a cor do centro do lado ao lado dela.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/pt/6x6/beginner/5-white-cross/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,26 +47,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/80f64d6f/lang/pt.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/71a9bfd3/lang/pt.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../pt/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Você está aqui"><a href="../../../../pt/">Início</a> › <a href="../../../../pt/6x6/">6x6</a> › <a href="../../../../pt/6x6/beginner/">Curso de 6x6</a> › <span aria-current="page">A cruz branca: Curso de 6x6, passo 5</span></nav><h1>A cruz branca: Curso de 6x6, passo 5</h1><p>Objetivo: um sinal de mais branco em cima. Cada aresta branca também precisa combinar com a cor do centro do lado ao lado dela.</p><p>De agora em diante, gire só as camadas de fora: R, U, F, L, D e B. Nada de giros largos nem giros internos.</p><p>Agora o seu 6x6 funciona como um 3x3. Cada centro grande de 16 peças é um centro. Cada aresta de 4 peças é uma aresta.</p><p>As arestas têm 2 cores. Os cantos têm 3 cores. O centro grande de cada lado mostra a cor desse lado. Os giros de fora nunca mexem nele.</p><p>Segure o cubo com o centro branco em cima.</p><p>Olhe primeiro: tem uma aresta branca já em cima, no lugar certo? O branco está virado para cima, e a outra cor combina com o centro do lado. Deixe-a lá. Se as 4 estiverem assim, este passo já está pronto.</p><p>Procure uma aresta com branco na camada de baixo. Veja a outra cor dela.</p><p>Gire a camada de baixo até essa aresta ficar bem embaixo do centro da mesma cor.</p><p>Agora gire esse lado duas vezes. A aresta sobe para o topo, ao lado do centro branco.</p><p>Ela subiu com o branco virado para o lado? Então ela está invertida. Segure-a na frente e faça F U' R U. Agora o branco fica para cima.</p><p>Tem uma aresta branca na camada do meio? Gire o cubo para ela ficar na frente à direita. Faça R' D' R. Agora ela está na camada de baixo. Continue como antes.</p><p>Tem uma aresta branca em cima, mas no lugar errado? Gire esse lado duas vezes. Agora ela está na camada de baixo. Continue como antes.</p><p>Faça isso com as 4 arestas brancas. Sempre confira as duas cores de cada aresta.</p><p>Uma aresta branca não encaixa ao lado do seu centro, mesmo que as outras encaixem? Então 2 centros estão no lugar errado. Volte ao passo 3 e confira as cores. Esses movimentos mantêm suas arestas juntas.</p>
 <div class="pics"><figure><img src="../../../../pics/6x6/beginner/5-white-cross-1.svg" alt="objetivo: a cruz branca" width="72" height="72" loading="lazy" decoding="async"><figcaption>objetivo: a cruz branca</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-2.svg" alt="aresta: 2 cores" width="72" height="72" loading="lazy" decoding="async"><figcaption>aresta: 2 cores</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-3.svg" alt="canto: 3 cores" width="72" height="72" loading="lazy" decoding="async"><figcaption>canto: 3 cores</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-4.svg" alt="centros" width="72" height="72" loading="lazy" decoding="async"><figcaption>centros</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-5.svg" alt="gire a camada de baixo" width="72" height="72" loading="lazy" decoding="async"><figcaption>gire a camada de baixo</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-6.svg" alt="embaixo da sua cor" width="72" height="72" loading="lazy" decoding="async"><figcaption>embaixo da sua cor</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-7.svg" alt="F2" width="72" height="72" loading="lazy" decoding="async"><figcaption>F2</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-8.svg" alt="pronto" width="72" height="72" loading="lazy" decoding="async"><figcaption>pronto</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-9.svg" alt="invertida" width="72" height="72" loading="lazy" decoding="async"><figcaption>invertida</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-10.svg" alt="depois de F U' R U" width="72" height="72" loading="lazy" decoding="async"><figcaption>depois de F U' R U</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-11.svg" alt="R' D' R" width="72" height="72" loading="lazy" decoding="async"><figcaption>R' D' R</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-12.svg" alt="agora na camada de baixo" width="72" height="72" loading="lazy" decoding="async"><figcaption>agora na camada de baixo</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-13.svg" alt="lugar errado" width="72" height="72" loading="lazy" decoding="async"><figcaption>lugar errado</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-14.svg" alt="depois de R2" width="72" height="72" loading="lazy" decoding="async"><figcaption>depois de R2</figcaption></figure></div>
 <ul><li><b>Aresta embaixo</b>: <code class="notr">D' F2</code> · Gire a camada de baixo até a aresta ficar embaixo da sua cor (aqui D'). Depois gire esse lado duas vezes (F2).</li><li><b>Subiu invertida</b>: <code class="notr">F U' R U</code> · O branco está virado para você, não para cima. F U' R U deixa a aresta do jeito certo.</li><li><b>Aresta na camada do meio</b>: <code class="notr">R' D' R</code> · R' D' R leva a aresta para a camada de baixo. Depois resolva como no primeiro exemplo.</li><li><b>Em cima, lugar errado</b>: <code class="notr">R2</code> · Gire esse lado duas vezes (R2). Agora a aresta está na camada de baixo.</li></ul>
 <p>O vídeo está no app (ele só carrega quando você toca).</p>
-<p>‹ Anterior: <a href="../../../../pt/6x6/beginner/4-edges/">As arestas</a> · Próximo: <a href="../../../../pt/6x6/beginner/6-white-corners/">Os cantos brancos</a> ›</p><p><a href="../../../../pt/6x6/beginner/">Voltar ao curso completo</a></p><footer><p><a href="../../../../pt/about/">Sobre</a><a href="../../../../pt/how-we-make-this/">Como fazemos o TwistMentor</a><a href="../../../../pt/contact/">Contato</a><a href="../../../../pt/privacy/">Privacidade</a><a href="../../../../pt/site-notice/">Informações legais</a><a href="../../../../news/">Notícias de cubo</a><a href="../../../../pt/the-cube/">Sobre o cubo mágico</a></p><p>Esta página em outros idiomas: <a href="../../../../6x6/beginner/5-white-cross/" hreflang="en" lang="en">English</a> <a href="../../../../de/6x6/beginner/5-white-cross/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/6x6/beginner/5-white-cross/" hreflang="es" lang="es">Español</a> <b>Português</b> <a href="../../../../vi/6x6/beginner/5-white-cross/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/6x6/beginner/5-white-cross/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/6x6/beginner/5-white-cross/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/6x6/beginner/5-white-cross/" hreflang="ja" lang="ja">日本語</a></p><p>Grátis. Sem cadastro. Sem anúncios. Funciona offline.</p></footer></div>
+<p>‹ Anterior: <a href="../../../../pt/6x6/beginner/4-edges/">As arestas</a> · Próximo: <a href="../../../../pt/6x6/beginner/6-white-corners/">Os cantos brancos</a> ›</p><p><a href="../../../../pt/6x6/beginner/">Voltar ao curso completo</a></p></div>
 <p id="pagehead">A cruz branca: Curso de 6x6, passo 5</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -104,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Notícias de cubo</a><a href="../../../../pt/buying-guide/">Qual cubo comprar?</a><a href="../../../../pt/the-cube/">Sobre o cubo mágico</a><a href="../../../../pt/about/">Sobre</a><a href="../../../../pt/how-we-make-this/">Como fazemos o TwistMentor</a><a href="../../../../pt/contact/">Contato</a><a href="../../../../pt/privacy/">Privacidade</a><a href="../../../../pt/site-notice/">Informações legais</a></nav><nav aria-label="Esta página em outros idiomas"><a href="../../../../6x6/beginner/5-white-cross/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/6x6/beginner/5-white-cross/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/6x6/beginner/5-white-cross/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/6x6/beginner/5-white-cross/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="page">Português</a><a href="../../../../vi/6x6/beginner/5-white-cross/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/6x6/beginner/5-white-cross/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/6x6/beginner/5-white-cross/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/6x6/beginner/5-white-cross/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Grátis. Sem cadastro. Sem anúncios. Funciona offline.</p></footer>
 </body>
 </html>

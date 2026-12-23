@@ -1889,19 +1889,18 @@ wrap.appendChild(b);
 (function () {
 'use strict';
 const KEY = 'tt-guide';
-const SECS = ['home', 'learn', 'solve', 'practice', 'me']; // the order of the buttons in #sets
+const SECS = ['learn', 'solve', 'practice', 'me']; // the order of the buttons in #sets
 const TABS = {
-home: ['Start here', 'Your next step and quick links.'],
 learn: ['Courses, step by step', 'Courses that teach you to solve, step by step.'],
 solve: ['Solve your own cube', 'Enter your scrambled cube and get the moves.'],
 practice: ['Algorithms and timer', 'Look up algorithms, train them, time your solves.'],
 me: ['Progress and settings', 'Your progress, badges, settings and help.'],
 };
-const NAMES = { home: 'Home', learn: 'Learn', solve: 'Solve', practice: 'Practice', me: 'Me' };
+const NAMES = { learn: 'Learn', solve: 'Solve', practice: 'Practice', me: 'Me' };
 const SUBS = {
 learn: [['Courses', 'Lessons for each puzzle, step by step. Start here if you are new.'], ['Move practice', 'Learn what letters like R and U′ mean by turning along.'], ['Guides', 'What to learn next, sheets to print, patterns and more.']],
-solve: [['Whole cube', 'Enter the colours of your cube and get every move to solve it.'], ['Cross solver', 'Only the first step: the shortest way to make the white cross.'], ['Cross cases', 'Common white-cross positions and how to solve each one.']],
-practice: [['Algorithms', 'Look up and watch every algorithm, by puzzle and method.'], ['Trainer', 'Quizzes you on the algorithms you are learning.'], ['Timer', 'Time your solves and see yourself get faster.'], ['Free play', 'A cube on the screen to turn and try things.'], ['Favourites', 'The cases you starred, in one place.']],
+solve: [['Solve my cube', 'Enter the colours of your cube and get every move to solve it.'], ['Only the cross', 'Only the first step: the shortest way to make the white cross.'], ['Find my case', 'Enter your cube and find the case you have.'], ['Cross cases', 'Common white-cross positions and how to solve each one.']],
+practice: [['Timer', 'Time your solves and see yourself get faster.'], ['Algorithms', 'Look up and watch every algorithm, by puzzle and method.'], ['Trainer', 'Quizzes you on the algorithms you are learning.'], ['Free play', 'A cube on the screen to turn and try things.'], ['Favourites', 'The cases you starred, in one place.']],
 me: [['Overview', 'Your streak, learned cases and best times.'], ['Badges', 'Rewards you earn while you learn and practise.'], ['Settings', 'Language, light or dark look, and other options.'], ['Help', 'Cube words explained, and this guide again.']],
 };
 const TITLE = { learn: 'What you find in Learn', solve: 'What you find in Solve', practice: 'What you find in Practice', me: 'What you find in Me' };
@@ -1921,7 +1920,7 @@ const CSS = `
 #gov:focus { outline: none; }
 body.gov-on .gov-lift { position: relative; z-index: 89; pointer-events: none; }
 body.gov-on #sets.gov-lift, body.gov-on header.gov-lift { z-index: 89; }
-@media (max-width: 800px) { body.gov-on #sets { z-index: 89; } }
+@media (max-width: 700px) { body.gov-on #sets { z-index: 89; } }
 body.gov-on #subnav.gov-lift { border-radius: 0 0 16px 16px; }
 body.gov-on .metabs.gov-lift { background: var(--bg); border-radius: 16px; box-shadow: 0 0 0 8px var(--bg); }
 body.gov-phone header.gov-lift { border-bottom-color: transparent; }
@@ -1930,16 +1929,16 @@ body.gov-phone header.gov-lift > :not(#sets) { opacity: 0; }
 .gov-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .gov-tabs { list-style: none; margin: 0; padding: 0; }
 .gov-tabs li { position: absolute; text-align: center; font-size: 15px; line-height: 1.3; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); overflow-wrap: normal; word-break: normal; hyphens: auto; }
-@media (max-width: 800px) { .gov-tabs li { font-size: 13px; } }
+@media (max-width: 700px) { .gov-tabs li { font-size: 13px; } }
 .gov-chev, .gov-arrow { position: absolute; display: block; width: 22px; height: 13px; color: rgba(225, 235, 255, .62); pointer-events: none;
   filter: drop-shadow(0 0 4px rgba(120, 170, 255, .85)) drop-shadow(0 0 10px rgba(120, 170, 255, .45)) blur(.4px); }
 .gov-chev svg, .gov-arrow svg { display: block; }
 .gov-chev { left: var(--n, 50%); margin-left: -11px; top: calc(100% + 8px); }
-@media (min-width: 801px) { .gov-chev { top: auto; bottom: calc(100% + 8px); transform: rotate(180deg); } }
+@media (min-width: 701px) { .gov-chev { top: auto; bottom: calc(100% + 8px); transform: rotate(180deg); } }
 .gov-arrow { margin-left: -11px; transform: rotate(180deg); }
 .gov-card { position: absolute; left: 12px; right: 12px; background: #FFFFFF; color: #0E1424; border-radius: 18px; box-shadow: 0 2px 6px rgba(14, 20, 36, .08), 0 24px 60px -12px rgba(0, 0, 0, .5); text-align: left; }
 html:not([data-theme=light]) .gov-card { background: #EEF1F8; }
-@media (min-width: 801px) { .gov-card { right: auto; width: 440px; } }
+@media (min-width: 701px) { .gov-card { right: auto; width: 440px; } }
 .gov-card ul { list-style: none; margin: 0; padding: 4px 0; }
 .gov-card li { padding: 11px 18px 12px; }
 .gov-card li + li { border-top: 1px solid rgba(14, 20, 36, .11); margin-left: 18px; padding-left: 0; }
@@ -1954,7 +1953,7 @@ html:not([data-theme=light]) .gov-card { background: #EEF1F8; }
 .gov-tabs li, .gov-card, .gov-arrow { animation: gov-pull 2.8s cubic-bezier(.45, 0, .35, 1) infinite; }
 .gov-chev, .gov-arrow svg { animation: gov-glow 2.8s cubic-bezier(.45, 0, .35, 1) infinite; }
 .gov-tabs li { --dir: 1; }
-@media (min-width: 801px) { .gov-tabs li { --dir: -1; } }
+@media (min-width: 701px) { .gov-tabs li { --dir: -1; } }
 .gov-card, .gov-arrow { --dir: -1; }
 @media (prefers-reduced-motion: reduce) { .gov-tabs li, .gov-card, .gov-arrow, .gov-chev, .gov-arrow svg { animation: none; } }
 @media (prefers-reduced-transparency: reduce) { #gov { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5, 8, 18, .9); } }
@@ -1983,9 +1982,9 @@ html:not([data-theme=light]) .gpk-grid button { background: #FFFFFF; }
 const CHEV = '<svg viewBox="0 0 24 14" width="22" height="13" aria-hidden="true"><path d="M3 3 L12 11 L21 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let ov = null, kind = null, pending = null, back = null, pk = null, pkBack = null;
 const $ = (s) => document.querySelector(s);
-const phone = () => window.matchMedia('(max-width: 800px)').matches;
+const phone = () => window.matchMedia('(max-width: 700px)').matches;
 const tabButtons = () => [...document.querySelectorAll('#sets .tab')];
-const current = () => SECS[tabButtons().findIndex((b) => b.classList.contains('on'))] || null;
+const current = () => ($('#page .home') ? 'home' : SECS[tabButtons().findIndex((b) => b.classList.contains('on'))] || null); // Home has no tab: the logo leads there
 const shown = (el) => !!el && el.getClientRects().length > 0 && el.getBoundingClientRect().height > 0;
 const row = () => (kind === 'me' || (!kind && current() === 'me') ? $('#page .metabs') : $('#subnav'));
 const blocked = () => { const v = $('#video'); return !!pk || (v && !v.classList.contains('mini') && shown(v)) || document.body.classList.contains('solving'); };
@@ -2012,7 +2011,7 @@ ov.innerHTML = '<div class="gov-arrow" aria-hidden="true">' + CHEV + '</div><div
 SUBS[k].map(([n, l], i) => '<li' + (i === cur ? ' class="cur"' : '') + '><b>' + (n === 'Favourites' ? '★ ' : '') + esc(n) + '</b><span>' + esc(l) + '</span></li>').join('') + '</ul></div>';
 }
 ov.insertAdjacentHTML('beforeend', '<button class="gov-close" type="button">Close the tips</button>');
-back = k === 'tabs' ? tabButtons()[SECS.indexOf(current())] : row().querySelector('.pill.on');
+back = k === 'tabs' ? $('#logo') : row().querySelector('.pill.on');
 document.body.appendChild(ov);
 document.body.classList.add('gov-on');
 document.body.classList.toggle('gov-phone', k === 'tabs' && phone());
@@ -2046,9 +2045,9 @@ const bs = tabButtons(), mids = bs.map((b) => { const r = b.getBoundingClientRec
 for (const li of ov.querySelectorAll('.gov-tabs li')) {
 const k = SECS.indexOf(li.dataset.s), r = bs[k].getBoundingClientRect();
 let halfL = k > 0 ? (mids[k] - mids[k - 1]) / 2 - 4 : Math.min(90, mids[k] - 4);
-let halfR = k < 4 ? (mids[k + 1] - mids[k]) / 2 - 4 : Math.min(90, W - mids[k] - 4);
+let halfR = k < 3 ? (mids[k + 1] - mids[k]) / 2 - 4 : Math.min(90, W - mids[k] - 4);
 if (k === 0) halfL = Math.min(halfL, halfR); // the outer lines centred on their tabs
-if (k === 4) halfR = Math.min(halfR, halfL);
+if (k === 3) halfR = Math.min(halfR, halfL);
 li.style.left = (mids[k] - halfL) + 'px';
 li.style.width = (halfL + halfR) + 'px';
 li.style.setProperty('--n', halfL + 'px');
@@ -2150,6 +2149,7 @@ b.appendChild(d); b.setAttribute('aria-describedby', d.id); b.title = TABS[s][1]
 });
 $('#sets').addEventListener('click', onTabTap, true);
 window.addEventListener('resize', place);
+new MutationObserver(homeWatch).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 new MutationObserver(homeWatch).observe($('#sets'), { subtree: true, attributes: true, attributeFilter: ['class'] });
 if (!G.bar) {
 if (startHash) return; // opened from a link: the link's content first; the lines wait for Home
@@ -2159,7 +2159,7 @@ setTimeout(() => { if (!G.bar && current() === 'home') open('tabs'); }, 400);
 window.TTGuide = {
 busy: () => !!(ov || pk || pending), // the site's own tips wait while the guide speaks
 pick, // Home > I'm new: which puzzle first
-again() { // Me > Help > Show the guide again: the five lines now, each card once more
+again() { // Me > Help > Show the guide again: the four lines now, each card once more
 G = { v: 1, me: 1 };
 save();
 open('tabs');
@@ -2314,7 +2314,7 @@ let earned = load('tt-badges', null);
 const raw = (key) => { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } };
 const keep = (key, value) => { try { if (value) localStorage.setItem(key, value); else localStorage.removeItem(key); } catch (e) { /* ignore */ } };
 let bootQuiet = false; // true while the start screen is prepared: opening the first case is not a visit (else a first visitor is "back" after a language change)
-let theme = raw('tt-theme') || 'auto', cb = !!raw('tt-cb'), level = raw('tt-level');
+let theme = raw('tt-theme') || 'light', cb = !!raw('tt-cb'), level = raw('tt-level');
 const seen = load('tt-hints', []);
 if (!level && raw('tt-last')) level = raw('tt-status').length > 2 ? 'fast' : 'new'; // people who used the app before the welcome screen existed
 let installEvt = null;
@@ -5511,7 +5511,8 @@ moveFav(dragKey, key);
 };
 }
 function showNav(set) {
-const sec = S.page ? SECTIONS.find((s) => s.id === (S.page === 'gear' ? 'me' : S.page)) : sectionOf(set); // the buying guide belongs to Me
+const own = staticTab();
+const sec = S.page ? SECTIONS.find((s) => s.id === (own ? own[1] : S.page === 'gear' ? 'me' : S.page)) : sectionOf(set); // the buying guide belongs to Me
 for (const s of SECTIONS) {
 s.button.classList.toggle('on', s === sec);
 if (s === sec) s.button.setAttribute('aria-current', 'page'); else s.button.removeAttribute('aria-current');
@@ -5523,17 +5524,18 @@ if (!sec || !sec.tabs) return;
 if (ALGSETS.includes(set)) algSet = set;
 if (COURSES.includes(set)) courseSet = set;
 for (const t of sec.tabs) {
-const b = document.createElement('button');
-b.className = 'pill' + (tabSet(t) === set || (t === TIMER && set === ANALYZE) ? ' on' : ''); // the analysis belongs to the Timer
+const link = t === 'FINDCASE'; // a page of its own
+const b = document.createElement(link ? 'a' : 'button');
+const on = own ? own[2] === t : !link && (tabSet(t) === set || (t === TIMER && set === ANALYZE)); // the analysis belongs to the Timer
+b.className = 'pill' + (on ? ' on' : '');
+if (on) b.setAttribute('aria-current', 'page');
 b.textContent = tabLabel(t);
-b.onclick = () => { askNext = true; const to = tabSet(t), pg = pageOf(to); if (pg) askList = pageOf(set) === pg || wasList[pg]; againFull(to); selectSet(to); };
-if (tabSet(t) === set) sec.last = t;
+if (link) b.href = atPath('find-my-case/');
+else b.onclick = () => { askNext = true; const to = tabSet(t), pg = pageOf(to); if (pg) askList = pageOf(set) === pg || wasList[pg]; againFull(to); selectSet(to); };
+if (!own && !link && tabSet(t) === set) sec.last = t;
 row.appendChild(b);
 }
-const on = row.querySelector('.on'); // keep the current tab in view when the row scrolls
-if (on) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
-const fade = () => row.classList.toggle('more', row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
-fade(); row.onscroll = fade;
+if (own) return;
 $('list').classList.toggle('choosing', listView && !!pageOf(set));
 if (COURSES.includes(set)) { buildCoursePicker(set, pick); return; }
 if (!ALGSETS.includes(set)) return;
@@ -5851,13 +5853,14 @@ box.textContent = '';
 document.body.classList.toggle('static', name === 'static');
 if (name !== 'static') { document.documentElement.classList.add('tt-app'); (name === 'home' ? buildHome : name === 'gear' ? buildGear : buildMe)(box); }
 box.scrollTop = 0;
+window.scrollTo(0, 0);
 syncHead();
 }
 function applyTheme() {
 const t = theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : theme;
 document.documentElement.dataset.theme = t;
 const meta = document.querySelector('meta[name=theme-color]');
-if (meta) meta.content = t === 'light' ? '#F5F6F8' : '#0B1020';
+if (meta) meta.content = t === 'light' ? '#FFFFFF' : '#0B1020';
 }
 function langSelect() {
 const sel = document.createElement('select');
@@ -6931,7 +6934,7 @@ if (!earned || have.some((id) => !earned.includes(id))) { earned = [...new Set((
 }
 function paintStreak() {
 const n = streakNow(), done = today.d === dayKey() ? today.n : 0;
-$('streak').textContent = '🔥 ' + n;
+$('streak').innerHTML = meIcon('flame') + '<b>' + (+n || 0) + '</b>';
 $('streak').style.display = days.length ? '' : 'none';
 $('streak').classList.toggle('lit', days[days.length - 1] === dayKey());
 $('streak').title = n + '-day streak · today ' + Math.min(done, GOAL) + ' / ' + GOAL;
@@ -8091,26 +8094,68 @@ selectCase(pick[0], pick[1], document.querySelector('.card.on'));
 $('list').scrollTop = 0;
 backToCourseDone();
 }
+const bars = (c) => c.map((f, i) => '<path fill="' + f + '" d="M0 ' + (i * 40) / c.length + 'h60v' + 40 / c.length + 'H0z"/>').join('');
+const star = (x, y, r, f) => '<path fill="' + f + '" d="M' + [0, 1, 2, 3, 4].map((i) => (x + r * Math.sin((i * 4 * Math.PI) / 5)).toFixed(1) + ' ' + (y - r * Math.cos((i * 4 * Math.PI) / 5)).toFixed(1)).join('L') + 'z"/>';
+const FLAGS = {
+en: bars(['#B22234', '#fff', '#B22234', '#fff', '#B22234', '#fff', '#B22234']) + '<path fill="#3C3B6E" d="M0 0h28v22.9H0z"/>' + [4, 11, 18].map((y) => [4, 11, 18, 25].map((x) => star(x - 1, y, 2, '#fff')).join('')).join(''),
+de: bars(['#000', '#D00000', '#FFCE00']),
+es: '<path fill="#AA151B" d="M0 0h60v40H0z"/><path fill="#F1BF00" d="M0 10h60v20H0z"/>',
+pt: '<path fill="#009C3B" d="M0 0h60v40H0z"/><path fill="#FFDF00" d="M30 4 55 20 30 36 5 20z"/><circle cx="30" cy="20" r="8.5" fill="#002776"/>',
+vi: '<path fill="#DA251D" d="M0 0h60v40H0z"/>' + star(30, 21, 11, '#FF0'),
+hi: bars(['#FF9933', '#fff', '#138808']) + '<circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="30" cy="20" r="1.4" fill="#000080"/>',
+zh: '<path fill="#DE2910" d="M0 0h60v40H0z"/>' + star(11, 11, 7, '#FFDE00') + [[21, 4], [25, 9], [25, 16], [21, 21]].map((p) => star(p[0], p[1], 2.4, '#FFDE00')).join(''),
+ja: '<path fill="#fff" d="M0 0h60v40H0z"/><circle cx="30" cy="20" r="12" fill="#BC002D"/>',
+};
+const flag = (code) => '<svg class="flag" viewBox="0 0 60 40" aria-hidden="true">' + (FLAGS[code] || '') + '</svg>';
+function wireLang() {
+const btn = $('langbtn');
+if (!window.i18n || !btn) return;
+const L = window.i18n.LANGS, now = window.i18n.lang;
+btn.innerHTML = flag(now) + '<span>' + L[now] + '</span>';
+btn.setAttribute('aria-label', 'Language: ' + L[now]);
+const menu = document.createElement('div');
+menu.id = 'langmenu'; menu.className = 'notr'; menu.hidden = true;
+for (const code in L) {
+const b = document.createElement('button');
+b.type = 'button'; b.lang = code; b.innerHTML = flag(code) + '<span>' + L[code] + '</span>';
+if (code === now) b.setAttribute('aria-current', 'true');
+b.onclick = () => (code === now ? shut() : window.i18n.set(code));
+menu.appendChild(b);
+}
+document.querySelector('header').appendChild(menu);
+const shut = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+btn.onclick = () => { menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden)); };
+document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) shut(); });
+document.addEventListener('keydown', (e) => { if (e.code === 'Escape' && !menu.hidden) { shut(); btn.focus(); } }, true);
+}
+for (const a of document.querySelectorAll('#foot a')) {
+a.setAttribute('href', a.href);
+const code = a.getAttribute('data-lang');
+if (code && window.i18n) a.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); window.i18n.set(code); };
+}
+wireLang();
 const ALGSETS = window.TT_SITE.ALGSETS;
 let algSet = ALGSETS.find((a) => a.id === raw('tt-algpick')) || ALGSETS[0];
 let courseSet = courseStart(LEARN_FAMS.includes(raw('tt-learnpuz')) ? raw('tt-learnpuz') : '3x3') || BEGIN; // the course the Learn tab opens: on the puzzle chosen last time
 const ICON = {
 home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-learn: '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13"/>',
-solve: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
-practice: '<circle cx="12" cy="14" r="8"/><path d="M12 14V9M9 2h6M12 2v4"/>',
-me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+learn: '<path d="M4 5.5c3-1.3 5.5-1 8 1 2.5-2 5-2.3 8-1v13c-3-1.3-5.5-1-8 1-2.5-2-5-2.3-8-1zM12 6.5v13"/>',
+solve: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+practice: '<path d="M12 7a7 7 0 100 14 7 7 0 000-14zM12 10.5V14l2.5 1.5M9.5 3h5M12 3v4"/>',
+me: '<path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4.5 20.5c.8-4 3.7-5.5 7.5-5.5s6.7 1.5 7.5 5.5"/>',
 };
 const SECTIONS = [
 { id: 'home', label: 'Home' },
 { id: 'learn', label: 'Learn', tabs: ['COURSE', DRILL, GUIDE] },
-{ id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, SETS[0]] },
-{ id: 'practice', label: 'Practice', tabs: ['ALGS', TRAIN, TIMER, PLAY, FAV] },
+{ id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, 'FINDCASE', SETS[0]] },
+{ id: 'practice', label: 'Practice', tabs: [TIMER, 'ALGS', TRAIN, PLAY, FAV] },
 { id: 'me', label: 'Me' },
 ];
 const itemLabel = (set) => (set === SETS[0] ? 'Cross cases' : set === SOLVER ? 'Cross solver' : set === FULL ? 'Whole cube' : set === BEGIN ? '3x3 beginner course' : set.n);
 const tabSet = (t) => (t === 'ALGS' ? algSet : t === 'COURSE' ? courseSet : t);
-const tabLabel = (t) => (t === 'ALGS' ? 'Algorithms' : t === 'COURSE' ? 'Courses' : itemLabel(t));
+const tabLabel = (t) => (t === 'ALGS' ? 'Algorithms' : t === 'COURSE' ? 'Courses' : t === FULL ? 'Solve my cube' : t === SOLVER ? 'Only the cross' : t === 'FINDCASE' ? 'Find my case' : itemLabel(t));
+const STATIC_TAB = [[/^find-my-case\/$/, 'solve', 'FINDCASE'], [/^algs\//, 'practice', 'ALGS'], [/^notation\/$/, 'learn', DRILL], [/^[^/]+\/$/, 'learn', 'COURSE']];
+const staticTab = () => (S.page === 'static' && STATIC_TAB.find((x) => x[0].test(staticPath) && (x[2] !== 'COURSE' || LEARN_FAMS.some((f) => window.TT_ROUTES.puzzleSlug(f) + '/' === staticPath)))) || null;
 const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) : t === 'COURSE' ? COURSES.includes(set) : t === set || (t === TIMER && set === ANALYZE))));
 for (const s of SECTIONS) {
 s.button = document.createElement('button');
@@ -8122,12 +8167,12 @@ s.button.appendChild(label);
 s.button.onclick = () => {
 if (!s.tabs) { showPage(s.id); return; }
 askNext = true;
-const to = tabSet(s.last || s.tabs[0]), pg = pageOf(to);
+const to = tabSet(s.last || (s.id === 'practice' ? 'ALGS' : s.tabs[0])), pg = pageOf(to);
 againFull(to);
 if (pg) askList = (!S.page && pageOf(S.set) === pg) || wasList[pg]; // a second tap goes back to the list; coming back shows it as it was left
 selectSet(to);
 };
-$('sets').appendChild(s.button);
+if (s.id !== 'home') $('sets').appendChild(s.button); // the logo is the way home
 }
 $('logo').onclick = (e) => { e.preventDefault(); showPage('home'); };
 $('find').onclick = openSearch;

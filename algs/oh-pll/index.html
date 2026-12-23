@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="PLL with algorithms for one hand. All 21 One-handed PLL cases for the Rubik's Cube with pictures and the best algorithms. Practise them in the free trainer.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/algs/oh-pll/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,19 +47,23 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
+<script src="../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/875b0164/i18n.js">
 <link rel="preload" as="script" href="../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../">Home</a> › <a href="../../3x3/">Rubik's Cube (3x3)</a> › <a href="../../algs/">Algorithms</a> › <span aria-current="page">One-handed PLL Algorithms: All 21 Cases with Pictures</span></nav><h1>One-handed PLL Algorithms: All 21 Cases with Pictures</h1><p class="lead">PLL with algorithms for one hand.</p><p>The same 21 cases as PLL, with algorithms that are comfortable to turn with one hand. Learn to solve with two hands first.</p>
 <h2>Edges only</h2>
@@ -69,7 +73,7 @@
 <h2>Two opposite corners swapped</h2>
 <ul class="cases"><li><img src="../../pics/oh-pll/e-perm.svg" alt="Picture of E perm" width="96" height="96" loading="lazy" decoding="async"><b>E perm</b><br><code class="notr">x' R U' R' D R U R' D' R U R' D R U' R' D'</code></li><li><img src="../../pics/oh-pll/y-perm.svg" alt="Picture of Y perm" width="96" height="96" loading="lazy" decoding="async"><b>Y perm</b><br><code class="notr">R2 U' R' U R U' x' U' z' U' R U' R' U' r B</code></li><li><img src="../../pics/oh-pll/v-perm.svg" alt="Picture of V perm" width="96" height="96" loading="lazy" decoding="async"><b>V perm</b><br><code class="notr">R' U R U' x' U R U2 R' U' R U' R' U2 R U R' U'</code></li><li><img src="../../pics/oh-pll/na-perm.svg" alt="Picture of Na perm" width="96" height="96" loading="lazy" decoding="async"><b>Na perm</b><br><code class="notr">R U R' U R U2 R' U' R U2 L' U R' U' L U' R U' R'</code></li><li><img src="../../pics/oh-pll/nb-perm.svg" alt="Picture of Nb perm" width="96" height="96" loading="lazy" decoding="async"><b>Nb perm</b><br><code class="notr">R' U' R U' R' U2 R U R' U2 L U' R U L' U R' U R</code></li></ul>
 <p><a href="../../trainer/">Practise it in the trainer</a></p>
-<h2>What to learn next</h2><ul class="links"><li><a href="../../algs/oh-oll/">One-handed OLL</a> <small>(57 cases)</small> · OLL with algorithms for one hand.</li></ul><footer><p><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a><a href="../../news/">Cubing news</a><a href="../../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../../de/algs/oh-pll/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/algs/oh-pll/" hreflang="es" lang="es">Español</a> <a href="../../pt/algs/oh-pll/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/algs/oh-pll/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/algs/oh-pll/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/algs/oh-pll/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/algs/oh-pll/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<h2>What to learn next</h2><ul class="links"><li><a href="../../algs/oh-oll/">One-handed OLL</a> <small>(57 cases)</small> · OLL with algorithms for one hand.</li></ul></div>
 <p id="pagehead">One-handed PLL Algorithms: All 21 Cases with Pictures</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -107,5 +111,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Cubing news</a><a href="../../buying-guide/">Which cube should I buy?</a><a href="../../the-cube/">About the cube</a><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../../algs/oh-pll/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../../de/algs/oh-pll/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/algs/oh-pll/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/algs/oh-pll/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/algs/oh-pll/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/algs/oh-pll/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/algs/oh-pll/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/algs/oh-pll/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

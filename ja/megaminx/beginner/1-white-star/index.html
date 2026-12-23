@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Megaminxのコース ステップ1：ゴール：上に白い星を作ります。白いセンターと、そのまわりの5つの白いエッジです。白いエッジは、となりの面のセンターとも色が合っていないといけません。 エッジは2色です。コーナーは3色です。各面のまん中のピースがセンターです。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/megaminx/beginner/1-white-star/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,26 +47,30 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=0c0d7779" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/d190d67d/lang/ja.js">
+<script src="../../../../tt-load.js?v=57fb6086" defer></script>
+<link rel="stylesheet" href="../../../../v/62cc7ea7/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/875b0164/i18n.js">
+<link rel="preload" as="script" href="../../../../v/bea06bfe/lang/ja.js">
 <link rel="preload" as="script" href="../../../../v/c002a4b0/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/2aebc6c0/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../ja/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../../ja/">ホーム</a> › <a href="../../../../ja/megaminx/">Megaminx</a> › <a href="../../../../ja/megaminx/beginner/">Megaminxコース</a> › <span aria-current="page">白い星：Megaminxコース ステップ1</span></nav><h1>白い星：Megaminxコース ステップ1</h1><p>ゴール：上に白い星を作ります。白いセンターと、そのまわりの5つの白いエッジです。白いエッジは、となりの面のセンターとも色が合っていないといけません。</p><p>エッジは2色です。コーナーは3色です。各面のまん中のピースがセンターです。センターはほかの場所に動かないので、センターを見るとその面の色がわかります。</p><p>白いセンターを上にして、Megaminxを持ちます。</p><p>まず見てみよう：白いエッジが、もう上の正しい場所にありますか？白が上を向いていて、もう1つの色がとなりのセンターと同じです。そのままにします。5つともそうなら、このステップはもう終わりです。</p><p>白いエッジを1つえらびます。もう1つの色を見ます。たとえば緑です。その場所は、白いセンターと緑のセンターのあいだです。</p><p>エッジは緑の面にありますか？エッジが白いセンターのとなりに上がってくるまで、緑の面を回します。</p><p>エッジが遠くにありますか？下のほうの面を回して（白い上の面は回しません）、緑の面に持ってきます。それから上に上げます。</p><p>白が横を向いて上がってきた？ それはうら返しです。そのエッジを前に持って、F U' R U をします。これで白が上を向きます。</p><p>白いエッジが、2つの面のあいだの、まん中の高さにはまっていますか？それを右の前に持って、R' D' R をします。これで下のほうに来ます。あとは上と同じです。</p><p>白いエッジが上にあるけれど、場所がちがいますか？その面を2こま回します。これで下のほうに来ます。あとは上と同じです。</p><p>5つの白いエッジ全部で、1つずつこれをします。どのエッジも、いつも2つの色をたしかめましょう。</p>
 <div class="pics"><figure><img src="../../../../pics/megaminx/beginner/1-white-star-1.svg" alt="エッジ：2色" width="72" height="72" loading="lazy" decoding="async"><figcaption>エッジ：2色</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-2.svg" alt="コーナー：3色" width="72" height="72" loading="lazy" decoding="async"><figcaption>コーナー：3色</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-3.svg" alt="センター" width="72" height="72" loading="lazy" decoding="async"><figcaption>センター</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-4.svg" alt="できた" width="72" height="72" loading="lazy" decoding="async"><figcaption>できた</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-5.svg" alt="D" width="72" height="72" loading="lazy" decoding="async"><figcaption>D</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-6.svg" alt="緑の面にある" width="72" height="72" loading="lazy" decoding="async"><figcaption>緑の面にある</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-7.svg" alt="うら返し" width="72" height="72" loading="lazy" decoding="async"><figcaption>うら返し</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-8.svg" alt="F U' R U のあと" width="72" height="72" loading="lazy" decoding="async"><figcaption>F U' R U のあと</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-9.svg" alt="はまっている" width="72" height="72" loading="lazy" decoding="async"><figcaption>はまっている</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/1-white-star-10.svg" alt="R' D' R のあと" width="72" height="72" loading="lazy" decoding="async"><figcaption>R' D' R のあと</figcaption></figure></div>
 <ul><li><b>緑の面にあるエッジ</b>: <code class="notr">F'2</code> · 緑が自分のほうを向き、白が下を向いています。F'2 で上に上がります。</li><li><b>遠くにあるエッジ</b>: <code class="notr">D F'2</code> · D で緑の面に来ます。それから F'2 で上に上がります。</li><li><b>うら返しで上がった</b>: <code class="notr">F U' R U</code> · 白が上ではなく、自分のほうを向いています。F U' R U で正しい向きになります。</li><li><b>まん中の高さではまっている</b>: <code class="notr">R' D' R F'2</code> · R' D' R で緑の面に下ります。それから F'2 で上に上がります。</li><li><b>上にあるけれど場所がちがう</b>: <code class="notr">R'2 D' F'2</code> · R'2 で下ります。D' で緑の面に来ます。F'2 で上に上がります。</li></ul>
 <p>動画はアプリにあります（タップしたときだけ読み込まれます）。</p>
-<p>‹ 前へ: <a href="../../../../ja/megaminx/beginner/#step-0-letters-and-the-4-moves">文字と4手</a> · 次へ: <a href="../../../../ja/megaminx/beginner/2-white-corners-and-the-next-edges/">白いコーナーと次のエッジ</a> ›</p><p><a href="../../../../ja/megaminx/beginner/">コース全体に戻る</a></p><footer><p><a href="../../../../ja/about/">TwistMentorについて</a><a href="../../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../../ja/contact/">お問い合わせ</a><a href="../../../../ja/privacy/">プライバシー</a><a href="../../../../ja/site-notice/">運営者情報</a><a href="../../../../news/">キューブニュース</a><a href="../../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../../megaminx/beginner/1-white-star/" hreflang="en" lang="en">English</a> <a href="../../../../de/megaminx/beginner/1-white-star/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/megaminx/beginner/1-white-star/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/megaminx/beginner/1-white-star/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/megaminx/beginner/1-white-star/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/megaminx/beginner/1-white-star/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/megaminx/beginner/1-white-star/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<p>‹ 前へ: <a href="../../../../ja/megaminx/beginner/#step-0-letters-and-the-4-moves">文字と4手</a> · 次へ: <a href="../../../../ja/megaminx/beginner/2-white-corners-and-the-next-edges/">白いコーナーと次のエッジ</a> ›</p><p><a href="../../../../ja/megaminx/beginner/">コース全体に戻る</a></p></div>
 <p id="pagehead">白い星：Megaminxコース ステップ1</p>
 <div id="subnav"></div>
 <div id="page"></div>
@@ -104,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">キューブニュース</a><a href="../../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../../ja/the-cube/">キューブについて</a><a href="../../../../ja/about/">TwistMentorについて</a><a href="../../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../../ja/contact/">お問い合わせ</a><a href="../../../../ja/privacy/">プライバシー</a><a href="../../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../../megaminx/beginner/1-white-star/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/megaminx/beginner/1-white-star/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/megaminx/beginner/1-white-star/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/megaminx/beginner/1-white-star/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/megaminx/beginner/1-white-star/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/megaminx/beginner/1-white-star/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/megaminx/beginner/1-white-star/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/megaminx/beginner/1-white-star/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>
