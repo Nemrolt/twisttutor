@@ -137,7 +137,7 @@ function cases(origin, base) {
     list.push({ name: `${base} ${dev} ${lang} PLL set (old # link)`, url: u('#set=PLL'), phone, storage: st, ready: appUp,
       steps: [{ name: 'PLL open', wait: "/PLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" }, { name: 'new address', check: "location.pathname.endsWith('/algs/pll/') || location.href" }] });
     list.push({ name: `${base} ${dev} ${lang} beginner course (old # link)`, url: u('#course=Beginner'), phone, storage: st, ready: appUp,
-      steps: [{ name: 'course open', wait: "document.querySelectorAll('#cases h2').length > 3" }] });
+      steps: [{ name: 'course open', wait: "document.querySelectorAll('#steprail li').length > 3" }] });
     list.push({ name: `${base} ${dev} ${lang} buying guide (old # link)`, url: u('#gear=cat:3x3'), phone, storage: st, ready: appUp,
       steps: [{ name: 'guide loaded', wait: "window.GEAR && document.querySelector('.gear') && !document.querySelector('.gearwait') && /3x3/.test(document.body.innerText)" },
         { name: 'guide translated', check: lang === 'de' ? "!!window.TT_LANG_GEAR && Object.keys(window.TT_LANG_GEAR).length > 100" : 'true' },
@@ -171,7 +171,7 @@ function cases(origin, base) {
       steps: [{ name: 'PLL open', wait: "/PLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" }, { name: 'pre-made text hidden', check: hidden },
         { name: 'title', check: "/^PLL Algorithms/.test(document.title) || document.title" }, { name: 'address kept', check: "location.pathname.endsWith('/algs/pll/') || location.href" }] });
     list.push({ name: `${base} ${dev} en address 3x3/beginner/`, url: u('3x3/beginner/'), phone, storage: st, ready: appUp,
-      steps: [{ name: 'course open', wait: "document.querySelectorAll('#cases h2').length > 3" }, { name: 'pre-made text hidden', check: hidden }] });
+      steps: [{ name: 'course open', wait: "document.querySelectorAll('#steprail li').length > 3" }, { name: 'pre-made text hidden', check: hidden }] });
     list.push({ name: `${base} ${dev} en address algs/ (pre-made page only)`, url: u('algs/'), phone, storage: st, ready: "document.documentElement.classList.contains('tt-ready')",
       steps: [{ name: 'pre-made text shown', check: shown }, { name: 'tap a set opens the app', do: "document.querySelector('#pre a[href$=\"/oll/\"]').click(), true", wait: "location.pathname.endsWith('/algs/oll/') && /OLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" },
         { name: 'Back shows the page again', do: 'history.back(), true', wait: "location.pathname.endsWith('/algs/') && document.getElementById('pre').offsetHeight > 0" }] });
@@ -182,7 +182,7 @@ function cases(origin, base) {
   list.push({ name: `${base} desktop en case page algs/pll/t-perm/`, url: u('algs/pll/t-perm/'), storage: { 'tt-lang': 'en' }, ready: appUp,
     steps: [{ name: 'case open', wait: "/T perm/.test(document.getElementById('title').textContent)" }, { name: 'address kept', check: "location.pathname.endsWith('/algs/pll/t-perm/') || location.href" }] });
   list.push({ name: `${base} desktop en step page`, url: u('3x3/beginner/2-white-corners/'), storage: { 'tt-lang': 'en' }, ready: appUp,
-    steps: [{ name: 'step open', wait: "document.querySelectorAll('#cases h2').length > 3" }, { name: 'address kept', check: "location.pathname.endsWith('/3x3/beginner/2-white-corners/') || location.href" }] });
+    steps: [{ name: 'step open', wait: "document.querySelectorAll('#steprail li').length > 3" }, { name: 'address kept', check: "location.pathname.endsWith('/3x3/beginner/2-white-corners/') || location.href" }] });
   list.push({ name: `${base} desktop en address buying-guide/3x3/`, url: u('buying-guide/3x3/'), storage: { 'tt-lang': 'en' }, ready: appUp,
     steps: [{ name: 'guide loaded', wait: "window.GEAR && document.querySelector('.gear') && !document.querySelector('.gearwait')" }] });
   list.push({ name: `${base} desktop en old link #set=PLL becomes algs/pll/`, url: u('#set=PLL'), storage: { 'tt-lang': 'en' }, ready: appUp,
@@ -203,9 +203,11 @@ function cases(origin, base) {
     steps: [{ name: 'open solve', do: 'window.__tt.selectSet(window.__tt.FULL), true', wait: "[...document.querySelectorAll('#train button')].some((b) => b.textContent === '4x4')" },
       { name: 'choose 4x4', do: "[...document.querySelectorAll('#train button')].find((b) => b.textContent === '4x4').click(), true", wait: "!!window.Solver4 && window.__tt.X.size === 4" }] });
   // parts fetched when first used (tt-load.js PARTS: findcase, analyze, duel, bld): each opens online, and offline after one visit
+  // a course shows one step at a time: open the step that holds the tool
+  const TOOLSTEP = "(function(){if(!document.querySelector('#cases .tool'))for(var i=0;i<40;i++){var b=document.querySelectorAll('#steprail .railstep')[i];if(!b)break;b.click();if(document.querySelector('#cases .tool'))break;}return !!window.BLD && !!document.querySelector('#cases .tool canvas')})()";
   const PLLSET = "window.__tt.ALGSETS.find((s) => s.id === 'PLL')";
   list.push({ name: `${base} desktop en blindfolded tools load when used`, url: u('3x3/blindfolded/'), storage: {}, ready: appUp,
-    steps: [{ name: 'letter tool drawn', wait: "!!window.BLD && !!document.querySelector('#cases .tool canvas')" }] });
+    steps: [{ name: 'letter tool drawn', wait: TOOLSTEP }] });
   list.push({ name: `${base} desktop en find my case loads when used`, url: u('algs/pll/'), storage: {}, ready: appUp,
     steps: [{ name: 'answer shown', do: `window.__tt.X.st = window.Solver.SOLVED.slice(), window.__tt.openFind(${PLLSET}), true`, wait: "!!window.FindCase && document.querySelectorAll('#cases *').length > 20" }] });
   list.push({ name: `${base} desktop en solve analysis from a link`, url: u('') + "#solve=R_U~U-_R-~1234", storage: {}, ready: appUp,
@@ -213,7 +215,7 @@ function cases(origin, base) {
   list.push({ name: `${base} desktop en duel link`, url: u('') + '#duel?p=3x3&s=R+U+F&t=12345&id=abcd1234', storage: {}, ready: appUp,
     steps: [{ name: 'challenge window', wait: "!!window.Duel && !!document.querySelector('.duel')" }] });
   list.push({ name: `${base} desktop en offline: parts used for the first time`, url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, offline: u('3x3/blindfolded/'),
-    offlineReady: "document.documentElement.classList.contains('tt-ready') && !!window.BLD && !!document.querySelector('#cases .tool canvas')",
+    offlineReady: "document.documentElement.classList.contains('tt-ready') && " + TOOLSTEP,
     offlineSteps: [
       { name: 'find my case', do: `window.__tt.X.st = window.Solver.SOLVED.slice(), window.__tt.openFind(${PLLSET}), true`, wait: '!!window.FindCase' },
       { name: 'solve analysis', do: "window.__tt.analyseSolve('R U', \"U' R'\", '', null), true", wait: '!!window.SolveAnalysis && !!window.__tt.A.r' },
@@ -242,7 +244,7 @@ function liveCases(root) {
     { name: 'live offline: a page opened before (algs/pll/)', url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, keep: true, offline: u('algs/pll/'),
       offlineReady: "document.documentElement.classList.contains('tt-ready') && /PLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" },
     { name: 'live offline: German course (never opened)', url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, keep: true, offline: u('de/3x3/beginner/'),
-      offlineReady: "document.documentElement.classList.contains('tt-ready') && document.querySelectorAll('#cases h2').length > 3" },
+      offlineReady: "document.documentElement.classList.contains('tt-ready') && document.querySelectorAll('#steprail li').length > 3" },
   ];
 }
 

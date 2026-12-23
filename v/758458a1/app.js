@@ -3297,7 +3297,7 @@
     const origin = ORIGIN.get(kase);
     showFavButton();
     showStatButton();
-    document.querySelectorAll('.card.on').forEach((el) => el.classList.remove('on'));
+    document.querySelectorAll('.card.on, .casetab.on').forEach((el) => el.classList.remove('on'));
     if (card) card.classList.add('on');
     $('title').textContent = kase.n;
     $('group').textContent = origin.set.n + ' · ' + origin.group;
@@ -3420,7 +3420,7 @@
   }
   function collapseSheet() { if (isPhone()) { setSheet(sheetStops()[0]); $('list').scrollTop = 0; } }
   const isList = (set) => COURSES.includes(set) || SETS.includes(set) || set === FAV;
-  function showDetail() { if (isPhone() && document.body.classList.contains('lists')) { document.body.classList.add('detail'); showLink(); } else collapseSheet(); }
+  function showDetail() { if (flowOn()) { if (window.innerWidth <= 900) $('stage').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (isPhone() && document.body.classList.contains('lists')) { document.body.classList.add('detail'); showLink(); } else collapseSheet(); }
   (function () {
     const list = $('list'), grip = $('grip');
     let d = null;
@@ -3508,7 +3508,7 @@
   let listView = false, askList = false; // askList: the next selectSet shows the picker (a menu tap, a puzzle or method tap); links open the item
   const wasList = { learn: !raw('tt-learnpuz'), algs: !raw('tt-algpick') }; // how each page looked when the user left it; nothing opened yet = the picker
   const pageOf = (set) => (COURSES.includes(set) ? 'learn' : ALGSETS.includes(set) ? 'algs' : null);
-  function backToList() { listView = true; wasList[pageOf(S.set)] = true; showNav(S.set); $('list').scrollTop = 0; showLink(); }
+  function backToList() { listView = true; document.body.classList.remove('flow', 'nocube'); window.scrollTo(0, 0); wasList[pageOf(S.set)] = true; showNav(S.set); $('list').scrollTop = 0; showLink(); }
   // Links to one set or course: #set=<id> or #course=<id>. The address shows the link while the item is open.
   let booted = false;
   // ---------- addresses (routes.js): every screen has a real address (algs/pll/, 3x3/beginner/ ...); the old # links still work ----------
@@ -3830,7 +3830,7 @@
     const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
     const fam = famOf(set);
     lastCourse[fam] = set;
-    if (!listView) { itemHead(pick, '‹ All courses', fam, tr(itemLabel(set)), CPATH_OF[set.id], fam); return; } // open: only the bar back to the list, then the course
+    if (!listView) { courseHead(set, pick); return; } // open: the small links, then the step
     learnPicker(set, pick, fam);
   }
 
@@ -3845,7 +3845,7 @@
     if (D.on && D.running) drillToggle();
     S.page = name;
     document.body.classList.add('page');
-    document.body.classList.remove('learnpick');
+    document.body.classList.remove('learnpick', 'flow', 'nocube');
     document.body.classList.remove('timer', 'solving'); // the timer's look does not belong to Home or Me
     showNav(S.set);
     const box = $('page');
@@ -3871,9 +3871,9 @@
   }
   const dueCount = () => { const now = Date.now(); return [...ORIGIN.keys()].filter((k) => stat[favKey(k)] === 'learning' && (!srs[favKey(k)] || srs[favKey(k)].due <= now)).length; };
   function gotoStep(set, g) { // open a course at one step
+    curStep.set(set, g);
+    if (!(openedStep && openedStep.c === set && openedStep.g === g)) openedStep = RT && RT.hasStepPage(set, g) ? { c: set, g } : null; // a step with a page of its own shows that address
     selectSet(set);
-    const h = [...document.querySelectorAll('#cases h2')].find((el) => el._g === g);
-    if (h && set.g.indexOf(g) > 0) h.scrollIntoView({ block: 'start' }); // the first step: stay at the top, where the course starts
   }
   // drawn icons for the home tiles (24 px grid, stroke only)
   const TILE_ICONS = {
@@ -6115,14 +6115,163 @@
   function backToCourseDone() { // the course is open again: back to where the list was
     if (!RET || S.set !== RET.set) return;
     const r = RET; RET = null;
-    $('list').scrollTop = r.top;
+    if (flowOn()) window.scrollTo(0, r.top); else $('list').scrollTop = r.top;
+  }
+  // ---------- a course shows one step at a time: a row of all steps on top, the step's text, the 3D cube beside it ----------
+  const curStep = new Map(); // course -> the step that is open
+  const flowOn = () => document.body.classList.contains('flow');
+  function stepNow(CS) {
+    if (openedStep && openedStep.c === CS) curStep.set(CS, openedStep.g);
+    let g = curStep.get(CS);
+    if (!g || !CS.g.includes(g)) { g = CS.g.find((x) => !learned.has(stepKey(CS, x))) || CS.g[0]; curStep.set(CS, g); }
+    return g;
+  }
+  const stepShort = (g) => { // "Step 1 · The white cross" -> "The white cross", in the page's language
+    const full = String(g.n), last = full.split(' · ').pop(), tl = tr(last);
+    if (tl !== last) return tl;
+    const tf = String(tr(full)); return tf !== full ? tf.split(/\s*[·・]\s*/).pop() : last;
+  };
+  const openPics = new Set(); // the pictures the learner has opened (this visit)
+  const PIC_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
+  function shareItem(name) {
+    const link = itemLink(S.set);
+    if (TOUCH && navigator.share) { navigator.share({ title: 'TwistMentor · ' + name, url: link }).catch(() => {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => toast('Link copied'), () => window.prompt(tr('Copy this link'), link)); else window.prompt(tr('Copy this link'), link);
+  }
+  function courseHead(set, pick) { // the top of an open course: the small links, the course, the name of the step
+    const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
+    const g = stepNow(set), name = tr(itemLabel(set)), links = el('div', 'headlinks'), fk = 'intro|' + (set.id || 'Beginner');
+    const all = el('button', 'ul', 'All courses', links);
+    all.type = 'button'; all.onclick = backToList;
+    const more = el('button', 'ul', 'More about this course', links);
+    more.type = 'button'; more.setAttribute('aria-expanded', openFold.has(fk) ? 'true' : 'false');
+    more.onclick = () => { const x = $('courseextra'); if (!x) return; const now = x.hidden; x.hidden = !now; more.setAttribute('aria-expanded', now ? 'true' : 'false'); if (now) openFold.add(fk); else openFold.delete(fk); };
+    const share = el('button', 'ul sharebtn', 'Copy link', links);
+    share.type = 'button'; share.onclick = () => shareItem(name);
+    const r = CPATH_OF[set.id || 'Beginner'];
+    if (window.TTPrint) window.TTPrint.add(links, share, { kind: 'course', id: set.id || 'Beginner', text: r ? r.text : '' });
+    el('p', 'coursename notr', name);
+    el('h2', 'picktitle steptitle notr', stepShort(g));
+  }
+  function buildStep(box, CS) {
+    const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || box).appendChild(e); return e; };
+    const g = stepNow(CS), at = CS.g.indexOf(g), sk = stepKey(CS, g), fam = famOf(CS), r = CPATH_OF[CS.id || 'Beginner'], name = tr(itemLabel(CS));
+    const done = CS.g.filter((x) => learned.has(stepKey(CS, x))).length;
+    // all steps in a row
+    const rail = $('steprail'), ol = el('ol', '', '', rail), first = /^Before /.test(CS.g[0].n) ? 0 : 1;
+    CS.g.forEach((x, i) => {
+      const li = el('li', (x === g ? 'on' : '') + (learned.has(stepKey(CS, x)) ? ' done' : '') + (i <= at ? ' past' : ''), '', ol);
+      const href = RT && RT.hasStepPage(CS, x) ? atPath(RT.stepPath(CS, x)) : '';
+      const b = el(href ? 'a' : 'button', 'railstep', '', li);
+      if (href) b.href = href; else b.type = 'button';
+      el('i', 'notr', String(i + first), b);
+      el('span', 'notr', stepShort(x), b);
+      if (x === g) b.setAttribute('aria-current', 'step');
+      b.onclick = (e) => { e.preventDefault(); if (x !== g) gotoStep(CS, x); };
+    });
+    setTimeout(() => { const on = rail.querySelector('li.on'); if (on && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = on.offsetLeft - (rail.clientWidth - on.offsetWidth) / 2; }, 0);
+    // more about this course (opens from the link on top)
+    const extra = el('div', 'lesson courseextra'), fk = 'intro|' + (CS.id || 'Beginner');
+    extra.id = 'courseextra'; extra.hidden = !openFold.has(fk);
+    if (r) el('p', '', r.text, extra);
+    for (const t of CS.intro) el('p', '', t, extra);
+    if (CS.v) {
+      el('h3', '', 'Watch first', extra);
+      videoButtons(extra, CS.v);
+      if (CS.vnote) el('small', '', CS.vnote, extra);
+    }
+    if (r) itemLinks(extra, 'Learn first:', r.first, fam);
+    const row = el('div', 'steprow');
+    el('small', '', done + ' of ' + CS.g.length + ' steps done', row);
+    if (done === CS.g.length) { const cb = el('button', 'btn', '🎓 Your certificate', row); cb.type = 'button'; cb.onclick = () => certificate(CS); }
+    // the text of the step; its pictures open on a tap
+    const text = el('div', 'lesson steptext'), folds = [];
+    if (g.vtop) videoButtons(text, g.vtop, null, g.vtop[0].label || 'Watch this step');
+    (g.t || []).forEach((t, i) => {
+      el('p', '', t, text);
+      const n0 = text.childNodes.length;
+      lessonPics(g, i, text);
+      const nodes = [...text.childNodes].slice(n0);
+      if (!nodes.length) return;
+      const key = sk + '|' + i, anim = (g.pics || []).some((x) => x.at === i && x.play);
+      const b = el('button', 'showpics', '', text), w = el('div', 'picwrap', '', text);
+      b.type = 'button';
+      b.innerHTML = PIC_ICON + '<span></span>';
+      w.append(...nodes);
+      const set = (open) => { w.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.lastChild.textContent = open ? (anim ? 'Hide moves' : 'Hide pictures') : anim ? 'Show moves' : 'Show pictures'; if (open) openPics.add(key); else openPics.delete(key); };
+      set(openPics.has(key));
+      b.onclick = () => { set(w.hidden); sync(); };
+      folds.push({ set, w });
+    });
+    let sync = () => {};
+    if (folds.length) {
+      const allb = el('button', 'btn allpics', '', row);
+      allb.type = 'button';
+      sync = () => { allb.textContent = folds.every((f) => !f.w.hidden) ? 'Hide all pictures' : 'Show all pictures'; };
+      allb.onclick = () => { const open = !folds.every((f) => !f.w.hidden); folds.forEach((f) => f.set(open)); sync(); };
+      sync();
+    }
+    if (g.v) videoButtons(text, g.v, null, g.v[0].label || 'Watch this step');
+    // the examples of this step: a row of names above the 3D cube
+    const tabs = $('casetabs');
+    if (g.c.length > 1) for (const k of g.c) {
+      const b = el('button', 'casetab' + (k === S.kase ? ' on' : ''), k.n, tabs);
+      b.type = 'button';
+      b.onclick = () => { selectCase(k, g.n, b); showDetail(); };
+    }
+    if (g.tool) box.appendChild(courseTool(g.tool));
+    const foot = el('div', 'lesson foot steplinks');
+    for (const [target, label] of g.go || []) {
+      const b = el('button', 'ul', label, foot);
+      b.type = 'button';
+      b.onclick = () => {
+        if (target === 'TIMER' && famOf(CS) === 'Clock' && T.puzzle !== 'Clock' && S.set !== TIMER) { T.puzzle = 'Clock'; saveTimes(); } // the Clock course times the Clock
+        if (target === 'DRILL' && DRILL_KINDS[famOf(CS)] && D.puz !== famOf(CS)) { D.puz = famOf(CS); D.text = ''; } // every course practises the letters of its own puzzle
+        const [tid, sn] = target.split('#'); // 'Beginner#2': that course, at its step with this number (group index)
+        const to = { DRILL, SOLVER, TIMER, FULL, TRAIN, Cross: SETS[0], Beginner: BEGIN }[tid] || [...COURSES, ...SETS].find((x) => x.id === tid);
+        if (!to) return;
+        const was = history.state && history.state.tt;
+        RET = { set: CS, to, step: g.n, top: window.scrollY, kase: S.kase && ORIGIN.get(S.kase) && ORIGIN.get(S.kase).set === CS ? S.kase.n : undefined, tt: null, back: false };
+        if (sn && COURSES.includes(to) && to.g[+sn]) gotoStep(to, to.g[+sn]); else selectSet(to);
+        const now = history.state;
+        if (RET && now && now.tt && now.tt !== was && now.pushed) { RET.tt = now.tt; RET.back = true; } // Back leads to the course
+      };
+    }
+    // under both columns: did it work, what comes after, the buying guide
+    const end = $('courseend'), ask = el('div', 'didit', '', end), on = learned.has(sk);
+    el('h3', '', 'Did it work on your own cube?', ask);
+    const ok = el('button', 'btn ok' + (on ? ' on' : ''), on ? tapWord('✔ Learned (tap to undo)') : 'Yes, it worked', ask);
+    ok.type = 'button';
+    ok.onclick = () => {
+      const fresh = !learned.has(sk);
+      if (fresh) { learned.add(sk); active(); } else learned.delete(sk);
+      try { localStorage.setItem('tt-learn', JSON.stringify([...learned])); } catch (e) { /* ignore */ }
+      const next = CS.g[at + 1];
+      if (fresh && next) { gotoStep(CS, next); return; } // on to the next step
+      showNav(S.set);
+      buildList();
+      if (fresh) toast('🎉 You finished this course!');
+    };
+    const after = el('div', 'setinfo courseend', '', end);
+    if (r) itemLinks(after, 'After this course', r.next, fam);
+    reportLink(after, name);
+    const buy = el('div', 'buyband', '', end), words = el('div', '', '', buy);
+    el('h3', '', 'Which cube should I buy?', words);
+    el('p', '', 'Cubes, timers and more, for every level', words);
+    const go = el('button', 'ybtn', 'Open the buying guide', words);
+    go.type = 'button';
+    go.onclick = () => {
+      const cat = CS === BEGIN || !gearData() ? null : gearCatBy(famOf(CS) === 'Clock' ? (c) => c.puzzle === 'Clock' : (c) => c.puzzle === famOf(CS) && c.group !== 'Smart cubes');
+      openGear(cat ? 'cat' : 'home', cat ? cat.id : undefined);
+    };
+    el('div', 'buyart', '', buy).innerHTML = glyph(fam);
   }
   function buildList() { buildCases(); addHint($('cases')); }
   function buildCases() {
     if (observer) observer.disconnect();
     observer = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { drawThumb(e.target); observer.unobserve(e.target); }
-    }, { root: $('list'), rootMargin: '300px' });
+    }, { rootMargin: '300px' });
     const q = $('search').value.trim().toLowerCase();
     // the search box also finds moves: "R U R'" finds every case whose algorithm contains those turns in a row
     const qMoves = $('search').value.trim().replace(/[’`]/g, "'").replace(/\s+/g, ' ');
@@ -6133,6 +6282,7 @@
     const box = $('cases');
     box.textContent = '';
     { const f = $('coursefloat'); if (f) f.remove(); }
+    $('steprail').textContent = ''; $('casetabs').textContent = ''; $('courseend').textContent = '';
     if (RET && RET.to !== S.set && RET.set !== S.set) RET = null; // left that screen some other way: no way back any more
     if (RET && RET.to === S.set) courseBackBar(box);
     if (S.set === SOLVER) { buildSolverPanel(box); return; }
@@ -6154,6 +6304,7 @@
       wrap.append(bar, txt);
       box.appendChild(wrap);
     }
+    if (COURSES.includes(S.set)) { buildStep(box, S.set); return; }
     const course = COURSES.includes(S.set), CS = S.set;
     if (course) {
       const wrap = document.createElement('div');
@@ -6301,6 +6452,7 @@
     FIND.going = false;
     if (FIND.res && FIND.res.set !== set) FIND.res = null;
     if (set !== GUIDE) { if (S.set === GUIDE && !S.page && guideOpen) collapseSheet(); guideOpen = false; } // the tall Guides panel does not follow to the next tab
+    if (COURSES.includes(set) && caseName) { const g = set.g.filter((x) => x.c.some((k) => k.n === caseName)).pop(); if (g) { curStep.set(set, g); if (openedStep && (openedStep.c !== set || openedStep.g !== g)) openedStep = null; } } // a course opens at the step of that example
     S.set = set;
     S.page = null;
     { const h = $('page').querySelector(':scope > .home'); if (h) h.remove(); } // left the home: its heading and links do not stay behind
@@ -6315,6 +6467,8 @@
     listView = !!pageOf(set) && (askList || choosing); // the picker alone, or the course / set opened
     askList = false;
     if (pageOf(set)) wasList[pageOf(set)] = listView;
+    document.body.classList.toggle('flow', COURSES.includes(set) && !listView);
+    document.body.classList.remove('nocube');
     if (!listView && COURSES.includes(set)) keep('tt-learnpuz', famOf(set));
     if (!listView && ALGSETS.includes(set)) keep('tt-algpick', set.id);
     showLink();
@@ -6361,6 +6515,11 @@
     if (P.on) { refreshSolver(); return; }
     let pick = null;
     for (const g of set.g) for (const k of g.c) if (!pick || k.n === caseName) { if (!pick || k.n === caseName) pick = [k, g.n]; }
+    if (COURSES.includes(set)) { // a course: an example of the open step; a step without examples shows no 3D cube
+      const g = stepNow(set);
+      if (!(pick && g.c.includes(pick[0]))) pick = g.c.length ? [g.c[0], g.n] : null;
+      document.body.classList.toggle('nocube', !pick && !listView);
+    }
     if (set === GUIDE) { // Guides shows its own cube (the one "Play any algorithm" turns), not the case that was open somewhere else
       buildList();
       if (!S.kase || ORIGIN.get(S.kase).set !== TYPED_SET) { TYPED.a[0].m = ''; TYPED.fwd = true; }
@@ -6371,8 +6530,9 @@
     if (!pick) { buildList(); if (S.kase) selectCase(S.kase, S.group, null); if (set !== FAV) $('list').scrollTop = 0; return; } // empty favourites: keep showing the current case
     S.kase = pick[0];
     buildList();
-    selectCase(pick[0], pick[1], document.querySelector('.card.on'));
+    selectCase(pick[0], pick[1], document.querySelector('.card.on, .casetab.on'));
     $('list').scrollTop = 0;
+    if (flowOn() && !bootQuiet) window.scrollTo(0, 0);
     backToCourseDone();
   }
 
