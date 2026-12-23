@@ -172,9 +172,13 @@ function cases(origin, base) {
         { name: 'title', check: "/^PLL Algorithms/.test(document.title) || document.title" }, { name: 'address kept', check: "location.pathname.endsWith('/algs/pll/') || location.href" }] });
     list.push({ name: `${base} ${dev} en address 3x3/beginner/`, url: u('3x3/beginner/'), phone, storage: st, ready: appUp,
       steps: [{ name: 'course open', wait: "document.querySelectorAll('#steprail li').length > 3" }, { name: 'pre-made text hidden', check: hidden }] });
-    list.push({ name: `${base} ${dev} en address algs/ (pre-made page only)`, url: u('algs/'), phone, storage: st, ready: "document.documentElement.classList.contains('tt-ready')",
-      steps: [{ name: 'pre-made text shown', check: shown }, { name: 'tap a set opens the app', do: "document.querySelector('#pre a[href$=\"/oll/\"]').click(), true", wait: "location.pathname.endsWith('/algs/oll/') && /OLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" },
-        { name: 'Back shows the page again', do: 'history.back(), true', wait: "location.pathname.endsWith('/algs/') && document.getElementById('pre').offsetHeight > 0" }] });
+    // algs/ is the app's own page of all sets (new design); a set opens from it, Back returns to it
+    list.push({ name: `${base} ${dev} en address algs/`, url: u('algs/'), phone, storage: st, ready: appUp,
+      steps: [{ name: 'all sets shown', wait: "!!document.querySelector('.algsp .settile')" }, { name: 'pre-made text hidden', check: hidden },
+        { name: 'tap a set opens it', do: "[...document.querySelectorAll('.algsp .settile b')].find((x) => x.textContent === 'OLL').click(), true", wait: "location.pathname.endsWith('/algs/oll/') && /OLL/.test(document.body.innerText) && document.querySelectorAll('#cases *').length > 20" },
+        { name: 'Back shows the page again', do: 'history.back(), true', wait: "location.pathname.endsWith('/algs/') && !!document.querySelector('.algsp .settile')" }] });
+    list.push({ name: `${base} ${dev} en address about/ (pre-made page only)`, url: u('about/'), phone, storage: st, ready: "document.documentElement.classList.contains('tt-ready')",
+      steps: [{ name: 'pre-made text shown', check: shown }] });
   }
   list.push({ name: `${base} desktop de address de/algs/pll/`, url: u('de/algs/pll/'), storage: {}, ready: appUp,
     steps: [{ name: 'German', check: "document.documentElement.lang === 'de' && /Algorithmen/.test(document.title) || document.documentElement.lang + ' ' + document.title" },

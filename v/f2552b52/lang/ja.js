@@ -1,4 +1,11 @@
 window.TT_LANG = {
+ "Every algorithm, with pictures": "すべての手順を、図つきで",
+ "{1} sets and {2} cases. Each one plays on the 3D cube.": "{1}セット、{2}ケース。どれも3Dキューブで再生できます。",
+ "Search the sets": "セットを検索",
+ "PLL, corners, parity": "PLL、コーナー、パリティ",
+ "Learn these first": "まずはこれから",
+ "More {1} sets": "{1}のほかのセット",
+ "Train these": "これを練習",
  "Show pictures": "図を表示",
  "Hide pictures": "図を隠す",
  "Show moves": "動きを表示",

@@ -1,4 +1,11 @@
 window.TT_LANG = {
+ "Every algorithm, with pictures": "所有公式，都配有图片",
+ "{1} sets and {2} cases. Each one plays on the 3D cube.": "{1} 个公式集，{2} 个情况。每一个都能在3D魔方上播放。",
+ "Search the sets": "搜索公式集",
+ "PLL, corners, parity": "PLL、角块、奇偶",
+ "Learn these first": "先学这些",
+ "More {1} sets": "更多{1}公式集",
+ "Train these": "训练这些",
  "Show pictures": "显示图片",
  "Hide pictures": "隐藏图片",
  "Show moves": "显示转动",

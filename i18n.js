@@ -58,6 +58,8 @@
     [/^These edges change places: ([A-Z, ]+)\.$/, 'These edges change places: {1}.'],
     [/^(\d+) solves$/, '{1} solves'],
     [/^(\d+) cases$/, '{1} cases'],
+    [/^(\d+) sets and ([\d,]+) cases\. Each one plays on the 3D cube\.$/, '{1} sets and {2} cases. Each one plays on the 3D cube.'],
+    [/^More (.+) sets$/, 'More {1} sets'],
     [/^(\d+) products$/, '{1} products'],
     [/^(\d+) algorithms$/, '{1} algorithms'],
     [/^(\d+) steps$/, '{1} steps'],

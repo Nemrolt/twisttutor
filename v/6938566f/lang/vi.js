@@ -1,4 +1,11 @@
 window.TT_LANG = {
+ "Every algorithm, with pictures": "Mọi công thức, có hình minh họa",
+ "{1} sets and {2} cases. Each one plays on the 3D cube.": "{1} bộ và {2} trường hợp. Mỗi trường hợp đều chạy được trên khối 3D.",
+ "Search the sets": "Tìm trong các bộ",
+ "PLL, corners, parity": "PLL, góc, parity",
+ "Learn these first": "Học những bộ này trước",
+ "More {1} sets": "Thêm các bộ {1}",
+ "Train these": "Luyện các trường hợp này",
  "Show pictures": "Hiện hình",
  "Hide pictures": "Ẩn hình",
  "Show moves": "Hiện các bước xoay",

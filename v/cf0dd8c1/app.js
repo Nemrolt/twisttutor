@@ -3485,7 +3485,7 @@
     for (const t of sec.tabs) {
       const link = t === 'FINDCASE'; // a page of its own
       const b = document.createElement(link ? 'a' : 'button');
-      const on = own ? own[2] === t : !link && (tabSet(t) === set || (t === TIMER && set === ANALYZE)); // the analysis belongs to the Timer
+      const on = own ? own[2] === t : !link && (tabSet(t) === set || (t === TIMER && set === ANALYZE) || (t === 'ALGS' && set === FAV)); // the analysis belongs to the Timer
       b.className = 'pill' + (on ? ' on' : '');
       if (on) b.setAttribute('aria-current', 'page');
       b.textContent = tabLabel(t);
@@ -3496,7 +3496,7 @@
     }
     if (own) return;
     $('list').classList.toggle('choosing', listView && !!pageOf(set));
-    document.body.classList.toggle('learnpick', listView && pageOf(set) === 'learn' && !(bootQuiet && location.hash)); // (an old # link opens its own screen right after)
+    document.body.classList.toggle('learnpick', listView && !!pageOf(set) && !(bootQuiet && location.hash)); // (an old # link opens its own screen right after)
     if (COURSES.includes(set)) { buildCoursePicker(set, pick); return; }
     if (!ALGSETS.includes(set)) return;
     buildSetPicker(set, pick);
@@ -3508,7 +3508,7 @@
   let listView = false, askList = false; // askList: the next selectSet shows the picker (a menu tap, a puzzle or method tap); links open the item
   const wasList = { learn: !raw('tt-learnpuz'), algs: !raw('tt-algpick') }; // how each page looked when the user left it; nothing opened yet = the picker
   const pageOf = (set) => (COURSES.includes(set) ? 'learn' : ALGSETS.includes(set) ? 'algs' : null);
-  function backToList() { listView = true; document.body.classList.remove('flow', 'nocube'); window.scrollTo(0, 0); wasList[pageOf(S.set)] = true; showNav(S.set); $('list').scrollTop = 0; showLink(); }
+  function backToList() { listView = true; document.body.classList.remove('flow', 'nocube', 'setflow'); window.scrollTo(0, 0); wasList[pageOf(S.set)] = true; showNav(S.set); $('list').scrollTop = 0; showLink(); }
   // Links to one set or course: #set=<id> or #course=<id>. The address shows the link while the item is open.
   let booted = false;
   // ---------- addresses (routes.js): every screen has a real address (algs/pll/, 3x3/beginner/ ...); the old # links still work ----------
@@ -3665,6 +3665,104 @@
     return m && METHOD_INFO.some((x) => x.id === m) ? firstOf(fam, m) : firstOf(fam, 'CFOP');
   }
   const linkTarget = (id) => (id === 'Beginner' ? BEGIN : [...COURSES, ...ALGSETS].find((x) => x.id === id));
+  // "Every algorithm, with pictures": the puzzles as drawings, the sets to learn first with a picture, the others as a list
+  function algsPicker(set, pick, fam) {
+    const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
+    const root = el('div', 'learn algsp'), top = el('div', 'band algstop', '', root), words = el('div', '', '', top);
+    el('h2', 'learnhead', 'Every algorithm, with pictures', words);
+    const count = (a) => a.g.reduce((n, g) => n + g.c.length, 0);
+    el('p', 'lead', ALGSETS.length + ' sets and ' + ALGSETS.reduce((n, a) => n + count(a), 0).toLocaleString('en-US') + ' cases. Each one plays on the 3D cube.', words);
+    const sl = el('label', 'setsearch', '', top), inp = document.createElement('input');
+    el('span', '', 'Search the sets', sl);
+    inp.type = 'search'; inp.placeholder = 'PLL, corners, parity'; inp.autocomplete = 'off';
+    sl.appendChild(inp);
+    const fv = el('button', 'ul favlink', 'Favourites', sl);
+    fv.type = 'button'; fv.onclick = () => selectSet(FAV);
+    const pz = el('div', 'band pzrow', '', root);
+    pz.setAttribute('role', 'group');
+    for (const f of [...new Set(ALGSETS.map(famOf))]) {
+      const b = el('button', 'pzbtn notr' + (f === fam ? ' on' : ''), '', pz);
+      b.type = 'button';
+      b.innerHTML = glyph(f) + '<span>' + f + '</span>';
+      b.setAttribute('aria-pressed', f === fam ? 'true' : 'false');
+      if (f === fam) b.setAttribute('aria-current', 'true');
+      b.onclick = () => { askNext = true; askList = true; selectSet(startOf(f)); };
+    }
+    const body = el('div', 'band algsbody', '', root), found = el('div', 'band algsbody', '', root);
+    found.hidden = true;
+    const row = (a, to, withFam) => { // one set as a line: name, what it does, how many cases
+      const b = el('button', 'setrow', '', to), sp = el('span', '', '', b), r = PATH_OF[a.id], all = [].concat(...a.g.map((g) => g.c)), got = all.filter((k) => stat[favKey(k)] === 'learned').length;
+      b.type = 'button';
+      el('b', 'notr', tr(a.n) + (withFam && famOf(a) !== '3x3' ? ' · ' + famOf(a) : ''), sp);
+      if (r) el('small', '', r.line, sp);
+      el('em', '', got ? got + ' of ' + all.length + ' learned' : all.length === 1 ? '1 case' : all.length + ' cases', b);
+      b.onclick = () => selectSet(a);
+    };
+    inp.oninput = () => { // the search looks through the sets of every puzzle
+      const q = inp.value.trim().toLowerCase();
+      body.hidden = !!q; found.hidden = !q;
+      found.textContent = '';
+      if (!q) return;
+      const hit = ALGSETS.filter((a) => (a.n + ' ' + tr(a.n) + ' ' + famOf(a) + ' ' + (PATH_OF[a.id] ? PATH_OF[a.id].line + ' ' + tr(PATH_OF[a.id].line) : '')).toLowerCase().includes(q));
+      const list = el('div', 'setrows', '', found);
+      hit.slice(0, 40).forEach((a) => row(a, list, true));
+      if (!hit.length) el('p', 'empty', 'Nothing found. Try another word.', found);
+    };
+    let m = fam;
+    if (fam === '3x3') {
+      if (choosing) { // which method: one button each, with one sentence
+        const box = el('div', 'chooser', '', body);
+        el('h3', '', 'Which way do you solve the 3x3?', box);
+        el('small', '', 'You need only one. You can change it any time.', box);
+        const plain = (title, sub, go) => { const b = el('button', 'choice slim', '', box), sp = el('span', '', '', b); el('b', '', title, sp); el('small', '', sub, sp); el('i', '', '›', b); b.onclick = go; };
+        // not sure, or cannot solve the cube yet: two ways out, so nobody is stuck on this question
+        plain("I don't know", 'Then take CFOP: most people learn it after the beginner course.', () => { keep('tt-method', 'CFOP'); choosing = false; askList = true; selectSet(firstOf('3x3', 'CFOP')); });
+        plain("I'm new", 'Teach me step by step', () => { choosing = false; askList = false; selectSet(BEGIN); });
+        const now = raw('tt-method');
+        for (const mi of METHOD_INFO) {
+          const b = el('button', 'choice' + (mi.id === 'CFOP' ? ' primary' : '') + (mi.id === 'OH' || mi.id === 'Fun' ? ' slim' : ''), '', box);
+          const sp = el('span', '', '', b);
+          el('b', 'notr', tr(mi.n), sp);
+          el('small', '', mi.text, sp);
+          if (mi.id === now) { b.setAttribute('aria-current', 'true'); el('i', '', '✔', b); }
+          b.onclick = () => { keep('tt-method', mi.id); choosing = false; askList = true; selectSet(firstOf('3x3', mi.id)); };
+        }
+        el('small', '', 'Learning ZZ or Petrus? They finish with the CFOP sets for the top layer, so pick CFOP.', box);
+        return;
+      }
+      m = methodOf(set) || raw('tt-method') || 'CFOP';
+      if (methodOf(set)) keep('tt-method', m); // a set opened from a course or the search also counts as the choice
+      const mr = el('div', 'method', '', body);
+      el('b', '', 'Method', mr);
+      for (const mi of METHOD_INFO) {
+        const b = el('button', 'pill notr' + (mi.id === m ? ' on' : ''), tr(mi.short), mr);
+        if (mi.id === m) b.setAttribute('aria-current', 'true');
+        b.onclick = () => { keep('tt-method', mi.id); askList = true; selectSet(firstOf('3x3', mi.id)); };
+      }
+      el('button', 'link', 'Which one?', mr).onclick = () => { choosing = true; showNav(S.set); window.scrollTo(0, 0); };
+    }
+    lastIn[m] = set;
+    const [main, later] = pathOf(fam, m);
+    if (main.length) {
+      el('h2', '', 'Learn these first', body);
+      const tiles = el('div', 'settiles', '', body);
+      for (const a of main) {
+        const b = el('button', 'settile', '', tiles), cv = el('canvas', '', '', b), r = PATH_OF[a.id], all = [].concat(...a.g.map((g) => g.c)), got = all.filter((k) => stat[favKey(k)] === 'learned').length;
+        b.type = 'button';
+        cv._kase = all[0];
+        if (all[0]) setTimeout(() => { try { drawThumb(cv); } catch (e) { /* the picture stays empty */ } }, 0);
+        el('b', 'notr', tr(a.n), b);
+        el('em', '', got ? got + ' of ' + all.length + ' learned' : all.length === 1 ? '1 case' : all.length + ' cases', b);
+        if (r) el('small', '', r.line, b);
+        b.onclick = () => selectSet(a);
+      }
+    }
+    if (later.length) {
+      el('h2', '', 'More ' + fam + ' sets', body);
+      const list = el('div', 'setrows', '', body);
+      later.forEach((a) => row(a, list));
+    }
+  }
   function buildSetPicker(set, pick) {
     const el = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; (to || pick).appendChild(e); return e; };
     const fam = famOf(set);
@@ -3675,6 +3773,7 @@
       itemHead(pick, '‹ All sets', fam + (fam === '3x3' && mi ? ' · ' + tr(mi.n) : ''), tr(set.n), PATH_OF[set.id], fam);
       return;
     }
+    if (listView) { algsPicker(set, pick, fam); return; }
     const top = el('div', 'fams'); // first the puzzle
     for (const f of [...new Set(ALGSETS.map(famOf))]) {
       const b = el('button', 'pill notr' + (f === fam ? ' on' : ''), f, top);
@@ -3845,7 +3944,7 @@
     if (D.on && D.running) drillToggle();
     S.page = name;
     document.body.classList.add('page');
-    document.body.classList.remove('learnpick', 'flow', 'nocube');
+    document.body.classList.remove('learnpick', 'flow', 'nocube', 'setflow', 'toolflow');
     document.body.classList.remove('timer', 'solving'); // the timer's look does not belong to Home or Me
     showNav(S.set);
     const box = $('page');
@@ -6301,7 +6400,15 @@
       bar.className = 'progress';
       bar.innerHTML = '<i style="width:' + (100 * n('learned') / all.length) + '%"></i><i class="l" style="width:' + (100 * n('learning') / all.length) + '%"></i>';
       txt.textContent = n('learned') + ' of ' + all.length + ' learned' + (n('learning') ? ' · ' + n('learning') + ' learning' : '');
-      wrap.append(bar, txt);
+      wrap.append(txt, bar);
+      if (S.set !== SETS[0] && !S.set.fwd && S.set !== FAV) {
+        const go = document.createElement('button');
+        go.type = 'button'; go.className = 'ul trainthese'; go.textContent = 'Train these';
+        const id = S.set.id;
+        go.onclick = () => { Q.src = id; Q.group = ''; try { localStorage.setItem('tt-train', JSON.stringify({ mode: Q.mode, src: Q.src, group: Q.group, turn: Q.turn, flip: Q.flip, lock: Q.lock, neutral: Q.neutral })); } catch (e) { /* ignore */ } selectSet(TRAIN); };
+        wrap.insertBefore(go, bar);
+      }
+      wrap.classList.add('setprog');
       box.appendChild(wrap);
     }
     if (COURSES.includes(S.set)) { buildStep(box, S.set); return; }
@@ -6467,7 +6574,9 @@
     listView = !!pageOf(set) && (askList || choosing); // the picker alone, or the course / set opened
     askList = false;
     if (pageOf(set)) wasList[pageOf(set)] = listView;
-    document.body.classList.toggle('flow', COURSES.includes(set) && !listView);
+    document.body.classList.toggle('flow', (isList(set) && !listView) || set === TRAIN);
+    document.body.classList.toggle('setflow', isList(set) && !COURSES.includes(set) && !listView);
+    document.body.classList.toggle('toolflow', set === TRAIN);
     document.body.classList.remove('nocube');
     if (!listView && COURSES.includes(set)) keep('tt-learnpuz', famOf(set));
     if (!listView && ALGSETS.includes(set)) keep('tt-algpick', set.id);
@@ -6595,7 +6704,7 @@
     { id: 'home', label: 'Home' },
     { id: 'learn', label: 'Learn', tabs: ['COURSE', DRILL, GUIDE] },
     { id: 'solve', label: 'Solve', tabs: [FULL, SOLVER, 'FINDCASE', SETS[0]] },
-    { id: 'practice', label: 'Practice', tabs: [TIMER, 'ALGS', TRAIN, PLAY, FAV] },
+    { id: 'practice', label: 'Practice', tabs: [TIMER, 'ALGS', TRAIN, PLAY] }, // the favourites open from the page of all sets
     { id: 'me', label: 'Me' },
   ];
   const itemLabel = (set) => (set === SETS[0] ? 'Cross cases' : set === SOLVER ? 'Cross solver' : set === FULL ? 'Whole cube' : set === BEGIN ? '3x3 beginner course' : set.n);
@@ -6604,7 +6713,7 @@
   // pre-made pages that belong to one of the four places (they show its second row too)
   const STATIC_TAB = [[/^find-my-case\/$/, 'solve', 'FINDCASE'], [/^algs\//, 'practice', 'ALGS'], [/^notation\/$/, 'learn', DRILL], [/^[^/]+\/$/, 'learn', 'COURSE']];
   const staticTab = () => (S.page === 'static' && STATIC_TAB.find((x) => x[0].test(staticPath) && (x[2] !== 'COURSE' || LEARN_FAMS.some((f) => window.TT_ROUTES.puzzleSlug(f) + '/' === staticPath)))) || null;
-  const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) : t === 'COURSE' ? COURSES.includes(set) : t === set || (t === TIMER && set === ANALYZE))));
+  const sectionOf = (set) => SECTIONS.find((s) => s.tabs && s.tabs.some((t) => (t === 'ALGS' ? ALGSETS.includes(set) || set === FAV : t === 'COURSE' ? COURSES.includes(set) : t === set || (t === TIMER && set === ANALYZE))));
   for (const s of SECTIONS) {
     s.button = document.createElement('button');
     s.button.className = 'tab';
@@ -6848,6 +6957,7 @@
     if (r.kind === 'case') { openedCase = r.kase; selectSet(r.set, r.kase.n); showDetail(); return true; }
     if (r.kind === 'tool') { selectSet(TOOL_OF()[r.tool]); return true; }
     if (r.kind === 'page' && r.page === 'me') { showPage('me'); return true; }
+    if (r.kind === 'page' && r.page === 'algs') { askList = true; selectSet(algSet); return true; } // all sets: the app's own page
     if (r.kind === 'gear') {
       const want = relNow(); // the loading screen below changes the address: remember which page was asked for
       const go = () => {
