@@ -1709,3 +1709,15 @@ html[data-theme=dark] #pre .recbox { background: #141C36; }
   .gtable td:nth-child(2) { white-space: normal; }
   .gcl { display: inline; color: var(--dim); } .gcl::after { content: ": "; }
 }
+#pre { overflow-wrap: break-word; }
+#pre > * { min-width: 0; }
+@media (max-width: 700px) { /* tables on the text pages become short lists */
+  #pre table, #pre tbody, #pre thead, #pre tr, #pre td, #pre th { display: block; width: auto; }
+  #pre thead { display: none; }
+  #pre tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  #pre td, #pre th { border: 0; padding: 2px 0; }
+  #pre td:first-child, #pre th:first-child { font-weight: 700; font-family: var(--head); letter-spacing: -.03em; }
+  #pre pre, #pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  body.flow #stage .seg { flex-wrap: wrap; } body.flow #stage .seg > * { min-width: 0; flex: 1 1 auto; max-width: 100%; }
+  .seg { max-width: 100%; }
+}

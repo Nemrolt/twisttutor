@@ -398,7 +398,7 @@
   }
   function setPlaying(on) {
     S.playing = on;
-    $('play').textContent = on ? '⏸ Pause' : '▶ Play';
+    $('play').textContent = on ? 'Pause' : 'Play';
     if (on) {
       if (S.idx >= S.moves.length) jumpTo(0);
       startMove(1);
@@ -1148,7 +1148,7 @@
     const act = el('div', 'seg');
     act.style.marginTop = '10px';
     el('button', 'btn', 'Copy', act).onclick = () => copyText(solveText(s) + (s.sc ? '   ' + s.sc.replace(/\n/g, ' ') : '') + (s.c ? '   // ' + s.c : ''), 'Copied');
-    if (T.puzzle === '3x3' && s.sc) el('button', 'btn', '📊 Analyse', act).onclick = () => { closeVideo(); analyseSolve(s.sc, '', eff(s) === Infinity ? '' : (eff(s) / 1000).toFixed(2), null); };
+    if (T.puzzle === '3x3' && s.sc) el('button', 'btn', 'Analyse', act).onclick = () => { closeVideo(); analyseSolve(s.sc, '', eff(s) === Infinity ? '' : (eff(s) / 1000).toFixed(2), null); };
     el('button', 'btn', 'Delete', act).onclick = () => {
       if (!window.confirm(tr('Delete this time?'))) return;
       r.solves.splice(r.solves.indexOf(s), 1);
@@ -1268,7 +1268,7 @@
     }
     if (T.puzzle === '3x3') { // type in the turns of a solve and see each CFOP step
       const ab = document.createElement('button'), last = r.solves[0];
-      ab.className = 'btn'; ab.textContent = '📊 Analyse a solve';
+      ab.className = 'btn'; ab.textContent = 'Analyse a solve';
       ab.title = 'Type the turns of a solve and see how long each step took';
       ab.onclick = () => analyseSolve(last && last.sc ? last.sc : '', '', last && eff(last) !== Infinity ? (eff(last) / 1000).toFixed(2) : '', null);
       wrap.appendChild(ab);
@@ -1276,7 +1276,7 @@
     const clockCourse = T.puzzle === 'Clock' && COURSES.find((c) => famOf(c) === 'Clock');
     if (clockCourse) { // the Clock has a course on the Learn page
       const cb = document.createElement('button');
-      cb.className = 'btn'; cb.textContent = '🎓 Learn to solve the Clock';
+      cb.className = 'btn'; cb.textContent = 'Learn to solve the Clock';
       cb.onclick = () => selectSet(clockCourse);
       wrap.appendChild(cb);
     }
@@ -1560,7 +1560,7 @@
       X.msg = tapWord('Scanned. Check every side against your cube and tap a sticker to correct it. Then press Solve.');
       closeVideo(); showFull();
     };
-    btn('📷 Take picture', 'go', () => take(video, video.videoWidth, video.videoHeight));
+    btn('Take picture', 'go', () => take(video, video.videoWidth, video.videoHeight));
     const back = btn('← One side back', '', () => { if (n > 0) { n--; delete faces[SCAN[n][0]]; paint(); } });
     btn('Use a photo instead', '', () => file.click());
     file.onchange = () => {
@@ -1756,7 +1756,7 @@
     };
     scanTake = take; take.cur = () => cur;
     const btn = (text, cls, fn) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = text; b.onclick = fn; seg.appendChild(b); return b; };
-    btn('📷 Take picture', 'go', () => take(video, video.videoWidth, video.videoHeight));
+    btn('Take picture', 'go', () => take(video, video.videoWidth, video.videoHeight));
     const back = btn('← One side back', '', () => { if (order.length) { cur = order.pop(); seen.pop(); paint(); } });
     btn('Use a photo instead', '', () => file.click());
     file.onchange = () => {
@@ -1860,7 +1860,7 @@
     lab.append(chk, 'Start from a solved cube (for patterns)');
     const seg2 = el('div', 'seg');
     seg2.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';
-    el('button', 'btn go', '▶ Play', seg2).onclick = () => playTyped(inp.value, chk.checked, msg);
+    el('button', 'btn go', 'Play', seg2).onclick = () => playTyped(inp.value, chk.checked, msg);
     el('button', 'btn', 'Copy link', seg2).onclick = () => {
       if (!playTyped(inp.value, chk.checked, msg)) return;
       const link = algLink(TYPED.a[0].m, chk.checked);
@@ -1890,7 +1890,7 @@
     { const tc = gearCatBy((c) => c.group === 'Timers and mats' && !/mat/i.test(c.id)); if (tc) gearLink(wrap, 'Which timer is used at competitions?', tc.id); }
     el('h2', '', 'Beginner sheet to print');
     el('p', '', 'All steps of the beginner course with their algorithms on paper, to keep next to your cube.');
-    el('button', 'btn', '🖨 Print the beginner sheet').onclick = printSheet;
+    el('button', 'btn', 'Print the beginner sheet').onclick = printSheet;
     el('h2', '', 'Cube words explained');
     el('button', 'btn', 'Open the word list').onclick = () => { openMe('help', 'words'); };
     box.appendChild(wrap);
@@ -2089,14 +2089,14 @@
   }
   function drillToggle() {
     D.running = !D.running;
-    $('play').textContent = D.running ? '⏸ Pause' : '▶ Resume';
+    $('play').textContent = D.running ? 'Pause' : 'Resume';
     if (D.running) nextRound(); else clearTimeout(D.timer);
   }
   function startDrill() {
     setPlaying(false);
     D.running = true;
     D.count = 0;
-    $('play').textContent = '⏸ Pause';
+    $('play').textContent = 'Pause';
     $('moves').textContent = '';
     buildList();
     nextRound();
@@ -2210,7 +2210,7 @@
         F.scr = false;
         clearInterval(F.tick);
         F.queue = [];
-        toast('🎉 Solved!');
+        toast('Solved!');
         active();
       }
       paintPad();
@@ -2282,18 +2282,18 @@
     const el = (tag, cls, text, to) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; (to || box).appendChild(x); return x; };
     const info = el('div', 'padinfo');
     if (F.done) {
-      const b = el('b', 'padwin', '🎉 Solved!', info);
+      const b = el('b', 'padwin', 'Solved!', info);
       b.setAttribute('role', 'status');
       el('span', '', '', info).append(el('span', '', 'Moves'), ' ', el('b', 'notr', String(F.done.n)));
       if (F.done.ms !== null) el('span', '', '', info).append(el('span', '', 'Time'), ' ', el('b', 'notr', fmtTime(F.done.ms)));
-      if (F.puz === '3x3' && F.done.ms !== null) { const d = F.done, b = el('button', 'btn', '📊 Analyse this solve', info); b.onclick = () => analyseSolve(d.scr, d.moves.join(' '), (d.ms / 1000).toFixed(2), d.at); }
+      if (F.puz === '3x3' && F.done.ms !== null) { const d = F.done, b = el('button', 'btn', 'Analyse this solve', info); b.onclick = () => analyseSolve(d.scr, d.moves.join(' '), (d.ms / 1000).toFixed(2), d.at); }
     } else {
       el('span', '', '', info).append(el('span', '', 'Moves'), ' ', el('b', 'notr', String(F.hist.length + F.queue.filter((j) => !j.undo).length - F.queue.filter((j) => j.undo).length)));
       if (F.clock) { const t = el('span', '', '', info); t.append(el('span', '', 'Time'), ' '); el('b', 'notr', F.t0 ? fmtTime(performance.now() - F.t0) : '0.00', t).id = 'padtime'; }
       el('small', '', F.scr ? (F.t0 ? 'Solve it!' : 'Scrambled. The clock starts with your first turn.') : TOUCH ? 'Drag a row of the puzzle to turn it.' : 'Drag a row of the puzzle to turn it, or use the letter keys.', info);
     }
     const act = el('div', 'seg');
-    el('button', 'btn go', '🎲 Scramble', act).onclick = () => { playScramble(); };
+    el('button', 'btn go', 'Scramble', act).onclick = () => { playScramble(); };
     const un = el('button', 'btn', '↶ Undo', act);
     un.disabled = !F.hist.length && !F.queue.length && !F.cur;
     un.onclick = playUndo;
@@ -2470,7 +2470,7 @@
     const seg = el('div', 'seg');
     seg.style.margin = '8px 0';
     const msg = el('small', 'anmsg');
-    el('button', 'btn go', '📊 Analyse', seg).onclick = () => withAnalysis(() => { if (anRun(msg)) { buildList(); collapseSheetTo(1); } });
+    el('button', 'btn go', 'Analyse', seg).onclick = () => withAnalysis(() => { if (anRun(msg)) { buildList(); collapseSheetTo(1); } });
     el('button', 'btn', 'Clear', seg).onclick = () => { A.scr = A.sol = A.time = ''; A.at = null; A.r = null; startAnalyse(); };
     const r = A.r;
     if (!r) { box.appendChild(wrap); return; }
@@ -5080,7 +5080,7 @@
       const a = document.createElement('a');
       a.className = 'vid';
       a.href = ytSearch(q); a.target = '_blank'; a.rel = 'noopener';
-      a.innerHTML = '<i>🔎</i>';
+      a.innerHTML = '<i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></i>';
       const t = document.createElement('span');
       t.textContent = label;
       a.appendChild(t);
@@ -5193,7 +5193,7 @@
     for (const q of questsToday()) if (!q.done && q.have >= q.need) { quest.done[q.k] = true; bonus.xp += 15; changed = true; toast('✔ Quest done: ' + q.text + ' · +15 XP'); }
     if (changed && quest.done.every(Boolean)) { bonus.xp += 30; toast('★ All three quests done · +30 XP'); }
     const lv = levelOf(xpNow());
-    if (bonus.lv !== undefined && lv > bonus.lv) toast('⬆ Level ' + (lv + 1) + ': ' + RANKS[lv][1]);
+    if (bonus.lv !== undefined && lv > bonus.lv) toast('Level ' + (lv + 1) + ': ' + RANKS[lv][1]);
     if (changed || bonus.lv !== lv) { bonus.lv = lv; store('tt-quest', quest); store('tt-xp', bonus); }
   }
   function useFreeze() { // exactly one day missed and a freeze in stock: the day counts
@@ -5201,7 +5201,7 @@
     const y = new Date(); y.setDate(y.getDate() - 1);
     const b = new Date(); b.setDate(b.getDate() - 2);
     const all = new Set(days.concat(freeze.used));
-    if (!all.has(dayKey()) && !all.has(dayKey(y)) && all.has(dayKey(b))) { freeze.used = freeze.used.concat(dayKey(y)).slice(-60); freeze.have--; store('tt-freeze', freeze); toast('🧊 A streak freeze saved your streak'); }
+    if (!all.has(dayKey()) && !all.has(dayKey(y)) && all.has(dayKey(b))) { freeze.used = freeze.used.concat(dayKey(y)).slice(-60); freeze.have--; store('tt-freeze', freeze); toast('A streak freeze saved your streak'); }
   }
   function streakNow() {
     const set = new Set(days.concat(freeze.used)), t = new Date();
@@ -5267,7 +5267,7 @@
   }
   function checkBadges(quiet) {
     const have = BADGES.filter((b) => b[3]()).map((b) => b[1] + '|' + b[2]);
-    if (earned && !quiet) for (const id of have) if (!earned.includes(id)) toast('🏅 New badge: ' + id.split('|')[0]);
+    if (earned && !quiet) for (const id of have) if (!earned.includes(id)) toast('New badge: ' + id.split('|')[0]);
     if (!earned || have.some((id) => !earned.includes(id))) { earned = [...new Set((earned || []).concat(have))]; store('tt-badges', earned); }
   }
   function paintStreak() {
@@ -5283,7 +5283,7 @@
     if (days[days.length - 1] !== d) {
       useFreeze();
       days.push(d); days = days.slice(-800); store('tt-days', days);
-      if (streakNow() % 7 === 0 && freeze.have < 2) { freeze.have++; store('tt-freeze', freeze); toast('🧊 Streak freeze earned'); }
+      if (streakNow() % 7 === 0 && freeze.have < 2) { freeze.have++; store('tt-freeze', freeze); toast('Streak freeze earned'); }
     }
     if (today.d !== d) today = { d, n: 0 };
     today.n++;
@@ -5416,7 +5416,7 @@
     const res = window.Duel.outcome(v, d.t), who = d.n || tr('Your friend');
     saveDuel({ id: d.id, role: 'got', p: d.p, s: d.s, mine: v, theirs: d.t, who: d.n, res, at: Date.now() });
     const w = duelWindow();
-    w.el('div', 'big ' + res, res === 'won' ? tr('You won!') + ' 🎉' : res === 'lost' ? 'You lost.' : 'A tie!');
+    w.el('div', 'big ' + res, res === 'won' ? tr('You won!') + '' : res === 'lost' ? 'You lost.' : 'A tie!');
     w.times([[tr('You'), v, res === 'won'], [who, d.t, res === 'lost']]);
     if (solve.p === 2) w.el('small', '', 'Your time includes 2 extra seconds (+2).');
     if (v === 'dnf') w.el('small', '', 'DNF: this solve does not count.');
@@ -5431,7 +5431,7 @@
     const res = window.Duel.outcome(d.t, d.f), was = duels().find((x) => x.id === d.id && x.role === 'sent');
     saveDuel(Object.assign(was || { id: d.id, role: 'sent', p: d.p, s: d.s, mine: d.t, at: Date.now() }, { theirs: d.f, who: d.n, res, back: Date.now() }));
     const w = duelWindow(), who = d.n || tr('Your friend');
-    w.el('div', 'big ' + res, res === 'won' ? tr('You won the challenge!') + ' 🎉' : res === 'lost' ? trf('{n} won. Try to beat that time!', { n: who }) : 'A tie!');
+    w.el('div', 'big ' + res, res === 'won' ? tr('You won the challenge!') + '' : res === 'lost' ? trf('{n} won. Try to beat that time!', { n: who }) : 'A tie!');
     w.times([[tr('You'), d.t, res === 'won'], [who, d.f, res === 'lost']]);
     w.big(tr('Challenge back'), () => startOwnDuel(d.p));
     w.el('small', '', 'You get a new scramble. Solve it, then send your time.');
@@ -6151,7 +6151,7 @@
       st.raf = requestAnimationFrame(tick);
     }
     function run() { if (st.raf || !st.playing || !st.seen) return; st.t0 = performance.now() - st.at; st.raf = requestAnimationFrame(tick); }
-    function label() { btn.textContent = st.playing ? '⏸ Pause' : '▶ Play'; btn.setAttribute('aria-pressed', st.playing ? 'true' : 'false'); }
+    function label() { btn.textContent = st.playing ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', st.playing ? 'true' : 'false'); }
     btn.onclick = () => { st.playing = !st.playing; label(); if (st.playing) run(); else { cancelAnimationFrame(st.raf); st.raf = 0; } };
     label();
     fig.append(cv, line, btn);
@@ -6195,7 +6195,7 @@
       st.raf = requestAnimationFrame(tick);
     }
     function run() { if (st.raf || !st.playing || !st.seen) return; st.t0 = performance.now() - st.at; st.raf = requestAnimationFrame(tick); }
-    function label() { btn.textContent = st.playing ? '⏸ Pause' : '▶ Play'; btn.setAttribute('aria-pressed', st.playing ? 'true' : 'false'); }
+    function label() { btn.textContent = st.playing ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', st.playing ? 'true' : 'false'); }
     btn.onclick = () => { st.playing = !st.playing; label(); if (st.playing) run(); else { cancelAnimationFrame(st.raf); st.raf = 0; } };
     label();
     fig.append(cv, line, btn);
@@ -6317,7 +6317,7 @@
     if (r) itemLinks(extra, 'Learn first:', r.first, fam);
     const row = el('div', 'steprow');
     el('small', '', done + ' of ' + CS.g.length + ' steps done', row);
-    if (done === CS.g.length) { const cb = el('button', 'btn', '🎓 Your certificate', row); cb.type = 'button'; cb.onclick = () => certificate(CS); }
+    if (done === CS.g.length) { const cb = el('button', 'btn', 'Your certificate', row); cb.type = 'button'; cb.onclick = () => certificate(CS); }
     // the text of the step; its pictures open on a tap
     const text = el('div', 'lesson steptext'), folds = [];
     if (g.vtop) videoButtons(text, g.vtop, null, g.vtop[0].label || 'Watch this step');
@@ -6384,7 +6384,7 @@
       if (fresh && next) { gotoStep(CS, next); return; } // on to the next step
       showNav(S.set);
       buildList();
-      if (fresh) toast('🎉 You finished this course!');
+      if (fresh) toast('You finished this course!');
     };
     const after = el('div', 'setinfo courseend', '', end);
     if (r) itemLinks(after, 'After this course', r.next, fam);
@@ -6470,7 +6470,7 @@
       bar.innerHTML = '<i style="width:' + Math.round(100 * done / CS.g.length) + '%"></i>';
       const count = document.createElement('small');
       count.textContent = done + ' of ' + CS.g.length + ' steps done';
-      if (done === CS.g.length) { const cb2 = document.createElement('button'); cb2.className = 'btn'; cb2.textContent = '🎓 Your certificate'; cb2.style.margin = '8px 0'; cb2.onclick = () => certificate(CS); setTimeout(() => count.after(cb2)); }
+      if (done === CS.g.length) { const cb2 = document.createElement('button'); cb2.className = 'btn'; cb2.textContent = 'Your certificate'; cb2.style.margin = '8px 0'; cb2.onclick = () => certificate(CS); setTimeout(() => count.after(cb2)); }
       wrap.append(bar, count);
       const extra = document.createElement('div');
       for (const t of CS.intro.slice(1)) para(t, extra);
@@ -6484,7 +6484,7 @@
       if (extra.childNodes.length) {
         const fk = 'intro|' + (CS.id || 'Beginner'), fold = document.createElement('button'), open = openFold.has(fk);
         fold.className = 'fold';
-        fold.textContent = CS.v ? 'More about this course · ▶ Videos' : 'More about this course';
+        fold.textContent = CS.v ? 'More about this course · Videos' : 'More about this course';
         fold.setAttribute('aria-expanded', open ? 'true' : 'false');
         extra.hidden = !open;
         fold.onclick = () => { const now = extra.hidden; extra.hidden = !now; fold.setAttribute('aria-expanded', now ? 'true' : 'false'); if (now) openFold.add(fk); else openFold.delete(fk); };
@@ -6566,7 +6566,7 @@
         $('list').scrollTop = top;
         if (!fresh) return;
         const next = CS.g[CS.g.indexOf(g) + 1], heads = [...document.querySelectorAll('#cases h2')]; // on to the next step
-        if (!next) toast('🎉 You finished this course!');
+        if (!next) toast('You finished this course!');
         else { const h = heads.find((x) => x._g === next); if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
       };
       foot.appendChild(ok);
