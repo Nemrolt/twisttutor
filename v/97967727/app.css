@@ -1850,3 +1850,19 @@ body.flow #casetabs { display: block; }
 .fcsets select { min-width: 0; width: 220px; }
 @media (max-width: 700px) { .fcsets .btn { flex: 1 1 40%; padding: 8px 12px; } .fcsets select { flex: 1 1 100%; width: 100%; } }
 #cases .solver .seg.back .btn:last-child { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+
+/* ---------- top bar: nothing may lie on top of anything else, at any width ---------- */
+#langhint a { min-width: 0; flex: 0 1 auto; }
+#langhint button { flex: none; }
+@media (min-width: 701px) {
+  #sets { flex: none; margin-right: auto; }
+  #langhint { margin-left: 0; }
+}
+@media (min-width: 701px) and (max-width: 1340px) { header { gap: 24px; } #sets { gap: 22px; } header > #streak + #langbtn { margin-left: 0; } }
+@media (min-width: 701px) and (max-width: 1180px) { #langbtn span { display: none; } header { gap: 18px; } #sets { gap: 18px; } }
+@media (min-width: 701px) and (max-width: 1000px) { #find span { display: none; } #find > svg { display: block; } .tab { font-size: 17px; } #logo img { margin-right: 8px; } }
+@media (max-width: 700px) { #langhint { margin-left: 0; font-size: 13px; } #langhint a { padding: 6px; } #langhint button { padding: 4px 4px; } }
+@media (max-width: 420px) { #find span { display: none; } #find > svg { display: block; } }
+@media (min-width: 701px) and (max-width: 840px) { header { gap: 12px; } #sets { gap: 14px; } }
+@media (max-width: 400px) { html.tt-hint #streak { display: none; } }
+@media (max-width: 400px) { header { gap: 6px; } #streak { padding: 4px 7px; font-size: 13px; } #logo { font-size: 15px; } #logo img { width: 30px; height: 30px; margin-right: 6px; } #find, #langbtn { min-width: 40px; } }

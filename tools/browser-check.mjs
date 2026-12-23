@@ -77,7 +77,7 @@ async function visit(c) {
   await S('Runtime.enable'); await S('Network.enable'); await S('Page.enable'); await S('Log.enable');
   await S('Network.setCacheDisabled', { cacheDisabled: true });
   await S('Network.setBypassServiceWorker', { bypass: !c.useSW }); // measure what really comes over the network
-  await S('Emulation.setDeviceMetricsOverride', c.phone ? PHONE : DESK);
+  await S('Emulation.setDeviceMetricsOverride', c.metrics || (c.phone ? PHONE : DESK));
   if (c.phone) await S('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   if (c.locale) { const ua = (await send('Browser.getVersion')).userAgent.replace('HeadlessChrome', 'Chrome'); await S('Emulation.setUserAgentOverride', { userAgent: ua, acceptLanguage: c.locale + ',en;q=0.5' }); }
   if (c.slow) await S('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 }); // "slow 4G"
@@ -155,6 +155,12 @@ function cases(origin, base) {
       steps: [{ name: 'tool shown', wait: "!!window.TT_SEO && !document.documentElement.classList.contains('tt-loading')" },
         { name: 'visible text', check: `(function(){var f=document.getElementById('foot');var n=document.body.innerText.length-(f?f.innerText.length:0);return n <= ${max} || 'text ' + n + ' > ${max}';})()` },
         { name: 'no link list', check: "(function(){var n=[].filter.call(document.querySelectorAll('main a[href], #page a[href]'),function(e){return e.offsetHeight>0;}).length;return n <= 6 || n + ' links';})()" }] });
+  }
+  // the top bar: nothing lies on top of anything else and nothing sticks out, with a long streak number, with and without the language hint
+  const BAR = "(function(){var st=document.getElementById('streak');st.style.display='';st.innerHTML='<b>128</b>';st.classList.add('lit');var head=document.querySelector('header'),find=document.getElementById('find');if(HINT&&!document.getElementById('langhint')){var box=document.createElement('span'),go=document.createElement('a'),no=document.createElement('button');box.id='langhint';go.href='#';go.textContent='Auf Deutsch weiter';no.textContent='x';box.appendChild(go);box.appendChild(no);head.insertBefore(box,find);document.documentElement.classList.add('tt-hint');}var els=[].filter.call(document.querySelectorAll('header > *, header #sets > *'),function(e){if(e.id==='sets')return false;var n=e.closest('#sets');if(n&&getComputedStyle(n).position==='fixed')return false;return e.getBoundingClientRect().width>0;});var bad=[];for(var i=0;i<els.length;i++){var a=els[i].getBoundingClientRect();if(a.right>innerWidth+1||a.left<-1)bad.push((els[i].id||els[i].textContent.trim())+' outside');for(var j=i+1;j<els.length;j++){var c=els[j].getBoundingClientRect();if(Math.min(a.right,c.right)-Math.max(a.left,c.left)>1&&Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top)>1)bad.push((els[i].id||els[i].textContent.trim())+' on '+(els[j].id||els[j].textContent.trim()));}}if(document.documentElement.scrollWidth>innerWidth+1)bad.push('page '+document.documentElement.scrollWidth+' wide');return bad.length?bad.join('; '):true;})()";
+  for (const w of [320, 360, 375, 390, 701, 901, 1024, 1100]) for (const hint of [true, false]) for (const path of ['', '3x3/beginner/1-white-cross/']) {
+    list.push({ name: `${base} top bar at ${w} px${hint ? ' with the language hint' : ''} (${path || 'home'})`, url: u(path), phone: w < 700, metrics: { width: w, height: 844, deviceScaleFactor: 1, mobile: w < 700 }, storage: { 'tt-lang': 'en' }, ready: appUp,
+      steps: [{ name: 'app shown', wait: "!!window.TT_SEO && !document.documentElement.classList.contains('tt-loading')" }, { name: 'nothing overlaps', check: BAR.replace('HINT', String(hint)) }] });
   }
   // the home stays short: what is on it after the start is the app's own screen, never a block of pre-made text under it.
   // (limits: today about 450 characters for a first visit and 250 for a returning one; a new long block is 1000 and more)
