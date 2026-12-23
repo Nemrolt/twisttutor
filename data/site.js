@@ -254,7 +254,10 @@
     'It sees which page is opened, which site you came from, your browser, your system and your country. It uses no cookies, saves nothing in your browser and does not follow you to other sites. Cloudflare says it does not collect personal data.',
     'Videos come from YouTube. A video loads only after you tap it. Then YouTube receives your IP address and may set its own cookies.',
     'One exception: on the world record page, the preview picture of the video comes from YouTube (Google). When this picture loads, YouTube receives your IP address. The video itself loads only after you tap it.',
+    "The maker of TwistMentor also uses a tool that works with the YouTube API Services. This tool is not part of the website. It does not read, save or share any data about visitors of this website.",
+    "For everything that comes from YouTube, the YouTube Terms of Service (https://www.youtube.com/t/terms) and the Google Privacy Policy (https://policies.google.com/privacy) apply.",
     'Reporting a mistake opens GitHub, where you need a free account. What you write there is public.',
+    "Questions about privacy? Write to us through the Contact page.",
   ];
   root.TT_SITE = { NOTE, WORDS, PRIVACY, SETS, ALGSETS, BEGIN, EXTRA, MORE, COURSES, PATH, PATH_OF, METHOD_INFO, COURSE_PATH, CPATH_OF, FAMS, LEARN_FAMS, famOf };
 })(typeof window !== 'undefined' ? window : globalThis);

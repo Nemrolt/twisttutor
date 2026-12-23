@@ -1,4 +1,7 @@
 window.TT_LANG = {
+ "The maker of TwistMentor also uses a tool that works with the YouTube API Services. This tool is not part of the website. It does not read, save or share any data about visitors of this website.": "TwistMentor 的制作者还使用一个与 YouTube API Services 配合的工具。这个工具不是网站的一部分。它不读取、不保存、也不分享本网站访客的任何数据。",
+ "For everything that comes from YouTube, the YouTube Terms of Service (https://www.youtube.com/t/terms) and the Google Privacy Policy (https://policies.google.com/privacy) apply.": "凡是来自 YouTube 的内容,都适用 YouTube 服务条款 (https://www.youtube.com/t/terms) 和 Google 隐私权政策 (https://policies.google.com/privacy)。",
+ "Questions about privacy? Write to us through the Contact page.": "对隐私有疑问?请通过联系页面写信给我们。",
  "Press 2, then a letter: only the second layer of that side turns.": "先按 2,再按一个字母:只转那一面的第二层。",
  "Press 3, then a letter: only the third layer turns.": "先按 3,再按一个字母:只转第三层。",
  "Press 2, then a letter: only the tip turns.": "先按 2,再按一个字母:只转尖角。",

@@ -1,4 +1,7 @@
 window.TT_LANG = {
+ "The maker of TwistMentor also uses a tool that works with the YouTube API Services. This tool is not part of the website. It does not read, save or share any data about visitors of this website.": "Người làm TwistMentor còn dùng một công cụ hoạt động với YouTube API Services. Công cụ này không phải là một phần của trang web. Nó không đọc, lưu hay chia sẻ dữ liệu nào về người xem trang web này.",
+ "For everything that comes from YouTube, the YouTube Terms of Service (https://www.youtube.com/t/terms) and the Google Privacy Policy (https://policies.google.com/privacy) apply.": "Với mọi thứ đến từ YouTube, Điều khoản dịch vụ của YouTube (https://www.youtube.com/t/terms) và Chính sách quyền riêng tư của Google (https://policies.google.com/privacy) được áp dụng.",
+ "Questions about privacy? Write to us through the Contact page.": "Có câu hỏi về quyền riêng tư? Hãy viết cho chúng tôi qua trang Liên hệ.",
  "Press 2, then a letter: only the second layer of that side turns.": "Bấm 2, rồi bấm một chữ cái: chỉ lớp thứ hai của mặt đó xoay.",
  "Press 3, then a letter: only the third layer turns.": "Bấm 3, rồi bấm một chữ cái: chỉ lớp thứ ba xoay.",
  "Press 2, then a letter: only the tip turns.": "Bấm 2, rồi bấm một chữ cái: chỉ phần đỉnh xoay.",

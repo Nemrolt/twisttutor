@@ -1,4 +1,7 @@
 window.TT_LANG = {
+ "The maker of TwistMentor also uses a tool that works with the YouTube API Services. This tool is not part of the website. It does not read, save or share any data about visitors of this website.": "O autor do TwistMentor também usa uma ferramenta que trabalha com os YouTube API Services. Essa ferramenta não faz parte do site. Ela não lê, salva nem compartilha dados sobre os visitantes deste site.",
+ "For everything that comes from YouTube, the YouTube Terms of Service (https://www.youtube.com/t/terms) and the Google Privacy Policy (https://policies.google.com/privacy) apply.": "Para tudo o que vem do YouTube valem os Termos de Serviço do YouTube (https://www.youtube.com/t/terms) e a Política de Privacidade do Google (https://policies.google.com/privacy).",
+ "Questions about privacy? Write to us through the Contact page.": "Dúvidas sobre privacidade? Escreva para nós pela página de contato.",
  "Press 2, then a letter: only the second layer of that side turns.": "Aperte 2 e depois uma letra: só a segunda camada desse lado gira.",
  "Press 3, then a letter: only the third layer turns.": "Aperte 3 e depois uma letra: só a terceira camada gira.",
  "Press 2, then a letter: only the tip turns.": "Aperte 2 e depois uma letra: só a ponta gira.",

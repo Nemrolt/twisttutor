@@ -1,4 +1,7 @@
 window.TT_LANG = {
+ "The maker of TwistMentor also uses a tool that works with the YouTube API Services. This tool is not part of the website. It does not read, save or share any data about visitors of this website.": "TwistMentor の作者は、YouTube API Services を使うツールも利用しています。このツールはサイトの一部ではありません。このサイトの訪問者のデータを読んだり、保存したり、共有したりしません。",
+ "For everything that comes from YouTube, the YouTube Terms of Service (https://www.youtube.com/t/terms) and the Google Privacy Policy (https://policies.google.com/privacy) apply.": "YouTube から来るものすべてに、YouTube 利用規約 (https://www.youtube.com/t/terms) と Google プライバシーポリシー (https://policies.google.com/privacy) が適用されます。",
+ "Questions about privacy? Write to us through the Contact page.": "プライバシーについて質問がありますか?お問い合わせページからご連絡ください。",
  "Press 2, then a letter: only the second layer of that side turns.": "2 を押してから文字を押すと、その面の2層目だけが回ります。",
  "Press 3, then a letter: only the third layer turns.": "3 を押してから文字を押すと、3層目だけが回ります。",
  "Press 2, then a letter: only the tip turns.": "2 を押してから文字を押すと、先っぽだけが回ります。",

@@ -1,4 +1,7 @@
 window.TT_LANG = {
+ "The maker of TwistMentor also uses a tool that works with the YouTube API Services. This tool is not part of the website. It does not read, save or share any data about visitors of this website.": "TwistMentor के निर्माता एक ऐसा टूल भी इस्तेमाल करते हैं जो YouTube API Services के साथ काम करता है। यह टूल वेबसाइट का हिस्सा नहीं है। यह इस वेबसाइट के आगंतुकों का कोई डेटा नहीं पढ़ता, सहेजता या साझा करता।",
+ "For everything that comes from YouTube, the YouTube Terms of Service (https://www.youtube.com/t/terms) and the Google Privacy Policy (https://policies.google.com/privacy) apply.": "YouTube से आने वाली हर चीज़ पर YouTube की सेवा की शर्तें (https://www.youtube.com/t/terms) और Google की गोपनीयता नीति (https://policies.google.com/privacy) लागू होती हैं।",
+ "Questions about privacy? Write to us through the Contact page.": "गोपनीयता के बारे में सवाल? संपर्क पेज से हमें लिखें।",
  "Press 2, then a letter: only the second layer of that side turns.": "2 दबाएँ, फिर एक अक्षर: उस तरफ़ की केवल दूसरी परत घूमती है।",
  "Press 3, then a letter: only the third layer turns.": "3 दबाएँ, फिर एक अक्षर: केवल तीसरी परत घूमती है।",
  "Press 2, then a letter: only the tip turns.": "2 दबाएँ, फिर एक अक्षर: केवल नोक घूमती है।",
