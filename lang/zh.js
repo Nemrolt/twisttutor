@@ -1,4 +1,11 @@
 window.TT_LANG = {
+ "Press 2, then a letter: only the second layer of that side turns.": "先按 2,再按一个字母:只转那一面的第二层。",
+ "Press 3, then a letter: only the third layer turns.": "先按 3,再按一个字母:只转第三层。",
+ "Press 2, then a letter: only the tip turns.": "先按 2,再按一个字母:只转尖角。",
+ "More keys:": "更多按键:",
+ "Which set are you learning?": "你在学哪一组?",
+ "Choose a set. Then scan your cube with the camera or tap its colours.": "选一组。然后用相机扫描你的魔方,或点选它的颜色。",
+ "More sets": "更多组",
  "Use my camera": "用我的相机",
  "Show an example": "看一个例子",
  "Newest on the right. Shorter is faster. Your best is yellow.": "最新的在右边。越短越快。你的最好成绩是黄色。",

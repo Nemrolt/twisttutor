@@ -1,4 +1,11 @@
 window.TT_LANG = {
+ "Press 2, then a letter: only the second layer of that side turns.": "2 दबाएँ, फिर एक अक्षर: उस तरफ़ की केवल दूसरी परत घूमती है।",
+ "Press 3, then a letter: only the third layer turns.": "3 दबाएँ, फिर एक अक्षर: केवल तीसरी परत घूमती है।",
+ "Press 2, then a letter: only the tip turns.": "2 दबाएँ, फिर एक अक्षर: केवल नोक घूमती है।",
+ "More keys:": "और कुंजियाँ:",
+ "Which set are you learning?": "आप कौन सा सेट सीख रहे हैं?",
+ "Choose a set. Then scan your cube with the camera or tap its colours.": "एक सेट चुनें। फिर कैमरे से अपना क्यूब स्कैन करें या उसके रंगों पर टैप करें।",
+ "More sets": "और सेट",
  "Use my camera": "मेरा कैमरा इस्तेमाल करें",
  "Show an example": "एक उदाहरण दिखाएँ",
  "Newest on the right. Shorter is faster. Your best is yellow.": "सबसे नया दाईं ओर है। छोटा मतलब तेज़। आपका सबसे अच्छा समय पीला है।",

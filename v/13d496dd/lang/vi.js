@@ -1,4 +1,11 @@
 window.TT_LANG = {
+ "Press 2, then a letter: only the second layer of that side turns.": "Bấm 2, rồi bấm một chữ cái: chỉ lớp thứ hai của mặt đó xoay.",
+ "Press 3, then a letter: only the third layer turns.": "Bấm 3, rồi bấm một chữ cái: chỉ lớp thứ ba xoay.",
+ "Press 2, then a letter: only the tip turns.": "Bấm 2, rồi bấm một chữ cái: chỉ phần đỉnh xoay.",
+ "More keys:": "Phím khác:",
+ "Which set are you learning?": "Bạn đang học bộ nào?",
+ "Choose a set. Then scan your cube with the camera or tap its colours.": "Chọn một bộ. Rồi quét khối rubik bằng máy ảnh hoặc chạm vào các màu.",
+ "More sets": "Thêm bộ",
  "Use my camera": "Dùng máy ảnh của mình",
  "Show an example": "Xem một ví dụ",
  "Newest on the right. Shorter is faster. Your best is yellow.": "Mới nhất ở bên phải. Ngắn hơn là nhanh hơn. Thời gian tốt nhất của bạn màu vàng.",

@@ -2285,6 +2285,7 @@
     return null;
   }
   const PAD_WORDS = { R: 'Right side up', "R'": 'Right side down', U: 'Top to the left', "U'": 'Top to the right', F: 'Front to the right', "F'": 'Front to the left', L: 'Left side down', "L'": 'Left side up', D: 'Bottom to the right', "D'": 'Bottom to the left', B: 'Back to the left', "B'": 'Back to the right' };
+  const MEGA_KEYS = { Q: 'BL', E: 'BR', A: 'DL', C: 'DBR', Z: 'DBL', X: 'DB', B: 'Bo' }; // free play: keys for the Megaminx faces whose names have two letters
   function paintPad() {
     const box = $('pad');
     if (!F.on) { box.textContent = ''; return; }
@@ -2360,6 +2361,10 @@
       p.append(el('b', 'notr', keysText), ' ');
       el('span', '', F.puz === 'Square-1' ? 'U turns the top one step, D the bottom one step, / is the slash. Hold Shift for the other way. Backspace undoes the last turn.'
         : "Press a letter to turn that side. Hold Shift for the other way ('). Backspace undoes the last turn.", p);
+      if (F.puz === '4x4' || F.puz === '5x5' || F.puz === '6x6') el('p', '', 'Press 2, then a letter: only the second layer of that side turns.' );
+      if (F.puz === '5x5' || F.puz === '6x6') el('p', '', 'Press 3, then a letter: only the third layer turns.');
+      if (F.puz === 'Pyraminx') el('p', '', 'Press 2, then a letter: only the tip turns.');
+      if (F.puz === 'Megaminx') { const q = el('p'); q.append(el('span', '', 'More keys:'), ' ', el('b', 'notr', Object.entries(MEGA_KEYS).map(([k, v]) => k + ' = ' + v).join(', '))); }
     }
     el('h2', '', 'What the letters mean');
     if (F.puz === 'Square-1') el('p', '', '(1,0) turns the top one step clockwise, as seen from above. (0,1) turns the bottom one step clockwise, as seen from below. 3 is a quarter turn, a minus sign turns the other way. / turns the right half half a turn. Step 1 of the Square-1 course shows each move.');
@@ -3586,6 +3591,22 @@
       a.href = homeLink(); a.textContent = tr('Back to the app');
       pre.append(h, p, a);
     }
+    if (!notFound && pre && path === 'find-my-case/' && !pre.querySelector('.fcstart')) { // the tool starts right here: choose a set, then scan or enter the cube
+      const box = document.createElement('div'), h = document.createElement('h2'), p = document.createElement('p'), row = document.createElement('div'), sel = document.createElement('select');
+      box.className = 'fcstart'; row.className = 'fcsets';
+      h.textContent = tr('Which set are you learning?');
+      p.textContent = tr('Choose a set. Then scan your cube with the camera or tap its colours.');
+      const sets = FIND_SETS.map((id) => ALGSETS.find((x) => x.id === id)).filter(Boolean), top = ['F2L', 'OLL', 'PLL', '2-Look-OLL', '2-Look-PLL'];
+      for (const s of sets.filter((x) => top.includes(x.id))) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn go notr'; b.textContent = tr(itemLabel(s)); b.onclick = () => startFind(s); row.appendChild(b); }
+      sel.setAttribute('aria-label', tr('More sets'));
+      sel.appendChild(new Option(tr('More sets'), ''));
+      for (const s of sets.filter((x) => !top.includes(x.id))) sel.appendChild(new Option(tr(itemLabel(s)), s.id));
+      sel.onchange = () => { const s = sets.find((x) => x.id === sel.value); if (s) startFind(s); };
+      row.appendChild(sel);
+      box.append(h, p, row);
+      const after = pre.querySelector('h1 ~ h2');
+      if (after) after.before(box); else pre.appendChild(box);
+    }
     showPage('static');
   }
   const itemLink = (set) => (RT ? atPath(COURSES.includes(set) ? RT.coursePath(set) : RT.setPath(set)) : location.origin + location.pathname + '#' + (COURSES.includes(set) ? 'course' : 'set') + '=' + encodeURIComponent(set.id || 'Beginner'));
@@ -3761,7 +3782,7 @@
         const b = el('button', 'settile', '', tiles), cv = el('canvas', '', '', b), r = PATH_OF[a.id], all = [].concat(...a.g.map((g) => g.c)), got = all.filter((k) => stat[favKey(k)] === 'learned').length;
         b.type = 'button';
         cv._kase = all[0];
-        if (all[0]) setTimeout(() => { try { drawThumb(cv); } catch (e) { /* the picture stays empty */ } }, 0);
+        cv._px = 140; if (all[0]) setTimeout(() => { try { drawThumb(cv); } catch (e) { /* the picture stays empty */ } }, 0);
         el('b', 'notr', tr(a.n), b);
         el('em', '', got ? got + ' of ' + all.length + ' learned' : all.length === 1 ? '1 case' : all.length + ' cases', b);
         if (r) el('small', '', r.line, b);
@@ -6125,7 +6146,7 @@
   let observer = null;
   function drawThumb(cv) {
     if (cv._fr) { drawLessonPic(cv); return; }
-    const kase = cv._kase, dpr = window.devicePixelRatio || 1, size = 80;
+    const kase = cv._kase, dpr = window.devicePixelRatio || 1, size = cv._px || 80;
     cv.width = cv.height = size * dpr;
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -6468,7 +6489,7 @@
     if (RET && RET.to === S.set) courseBackBar(box);
     document.body.classList.toggle('entering', S.set === FULL && !X.result);
     { // the name of the tool on top of its panel
-      const hd = S.set === FULL ? (X.result ? null : ['My cube is mixed up', 'Show me your cube and I tell you the moves, one by one.']) : S.set === SOLVER ? ['Only the cross'] : S.set === DRILL ? ['Move practice'] : S.set === PLAY ? ['Free play'] : S.set === GUIDE ? ['Guides'] : null;
+      const hd = S.set === FULL ? (X.result ? null : FIND.set ? ['Find my case'] : ['My cube is mixed up', 'Show me your cube and I tell you the moves, one by one.']) : S.set === SOLVER ? ['Only the cross'] : S.set === DRILL ? ['Move practice'] : S.set === PLAY ? ['Free play'] : S.set === GUIDE ? ['Guides'] : null;
       if (hd && S.set === FULL) setTimeout(() => { // the camera first, and an example to see how it works
         const lead = box.querySelector('.toollead'); if (!lead || box.querySelector('.camrow')) return;
         const rowc = document.createElement('div'), cam = document.createElement('button'), ex = document.createElement('button');
@@ -6932,6 +6953,16 @@
       if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'SELECT') return;
       if (e.code === 'Backspace') { e.preventDefault(); playUndo(); return; }
       const m = /^Key([A-Z])$/.exec(e.code), L = m && m[1], keysOf = { '3x3': 'RLUDFBMES', '2x2': 'RLUDFB', '4x4': 'RLUDFB', '5x5': 'RLUDFB', '6x6': 'RLUDFB', Pyraminx: 'ULRB', Skewb: 'RULB', Megaminx: 'UFRLD' };
+      // 2 or 3 before a letter: an inner layer of a big cube (2R, 3R), or a tip of the Pyraminx (2 then U = u)
+      const deep = { '4x4': 2, '5x5': 3, '6x6': 3, Pyraminx: 2 }[F.puz] || 1, dg = /^(?:Digit|Numpad)([1-3])$/.exec(e.code);
+      if (dg && deep > 1) { e.preventDefault(); F.layer = Math.min(deep, +dg[1]); return; }
+      if (F.puz === 'Megaminx' && L && MEGA_KEYS[L]) { e.preventDefault(); playText(MEGA_KEYS[L] + (e.shiftKey ? "'" : '')); return; }
+      if (L && (F.layer || 1) > 1 && keysOf[F.puz] && keysOf[F.puz].includes(L)) {
+        e.preventDefault();
+        playText((F.puz === 'Pyraminx' ? L.toLowerCase() : F.layer + L) + (e.shiftKey ? "'" : ''));
+        F.layer = 1;
+        return;
+      }
       if (F.puz === 'Square-1') { // U and D turn the top and bottom one step, Shift the other way; the slash key is the slash
         const t = e.key === '/' || e.code === 'Slash' || e.code === 'NumpadDivide' ? '/' : L === 'U' ? (e.shiftKey ? '(-1,0)' : '(1,0)') : L === 'D' ? (e.shiftKey ? '(0,-1)' : '(0,1)') : '';
         if (t) { e.preventDefault(); playText(t); }

@@ -1,4 +1,11 @@
 window.TT_LANG = {
+ "Press 2, then a letter: only the second layer of that side turns.": "2 を押してから文字を押すと、その面の2層目だけが回ります。",
+ "Press 3, then a letter: only the third layer turns.": "3 を押してから文字を押すと、3層目だけが回ります。",
+ "Press 2, then a letter: only the tip turns.": "2 を押してから文字を押すと、先っぽだけが回ります。",
+ "More keys:": "ほかのキー:",
+ "Which set are you learning?": "どのセットを学んでいますか?",
+ "Choose a set. Then scan your cube with the camera or tap its colours.": "セットを選びます。次にカメラでキューブをスキャンするか、色をタップします。",
+ "More sets": "ほかのセット",
  "Use my camera": "カメラを使う",
  "Show an example": "例を見る",
  "Newest on the right. Shorter is faster. Your best is yellow.": "新しいものが右です。短いほど速いです。ベストは黄色です。",

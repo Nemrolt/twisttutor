@@ -1839,3 +1839,14 @@ body.flow #casetabs { display: block; }
 #casetabs .stepcases .card { padding: 8px 6px 10px; font-size: 15px; }
 #casetabs .stepcases .card canvas { width: 76px; height: 76px; margin-bottom: 4px; }
 @media (max-width: 700px) { #casetabs .stepcases { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); } }
+
+/* Find my case page: the tool starts here */
+.fcstart { margin: 34px 0 44px; padding: 34px 0 38px; background: #FFD14A; box-shadow: 0 0 0 100vmax #FFD14A; clip-path: inset(0 -100vmax); color: #0E1424; }
+#pre .fcstart h2 { margin: 0 0 8px; color: #0E1424; }
+#pre .fcstart p { margin: 0 0 20px; color: #0E1424; font-size: 19px; }
+.fcsets { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.fcsets .btn { min-height: 56px; padding: 8px 26px; font-size: 18px; font-weight: 700; background: #0B1020; border-color: #0B1020; color: #fff; }
+.fcsets select { min-height: 56px; max-width: 100%; padding: 8px 14px; font: inherit; font-size: 17px; border: 2px solid #0E1424; border-radius: 28px; background: transparent; color: #0E1424; }
+.fcsets select { min-width: 0; width: 220px; }
+@media (max-width: 700px) { .fcsets .btn { flex: 1 1 40%; padding: 8px 12px; } .fcsets select { flex: 1 1 100%; width: 100%; } }
+#cases .solver .seg.back .btn:last-child { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }

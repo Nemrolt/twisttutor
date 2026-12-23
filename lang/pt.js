@@ -1,4 +1,11 @@
 window.TT_LANG = {
+ "Press 2, then a letter: only the second layer of that side turns.": "Aperte 2 e depois uma letra: só a segunda camada desse lado gira.",
+ "Press 3, then a letter: only the third layer turns.": "Aperte 3 e depois uma letra: só a terceira camada gira.",
+ "Press 2, then a letter: only the tip turns.": "Aperte 2 e depois uma letra: só a ponta gira.",
+ "More keys:": "Mais teclas:",
+ "Which set are you learning?": "Qual conjunto você está aprendendo?",
+ "Choose a set. Then scan your cube with the camera or tap its colours.": "Escolha um conjunto. Depois escaneie seu cubo com a câmera ou toque nas cores.",
+ "More sets": "Mais conjuntos",
  "Use my camera": "Usar minha câmera",
  "Show an example": "Mostrar um exemplo",
  "Newest on the right. Shorter is faster. Your best is yellow.": "O mais novo fica à direita. Mais curto é mais rápido. Seu melhor tempo é amarelo.",
