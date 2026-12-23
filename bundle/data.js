@@ -2418,7 +2418,7 @@ const PRIVACY = [
 "YouTube Terms of Service: https://www.youtube.com/t/terms",
 "Google Privacy Policy: https://policies.google.com/privacy",
 'Reporting a mistake opens GitHub, where you need a free account. What you write there is public.',
-"Questions about privacy? Write to us through the Contact page.",
+"Questions about this privacy policy: phillipottiger01@gmail.com",
 ];
 root.TT_SITE = { NOTE, WORDS, PRIVACY, SETS, ALGSETS, BEGIN, EXTRA, MORE, COURSES, PATH, PATH_OF, METHOD_INFO, COURSE_PATH, CPATH_OF, FAMS, LEARN_FAMS, famOf };
 })(typeof window !== 'undefined' ? window : globalThis);
