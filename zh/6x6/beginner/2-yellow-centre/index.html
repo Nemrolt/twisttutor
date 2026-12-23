@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="6x6教程第2步：目标：顶上是黄色中心，底下的白色中心还是完整的。黄色总是在白色的对面。 先看一看：顶面的中间已经全是黄色了吗？那这一步就已经完成了。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/6x6/beginner/2-yellow-centre/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,41 +41,48 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/8106af21/lang/zh.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/db0631e2/lang/zh.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../zh/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../../zh/">首页</a> › <a href="../../../../zh/6x6/">6x6</a> › <a href="../../../../zh/6x6/beginner/">6x6 教程</a> › <span aria-current="page">黄色中心：6x6 教程第2步</span></nav><h1>黄色中心：6x6 教程第2步</h1><p>目标：顶上是黄色中心，底下的白色中心还是完整的。黄色总是在白色的对面。</p><p>先看一看：顶面的中间已经全是黄色了吗？那这一步就已经完成了。</p><p>拿好魔方，让白色在底下。一直让它留在那里。</p><p>黄色条的拼法和白色一样：竖在前面的一列里。</p><p>但是只做 3R 会弄乱白色中心。所以每次都做 3 步：3R（上去），U2（顶层转），3R'（白色回来）。这 3 步的名字叫“电梯”。</p><p>电梯会把前面正中间右边紧挨着的一列和顶面正中间左边紧挨着的一列互换。右边一列的电梯是 2R U2 2R'。它把这一列和顶面的左边一列互换。</p><p>小心：电梯也会把顶面的一列带下来。所以做电梯之前，先转顶层（U），让已经有黄色条的一列正好在你的新条上面。这样新条会落到空的那一列，没有黄色条会下来。</p><p>在例子里：3U 和 F 在中间旁边拼出一根条，3R U2 3R' 用电梯把它送上去。然后 3D 和 F' 在那里拼出下一根条。U2 把做好的条放到它上面，再做一次电梯。</p><p>还没上去的条也要让它竖着。这样电梯就不会弄乱它们。</p><p>然后是外边的列：在例子里，2D 和 3U 把 2 块带到右边一列，2R U2 2R' 用电梯把条送上去。最后一根条从后面来：2D2，F'，然后 U2 和电梯。</p><p>你需要的一个黄色块卡在顶上错的位置？把它拿出来：只把它那一列转下来，转前面（F）让这块离开那一列，再把那一列转回上去。白色又完整了，这块也到了前面。</p><p>在动画里看完整的过程。黄色中心完成了。</p>
 <div class="pics"><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-1.svg" alt="目标" width="72" height="72" loading="lazy" decoding="async"><figcaption>目标</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-2.svg" alt="之前" width="72" height="72" loading="lazy" decoding="async"><figcaption>之前</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-3.svg" alt="3R：上去，白色乱了" width="72" height="72" loading="lazy" decoding="async"><figcaption>3R：上去，白色乱了</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-4.svg" alt="U2：顶层转" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2：顶层转</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-5.svg" alt="3R'：白色回来了" width="72" height="72" loading="lazy" decoding="async"><figcaption>3R'：白色回来了</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-6.svg" alt="这 2 列互换" width="72" height="72" loading="lazy" decoding="async"><figcaption>这 2 列互换</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-7.svg" alt="还有这 2 块" width="72" height="72" loading="lazy" decoding="async"><figcaption>还有这 2 块</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-8.svg" alt="上面有条：不是这里" width="72" height="72" loading="lazy" decoding="async"><figcaption>上面有条：不是这里</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-9.svg" alt="U2：条在上面" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2：条在上面</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-10.svg" alt="电梯：都到顶上" width="72" height="72" loading="lazy" decoding="async"><figcaption>电梯：都到顶上</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-11.svg" alt="右面一根条" width="72" height="72" loading="lazy" decoding="async"><figcaption>右面一根条</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-12.svg" alt="3U" width="72" height="72" loading="lazy" decoding="async"><figcaption>3U</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-13.svg" alt="在前面" width="72" height="72" loading="lazy" decoding="async"><figcaption>在前面</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-14.svg" alt="F：竖起来" width="72" height="72" loading="lazy" decoding="async"><figcaption>F：竖起来</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-15.svg" alt="下一根条" width="72" height="72" loading="lazy" decoding="async"><figcaption>下一根条</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-16.svg" alt="3D" width="72" height="72" loading="lazy" decoding="async"><figcaption>3D</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-17.svg" alt="在前面" width="72" height="72" loading="lazy" decoding="async"><figcaption>在前面</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-18.svg" alt="F'：竖起来" width="72" height="72" loading="lazy" decoding="async"><figcaption>F'：竖起来</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-19.svg" alt="右边一列有 2 块" width="72" height="72" loading="lazy" decoding="async"><figcaption>右边一列有 2 块</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-20.svg" alt="2D：这一列有 3 块" width="72" height="72" loading="lazy" decoding="async"><figcaption>2D：这一列有 3 块</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-21.svg" alt="3U" width="72" height="72" loading="lazy" decoding="async"><figcaption>3U</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-22.svg" alt="这根条" width="72" height="72" loading="lazy" decoding="async"><figcaption>这根条</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-23.svg" alt="最后一根条在后面" width="72" height="72" loading="lazy" decoding="async"><figcaption>最后一根条在后面</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-24.svg" alt="2D2" width="72" height="72" loading="lazy" decoding="async"><figcaption>2D2</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-25.svg" alt="F'：竖起来" width="72" height="72" loading="lazy" decoding="async"><figcaption>F'：竖起来</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/2-yellow-centre-26.svg" alt="U2：条在上面" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2：条在上面</figcaption></figure></div>
 <ul><li><b>电梯</b>: <code class="notr">3R U2 3R'</code> · 一根黄色条竖在正中间右边紧挨着的那一列。3R 把它带上去，U2 把它转开，3R' 把白色中心带回来。</li><li><b>做好的条下面的一根条</b>: <code class="notr">U2 3R U2 3R'</code> · 下一根黄色条竖在同一列。U2 把做好的条放到它正上方。电梯把新条带上去，到空的那一列；做好的条不动。</li><li><b>两块拼成一根条</b>: <code class="notr">2D 3U 2R U2 2R'</code> · 两个黄色块在右边一列。2D 和 3U 从侧面带来另外 2 块。2R U2 2R' 用电梯把条送上去。</li><li><b>最后一根黄色条</b>: <code class="notr">2D2 F' U2 2R U2 2R'</code> · 2D2 把最后一根条从后面带过来。F' 让它竖在右边一列。U2 把做好的条放到它上面，电梯完成黄色中心。</li><li><b>卡在顶上的黄色块</b>: <code class="notr">2R' F 2R</code> · 你需要的一个黄色块单独在顶上的右边一列。2R' 把那一列转下来，F 把这块转出去，2R 把那一列转回上去。白色又完整了，这块也到了前面。</li></ul>
 <p>视频在应用里（点一下才会加载）。</p>
-<p>‹ 上一个: <a href="../../../../zh/6x6/beginner/1-white-centre/">白色中心</a> · 下一个: <a href="../../../../zh/6x6/beginner/3-last-four-centres/">最后四个中心</a> ›</p><p><a href="../../../../zh/6x6/beginner/">返回完整教程</a></p><footer><p><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../../6x6/beginner/2-yellow-centre/" hreflang="en" lang="en">English</a> <a href="../../../../de/6x6/beginner/2-yellow-centre/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/6x6/beginner/2-yellow-centre/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/6x6/beginner/2-yellow-centre/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/6x6/beginner/2-yellow-centre/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/6x6/beginner/2-yellow-centre/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../../ja/6x6/beginner/2-yellow-centre/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<p>‹ 上一个: <a href="../../../../zh/6x6/beginner/1-white-centre/">白色中心</a> · 下一个: <a href="../../../../zh/6x6/beginner/3-last-four-centres/">最后四个中心</a> ›</p><p><a href="../../../../zh/6x6/beginner/">返回完整教程</a></p></div>
 <p id="pagehead">黄色中心：6x6 教程第2步</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -86,10 +93,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -98,5 +105,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../../zh/the-cube/">关于魔方</a><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../../6x6/beginner/2-yellow-centre/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/6x6/beginner/2-yellow-centre/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/6x6/beginner/2-yellow-centre/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/6x6/beginner/2-yellow-centre/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/6x6/beginner/2-yellow-centre/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/6x6/beginner/2-yellow-centre/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/6x6/beginner/2-yellow-centre/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../../ja/6x6/beginner/2-yellow-centre/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Paso 6 del curso del 6x6: Meta: toda la cara blanca, y en cada lado la fila de abajo coincide con el centro.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/es/6x6/beginner/6-white-corners/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,41 +41,48 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/2e4961ce/lang/es.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/23120643/lang/es.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../es/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../../es/">Inicio</a> › <a href="../../../../es/6x6/">6x6</a> › <a href="../../../../es/6x6/beginner/">Curso de 6x6</a> › <span aria-current="page">Las esquinas blancas: Curso de 6x6, paso 6</span></nav><h1>Las esquinas blancas: Curso de 6x6, paso 6</h1><p>Meta: toda la cara blanca, y en cada lado la fila de abajo coincide con el centro.</p><p>Da la vuelta al cubo: la cruz blanca va abajo y el amarillo queda arriba.</p><p>Cada esquina tiene 3 colores. Su sitio está entre los 3 centros de los mismos colores.</p><p>¿Hay una esquina blanca ya en su sitio, con el blanco abajo y sus colores iguales a los de los lados? Déjala ahí. Si las 4 están así, este paso ya está hecho.</p><p>Busca una esquina con blanco en la capa de arriba.</p><p>Gira la capa de arriba hasta que la esquina esté justo encima de su sitio.</p><p>Sujeta el cubo de modo que esta esquina quede delante a la derecha, arriba.</p><p>Haz los 4 movimientos de la derecha. ¿Está ahora la esquina en su sitio, con el blanco abajo? Si no, haz otra vez los 4 movimientos. Sigue hasta que lo esté. Hacen falta 1, 3 o 5 veces.</p><p>También puedes poner la esquina delante a la izquierda y usar los 4 movimientos de la izquierda.</p><p>¿Hay una esquina blanca atascada en la capa de abajo, en el sitio equivocado o mal girada? Ponla delante a la derecha y haz una vez los 4 movimientos de la derecha. Ahora está arriba. Sigue como antes.</p><p>Haz esto con las 4 esquinas blancas.</p>
 <div class="pics"><figure><img src="../../../../pics/6x6/beginner/6-white-corners-1.svg" alt="meta: la capa blanca" width="72" height="72" loading="lazy" decoding="async"><figcaption>meta: la capa blanca</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-2.svg" alt="una esquina y sus 3 centros" width="72" height="72" loading="lazy" decoding="async"><figcaption>una esquina y sus 3 centros</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-3.svg" alt="gira la capa de arriba" width="72" height="72" loading="lazy" decoding="async"><figcaption>gira la capa de arriba</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-4.svg" alt="encima de su sitio" width="72" height="72" loading="lazy" decoding="async"><figcaption>encima de su sitio</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-5.svg" alt="blanco a la derecha: 1 vez" width="72" height="72" loading="lazy" decoding="async"><figcaption>blanco a la derecha: 1 vez</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-6.svg" alt="blanco arriba: 3 veces" width="72" height="72" loading="lazy" decoding="async"><figcaption>blanco arriba: 3 veces</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-7.svg" alt="blanco delante: 5 veces" width="72" height="72" loading="lazy" decoding="async"><figcaption>blanco delante: 5 veces</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-8.svg" alt="atascada" width="72" height="72" loading="lazy" decoding="async"><figcaption>atascada</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/6-white-corners-9.svg" alt="ya arriba" width="72" height="72" loading="lazy" decoding="async"><figcaption>ya arriba</figcaption></figure></div>
 <ul><li><b>El blanco mira a la derecha</b>: <code class="notr">R U R' U'</code> · 1 vez los 4 movimientos.</li><li><b>El blanco mira hacia arriba</b>: <code class="notr">(R U R' U') (R U R' U') (R U R' U')</code> · 3 veces los 4 movimientos.</li><li><b>El blanco te mira a ti</b>: <code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U') (R U R' U')</code> · 5 veces los 4 movimientos.</li><li><b>Atascada abajo</b>: <code class="notr">R U R' U'</code> · 1 vez los 4 movimientos la sube. Luego gira la capa de arriba hasta que esté encima de su sitio y sigue.</li></ul>
 <p>El vídeo está en la app (solo se carga cuando lo tocas).</p>
-<p>‹ Anterior: <a href="../../../../es/6x6/beginner/5-white-cross/">La cruz blanca</a> · Siguiente: <a href="../../../../es/6x6/beginner/7-middle-layer/">La capa del medio</a> ›</p><p><a href="../../../../es/6x6/beginner/">Volver al curso completo</a></p><footer><p><a href="../../../../es/about/">Sobre nosotros</a><a href="../../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../../es/contact/">Contacto</a><a href="../../../../es/privacy/">Privacidad</a><a href="../../../../es/site-notice/">Aviso legal</a><a href="../../../../news/">Noticias de cubos</a><a href="../../../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../../../6x6/beginner/6-white-corners/" hreflang="en" lang="en">English</a> <a href="../../../../de/6x6/beginner/6-white-corners/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../../pt/6x6/beginner/6-white-corners/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/6x6/beginner/6-white-corners/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/6x6/beginner/6-white-corners/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/6x6/beginner/6-white-corners/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/6x6/beginner/6-white-corners/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<p>‹ Anterior: <a href="../../../../es/6x6/beginner/5-white-cross/">La cruz blanca</a> · Siguiente: <a href="../../../../es/6x6/beginner/7-middle-layer/">La capa del medio</a> ›</p><p><a href="../../../../es/6x6/beginner/">Volver al curso completo</a></p></div>
 <p id="pagehead">Las esquinas blancas: Curso de 6x6, paso 6</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -86,10 +93,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -98,5 +105,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Noticias de cubos</a><a href="../../../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../../../es/the-cube/">Sobre el cubo</a><a href="../../../../es/about/">Sobre nosotros</a><a href="../../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../../es/contact/">Contacto</a><a href="../../../../es/privacy/">Privacidad</a><a href="../../../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../../../6x6/beginner/6-white-corners/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/6x6/beginner/6-white-corners/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/6x6/beginner/6-white-corners/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../../../pt/6x6/beginner/6-white-corners/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/6x6/beginner/6-white-corners/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/6x6/beginner/6-white-corners/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/6x6/beginner/6-white-corners/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/6x6/beginner/6-white-corners/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

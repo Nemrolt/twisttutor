@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="7x7では、サイズが大きく影響します。YJ MGCは約67 mmと大きく、MoYu AoFu V5は約61.5 mmで、56 mmの7x7は本格的なスピードキューブには小さすぎる、と言うショップもあります。大きなキューブではパーツが飛び出すことがあるので、安定性が大切です。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/buying-guide/7x7/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/ffe8fda5/lang/ja.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../v/287fc633/lang/ja.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/buying-guide/">選び方ガイド</a> › <span aria-current="page">7x7のキューブ：初心者とスピードキューバーにおすすめ</span></nav><h1>7x7のキューブ：初心者とスピードキューバーにおすすめ</h1><p>7x7では、サイズが大きく影響します。YJ MGCは約67 mmと大きく、MoYu AoFu V5は約61.5 mmで、56 mmの7x7は本格的なスピードキューブには小さすぎる、と言うショップもあります。大きなキューブではパーツが飛び出すことがあるので、安定性が大切です。</p><p>7x7のキューブは、小さなキューブより情報が少ないです。あるショップのガイドは、MoYu AoFu V5をいちばんの7x7、YJ MGCをミドル価格の選択肢としています。Cubossは、QiYi Warriorを初心者向けのおすすめとしています。古いAoFu WRMは、AoFu V5に置きかわりました。</p>
 <h2>おすすめ</h2>
@@ -68,22 +72,25 @@
 <section id="yj-mgc-7x7"><h3 class="notr">YJ MGC 7x7</h3><p>速くて信頼できるミドルレンジの7x7で、大きなサイズが、大きな手に向いています。</p><p>信頼できるミドル価格の7x7がほしい人。特に大きな手の人。手の小さい人には、AoFu V5のほうがよいかもしれません。</p><table><tr><th>サイズ</th><td>約67 mm</td></tr></table><ul><li>+ 速くて柔軟</li><li>+ 大きなサイズが、大きな手に向いています</li><li>+ 2023年のショップの文章によると、X-Man Sparkより速く、少し安いです</li><li>+ SpeedCubeShopで、レビュー102件の平均が5点満点中4.93点</li></ul><ul><li>− 新しい小型の7x7より、大きくて角ばっています</li><li>− パーツが飛び出すことがあります</li></ul></section>
 <section id="moyu-aofu-v5-7x7"><h3 class="notr">MoYu AoFu V5 7x7</h3><p>最新のトップクラスの7x7です。コンパクトで、買ってすぐよく回り、磁石のレベルは3段階あります。</p><p>手の小さい人も含めた、本格的な7x7のキューバー。</p><table><tr><th>サイズ</th><td>61.7 mm（あるショップでは61.5 mm）</td></tr><tr><th>重さ</th><td>143 g</td></tr><tr><th>磁石</th><td>シングル144個、ダブル160個、トリプル232個</td></tr><tr><th>仕上げ</th><td>Triple Track UVはUV</td></tr><tr><th>発売</th><td>2025年</td></tr></table><ul><li>+ Cubossのレビューによると、買ってすぐ、ロックアップやパーツの飛び出しなしで、よく回ります</li><li>+ コンパクトで、手の小さい人によいです</li><li>+ シングルトラックでも、とてもよいと言われています</li><li>+ Cubossで、レビュー7件の平均が5点満点中4.9点</li></ul><ul><li>− 内側の層が最初はばらついていて、潤滑剤を塗ると引っかかるようになった、というレビューがあります</li><li>− 慣らすまで固かった、というレビューがあります</li></ul></section>
 <section id="qiyi-warrior-7x7"><h3 class="notr">QiYi Warrior 7x7 / Warrior 7x7 M UV</h3><p>妥当な中でいちばん安い7x7で、Cubossの初心者向けのおすすめです。ショップがほめているのは、磁石入りUV版です。</p><p>初心者と、はじめての7x7がほしい、予算の少ない人。</p><table><tr><th>サイズ</th><td>63 mm</td></tr><tr><th>重さ</th><td>149 g</td></tr><tr><th>磁石</th><td>M UV版</td></tr><tr><th>仕上げ</th><td>M UV版はUVコーティング</td></tr><tr><th>発売</th><td>2025年</td></tr></table><ul><li>+ Cubossは、初心者向けの7x7として載せています</li><li>+ Cubossの購入者は、パーツの飛び出しへの強さ、感触、コスパをとても高く評価しています</li><li>+ 強い磁石と、つやのあるUVコーティング（M UV）</li><li>+ speedcubing.orgは、とても滑らかで、おそらくQiYiでいちばん性能の高い7x7だと言っています</li></ul><ul><li>− 初期のM UVのロットには、コーナーのパーツにロゴがあるものがあり、大会では使えません</li><li>− ロックアップへの強さが、Cubossのスコアでいちばん低いです</li></ul></section>
-<section id="moyu-aofu-wrm-7x7"><h3 class="notr">MoYu AoFu WRM 7x7</h3><p>安定していてコンパクトな、昔からあるプロ向けの7x7です。AoFu V5に置きかわり、手に入りにくくなっています。</p><p>昔ながらのWRMを特にほしく、まだ在庫が見つかる人。それ以外の人は、AoFu V5を買ってください。</p><table><tr><th>サイズ</th><td>64 mm</td></tr><tr><th>ステッカー</th><td>ステッカーレス</td></tr></table><ul><li>+ かなり速く、安定性がとてもよいです</li><li>+ ロックアップはまれで、不正確な回し方でも起きにくいです</li><li>+ ちょうどよい、昔ながらの小さいサイズ</li></ul><ul><li>− AoFu V5に置きかわりました。入手できるかは不明です</li><li>− Cubossでは、もう取り扱っていません</li></ul></section><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a><a href="../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../buying-guide/7x7/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/7x7/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/7x7/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/7x7/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/7x7/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/7x7/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/buying-guide/7x7/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<section id="moyu-aofu-wrm-7x7"><h3 class="notr">MoYu AoFu WRM 7x7</h3><p>安定していてコンパクトな、昔からあるプロ向けの7x7です。AoFu V5に置きかわり、手に入りにくくなっています。</p><p>昔ながらのWRMを特にほしく、まだ在庫が見つかる人。それ以外の人は、AoFu V5を買ってください。</p><table><tr><th>サイズ</th><td>64 mm</td></tr><tr><th>ステッカー</th><td>ステッカーレス</td></tr></table><ul><li>+ かなり速く、安定性がとてもよいです</li><li>+ ロックアップはまれで、不正確な回し方でも起きにくいです</li><li>+ ちょうどよい、昔ながらの小さいサイズ</li></ul><ul><li>− AoFu V5に置きかわりました。入手できるかは不明です</li><li>− Cubossでは、もう取り扱っていません</li></ul></section></div>
 <p id="pagehead">7x7のキューブ：初心者とスピードキューバーにおすすめ</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -94,10 +101,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -106,5 +113,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">キューブニュース</a><a href="../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../ja/the-cube/">キューブについて</a><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../buying-guide/7x7/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/7x7/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/7x7/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/7x7/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/7x7/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/7x7/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/7x7/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/buying-guide/7x7/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

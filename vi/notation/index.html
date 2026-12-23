@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Ý nghĩa các chữ trong công thức: R, L, U, D, F, B, dấu phẩy trên, số 2, xoay rộng, tầng giữa và xoay cả khối.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/vi/notation/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,27 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../v/2b15083e/lang/vi.js">
+<script src="../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-vietnamese-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-vietnamese-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-vietnamese-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../v/42175601/lang/vi.js">
 <link rel="preload" as="script" href="../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../vi/" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../vi/">Trang chủ</a> › <span aria-current="page">Ký hiệu rubik giải thích: R, U, R’ và nhiều hơn</span></nav><h1>Ký hiệu rubik giải thích: R, U, R’ và nhiều hơn</h1><p class="lead">Ý nghĩa các chữ trong công thức: R, L, U, D, F, B, dấu phẩy trên, số 2, xoay rộng, tầng giữa và xoay cả khối.</p>
 <h2>Rubik 3x3</h2><table><tr><th>Chữ</th><th>Ý nghĩa</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Xoay mặt đó 1/4 vòng thuận chiều kim đồng hồ, như thể bạn nhìn thẳng vào nó (Right = phải, Left = trái, Up = trên, Down = dưới, Front = trước, Back = sau).</td></tr><tr><td><code class="notr">'</code></td><td>Cùng nước đó nhưng xoay ngược lại (ngược chiều kim đồng hồ).</td></tr><tr><td><code class="notr">2</code></td><td>Xoay nửa vòng (hai lần).</td></tr><tr><td><code class="notr">r l u d f b</code></td><td>Chữ thường = xoay rộng: mặt đó cùng tầng giữa kề nó, xoay cùng nhau.</td></tr><tr><td><code class="notr">M</code></td><td>Tầng giữa nằm giữa trái và phải, xoay giống L.</td></tr><tr><td><code class="notr">E</code></td><td>Tầng giữa nằm giữa trên và dưới, xoay giống D.</td></tr><tr><td><code class="notr">S</code></td><td>Tầng giữa nằm giữa trước và sau, xoay giống F.</td></tr><tr><td><code class="notr">x y z</code></td><td>Xoay cả khối: x giống R, y giống U, z giống F.</td></tr></table>
@@ -67,22 +74,25 @@
 <h2>Megaminx</h2><table><tr><th>Chữ</th><th>Ý nghĩa</th></tr><tr><td><code class="notr">U F R L D</code></td><td>U là mặt ở trên, F là mặt hướng về phía bạn, R phía trên bên phải, L phía trên bên trái, D phía dưới bên phải (dưới R). Xoay một phần năm vòng, thuận chiều kim đồng hồ khi nhìn vào mặt đó.</td></tr><tr><td><code class="notr">'</code></td><td>Cùng nước đó nhưng xoay ngược lại (ngược chiều kim đồng hồ).</td></tr><tr><td><code class="notr">R++ R--</code></td><td>Nước xáo trộn: mọi thứ trừ mặt trái, xoay hai phần năm vòng. ++ thuận chiều kim đồng hồ, -- chiều ngược lại, nhìn từ bên phải.</td></tr><tr><td><code class="notr">D++ D--</code></td><td>Nước xáo trộn: mọi thứ trừ mặt trên, xoay hai phần năm vòng. ++ thuận chiều kim đồng hồ, -- chiều ngược lại, nhìn từ dưới lên.</td></tr></table>
 <h2>Square-1</h2><table><tr><th>Chữ</th><th>Ý nghĩa</th></tr><tr><td><code class="notr">(1,0)</code></td><td>Tầng trên, một bước thuận chiều kim đồng hồ, nhìn từ trên xuống. Một bước rộng bằng một viên nhỏ.</td></tr><tr><td><code class="notr">(0,1)</code></td><td>Tầng dưới, một bước thuận chiều kim đồng hồ, nhìn từ dưới lên.</td></tr><tr><td><code class="notr">(3,0) (6,0)</code></td><td>3 bước là 1/4 vòng, 6 bước là nửa vòng.</td></tr><tr><td><code class="notr">(-1,0)</code></td><td>Dấu trừ là xoay ngược lại.</td></tr><tr><td><code class="notr">/</code></td><td>Gạch chéo: nửa bên phải xoay nửa vòng.</td></tr></table>
 <h2>Giải thích từ ngữ rubik</h2><table><tr><th>Công thức</th><td>Một chuỗi xoay cố định làm một việc nhất định, ví dụ lật một viên. Bạn lặp lại nó theo trí nhớ.</td></tr><tr><th>Ký hiệu</th><td>Các chữ cái thay cho các lần xoay: R = mặt phải, L = trái, U = trên, D = dưới, F = trước, B = sau. Một chữ cái đứng một mình là xoay 1/4 vòng theo chiều kim đồng hồ, thêm ' là xoay ngược lại, thêm 2 là xoay nửa vòng.</td></tr><tr><th>Xáo trộn</th><td>Một chuỗi xoay ngẫu nhiên làm xáo trộn khối trước khi giải.</td></tr><tr><th>Chữ thập</th><td>Bước đầu tiên: bốn viên cạnh cùng một màu quanh viên tâm, và mỗi viên cũng khớp với tâm của mặt bên cạnh.</td></tr><tr><th>F2L</th><td>Hai tầng đầu. Một góc và cạnh của nó được ghép thành cặp rồi đưa vào cùng nhau, nên hai tầng dưới xong cùng lúc.</td></tr><tr><th>OLL</th><td>Một công thức làm cả mặt trên thành màu vàng. Có 57 trường hợp.</td></tr><tr><th>PLL</th><td>Một công thức đưa các viên ở trên về đúng chỗ. Sau đó khối được giải xong. Có 21 trường hợp.</td></tr><tr><th>2-Look OLL</th><td>Làm mặt trên màu vàng trong hai bước dễ hơn. Chỉ 10 công thức thay vì 57.</td></tr><tr><th>2-Look PLL</th><td>Đưa các viên ở trên về đúng chỗ bằng hai bước dễ hơn. Chỉ cần 6 công thức thay vì 21.</td></tr><tr><th>CFOP</th><td>Phương pháp tốc độ được dùng nhiều nhất: Cross, F2L, OLL, PLL.</td></tr><tr><th>Winter Variation</th><td>Làm các góc trên thành màu vàng trong lúc đưa cặp F2L cuối cùng vào. Dành cho người giải giỏi.</td></tr><tr><th>Summer Variation</th><td>Làm các góc trên thành màu vàng trong lúc đưa cặp F2L cuối cùng vào bằng R U R'. Bộ đi đôi với Winter Variation, dành cho người giải giỏi.</td></tr><tr><th>VHLS</th><td>Làm bốn cạnh trên thành màu vàng khi bạn đưa cặp F2L cuối vào, nên chữ thập vàng xong miễn phí. 32 trường hợp, dành cho người chơi nâng cao.</td></tr><tr><th>VLS</th><td>Làm cả mặt trên thành màu vàng khi bạn đưa cặp F2L cuối vào, kể cả khi các cạnh trên bị lật. Nó tiếp nối từ chỗ Winter Variation dừng lại. Một bộ rất lớn, dành cho chuyên gia.</td></tr><tr><th>ZZ</th><td>Một phương pháp giải nhanh: trước hết xoay mọi cạnh về đúng hướng và xây một đường thẳng, rồi hoàn thành hai tầng đầu chỉ với R, U và L, rồi đến tầng cuối.</td></tr><tr><th>Petrus</th><td>Một phương pháp giải nhanh: xây một block nhỏ, mở rộng nó, xoay các cạnh về đúng hướng và kết thúc chỉ với R và U, rồi đến tầng cuối.</td></tr><tr><th>COLL</th><td>Giải hoàn toàn các góc trên khi chữ thập vàng đã có sẵn. Dành cho người giải giỏi.</td></tr><tr><th>OLLCP</th><td>Giống OLL, nhưng còn đưa các góc trên về đúng chỗ. Dành cho cao thủ.</td></tr><tr><th>OCLL</th><td>Làm bốn góc trên thành vàng khi đã có chữ thập vàng. 7 trường hợp, dùng trong ZZ trước PLL.</td></tr><tr><th>2GLL</th><td>Giải cả tầng trên chỉ với xoay R và U khi đã có chữ thập vàng và tầng trên có thể giải theo cách đó. Dành cho chuyên gia.</td></tr><tr><th>COLL một tay</th><td>Lại 40 trường hợp của COLL, với công thức xoay thoải mái bằng một tay. Chỉ dành cho giải bằng một tay.</td></tr><tr><th>ZBLL</th><td>Giải cả tầng trên chỉ bằng một công thức khi chữ thập vàng đã có sẵn. Có hàng trăm trường hợp, dành cho cao thủ.</td></tr><tr><th>Cụm thao tác</th><td>Một nhóm xoay ngắn xuất hiện trong nhiều công thức, như R U R' U'.</td></tr><tr><th>Parity</th><td>Một tình huống trên khối 4x4 và lớn hơn mà khối 3x3 không bao giờ có. Cần một công thức đặc biệt.</td></tr><tr><th>Quan sát</th><td>Tối đa 15 giây để nhìn khối trước khi đồng hồ bắt đầu chạy.</td></tr><tr><th>ao5</th><td>Trung bình 5 lần: năm lần giải gần nhất, bỏ đi lần nhanh nhất và lần chậm nhất.</td></tr><tr><th>ao12</th><td>Trung bình 12 lần: mười hai lần giải gần nhất, bỏ đi lần nhanh nhất và lần chậm nhất.</td></tr><tr><th>DNF</th><td>Không giải xong. Lần giải này không được tính.</td></tr><tr><th>+2</th><td>Hai giây được cộng vào thời gian như một hình phạt, ví dụ khi cuối cùng khối còn cách trạng thái đã giải một lần xoay.</td></tr><tr><th>AUF</th><td>Chỉnh mặt trên: lần xoay tầng trên cuối cùng làm mọi thứ thẳng hàng.</td></tr><tr><th>Nhìn trước</th><td>Tìm các viên tiếp theo trong lúc tay còn đang hoàn thành bước hiện tại, để không bao giờ phải dừng.</td></tr><tr><th>Trung lập màu</th><td>Có thể bắt đầu giải ở bất kỳ màu nào, không chỉ màu trắng.</td></tr><tr><th>Kỹ thuật ngón tay</th><td>Xoay một mặt bằng một cú đẩy của ngón tay thay vì cả bàn tay. Nó giúp xoay nhanh và mượt hơn.</td></tr><tr><th>Roux</th><td>Một phương pháp tốc độ: hai block ở hai bên, rồi các góc trên, rồi sáu cạnh cuối.</td></tr><tr><th>CMLL</th><td>Bước của Roux giải bốn góc trên bằng một công thức. Có 42 trường hợp.</td></tr><tr><th>SBLS</th><td>Cặp cuối của block Roux thứ hai: vẫn còn thiếu một góc và một cạnh của block bên phải, và một công thức đưa cả hai vào. Hầu hết mọi người làm bước này theo cảm giác; bộ này dành cho ai muốn có sẵn mọi trường hợp. UF là trên phía trước, UB là trên phía sau, UL là trên bên trái, UR là trên bên phải, DF là dưới phía trước, DB là dưới phía sau.</td></tr><tr><th>2-Look CMLL</th><td>CMLL trong hai bước dễ hơn: trước tiên xoay các góc trên, rồi đưa chúng về đúng chỗ. Chỉ 9 công thức thay vì 42.</td></tr><tr><th>CMLL một tay</th><td>42 trường hợp CMLL một lần nữa, với công thức xoay thoải mái bằng một tay. Chỉ dùng khi giải một tay.</td></tr><tr><th>LSE</th><td>Bước cuối của Roux: sáu cạnh cuối. Trước hết xoay cả sáu cạnh về đúng chiều (4a), rồi đặt cạnh trái và cạnh phải vào đúng chỗ (4b), cuối cùng hoàn thành bốn cạnh của dải giữa (4c). Một cạnh bị lật khi ô màu vàng hoặc trắng của nó không hướng lên hay xuống. UF là trên phía trước, UB là trên phía sau, UL là trên bên trái, UR là trên bên phải, DF là dưới phía trước, DB là dưới phía sau.</td></tr><tr><th>EOLR</th><td>Một bộ Roux nâng cao. Một công thức xoay sáu cạnh cuối về đúng chiều và đồng thời đưa cạnh trái và cạnh phải xuống dưới, sẵn sàng đưa vào bằng M2. UF là trên phía trước, UB là trên phía sau, UL là trên bên trái, UR là trên bên phải, DF là dưới phía trước, DB là dưới phía sau.</td></tr><tr><th>Một tay</th><td>Giải chỉ bằng một tay. Là một nội dung riêng trong các cuộc thi, với các công thức chọn cho một tay.</td></tr><tr><th>Giải mù</th><td>Ghi nhớ khối rồi giải mà không nhìn. Thời gian ghi nhớ được tính.</td></tr><tr><th>Buffer</th><td>Trong giải mù: chỗ mà mọi lần đổi chỗ đều đi qua.</td></tr><tr><th>Cặp chữ cái</th><td>Trong giải mù: hai chữ cái biến thành một hình ảnh, để nhớ dễ hơn.</td></tr><tr><th>Trung bình 3 lần</th><td>Trung bình cộng đơn giản của ba lần giải, dùng cho một số nội dung trong các cuộc thi.</td></tr><tr><th>Mốc thời gian</th><td>Một mốc thời gian bạn phải vượt trong các lần giải đầu của một vòng để được giải tiếp.</td></tr><tr><th>Hoa văn</th><td>Một hình đẹp tạo ra từ khối đã giải bằng một chuỗi xoay ngắn.</td></tr></table>
-<p><a href="../../vi/move-practice/">Luyện các bước xoay</a></p><footer><p><a href="../../vi/about/">Giới thiệu</a><a href="../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../vi/contact/">Liên hệ</a><a href="../../vi/privacy/">Quyền riêng tư</a><a href="../../vi/site-notice/">Thông tin pháp lý</a><a href="../../news/">Tin tức rubik</a><a href="../../vi/the-cube/">Về khối rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../notation/" hreflang="en" lang="en">English</a> <a href="../../de/notation/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/notation/" hreflang="es" lang="es">Español</a> <a href="../../pt/notation/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../hi/notation/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/notation/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/notation/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<p><a href="../../vi/move-practice/">Luyện các bước xoay</a></p></div>
 <p id="pagehead">Ký hiệu rubik giải thích: R, U, R’ và nhiều hơn</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -93,10 +103,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -105,5 +115,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Tin tức rubik</a><a href="../../vi/buying-guide/">Nên mua khối nào?</a><a href="../../vi/the-cube/">Về khối rubik</a><a href="../../vi/about/">Giới thiệu</a><a href="../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../vi/contact/">Liên hệ</a><a href="../../vi/privacy/">Quyền riêng tư</a><a href="../../vi/site-notice/">Thông tin pháp lý</a></nav><nav aria-label="Trang này bằng ngôn ngữ khác"><a href="../../notation/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/notation/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/notation/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/notation/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/notation/" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">Tiếng Việt</a><a href="../../hi/notation/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/notation/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/notation/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer>
 </body>
 </html>

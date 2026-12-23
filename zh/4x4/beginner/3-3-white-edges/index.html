@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="4x4教程第3步：目标：4 个白色棱块中的 3 个做好了，在白色中心旁边。只要 3 个，不是 4 个。 4x4 的一个棱块是并排的 2 块。每个棱块有 2 种颜色。颜色一样的 2 块是一对。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/4x4/beginner/3-3-white-edges/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,41 +41,48 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/8106af21/lang/zh.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/db0631e2/lang/zh.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../zh/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../../zh/">首页</a> › <a href="../../../../zh/4x4/">4x4</a> › <a href="../../../../zh/4x4/beginner/">4x4 教程</a> › <span aria-current="page">3 个白色棱块：4x4 教程第3步</span></nav><h1>3 个白色棱块：4x4 教程第3步</h1><p>目标：4 个白色棱块中的 3 个做好了，在白色中心旁边。只要 3 个，不是 4 个。</p><p>4x4 的一个棱块是并排的 2 块。每个棱块有 2 种颜色。颜色一样的 2 块是一对。</p><p>先看一看：3 个白色棱块已经做好了吗，颜色顺序也对吗？那这一步就已经完成了。</p><p>拿好魔方，让白色中心在左边。现在黄色在右边。</p><p>白色棱块按一个顺序围着白色中心：蓝、橙、绿、红。图里你正对着白色中心看：蓝在下，橙在右，绿在上，红在左。</p><p>为什么？还原好的魔方上颜色就是这样排的。如果顺序弄乱了，最后侧面的颜色就对不上。</p><p>绿色在蓝色的对面，从不在它旁边。红色在橙色的对面。</p><p>白色在左边时是这样的：蓝在前面，橙在顶上，绿在后面，红在底下。</p><p>找 2 个棱块，都有白色和同一种别的颜色。</p><p>左面和右面之间中间的 2 层叫中间层。</p><p>安全：R、Rw、2R 和 2L。它们从不碰你的白色棱块。</p><p>也可以：L。它只是让白色棱块绕着白色中心转。</p><p>也可以：U，只要左上的位置还空着。</p><p>小心：F、D 和 B 会移动白色棱块。</p><p>1. 把每一块都放进一个中间层。块在右面：转 R，直到它在右上。然后 U 把它带到前面。</p><p>块在左边的空位上：转 L，直到它在左上。然后 U' 把它带到前面。</p><p>另一块在顶上吗？先把它移下来（把它的中间层转两次）。这样 U 或 U' 就不会把它推出中间层。</p><p>2. 两块在同一个中间层吗？把其中一块带到顶上（转它的中间层）。然后 U2：它就到了另一个中间层。</p><p>3. 转动中间层（2L 和 2R），直到一块在左边中间层的前面上方，另一块在右边中间层的前面下方。</p><p>4. 转左面（L），直到这个颜色的空位在左上。</p><p>5. Rw：右面和右边的中间层一起转。2 块在前面上方拼在一起。不管它们的颜色朝哪边，都能成功。</p><p>6. 看新棱块的白色。白色在前面？做 U：棱块就到白色中心旁边了。</p><p>白色在顶上？先把两个中间层都往上转：2R 和 2L'。棱块到后面去了。然后做 U'。</p><p>在动画里看完整过程：U 把块带进它的中间层，Rw 拼好，U 把棱块放到白色中心旁边。</p><p>这样做 3 个白色棱块。颜色顺序要保持。</p><p>小心：不要弄乱你做好的白色棱块，也不要弄乱 2 个中心。</p>
 <div class="pics"><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-1.svg" alt="目标：3 个白色棱块" width="72" height="72" loading="lazy" decoding="async"><figcaption>目标：3 个白色棱块</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-2.svg" alt="一个棱块：2 块" width="72" height="72" loading="lazy" decoding="async"><figcaption>一个棱块：2 块</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-3.svg" alt="蓝、橙、绿、红" width="72" height="72" loading="lazy" decoding="async"><figcaption>蓝、橙、绿、红</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-4.svg" alt="蓝在前面" width="72" height="72" loading="lazy" decoding="async"><figcaption>蓝在前面</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-5.svg" alt="橙在顶上" width="72" height="72" loading="lazy" decoding="async"><figcaption>橙在顶上</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-6.svg" alt="绿在后面" width="72" height="72" loading="lazy" decoding="async"><figcaption>绿在后面</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-7.svg" alt="红在底下" width="72" height="72" loading="lazy" decoding="async"><figcaption>红在底下</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-8.svg" alt="白和蓝：它们是一对" width="72" height="72" loading="lazy" decoding="async"><figcaption>白和蓝：它们是一对</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-9.svg" alt="2 个中间层" width="72" height="72" loading="lazy" decoding="async"><figcaption>2 个中间层</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-10.svg" alt="R：安全" width="72" height="72" loading="lazy" decoding="async"><figcaption>R：安全</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-11.svg" alt="2R：安全" width="72" height="72" loading="lazy" decoding="async"><figcaption>2R：安全</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-12.svg" alt="2L：安全" width="72" height="72" loading="lazy" decoding="async"><figcaption>2L：安全</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-13.svg" alt="L：可以" width="72" height="72" loading="lazy" decoding="async"><figcaption>L：可以</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-14.svg" alt="U：可以，左上空着" width="72" height="72" loading="lazy" decoding="async"><figcaption>U：可以，左上空着</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-15.svg" alt="F：小心" width="72" height="72" loading="lazy" decoding="async"><figcaption>F：小心</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-16.svg" alt="一个白色棱块被移走了" width="72" height="72" loading="lazy" decoding="async"><figcaption>一个白色棱块被移走了</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-17.svg" alt="块在顶上" width="72" height="72" loading="lazy" decoding="async"><figcaption>块在顶上</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-18.svg" alt="2L2：移下来了" width="72" height="72" loading="lazy" decoding="async"><figcaption>2L2：移下来了</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-19.svg" alt="在右面" width="72" height="72" loading="lazy" decoding="async"><figcaption>在右面</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-20.svg" alt="U：进中间层" width="72" height="72" loading="lazy" decoding="async"><figcaption>U：进中间层</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-21.svg" alt="在空位上" width="72" height="72" loading="lazy" decoding="async"><figcaption>在空位上</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-22.svg" alt="U'：进中间层" width="72" height="72" loading="lazy" decoding="async"><figcaption>U'：进中间层</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-23.svg" alt="两块都在右边中间层" width="72" height="72" loading="lazy" decoding="async"><figcaption>两块都在右边中间层</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-24.svg" alt="U2：每层一块" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2：每层一块</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-25.svg" alt="两块都在顶上" width="72" height="72" loading="lazy" decoding="async"><figcaption>两块都在顶上</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-26.svg" alt="2R2：前上和前下" width="72" height="72" loading="lazy" decoding="async"><figcaption>2R2：前上和前下</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-27.svg" alt="每个中间层一块" width="72" height="72" loading="lazy" decoding="async"><figcaption>每个中间层一块</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-28.svg" alt="Rw：拼好了" width="72" height="72" loading="lazy" decoding="async"><figcaption>Rw：拼好了</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-29.svg" alt="白色在前面" width="72" height="72" loading="lazy" decoding="async"><figcaption>白色在前面</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-30.svg" alt="U：到白色旁边" width="72" height="72" loading="lazy" decoding="async"><figcaption>U：到白色旁边</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-31.svg" alt="白色在上" width="72" height="72" loading="lazy" decoding="async"><figcaption>白色在上</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-32.svg" alt="2R 2L'：到后面" width="72" height="72" loading="lazy" decoding="async"><figcaption>2R 2L'：到后面</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/3-3-white-edges-33.svg" alt="U'：到白色旁边" width="72" height="72" loading="lazy" decoding="async"><figcaption>U'：到白色旁边</figcaption></figure></div>
 <ul><li><b>拼起来，加一个白色棱块</b>: <code class="notr">Rw U</code> · 一块在左边的中间层，一块在右边的中间层。Rw 把它们拼在一起。U 把白色棱块放到白色中心旁边。</li><li><b>从右面进中间层</b>: <code class="notr">U Rw U</code> · 一块在右面的右上。U 把它带到前面，进入左边的中间层。然后 Rw 拼好，U 把棱块放到白色中心旁边。</li><li><b>白色在顶上</b>: <code class="notr">2R 2L' U'</code> · 新棱块的白色在顶上。2R 和 2L' 把两个中间层都往上转：棱块到后面去了。U' 把它放到白色中心旁边。</li></ul>
 <p>视频在应用里（点一下才会加载）。</p>
-<p>‹ 上一个: <a href="../../../../zh/4x4/beginner/2-yellow-centre/">黄色中心</a> · 下一个: <a href="../../../../zh/4x4/beginner/4-other-4-centres/">另外 4 个中心</a> ›</p><p><a href="../../../../zh/4x4/beginner/">返回完整教程</a></p><footer><p><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../../4x4/beginner/3-3-white-edges/" hreflang="en" lang="en">English</a> <a href="../../../../de/4x4/beginner/3-3-white-edges/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/4x4/beginner/3-3-white-edges/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/4x4/beginner/3-3-white-edges/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/4x4/beginner/3-3-white-edges/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/4x4/beginner/3-3-white-edges/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../../ja/4x4/beginner/3-3-white-edges/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<p>‹ 上一个: <a href="../../../../zh/4x4/beginner/2-yellow-centre/">黄色中心</a> · 下一个: <a href="../../../../zh/4x4/beginner/4-other-4-centres/">另外 4 个中心</a> ›</p><p><a href="../../../../zh/4x4/beginner/">返回完整教程</a></p></div>
 <p id="pagehead">3 个白色棱块：4x4 教程第3步</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -86,10 +93,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -98,5 +105,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../../zh/the-cube/">关于魔方</a><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../../4x4/beginner/3-3-white-edges/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/4x4/beginner/3-3-white-edges/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/4x4/beginner/3-3-white-edges/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/4x4/beginner/3-3-white-edges/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/4x4/beginner/3-3-white-edges/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/4x4/beginner/3-3-white-edges/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/4x4/beginner/3-3-white-edges/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../../ja/4x4/beginner/3-3-white-edges/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

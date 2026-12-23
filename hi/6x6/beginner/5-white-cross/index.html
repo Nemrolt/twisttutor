@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="6x6 कोर्स का कदम 5: लक्ष्य: ऊपर सफ़ेद प्लस का निशान। हर सफ़ेद एज को बगल वाली तरफ़ के सेंटर के रंग से भी मिलना चाहिए।">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/6x6/beginner/5-white-cross/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,41 +47,48 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/2a2f89bd/lang/hi.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/3984f841/lang/hi.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../hi/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../../hi/">होम</a> › <a href="../../../../hi/6x6/">6x6</a> › <a href="../../../../hi/6x6/beginner/">6x6 कोर्स</a> › <span aria-current="page">सफ़ेद क्रॉस: 6x6 कोर्स, कदम 5</span></nav><h1>सफ़ेद क्रॉस: 6x6 कोर्स, कदम 5</h1><p>लक्ष्य: ऊपर सफ़ेद प्लस का निशान। हर सफ़ेद एज को बगल वाली तरफ़ के सेंटर के रंग से भी मिलना चाहिए।</p><p>अब से सिर्फ़ बाहरी परतें घुमाएँ: R, U, F, L, D और B। कोई वाइड टर्न नहीं और कोई इनर टर्न नहीं।</p><p>अब आपका 6x6 3x3 की तरह काम करता है। 16 पीस वाला हर बड़ा सेंटर एक सेंटर है। 4 पीस वाला हर एज एक एज है।</p><p>एज में 2 रंग होते हैं। कॉर्नर में 3 रंग होते हैं। हर तरफ़ का बड़ा सेंटर बताता है कि उस तरफ़ का रंग क्या है। बाहरी परतें घुमाने से वह कभी नहीं हिलता।</p><p>क्यूब को ऐसे पकड़ें कि सफ़ेद सेंटर ऊपर हो।</p><p>पहले देखें: क्या कोई सफ़ेद एज पहले से ऊपर, अपनी सही जगह पर है? सफ़ेद ऊपर की ओर है, और उसका दूसरा रंग पास वाले सेंटर से मेल खाता है। उसे वहीं रहने दें। अगर चारों ऐसे हैं, तो यह स्टेप पहले से पूरा है।</p><p>नीचे की परत में सफ़ेद वाला एक एज ढूँढें। उसका दूसरा रंग देखें।</p><p>नीचे की परत तब तक घुमाएँ जब तक वह एज उसी रंग वाले सेंटर के ठीक नीचे न आ जाए।</p><p>अब उस तरफ़ को दो बार घुमाएँ। एज ऊपर आ जाता है, सफ़ेद सेंटर के पास।</p><p>क्या वह ऐसे ऊपर आया कि सफ़ेद बाहर बगल की ओर है? तो वह उलटा है। उसे सामने रखें और F U' R U करें। अब सफ़ेद ऊपर की ओर है।</p><p>क्या कोई सफ़ेद एज बीच की परत में है? क्यूब को घुमाएँ ताकि वह सामने दाईं ओर हो। R' D' R करें। अब वह नीचे की परत में है। ऊपर बताए तरीके से आगे बढ़ें।</p><p>क्या कोई सफ़ेद एज ऊपर है, पर गलत जगह पर? उस तरफ़ को दो बार घुमाएँ। अब वह नीचे की परत में है। ऊपर बताए तरीके से आगे बढ़ें।</p><p>यह सभी 4 सफ़ेद एज के लिए करें। हर एज के दोनों रंग हमेशा जाँचें।</p><p>कोई सफ़ेद एज अपने सेंटर के पास फ़िट नहीं होता, जबकि बाक़ी होते हैं? तो 2 सेंटर ग़लत जगह पर हैं। स्टेप 3 पर वापस जाएँ और रंग जाँचें। वे चालें आपके एज को जुड़ा रहने देती हैं।</p>
 <div class="pics"><figure><img src="../../../../pics/6x6/beginner/5-white-cross-1.svg" alt="लक्ष्य: सफ़ेद क्रॉस" width="72" height="72" loading="lazy" decoding="async"><figcaption>लक्ष्य: सफ़ेद क्रॉस</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-2.svg" alt="एज: 2 रंग" width="72" height="72" loading="lazy" decoding="async"><figcaption>एज: 2 रंग</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-3.svg" alt="कॉर्नर: 3 रंग" width="72" height="72" loading="lazy" decoding="async"><figcaption>कॉर्नर: 3 रंग</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-4.svg" alt="सेंटर" width="72" height="72" loading="lazy" decoding="async"><figcaption>सेंटर</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-5.svg" alt="नीचे की परत घुमाएँ" width="72" height="72" loading="lazy" decoding="async"><figcaption>नीचे की परत घुमाएँ</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-6.svg" alt="अपने रंग के नीचे" width="72" height="72" loading="lazy" decoding="async"><figcaption>अपने रंग के नीचे</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-7.svg" alt="F2" width="72" height="72" loading="lazy" decoding="async"><figcaption>F2</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-8.svg" alt="हो गया" width="72" height="72" loading="lazy" decoding="async"><figcaption>हो गया</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-9.svg" alt="उलटा" width="72" height="72" loading="lazy" decoding="async"><figcaption>उलटा</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-10.svg" alt="F U' R U के बाद" width="72" height="72" loading="lazy" decoding="async"><figcaption>F U' R U के बाद</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-11.svg" alt="R' D' R" width="72" height="72" loading="lazy" decoding="async"><figcaption>R' D' R</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-12.svg" alt="अब नीचे की परत में" width="72" height="72" loading="lazy" decoding="async"><figcaption>अब नीचे की परत में</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-13.svg" alt="गलत जगह" width="72" height="72" loading="lazy" decoding="async"><figcaption>गलत जगह</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/5-white-cross-14.svg" alt="R2 के बाद" width="72" height="72" loading="lazy" decoding="async"><figcaption>R2 के बाद</figcaption></figure></div>
 <ul><li><b>एज नीचे</b>: <code class="notr">D' F2</code> · नीचे की परत तब तक घुमाएँ जब तक एज अपने रंग के नीचे न आ जाए (यहाँ D')। फिर उस तरफ़ को दो बार घुमाएँ (F2)।</li><li><b>यह उलटा ऊपर आया</b>: <code class="notr">F U' R U</code> · सफ़ेद आपकी ओर है, ऊपर नहीं। F U' R U इसे सही तरह घुमा देता है।</li><li><b>एज बीच की परत में</b>: <code class="notr">R' D' R</code> · R' D' R इसे नीचे की परत में ले जाता है। फिर इसे पहले उदाहरण की तरह हल करें।</li><li><b>ऊपर, गलत जगह</b>: <code class="notr">R2</code> · उस तरफ़ को दो बार घुमाएँ (R2)। अब एज नीचे की परत में है।</li></ul>
 <p>वीडियो ऐप में है (यह तभी लोड होता है जब आप उसे टैप करें)।</p>
-<p>‹ पीछे: <a href="../../../../hi/6x6/beginner/4-edges/">एज</a> · आगे: <a href="../../../../hi/6x6/beginner/6-white-corners/">सफ़ेद कॉर्नर</a> ›</p><p><a href="../../../../hi/6x6/beginner/">पूरे कोर्स पर वापस</a></p><footer><p><a href="../../../../hi/about/">हमारे बारे में</a><a href="../../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../../hi/contact/">संपर्क</a><a href="../../../../hi/privacy/">प्राइवेसी</a><a href="../../../../hi/site-notice/">साइट जानकारी</a><a href="../../../../news/">क्यूबिंग समाचार</a><a href="../../../../hi/the-cube/">क्यूब के बारे में</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../../6x6/beginner/5-white-cross/" hreflang="en" lang="en">English</a> <a href="../../../../de/6x6/beginner/5-white-cross/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/6x6/beginner/5-white-cross/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/6x6/beginner/5-white-cross/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/6x6/beginner/5-white-cross/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../../zh/6x6/beginner/5-white-cross/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/6x6/beginner/5-white-cross/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<p>‹ पीछे: <a href="../../../../hi/6x6/beginner/4-edges/">एज</a> · आगे: <a href="../../../../hi/6x6/beginner/6-white-corners/">सफ़ेद कॉर्नर</a> ›</p><p><a href="../../../../hi/6x6/beginner/">पूरे कोर्स पर वापस</a></p></div>
 <p id="pagehead">सफ़ेद क्रॉस: 6x6 कोर्स, कदम 5</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -92,10 +99,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -104,5 +111,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">क्यूबिंग समाचार</a><a href="../../../../hi/buying-guide/">मुझे कौन-सा क्यूब खरीदना चाहिए?</a><a href="../../../../hi/the-cube/">क्यूब के बारे में</a><a href="../../../../hi/about/">हमारे बारे में</a><a href="../../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../../hi/contact/">संपर्क</a><a href="../../../../hi/privacy/">प्राइवेसी</a><a href="../../../../hi/site-notice/">साइट जानकारी</a></nav><nav aria-label="यह पेज दूसरी भाषाओं में"><a href="../../../../6x6/beginner/5-white-cross/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/6x6/beginner/5-white-cross/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/6x6/beginner/5-white-cross/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/6x6/beginner/5-white-cross/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/6x6/beginner/5-white-cross/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/6x6/beginner/5-white-cross/" hreflang="hi" lang="hi" data-lang="hi" aria-current="page">हिन्दी</a><a href="../../../../zh/6x6/beginner/5-white-cross/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/6x6/beginner/5-white-cross/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Las últimas dos aristas, todos los casos. Los 12 casos de 5x5 Últimas dos aristas para el 5x5 con imágenes y los mejores algoritmos.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/es/algs/5x5-l2e/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,42 +47,49 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/2e4961ce/lang/es.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../v/23120643/lang/es.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../es/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Estás aquí"><a href="../../../es/">Inicio</a> › <a href="../../../es/5x5/">5x5</a> › <a href="../../../es/algs/">Algoritmos</a> › <span aria-current="page">Algoritmos 5x5 Últimas dos aristas: los 12 casos con imágenes</span></nav><h1>Algoritmos 5x5 Últimas dos aristas: los 12 casos con imágenes</h1><p class="lead">Las últimas dos aristas, todos los casos.</p><p>Para el final de las aristas. Sujeta el cubo de modo que las dos aristas abiertas estén arriba delante y arriba detrás. Un algoritmo une las dos. Los primeros cuatro casos son cortos; los otros ocho también hacen el trabajo del arreglo de arista (paridad), así que no necesitas un paso extra.</p>
 <h2>Sin paridad</h2>
 <ul class="cases"><li><img src="../../../pics/5x5-l2e/edges-1.svg" alt="Imagen de Aristas 1" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 1</b><br><code class="notr">Rw' U' R' U R' F R F' Rw</code></li><li><img src="../../../pics/5x5-l2e/edges-2.svg" alt="Imagen de Aristas 2" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 2</b><br><code class="notr">Lw U' R' U R' F R F' Lw'</code></li><li><img src="../../../pics/5x5-l2e/edges-3.svg" alt="Imagen de Aristas 3" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 3</b><br><code class="notr">x' M' U' R' U R' F R F' M</code></li><li><img src="../../../pics/5x5-l2e/edges-4.svg" alt="Imagen de Aristas 4" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 4</b><br><code class="notr">Rw2 F2 U2 2R2 U2 F2 Rw2</code></li></ul>
 <h2>Paridad</h2>
 <ul class="cases"><li><img src="../../../pics/5x5-l2e/edges-5.svg" alt="Imagen de Aristas 5" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 5</b><br><code class="notr">Rw U2 Rw U2 Rw' U2 Rw U2 Lw' U2 Rw U2 Rw' U2 x' Rw' U2 Rw' U2 M'</code></li><li><img src="../../../pics/5x5-l2e/edges-6.svg" alt="Imagen de Aristas 6" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 6</b><br><code class="notr">Rw U2 Rw U2 Rw' U2 Rw U2 Lw' U2 Lw F2 Rw' F2 Rw' U2 Rw'</code></li><li><img src="../../../pics/5x5-l2e/edges-7.svg" alt="Imagen de Aristas 7" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 7</b><br><code class="notr">Lw' U2 Lw' U2 F2 Lw' F2 Rw U2 Rw' U2 Lw2</code></li><li><img src="../../../pics/5x5-l2e/edges-8.svg" alt="Imagen de Aristas 8" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 8</b><br><code class="notr">Lw2 F2 U2 Lw' U2 Lw2 F2 Lw' U2 Lw2 U2 F2 Lw'</code></li><li><img src="../../../pics/5x5-l2e/edges-9.svg" alt="Imagen de Aristas 9" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 9</b><br><code class="notr">Rw2 F2 U2 Lw' U2 Lw2 F2 Lw' U2 Rw2 U2 F2 Rw</code></li><li><img src="../../../pics/5x5-l2e/edges-10.svg" alt="Imagen de Aristas 10" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 10</b><br><code class="notr">Rw' U2 Rw2 U2 Rw U2 Rw' U2 Rw U2 Rw2 U2 Rw'</code></li><li><img src="../../../pics/5x5-l2e/edges-11.svg" alt="Imagen de Aristas 11" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 11</b><br><code class="notr">Rw U2 Rw2 U2 Rw' U2 Rw U2 Rw' U2 Rw2 U2 Rw</code></li><li><img src="../../../pics/5x5-l2e/edges-12.svg" alt="Imagen de Aristas 12" width="96" height="96" loading="lazy" decoding="async"><b>Aristas 12</b><br><code class="notr">Rw' U2 Rw' U2 B2 Rw' B2 Rw' F2 Lw2 F2 Rw U2 Rw2</code></li></ul>
-<p><a href="../../../es/trainer/">Practícalo en el entrenador</a></p><footer><p><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a><a href="../../../news/">Noticias de cubos</a><a href="../../../es/the-cube/">Sobre el cubo</a></p><p>Esta página en otros idiomas: <a href="../../../algs/5x5-l2e/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/5x5-l2e/" hreflang="de" lang="de">Deutsch</a> <b>Español</b> <a href="../../../pt/algs/5x5-l2e/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/5x5-l2e/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/algs/5x5-l2e/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/algs/5x5-l2e/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/5x5-l2e/" hreflang="ja" lang="ja">日本語</a></p><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer></div>
+<p><a href="../../../es/trainer/">Practícalo en el entrenador</a></p></div>
 <p id="pagehead">Algoritmos 5x5 Últimas dos aristas: los 12 casos con imágenes</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -93,10 +100,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -105,5 +112,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Noticias de cubos</a><a href="../../../es/buying-guide/">¿Qué cubo comprar?</a><a href="../../../es/the-cube/">Sobre el cubo</a><a href="../../../es/about/">Sobre nosotros</a><a href="../../../es/how-we-make-this/">Cómo hacemos TwistMentor</a><a href="../../../es/contact/">Contacto</a><a href="../../../es/privacy/">Privacidad</a><a href="../../../es/site-notice/">Aviso legal</a></nav><nav aria-label="Esta página en otros idiomas"><a href="../../../algs/5x5-l2e/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/algs/5x5-l2e/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/algs/5x5-l2e/" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="../../../pt/algs/5x5-l2e/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/algs/5x5-l2e/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/algs/5x5-l2e/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/algs/5x5-l2e/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/algs/5x5-l2e/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Gratis. Sin cuenta. Sin anuncios. Funciona sin internet.</p></footer>
 </body>
 </html>

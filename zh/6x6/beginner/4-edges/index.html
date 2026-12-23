@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="6x6教程第4步：目标：每条棱都是 4 块排成一排，都是同样的 2 种颜色。 先看一看：如果一条棱的 4 块已经排成一排在一起，它就做好了。12 条都做好了吗？那这一步就已经完成了。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/6x6/beginner/4-edges/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,41 +41,48 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/8106af21/lang/zh.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/db0631e2/lang/zh.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../zh/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../../zh/">首页</a> › <a href="../../../../zh/6x6/">6x6</a> › <a href="../../../../zh/6x6/beginner/">6x6 教程</a> › <span aria-current="page">棱：6x6 教程第4步</span></nav><h1>棱：6x6 教程第4步</h1><p>目标：每条棱都是 4 块排成一排，都是同样的 2 种颜色。</p><p>先看一看：如果一条棱的 4 块已经排成一排在一起，它就做好了。12 条都做好了吗？那这一步就已经完成了。</p><p>在中间层里做：顶层和底层之间的 4 条棱。</p><p>找到同一条棱的块。把它的一部分放在右前。把它需要的一块放在左前，放在右前那条棱有空缺的那一排。</p><p>1. 拼合：只转那一排：上半边用 2U' 或 3U'，下半边用 3D 或 2D。这一块就过去到右前了。</p><p>这一块是不是在空缺对面的那一排（空缺在上面，这块在下面）？那这些块就在同一边。先把右前的棱翻转：R U R' F R' F' R。现在空缺在另一头了。</p><p>2. 把棱放好：R U R'。拼好的棱上到顶层。一条没拼好的棱从顶层后面下来。顶层后面的棱已经做好了吗？那就先转顶层（U）。</p><p>3. 把那一排转回去。中心又完整了。每拼好一条棱都检查一下中心。</p><p>下一条棱也这样做。顶层的棱都做好了吗？把魔方上下翻过来。现在底层没拼好的棱到了顶上。</p><p>最后几条棱：没有没拼好的棱了。那就做“转层、翻转、转层”：转那一排，让这块进到右前的棱里，做翻转转法 R U R' F R' F' R，然后把那一排转回去。</p><p>到了最后，最后一条棱还是错的，它外侧的 2 块是反的吗？把它放在顶面前方。然后做 Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 4Rw' U2 Rw U2 Rw' U2 Rw'。R 往上，R' 往下，L 往下。</p><p>它还会把顶上左边和右边的棱互换。没关系：第 5 到 11 步会把它们排好。如果是内侧的 2 块反了呢？做同样的转法：这样 4 块都显示同样的颜色，第 5 到 11 步会做剩下的。</p>
 <div class="pics"><figure><img src="../../../../pics/6x6/beginner/4-edges-1.svg" alt="一条拼好的棱" width="72" height="72" loading="lazy" decoding="async"><figcaption>一条拼好的棱</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-2.svg" alt="第 2 排有空缺，那块在左边" width="72" height="72" loading="lazy" decoding="async"><figcaption>第 2 排有空缺，那块在左边</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-3.svg" alt="空缺和那块" width="72" height="72" loading="lazy" decoding="async"><figcaption>空缺和那块</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-4.svg" alt="3U'：拼好了" width="72" height="72" loading="lazy" decoding="async"><figcaption>3U'：拼好了</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-5.svg" alt="空缺在上，那块在下" width="72" height="72" loading="lazy" decoding="async"><figcaption>空缺在上，那块在下</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-6.svg" alt="翻好了：空缺在下面" width="72" height="72" loading="lazy" decoding="async"><figcaption>翻好了：空缺在下面</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-7.svg" alt="2D：拼好了" width="72" height="72" loading="lazy" decoding="async"><figcaption>2D：拼好了</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-8.svg" alt="后面没拼好的棱" width="72" height="72" loading="lazy" decoding="async"><figcaption>后面没拼好的棱</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-9.svg" alt="R U R'：上去和下来" width="72" height="72" loading="lazy" decoding="async"><figcaption>R U R'：上去和下来</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-10.svg" alt="3U：中心完整了" width="72" height="72" loading="lazy" decoding="async"><figcaption>3U：中心完整了</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-11.svg" alt="最后 2 条棱" width="72" height="72" loading="lazy" decoding="async"><figcaption>最后 2 条棱</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-12.svg" alt="3U'" width="72" height="72" loading="lazy" decoding="async"><figcaption>3U'</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-13.svg" alt="翻转" width="72" height="72" loading="lazy" decoding="async"><figcaption>翻转</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-14.svg" alt="3U：都做好了" width="72" height="72" loading="lazy" decoding="async"><figcaption>3U：都做好了</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-15.svg" alt="外侧的块是反的" width="72" height="72" loading="lazy" decoding="async"><figcaption>外侧的块是反的</figcaption></figure><figure><img src="../../../../pics/6x6/beginner/4-edges-16.svg" alt="做完转动后" width="72" height="72" loading="lazy" decoding="async"><figcaption>做完转动后</figcaption></figure></div>
 <ul><li><b>拼合、放好、撤回</b>: <code class="notr">3U' R U R' 3U</code> · 右前的棱在第 2 排有空缺。它需要的那块在左前的第 2 排。3U' 把它们拼合。R U R' 把棱放好，并带下来一条没拼好的棱。3U 让中心又完整。</li><li><b>空缺在上面：先翻转</b>: <code class="notr">R U R' F R' F' R 2D R U R' 2D'</code> · 空缺在最上面一排，但那块在左前的最下面一排。翻转把空缺移到下面。2D 拼合，R U R' 把棱放好，2D' 让中心又完整。</li><li><b>最后 2 条棱：转层、翻转、转层</b>: <code class="notr">3U' R U R' F R' F' R 3U</code> · 只有左前和右前的棱没拼好。3U' 把这块移进右前的棱，翻转把它放到位，3U 把两条棱都拼好。</li><li><b>棱修复</b>: <code class="notr">Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 4Rw' U2 Rw U2 Rw' U2 Rw'</code> · 顶面前方那条棱外侧的 2 块是反的。做完转法后，这条棱就完整了。顶上左边和右边的棱也会互换。</li></ul>
 <p>视频在应用里（点一下才会加载）。</p>
-<p>‹ 上一个: <a href="../../../../zh/6x6/beginner/3-last-four-centres/">最后四个中心</a> · 下一个: <a href="../../../../zh/6x6/beginner/5-white-cross/">白色十字</a> ›</p><p><a href="../../../../zh/6x6/beginner/">返回完整教程</a></p><footer><p><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../../6x6/beginner/4-edges/" hreflang="en" lang="en">English</a> <a href="../../../../de/6x6/beginner/4-edges/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/6x6/beginner/4-edges/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/6x6/beginner/4-edges/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/6x6/beginner/4-edges/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/6x6/beginner/4-edges/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../../ja/6x6/beginner/4-edges/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<p>‹ 上一个: <a href="../../../../zh/6x6/beginner/3-last-four-centres/">最后四个中心</a> · 下一个: <a href="../../../../zh/6x6/beginner/5-white-cross/">白色十字</a> ›</p><p><a href="../../../../zh/6x6/beginner/">返回完整教程</a></p></div>
 <p id="pagehead">棱：6x6 教程第4步</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -86,10 +93,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -98,5 +105,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">魔方新闻</a><a href="../../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../../zh/the-cube/">关于魔方</a><a href="../../../../zh/about/">关于</a><a href="../../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../../zh/contact/">联系</a><a href="../../../../zh/privacy/">隐私</a><a href="../../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../../6x6/beginner/4-edges/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/6x6/beginner/4-edges/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/6x6/beginner/4-edges/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/6x6/beginner/4-edges/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/6x6/beginner/4-edges/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/6x6/beginner/4-edges/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/6x6/beginner/4-edges/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../../ja/6x6/beginner/4-edges/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

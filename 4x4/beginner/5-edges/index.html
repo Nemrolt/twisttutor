@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Step 5 of the 4x4 course: Goal: every edge is 2 matching pieces side by side, and the white cross at the bottom is done.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/4x4/beginner/5-edges/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,40 +47,47 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../../">Home</a> › <a href="../../../4x4/">4x4</a> › <a href="../../../4x4/beginner/">4x4 course</a> › <span aria-current="page">The edges: 4x4 course, Step 5</span></nav><h1>The edges: 4x4 course, Step 5</h1><p>Goal: every edge is 2 matching pieces side by side, and the white cross at the bottom is done.</p><p>Look first: are all edges already in pairs? Then this step is already done.</p><p>Hold the cube with the 3 white edges at the bottom. The free place for the 4th white edge is at the front.</p><p>Find the last 2 white edge pieces. Is one of them in the bottom layer? Turn the front so it is not.</p><p>Put one white piece at the front left and one at the front right. Do not break the 3 white edges. In the example, R lifts a white edge up, U2 brings the white piece over, and R' puts the white edge back.</p><p>Each of the 2 pieces is in the upper slice layer or in the lower slice layer (the 2 middle layers between top and bottom).</p><p>Case 1: the pieces are in different slice layers. 1. Join them (in the example: Uw'). 2. Swap the new pair with an edge that is not paired yet: R U' R'. 3. Fix the centres (in the example: Uw).</p><p>The edge that comes down must be one that is not paired yet.</p><p>Case 2: the pieces are in the same slice layer. 1. Move piece 1 towards piece 2 (in the example: Uw'). 2. Flip piece 1 with the flip moves R U R' F R' F' R. 3. Fix the centres (in the example: Uw).</p><p>For the flip moves, hold the piece you want to flip at the front right.</p><p>Then put the white edge into the bottom layer. The white cross is done.</p><p>In the example of case 1 the white edge ends at the top right: R' F R puts it in. In the example of case 2 it ends at the front right: D R' D' puts it in.</p><p>Pair all the other edges one at a time, in the same way. The example solve video shows the whole way.</p><p>The last 2 edges: there is no unpaired edge left to swap in, so case 1 does not work. Flip one of the pieces with the flip moves first, so the pieces of both edges sit in the same slice layer, across from each other. Now you have case 2.</p>
 <div class="pics"><figure><img src="../../../pics/4x4/beginner/5-edges-1.svg" alt="goal: all edges in pairs" width="72" height="72" loading="lazy" decoding="async"><figcaption>goal: all edges in pairs</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-2.svg" alt="white edges at the bottom" width="72" height="72" loading="lazy" decoding="async"><figcaption>white edges at the bottom</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-3.svg" alt="one piece at the bottom" width="72" height="72" loading="lazy" decoding="async"><figcaption>one piece at the bottom</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-4.svg" alt="F: out of the bottom" width="72" height="72" loading="lazy" decoding="async"><figcaption>F: out of the bottom</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-5.svg" alt="R: lift" width="72" height="72" loading="lazy" decoding="async"><figcaption>R: lift</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-6.svg" alt="U2: bring over" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2: bring over</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-7.svg" alt="R': put back" width="72" height="72" loading="lazy" decoding="async"><figcaption>R': put back</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-8.svg" alt="front left and front right" width="72" height="72" loading="lazy" decoding="async"><figcaption>front left and front right</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-9.svg" alt="different slices" width="72" height="72" loading="lazy" decoding="async"><figcaption>different slices</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-10.svg" alt="Uw': joined" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw': joined</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-11.svg" alt="R U' R': swapped" width="72" height="72" loading="lazy" decoding="async"><figcaption>R U' R': swapped</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-12.svg" alt="Uw: centres fixed" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw: centres fixed</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-13.svg" alt="the same slice" width="72" height="72" loading="lazy" decoding="async"><figcaption>the same slice</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-14.svg" alt="Uw': piece 1 moves over" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw': piece 1 moves over</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-15.svg" alt="flip moves: flipped" width="72" height="72" loading="lazy" decoding="async"><figcaption>flip moves: flipped</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-16.svg" alt="Uw: joined" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw: joined</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-17.svg" alt="case 1: at the top right" width="72" height="72" loading="lazy" decoding="async"><figcaption>case 1: at the top right</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-18.svg" alt="R'" width="72" height="72" loading="lazy" decoding="async"><figcaption>R'</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-19.svg" alt="F" width="72" height="72" loading="lazy" decoding="async"><figcaption>F</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-20.svg" alt="R: the white cross" width="72" height="72" loading="lazy" decoding="async"><figcaption>R: the white cross</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-21.svg" alt="case 2: at the front right" width="72" height="72" loading="lazy" decoding="async"><figcaption>case 2: at the front right</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-22.svg" alt="D" width="72" height="72" loading="lazy" decoding="async"><figcaption>D</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-23.svg" alt="R'" width="72" height="72" loading="lazy" decoding="async"><figcaption>R'</figcaption></figure><figure><img src="../../../pics/4x4/beginner/5-edges-24.svg" alt="D': the white cross" width="72" height="72" loading="lazy" decoding="async"><figcaption>D': the white cross</figcaption></figure></div>
 <ul><li><b>Out of the bottom</b>: <code class="notr">F</code> · A white piece is in the bottom layer. F turns it out, to the front left.</li><li><b>Lift, bring over, put back</b>: <code class="notr">R U2 R'</code> · R lifts a white edge up. U2 brings the other white piece over. R' puts the white edge back. Now the 2 pieces are at the front left and the front right.</li><li><b>Case 1: different slices</b>: <code class="notr">Uw' R U' R' Uw</code> · Uw' joins the pieces. R U' R' swaps the new pair with an edge that is not paired. Uw fixes the centres.</li><li><b>Case 2: the same slice</b>: <code class="notr">Uw' R U R' F R' F' R Uw</code> · Uw' moves piece 1 towards piece 2. The flip moves flip piece 1. Uw fixes the centres and joins the pieces.</li><li><b>White edge into the bottom (case 1)</b>: <code class="notr">R' F R</code> · The white edge is at the top right. R' brings it to the front right, F puts it in at the bottom front, R brings the right side back.</li><li><b>White edge into the bottom (case 2)</b>: <code class="notr">D R' D'</code> · The white edge is at the front right. D moves the empty place to the right, R' puts the edge in, D' turns the bottom back.</li></ul>
 <p>Watch the video in the app (it loads only when you tap it).</p>
-<p>‹ Previous: <a href="../../../4x4/beginner/4-other-4-centres/">The other 4 centres</a> · Next: <a href="../../../4x4/beginner/6-white-corners/">The white corners</a> ›</p><p><a href="../../../4x4/beginner/">Back to the whole course</a></p><footer><p><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a><a href="../../../news/">Cubing news</a><a href="../../../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../../../de/4x4/beginner/5-edges/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/4x4/beginner/5-edges/" hreflang="es" lang="es">Español</a> <a href="../../../pt/4x4/beginner/5-edges/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/4x4/beginner/5-edges/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/4x4/beginner/5-edges/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/4x4/beginner/5-edges/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/4x4/beginner/5-edges/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<p>‹ Previous: <a href="../../../4x4/beginner/4-other-4-centres/">The other 4 centres</a> · Next: <a href="../../../4x4/beginner/6-white-corners/">The white corners</a> ›</p><p><a href="../../../4x4/beginner/">Back to the whole course</a></p></div>
 <p id="pagehead">The edges: 4x4 course, Step 5</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -91,10 +98,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -103,5 +110,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Cubing news</a><a href="../../../buying-guide/">Which cube should I buy?</a><a href="../../../the-cube/">About the cube</a><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../../../4x4/beginner/5-edges/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../../../de/4x4/beginner/5-edges/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/4x4/beginner/5-edges/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/4x4/beginner/5-edges/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/4x4/beginner/5-edges/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/4x4/beginner/5-edges/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/4x4/beginner/5-edges/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/4x4/beginner/5-edges/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

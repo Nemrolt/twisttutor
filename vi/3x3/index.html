@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Học giải rubik 3x3 từng bước, rồi luyện các công thức với hình ảnh. Miễn phí, lời lẽ đơn giản.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/vi/3x3/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,42 +41,52 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../v/2b15083e/lang/vi.js">
+<script src="../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-vietnamese-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-vietnamese-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-vietnamese-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../v/42175601/lang/vi.js">
 <link rel="preload" as="script" href="../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../vi/" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../vi/">Trang chủ</a> › <span aria-current="page">Rubik 3x3: cách giải, công thức và công cụ</span></nav><h1>Rubik 3x3: cách giải, công thức và công cụ</h1><p class="lead">Học giải rubik 3x3 từng bước, rồi luyện các công thức với hình ảnh. Miễn phí, lời lẽ đơn giản.</p>
 <h2>Khóa học</h2><ul class="links"><li><a href="../../vi/3x3/beginner/">Khóa học cơ bản</a> · Chưa từng giải khối? Hãy bắt đầu từ đây và học giải từng tầng một.</li><li><a href="../../vi/3x3/cfop/">Phương pháp CFOP</a> · Bạn đã giải được và muốn nhanh hơn? Đây là bước tiếp theo thường gặp.</li><li><a href="../../vi/3x3/roux/">Phương pháp Roux</a> · Hai block ở hai bên, rồi đến tầng trên. Ít lần xoay hơn CFOP và gần như không phải xoay cả khối.</li><li><a href="../../vi/3x3/blindfolded/">Giải rubik bịt mắt</a> · Nhìn khối một lần, ghi nhớ nó, rồi giải với đôi mắt nhắm lại.</li><li><a href="../../vi/3x3/zz/">Phương pháp ZZ</a> · Xoay mọi cạnh về đúng hướng trước, rồi chỉ giải bằng các lần xoay phải, trên và trái.</li><li><a href="../../vi/3x3/petrus/">Phương pháp Petrus</a> · Xây một block rồi mở rộng nó, để lần xoay nào cũng có ích. Rất ít công thức, nghĩ nhiều hơn.</li><li><a href="../../vi/3x3/fewest-moves/">Ít bước nhất (FMC)</a> · Không đồng hồ: hãy tìm lời giải ngắn nhất bạn có thể. Một câu đố dành cho người thích suy nghĩ.</li><li><a href="../../vi/3x3/blindfolded-3-style/">3-Style bịt mắt</a> · Sau khóa học giải mù: di chuyển ba viên cùng lúc để nhanh hơn.</li><li><a href="../../vi/3x3/mehta/">Phương pháp Mehta</a> · Chủ yếu là công thức: nghĩ ít hơn, xoay nhiều hơn. Bạn không bao giờ phải xoay cả khối.</li><li><a href="../../vi/3x3/heise/">Phương pháp Heise</a> · Không có công thức nào: bạn tự lên kế hoạch cho từng lần xoay. Rất ít lần xoay, nhưng khó làm nhanh.</li></ul>
 <h2>Bộ công thức</h2><ul class="links"><li><a href="../../vi/algs/f2l/">F2L</a> <small>(41 trường hợp)</small> · Ghép một góc với cạnh của nó, rồi đặt cả hai vào chỗ.</li><li><a href="../../vi/algs/2-look-oll/">2-Look OLL</a> <small>(10 trường hợp)</small> · Xoay mặt trên thành màu vàng trong hai bước dễ.</li><li><a href="../../vi/algs/oll/">OLL</a> <small>(57 trường hợp)</small> · Cả mặt trên thành vàng trong một lần.</li><li><a href="../../vi/algs/2-look-pll/">2-Look PLL</a> <small>(6 trường hợp)</small> · Đưa các viên mặt trên về đúng chỗ trong hai bước.</li><li><a href="../../vi/algs/pll/">PLL</a> <small>(21 trường hợp)</small> · Tất cả viên mặt trên về đúng chỗ trong một lần.</li><li><a href="../../vi/algs/winter-variation/">Winter Variation</a> <small>(27 trường hợp)</small> · Vào cặp cuối, đồng thời các góc trên thành vàng.</li><li><a href="../../vi/algs/coll/">COLL</a> <small>(40 trường hợp)</small> · Các góc trên được giải xong trong một lần.</li><li><a href="../../vi/algs/ollcp/">OLLCP</a> <small>(342 trường hợp)</small> · Mặt trên thành vàng và các góc đúng chỗ trong một lần.</li><li><a href="../../vi/algs/zbll/">ZBLL</a> <small>(472 trường hợp)</small> · Cả tầng trên trong một lần sau khi có chữ thập vàng.</li><li><a href="../../vi/algs/oh-oll/">OLL một tay</a> <small>(57 trường hợp)</small> · OLL với công thức cho một tay.</li><li><a href="../../vi/algs/oh-pll/">PLL một tay</a> <small>(21 trường hợp)</small> · PLL với công thức cho một tay.</li><li><a href="../../vi/algs/lse/">LSE</a> <small>(17 trường hợp)</small> · Sáu cạnh cuối, cách nhanh.</li><li><a href="../../vi/algs/eolr/">EOLR</a> <small>(56 trường hợp)</small> · Hai phần đầu của LSE gộp làm một.</li><li><a href="../../vi/algs/oh-cmll/">CMLL một tay</a> <small>(42 trường hợp)</small> · CMLL với công thức cho một tay.</li><li><a href="../../vi/algs/sbls/">SBLS</a> <small>(65 trường hợp)</small> · Góc và cạnh cuối của block bên phải.</li><li><a href="../../vi/algs/vls/">VLS</a> <small>(189 trường hợp)</small> · Vào cặp cuối và cả mặt trên thành vàng, kể cả khi cạnh bị lật.</li><li><a href="../../vi/algs/vhls/">VHLS</a> <small>(32 trường hợp)</small> · Vào cặp cuối, đồng thời các cạnh trên thành vàng.</li><li><a href="../../vi/algs/cls/">CLS</a> <small>(104 trường hợp)</small> · Đưa góc cuối vào, đồng thời làm các góc trên thành vàng.</li><li><a href="../../vi/algs/ell/">ELL</a> <small>(29 trường hợp)</small> · Bốn cạnh trên chỉ trong một lần, khi các góc đã xong.</li><li><a href="../../vi/algs/tsle/">TSLE</a> <small>(104 trường hợp)</small> · Phần một của phần kết ZZ-CT.</li><li><a href="../../vi/algs/ttll/">TTLL</a> <small>(72 trường hợp)</small> · Phần hai của phần kết ZZ-CT.</li><li><a href="../../vi/algs/summer-variation/">Summer Variation</a> <small>(27 trường hợp)</small> · Giống Winter Variation, cho cặp cuối được đưa vào bằng R U R'.</li><li><a href="../../vi/algs/zbls/">ZBLS</a> <small>(302 trường hợp)</small> · Đưa cặp cuối vào, các cạnh trên thành vàng, từ bất kỳ vị trí cặp nào.</li><li><a href="../../vi/algs/ocll/">OCLL</a> <small>(7 trường hợp)</small> · Các góc trên thành vàng, cho người chơi ZZ.</li><li><a href="../../vi/algs/mehta-6co/">Mehta 6CO</a> <small>(7 trường hợp)</small> · Sáu góc cuối đúng hướng, cho người chơi Mehta.</li><li><a href="../../vi/algs/els/">ELS</a> <small>(21 trường hợp)</small> · Đưa cạnh cuối vào, đồng thời làm các cạnh trên thành vàng.</li><li><a href="../../vi/algs/oellcp/">OELLCP</a> <small>(13 trường hợp)</small> · Các cạnh trên thành vàng và các góc về đúng chỗ, khi các góc đã vàng.</li><li><a href="../../vi/algs/2gll/">2GLL</a> <small>(80 trường hợp)</small> · Cả tầng trên chỉ với các lần xoay R và U.</li><li><a href="../../vi/algs/oh-coll/">COLL một tay</a> <small>(40 trường hợp)</small> · COLL với công thức cho một tay.</li><li><a href="../../vi/algs/2-look-cmll/">2-Look CMLL</a> <small>(9 trường hợp)</small> · Bốn góc trên trong hai bước dễ.</li><li><a href="../../vi/algs/cmll/">CMLL</a> <small>(42 trường hợp)</small> · Bốn góc trên trong một lần.</li><li><a href="../../vi/algs/patterns/">Bộ sưu tập hoa văn</a> <small>(20 trường hợp)</small> · Những hình đẹp làm từ khối đã giải.</li></ul>
 <h2>Ký hiệu</h2><p><a href="../../vi/notation/">Ký hiệu</a></p>
 <p><a href="../../vi/3x3/methods/">Phương pháp</a></p>
-<h2>Công cụ</h2><ul class="links"><li><a href="../../vi/timer/">Đồng hồ bấm giờ rubik có xáo trộn</a></li><li><a href="../../vi/solver/">Giải rubik online bằng camera</a></li><li><a href="../../vi/move-practice/">Luyện các bước xoay</a></li></ul><footer><p><a href="../../vi/about/">Giới thiệu</a><a href="../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../vi/contact/">Liên hệ</a><a href="../../vi/privacy/">Quyền riêng tư</a><a href="../../vi/site-notice/">Thông tin pháp lý</a><a href="../../news/">Tin tức rubik</a><a href="../../vi/the-cube/">Về khối rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../3x3/" hreflang="en" lang="en">English</a> <a href="../../de/3x3/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/3x3/" hreflang="es" lang="es">Español</a> <a href="../../pt/3x3/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../hi/3x3/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/3x3/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/3x3/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<h2>Công cụ</h2><ul class="links"><li><a href="../../vi/timer/">Đồng hồ bấm giờ rubik có xáo trộn</a></li><li><a href="../../vi/solver/">Giải rubik online bằng camera</a></li><li><a href="../../vi/move-practice/">Luyện các bước xoay</a></li></ul></div>
 <p id="pagehead">Rubik 3x3: cách giải, công thức và công cụ</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -87,10 +97,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -99,5 +109,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Tin tức rubik</a><a href="../../vi/buying-guide/">Nên mua khối nào?</a><a href="../../vi/the-cube/">Về khối rubik</a><a href="../../vi/about/">Giới thiệu</a><a href="../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../vi/contact/">Liên hệ</a><a href="../../vi/privacy/">Quyền riêng tư</a><a href="../../vi/site-notice/">Thông tin pháp lý</a></nav><nav aria-label="Trang này bằng ngôn ngữ khác"><a href="../../3x3/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/3x3/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/3x3/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/3x3/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/3x3/" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">Tiếng Việt</a><a href="../../hi/3x3/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/3x3/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/3x3/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer>
 </body>
 </html>

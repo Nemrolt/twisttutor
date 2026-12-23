@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Es gibt keine spezielle Reihe für das einhändige Lösen. Einhändige Löser nutzen normale 3x3-Speedcubes, ausgewählt nach Größe und Gewicht.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/de/buying-guide/one-handed/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/46c758a4/lang/de.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../v/64e124f3/lang/de.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../de/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../../de/">Start</a> › <a href="../../../de/buying-guide/">Kaufratgeber</a> › <span aria-current="page">Würfel zum einhändigen Lösen: die besten für Anfänger und Speedcuber</span></nav><h1>Würfel zum einhändigen Lösen: die besten für Anfänger und Speedcuber</h1><p>Es gibt keine spezielle Reihe für das einhändige Lösen. Einhändige Löser nutzen normale 3x3-Speedcubes, ausgewählt nach Größe und Gewicht. Der einzige spezielle Kaufratgeber zum einhändigen Lösen, den wir gefunden haben, stammt vom Shop Cubelelo. Er empfiehlt für die meisten etwa 55 mm (etwa 50 mm für Kinder unter 14 oder kleine Hände), sagt, leichter sei im Allgemeinen besser, und warnt, dass sehr lockere, extrem schnelle Würfel eher unberechenbar seien.</p><p>Lass etwas Platz in der Handfläche, bevorzuge einen kontrollierbaren Würfel, der nicht überdreht, und beurteile ihn danach, ob sich deine Zeiten verbessern. Keine gelesene Quelle verbindet einen bestimmten Würfel mit den Rekordhaltern im einhändigen Lösen, daher folgen die Empfehlungen unten den Hinweisen zu Größe und Gewicht. Die Modelle, die dieser Ratgeber nannte (MoYu-Würfel von 2019-2021), wurden inzwischen ersetzt.</p>
 <h2>Unsere Empfehlungen</h2>
@@ -63,22 +67,25 @@
 <section id="dayan-guhong-pro-plus-m"><h3 class="notr">DaYan GuHong Pro+ 3x3 M</h3><p>Ein Budget-Würfel für den Aufstieg mit einstellbaren Magneten, drei Größen und der Wahl zwischen Federn und MagLev.</p><p>Einsteiger, die etwas mehr ausgeben können als in der Preisklasse des RS3M, sowie Cuber mit kleinen Händen oder einhändige Löser, die die Größe 54 mm wollen.</p><table><tr><th>Größe</th><td>Versionen mit 54, 55 oder 56 mm</td></tr><tr><th>Gewicht</th><td>78 g</td></tr><tr><th>Magnete</th><td>Einstellbare Magnetstärke; Kernmagnete (laut SpeedCubeShop-Angeboten)</td></tr><tr><th>MagLev</th><td>Versionen mit Feder oder MagLev</td></tr><tr><th>Einstellung</th><td>Dual-Adjustment-System</td></tr><tr><th>Erschienen</th><td>Oktober 2025</td></tr></table><ul><li>+ Käufer loben das Preis-Leistungs-Verhältnis. Einer nennt ihn den besten Würfel, den er besitzt.</li><li>+ Einstellbare Magnete und Dual Adjustment in der Budget-Preisklasse</li><li>+ Die 54-mm-Version passt zu kleinen Händen und zum einhändigen Lösen</li><li>+ Durchschnitt 4,65 von 5 aus 40 Bewertungen bei TheCubicle</li><li>+ Forenmitglieder berichten, dass sie ihn als Hauptwürfel nutzen</li></ul><ul><li>− Die glänzende Oberfläche zerkratzt leicht</li><li>− Ein Käufer meinte, die Änderungen an der Spannung hätten kaum etwas bewirkt</li></ul></section>
 <section id="qiyi-m-pro-3x3"><h3 class="notr">QiYi M Pro 3x3 (versions: Standard, MagLev, Elite, Ball-Core UV)</h3><p>Ein günstiger magnetischer QiYi, den Cuboss-Tester mit dem MoYu RS3M vergleichen, mit begrenzter Beleglage für einhändiges Lösen.</p><p>Käufer, die eine günstige magnetische Alternative zum RS3M wollen. Einhändige Löser, die einen leichten Würfel wollen, bevorzugen vielleicht leichtere Optionen.</p><table><tr><th>Größe</th><td>55 mm</td></tr><tr><th>Gewicht</th><td>68 g (V2)</td></tr><tr><th>Magnete</th><td>Ja</td></tr><tr><th>MagLev</th><td>Version Pioneer UV (sich abstoßende Ringmagnete, magnetischer Kern)</td></tr><tr><th>Oberfläche</th><td>Matt (Flagship) oder UV (Pioneer)</td></tr><tr><th>Erschienen</th><td>Januar 2025 (V2)</td></tr></table><ul><li>+ Cuboss-Tester nennen ihn preiswert und etwa so gut wie den MoYu RS3M</li><li>+ Gutes Corner Cutting; automatische Ausrichtung stärker als bei GAN-Würfeln zu diesem Preis (Pioneer UV)</li><li>+ Durchschnitt 4,5 von 5 aus 12 Bewertungen bei SpeedCubeShop</li></ul><ul><li>− Wenige Bewertungen</li><li>− Mehrere Generationen (V2, V3, Elite) werden nebeneinander verkauft, prüfe also, welche du kaufst</li></ul></section>
 <section id="moyu-weilong-v11"><h3 class="notr">MoYu WeiLong V11</h3><p>Der Wettbewerbswürfel von MoYu aus dem Jahr 2025: schnell und trotzdem kontrollierbar und leicht einzustellen, aber mit Berichten über Kernbrüche und ohne klaren Vorteil gegenüber dem günstigeren V10.</p><p>Wettbewerbs-Cuber, die einen einstellbaren MoYu wollen. Die Ball-Core-Version mit Federn für mehr Kontrolle, die MagLev-Version für mehr Tempo.</p><table><tr><th>Größe</th><td>55,5 mm</td></tr><tr><th>Gewicht</th><td>63 g</td></tr><tr><th>Kernmagnete</th><td>Ball Core mit 8 oder 20 Magneten bei den höheren Versionen</td></tr><tr><th>MagLev</th><td>Version mit 20-Magnet-Ball-Core</td></tr><tr><th>Einstellung</th><td>Dual Adjustment (Elastizität und Magnete)</td></tr><tr><th>Oberfläche</th><td>UV bei den UV-Versionen</td></tr><tr><th>Erschienen</th><td>Juni 2025</td></tr></table><ul><li>+ Schnell und doch kontrollierbar, sehr gleichmäßig. Cuboss-Wertungen 9,3 für Tempo und Gefühl</li><li>+ Gut abgestimmte Magnete, für fast alle leicht einzustellen</li><li>+ Cuboss nennt ihn die wichtigste Veröffentlichung von MoYu im Jahr 2025</li><li>+ Durchschnitt 4,77 von 5 aus 120 Bewertungen bei TheCubicle</li></ul><ul><li>− Berichte über brechende Kerne. MoYu hat im Ferrocore V2 eine Verstärkung ergänzt</li><li>− Niedrigste Cuboss-Wertungen bei Corner-Twist-Resistenz (7,5) und Lockup-Resistenz (7,7)</li><li>− Cuboss sagt, er sei nicht unbedingt besser als der günstigere WeiLong V10</li></ul></section>
-<section id="gan-monstergo-352-m"><h3 class="notr">GAN MonsterGO 352 M 3x3</h3><p>Ein kleiner magnetischer 52-mm-Würfel für kleine Hände, den Cuboss inzwischen als eingestellt führt.</p><p>Kleine Hände und jüngere Kinder, falls du ihn noch findest. Keine typische erste Wahl.</p><table><tr><th>Größe</th><td>52 mm</td></tr><tr><th>Gewicht</th><td>65 g</td></tr><tr><th>Magnete</th><td>Starke Magnete</td></tr><tr><th>Einstellung</th><td>Nicht einstellbar</td></tr><tr><th>Erschienen</th><td>Januar 2025</td></tr></table><ul><li>+ Direkt aus der Packung schnell</li><li>+ Starke Magnete verringern das Überdrehen</li><li>+ Klein genug für die Hosentasche</li></ul><ul><li>− Die Spannung lässt sich nicht einstellen</li><li>− Ein Tester merkt eine begrenzte Leistung an</li><li>− Cuboss führt ihn als eingestellt</li></ul></section><footer><p><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a><a href="../../../news/">Cubing-News</a><a href="../../../de/the-cube/">Über den Würfel</a></p><p>Diese Seite in anderen Sprachen: <a href="../../../buying-guide/one-handed/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../../es/buying-guide/one-handed/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/one-handed/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/one-handed/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/one-handed/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/buying-guide/one-handed/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/buying-guide/one-handed/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<section id="gan-monstergo-352-m"><h3 class="notr">GAN MonsterGO 352 M 3x3</h3><p>Ein kleiner magnetischer 52-mm-Würfel für kleine Hände, den Cuboss inzwischen als eingestellt führt.</p><p>Kleine Hände und jüngere Kinder, falls du ihn noch findest. Keine typische erste Wahl.</p><table><tr><th>Größe</th><td>52 mm</td></tr><tr><th>Gewicht</th><td>65 g</td></tr><tr><th>Magnete</th><td>Starke Magnete</td></tr><tr><th>Einstellung</th><td>Nicht einstellbar</td></tr><tr><th>Erschienen</th><td>Januar 2025</td></tr></table><ul><li>+ Direkt aus der Packung schnell</li><li>+ Starke Magnete verringern das Überdrehen</li><li>+ Klein genug für die Hosentasche</li></ul><ul><li>− Die Spannung lässt sich nicht einstellen</li><li>− Ein Tester merkt eine begrenzte Leistung an</li><li>− Cuboss führt ihn als eingestellt</li></ul></section></div>
 <p id="pagehead">Würfel zum einhändigen Lösen: die besten für Anfänger und Speedcuber</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -89,10 +96,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -101,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Cubing-News</a><a href="../../../de/buying-guide/">Welchen Würfel soll ich kaufen?</a><a href="../../../de/the-cube/">Über den Würfel</a><a href="../../../de/about/">Über uns</a><a href="../../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../../de/contact/">Kontakt</a><a href="../../../de/privacy/">Datenschutz</a><a href="../../../de/site-notice/">Impressum</a></nav><nav aria-label="Diese Seite in anderen Sprachen"><a href="../../../buying-guide/one-handed/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/one-handed/" hreflang="de" lang="de" data-lang="de" aria-current="page">Deutsch</a><a href="../../../es/buying-guide/one-handed/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/one-handed/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/one-handed/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/one-handed/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/one-handed/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/buying-guide/one-handed/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="ऊपर के सारे पीस एक ही बार में उनकी जगह पर। रूबिक क्यूब के सभी 21 PLL केस चित्रों और सबसे अच्छे एल्गोरिदम के साथ। मुफ़्त ट्रेनर में अभ्यास करें।">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/algs/pll/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/2a2f89bd/lang/hi.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../v/3984f841/lang/hi.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../hi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../hi/">होम</a> › <a href="../../../hi/3x3/">रूबिक क्यूब (3x3)</a> › <a href="../../../hi/algs/">एल्गोरिदम</a> › <span aria-current="page">PLL फार्मूले: सभी 21 केस चित्रों के साथ</span></nav><h1>PLL फार्मूले: सभी 21 केस चित्रों के साथ</h1><p class="lead">ऊपर के सारे पीस एक ही बार में उनकी जगह पर।</p><p>पूरा सेट: 21 केस, हर एक एक एल्गोरिदम से हल, इसलिए आख़िरी स्टेप में बस एक बार देखना पड़ता है। इसे पूरे OLL से पहले सीखें, हफ़्ते में दो या तीन नए केस।</p>
 <h2>पास के कॉर्नर</h2>
@@ -72,22 +76,25 @@
 <h2>एज की अदला-बदली</h2>
 <ul class="cases"><li><a href="../../../hi/algs/pll/h-perm/"><img src="../../../pics/pll/h-perm.svg" alt="H perm का चित्र" width="96" height="96" loading="lazy" decoding="async"><b>H perm</b><br><code class="notr">M2 U' M2 U2 M2 U' M2</code></a></li><li><a href="../../../hi/algs/pll/ua-perm/"><img src="../../../pics/pll/ua-perm.svg" alt="Ua perm का चित्र" width="96" height="96" loading="lazy" decoding="async"><b>Ua perm</b><br><code class="notr">M2 U M U2 M' U M2</code></a></li><li><a href="../../../hi/algs/pll/ub-perm/"><img src="../../../pics/pll/ub-perm.svg" alt="Ub perm का चित्र" width="96" height="96" loading="lazy" decoding="async"><b>Ub perm</b><br><code class="notr">M2 U' M U2 M' U' M2</code></a></li><li><a href="../../../hi/algs/pll/z-perm/"><img src="../../../pics/pll/z-perm.svg" alt="Z perm का चित्र" width="96" height="96" loading="lazy" decoding="async"><b>Z perm</b><br><code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></a></li></ul>
 <p><a href="../../../hi/trainer/">ट्रेनर में अभ्यास करें</a> · <a href="../../../hi/print/pll/">प्रिंट करने वाली शीट (PDF)</a></p>
-<h2>आगे क्या सीखें</h2><ul class="links"><li><a href="../../../hi/algs/oll/">OLL</a> <small>(57 केस)</small> · पूरा ऊपरी हिस्सा एक ही बार में पीला।</li></ul><footer><p><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a><a href="../../../news/">क्यूबिंग समाचार</a><a href="../../../hi/the-cube/">क्यूब के बारे में</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../algs/pll/" hreflang="en" lang="en">English</a> <a href="../../../de/algs/pll/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/algs/pll/" hreflang="es" lang="es">Español</a> <a href="../../../pt/algs/pll/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/algs/pll/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../zh/algs/pll/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/algs/pll/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<h2>आगे क्या सीखें</h2><ul class="links"><li><a href="../../../hi/algs/oll/">OLL</a> <small>(57 केस)</small> · पूरा ऊपरी हिस्सा एक ही बार में पीला।</li></ul></div>
 <p id="pagehead">PLL फार्मूले: सभी 21 केस चित्रों के साथ</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -98,10 +105,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -110,5 +117,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">क्यूबिंग समाचार</a><a href="../../../hi/buying-guide/">मुझे कौन-सा क्यूब खरीदना चाहिए?</a><a href="../../../hi/the-cube/">क्यूब के बारे में</a><a href="../../../hi/about/">हमारे बारे में</a><a href="../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../hi/contact/">संपर्क</a><a href="../../../hi/privacy/">प्राइवेसी</a><a href="../../../hi/site-notice/">साइट जानकारी</a></nav><nav aria-label="यह पेज दूसरी भाषाओं में"><a href="../../../algs/pll/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/algs/pll/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/algs/pll/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/algs/pll/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/algs/pll/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/algs/pll/" hreflang="hi" lang="hi" data-lang="hi" aria-current="page">हिन्दी</a><a href="../../../zh/algs/pll/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/algs/pll/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer>
 </body>
 </html>

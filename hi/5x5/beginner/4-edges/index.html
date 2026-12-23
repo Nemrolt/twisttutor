@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="5x5 कोर्स का कदम 4: लक्ष्य: हर एज एक लाइन में 3 पीस है: बीच का पीस और उसके पास के 2 पीस, सबके वही 2 रंग।">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/5x5/beginner/4-edges/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,41 +47,48 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/2a2f89bd/lang/hi.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/3984f841/lang/hi.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../hi/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../../hi/">होम</a> › <a href="../../../../hi/5x5/">5x5</a> › <a href="../../../../hi/5x5/beginner/">5x5 कोर्स</a> › <span aria-current="page">एज: 5x5 कोर्स, कदम 4</span></nav><h1>एज: 5x5 कोर्स, कदम 4</h1><p>लक्ष्य: हर एज एक लाइन में 3 पीस है: बीच का पीस और उसके पास के 2 पीस, सबके वही 2 रंग।</p><p>पहले देखें: जिस एज के 3 पीस पहले से एक लाइन में साथ बैठे हैं, वह पूरा है। क्या सभी 12 पूरे हैं? तो यह स्टेप पहले से पूरा है।</p><p>हर एज में 3 पीस होते हैं: बीच का पीस और उसके दोनों तरफ़ एक-एक साइड पीस।</p><p>बीच की परतों में काम करें: ऊपर और नीचे के बीच वाले 4 एज।</p><p>एक बीच का पीस और उन्हीं 2 रंगों वाला एक पीस ढूँढें। बीच के पीस को सामने दाईं ओर पकड़ें। जिस पीस की उसे ज़रूरत है उसे सामने बाईं ओर रखें, उस लाइन में जहाँ एक पीस नहीं है।</p><p>1. जोड़ें: ऊपर वाली लाइन के लिए Uw', नीचे वाली लाइन के लिए Dw। पीस सामने दाईं ओर चला जाता है।</p><p>क्या पीस सिर्फ़ उसी लाइन में फ़िट होता है जो पहले से भरी है? तो पहले सामने दाईं ओर वाले एज को पलटें: R U R' F R' F' R। अब वह लाइन खाली है।</p><p>2. एज को रख दें: R U R'। जुड़ा हुआ एज ऊपर चला जाता है। एक खुला एज ऊपर के पीछे से नीचे आता है। क्या ऊपर के पीछे वाला एज पूरा है? तो पहले ऊपर (U) को घुमाएँ।</p><p>3. जोड़ने वाली चाल को वापस घुमाएँ (Uw या Dw')। सेंटर फिर से पूरे हो जाते हैं।</p><p>अगले एज के लिए भी यही करें। क्या ऊपर के सभी एज पूरे हैं? क्यूब को उलटा कर दें। अब नीचे के खुले एज ऊपर हैं।</p><p>आख़िरी एज: ऊपर या नीचे कोई खुला एज नहीं बचा। तब करें स्लाइस, पलटें, स्लाइस: जोड़ें (Uw'), R U R' की जगह पलटने वाली चालें R U R' F R' F' R, फिर जोड़ने वाली चाल वापस घुमाएँ (Uw)।</p><p>बिल्कुल आख़िर में, क्या एक एज बचा है जिसके 2 साइड पीस आपस में बदले हुए हैं? उसे ऊपर-सामने पकड़ें। फिर करें Rw U2 x Rw U2 Rw U2 3Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'। यह लंबा है: इसे सीखते समय यह पेज खुला रखें।</p><p>यह ऊपर के बाएँ और दाएँ एज को भी आपस में बदल देता है। कोई बात नहीं: स्टेप 5 से 11 उन्हें ठीक कर देते हैं।</p>
 <div class="pics"><figure><img src="../../../../pics/5x5/beginner/4-edges-1.svg" alt="लक्ष्य: सभी एज जुड़े" width="72" height="72" loading="lazy" decoding="async"><figcaption>लक्ष्य: सभी एज जुड़े</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-2.svg" alt="एक एज: 3 पीस" width="72" height="72" loading="lazy" decoding="async"><figcaption>एक एज: 3 पीस</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-3.svg" alt="बीच की परतें" width="72" height="72" loading="lazy" decoding="async"><figcaption>बीच की परतें</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-4.svg" alt="ऊपर एक नहीं है" width="72" height="72" loading="lazy" decoding="async"><figcaption>ऊपर एक नहीं है</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-5.svg" alt="Uw': जुड़ गए" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw': जुड़ गए</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-6.svg" alt="यह सिर्फ़ नीचे फ़िट होता है" width="72" height="72" loading="lazy" decoding="async"><figcaption>यह सिर्फ़ नीचे फ़िट होता है</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-7.svg" alt="पलट गया: नीचे खाली है" width="72" height="72" loading="lazy" decoding="async"><figcaption>पलट गया: नीचे खाली है</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-8.svg" alt="Dw: जुड़ गया" width="72" height="72" loading="lazy" decoding="async"><figcaption>Dw: जुड़ गया</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-9.svg" alt="पीछे खुला एज" width="72" height="72" loading="lazy" decoding="async"><figcaption>पीछे खुला एज</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-10.svg" alt="R U R': ऊपर और नीचे" width="72" height="72" loading="lazy" decoding="async"><figcaption>R U R': ऊपर और नीचे</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-11.svg" alt="Uw: सेंटर पूरे" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw: सेंटर पूरे</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-12.svg" alt="आख़िरी 2 एज" width="72" height="72" loading="lazy" decoding="async"><figcaption>आख़िरी 2 एज</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-13.svg" alt="Uw'" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw'</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-14.svg" alt="पलटें" width="72" height="72" loading="lazy" decoding="async"><figcaption>पलटें</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-15.svg" alt="Uw: दोनों पूरे" width="72" height="72" loading="lazy" decoding="async"><figcaption>Uw: दोनों पूरे</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-16.svg" alt="साइड पीस आपस में बदले हुए" width="72" height="72" loading="lazy" decoding="async"><figcaption>साइड पीस आपस में बदले हुए</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/4-edges-17.svg" alt="चालों के बाद" width="72" height="72" loading="lazy" decoding="async"><figcaption>चालों के बाद</figcaption></figure></div>
 <ul><li><b>जोड़ें, रख दें, वापस घुमाएँ</b>: <code class="notr">Uw' R U R' Uw</code> · सामने दाईं ओर, बीच का पीस और नीचे वाला पीस मेल खाते हैं। उन्हें जो ऊपर वाला पीस चाहिए वह सामने बाईं ओर, ऊपर वाली लाइन में है। Uw' उसे जोड़ता है, R U R' एज को रख देता है और एक खुला एज नीचे लाता है, Uw सेंटर फिर से पूरे करता है।</li><li><b>भरी हुई लाइन में: पहले पलटें</b>: <code class="notr">R U R' F R' F' R Dw R U R' Dw'</code> · सामने बाईं ओर वाला पीस सिर्फ़ नीचे फ़िट होता है, पर वह लाइन भरी है। पलटने वाली चालें सामने दाईं ओर वाले एज को पलट देती हैं: अब नीचे खाली है। Dw जोड़ता है, R U R' उसे रख देता है, Dw' सेंटर फिर से पूरे करता है।</li><li><b>आख़िरी 2 एज: स्लाइस, पलटें, स्लाइस</b>: <code class="notr">Uw' R U R' F R' F' R Uw</code> · सिर्फ़ सामने दाईं ओर और सामने बाईं ओर वाले एज खुले हैं। Uw' एक पीस को पास लाता है, पलटने वाली चालें सामने दाईं ओर वाले एज को पलट देती हैं, Uw ग़लत पीस को वापस ले जाता है। दोनों एज पूरे हैं।</li><li><b>एज फ़िक्स</b>: <code class="notr">Rw U2 x Rw U2 Rw U2 3Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'</code> · ऊपर-सामने वाले एज के दोनों साइड पीस आपस में बदले हुए हैं। यह क्रम उन्हें वापस बदल देता है। यह ऊपर के बाएँ और दाएँ एज को भी बदल देता है, जिन्हें स्टेप 5 से 11 ठीक करते हैं।</li></ul>
 <p>वीडियो ऐप में है (यह तभी लोड होता है जब आप उसे टैप करें)।</p>
-<p>‹ पीछे: <a href="../../../../hi/5x5/beginner/3-last-four-centres/">आख़िरी चार सेंटर</a> · आगे: <a href="../../../../hi/5x5/beginner/5-white-cross/">सफ़ेद क्रॉस</a> ›</p><p><a href="../../../../hi/5x5/beginner/">पूरे कोर्स पर वापस</a></p><footer><p><a href="../../../../hi/about/">हमारे बारे में</a><a href="../../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../../hi/contact/">संपर्क</a><a href="../../../../hi/privacy/">प्राइवेसी</a><a href="../../../../hi/site-notice/">साइट जानकारी</a><a href="../../../../news/">क्यूबिंग समाचार</a><a href="../../../../hi/the-cube/">क्यूब के बारे में</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../../5x5/beginner/4-edges/" hreflang="en" lang="en">English</a> <a href="../../../../de/5x5/beginner/4-edges/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/5x5/beginner/4-edges/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/5x5/beginner/4-edges/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/5x5/beginner/4-edges/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../../zh/5x5/beginner/4-edges/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/5x5/beginner/4-edges/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<p>‹ पीछे: <a href="../../../../hi/5x5/beginner/3-last-four-centres/">आख़िरी चार सेंटर</a> · आगे: <a href="../../../../hi/5x5/beginner/5-white-cross/">सफ़ेद क्रॉस</a> ›</p><p><a href="../../../../hi/5x5/beginner/">पूरे कोर्स पर वापस</a></p></div>
 <p id="pagehead">एज: 5x5 कोर्स, कदम 4</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -92,10 +99,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -104,5 +111,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">क्यूबिंग समाचार</a><a href="../../../../hi/buying-guide/">मुझे कौन-सा क्यूब खरीदना चाहिए?</a><a href="../../../../hi/the-cube/">क्यूब के बारे में</a><a href="../../../../hi/about/">हमारे बारे में</a><a href="../../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../../hi/contact/">संपर्क</a><a href="../../../../hi/privacy/">प्राइवेसी</a><a href="../../../../hi/site-notice/">साइट जानकारी</a></nav><nav aria-label="यह पेज दूसरी भाषाओं में"><a href="../../../../5x5/beginner/4-edges/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/5x5/beginner/4-edges/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/5x5/beginner/4-edges/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/5x5/beginner/4-edges/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/5x5/beginner/4-edges/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/5x5/beginner/4-edges/" hreflang="hi" lang="hi" data-lang="hi" aria-current="page">हिन्दी</a><a href="../../../../zh/5x5/beginner/4-edges/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/5x5/beginner/4-edges/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer>
 </body>
 </html>

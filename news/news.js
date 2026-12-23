@@ -1,10 +1,17 @@
 // TwistMentor News: light/dark switch (same setting as the app), filter buttons, share button.
 (function () {
   var root = document.documentElement;
+  // light is the look for a new visitor; dark only when it was chosen (or "automatic" was chosen on a dark device)
+  var saved = null;
+  try { saved = localStorage.getItem('tt-theme'); } catch (e) { /* private mode */ }
+  var dark = saved === 'dark' || (saved === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  root.classList.toggle('tt-dark', dark);
+  root.dataset.theme = dark ? 'dark' : 'light';
   var btn = document.querySelector('.theme');
   if (btn) btn.onclick = function () {
-    var t = root.dataset.theme === 'light' ? 'dark' : 'light';
+    var t = root.classList.contains('tt-dark') ? 'light' : 'dark';
     root.dataset.theme = t;
+    root.classList.toggle('tt-dark', t === 'dark');
     try { localStorage.setItem('tt-theme', t); } catch (e) { /* private mode */ }
   };
   var chips = document.querySelectorAll('.chip'), home = document.getElementById('home'), fil = document.getElementById('filtered');

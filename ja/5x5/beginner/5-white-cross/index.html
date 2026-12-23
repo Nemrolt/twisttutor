@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="5x5のコース ステップ5：ゴール：上に白い十字（プラスの形）を作ります。白いエッジは、となりの面のセンターの色とも合っていないといけません。 ここからは、外がわの層だけを回します：R、U、F、L、D、B です。ワイドターンも内側のターンも使いません。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/5x5/beginner/5-white-cross/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,41 +47,48 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/ffe8fda5/lang/ja.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/287fc633/lang/ja.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../ja/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../../ja/">ホーム</a> › <a href="../../../../ja/5x5/">5x5</a> › <a href="../../../../ja/5x5/beginner/">5x5 コース</a> › <span aria-current="page">白のクロス：5x5 コース ステップ5</span></nav><h1>白のクロス：5x5 コース ステップ5</h1><p>ゴール：上に白い十字（プラスの形）を作ります。白いエッジは、となりの面のセンターの色とも合っていないといけません。</p><p>ここからは、外がわの層だけを回します：R、U、F、L、D、B です。ワイドターンも内側のターンも使いません。</p><p>これで、5x5 は 3x3 と同じように使えます。9つのピースの大きなセンターが、1つのセンターです。3つのピースのエッジが、1つのエッジです。</p><p>エッジは2色です。コーナーは3色です。各面の大きなセンターを見ると、その面の色がわかります。外がわの層を回しても、センターは動きません。</p><p>白いセンターを上にして、キューブを持ちます。</p><p>まず見てみよう：白いエッジが、もう上の正しい場所にありますか？白が上を向いていて、もう1つの色がとなりのセンターと同じです。そのままにします。4つともそうなら、このステップはもう終わりです。</p><p>下の層で、白がついたエッジを探します。そのもう1つの色を見ます。</p><p>そのエッジが同じ色のセンターのちょうど下に来るまで、下の層を回します。</p><p>その面を2回回します。エッジが上に上がって、白いセンターのとなりに来ます。</p><p>白が横を向いて上がってきた？ それはうら返しです。そのエッジを前に持って、F U' R U をします。これで白が上を向きます。</p><p>白いエッジが真ん中の層にある？ それが右の前に来るようにキューブを回します。R' D' R をします。これで下の層に入ります。あとは上と同じです。</p><p>白いエッジが上にあるけれど、場所がちがう？ その面を2回回します。これで下の層に入ります。あとは上と同じです。</p><p>4つの白いエッジすべてでこれをします。どのエッジも、いつも2色とも確かめましょう。</p><p>いいお知らせです。5x5 は、ステップ5から11でパリティがありません。どのステップも、3x3 とまったく同じです。どうしてもうまくいかないステップがある？ それなら、エッジをもう一度見てください。まちがったピースがついているエッジがあります。</p>
 <div class="pics"><figure><img src="../../../../pics/5x5/beginner/5-white-cross-1.svg" alt="目標：白のクロス" width="72" height="72" loading="lazy" decoding="async"><figcaption>目標：白のクロス</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-2.svg" alt="エッジ：2色" width="72" height="72" loading="lazy" decoding="async"><figcaption>エッジ：2色</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-3.svg" alt="コーナー：3色" width="72" height="72" loading="lazy" decoding="async"><figcaption>コーナー：3色</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-4.svg" alt="センター" width="72" height="72" loading="lazy" decoding="async"><figcaption>センター</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-5.svg" alt="下を回す" width="72" height="72" loading="lazy" decoding="async"><figcaption>下を回す</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-6.svg" alt="自分の色の下" width="72" height="72" loading="lazy" decoding="async"><figcaption>自分の色の下</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-7.svg" alt="F2" width="72" height="72" loading="lazy" decoding="async"><figcaption>F2</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-8.svg" alt="できた" width="72" height="72" loading="lazy" decoding="async"><figcaption>できた</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-9.svg" alt="うら返し" width="72" height="72" loading="lazy" decoding="async"><figcaption>うら返し</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-10.svg" alt="F U' R U のあと" width="72" height="72" loading="lazy" decoding="async"><figcaption>F U' R U のあと</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-11.svg" alt="R' D' R" width="72" height="72" loading="lazy" decoding="async"><figcaption>R' D' R</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-12.svg" alt="下の層に入った" width="72" height="72" loading="lazy" decoding="async"><figcaption>下の層に入った</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-13.svg" alt="場所がちがう" width="72" height="72" loading="lazy" decoding="async"><figcaption>場所がちがう</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/5-white-cross-14.svg" alt="R2 のあと" width="72" height="72" loading="lazy" decoding="async"><figcaption>R2 のあと</figcaption></figure></div>
 <ul><li><b>エッジが下にある</b>: <code class="notr">D' F2</code> · エッジが自分の色の下に来るまで、下を回します（ここでは D'）。それからその面を2回回します（F2）。</li><li><b>うら返しで上がった</b>: <code class="notr">F U' R U</code> · 白が上ではなく、自分のほうを向いています。F U' R U で正しい向きになります。</li><li><b>エッジが真ん中の層にある</b>: <code class="notr">R' D' R</code> · R' D' R で、下の層におろします。あとは1つ目の例と同じようにそろえます。</li><li><b>上にあるけど、場所がちがう</b>: <code class="notr">R2</code> · その面を2回回します（R2）。これでエッジが下の層に入ります。</li></ul>
 <p>動画はアプリにあります（タップしたときだけ読み込まれます）。</p>
-<p>‹ 前へ: <a href="../../../../ja/5x5/beginner/4-edges/">エッジ</a> · 次へ: <a href="../../../../ja/5x5/beginner/6-white-corners/">白のコーナー</a> ›</p><p><a href="../../../../ja/5x5/beginner/">コース全体に戻る</a></p><footer><p><a href="../../../../ja/about/">TwistMentorについて</a><a href="../../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../../ja/contact/">お問い合わせ</a><a href="../../../../ja/privacy/">プライバシー</a><a href="../../../../ja/site-notice/">運営者情報</a><a href="../../../../news/">キューブニュース</a><a href="../../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../../5x5/beginner/5-white-cross/" hreflang="en" lang="en">English</a> <a href="../../../../de/5x5/beginner/5-white-cross/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/5x5/beginner/5-white-cross/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/5x5/beginner/5-white-cross/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/5x5/beginner/5-white-cross/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/5x5/beginner/5-white-cross/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/5x5/beginner/5-white-cross/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<p>‹ 前へ: <a href="../../../../ja/5x5/beginner/4-edges/">エッジ</a> · 次へ: <a href="../../../../ja/5x5/beginner/6-white-corners/">白のコーナー</a> ›</p><p><a href="../../../../ja/5x5/beginner/">コース全体に戻る</a></p></div>
 <p id="pagehead">白のクロス：5x5 コース ステップ5</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -92,10 +99,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -104,5 +111,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">キューブニュース</a><a href="../../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../../ja/the-cube/">キューブについて</a><a href="../../../../ja/about/">TwistMentorについて</a><a href="../../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../../ja/contact/">お問い合わせ</a><a href="../../../../ja/privacy/">プライバシー</a><a href="../../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../../5x5/beginner/5-white-cross/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/5x5/beginner/5-white-cross/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/5x5/beginner/5-white-cross/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/5x5/beginner/5-white-cross/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/5x5/beginner/5-white-cross/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/5x5/beginner/5-white-cross/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/5x5/beginner/5-white-cross/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/5x5/beginner/5-white-cross/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

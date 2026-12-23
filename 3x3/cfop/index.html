@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="You can solve it and want to get faster? This is the usual next step. At the end you know how fast solvers work and which algorithm sets to practise next.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/3x3/cfop/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,19 +47,23 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
+<script src="../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/c3d010de/i18n.js">
 <link rel="preload" as="script" href="../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../">Home</a> › <a href="../../3x3/">Rubik's Cube (3x3)</a> › <span aria-current="page">CFOP Method: Step-by-Step Course for the Rubik's Cube</span></nav><h1>CFOP Method: Step-by-Step Course for the Rubik's Cube</h1><p class="lead">You can solve it and want to get faster? This is the usual next step. At the end you know how fast solvers work and which algorithm sets to practise next.</p>
 <p>You can solve the cube with the beginner course and want to get faster. This course shows what fast solvers do differently, one habit at a time. Each step links to the tool that trains it.</p><p>CFOP stands for the four parts of a solve: Cross, F2L (the first two layers), OLL (turn the top face yellow) and PLL (put the top pieces in place).</p>
@@ -84,22 +88,25 @@
 <p>Start with the two-look versions: turn the top yellow in two steps (10 algorithms), then place the pieces in two steps (6 algorithms).</p><p>Then learn the full sets, PLL first: 21 cases that place all top pieces in one go. After that OLL: 57 cases that turn the whole top yellow in one go.</p><p>Do not learn too many at once. Two or three new cases a week, repeated every day, stay in your head. The trainer brings each case back just before you forget it.</p>
 
 </section>
-<h2>What to learn next</h2><ul class="links"><li><a href="../../algs/f2l/">F2L</a></li><li><a href="../../algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../algs/2-look-pll/">2-Look PLL</a></li></ul><footer><p><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a><a href="../../news/">Cubing news</a><a href="../../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../../de/3x3/cfop/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/3x3/cfop/" hreflang="es" lang="es">Español</a> <a href="../../pt/3x3/cfop/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/3x3/cfop/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/3x3/cfop/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/3x3/cfop/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/3x3/cfop/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<h2>What to learn next</h2><ul class="links"><li><a href="../../algs/f2l/">F2L</a></li><li><a href="../../algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../algs/2-look-pll/">2-Look PLL</a></li></ul></div>
 <p id="pagehead">CFOP Method: Step-by-Step Course for the Rubik's Cube</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -110,10 +117,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -122,5 +129,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Cubing news</a><a href="../../buying-guide/">Which cube should I buy?</a><a href="../../the-cube/">About the cube</a><a href="../../about/">About</a><a href="../../how-we-make-this/">How we make this</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../../3x3/cfop/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../../de/3x3/cfop/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/3x3/cfop/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/3x3/cfop/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/3x3/cfop/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/3x3/cfop/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/3x3/cfop/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/3x3/cfop/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Step 4 of the 4x4 course: Goal: all 6 centres are done. The 3 white edges are still in their places.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/4x4/beginner/4-other-4-centres/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,40 +47,47 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../../">Home</a> › <a href="../../../4x4/">4x4</a> › <a href="../../../4x4/beginner/">4x4 course</a> › <span aria-current="page">The other 4 centres: 4x4 course, Step 4</span></nav><h1>The other 4 centres: 4x4 course, Step 4</h1><p>Goal: all 6 centres are done. The 3 white edges are still in their places.</p><p>Look first: are all 6 centres done? Then this step is already done.</p><p>Hold the cube as in step 3: white on the left, yellow on the right. The free place for the 4th white edge is on top.</p><p>Keep the empty place on top the whole time.</p><p>Each centre belongs next to the white edge with its colour. Look at the colour order in step 3.</p><p>Make a bar of 2 of any colour. Turn it so it stands up and down.</p><p>Two loose pieces? Move one away to hide it, then move the other. When you come back, they meet as a bar.</p><p>Are 3 pieces of one colour already together? That is even better than a bar. Use the 2 that stand up and down as the bar, and bring the 4th piece in with a partner.</p><p>Do not break the 3 white edges. R, Rw, 2R, 2L, L and Lw never break them. U is fine because the empty place is on top. F, D and B move white edges: use them only when the empty place is on that side.</p><p>In the example below, Lw moves the empty place to the front. So F2 breaks no white edge. Then Lw' brings everything back.</p><p>To see the next centre, do not turn the whole cube. Turn the 3 layers on the right together (3Rw): everything except the white side. The white edges stay where they are.</p><p>Did you already finish one of these centres? Then fix it every time you break it, like the white square in step 2.</p><p>Make a second bar of the same colour. Is this the first of the 4 centres? Then just join the 2 bars.</p><p>Are other centres already done? Then put the 2 bars on the same side first, and join them there. In the example: Lw, F2, Lw'.</p><p>Make the other centres the same way, in the order of the colours: after orange comes green, then red.</p><p>The last 2 centres: put a bar of one colour on the same side as the other bar. Move one bar up, turn the top twice, and move back down, like with the yellow centre.</p>
 <div class="pics"><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-1.svg" alt="goal: all 6 centres" width="72" height="72" loading="lazy" decoding="async"><figcaption>goal: all 6 centres</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-2.svg" alt="before" width="72" height="72" loading="lazy" decoding="async"><figcaption>before</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-3.svg" alt="U2 Rw: a bar" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2 Rw: a bar</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-4.svg" alt="U: standing up" width="72" height="72" loading="lazy" decoding="async"><figcaption>U: standing up</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-5.svg" alt="3Rw" width="72" height="72" loading="lazy" decoding="async"><figcaption>3Rw</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-6.svg" alt="the next centre, white edges stay" width="72" height="72" loading="lazy" decoding="async"><figcaption>the next centre, white edges stay</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-7.svg" alt="2 bars" width="72" height="72" loading="lazy" decoding="async"><figcaption>2 bars</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-8.svg" alt="Rw: joined" width="72" height="72" loading="lazy" decoding="async"><figcaption>Rw: joined</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-9.svg" alt="2 bars" width="72" height="72" loading="lazy" decoding="async"><figcaption>2 bars</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-10.svg" alt="Lw" width="72" height="72" loading="lazy" decoding="async"><figcaption>Lw</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-11.svg" alt="F2" width="72" height="72" loading="lazy" decoding="async"><figcaption>F2</figcaption></figure><figure><img src="../../../pics/4x4/beginner/4-other-4-centres-12.svg" alt="Lw': joined" width="72" height="72" loading="lazy" decoding="async"><figcaption>Lw': joined</figcaption></figure></div>
 <ul><li><b>Make a bar, stand it up</b>: <code class="notr">U2 Rw U</code> · U2 and Rw make an orange bar on top. U turns it so it stands up and down.</li><li><b>Join 2 bars: the first centre</b>: <code class="notr">Rw</code> · One orange bar is on top, one at the front. Rw joins them.</li><li><b>Join 2 bars on the same side</b>: <code class="notr">Lw F2 Lw'</code> · Lw brings the bar from the top to the front. F2 moves it to the other half of the front. Lw' brings the second bar back next to it.</li></ul>
 <p>Watch the video in the app (it loads only when you tap it).</p>
-<p>‹ Previous: <a href="../../../4x4/beginner/3-3-white-edges/">3 white edges</a> · Next: <a href="../../../4x4/beginner/5-edges/">The edges</a> ›</p><p><a href="../../../4x4/beginner/">Back to the whole course</a></p><footer><p><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a><a href="../../../news/">Cubing news</a><a href="../../../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../../../de/4x4/beginner/4-other-4-centres/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/4x4/beginner/4-other-4-centres/" hreflang="es" lang="es">Español</a> <a href="../../../pt/4x4/beginner/4-other-4-centres/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/4x4/beginner/4-other-4-centres/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/4x4/beginner/4-other-4-centres/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/4x4/beginner/4-other-4-centres/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/4x4/beginner/4-other-4-centres/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<p>‹ Previous: <a href="../../../4x4/beginner/3-3-white-edges/">3 white edges</a> · Next: <a href="../../../4x4/beginner/5-edges/">The edges</a> ›</p><p><a href="../../../4x4/beginner/">Back to the whole course</a></p></div>
 <p id="pagehead">The other 4 centres: 4x4 course, Step 4</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -91,10 +98,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -103,5 +110,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Cubing news</a><a href="../../../buying-guide/">Which cube should I buy?</a><a href="../../../the-cube/">About the cube</a><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../../../4x4/beginner/4-other-4-centres/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../../../de/4x4/beginner/4-other-4-centres/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/4x4/beginner/4-other-4-centres/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/4x4/beginner/4-other-4-centres/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/4x4/beginner/4-other-4-centres/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/4x4/beginner/4-other-4-centres/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/4x4/beginner/4-other-4-centres/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/4x4/beginner/4-other-4-centres/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

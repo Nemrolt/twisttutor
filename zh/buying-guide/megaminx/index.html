@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Megaminx 有十二个面，所以比 3x3 更大更重，也更贵。便宜的型号磁力弱或没有磁铁；较高端的增加了 MagLev、磁力 Ball Core 和更多调节设置。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/buying-guide/megaminx/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/8106af21/lang/zh.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../v/db0631e2/lang/zh.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/buying-guide/">选购指南</a> › <span aria-current="page">Megaminx：新手和速拧玩家的最佳选择</span></nav><h1>Megaminx：新手和速拧玩家的最佳选择</h1><p>Megaminx 有十二个面，所以比 3x3 更大更重，也更贵。便宜的型号磁力弱或没有磁铁；较高端的增加了 MagLev、磁力 Ball Core 和更多调节设置。</p><p>对大多数人来说，YJ YuHu Megaminx V3 是值得买的那一款：它不贵，买家称它顺滑、轻、稳定，用来练习和比赛都可信。较便宜的新手型号评价很少，所以证据不足。</p>
 <h2>我们的推荐</h2>
@@ -62,22 +66,25 @@
 <section id="yj-yuhu-megaminx-v3"><h3 class="notr">YJ YuHu Megaminx V3 (Magnetic)</h3><p>大多数人应该买的 Megaminx：不贵、顺滑、轻、稳定。</p><p>几乎所有人，从第一个 Megaminx 到日常练习和比赛。</p><table><tr><th>尺寸</th><td>31 mm（按商品页）</td></tr><tr><th>重量</th><td>104 g</td></tr><tr><th>磁力</th><td>中等偏弱</td></tr><tr><th>MagLev</th><td>可选 MagLev + Ball Core 版</td></tr><tr><th>调节</th><td>仅有螺丝松紧度</td></tr><tr><th>发布时间</th><td>2026</td></tr></table><ul><li>+ 顺滑、轻</li><li>+ 稳定，不爆块</li><li>+ 性价比高</li><li>+ 在 SpeedCubeShop 上平均 4.75 分（满分 5 分），共 235 条评价</li><li>+ 在 TheCubicle 上平均 4.97 分（满分 5 分），共 33 条评价</li></ul><ul><li>− Cuboss 评测者给角切的评分最低</li><li>− 有一位评测者注意到各个面的切角不均匀</li><li>− 另一位没看到成绩有提升</li></ul></section>
 <section id="gan-megaminx-v2-maglev"><h3 class="notr">GAN Megaminx V2 (MagLev / MagLev UV, Ball-Core)</h3><p>一款轻、顺滑、高度可调的旗舰 Megaminx，有 MagLev 和磁力 Ball Core。</p><p>想要最轻、最可调的选择、并能接受高价的认真 Megaminx 玩家。</p><table><tr><th>尺寸</th><td>30 mm（Cuboss）</td></tr><tr><th>重量</th><td>119 g（Atout Cubes 实测 119.8 g）</td></tr><tr><th>磁力</th><td>有</td></tr><tr><th>核心磁铁</th><td>磁力 Ball Core</td></tr><tr><th>MagLev</th><td>有</td></tr><tr><th>调节</th><td>多种弹簧和松紧度选择</td></tr><tr><th>表面处理</th><td>UV 版有 UV 涂层</td></tr><tr><th>发布时间</th><td>2024 年 3 月</td></tr></table><ul><li>+ 轻、顺滑</li><li>+ 调节设置很多</li><li>+ 有一位评测者说它减轻了手腕的负担</li><li>+ Cuboss 评测者给抗爆、手感和品质打分很高</li><li>+ 在 SpeedCubeShop 上平均 4.93 分（满分 5 分），共 58 条评价</li></ul><ul><li>− 价格高</li><li>− 有人反映角块和棱块处的塑料磨损</li><li>− 角切不如 3x3</li><li>− UV 表面容易留指纹；MagLev 一开始手感奇怪</li></ul></section>
 <section id="dayan-megaminx-pro-plus"><h3 class="notr">DaYan Megaminx Pro+ (Magnetic / MagLev)</h3><p>一款可调性很高的 DaYan Megaminx，磁铁很多，但公开评价很少。</p><p>想要比 GAN 更便宜的可调 Megaminx、并乐意自己调整的玩家。</p><table><tr><th>尺寸</th><td>30.38 mm（按商品页）</td></tr><tr><th>磁力</th><td>160（Magnetic）或 220（MagLev）</td></tr><tr><th>核心磁铁</th><td>20</td></tr><tr><th>MagLev</th><td>另有 MagLev 版</td></tr><tr><th>调节</th><td>数字化松紧度系统；可调的角块-核心磁铁</td></tr><tr><th>表面处理</th><td>磨砂，耐刮擦</td></tr><tr><th>附件</th><td>附带黑色替换块</td></tr></table><ul><li>+ 数字化松紧度系统和可调的核心磁铁</li><li>+ 磨砂耐刮擦表面</li><li>+ 附带黑色块，可以更换配色</li><li>+ TheCubicle 上看得到的唯一一条评测称赞了它的耐用性和手感</li></ul><ul><li>− 据一位评测者，中心盖很难拆</li><li>− 没有更换黑色块的说明</li><li>− 据同一位评测者，一侧有弹簧噪音</li><li>− 公开评价很少</li></ul></section>
-<section id="moyu-meilong-mfjs-megaminx-v2-m"><h3 class="notr">MoYu MeiLong MFJS Megaminx V2 M</h3><p>一款非常便宜的磁力 Megaminx，适合第一次尝试，评价褒贬不一，数量有限。</p><p>想要非常便宜的磁力 Megaminx 的新手；如果能多花一点钱，可以考虑 YuHu V3。</p><table><tr><th>重量</th><td>149 g</td></tr><tr><th>磁力</th><td>磁力弱</td></tr><tr><th>MagLev</th><td>否</td></tr><tr><th>发布时间</th><td>2024</td></tr></table><ul><li>+ 作为磁力 Megaminx 来说非常便宜</li><li>+ 一位第一次买 Megaminx 的用户觉得它非常适合入门</li><li>+ 商店形容它稳定，不爆块</li></ul><ul><li>− 有一位评测者觉得它不值这个价，也不喜欢凸起的形状</li><li>− 另一位说它在不当操作时坏了</li><li>− 唯一一条详细评分给角切打了 5 分（满分 10 分）</li></ul></section><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a><a href="../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../buying-guide/megaminx/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/megaminx/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/megaminx/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/megaminx/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/megaminx/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/megaminx/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/buying-guide/megaminx/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<section id="moyu-meilong-mfjs-megaminx-v2-m"><h3 class="notr">MoYu MeiLong MFJS Megaminx V2 M</h3><p>一款非常便宜的磁力 Megaminx，适合第一次尝试，评价褒贬不一，数量有限。</p><p>想要非常便宜的磁力 Megaminx 的新手；如果能多花一点钱，可以考虑 YuHu V3。</p><table><tr><th>重量</th><td>149 g</td></tr><tr><th>磁力</th><td>磁力弱</td></tr><tr><th>MagLev</th><td>否</td></tr><tr><th>发布时间</th><td>2024</td></tr></table><ul><li>+ 作为磁力 Megaminx 来说非常便宜</li><li>+ 一位第一次买 Megaminx 的用户觉得它非常适合入门</li><li>+ 商店形容它稳定，不爆块</li></ul><ul><li>− 有一位评测者觉得它不值这个价，也不喜欢凸起的形状</li><li>− 另一位说它在不当操作时坏了</li><li>− 唯一一条详细评分给角切打了 5 分（满分 10 分）</li></ul></section></div>
 <p id="pagehead">Megaminx：新手和速拧玩家的最佳选择</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -88,10 +95,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -100,5 +107,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">魔方新闻</a><a href="../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../zh/the-cube/">关于魔方</a><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../buying-guide/megaminx/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/megaminx/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/megaminx/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/megaminx/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/megaminx/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/megaminx/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/megaminx/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../ja/buying-guide/megaminx/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

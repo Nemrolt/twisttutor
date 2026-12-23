@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="5x5のコース ステップ2：ゴール：上に黄色のセンター。下の白のセンターも、くずれずにそのまま。 まず見てみよう：上の面の真ん中が、もう全部黄色ですか？ それなら、このステップはもう終わりです。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/5x5/beginner/2-yellow-centre/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,41 +47,48 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/ffe8fda5/lang/ja.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/287fc633/lang/ja.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../ja/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../../ja/">ホーム</a> › <a href="../../../../ja/5x5/">5x5</a> › <a href="../../../../ja/5x5/beginner/">5x5 コース</a> › <span aria-current="page">黄色のセンター：5x5 コース ステップ2</span></nav><h1>黄色のセンター：5x5 コース ステップ2</h1><p>ゴール：上に黄色のセンター。下の白のセンターも、くずれずにそのまま。</p><p>まず見てみよう：上の面の真ん中が、もう全部黄色ですか？ それなら、このステップはもう終わりです。</p><p>白を下にして、キューブを持ちます。ずっとそのままにします。</p><p>黄色も、白と同じやり方で作ります。まず真ん中のバー、つぎに3つのバーを2本です。</p><p>でも 2R だけだと、白のセンターがくずれます。だから、毎回3つの動きをします：2R（上へ）、U2（上が回る）、2R'（白がもどる）。この3つの動きを「エレベーター」とよびます。</p><p>エレベーターは、前の右の列と、上の左の列を入れかえます。上ののこりはそのままで、白もくずれません。</p><p>1. 真ん中のバー。黄色いピースが前の右の列の真ん中にあるとき：エレベーターをします。ピースが上に行き、黄色い真ん中のピースのとなりに来ます。</p><p>それから U2。F でつぎの黄色いピースを同じ場所に持ってきて、もう一度エレベーターをします。例では：F'。</p><p>2. 上（U）を回して、真ん中のバーが自分のほうを向くようにします。</p><p>3. ステップ1と同じやり方で、前の右の列に、黄色いピース3つのバーを作ります。例では：2D と F'。それからエレベーターをします：バーが上の左の列に行きます。</p><p>4. さいごのバー：上のできた部分と同じがわ、つまり左に、バーをたてに持ちます。例では：2D と F。</p><p>左では、エレベーターを左の面でやります：2L'（上へ）、U2、2L（白がもどる）。</p><p>アニメーションでぜんぶ見ましょう。黄色のセンターができました。</p>
 <div class="pics"><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-1.svg" alt="ゴール" width="72" height="72" loading="lazy" decoding="async"><figcaption>ゴール</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-2.svg" alt="まえ" width="72" height="72" loading="lazy" decoding="async"><figcaption>まえ</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-3.svg" alt="2R：上へ、白がくずれる" width="72" height="72" loading="lazy" decoding="async"><figcaption>2R：上へ、白がくずれる</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-4.svg" alt="U2：上が回る" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2：上が回る</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-5.svg" alt="2R'：白がもどる" width="72" height="72" loading="lazy" decoding="async"><figcaption>2R'：白がもどる</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-6.svg" alt="この2つの列が入れかわる" width="72" height="72" loading="lazy" decoding="async"><figcaption>この2つの列が入れかわる</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-7.svg" alt="U2" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-8.svg" alt="F'" width="72" height="72" loading="lazy" decoding="async"><figcaption>F'</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-9.svg" alt="もう一度エレベーター" width="72" height="72" loading="lazy" decoding="async"><figcaption>もう一度エレベーター</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-10.svg" alt="真ん中のバー" width="72" height="72" loading="lazy" decoding="async"><figcaption>真ん中のバー</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-11.svg" alt="U" width="72" height="72" loading="lazy" decoding="async"><figcaption>U</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-12.svg" alt="自分のほうを向く" width="72" height="72" loading="lazy" decoding="async"><figcaption>自分のほうを向く</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-13.svg" alt="左の面のバー" width="72" height="72" loading="lazy" decoding="async"><figcaption>左の面のバー</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-14.svg" alt="2D：前へ" width="72" height="72" loading="lazy" decoding="async"><figcaption>2D：前へ</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-15.svg" alt="F'：立つ" width="72" height="72" loading="lazy" decoding="async"><figcaption>F'：立つ</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-16.svg" alt="エレベーター：上へ" width="72" height="72" loading="lazy" decoding="async"><figcaption>エレベーター：上へ</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-17.svg" alt="さいごのバー" width="72" height="72" loading="lazy" decoding="async"><figcaption>さいごのバー</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-18.svg" alt="2D：前へ" width="72" height="72" loading="lazy" decoding="async"><figcaption>2D：前へ</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-19.svg" alt="F：左、できた部分の下" width="72" height="72" loading="lazy" decoding="async"><figcaption>F：左、できた部分の下</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-20.svg" alt="2L'：上へ" width="72" height="72" loading="lazy" decoding="async"><figcaption>2L'：上へ</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-21.svg" alt="U2" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-22.svg" alt="2L：白がもどる" width="72" height="72" loading="lazy" decoding="async"><figcaption>2L：白がもどる</figcaption></figure><figure><img src="../../../../pics/5x5/beginner/2-yellow-centre-23.svg" alt="できた" width="72" height="72" loading="lazy" decoding="async"><figcaption>できた</figcaption></figure></div>
 <ul><li><b>エレベーター</b>: <code class="notr">2R U2 2R'</code> · 黄色いピースが前の右の列の真ん中にあります。2R で上に上げ、U2 で向こうに回し、2R' で白のセンターをもどします。</li><li><b>真ん中のバーの2つ目のピース</b>: <code class="notr">U2 F' 2R U2 2R'</code> · U2 で1つ目のピースを反対がわに回します。F' でつぎの黄色いピースを右の列の真ん中に持ってきます。エレベーターでそれを上げます。</li><li><b>3つのバーを上へ</b>: <code class="notr">U 2D F' 2R U2 2R'</code> · U で真ん中のバーを回して、自分のほうに向けます。2D で黄色いバーを左の面から前に持ってきて、F' で立てます。エレベーターで上に置きます。</li><li><b>左のさいごのバー</b>: <code class="notr">2D F 2L' U2 2L</code> · 上のできた部分は左にあります。2D と F で、さいごのバーを前の左、そのすぐ下に置きます。2L' U2 2L で黄色のセンターができあがります。</li></ul>
 <p>動画はアプリにあります（タップしたときだけ読み込まれます）。</p>
-<p>‹ 前へ: <a href="../../../../ja/5x5/beginner/1-white-centre/">白のセンター</a> · 次へ: <a href="../../../../ja/5x5/beginner/3-last-four-centres/">のこり4つのセンター</a> ›</p><p><a href="../../../../ja/5x5/beginner/">コース全体に戻る</a></p><footer><p><a href="../../../../ja/about/">TwistMentorについて</a><a href="../../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../../ja/contact/">お問い合わせ</a><a href="../../../../ja/privacy/">プライバシー</a><a href="../../../../ja/site-notice/">運営者情報</a><a href="../../../../news/">キューブニュース</a><a href="../../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../../5x5/beginner/2-yellow-centre/" hreflang="en" lang="en">English</a> <a href="../../../../de/5x5/beginner/2-yellow-centre/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/5x5/beginner/2-yellow-centre/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/5x5/beginner/2-yellow-centre/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/5x5/beginner/2-yellow-centre/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/5x5/beginner/2-yellow-centre/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/5x5/beginner/2-yellow-centre/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<p>‹ 前へ: <a href="../../../../ja/5x5/beginner/1-white-centre/">白のセンター</a> · 次へ: <a href="../../../../ja/5x5/beginner/3-last-four-centres/">のこり4つのセンター</a> ›</p><p><a href="../../../../ja/5x5/beginner/">コース全体に戻る</a></p></div>
 <p id="pagehead">黄色のセンター：5x5 コース ステップ2</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -92,10 +99,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -104,5 +111,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">キューブニュース</a><a href="../../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../../ja/the-cube/">キューブについて</a><a href="../../../../ja/about/">TwistMentorについて</a><a href="../../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../../ja/contact/">お問い合わせ</a><a href="../../../../ja/privacy/">プライバシー</a><a href="../../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../../5x5/beginner/2-yellow-centre/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/5x5/beginner/2-yellow-centre/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/5x5/beginner/2-yellow-centre/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/5x5/beginner/2-yellow-centre/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/5x5/beginner/2-yellow-centre/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/5x5/beginner/2-yellow-centre/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/5x5/beginner/2-yellow-centre/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/5x5/beginner/2-yellow-centre/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

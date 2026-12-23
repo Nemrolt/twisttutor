@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="5x5 要看尺寸、磁力等级、有没有 Ball Core、UV 涂层和松紧度调节。较新的型号都很紧凑（MoYu AoChuang V6 60.5 mm，QiYi Warrior 59 mm），而 GAN 562 是 62 mm，YJ MGC 是 62.5 mm。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/zh/buying-guide/5x5/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/8106af21/lang/zh.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../v/db0631e2/lang/zh.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../zh/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="当前位置"><a href="../../../zh/">首页</a> › <a href="../../../zh/buying-guide/">选购指南</a> › <span aria-current="page">5x5 魔方：新手和速拧玩家的最佳选择</span></nav><h1>5x5 魔方：新手和速拧玩家的最佳选择</h1><p>5x5 要看尺寸、磁力等级、有没有 Ball Core、UV 涂层和松紧度调节。较新的型号都很紧凑（MoYu AoChuang V6 60.5 mm，QiYi Warrior 59 mm），而 GAN 562 是 62 mm，YJ MGC 是 62.5 mm。和 4x4 一样，很多型号有单轨、双轨和三轨版本，每升一级磁铁就更多。</p><p>商店指南一致认为，双轨的 MoYu AoChuang V6 是适合大多数人的最佳 5x5，单轨 UV 版是性价比之选。GAN 562 M 和 X-Man Hong 是高端的替代；在这些当中，一家零售商的博客说只有 GAN 562 的松紧度可调。预算很紧时，MFJS MeiLong 5x5 M、QiYi Warrior 和 YJ MGC 是常见的选择。</p><p>商店提到过 MoYu AoChuang V7，但没有找到可以查看的产品页面，所以这里不涉及。</p>
 <h2>我们的推荐</h2>
@@ -64,22 +68,25 @@
 <section id="qiyi-warrior-5x5"><h3 class="notr">QiYi Warrior 5x5 (Non-Magnetic / Magnetic / Magnetic UV)</h3><p>一款新的、紧凑的平价 5x5，角切和稳定性都不错，但目前评价很少。</p><p>第一次买 5x5 的买家，或想要最便宜的磁力 UV 款、并能接受证据很少的买家。</p><table><tr><th>尺寸</th><td>59 mm</td></tr><tr><th>重量</th><td>111 g</td></tr><tr><th>磁力</th><td>磁力版本；Atoutcubes 列出磁力 UV 版有三层共 240 块磁铁</td></tr><tr><th>表面处理</th><td>磁力 UV 版有 UV 涂层</td></tr><tr><th>发布时间</th><td>2026</td></tr></table><ul><li>+ Cuboss 评测者说性价比很高</li><li>+ 对大魔方来说，角切不错</li><li>+ 稳定、抗爆</li><li>+ 对新手来说是不错的升级</li></ul><ul><li>− 法国评测者说它不算特别快</li><li>− 评价很少；各商店的评分不同</li></ul></section>
 <section id="qiyi-m-pro-5x5-ball-core-uv"><h3 class="notr">QiYi M Pro 5x5 (Magnetic, Ball-Core, UV Coated)</h3><p>一款新的 Ball Core 5x5，价格低于旗舰，早期买家喜欢，但评价很少。</p></section>
 <section id="gan-562-m-5x5"><h3 class="notr">GAN 562 M 5x5</h3><p>高端 5x5：稳定、可调、评价很高，价格是这个类别中最高的。</p><p>想要可调、稳定的高端 5x5、并能接受价格和一些调校的玩家。</p><table><tr><th>尺寸</th><td>62 mm</td></tr><tr><th>重量</th><td>127 g</td></tr><tr><th>核心磁铁</th><td>有（磁力 Ball Core）</td></tr><tr><th>调节</th><td>松紧度可调</td></tr><tr><th>表面处理</th><td>标准或 UV</td></tr><tr><th>发布时间</th><td>2024</td></tr></table><ul><li>+ Cuboss 评测者给抗爆和手感打分很高</li><li>+ 稳定而快，有 Ball Core</li><li>+ 据一家零售商的博客，是主要 5x5 中唯一松紧度可调的</li><li>+ 在 Cuboss 上平均 5 分（满分 5 分），共 29 条评价</li></ul><ul><li>− 这个类别中最贵的选择</li><li>− 需要磨合和调校</li><li>− 比较新的 5x5 稍大</li></ul></section>
-<section id="x-man-hong-5x5-m-ball-core"><h3 class="notr">X-Man Hong 5x5 M (Ball-Core, UV Coated) (sold by TheCubicle as 'FZ Hong 5x5 M Ball Core UV Coated')</h3><p>一款稳定的 Ball Core 5x5，有 QiYi 的顺滑手感，但没有松紧度调节。</p><p>想要比 GAN 更便宜的 Ball Core 稳定性、又喜欢顺滑稳定手感的玩家。</p><table><tr><th>尺寸</th><td>61 mm</td></tr><tr><th>重量</th><td>132 g</td></tr><tr><th>磁力</th><td>中等</td></tr><tr><th>核心磁铁</th><td>有（磁力 Ball Core）</td></tr><tr><th>调节</th><td>无</td></tr><tr><th>表面处理</th><td>UV 涂层</td></tr><tr><th>发布时间</th><td>2024</td></tr></table><ul><li>+ 被称为第一款量产的核心磁力 Ball Core 5x5</li><li>+ 上了润滑油后转动顺滑、快</li><li>+ Cuboss 评测者给品质和手感打分最高</li><li>+ 在 SpeedCubeShop 上平均 4.83 分（满分 5 分），共 23 条评价</li></ul><ul><li>− 松紧度不可调</li><li>− 某些转法可能卡死；开箱时发紧、发干、发硬</li><li>− 速度和角切是它在 Cuboss 评分中最低的两项</li><li>− 一些评测者认为 MoYu AoChuang 的性价比更高</li></ul></section><footer><p><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a><a href="../../../news/">魔方新闻</a><a href="../../../zh/the-cube/">关于魔方</a></p><p>本页的其他语言版本: <a href="../../../buying-guide/5x5/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/5x5/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/5x5/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/5x5/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/5x5/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/5x5/" hreflang="hi" lang="hi">हिन्दी</a> <b>中文</b> <a href="../../../ja/buying-guide/5x5/" hreflang="ja" lang="ja">日本語</a></p><p>免费。无需账号。没有广告。可离线使用。</p></footer></div>
+<section id="x-man-hong-5x5-m-ball-core"><h3 class="notr">X-Man Hong 5x5 M (Ball-Core, UV Coated) (sold by TheCubicle as 'FZ Hong 5x5 M Ball Core UV Coated')</h3><p>一款稳定的 Ball Core 5x5，有 QiYi 的顺滑手感，但没有松紧度调节。</p><p>想要比 GAN 更便宜的 Ball Core 稳定性、又喜欢顺滑稳定手感的玩家。</p><table><tr><th>尺寸</th><td>61 mm</td></tr><tr><th>重量</th><td>132 g</td></tr><tr><th>磁力</th><td>中等</td></tr><tr><th>核心磁铁</th><td>有（磁力 Ball Core）</td></tr><tr><th>调节</th><td>无</td></tr><tr><th>表面处理</th><td>UV 涂层</td></tr><tr><th>发布时间</th><td>2024</td></tr></table><ul><li>+ 被称为第一款量产的核心磁力 Ball Core 5x5</li><li>+ 上了润滑油后转动顺滑、快</li><li>+ Cuboss 评测者给品质和手感打分最高</li><li>+ 在 SpeedCubeShop 上平均 4.83 分（满分 5 分），共 23 条评价</li></ul><ul><li>− 松紧度不可调</li><li>− 某些转法可能卡死；开箱时发紧、发干、发硬</li><li>− 速度和角切是它在 Cuboss 评分中最低的两项</li><li>− 一些评测者认为 MoYu AoChuang 的性价比更高</li></ul></section></div>
 <p id="pagehead">5x5 魔方：新手和速拧玩家的最佳选择</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -90,10 +97,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -102,5 +109,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">魔方新闻</a><a href="../../../zh/buying-guide/">我该买哪个魔方？</a><a href="../../../zh/the-cube/">关于魔方</a><a href="../../../zh/about/">关于</a><a href="../../../zh/how-we-make-this/">我们如何制作TwistMentor</a><a href="../../../zh/contact/">联系</a><a href="../../../zh/privacy/">隐私</a><a href="../../../zh/site-notice/">网站信息</a></nav><nav aria-label="本页的其他语言版本"><a href="../../../buying-guide/5x5/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/5x5/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/5x5/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/5x5/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/5x5/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/5x5/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/5x5/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">中文</a><a href="../../../ja/buying-guide/5x5/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>免费。无需账号。没有广告。可离线使用。</p></footer>
 </body>
 </html>

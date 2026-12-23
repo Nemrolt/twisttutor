@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="3x3 विश्व रिकॉर्ड 2.51 सेकंड है, Xuanyi Geng का (6 अक्तूबर 2026)। आधिकारिक स्क्रैम्बल देखें और 3D क्यूब पर हल चाल-दर-चाल दोहराएँ।">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/rubiks-cube-world-record/">
@@ -40,7 +40,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -48,20 +48,24 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../v/2a2f89bd/lang/hi.js">
+<script src="../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../v/3984f841/lang/hi.js">
 <link rel="preload" as="script" href="../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../hi/" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../hi/">होम</a> › <a href="../../hi/the-cube/">क्यूब के बारे में</a> › <span aria-current="page">रूबिक क्यूब का विश्व रिकॉर्ड</span></nav><h1>रूबिक क्यूब का विश्व रिकॉर्ड</h1><p class="checked"><time datetime="2026-12-21">तथ्य जाँचे गए: 21 दिसंबर 2026</time></p>
 <aside class="recbox" id="record-single333"><p><b>3x3 विश्व रिकॉर्ड, एकल हल — 21 दिसंबर 2026 तक</b></p><p class="big"><b>2.51 सेकंड</b>, <b>Xuanyi Geng</b> (चीन) द्वारा, चीन के Guangzhou में <b>Guangzhou Grand Open 2026</b> में, <b>6 अक्तूबर 2026</b> को।</p><p class="small">रिकॉर्ड बदलते रहते हैं। रिकॉर्ड सिर्फ़ इसी बॉक्स में लिखा जाता है। हर अपडेट से पहले हम इसे World Cube Association के परिणामों से मिलाकर जाँचते हैं।</p></aside>
@@ -98,22 +102,25 @@ R' U R U R' U2' R U R D R' U2 R D' R' // आख़िरी परत, एक �
 <h2>ख़ुद आज़माएँ</h2>
 <ul><li>अपने हल का समय <a href="../../hi/timer/">रूबिक क्यूब टाइमर</a> से नापें।</li><li>अपना हल <a href="../../hi/solve-analysis/">हल विश्लेषण</a> में डालें और अपने चरण देखें।</li><li>प्रतियोगिताओं के बारे में और जानें: <a href="../../hi/speedcubing/">स्पीडक्यूबिंग: शौक और खेल</a>।</li></ul>
 <h2>स्रोत</h2><ul class="srcs notr"><li><a href="https://www.worldcubeassociation.org/persons/2023GENG02">WCA, results of Xuanyi Geng</a></li><li><a href="https://www.worldcubeassociation.org/competitions/GuangzhouGrandOpen2026">WCA, Guangzhou Grand Open 2026</a></li><li><a href="https://www.guinnessworldrecords.com/world-records/72863-fastest-time-to-solve-a-rubiks-cube">Guinness World Records, &quot;Fastest time to solve a 3x3x3 rotating puzzle cube&quot;</a></li><li><a href="https://www.worldcubeassociation.org/regulations/">WCA Regulations, version 1 April 2026</a></li><li><a href="https://www.worldcubeassociation.org/competitions/GLSBigCubesGdansk2026/results/all">WCA, results of GLS Big Cubes Gdańsk 2026</a></li><li><a href="https://www.worldcubeassociation.org/competitions/GuangzhouGrandOpen2026/scrambles">WCA, official scrambles of Guangzhou Grand Open 2026</a></li><li><a href="https://reco.nz/solve/14240">reco.nz, reconstruction by &quot;Stewy&quot;</a></li><li><a href="https://cuberoot.me/recon/2795-xuanyi-geng-3-3-2026-2">cuberoot.me, reconstruction 2795</a></li><li><a href="https://www.youtube.com/watch?v=pKGnGfDK5mM">YouTube, BREAKING! 2.51 3x3 WR Single Xuanyi Geng | Guangzhou Grand Open 2026 | Rubik's Cube World Record, channel CubeRoot</a></li><li><a href="https://www.youtube.com/watch?v=wGVnQ2lRa4w">YouTube, [100FPS] 2.51 3x3 WR Single Xuanyi Geng | Guangzhou Grand Open 2026 | Rubik's Cube World Record, channel CubeRoot</a></li></ul>
-<div class="finenote"><p><i>तस्वीरें क्यों नहीं हैं? हम खुद लोगों की तस्वीरें नहीं छापते। इन कहानियों के कई लोग बच्चे हैं। जहाँ किसी हल का वीडियो है, वहाँ हम YouTube से उसकी प्रीव्यू तस्वीर दिखाते हैं और उसका लिंक देते हैं।</i></p><p><i>Rubik's Cube अपने मालिक का ब्रांड नाम है। TwistMentor एक मुफ़्त सीखने की साइट है और इस ब्रांड या World Cube Association से जुड़ी नहीं है।</i></p></div><footer><p><a href="../../hi/about/">हमारे बारे में</a><a href="../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../hi/contact/">संपर्क</a><a href="../../hi/privacy/">प्राइवेसी</a><a href="../../hi/site-notice/">साइट जानकारी</a><a href="../../news/">क्यूबिंग समाचार</a><a href="../../hi/the-cube/">क्यूब के बारे में</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../rubiks-cube-world-record/" hreflang="en" lang="en">English</a> <a href="../../de/rubiks-cube-world-record/" hreflang="de" lang="de">Deutsch</a> <a href="../../es/rubiks-cube-world-record/" hreflang="es" lang="es">Español</a> <a href="../../pt/rubiks-cube-world-record/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/rubiks-cube-world-record/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../zh/rubiks-cube-world-record/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/rubiks-cube-world-record/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<div class="finenote"><p><i>तस्वीरें क्यों नहीं हैं? हम खुद लोगों की तस्वीरें नहीं छापते। इन कहानियों के कई लोग बच्चे हैं। जहाँ किसी हल का वीडियो है, वहाँ हम YouTube से उसकी प्रीव्यू तस्वीर दिखाते हैं और उसका लिंक देते हैं।</i></p><p><i>Rubik's Cube अपने मालिक का ब्रांड नाम है। TwistMentor एक मुफ़्त सीखने की साइट है और इस ब्रांड या World Cube Association से जुड़ी नहीं है।</i></p></div></div>
 <p id="pagehead">रूबिक क्यूब का विश्व रिकॉर्ड</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -124,10 +131,10 @@ R' U R U R' U2' R U R D R' U2 R D' R' // आख़िरी परत, एक �
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -136,5 +143,6 @@ R' U R U R' U2' R U R D R' U2 R D' R' // आख़िरी परत, एक �
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">क्यूबिंग समाचार</a><a href="../../hi/buying-guide/">मुझे कौन-सा क्यूब खरीदना चाहिए?</a><a href="../../hi/the-cube/">क्यूब के बारे में</a><a href="../../hi/about/">हमारे बारे में</a><a href="../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../hi/contact/">संपर्क</a><a href="../../hi/privacy/">प्राइवेसी</a><a href="../../hi/site-notice/">साइट जानकारी</a></nav><nav aria-label="यह पेज दूसरी भाषाओं में"><a href="../../rubiks-cube-world-record/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/rubiks-cube-world-record/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/rubiks-cube-world-record/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/rubiks-cube-world-record/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/rubiks-cube-world-record/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/rubiks-cube-world-record/" hreflang="hi" lang="hi" data-lang="hi" aria-current="page">हिन्दी</a><a href="../../zh/rubiks-cube-world-record/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/rubiks-cube-world-record/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer>
 </body>
 </html>

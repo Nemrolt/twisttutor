@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Bước 3 của khóa học rubik 3x3: Mục tiêu: 4 cạnh của tầng giữa. Khi đó hai tầng đầu tiên đã xong.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/vi/3x3/beginner/3-middle-layer/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,41 +41,51 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/2b15083e/lang/vi.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-vietnamese-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-vietnamese-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-vietnamese-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/42175601/lang/vi.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../vi/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../../../vi/">Trang chủ</a> › <a href="../../../../vi/3x3/">Rubik 3x3</a> › <a href="../../../../vi/3x3/beginner/">Khóa học cơ bản</a> › <span aria-current="page">Tầng giữa: Khóa học cơ bản, bước 3</span></nav><h1>Tầng giữa: Khóa học cơ bản, bước 3</h1><p>Mục tiêu: 4 cạnh của tầng giữa. Khi đó hai tầng đầu tiên đã xong.</p><p>Có cạnh tầng giữa nào đã đúng chỗ, với cả hai màu khớp với các tâm không? Cứ để nó ở đó. Nếu cả 4 đều như vậy, bước này đã xong rồi.</p><p>Tìm một cạnh ở tầng trên không có màu vàng.</p><p>Xoay tầng trên cho đến khi màu phía trước của cạnh đó khớp với tâm bên dưới nó. Cạnh và tâm giờ trông như chữ T lộn ngược.</p><p>Giờ nhìn màu phía trên của cạnh. Giống tâm bên phải? Cạnh đi sang phải. Giống tâm bên trái? Nó đi sang trái.</p><p>Sang phải: xoay tầng trên 1/4 vòng sang trái (U). Giờ cạnh rời khỏi chỗ của nó, sang bên trái. Như vậy là đúng. Nó phải đi ra trước.</p><p>Làm bộ 4 nước phải. Góc trắng ở phía trước bên phải đi lên tầng trên. Cạnh vẫn ở tầng trên.</p><p>Xoay cả khối để mặt phải hướng về bạn (y). Làm bộ 4 nước trái. Giờ cạnh và góc trắng đi xuống. Cạnh đã nằm đúng chỗ.</p><p>Sang trái: xoay tầng trên 1/4 vòng sang phải (U'). Giờ cạnh rời khỏi chỗ của nó, sang bên phải. Như vậy là đúng. Nó phải đi ra trước.</p><p>Làm bộ 4 nước trái. Góc trắng ở phía trước bên trái đi lên tầng trên. Cạnh vẫn ở tầng trên.</p><p>Xoay cả khối để mặt trái hướng về bạn (y'). Làm bộ 4 nước phải. Giờ cạnh và góc trắng đi xuống. Cạnh đã nằm đúng chỗ.</p><p>Có cạnh bị kẹt ở tầng giữa, sai chỗ hoặc bị ngược? Lấy một cạnh bất kỳ ở tầng trên có màu vàng. Đưa nó vào bằng các nước cho bên phải. Việc đó đẩy cạnh bị kẹt lên tầng trên. Giờ đưa cạnh đó vào như bình thường.</p><p>Làm như vậy cho đến khi cả 4 cạnh giữa xong.</p>
 <div class="pics"><figure><img src="../../../../pics/3x3/beginner/3-middle-layer-1.svg" alt="xoay tầng trên" width="72" height="72" loading="lazy" decoding="async"><figcaption>xoay tầng trên</figcaption></figure><figure><img src="../../../../pics/3x3/beginner/3-middle-layer-2.svg" alt="chữ T lộn ngược" width="72" height="72" loading="lazy" decoding="async"><figcaption>chữ T lộn ngược</figcaption></figure><figure><img src="../../../../pics/3x3/beginner/3-middle-layer-3.svg" alt="đi sang phải" width="72" height="72" loading="lazy" decoding="async"><figcaption>đi sang phải</figcaption></figure><figure><img src="../../../../pics/3x3/beginner/3-middle-layer-4.svg" alt="đi sang trái" width="72" height="72" loading="lazy" decoding="async"><figcaption>đi sang trái</figcaption></figure><figure><img src="../../../../pics/3x3/beginner/3-middle-layer-5.svg" alt="U" width="72" height="72" loading="lazy" decoding="async"><figcaption>U</figcaption></figure><figure><img src="../../../../pics/3x3/beginner/3-middle-layer-6.svg" alt="rời đi: sang trái" width="72" height="72" loading="lazy" decoding="async"><figcaption>rời đi: sang trái</figcaption></figure><figure><img src="../../../../pics/3x3/beginner/3-middle-layer-7.svg" alt="U'" width="72" height="72" loading="lazy" decoding="async"><figcaption>U'</figcaption></figure><figure><img src="../../../../pics/3x3/beginner/3-middle-layer-8.svg" alt="rời đi: sang phải" width="72" height="72" loading="lazy" decoding="async"><figcaption>rời đi: sang phải</figcaption></figure><figure><img src="../../../../pics/3x3/beginner/3-middle-layer-9.svg" alt="bị kẹt" width="72" height="72" loading="lazy" decoding="async"><figcaption>bị kẹt</figcaption></figure></div>
 <ul><li><b>Cạnh đi sang phải</b>: <code class="notr">U R U R' U' y L' U' L U</code> · U, bộ 4 nước phải, xoay khối (y), bộ 4 nước trái.</li><li><b>Cạnh đi sang trái</b>: <code class="notr">U' L' U' L U y' R U R' U'</code> · U', bộ 4 nước trái, xoay khối (y'), bộ 4 nước phải.</li><li><b>Cạnh bị kẹt ở giữa</b>: <code class="notr">U R U R' U' y L' U' L U</code> · Một cạnh vàng đi vào bằng các nước cho bên phải. Cạnh bị kẹt đi lên tầng trên.</li></ul>
 <p>Video có trong ứng dụng (chỉ tải khi bạn chạm vào).</p>
-<p>‹ Trước: <a href="../../../../vi/3x3/beginner/2-white-corners/">Các góc trắng</a> · Tiếp: <a href="../../../../vi/3x3/beginner/4-yellow-cross/">Chữ thập vàng</a> ›</p><p><a href="../../../../vi/3x3/beginner/">Quay lại cả khóa học</a></p><footer><p><a href="../../../../vi/about/">Giới thiệu</a><a href="../../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../../vi/contact/">Liên hệ</a><a href="../../../../vi/privacy/">Quyền riêng tư</a><a href="../../../../vi/site-notice/">Thông tin pháp lý</a><a href="../../../../news/">Tin tức rubik</a><a href="../../../../vi/the-cube/">Về khối rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../../../3x3/beginner/3-middle-layer/" hreflang="en" lang="en">English</a> <a href="../../../../de/3x3/beginner/3-middle-layer/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/3x3/beginner/3-middle-layer/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/3x3/beginner/3-middle-layer/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../../../hi/3x3/beginner/3-middle-layer/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/3x3/beginner/3-middle-layer/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/3x3/beginner/3-middle-layer/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<p>‹ Trước: <a href="../../../../vi/3x3/beginner/2-white-corners/">Các góc trắng</a> · Tiếp: <a href="../../../../vi/3x3/beginner/4-yellow-cross/">Chữ thập vàng</a> ›</p><p><a href="../../../../vi/3x3/beginner/">Quay lại cả khóa học</a></p></div>
 <p id="pagehead">Tầng giữa: Khóa học cơ bản, bước 3</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -86,10 +96,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -98,5 +108,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Tin tức rubik</a><a href="../../../../vi/buying-guide/">Nên mua khối nào?</a><a href="../../../../vi/the-cube/">Về khối rubik</a><a href="../../../../vi/about/">Giới thiệu</a><a href="../../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../../vi/contact/">Liên hệ</a><a href="../../../../vi/privacy/">Quyền riêng tư</a><a href="../../../../vi/site-notice/">Thông tin pháp lý</a></nav><nav aria-label="Trang này bằng ngôn ngữ khác"><a href="../../../../3x3/beginner/3-middle-layer/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/3x3/beginner/3-middle-layer/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/3x3/beginner/3-middle-layer/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/3x3/beginner/3-middle-layer/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/3x3/beginner/3-middle-layer/" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">Tiếng Việt</a><a href="../../../../hi/3x3/beginner/3-middle-layer/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/3x3/beginner/3-middle-layer/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/3x3/beginner/3-middle-layer/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer>
 </body>
 </html>

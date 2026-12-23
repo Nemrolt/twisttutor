@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Alle 69 Algorithmen-Sets für den Zauberwürfel und andere Puzzles: PLL, OLL, F2L und mehr, 4.207 Fälle mit Bildern. Kostenlos.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/de/algs/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,24 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../v/46c758a4/lang/de.js">
+<script src="../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../v/64e124f3/lang/de.js">
 <link rel="preload" as="script" href="../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../de/" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../de/">Start</a> › <span aria-current="page">Zauberwürfel Algorithmen: alle Sets mit Bildern</span></nav><h1>Zauberwürfel Algorithmen: alle Sets mit Bildern</h1><p class="lead">Alle 69 Algorithmen-Sets für den Zauberwürfel und andere Puzzles: PLL, OLL, F2L und mehr, 4.207 Fälle mit Bildern. Kostenlos.</p>
 <h2>Zauberwürfel (3x3)</h2><ul class="links"><li><a href="../../de/algs/f2l/">F2L</a> <small>(41 Fälle)</small> · Bring eine Ecke und ihre Kante zusammen und setze beide ein.</li><li><a href="../../de/algs/2-look-oll/">2-Look OLL</a> <small>(10 Fälle)</small> · Die Oberseite in zwei einfachen Schritten gelb machen.</li><li><a href="../../de/algs/oll/">OLL</a> <small>(57 Fälle)</small> · Die ganze Oberseite auf einmal gelb.</li><li><a href="../../de/algs/2-look-pll/">2-Look PLL</a> <small>(6 Fälle)</small> · Die oberen Teile in zwei Schritten an ihren Platz bringen.</li><li><a href="../../de/algs/pll/">PLL</a> <small>(21 Fälle)</small> · Alle oberen Teile auf einmal an ihren Platz.</li><li><a href="../../de/algs/winter-variation/">Winter Variation</a> <small>(27 Fälle)</small> · Letztes Paar rein und gleichzeitig die oberen Ecken gelb.</li><li><a href="../../de/algs/coll/">COLL</a> <small>(40 Fälle)</small> · Die oberen Ecken auf einmal komplett gelöst.</li><li><a href="../../de/algs/ollcp/">OLLCP</a> <small>(342 Fälle)</small> · Oberseite gelb und Ecken am Platz auf einmal.</li><li><a href="../../de/algs/zbll/">ZBLL</a> <small>(472 Fälle)</small> · Die ganze obere Schicht auf einmal nach einem gelben Kreuz.</li><li><a href="../../de/algs/oh-oll/">Einhändiges OLL</a> <small>(57 Fälle)</small> · OLL mit Algorithmen für eine Hand.</li><li><a href="../../de/algs/oh-pll/">Einhändiges PLL</a> <small>(21 Fälle)</small> · PLL mit Algorithmen für eine Hand.</li><li><a href="../../de/algs/lse/">LSE</a> <small>(17 Fälle)</small> · Die letzten sechs Kanten, der schnelle Weg.</li><li><a href="../../de/algs/eolr/">EOLR</a> <small>(56 Fälle)</small> · Die ersten zwei Teile von LSE in einem.</li><li><a href="../../de/algs/oh-cmll/">CMLL einhändig</a> <small>(42 Fälle)</small> · CMLL mit Algorithmen für eine Hand.</li><li><a href="../../de/algs/sbls/">SBLS</a> <small>(65 Fälle)</small> · Die letzte Ecke und Kante des rechten Blocks.</li><li><a href="../../de/algs/vls/">VLS</a> <small>(189 Fälle)</small> · Letztes Paar rein und die ganze Oberseite gelb, auch bei umgedrehten Kanten.</li><li><a href="../../de/algs/vhls/">VHLS</a> <small>(32 Fälle)</small> · Letztes Paar rein und gleichzeitig die oberen Kanten gelb.</li><li><a href="../../de/algs/cls/">CLS</a> <small>(104 Fälle)</small> · Letzte Ecke drin, obere Ecken gleichzeitig gelb.</li><li><a href="../../de/algs/ell/">ELL</a> <small>(29 Fälle)</small> · Die vier oberen Kanten auf einen Schlag, wenn die Ecken fertig sind.</li><li><a href="../../de/algs/tsle/">TSLE</a> <small>(104 Fälle)</small> · Teil eins des ZZ-CT-Abschlusses.</li><li><a href="../../de/algs/ttll/">TTLL</a> <small>(72 Fälle)</small> · Teil zwei des ZZ-CT-Abschlusses.</li><li><a href="../../de/algs/summer-variation/">Summer Variation</a> <small>(27 Fälle)</small> · Wie Winter Variation, für ein letztes Paar, das mit R U R' hineingeht.</li><li><a href="../../de/algs/zbls/">ZBLS</a> <small>(302 Fälle)</small> · Letztes Paar drin, obere Kanten gelb, aus jeder Paarposition.</li><li><a href="../../de/algs/ocll/">OCLL</a> <small>(7 Fälle)</small> · Die oberen Ecken gelb, für ZZ-Löser.</li><li><a href="../../de/algs/mehta-6co/">Mehta 6CO</a> <small>(7 Fälle)</small> · Die letzten sechs Ecken richtig herum, für Mehta-Löser.</li><li><a href="../../de/algs/els/">ELS</a> <small>(21 Fälle)</small> · Letzte Kante rein, obere Kanten gleichzeitig gelb.</li><li><a href="../../de/algs/oellcp/">OELLCP</a> <small>(13 Fälle)</small> · Obere Kanten gelb und Ecken an ihrem Platz, wenn die Ecken schon gelb sind.</li><li><a href="../../de/algs/2gll/">2GLL</a> <small>(80 Fälle)</small> · Die ganze obere Schicht nur mit R- und U-Drehungen.</li><li><a href="../../de/algs/oh-coll/">COLL einhändig</a> <small>(40 Fälle)</small> · COLL mit Algorithmen für eine Hand.</li><li><a href="../../de/algs/2-look-cmll/">2-Look CMLL</a> <small>(9 Fälle)</small> · Die vier oberen Ecken in zwei einfachen Schritten.</li><li><a href="../../de/algs/cmll/">CMLL</a> <small>(42 Fälle)</small> · Die vier oberen Ecken auf einmal.</li><li><a href="../../de/algs/patterns/">Muster-Galerie</a> <small>(20 Fälle)</small> · Schöne Bilder aus einem gelösten Würfel.</li></ul>
@@ -65,22 +69,25 @@
 <h2>Pyraminx</h2><ul class="links"><li><a href="../../de/algs/pyraminx-course-cases/">Pyraminx Kurs-Fälle</a> <small>(14 Fälle)</small> · Die Fälle des Pyraminx-Kurses.</li><li><a href="../../de/algs/pyraminx-l4e/">Pyraminx L4E</a> <small>(37 Fälle)</small> · Die letzten vier Kanten auf einmal.</li><li><a href="../../de/algs/pyraminx-keyhole/">Pyraminx Keyhole</a> <small>(12 Fälle)</small> · Die letzte Lücke unten füllen, dann die oberen Kanten.</li><li><a href="../../de/algs/pyraminx-l3c/">Pyraminx L3C</a> <small>(20 Fälle)</small> · Die großen Ecken nach der Spitze, jeder Fall.</li></ul>
 <h2>Skewb</h2><ul class="links"><li><a href="../../de/algs/skewb-course-cases/">Skewb Kurs-Fälle</a> <small>(8 Fälle)</small> · Die Fälle des Skewb-Kurses.</li><li><a href="../../de/algs/skewb-intermediate/">Skewb Methode für die Mittelstufe</a> <small>(10 Fälle)</small> · Kurze Ketten aus Sledgehammern und Hedgeslammern.</li><li><a href="../../de/algs/skewb-advanced/">Skewb Methode für Fortgeschrittene</a> <small>(116 Fälle)</small> · Alles nach der ersten Seite auf einmal.</li><li><a href="../../de/algs/skewb-l5c/">Skewb L5C</a> <small>(9 Fälle)</small> · Die letzten fünf Mitten auf einmal.</li></ul>
 <h2>Megaminx</h2><ul class="links"><li><a href="../../de/algs/megaminx-course-cases/">Megaminx Kurs-Fälle</a> <small>(27 Fälle)</small> · Die Fälle des Megaminx-Kurses.</li><li><a href="../../de/algs/megaminx-4lll/">Megaminx Letzte Schicht in vier Schritten</a> <small>(39 Fälle)</small> · Die letzte Seite in vier Schritten.</li><li><a href="../../de/algs/megaminx-oll/">Megaminx OLL</a> <small>(259 Fälle)</small> · Die ersten zwei der vier Schritte auf einmal.</li><li><a href="../../de/algs/megaminx-pll/">Megaminx PLL</a> <small>(151 Fälle)</small> · Die letzten zwei der vier Schritte auf einmal.</li></ul>
-<h2>Square-1</h2><ul class="links"><li><a href="../../de/algs/square-1-course-cases/">Square-1 Kurs-Fälle</a> <small>(12 Fälle)</small> · Die Fälle des Square-1-Kurses.</li><li><a href="../../de/algs/square-1-cs/">Square-1 Würfelform</a> <small>(169 Fälle)</small> · Jede Form zurück zum Würfel.</li><li><a href="../../de/algs/square-1-csp/">Square-1 Würfelform mit Parität</a> <small>(179 Fälle)</small> · Zurück zum Würfel ohne Parität.</li><li><a href="../../de/algs/square-1-co/">Square-1 Ecken in ihre Schichten</a> <small>(7 Fälle)</small> · Alle Ecken in einem Zug in ihre Schichten.</li><li><a href="../../de/algs/square-1-eo/">Square-1 Kanten in ihre Schichten</a> <small>(7 Fälle)</small> · Alle Kanten in einem Zug in ihre Schichten.</li><li><a href="../../de/algs/square-1-cp/">Square-1 Ecken an ihrem Platz</a> <small>(8 Fälle)</small> · Die Ecken beider Schichten in einem Zug an ihrem Platz.</li><li><a href="../../de/algs/square-1-ep/">Square-1 Kanten an ihrem Platz</a> <small>(49 Fälle)</small> · Die Kanten beider Schichten in einem Zug an ihrem Platz.</li><li><a href="../../de/algs/square-1-parity/">Square-1 Parität</a> <small>(5 Fälle)</small> · Kürzere Algorithmen für die Parität.</li><li><a href="../../de/algs/square-1-obl/">Square-1 OBL</a> <small>(185 Fälle)</small> · Ein anderer Weg: die Farben beider Schichten zusammen sortieren.</li></ul><footer><p><a href="../../de/about/">Über uns</a><a href="../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../de/contact/">Kontakt</a><a href="../../de/privacy/">Datenschutz</a><a href="../../de/site-notice/">Impressum</a><a href="../../news/">Cubing-News</a><a href="../../de/the-cube/">Über den Würfel</a></p><p>Diese Seite in anderen Sprachen: <a href="../../algs/" hreflang="en" lang="en">English</a> <b>Deutsch</b> <a href="../../es/algs/" hreflang="es" lang="es">Español</a> <a href="../../pt/algs/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../vi/algs/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../hi/algs/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../zh/algs/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../ja/algs/" hreflang="ja" lang="ja">日本語</a></p><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer></div>
+<h2>Square-1</h2><ul class="links"><li><a href="../../de/algs/square-1-course-cases/">Square-1 Kurs-Fälle</a> <small>(12 Fälle)</small> · Die Fälle des Square-1-Kurses.</li><li><a href="../../de/algs/square-1-cs/">Square-1 Würfelform</a> <small>(169 Fälle)</small> · Jede Form zurück zum Würfel.</li><li><a href="../../de/algs/square-1-csp/">Square-1 Würfelform mit Parität</a> <small>(179 Fälle)</small> · Zurück zum Würfel ohne Parität.</li><li><a href="../../de/algs/square-1-co/">Square-1 Ecken in ihre Schichten</a> <small>(7 Fälle)</small> · Alle Ecken in einem Zug in ihre Schichten.</li><li><a href="../../de/algs/square-1-eo/">Square-1 Kanten in ihre Schichten</a> <small>(7 Fälle)</small> · Alle Kanten in einem Zug in ihre Schichten.</li><li><a href="../../de/algs/square-1-cp/">Square-1 Ecken an ihrem Platz</a> <small>(8 Fälle)</small> · Die Ecken beider Schichten in einem Zug an ihrem Platz.</li><li><a href="../../de/algs/square-1-ep/">Square-1 Kanten an ihrem Platz</a> <small>(49 Fälle)</small> · Die Kanten beider Schichten in einem Zug an ihrem Platz.</li><li><a href="../../de/algs/square-1-parity/">Square-1 Parität</a> <small>(5 Fälle)</small> · Kürzere Algorithmen für die Parität.</li><li><a href="../../de/algs/square-1-obl/">Square-1 OBL</a> <small>(185 Fälle)</small> · Ein anderer Weg: die Farben beider Schichten zusammen sortieren.</li></ul></div>
 <p id="pagehead">Zauberwürfel Algorithmen: alle Sets mit Bildern</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -91,10 +98,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -103,5 +110,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Cubing-News</a><a href="../../de/buying-guide/">Welchen Würfel soll ich kaufen?</a><a href="../../de/the-cube/">Über den Würfel</a><a href="../../de/about/">Über uns</a><a href="../../de/how-we-make-this/">So entsteht TwistMentor</a><a href="../../de/contact/">Kontakt</a><a href="../../de/privacy/">Datenschutz</a><a href="../../de/site-notice/">Impressum</a></nav><nav aria-label="Diese Seite in anderen Sprachen"><a href="../../algs/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/algs/" hreflang="de" lang="de" data-lang="de" aria-current="page">Deutsch</a><a href="../../es/algs/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/algs/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/algs/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/algs/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/algs/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/algs/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Kostenlos. Ohne Konto. Ohne Werbung. Funktioniert offline.</p></footer>
 </body>
 </html>

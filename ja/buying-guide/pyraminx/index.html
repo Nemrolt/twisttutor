@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Pyraminxは小さくて安いパズルなので、上位のモデルでも、フラッグシップの3x3よりずっと安いです。Pyraminxでも磁石が役立つとショップは言っています。回すたびに位置をそろえ、引っかかりを減らします。ここで紹介するものは、すべて磁石入りです。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/ja/buying-guide/pyraminx/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,20 +47,24 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/ffe8fda5/lang/ja.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../v/287fc633/lang/ja.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../ja/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../../ja/">ホーム</a> › <a href="../../../ja/buying-guide/">選び方ガイド</a> › <span aria-current="page">Pyraminx：初心者とスピードキューバーにおすすめ</span></nav><h1>Pyraminx：初心者とスピードキューバーにおすすめ</h1><p>Pyraminxは小さくて安いパズルなので、上位のモデルでも、フラッグシップの3x3よりずっと安いです。Pyraminxでも磁石が役立つとショップは言っています。回すたびに位置をそろえ、引っかかりを減らします。ここで紹介するものは、すべて磁石入りです。</p><p>低価格のパズルは潤滑剤なしで届くことが多いので、ショップは小さな潤滑剤を一緒に買うようすすめています。MagLev版（スプリングのかわりに反発する磁石）は、より速く、静かに回りますが、ある販売店のガイドは、MagLevのWeiLongは、濃い潤滑剤がないと速すぎると言い、速く解く人はスプリング版を好むと言っています。</p>
 <h2>おすすめ</h2>
@@ -68,22 +72,25 @@
 <section id="moyu-weilong-pyraminx-m"><h3 class="notr">MoYu WeiLong Pyraminx (Magnetic / MagLev)</h3><p>ショップでも購入者のあいだでもいちばん人気のPyraminxです。とても速く、すぐれたコーナーカッティングと、調整できる磁石があります。</p><p>速くて調整できるPyraminxを、手ごろな価格でほしい、上達中の人。</p><table><tr><th>重さ</th><td>76 g</td></tr><tr><th>磁石</th><td>パーツの磁石。強さを調整可能</td></tr><tr><th>コア磁石</th><td>標準版にはなし。別にPiCubeのコア磁石版あり</td></tr><tr><th>MagLev</th><td>別にMagLev版あり</td></tr><tr><th>調整</th><td>磁石の強さを調整可能</td></tr><tr><th>発売</th><td>2022年6月</td></tr></table><ul><li>+ とても速いです</li><li>+ すぐれたコーナーカッティング</li><li>+ 磁石をカスタマイズできます</li><li>+ speedcubing.orgは、速く解く人の多くが使っていると言っています</li><li>+ TheCubicleで、レビュー83件の平均が5点満点中4.67点</li></ul><ul><li>− TheCubicleの購入者は、コアが壊れた、先端が外しにくい、エッジのキャップが飛び出したと報告しています</li><li>− speedcubing.orgは、MagLev版は濃い潤滑剤がないと速すぎると言っています</li></ul></section>
 <section id="gan-pyraminx-m"><h3 class="notr">GAN Pyraminx M (Standard / Explorer / Enhanced / Enhanced UV)</h3><p>GANのフラッグシップのPyraminxで、コーナーカッティングがとくにすぐれ、コア磁石もありますが、評価は落ち着いてきました。</p><p>コーナーカッティングを第一に考え、より多く払える競技者。</p><table><tr><th>重さ</th><td>66 g</td></tr><tr><th>磁石</th><td>エッジとコアの磁石（Standard）。Enhancedはエッジとコーナーの磁石が加わります</td></tr><tr><th>コア磁石</th><td>あり</td></tr><tr><th>MagLev</th><td>なし</td></tr><tr><th>調整</th><td>GES+の弾力が8段階。ExplorerはGESナットのセットが3つ追加されます</td></tr><tr><th>仕上げ</th><td>Enhanced UVはUVコーティング</td></tr><tr><th>発売</th><td>2020年9月</td></tr></table><ul><li>+ コーナーカッティングがとくにすぐれています</li><li>+ ライト</li><li>+ 潤滑剤が長持ちします</li><li>+ とても調整しやすいです</li><li>+ Cubossで、レビュー36件の平均が5点満点中4.8点</li></ul><ul><li>− パーツの飛び出しとロックアップへの強さは、Cubossのレビューでいちばん低いスコアです</li><li>− Enhanced版は、少しざらつく感触です</li><li>− 2024年のspeedcubing.orgのガイドは、ほとんどのキューバーはあまり好きではないと言っています</li></ul></section>
 <section id="moyu-meilong-pyraminx"><h3 class="notr">MoYu MeiLong Pyraminx (V2 Magnetic listed separately)</h3><p>いちばん安いPyraminxの1つです。はじめて試すにはよいですが、独立した根拠は少ないです。</p><p>まったくの初心者や、予算がとても少ない子ども。本格的に始めたら、RS Pyraminx MかWeiLongに進みましょう。</p><table><tr><th>磁石</th><td>元のモデルにはなし（クリック式のしくみ）。V2は磁石入り</td></tr><tr><th>MagLev</th><td>なし</td></tr></table><ul><li>+ いちばん安いPyraminxの1つ</li><li>+ speedcubing.orgは、おそらく今も超低価格のPyraminxでいちばんよいと言っています</li><li>+ 同じガイドによると、クリック式のしくみは、少し磁石のような感触です</li><li>+ speedcube.nlは、初心者に理想的と説明しています</li><li>+ TheCubicleで、レビュー14件の平均が5点満点中4.71点</li></ul><ul><li>− 販売店のランキングでは、上位のモデルより下です</li><li>− 独立した文章のレビューは見つかりませんでした</li><li>− Cubossは、ふつうのバージョンを取り扱っていません</li></ul></section>
-<section id="yuxin-little-magic-pyraminx-m"><h3 class="notr">YuXin Little Magic Pyraminx M</h3><p>安い磁石入りのPyraminxで、調整するととてもよく動きますが、乾いて固い状態で届くことが多いです。</p><p>潤滑剤を塗って、パズルを調整するのを楽しめる、調整好きの人。買ってすぐ使えるものがほしいなら、選ばなくてかまいません。</p><table><tr><th>磁石</th><td>あり（磁石なし版もあります）</td></tr><tr><th>MagLev</th><td>なし</td></tr></table><ul><li>+ Cubossのレビューは、WeiLongよりコントロールしやすいと言っています</li><li>+ 調整すると、すばらしいと言われています</li><li>+ Team Cubossが、いちばんのPyraminxのおすすめとして投票で選びました</li><li>+ speedcubing.orgは、かなりのトップの人が使っていると言っています</li><li>+ Cubossで、レビュー18件の平均が5点満点中4.6点</li></ul><ul><li>− 買ってすぐは乾いていたり、固かったりします。潤滑剤と調整が必要です</li><li>− speedcubing.orgは、新しいロットのほうが悪いといううわさがあると言っています</li><li>− Cubossの星2つのレビューは、買ってすぐはよくないと言っています</li><li>− 確認したとき、Cubossでは在庫切れでした</li></ul></section><footer><p><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a><a href="../../../news/">キューブニュース</a><a href="../../../ja/the-cube/">キューブについて</a></p><p>このページの他の言語: <a href="../../../buying-guide/pyraminx/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/pyraminx/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/pyraminx/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/pyraminx/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/buying-guide/pyraminx/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/buying-guide/pyraminx/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/buying-guide/pyraminx/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <b>日本語</b></p><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer></div>
+<section id="yuxin-little-magic-pyraminx-m"><h3 class="notr">YuXin Little Magic Pyraminx M</h3><p>安い磁石入りのPyraminxで、調整するととてもよく動きますが、乾いて固い状態で届くことが多いです。</p><p>潤滑剤を塗って、パズルを調整するのを楽しめる、調整好きの人。買ってすぐ使えるものがほしいなら、選ばなくてかまいません。</p><table><tr><th>磁石</th><td>あり（磁石なし版もあります）</td></tr><tr><th>MagLev</th><td>なし</td></tr></table><ul><li>+ Cubossのレビューは、WeiLongよりコントロールしやすいと言っています</li><li>+ 調整すると、すばらしいと言われています</li><li>+ Team Cubossが、いちばんのPyraminxのおすすめとして投票で選びました</li><li>+ speedcubing.orgは、かなりのトップの人が使っていると言っています</li><li>+ Cubossで、レビュー18件の平均が5点満点中4.6点</li></ul><ul><li>− 買ってすぐは乾いていたり、固かったりします。潤滑剤と調整が必要です</li><li>− speedcubing.orgは、新しいロットのほうが悪いといううわさがあると言っています</li><li>− Cubossの星2つのレビューは、買ってすぐはよくないと言っています</li><li>− 確認したとき、Cubossでは在庫切れでした</li></ul></section></div>
 <p id="pagehead">Pyraminx：初心者とスピードキューバーにおすすめ</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -94,10 +101,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -106,5 +113,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">キューブニュース</a><a href="../../../ja/buying-guide/">どのキューブを買えばいいですか？</a><a href="../../../ja/the-cube/">キューブについて</a><a href="../../../ja/about/">TwistMentorについて</a><a href="../../../ja/how-we-make-this/">TwistMentorの作り方</a><a href="../../../ja/contact/">お問い合わせ</a><a href="../../../ja/privacy/">プライバシー</a><a href="../../../ja/site-notice/">運営者情報</a></nav><nav aria-label="このページの他の言語"><a href="../../../buying-guide/pyraminx/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/pyraminx/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/pyraminx/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/pyraminx/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/pyraminx/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/buying-guide/pyraminx/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/pyraminx/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/buying-guide/pyraminx/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a></nav><p>無料。登録いらず。広告なし。オフラインでも使えます。</p></footer>
 </body>
 </html>

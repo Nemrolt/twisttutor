@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Step 11 of the 4x4 course: Read this whole step before you start. It is easy to make a mistake here. Goal: turn every corner until yellow is on top.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/4x4/beginner/11-turn-the-last-corners/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,40 +41,47 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../../../">Home</a> › <a href="../../../4x4/">4x4</a> › <a href="../../../4x4/beginner/">4x4 course</a> › <span aria-current="page">Turn the last corners: 4x4 course, Step 11</span></nav><h1>Turn the last corners: 4x4 course, Step 11</h1><p>Read this whole step before you start. It is easy to make a mistake here.</p><p>Goal: turn every corner until yellow is on top. Then the cube is solved.</p><p>Do all 4 corners already have yellow on top? Then your cube is already solved. Well done!</p><p>Turn the whole cube upside down, so yellow is at the bottom. Keep the same side facing you.</p><p>Look at the 4 corners of the bottom layer. Each one has a yellow sticker. Find a corner where the yellow does not point down, but to the side. Hold that corner at the front right, in the bottom layer.</p><p>Do the right 4 moves again and again, until that corner has yellow facing down. It takes 2 or 4 times.</p><p>The rest of the cube now looks broken. That is normal. Do not stop.</p><p>Now turn only the bottom layer, not the whole cube. Stop when the next corner whose yellow points to the side is at the front right.</p><p>Do the 4 moves again until this corner has yellow facing down. Do this for every corner.</p><p>At the end, turn the bottom layer until all colours match. Your cube is solved!</p><p>Mistake 1: turning the whole cube to get to the next corner. Turn only the bottom layer.</p><p>Mistake 2: stopping in the middle of the 4 moves because the corner looks done after 3 moves. Always finish all 4.</p><p>Only 1 corner is turned wrong and everything else is solved? Or you did everything right and it still does not work? Then the cube was put together wrong.</p><p>That is the whole 4x4. Well done! The Timer shows you how fast you are.</p>
 <div class="pics"><figure><img src="../../../pics/4x4/beginner/11-turn-the-last-corners-1.svg" alt="goal: the whole cube" width="72" height="72" loading="lazy" decoding="async"><figcaption>goal: the whole cube</figcaption></figure><figure><img src="../../../pics/4x4/beginner/11-turn-the-last-corners-2.svg" alt="yellow on top" width="72" height="72" loading="lazy" decoding="async"><figcaption>yellow on top</figcaption></figure><figure><img src="../../../pics/4x4/beginner/11-turn-the-last-corners-3.svg" alt="upside down" width="72" height="72" loading="lazy" decoding="async"><figcaption>upside down</figcaption></figure><figure><img src="../../../pics/4x4/beginner/11-turn-the-last-corners-4.svg" alt="yellow right: 2 times" width="72" height="72" loading="lazy" decoding="async"><figcaption>yellow right: 2 times</figcaption></figure><figure><img src="../../../pics/4x4/beginner/11-turn-the-last-corners-5.svg" alt="yellow front: 4 times" width="72" height="72" loading="lazy" decoding="async"><figcaption>yellow front: 4 times</figcaption></figure><figure><img src="../../../pics/4x4/beginner/11-turn-the-last-corners-6.svg" alt="yellow down: done" width="72" height="72" loading="lazy" decoding="async"><figcaption>yellow down: done</figcaption></figure><figure><img src="../../../pics/4x4/beginner/11-turn-the-last-corners-7.svg" alt="only the bottom (D)" width="72" height="72" loading="lazy" decoding="async"><figcaption>only the bottom (D)</figcaption></figure><figure><img src="../../../pics/4x4/beginner/11-turn-the-last-corners-8.svg" alt="1 corner turned: impossible" width="72" height="72" loading="lazy" decoding="async"><figcaption>1 corner turned: impossible</figcaption></figure></div>
 <ul><li><b>Yellow faces right</b>: <code class="notr">(R U R' U') (R U R' U')</code> · 2 times the 4 moves.</li><li><b>Yellow faces you</b>: <code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U')</code> · 4 times the 4 moves.</li><li><b>Next corner: turn the bottom</b>: <code class="notr">D</code> · Turn only the bottom layer (D). Now the next corner is at the front right.</li><li><b>The last corner</b>: <code class="notr">(R U R' U') (R U R' U') (R U R' U') (R U R' U') D'</code> · 4 times the 4 moves, then turn the bottom (D'). Solved!</li></ul>
 <p>Watch the video in the app (it loads only when you tap it).</p>
-<p>‹ Previous: <a href="../../../4x4/beginner/10-yellow-corners-to-their-places/">Yellow corners to their places</a></p><p><a href="../../../4x4/beginner/">Back to the whole course</a></p><footer><p><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a><a href="../../../news/">Cubing news</a><a href="../../../the-cube/">About the cube</a></p><p>This page in other languages: <b>English</b> <a href="../../../de/4x4/beginner/11-turn-the-last-corners/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/4x4/beginner/11-turn-the-last-corners/" hreflang="es" lang="es">Español</a> <a href="../../../pt/4x4/beginner/11-turn-the-last-corners/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../vi/4x4/beginner/11-turn-the-last-corners/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../hi/4x4/beginner/11-turn-the-last-corners/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/4x4/beginner/11-turn-the-last-corners/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/4x4/beginner/11-turn-the-last-corners/" hreflang="ja" lang="ja">日本語</a></p><p>Free. No account. No ads. Works offline.</p></footer></div>
+<p>‹ Previous: <a href="../../../4x4/beginner/10-yellow-corners-to-their-places/">Yellow corners to their places</a></p><p><a href="../../../4x4/beginner/">Back to the whole course</a></p></div>
 <p id="pagehead">Turn the last corners: 4x4 course, Step 11</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -85,10 +92,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -97,5 +104,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Cubing news</a><a href="../../../buying-guide/">Which cube should I buy?</a><a href="../../../the-cube/">About the cube</a><a href="../../../about/">About</a><a href="../../../how-we-make-this/">How we make this</a><a href="../../../contact/">Contact</a><a href="../../../privacy/">Privacy</a><a href="../../../site-notice/">Site notice</a></nav><nav aria-label="This page in other languages"><a href="../../../4x4/beginner/11-turn-the-last-corners/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="../../../de/4x4/beginner/11-turn-the-last-corners/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/4x4/beginner/11-turn-the-last-corners/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/4x4/beginner/11-turn-the-last-corners/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/4x4/beginner/11-turn-the-last-corners/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/4x4/beginner/11-turn-the-last-corners/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/4x4/beginner/11-turn-the-last-corners/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/4x4/beginner/11-turn-the-last-corners/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Free. No account. No ads. Works offline.</p></footer>
 </body>
 </html>

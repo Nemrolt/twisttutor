@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Khối thông minh có cảm biến Bluetooth bên trong. Nó gửi mọi lần xoay đến một ứng dụng, để bạn làm theo hướng dẫn, xem lại các lần giải và thấy mình mất thời…">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://twistmentor.com/vi/buying-guide/smart/">
@@ -33,7 +33,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -41,20 +41,27 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../v/2b15083e/lang/vi.js">
+<script src="../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-vietnamese-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-vietnamese-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-vietnamese-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../v/42175601/lang/vi.js">
 <link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../vi/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../../vi/">Trang chủ</a> › <a href="../../../vi/buying-guide/">Hướng dẫn mua</a> › <span aria-current="page">Khối thông minh: tốt nhất cho người mới và speedcuber</span></nav><h1>Khối thông minh: tốt nhất cho người mới và speedcuber</h1><p>Khối thông minh có cảm biến Bluetooth bên trong. Nó gửi mọi lần xoay đến một ứng dụng, để bạn làm theo hướng dẫn, xem lại các lần giải và thấy mình mất thời gian ở đâu. Khối thông minh chỉ dùng để luyện tập và học: chúng không bao giờ được phép ở các cuộc thi WCA (Regulation 3a4 cấm đồ điện tử), và từ ngày 2 tháng 1 năm 2027 điều đó đúng kể cả khi phần điện tử đã tắt.</p><p>Trước khi mua, hãy kiểm tra ứng dụng nào hỗ trợ khối. Các đồng hồ bấm giờ và ứng dụng phân tích trực tuyến miễn phí có trình điều khiển cho các khối GAN, GiiKER, GoCube và Rubik's Connected, MoYu và QiYi. Cũng hãy xem thời lượng pin và cách sạc: một số khối có pin gắn trong, số khác đi kèm hộp sạc.</p><p>Khối thông minh nhắm đến những người mua khác nhau. Các cửa hàng bán GAN 12 ui và MoYu WeiLong V10 AI cho cuber nghiêm túc muốn một khối cũng xoay như speedcube, trong khi GoCube và Rubik's Connected nhắm đến người mới và người dùng giải chơi; một người đánh giá ứng dụng thấy GoCube Edge quá nhạy và nam châm quá mạnh để giải tốc độ. Phàn nàn về ứng dụng rất phổ biến trong đánh giá của người mua mọi thương hiệu.</p>
 <h2>Gợi ý của chúng tôi</h2>
@@ -66,22 +73,25 @@
 <section id="moyu-weilong-v10-ai"><h3 class="notr">MoYu WeiLong V10 AI 3x3 Bluetooth Smart Cube</h3><p>Phiên bản thông minh của MoYu từ WeiLong V10, được người mua thích như một khối nhưng yếu hơn V10 thường về tốc độ thuần túy.</p><p>Speedcuber muốn khối thông minh có cảm giác WeiLong; các khối MoYu AI mới hơn đã được các cửa hàng liệt kê.</p><table><tr><th>Loại</th><td>Khối thông minh Bluetooth 3x3</td></tr><tr><th>Nam châm</th><td>76</td></tr><tr><th>MagLev</th><td>Không</td></tr><tr><th>Con quay hồi chuyển</th><td>Có</td></tr><tr><th>Pin</th><td>Khoảng 30 giờ (speedcube.nl); kèm đế sạc</td></tr><tr><th>Ứng dụng</th><td>WCU Cube (iOS/Android, tiếng Anh/tiếng Trung)</td></tr><tr><th>Ra mắt</th><td>2024</td></tr></table><ul><li>+ Nhanh nhưng dễ kiểm soát và hiếm khi kẹt, theo một người mua trên Cuboss</li><li>+ Một blog của người bán khen cách xoay mượt, Bluetooth ổn định và phân tích AI</li><li>+ Con quay hồi chuyển tích hợp</li><li>+ Một người mua thấy ứng dụng tốt hơn các ứng dụng khối thông minh khác họ có</li></ul><ul><li>− Không được phép ở các cuộc thi WCA (Regulation 3a4), kể cả khi tắt phần điện tử từ ngày 2 tháng 1 năm 2027</li><li>− Một người mua gọi nó là khối thông minh tuyệt vời nhưng không phải speedcube cực tốt, với cắt góc yếu hơn V10 thường</li><li>− Không có MagLev</li><li>− Ý kiến về ứng dụng trái chiều</li></ul></section>
 <section id="gocube-edge"><h3 class="notr">GoCube Edge</h3><p>Một khối thông minh thân thiện với người mới với ứng dụng mạnh gồm hướng dẫn và trò chơi, nhưng người đánh giá thấy nó quá nhạy để giải tốc độ thật sự.</p><p>Người mới và người chơi giải trí quan tâm ứng dụng hơn là cách xoay chuẩn thi đấu; người giải tốc độ nên tìm chỗ khác.</p><table><tr><th>Loại</th><td>Khối thông minh Bluetooth 3x3</td></tr><tr><th>Nam châm</th><td>48</td></tr><tr><th>Sticker</th><td>Stickerless</td></tr><tr><th>Sạc</th><td>USB, đầu cắm riêng, pin không thay được</td></tr><tr><th>Ứng dụng</th><td>Ứng dụng GoCube</td></tr><tr><th>Pin</th><td>30 giờ hoặc khoảng 60 giờ, tùy đánh giá</td></tr></table><ul><li>+ Hướng dẫn trong ứng dụng, theo dõi thời gian thực, trò chơi nhỏ, bảng xếp hạng và trận đấu trực tuyến</li><li>+ Cảm biến được mô tả là nhanh và chính xác</li><li>+ Dùng như khối bình thường khi không có ứng dụng</li><li>+ Các cạnh bo tròn giúp xoay thoải mái</li><li>+ Hướng dẫn trong ứng dụng khớp với khối và sửa lỗi</li></ul><ul><li>− Không được phép ở các cuộc thi WCA (Regulation 3a4), kể cả khi tắt phần điện tử từ ngày 2 tháng 1 năm 2027</li><li>− Một người đánh giá ứng dụng thấy nam châm quá mạnh và khối quá nhạy để speedcubing thi đấu</li><li>− Đầu sạc riêng, pin không thay được và không có công tắc tắt nguồn; việc sạc làm một người đánh giá bối rối</li><li>− Việc hiệu chỉnh với ứng dụng gây khó hiểu với một số người, và ứng dụng đôi khi phản hồi chậm trong một đánh giá năm 2021</li></ul></section>
 <section id="gan-356-i-carry-2"><h3 class="notr">GAN 356 i Carry 2 3x3 Bluetooth Smart Cube</h3><p>Một khối thông minh GAN cũ, di động mà một blog của người bán giới thiệu là lựa chọn rẻ hơn thay cho GAN 12 ui.</p><p>Người muốn khối thông minh dùng ứng dụng GAN với giá thấp hơn 12 ui; hãy xem i Carry 4 mới hơn trước.</p><table><tr><th>Loại</th><td>Khối thông minh Bluetooth 3x3</td></tr><tr><th>Sạc</th><td>Không cần bộ sạc hay đế sạc ngoài</td></tr><tr><th>Ứng dụng</th><td>Ứng dụng GAN</td></tr></table><ul><li>+ Theo dõi các lần giải trong ứng dụng GAN</li><li>+ Di động; không cần bộ sạc hay đế sạc, theo một blog của SpeedCubeShop</li><li>+ Rẻ hơn GAN 12 ui</li></ul><ul><li>− Không được phép ở các cuộc thi WCA (Regulation 3a4), kể cả khi tắt phần điện tử từ ngày 2 tháng 1 năm 2027</li><li>− Ít thông tin độc lập: chỉ có một blog quảng cáo của người bán viết về đúng mẫu này</li></ul></section>
-<section id="gan-251-m-ui-smart"><h3 class="notr">GAN 251 M UI 2x2 Smart Cube (Ball Core + UV)</h3><p>Cuboss bán khối thông minh GAN 2x2 năm 2026 này với Ball Core, lớp phủ UV và sạc không dây; cho đến nay chỉ có hai đánh giá. Không được phép ở các cuộc thi WCA.</p></section><footer><p><a href="../../../vi/about/">Giới thiệu</a><a href="../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../vi/contact/">Liên hệ</a><a href="../../../vi/privacy/">Quyền riêng tư</a><a href="../../../vi/site-notice/">Thông tin pháp lý</a><a href="../../../news/">Tin tức rubik</a><a href="../../../vi/the-cube/">Về khối rubik</a></p><p>Trang này bằng ngôn ngữ khác: <a href="../../../buying-guide/smart/" hreflang="en" lang="en">English</a> <a href="../../../de/buying-guide/smart/" hreflang="de" lang="de">Deutsch</a> <a href="../../../es/buying-guide/smart/" hreflang="es" lang="es">Español</a> <a href="../../../pt/buying-guide/smart/" hreflang="pt-BR" lang="pt-BR">Português</a> <b>Tiếng Việt</b> <a href="../../../hi/buying-guide/smart/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../zh/buying-guide/smart/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../ja/buying-guide/smart/" hreflang="ja" lang="ja">日本語</a></p><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer></div>
+<section id="gan-251-m-ui-smart"><h3 class="notr">GAN 251 M UI 2x2 Smart Cube (Ball Core + UV)</h3><p>Cuboss bán khối thông minh GAN 2x2 năm 2026 này với Ball Core, lớp phủ UV và sạc không dây; cho đến nay chỉ có hai đánh giá. Không được phép ở các cuộc thi WCA.</p></section></div>
 <p id="pagehead">Khối thông minh: tốt nhất cho người mới và speedcuber</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -92,10 +102,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -104,5 +114,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Tin tức rubik</a><a href="../../../vi/buying-guide/">Nên mua khối nào?</a><a href="../../../vi/the-cube/">Về khối rubik</a><a href="../../../vi/about/">Giới thiệu</a><a href="../../../vi/how-we-make-this/">Cách chúng tôi làm TwistMentor</a><a href="../../../vi/contact/">Liên hệ</a><a href="../../../vi/privacy/">Quyền riêng tư</a><a href="../../../vi/site-notice/">Thông tin pháp lý</a></nav><nav aria-label="Trang này bằng ngôn ngữ khác"><a href="../../../buying-guide/smart/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/buying-guide/smart/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/buying-guide/smart/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/buying-guide/smart/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/buying-guide/smart/" hreflang="vi" lang="vi" data-lang="vi" aria-current="page">Tiếng Việt</a><a href="../../../hi/buying-guide/smart/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/buying-guide/smart/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/buying-guide/smart/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Miễn phí. Không cần tài khoản. Không quảng cáo. Dùng được khi không có mạng.</p></footer>
 </body>
 </html>

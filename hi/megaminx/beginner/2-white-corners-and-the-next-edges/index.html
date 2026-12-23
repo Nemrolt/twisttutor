@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Megaminx कोर्स का कदम 2: लक्ष्य: पूरा सफ़ेद फ़ेस, और फिर उसके ठीक ऊपर के 5 एज। Megaminx को पलट दें: अब सफ़ेद नीचे है।">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/hi/megaminx/beginner/2-white-corners-and-the-next-edges/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,41 +47,48 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/2a2f89bd/lang/hi.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/3984f841/lang/hi.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../hi/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="आप यहाँ हैं"><a href="../../../../hi/">होम</a> › <a href="../../../../hi/megaminx/">Megaminx</a> › <a href="../../../../hi/megaminx/beginner/">Megaminx कोर्स</a> › <span aria-current="page">सफ़ेद कॉर्नर और अगले एज: Megaminx कोर्स, कदम 2</span></nav><h1>सफ़ेद कॉर्नर और अगले एज: Megaminx कोर्स, कदम 2</h1><p>लक्ष्य: पूरा सफ़ेद फ़ेस, और फिर उसके ठीक ऊपर के 5 एज।</p><p>Megaminx को पलट दें: अब सफ़ेद नीचे है।</p><p>पहले देखें: क्या सभी सफ़ेद कॉर्नर अपनी जगह पर हैं, सफ़ेद नीचे की ओर, और बगल के रंग मेल खाते हुए? तो नीचे बताए एज पर आगे बढ़ें।</p><p>ऊपर वाले हिस्से में ऐसा कॉर्नर ढूँढें जिस पर सफ़ेद हो। उसके दूसरे दो रंग देखें। उसकी जगह उन दो रंगों के सेंटर के बीच है।</p><p>पज़ल को ऐसे पकड़ें कि यह जगह नीचे सामने दाईं ओर हो।</p><p>कॉर्नर को उसके ठीक ऊपर वाली जगह पर लाएँ: ऊपर सामने दाईं ओर। सिर्फ़ वे फ़ेस घुमाएँ जो सफ़ेद को नहीं छूते, ताकि कुछ भी सफ़ेद न हिले।</p><p>अब 4 चालें करें (R U R' U')। कॉर्नर को देखें। 4 चालें फिर से करें जब तक सफ़ेद नीचे की ओर न हो जाए। इसमें 1, 3 या 5 बार लगते हैं।</p><p>क्या कोई सफ़ेद कॉर्नर नीचे है, पर गलत है? उसे सामने दाईं ओर रखें और 4 चालें एक बार करें। अब वह ऊपर वाले हिस्से में है। ऊपर बताए तरीके से आगे बढ़ें।</p><p>अब सफ़ेद फ़ेस के ठीक ऊपर के 5 एज। हर एक में इन रंगों में से दो होते हैं: हरा, लाल, नीला, पीला, बैंगनी। ऊपर वाले हिस्से में एक ढूँढें।</p><p>पज़ल को ऐसे पकड़ें कि उसकी जगह सामने दाईं ओर हो, उसके रंगों के दो सेंटर के बीच।</p><p>एज को ऊपर सामने लाएँ, उसका सामने वाला रंग सामने वाले सेंटर से मेल खाता हुआ। U R U R' U' F' U' F U करें।</p><p>या उसे ऊपर दाईं ओर लाएँ, उसका दाईं ओर वाला रंग दाएँ सेंटर से मेल खाता हुआ। U' F' U' F U R U R' U' करें। यहाँ भी सिर्फ़ वे फ़ेस घुमाएँ जो सफ़ेद को नहीं छूते।</p><p>क्या कोई एज अपनी जगह पर उलटा अटका है, या गलत जगह पर है? उन्हीं चालों से ऊपर का कोई भी एज वहाँ लगाएँ। अब अटका हुआ एज ऊपर है। ऊपर बताए तरीके से आगे बढ़ें।</p>
 <div class="pics"><figure><img src="../../../../pics/megaminx/beginner/2-white-corners-and-the-next-edges-1.svg" alt="ऊपर सामने दाईं ओर" width="72" height="72" loading="lazy" decoding="async"><figcaption>ऊपर सामने दाईं ओर</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/2-white-corners-and-the-next-edges-2.svg" alt="4 चालों के बाद" width="72" height="72" loading="lazy" decoding="async"><figcaption>4 चालों के बाद</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/2-white-corners-and-the-next-edges-3.svg" alt="सामने मेल खाता है" width="72" height="72" loading="lazy" decoding="async"><figcaption>सामने मेल खाता है</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/2-white-corners-and-the-next-edges-4.svg" alt="चालों के बाद" width="72" height="72" loading="lazy" decoding="async"><figcaption>चालों के बाद</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/2-white-corners-and-the-next-edges-5.svg" alt="दाएँ मेल खाता है" width="72" height="72" loading="lazy" decoding="async"><figcaption>दाएँ मेल खाता है</figcaption></figure><figure><img src="../../../../pics/megaminx/beginner/2-white-corners-and-the-next-edges-6.svg" alt="चालों के बाद" width="72" height="72" loading="lazy" decoding="async"><figcaption>चालों के बाद</figcaption></figure></div>
 <ul><li><b>सफ़ेद दाईं ओर</b>: <code class="notr">R U R' U'</code> · 4 चालें 1 बार।</li><li><b>सफ़ेद ऊपर की ओर</b>: <code class="notr">R U R' U' R U R' U' R U R' U'</code> · 4 चालें 3 बार।</li><li><b>सफ़ेद आपकी ओर</b>: <code class="notr">R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'</code> · 4 चालें 5 बार।</li><li><b>एज दाईं ओर अंदर जाता है</b>: <code class="notr">U R U R' U' F' U' F U</code> · सामने वाला रंग अपने नीचे वाले सेंटर से मेल खाता है।</li><li><b>एज दाईं ओर से अंदर आता है</b>: <code class="notr">U' F' U' F U R U R' U'</code> · दाईं ओर वाला रंग दाएँ सेंटर से मेल खाता है।</li></ul>
 <p>वीडियो ऐप में है (यह तभी लोड होता है जब आप उसे टैप करें)।</p>
-<p>‹ पीछे: <a href="../../../../hi/megaminx/beginner/1-white-star/">सफ़ेद स्टार</a> · आगे: <a href="../../../../hi/megaminx/beginner/3-one-face-after-another/">एक के बाद एक फ़ेस</a> ›</p><p><a href="../../../../hi/megaminx/beginner/">पूरे कोर्स पर वापस</a></p><footer><p><a href="../../../../hi/about/">हमारे बारे में</a><a href="../../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../../hi/contact/">संपर्क</a><a href="../../../../hi/privacy/">प्राइवेसी</a><a href="../../../../hi/site-notice/">साइट जानकारी</a><a href="../../../../news/">क्यूबिंग समाचार</a><a href="../../../../hi/the-cube/">क्यूब के बारे में</a></p><p>यह पेज दूसरी भाषाओं में: <a href="../../../../megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="en" lang="en">English</a> <a href="../../../../de/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="es" lang="es">Español</a> <a href="../../../../pt/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="../../../../vi/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="vi" lang="vi">Tiếng Việt</a> <b>हिन्दी</b> <a href="../../../../zh/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="ja" lang="ja">日本語</a></p><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer></div>
+<p>‹ पीछे: <a href="../../../../hi/megaminx/beginner/1-white-star/">सफ़ेद स्टार</a> · आगे: <a href="../../../../hi/megaminx/beginner/3-one-face-after-another/">एक के बाद एक फ़ेस</a> ›</p><p><a href="../../../../hi/megaminx/beginner/">पूरे कोर्स पर वापस</a></p></div>
 <p id="pagehead">सफ़ेद कॉर्नर और अगले एज: Megaminx कोर्स, कदम 2</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -92,10 +99,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -104,5 +111,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">क्यूबिंग समाचार</a><a href="../../../../hi/buying-guide/">मुझे कौन-सा क्यूब खरीदना चाहिए?</a><a href="../../../../hi/the-cube/">क्यूब के बारे में</a><a href="../../../../hi/about/">हमारे बारे में</a><a href="../../../../hi/how-we-make-this/">हम TwistMentor कैसे बनाते हैं</a><a href="../../../../hi/contact/">संपर्क</a><a href="../../../../hi/privacy/">प्राइवेसी</a><a href="../../../../hi/site-notice/">साइट जानकारी</a></nav><nav aria-label="यह पेज दूसरी भाषाओं में"><a href="../../../../megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../../vi/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="hi" lang="hi" data-lang="hi" aria-current="page">हिन्दी</a><a href="../../../../zh/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/megaminx/beginner/2-white-corners-and-the-next-edges/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>मुफ़्त। अकाउंट नहीं। विज्ञापन नहीं। बिना इंटरनेट भी चलता है।</p></footer>
 </body>
 </html>

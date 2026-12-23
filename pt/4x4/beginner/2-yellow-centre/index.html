@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Passo 2 do curso do 4x4: Objetivo: um quadrado amarelo em cima e o quadrado branco embaixo.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://twistmentor.com/pt/4x4/beginner/2-yellow-centre/">
@@ -39,7 +39,7 @@
     try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
   })();
   // light or dark before the first paint
-  try { var t = localStorage.getItem('tt-theme') || 'auto'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TwistMentor">
@@ -47,41 +47,48 @@
 <link rel="manifest" href="../../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../../icon-180.png">
 <link rel="icon" href="../../../../icon.png">
-<script src="../../../../tt-load.js?v=c0f317d4" defer></script>
-<link rel="stylesheet" href="../../../../v/c34d0304/app.css">
-<link rel="preload" as="script" href="../../../../v/03535645/i18n.js">
-<link rel="preload" as="script" href="../../../../v/564bcf5c/lang/pt.js">
+<script src="../../../../tt-load.js?v=6b842b14" defer></script>
+<link rel="stylesheet" href="../../../../v/71795a1f/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../../v/c3d010de/i18n.js">
+<link rel="preload" as="script" href="../../../../v/388ab6eb/lang/pt.js">
 <link rel="preload" as="script" href="../../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../../v/70411c81/bundle/app.js">
+<link rel="preload" as="script" href="../../../../v/05ad7a98/bundle/app.js">
 </head>
 <body>
-<noscript><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
 <header>
   <a id="logo" href="../../../../pt/" title="Home"><img src="../../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
   <nav id="sets" aria-label="Main menu"></nav>
-  <button id="find" class="btn" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
-  <button id="streak" class="btn" title="Your progress">🔥 0</button>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Você está aqui"><a href="../../../../pt/">Início</a> › <a href="../../../../pt/4x4/">4x4</a> › <a href="../../../../pt/4x4/beginner/">Curso de 4x4</a> › <span aria-current="page">O centro amarelo: Curso de 4x4, passo 2</span></nav><h1>O centro amarelo: Curso de 4x4, passo 2</h1><p>Objetivo: um quadrado amarelo em cima e o quadrado branco embaixo.</p><p>Olhe primeiro: o quadrado amarelo em cima já está pronto? Então este passo já está pronto.</p><p>Segure o cubo com o quadrado branco embaixo. Deixe ele lá o tempo todo.</p><p>Faça uma barra amarela de 2 em qualquer lugar do cubo, do mesmo jeito que as barras brancas.</p><p>Um movimento quebrou o quadrado branco? Sempre conserte ele de novo. No exemplo, Rw faz uma barra amarela em cima, mas quebra o quadrado branco. U' tira a barra dali. Rw' conserta o quadrado branco.</p><p>A barra amarela não está em cima? Segure ela na frente, na metade direita, em pé. Depois faça 3 movimentos: Rw (a barra sobe), U2 (o topo gira, a barra sai dali), Rw' (o quadrado branco volta).</p><p>A barra está na metade esquerda da frente? Então faça o mesmo com o lado esquerdo: Lw' (a barra sobe), U2 (a barra sai dali), Lw (o quadrado branco volta).</p><p>Faça uma segunda barra amarela. Gire o topo para a primeira barra ficar na metade direita do topo. Coloque a segunda barra na frente, na metade direita, em pé, bem embaixo dela.</p><p>Depois faça os mesmos 3 movimentos: Rw, U2, Rw'. Agora as duas barras amarelas estão em cima. O quadrado amarelo está pronto.</p><p>A segunda barra está na metade esquerda da frente? Gire o topo até a primeira barra ficar na metade esquerda do topo, bem em cima dela. Depois faça Lw', U2, Lw.</p><p>As 2 últimas peças amarelas estão canto com canto (na diagonal)? Isso não é uma barra. Separe as duas: tire uma do lugar, depois mexa a outra, para elas se juntarem como barra. Depois suba, gire o topo duas vezes e desça de novo.</p><p>Casos mais difíceis aparecem nos 2 vídeos deste curso.</p>
 <div class="pics"><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-1.svg" alt="objetivo" width="72" height="72" loading="lazy" decoding="async"><figcaption>objetivo</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-2.svg" alt="antes" width="72" height="72" loading="lazy" decoding="async"><figcaption>antes</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-3.svg" alt="Rw: uma barra, mas o branco quebrou" width="72" height="72" loading="lazy" decoding="async"><figcaption>Rw: uma barra, mas o branco quebrou</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-4.svg" alt="U': a barra sai dali" width="72" height="72" loading="lazy" decoding="async"><figcaption>U': a barra sai dali</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-5.svg" alt="Rw': o branco está consertado" width="72" height="72" loading="lazy" decoding="async"><figcaption>Rw': o branco está consertado</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-6.svg" alt="uma barra amarela" width="72" height="72" loading="lazy" decoding="async"><figcaption>uma barra amarela</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-7.svg" alt="Rw: a barra sobe" width="72" height="72" loading="lazy" decoding="async"><figcaption>Rw: a barra sobe</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-8.svg" alt="U2: a barra sai dali" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2: a barra sai dali</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-9.svg" alt="Rw': o branco voltou" width="72" height="72" loading="lazy" decoding="async"><figcaption>Rw': o branco voltou</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-10.svg" alt="uma barra na metade esquerda" width="72" height="72" loading="lazy" decoding="async"><figcaption>uma barra na metade esquerda</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-11.svg" alt="Lw': a barra sobe" width="72" height="72" loading="lazy" decoding="async"><figcaption>Lw': a barra sobe</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-12.svg" alt="U2: a barra sai dali" width="72" height="72" loading="lazy" decoding="async"><figcaption>U2: a barra sai dali</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-13.svg" alt="Lw: o branco voltou" width="72" height="72" loading="lazy" decoding="async"><figcaption>Lw: o branco voltou</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-14.svg" alt="a segunda barra embaixo da primeira" width="72" height="72" loading="lazy" decoding="async"><figcaption>a segunda barra embaixo da primeira</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-15.svg" alt="depois de Rw U2 Rw'" width="72" height="72" loading="lazy" decoding="async"><figcaption>depois de Rw U2 Rw'</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-16.svg" alt="canto com canto: não é barra" width="72" height="72" loading="lazy" decoding="async"><figcaption>canto com canto: não é barra</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-17.svg" alt="à esquerda: a segunda barra embaixo da primeira" width="72" height="72" loading="lazy" decoding="async"><figcaption>à esquerda: a segunda barra embaixo da primeira</figcaption></figure><figure><img src="../../../../pics/4x4/beginner/2-yellow-centre-18.svg" alt="depois de Lw' U2 Lw" width="72" height="72" loading="lazy" decoding="async"><figcaption>depois de Lw' U2 Lw</figcaption></figure></div>
 <ul><li><b>Barra amarela para o topo</b>: <code class="notr">Rw U2 Rw'</code> · A barra amarela da frente sobe. Rw: sobe. U2: sai dali. Rw': o quadrado branco volta.</li><li><b>Barra amarela na metade esquerda</b>: <code class="notr">Lw' U2 Lw</code> · A barra amarela está na metade esquerda da frente. Lw': sobe. U2: sai dali. Lw: o quadrado branco volta.</li><li><b>A segunda barra amarela</b>: <code class="notr">Rw U2 Rw'</code> · A segunda barra está na frente, embaixo da primeira barra. Os mesmos 3 movimentos terminam o quadrado amarelo.</li><li><b>A segunda barra na metade esquerda</b>: <code class="notr">Lw' U2 Lw</code> · As duas barras estão na metade esquerda, uma em cima e uma na frente, embaixo dela. Lw' U2 Lw termina o quadrado amarelo.</li><li><b>Conserte o quadrado branco</b>: <code class="notr">Rw U' Rw'</code> · Rw faz uma barra amarela em cima, mas quebra o quadrado branco. U' tira a barra dali. Rw' conserta o quadrado branco.</li></ul>
 <p>O vídeo está no app (ele só carrega quando você toca).</p>
-<p>‹ Anterior: <a href="../../../../pt/4x4/beginner/1-white-centre/">O centro branco</a> · Próximo: <a href="../../../../pt/4x4/beginner/3-3-white-edges/">3 arestas brancas</a> ›</p><p><a href="../../../../pt/4x4/beginner/">Voltar ao curso completo</a></p><footer><p><a href="../../../../pt/about/">Sobre</a><a href="../../../../pt/how-we-make-this/">Como fazemos o TwistMentor</a><a href="../../../../pt/contact/">Contato</a><a href="../../../../pt/privacy/">Privacidade</a><a href="../../../../pt/site-notice/">Informações legais</a><a href="../../../../news/">Notícias de cubo</a><a href="../../../../pt/the-cube/">Sobre o cubo mágico</a></p><p>Esta página em outros idiomas: <a href="../../../../4x4/beginner/2-yellow-centre/" hreflang="en" lang="en">English</a> <a href="../../../../de/4x4/beginner/2-yellow-centre/" hreflang="de" lang="de">Deutsch</a> <a href="../../../../es/4x4/beginner/2-yellow-centre/" hreflang="es" lang="es">Español</a> <b>Português</b> <a href="../../../../vi/4x4/beginner/2-yellow-centre/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="../../../../hi/4x4/beginner/2-yellow-centre/" hreflang="hi" lang="hi">हिन्दी</a> <a href="../../../../zh/4x4/beginner/2-yellow-centre/" hreflang="zh-Hans" lang="zh-Hans">中文</a> <a href="../../../../ja/4x4/beginner/2-yellow-centre/" hreflang="ja" lang="ja">日本語</a></p><p>Grátis. Sem cadastro. Sem anúncios. Funciona offline.</p></footer></div>
+<p>‹ Anterior: <a href="../../../../pt/4x4/beginner/1-white-centre/">O centro branco</a> · Próximo: <a href="../../../../pt/4x4/beginner/3-3-white-edges/">3 arestas brancas</a> ›</p><p><a href="../../../../pt/4x4/beginner/">Voltar ao curso completo</a></p></div>
 <p id="pagehead">O centro amarelo: Curso de 4x4, passo 2</p>
 <div id="subnav"></div>
 <div id="page"></div>
 <main>
   <aside id="list">
     <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
     <div id="setpick"></div>
     <input id="search" placeholder="Search cases or moves…" autocomplete="off">
     <div id="cases"></div>
-    <label id="langrow">🌐 <span>Language</span> <select id="lang" class="notr"></select></label>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
   </aside>
   <section id="stage">
     <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
     <div>
-      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">📷 Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">▶ Videos</button></div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
       <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
       <div id="tip"></div>
     </div>
@@ -92,10 +99,10 @@
     <div id="pad"></div>
     <div id="moves"></div>
     <div id="controls">
-      <button class="btn" id="reset" title="Back to start (Home)">⏮ Start</button>
-      <button class="btn" id="back" title="One move back (←)">◀ Back</button>
-      <button class="btn" id="play" title="Play / pause (Space)">▶ Play</button>
-      <button class="btn" id="next" title="One move forward (→)">Next ▶</button>
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
       <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
       <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
       <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
@@ -104,5 +111,6 @@
     </div>
   </section>
 </main>
+<footer id="foot" class="notr"><nav><a href="../../../../news/">Notícias de cubo</a><a href="../../../../pt/buying-guide/">Qual cubo comprar?</a><a href="../../../../pt/the-cube/">Sobre o cubo mágico</a><a href="../../../../pt/about/">Sobre</a><a href="../../../../pt/how-we-make-this/">Como fazemos o TwistMentor</a><a href="../../../../pt/contact/">Contato</a><a href="../../../../pt/privacy/">Privacidade</a><a href="../../../../pt/site-notice/">Informações legais</a></nav><nav aria-label="Esta página em outros idiomas"><a href="../../../../4x4/beginner/2-yellow-centre/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../../de/4x4/beginner/2-yellow-centre/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../../es/4x4/beginner/2-yellow-centre/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../../pt/4x4/beginner/2-yellow-centre/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="page">Português</a><a href="../../../../vi/4x4/beginner/2-yellow-centre/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../../hi/4x4/beginner/2-yellow-centre/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../../zh/4x4/beginner/2-yellow-centre/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../../ja/4x4/beginner/2-yellow-centre/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></nav><p>Grátis. Sem cadastro. Sem anúncios. Funciona offline.</p></footer>
 </body>
 </html>
