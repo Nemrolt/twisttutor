@@ -1,4 +1,10 @@
 window.TT_LANG = {
+ "TwistMentor publishes videos on its YouTube channel. To upload these videos, we use a small internal tool (\"TwistMentor Uploader\") that uses the YouTube API Services.": "TwistMentor अपने YouTube चैनल पर वीडियो प्रकाशित करता है। इन वीडियो को अपलोड करने के लिए हम एक छोटा आंतरिक टूल (“TwistMentor Uploader”) इस्तेमाल करते हैं, जो YouTube API Services का उपयोग करता है।",
+ "This tool is used only by the owner of TwistMentor to upload TwistMentor's own videos to TwistMentor's own YouTube channel. Visitors of this website do not use the tool. The tool does not collect, store or share any personal data of visitors or of other YouTube users.": "यह टूल केवल TwistMentor के मालिक द्वारा TwistMentor के अपने वीडियो को TwistMentor के अपने YouTube चैनल पर अपलोड करने के लिए इस्तेमाल होता है। इस वेबसाइट के आगंतुक इस टूल का उपयोग नहीं करते। यह टूल आगंतुकों या अन्य YouTube उपयोगकर्ताओं का कोई व्यक्तिगत डेटा इकट्ठा, सहेजता या साझा नहीं करता।",
+ "YouTube is a service of Google. When you watch a YouTube video, Google may collect data as described in the Google Privacy Policy.": "YouTube, Google की एक सेवा है। जब आप YouTube वीडियो देखते हैं, तो Google वैसा डेटा इकट्ठा कर सकता है जैसा Google की गोपनीयता नीति में बताया गया है।",
+ "YouTube Terms of Service: https://www.youtube.com/t/terms": "YouTube की सेवा की शर्तें: https://www.youtube.com/t/terms",
+ "Google Privacy Policy: https://policies.google.com/privacy": "Google की गोपनीयता नीति: https://policies.google.com/privacy",
+ "Questions about privacy? Write to us through the Contact page.": "गोपनीयता के बारे में सवाल? संपर्क पेज से हमें लिखें।",
  "7": "7",
  "20": "20",
  "48": "48",

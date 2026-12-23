@@ -1,4 +1,10 @@
 window.TT_LANG = {
+ "TwistMentor publishes videos on its YouTube channel. To upload these videos, we use a small internal tool (\"TwistMentor Uploader\") that uses the YouTube API Services.": "O TwistMentor publica vídeos no seu canal do YouTube. Para enviar esses vídeos, usamos uma pequena ferramenta interna (“TwistMentor Uploader”) que utiliza os YouTube API Services.",
+ "This tool is used only by the owner of TwistMentor to upload TwistMentor's own videos to TwistMentor's own YouTube channel. Visitors of this website do not use the tool. The tool does not collect, store or share any personal data of visitors or of other YouTube users.": "Essa ferramenta é usada apenas pelo dono do TwistMentor para enviar os vídeos do próprio TwistMentor ao canal do YouTube do próprio TwistMentor. Os visitantes deste site não usam a ferramenta. A ferramenta não coleta, guarda nem compartilha dados pessoais dos visitantes ou de outros usuários do YouTube.",
+ "YouTube is a service of Google. When you watch a YouTube video, Google may collect data as described in the Google Privacy Policy.": "O YouTube é um serviço do Google. Quando você assiste a um vídeo do YouTube, o Google pode coletar dados como descrito na Política de Privacidade do Google.",
+ "YouTube Terms of Service: https://www.youtube.com/t/terms": "Termos de Serviço do YouTube: https://www.youtube.com/t/terms",
+ "Google Privacy Policy: https://policies.google.com/privacy": "Política de Privacidade do Google: https://policies.google.com/privacy",
+ "Questions about privacy? Write to us through the Contact page.": "Dúvidas sobre privacidade? Escreva para nós pela página de contato.",
  "7": "7",
  "20": "20",
  "48": "48",

@@ -505,7 +505,7 @@ function pageBody(r, o) {
       break;
     }
     case 'privacy': {
-      for (const line of S.PRIVACY) b.push('<p>' + esc(t(line)) + '</p>');
+      for (const line of S.PRIVACY) b.push('<p>' + esc(t(line)).replace(/https:\/\/[a-z0-9.\/-]+/gi, (u) => '<a href="' + u + '" rel="noopener">' + u + '</a>') + '</p>'); // the two addresses YouTube asks for are real links
       break;
     }
     case 'contact': {
