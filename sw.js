@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v95';
+const CACHE = 'twistmentor-v96';
 // The files the app needs to start come from tt-load.js (one list for the page and for this worker). Parts that only one screen uses
 // (the buying guide, the camera scan, the 4x4/5x5/Megaminx solvers) are saved the first time they are used, like the language files.
 self.window = self; self.TT_MEASURE = true; // tt-load.js then only lists its files
@@ -54,6 +54,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return; // other sites (YouTube videos) are not ours to cache
+  if (url.pathname.indexOf('/api/') === 0) return; // "Move my progress": always the server, never a saved copy
   if (url.pathname.indexOf('/cdn-cgi/') === 0) return; // Cloudflare's own addresses (the Web Analytics beacon): straight to the network, never saved
   if (/[?&]v=[0-9a-f]{6,}/.test(url.search) || /\/v\/[0-9a-f]{8}\//.test(url.pathname)) {
     e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {

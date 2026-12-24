@@ -5500,6 +5500,155 @@
     if (!d.res) return trf('Waiting for the result · {p} · you: {t}', o);
     return trf(d.res === 'won' ? 'Won · {p} · you: {t} · {n}: {u}' : d.res === 'lost' ? 'Lost · {p} · you: {t} · {n}: {u}' : 'Tie · {p} · you: {t} · {n}: {u}', o);
   }
+  // ---------- move my progress (move.js): a code and a QR picture bring the progress onto another device, no account ----------
+  // The profile is locked on this device before it leaves; the server keeps it for 15 minutes and cannot read it.
+  // On the other device nothing is written before the visitor has said Yes, and what arrives is checked like a backup file.
+  const MOVE_ERR = {
+    nocrypto: 'This device cannot do this. Use the backup file instead.', net: 'This did not work. Check your internet connection and try again.',
+    wait: 'Too many tries. Wait 15 minutes, then try again.', notready: 'This is not ready yet. Use the backup file for now.',
+    gone: 'This code is not valid. Make a new one on your other device.', bad: 'This progress cannot be read. Make a new code on your other device.',
+    toobig: 'Your progress is too big to move this way. Use the backup file instead.', full: 'This device is full. Nothing was changed.',
+  };
+  const moveErrOf = (status) => (status === 429 ? 'wait' : status === 503 ? 'notready' : status === 404 ? 'gone' : status === 413 ? 'toobig' : 'net');
+  const moveData = () => { const d = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('tt-')) d[k] = localStorage.getItem(k); } return d; };
+  function moveWin() { // a window over any screen
+    const back = document.createElement('div'), box = document.createElement('div');
+    back.className = 'mvback'; box.className = 'mvwin'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    back.appendChild(box); document.body.appendChild(back);
+    const w = { box, open: true, tick: 0, lock: false,
+      add: (tag, cls, text, to) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; (to || box).appendChild(x); return x; },
+      clear: () => { clearInterval(w.tick); box.textContent = ''; },
+      close: () => { if (!w.open) return; w.open = false; clearInterval(w.tick); back.remove(); document.removeEventListener('keydown', key); if (w.onclose) w.onclose(); } };
+    const key = (e) => { if (e.key === 'Escape' && !w.lock) w.close(); };
+    document.addEventListener('keydown', key);
+    back.onclick = (e) => { if (e.target === back && !w.lock) w.close(); };
+    return w;
+  }
+  const moveFail = (w, err, again) => {
+    w.clear(); w.add('h3', '', 'Move my progress'); w.add('p', 'warn', MOVE_ERR[err] || MOVE_ERR.net);
+    const row = w.add('div', 'mvrow');
+    if (again) w.add('button', 'btn go', 'Try again', row).onclick = again;
+    w.add('button', 'btn', 'Close', row).onclick = w.close;
+  };
+  function moveSend() { // the old device: lock the profile, send it, show the picture and the code
+    withPart('move', () => !!window.Move, () => {
+      const M = window.Move, w = moveWin();
+      const make = async () => {
+        w.clear(); w.add('h3', '', 'Move my progress'); w.add('p', '', 'One moment…');
+        if (!M.canMove()) return moveFail(w, 'nocrypto');
+        let s = null, res = null;
+        try { s = await M.seal(moveData(), location.origin); } catch (e) { return moveFail(w, 'nocrypto'); }
+        if (s.error) return moveFail(w, s.error);
+        try { res = await fetch('/api/move?a=' + s.a + '&b=' + s.b + '&w=' + s.w, { method: 'POST', body: s.blob, headers: { 'Content-Type': 'application/octet-stream' }, cache: 'no-store', credentials: 'omit' }); } catch (e) { return moveFail(w, 'net', make); }
+        if (res.status !== 201) return moveFail(w, moveErrOf(res.status), res.status === 503 || res.status === 413 ? null : make);
+        if (!w.open) return;
+        w.clear(); w.add('h3', '', 'Move my progress');
+        w.add('p', '', 'Scan this picture with your other device. Or type the code there.');
+        const cv = w.add('canvas', 'mvqr notr'); M.drawQr(cv, s.link, 264); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'QR');
+        const code = w.add('div', 'mvcode notr', M.showCode(s.code));
+        const time = w.add('p', 'mvtime'); w.add('span', '', 'Works for 15 minutes.', time); time.append(' '); const left = w.add('b', 'notr', '15:00', time);
+        w.add('p', 'mvnote', 'Anyone who sees the picture or the code can copy your progress. Do not post it.');
+        w.add('p', 'mvnote', 'On an iPhone the app on the home screen keeps its own progress. Open the app and type the code there too.');
+        if (s.trimmed) w.add('p', 'mvnote', 'All your times are there. The scramble text of old solves was left out to make it fit.');
+        const row = w.add('div', 'mvrow');
+        w.add('button', 'btn', 'New code', row).onclick = make;
+        w.add('button', 'btn go', 'Close', row).onclick = w.close;
+        const end = Date.now() + 9e5;
+        w.tick = setInterval(() => {
+          const sec = Math.max(0, Math.round((end - Date.now()) / 1000));
+          left.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+          if (sec > 0) return;
+          clearInterval(w.tick); cv.remove(); code.remove(); time.textContent = 'This code is not valid any more.'; time.className = 'warn';
+        }, 1000);
+      };
+      make();
+    });
+  }
+  const moveGet = async (q, bytes) => {
+    try {
+      const res = await fetch('/api/move?' + q, { cache: 'no-store', credentials: 'omit' });
+      if (res.status !== 200) return { error: moveErrOf(res.status) };
+      return { v: bytes ? new Uint8Array(await res.arrayBuffer()) : await res.text() };
+    } catch (e) { return { error: 'net' }; }
+  };
+  async function moveFetch(a, dk) { // fetch, unlock, check: { saved, data, left } or { error }
+    const M = window.Move, r = await moveGet('a=' + a, true);
+    if (r.error) return r;
+    let o = null;
+    try { o = await M.open(r.v, dk); } catch (e) { /* handled below */ }
+    if (!o) return { error: 'bad' };
+    const c = M.checkData(o.data, cleanSaved);
+    return c.ok ? { saved: o.saved, data: c.data, left: c.left } : { error: 'bad' };
+  }
+  function moveAsk(w, r) { // nothing is written before this Yes
+    const M = window.Move, s = M.summary(r.data);
+    w.clear(); w.add('h3', '', 'Bring this progress onto this device?');
+    const list = w.add('div', 'mvsum');
+    for (const [label, n] of [['Course steps done', s.steps], ['Cases learned', s.cases], ['Timed solves', s.solves], ['Days practised', s.days]]) { const line = w.add('div', '', '', list); w.add('span', '', label, line); w.add('b', 'notr', String(n), line); }
+    if (r.saved) { const line = w.add('div', '', '', list); w.add('span', '', 'Made', line); w.add('b', 'notr', new Date(r.saved).toLocaleString(document.documentElement.lang || undefined, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }), line); }
+    w.add('p', '', 'Nothing on this device is lost. Both are put together.');
+    if (r.left) w.add('p', 'mvnote', 'Some parts could not be read and are left out.');
+    const msg = w.add('p', 'warn'), row = w.add('div', 'mvrow');
+    w.add('button', 'btn go', 'Yes, bring it', row).onclick = () => {
+      if (!M.apply(localStorage, M.merge(moveData(), r.data))) { msg.textContent = MOVE_ERR.full; return; }
+      w.clear(); w.lock = true; w.onclose = () => location.reload();
+      w.add('h3', '', 'Done'); w.add('p', '', 'Your progress is on this device now.');
+      if (!standalone()) {
+        if (installEvt) { w.add('p', 'mvnote', 'Tip: put TwistMentor on your home screen.'); w.add('button', 'btn', 'Install', w.box).onclick = () => { installEvt.prompt(); installEvt = null; }; }
+        else if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) w.add('p', 'mvnote', 'Tip: put TwistMentor on your home screen. Tap the Share button, then “Add to Home Screen”. Then open the app and type the code there too.');
+      }
+      w.add('button', 'btn go', 'OK', w.add('div', 'mvrow')).onclick = w.close;
+    };
+    w.add('button', 'btn', 'No', row).onclick = w.close;
+  }
+  function moveCode() { // the new device: type the code
+    withPart('move', () => !!window.Move, () => {
+      const M = window.Move, w = moveWin();
+      w.add('h3', '', 'I have a code'); w.add('p', '', 'Type the code from your other device.');
+      const inp = w.add('input', 'mvinput notr');
+      inp.type = 'text'; inp.maxLength = 12; inp.placeholder = 'XXXX-XXXX'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'characters'); inp.setAttribute('aria-label', 'Code');
+      const msg = w.add('p', 'warn'), row = w.add('div', 'mvrow');
+      const go = w.add('button', 'btn go', 'Get my progress', row);
+      w.add('button', 'btn', 'Close', row).onclick = w.close;
+      go.onclick = async () => {
+        const code = M.readCode(inp.value);
+        if (!M.canMove()) { msg.textContent = MOVE_ERR.nocrypto; return; }
+        if (!code) { msg.textContent = 'A code has 8 letters and numbers. Check it and try again.'; return; }
+        go.disabled = true; msg.textContent = 'One moment…';
+        let r = null;
+        try {
+          const wrap = await moveGet('b=' + (await M.fromCode(code)).b, false);
+          const k = wrap.error ? null : await M.openWrap(code, wrap.v);
+          r = wrap.error ? wrap : k ? await moveFetch(k.a, k.dk) : { error: 'gone' };
+        } catch (e) { r = { error: 'net' }; }
+        if (!w.open) return;
+        if (r.error) { go.disabled = false; msg.textContent = MOVE_ERR[r.error]; return; }
+        moveAsk(w, r);
+      };
+      inp.onkeydown = (e) => { if (e.key === 'Enter') go.click(); };
+      inp.focus();
+    });
+  }
+  function moveLink(hash) { // the new device: the QR link was opened (the key was taken out of the address at the very start, see shell.html)
+    withPart('move', () => !!window.Move, async () => {
+      const M = window.Move, k = M.readLink(hash);
+      if (!k) { toast('This link cannot be read. Make a new code on your other device.'); return; }
+      const w = moveWin();
+      w.add('h3', '', 'Move my progress'); w.add('p', '', 'One moment…');
+      if (!M.canMove()) return moveFail(w, 'nocrypto');
+      const r = await moveFetch(k.a, k.dk);
+      if (!w.open) return;
+      if (r.error) moveFail(w, r.error); else moveAsk(w, r);
+    });
+  }
+  const takeMoveLink = () => { // true: a move link was waiting
+    let h = window.__ttMove || '';
+    window.__ttMove = '';
+    if (!h && location.hash.indexOf('#mv=') === 0) { h = location.hash; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { location.hash = ''; } }
+    if (!h) return false;
+    moveLink(h);
+    return true;
+  };
   // ---------- backup ----------
   function backupSave() {
     const data = {};
@@ -5518,12 +5667,11 @@
   }
   function backupLoad(file, msg) {
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = () => withPart('move', () => !!window.Move, () => {
       let b = null;
       try { b = JSON.parse(reader.result); } catch (e) { /* handled below */ }
       if (!b || (b.app !== 'TwistMentor' && b.app !== 'Twist' + 'Tutor') || !b.data || typeof b.data !== 'object') { msg.textContent = 'That is not a TwistMentor backup file.'; return; }
-      const all = Object.keys(b.data).filter((k) => k.startsWith('tt-')), keep = {};
-      for (const k of all) { const c = cleanSaved(k, b.data[k]); if (c !== null) keep[k] = c; } // parts of the wrong shape are left out
+      const all = Object.keys(b.data).filter((k) => k.startsWith('tt-')), keep = window.Move.checkData(b.data, cleanSaved).data; // only known keys of the known shapes; the rest is left out
       const left = all.length - Object.keys(keep).length;
       if (all.length && !Object.keys(keep).length) { msg.textContent = 'That is not a TwistMentor backup file.'; return; }
       if (!window.confirm(tr('Replace everything on this device (favourites, progress, times) with the backup from ' + backupDate(b.saved) + '?'))) return;
@@ -5531,7 +5679,7 @@
       for (const k of Object.keys(keep)) localStorage.setItem(k, keep[k]);
       if (left) { msg.textContent = 'Some parts of the backup file could not be read and were left out. Everything else is loaded.'; setTimeout(() => location.reload(), 4000); return; }
       location.reload();
-    };
+    });
     reader.readAsText(file);
   }
   const SITE_NOTICE = []; // the owner's name, address and contact, one line each; shown on the Me page when filled in
@@ -5799,6 +5947,11 @@
 
       const mband = el('div', 'meband'), mcol = mk('div', '', '', mband);
       mk('h3', 'mebig', 'Move to another device', mcol);
+      const mv = mk('div', 'mecard', '', mcol);
+      mk('small', '', 'Bring your progress onto your other device with a picture or a short code. No account needed. Nothing is lost on either device.', mv);
+      const mvTwo = mk('div', 'seg', '', mv);
+      mk('button', 'btn go', 'Move my progress', mvTwo).onclick = moveSend;
+      mk('button', 'btn', 'I have a code', mvTwo).onclick = moveCode;
       const card = mk('div', 'mecard', '', mcol);
       mk('small', '', 'Everything is stored on this device only. Save a backup file, send it to your other device (mail, cloud, cable) and load it there. Loading replaces what is on that device.', card);
       const two = mk('div', 'seg', '', card);
@@ -7141,6 +7294,7 @@
   window.TT_NAV = { // used by i18n.js: the language switch opens the same screen in the other language
     langUrl: (code) => (RT ? BASE + window.TT_ROUTES.withLang(code, routeNow()) : null),
   };
+  takeMoveLink(); // a "Move my progress" link opens its window over the start screen
   if (openRoute()) { /* done */ } else if (openAbout()) { /* done */ } else if (/^#duel[=?]/.test(location.hash)) { if (!openDuel()) showPage('home'); } else if (/^#solve=/.test(location.hash)) openSolve(); else if (/^#alg=/.test(location.hash)) openAlg(); else if (/^#gear\b/.test(location.hash)) openGearLink(); else if (!openLink() && !badLink()) showPage('home');
   booted = true; showLink();
   if (window.__ttNoSave) setTimeout(() => toast('This browser does not let websites save anything. TwistMentor works, but your progress is lost when you close it.', 9000), 800);
@@ -7167,6 +7321,7 @@
     }
   });
   window.addEventListener('hashchange', () => {
+    if (takeMoveLink()) return;
     if (navSkip !== null && location.hash === navSkip) { navSkip = null; return; }
     if (RT && OLD_HASH.test(location.hash) && openRoute()) return;
     if (RT && /^#step-[a-z0-9-]+$/.test(location.hash) && COURSES.includes(S.set)) { const g = S.set.g.find((x) => RT.stepAnchor(S.set, x) === location.hash.slice(1)); if (g) { gotoStep(S.set, g); return; } }
@@ -7191,5 +7346,5 @@
     row.append($('search'), b);
     b.style.display = findOk(S.set) ? '' : 'none';
   }
-  window.__tt = { openFind, selectCase, MK, scanLive: () => scanLiveNow, scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve, FULL, TIMER, ALGSETS, COURSES, need }; // handy for debugging in the console (and for tools/browser-check.mjs)
+  window.__tt = { openFind, selectCase, MK, openMe, caseKeys: () => [...ORIGIN.keys()].slice(0, 400).map(favKey), showKey: (key) => { const k = [...ORIGIN.keys()].find((x) => favKey(x) === key); if (k) { selectSet(ORIGIN.get(k).set); selectCase(k); } return !!k; }, scanLive: () => scanLiveNow, scanModel, scanFaces, scanShape, scanSort, scanPuzzle, scanShot: (...a) => scanTake && scanTake(...a), scanCur: () => scanTake && scanTake.cur(), Z, C, scanClassify, scanSample, SCAN, S, P, D, T, X, M2, paintAt, xLoc, fullSolve, showFull, selectSet, showPage, openSearch, timerPress, timerRelease, jumpTo, startMove, setPlaying, F, PLAY, playDrag, playTurn, A, ANALYZE, analyseSolve, FULL, TIMER, ALGSETS, COURSES, need }; // handy for debugging in the console (and for tools/browser-check.mjs)
 })();
