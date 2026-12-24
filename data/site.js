@@ -248,6 +248,8 @@
   // the privacy lines: shown on Me > Help and on the privacy page (the hosting line must change with the host)
   const PRIVACY = [
     'TwistMentor has no accounts, no ads and no cookies, and nothing follows you to other sites. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.',
+    "One exception: “Move my progress”. If you use it, your saved progress is locked with a key on your device and stored on our server at Cloudflare for up to 15 minutes, so your other device can fetch it. We cannot read it. It holds no name and no email address. After 15 minutes it is deleted.",
+    "To limit misuse of “Move my progress”, our server briefly keeps a scrambled form of your internet address. It is deleted after 15 minutes too.",
     'The camera scan works on your device. Pictures are not saved and not sent anywhere.',
     'The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.',
     'The site uses Cloudflare Web Analytics, run by Cloudflare. It counts visits and measures how fast the pages load. For this, a small script from Cloudflare loads with each page.',

@@ -22,6 +22,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://twistmentor.com/de/"},{"@type":"ListItem","position":2,"name":"Datenschutz: keine Konten, keine Cookies, keine Werbung","item":"https://twistmentor.com/de/privacy/"}]}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
   // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
   // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
   (function () {
@@ -41,15 +49,15 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=d148aa34" defer></script>
-<link rel="stylesheet" href="../../v/97967727/app.css">
+<script src="../../tt-load.js?v=9b778df6" defer></script>
+<link rel="stylesheet" href="../../v/edcdd3e4/app.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
 <link rel="preload" as="script" href="../../v/c3d010de/i18n.js">
-<link rel="preload" as="script" href="../../v/64e124f3/lang/de.js">
-<link rel="preload" as="script" href="../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../v/05ad7a98/bundle/app.js">
+<link rel="preload" as="script" href="../../v/4669f4b7/lang/de.js">
+<link rel="preload" as="script" href="../../v/4594ea3a/bundle/data.js">
+<link rel="preload" as="script" href="../../v/04b5f625/bundle/app.js">
 </head>
 <body>
 <noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
@@ -61,6 +69,8 @@
   <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Du bist hier"><a href="../../de/">Start</a> › <span aria-current="page">Datenschutz: keine Konten, keine Cookies, keine Werbung</span></nav><h1>Datenschutz: keine Konten, keine Cookies, keine Werbung</h1><p>TwistMentor hat keine Konten, keine Werbung und keine Cookies, und nichts folgt dir auf andere Seiten. Dein Fortschritt, deine Zeiten und Einstellungen werden nur in diesem Browser auf deinem Gerät gespeichert und nie irgendwohin gesendet.</p>
+<p>Eine Ausnahme: „Fortschritt mitnehmen“. Wenn du das benutzt, wird dein gespeicherter Fortschritt auf deinem Gerät mit einem Schlüssel verschlossen und bis zu 15 Minuten auf unserem Server bei Cloudflare gespeichert, damit dein anderes Gerät ihn holen kann. Wir können ihn nicht lesen. Er enthält keinen Namen und keine E-Mail-Adresse. Nach 15 Minuten wird er gelöscht.</p>
+<p>Damit „Fortschritt mitnehmen“ nicht missbraucht wird, behält unser Server kurz eine unkenntlich gemachte Form deiner Internet-Adresse. Auch sie wird nach 15 Minuten gelöscht.</p>
 <p>Der Kamera-Scan funktioniert auf deinem Gerät. Bilder werden nicht gespeichert und nirgendwohin gesendet.</p>
 <p>Die Seite wird auf Cloudflare Pages gehostet. Wie jeder Webserver erhält Cloudflare technische Daten wie deine IP-Adresse, wenn die Seiten geladen werden.</p>
 <p>Die Seite nutzt Cloudflare Web Analytics, betrieben von Cloudflare. Es zählt Besuche und misst, wie schnell die Seiten laden. Dafür lädt mit jeder Seite ein kleines Skript von Cloudflare.</p>

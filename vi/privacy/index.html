@@ -22,6 +22,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://twistmentor.com/vi/"},{"@type":"ListItem","position":2,"name":"Quyền riêng tư: không tài khoản, không cookie, không quảng cáo","item":"https://twistmentor.com/vi/privacy/"}]}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
   // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
   // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
   (function () {
@@ -41,8 +49,8 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=d148aa34" defer></script>
-<link rel="stylesheet" href="../../v/97967727/app.css">
+<script src="../../tt-load.js?v=9b778df6" defer></script>
+<link rel="stylesheet" href="../../v/edcdd3e4/app.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
@@ -50,9 +58,9 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-vietnamese-400-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-vietnamese-700-normal.woff2">
 <link rel="preload" as="script" href="../../v/c3d010de/i18n.js">
-<link rel="preload" as="script" href="../../v/42175601/lang/vi.js">
-<link rel="preload" as="script" href="../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../v/05ad7a98/bundle/app.js">
+<link rel="preload" as="script" href="../../v/090df1fa/lang/vi.js">
+<link rel="preload" as="script" href="../../v/4594ea3a/bundle/data.js">
+<link rel="preload" as="script" href="../../v/04b5f625/bundle/app.js">
 </head>
 <body>
 <noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
@@ -64,6 +72,8 @@
   <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="Bạn đang ở đây"><a href="../../vi/">Trang chủ</a> › <span aria-current="page">Quyền riêng tư: không tài khoản, không cookie, không quảng cáo</span></nav><h1>Quyền riêng tư: không tài khoản, không cookie, không quảng cáo</h1><p>TwistMentor không có tài khoản, không quảng cáo, không cookie, và không có gì theo bạn sang các trang khác. Tiến độ, thời gian và cài đặt của bạn chỉ được lưu trong trình duyệt này trên thiết bị của bạn và không bao giờ được gửi đi đâu cả.</p>
+<p>Một ngoại lệ: “Chuyển tiến độ của tôi”. Nếu bạn dùng, tiến độ đã lưu của bạn được khóa bằng một chìa khóa trên thiết bị của bạn và được lưu trên máy chủ của chúng tôi tại Cloudflare tối đa 15 phút, để thiết bị kia của bạn có thể lấy về. Chúng tôi không đọc được nó. Nó không chứa tên hay địa chỉ email. Sau 15 phút nó bị xóa.</p>
+<p>Để hạn chế việc lạm dụng “Chuyển tiến độ của tôi”, máy chủ của chúng tôi giữ trong thời gian ngắn một dạng đã xáo trộn của địa chỉ internet của bạn. Nó cũng bị xóa sau 15 phút.</p>
 <p>Tính năng quét bằng camera chạy ngay trên thiết bị của bạn. Ảnh không được lưu và không được gửi đi đâu cả.</p>
 <p>Trang được lưu trữ trên Cloudflare Pages. Như mọi máy chủ web, Cloudflare nhận được dữ liệu kỹ thuật như địa chỉ IP của bạn khi các trang được tải.</p>
 <p>Trang dùng Cloudflare Web Analytics do Cloudflare vận hành. Nó đếm lượt truy cập và đo tốc độ tải trang. Để làm việc này, một đoạn mã nhỏ của Cloudflare được tải cùng mỗi trang.</p>

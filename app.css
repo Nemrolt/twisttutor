@@ -1866,3 +1866,25 @@ body.flow #casetabs { display: block; }
 @media (min-width: 701px) and (max-width: 840px) { header { gap: 12px; } #sets { gap: 14px; } }
 @media (max-width: 400px) { html.tt-hint #streak { display: none; } }
 @media (max-width: 400px) { header { gap: 6px; } #streak { padding: 4px 7px; font-size: 13px; } #logo { font-size: 15px; } #logo img { width: 30px; height: 30px; margin-right: 6px; } #find, #langbtn { min-width: 40px; } }
+
+/* ---------- move my progress: a window over any screen ---------- */
+.mvback { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(8, 12, 28, .62); overflow-y: auto; }
+.mvwin { width: min(440px, 100%); max-height: 100%; overflow-y: auto; margin: auto; padding: 26px 24px 22px; background: var(--bg); color: var(--text); border: 2px solid var(--edge); border-radius: 22px; text-align: center; }
+.mvwin h3 { font: 700 24px/1.2 var(--head); letter-spacing: -.03em; margin: 0 0 12px; text-transform: none; color: var(--text); }
+.mvwin p { margin: 0 0 12px; font-size: 17px; line-height: 1.45; }
+.mvwin p.mvnote { font-size: 14px; color: var(--dim); text-align: left; }
+.mvwin p.warn { color: var(--bad); } .mvwin p.warn:empty { display: none; }
+.mvqr { display: block; width: min(264px, 100%); height: auto; margin: 4px auto 12px; border-radius: 12px; image-rendering: pixelated; }
+.mvcode { font: 700 34px/1.2 var(--mono); letter-spacing: .06em; margin: 0 0 10px; user-select: all; }
+.mvtime b { font-family: var(--mono); }
+.mvrow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+.mvrow .btn { flex: 1 1 140px; min-height: 48px; font-size: 17px; }
+.mvwin .btn.go { background: var(--fill); border-color: var(--fill); color: #fff; font-weight: 700; }
+.mvwin .btn:disabled { opacity: .5; cursor: default; }
+.mvinput { display: block; width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 12px 10px; font: 700 28px/1.2 var(--mono); letter-spacing: .06em; text-align: center; text-transform: uppercase; color: var(--text); background: var(--bg); border: 2px solid var(--edge); border-radius: 14px; }
+.mvinput::placeholder { color: var(--dim); opacity: .5; }
+.mvsum { display: grid; gap: 6px; margin: 0 0 14px; text-align: left; }
+.mvsum > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 9px 14px; background: var(--panel); border-radius: 12px; font-size: 16px; }
+.mvsum b { font-size: 18px; text-align: right; }
+.mecard + .mecard { margin-top: 14px; }
+@media (max-width: 420px) { .mvwin { padding: 20px 16px 16px; } .mvcode { font-size: 28px; } .mvinput { font-size: 24px; } }

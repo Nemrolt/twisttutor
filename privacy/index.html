@@ -28,6 +28,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://twistmentor.com/"},{"@type":"ListItem","position":2,"name":"Privacy: No Accounts, No Cookies, No Ads","item":"https://twistmentor.com/privacy/"}]}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
   // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
   // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
   (function () {
@@ -47,14 +55,14 @@
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" href="../icon.png">
-<script src="../tt-load.js?v=d148aa34" defer></script>
-<link rel="stylesheet" href="../v/97967727/app.css">
+<script src="../tt-load.js?v=9b778df6" defer></script>
+<link rel="stylesheet" href="../v/edcdd3e4/app.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/unbounded-latin-700-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/be-vietnam-pro-latin-400-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/be-vietnam-pro-latin-700-normal.woff2">
 <link rel="preload" as="script" href="../v/c3d010de/i18n.js">
-<link rel="preload" as="script" href="../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../v/05ad7a98/bundle/app.js">
+<link rel="preload" as="script" href="../v/4594ea3a/bundle/data.js">
+<link rel="preload" as="script" href="../v/04b5f625/bundle/app.js">
 </head>
 <body>
 <noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
@@ -66,6 +74,8 @@
   <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="You are here"><a href="../">Home</a> › <span aria-current="page">Privacy: No Accounts, No Cookies, No Ads</span></nav><h1>Privacy: No Accounts, No Cookies, No Ads</h1><p>TwistMentor has no accounts, no ads and no cookies, and nothing follows you to other sites. Your progress, times and settings are saved only in this browser on your device and are never sent anywhere.</p>
+<p>One exception: “Move my progress”. If you use it, your saved progress is locked with a key on your device and stored on our server at Cloudflare for up to 15 minutes, so your other device can fetch it. We cannot read it. It holds no name and no email address. After 15 minutes it is deleted.</p>
+<p>To limit misuse of “Move my progress”, our server briefly keeps a scrambled form of your internet address. It is deleted after 15 minutes too.</p>
 <p>The camera scan works on your device. Pictures are not saved and not sent anywhere.</p>
 <p>The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives technical data such as your IP address when the pages load.</p>
 <p>The site uses Cloudflare Web Analytics, run by Cloudflare. It counts visits and measures how fast the pages load. For this, a small script from Cloudflare loads with each page.</p>

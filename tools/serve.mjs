@@ -8,7 +8,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, def) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : def; };
@@ -31,8 +31,28 @@ function notFound(req, res) {
   if (fs.existsSync(nf)) return send(req, res, nf, 404);
   res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('404');
 }
+// "Move my progress" on this local server: the real function (functions/api/move.js) with a store kept in memory
+const MOVE_STORE = new Map();
+const moveEnv = process.env.TT_NO_MOVE ? {} : { MOVE: {
+  async get(k, o) { const e = MOVE_STORE.get(k); if (!e || e.until <= Date.now()) return null; return o && o.type === 'arrayBuffer' ? e.v.buffer.slice(e.v.byteOffset, e.v.byteOffset + e.v.byteLength) : Buffer.from(e.v).toString(); },
+  async put(k, v, o) { MOVE_STORE.set(k, { v: typeof v === 'string' ? Buffer.from(v) : Buffer.from(v), until: Date.now() + o.expirationTtl * 1000 }); },
+} };
+async function moveApi(req, res) {
+  const fn = path.join(DIR, 'functions', 'api', 'move.js');
+  if (!fs.existsSync(fn)) return notFound(req, res);
+  const { handle } = await import(pathToFileURL(fn).href);
+  const chunks = [];
+  for await (const c of req) chunks.push(c);
+  const headers = {};
+  for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers[k] = v;
+  const origin = 'http://' + req.headers.host;
+  const out = await handle(new Request(origin + req.url, { method: req.method, headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined }), moveEnv, null);
+  res.writeHead(out.status, Object.fromEntries(out.headers));
+  res.end(Buffer.from(await out.arrayBuffer()));
+}
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
+  if (url.pathname === BASE + 'api/move') return void moveApi(req, res).catch((e) => { console.error(e); res.writeHead(500); res.end(); });
   let p; try { p = decodeURIComponent(url.pathname); } catch (e) { return notFound(req, res); }
   if (BASE !== '/' && (p + '/') === BASE) { res.writeHead(301, { Location: BASE + url.search }); return res.end(); }
   if (!p.startsWith(BASE)) return notFound(req, res);

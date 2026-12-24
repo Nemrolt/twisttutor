@@ -28,6 +28,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://twistmentor.com/pt/"},{"@type":"ListItem","position":2,"name":"6x6","item":"https://twistmentor.com/pt/6x6/"},{"@type":"ListItem","position":3,"name":"Algoritmos","item":"https://twistmentor.com/pt/algs/"},{"@type":"ListItem","position":4,"name":"Algoritmos 6x6 Paridade: os 5 casos com imagens","item":"https://twistmentor.com/pt/algs/6x6-parity/"}]}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
   // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
   // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
   (function () {
@@ -47,15 +55,15 @@
 <link rel="manifest" href="../../../manifest.json">
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="icon" href="../../../icon.png">
-<script src="../../../tt-load.js?v=d148aa34" defer></script>
-<link rel="stylesheet" href="../../../v/97967727/app.css">
+<script src="../../../tt-load.js?v=9b778df6" defer></script>
+<link rel="stylesheet" href="../../../v/edcdd3e4/app.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
 <link rel="preload" as="script" href="../../../v/c3d010de/i18n.js">
-<link rel="preload" as="script" href="../../../v/388ab6eb/lang/pt.js">
-<link rel="preload" as="script" href="../../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../../v/05ad7a98/bundle/app.js">
+<link rel="preload" as="script" href="../../../v/f4fe396b/lang/pt.js">
+<link rel="preload" as="script" href="../../../v/4594ea3a/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/04b5f625/bundle/app.js">
 </head>
 <body>
 <noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>

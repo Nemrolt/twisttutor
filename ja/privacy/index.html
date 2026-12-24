@@ -28,6 +28,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://twistmentor.com/ja/"},{"@type":"ListItem","position":2,"name":"プライバシー：アカウントなし、Cookieなし、広告なし","item":"https://twistmentor.com/ja/privacy/"}]}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
   // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
   // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
   (function () {
@@ -47,15 +55,15 @@
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="icon" href="../../icon.png">
-<script src="../../tt-load.js?v=d148aa34" defer></script>
-<link rel="stylesheet" href="../../v/97967727/app.css">
+<script src="../../tt-load.js?v=9b778df6" defer></script>
+<link rel="stylesheet" href="../../v/edcdd3e4/app.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
 <link rel="preload" as="script" href="../../v/c3d010de/i18n.js">
-<link rel="preload" as="script" href="../../v/287fc633/lang/ja.js">
-<link rel="preload" as="script" href="../../v/d3a25285/bundle/data.js">
-<link rel="preload" as="script" href="../../v/05ad7a98/bundle/app.js">
+<link rel="preload" as="script" href="../../v/d03169ca/lang/ja.js">
+<link rel="preload" as="script" href="../../v/4594ea3a/bundle/data.js">
+<link rel="preload" as="script" href="../../v/04b5f625/bundle/app.js">
 </head>
 <body>
 <noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
@@ -67,6 +75,8 @@
   <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
 </header>
 <div id="pre" class="notr"><nav class="crumbs" aria-label="現在地"><a href="../../ja/">ホーム</a> › <span aria-current="page">プライバシー：アカウントなし、Cookieなし、広告なし</span></nav><h1>プライバシー：アカウントなし、Cookieなし、広告なし</h1><p>TwistMentorには、アカウントも広告もCookieもありません。ほかのサイトまであなたを追いかけるものもありません。進み具合、タイム、設定は、あなたの端末のこのブラウザーにだけ保存され、どこにも送られません。</p>
+<p>例外が一つあります：「進み具合を移す」。これを使うと、保存された進み具合はあなたの端末で鍵をかけられ、もう一つの端末が受け取れるように、Cloudflare にある私たちのサーバーに最大15分間保存されます。私たちは中身を読めません。名前もメールアドレスも入っていません。15分後に消されます。</p>
+<p>「進み具合を移す」の悪用を防ぐため、私たちのサーバーはあなたのインターネットアドレスを変換した形で短い間だけ保存します。これも15分後に消されます。</p>
 <p>カメラスキャンはお使いの端末の中で動きます。画像は保存されず、どこにも送られません。</p>
 <p>このサイトは Cloudflare Pages で公開されています。ほかのウェブサーバーと同じく、ページを読み込むとき Cloudflare には IP アドレスなどの技術的なデータが届きます。</p>
 <p>このサイトは Cloudflare が運営する Cloudflare Web Analytics を使っています。訪問の数を数え、ページが読み込まれる速さを測ります。そのため、ページごとに Cloudflare の小さなスクリプトが読み込まれます。</p>
