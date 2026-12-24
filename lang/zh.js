@@ -1,4 +1,5 @@
 window.TT_LANG = {
+ "Looking for your progress… This can take a minute.": "正在找你的进度…可能要一分钟。",
  "Bring your progress onto your other device with a picture or a short code. No account needed. Nothing is lost on either device.": "用一张图或一个短码，把你的进度带到另一台设备。不需要账号。两台设备上都不会丢东西。",
  "Move my progress": "转移我的进度",
  "I have a code": "我有一个码",

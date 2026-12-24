@@ -15,7 +15,8 @@ const say = (status, word) => answer(status, word, 'text/plain; charset=utf-8');
 
 // A counter per visitor and 15 minutes, kept in the edge cache of this Cloudflare location only (never in the store, never logged).
 // The visitor's address is only used as a hash. Without a cache (a local test) there is no limit.
-async function counter(cache, request, kind, now) {
+// once: a text that is counted only the first time (the same name asked again while the store catches up is one miss, not many).
+async function counter(cache, request, kind, now, once) {
   if (!cache) return { n: 0, add: async () => {} };
   const ip = request.headers.get('CF-Connecting-IP') || 'none', slot = Math.floor(now / (LIFE * 1000));
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('twistmentor-move|' + kind + '|' + slot + '|' + ip));
@@ -23,7 +24,11 @@ async function counter(cache, request, kind, now) {
   const key = new Request('https://move-limit.invalid/' + kind + '/' + name);
   const hit = await cache.match(key);
   const n = hit ? parseInt(await hit.text(), 10) || 0 : 0;
-  return { n, add: () => cache.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=' + LIFE } })) };
+  const add = () => cache.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=' + LIFE } }));
+  if (!once) return { n, add };
+  const h2 = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(name + '|' + once));
+  const mark = new Request('https://move-limit.invalid/seen/' + [...new Uint8Array(h2).slice(0, 16)].map((x) => x.toString(16).padStart(2, '0')).join(''));
+  return { n, add: async () => { if (await cache.match(mark)) return; await cache.put(mark, new Response('1', { headers: { 'Cache-Control': 'max-age=' + LIFE } })); await add(); } };
 }
 
 // read at most max bytes; null when the body is longer
@@ -75,14 +80,14 @@ export async function handle(request, env, cache, now) {
   if (site && site !== 'same-origin') return say(403, 'origin');
   const a = q.get('a'), b = q.get('b');
   if ([...q.keys()].length !== 1 || (a === null) === (b === null) || (a !== null && !A.test(a)) || (b !== null && !B.test(b))) return say(400, 'form');
-  const miss = await counter(cache, request, 'miss', now);
+  const miss = await counter(cache, request, 'miss', now, a !== null ? 'a' + a : 'b' + b);
   if (miss.n >= MISSES) return say(429, 'wait');
   if (a !== null) {
-    const blob = await store.get('m:' + a, { type: 'arrayBuffer' });
+    const blob = await store.get('m:' + a, { type: 'arrayBuffer', cacheTtl: 30 }); // 30 s is the shortest time the store remembers an answer, also "not there"
     if (blob === null) { await miss.add(); return say(404, 'gone'); }
     return answer(200, blob, 'application/octet-stream');
   }
-  const wrap = await store.get('c:' + b);
+  const wrap = await store.get('c:' + b, { cacheTtl: 30 });
   if (wrap === null) { await miss.add(); return say(404, 'gone'); }
   return say(200, wrap.split('.')[0]);
 }

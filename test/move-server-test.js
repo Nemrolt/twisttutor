@@ -75,8 +75,14 @@ const cacheOf = (clock) => { const m = new Map(); return { async match(r) { cons
   r = await call('POST', q6, { body: x6.blob, ip }); check(r.status === 429, 'the 6th upload in 15 minutes is refused'); safe(r, 'limit');
   r = await call('POST', q6, { body: x6.blob, ip: '198.51.100.10' }); check(r.status === 201, 'another visitor can still upload');
   const none = 'A'.repeat(22);
-  for (let i = 0; i < 10; i++) { r = await call('GET', '?a=' + none, { ip }); check(r.status === 404, 'wrong lookup ' + (i + 1) + ' of 10 says gone'); }
-  r = await call('GET', '?a=' + none, { ip }); check(r.status === 429, 'the 11th wrong lookup is refused');
+  const none10 = () => {};
+  for (let i = 0; i < 10; i++) { r = await call('GET', '?a=' + 'abcdefghij'[i].repeat(22), { ip }); check(r.status === 404, 'wrong lookup ' + (i + 1) + ' of 10 says gone'); }
+  { const late = await M.seal(data, O), lq = `?a=${late.a}&b=${late.b}&w=${late.w}`; r = await call('GET', '?b=' + late.b, { ip: '198.51.100.88' }); check(r.status === 404, 'a name asked before its entry has arrived says gone'); r = await call('POST', lq, { body: late.blob, ip: '198.51.100.88' }); r = await call('GET', '?b=' + late.b, { ip: '198.51.100.88' }); check(r.status === 200, 'and is found when asked again after it arrived'); }
+  for (let i = 0; i < 20; i++) { r = await call('GET', '?a=' + none, { ip: '198.51.100.77' }); if (r.status !== 404) check(false, 'asking for the same name again is one miss, not many (try ' + (i + 1) + ' gave ' + r.status + ')'); }
+  check(true, 'the same name may be asked again while the store catches up');
+  for (let i = 0; i < 9; i++) { r = await call('GET', '?a=' + String(i).repeat(22), { ip: '198.51.100.77' }); check(r.status === 404, 'different wrong name ' + (i + 2) + ' of 10 says gone'); }
+  r = await call('GET', '?a=' + 'Z'.repeat(22), { ip: '198.51.100.77' }); check(r.status === 429, 'the 11th different wrong name is refused');
+  none10(); r = await call('GET', '?a=' + 'Q'.repeat(22), { ip }); check(r.status === 429, 'the 11th wrong lookup is refused');
   r = await call('GET', '?a=' + x6.a, { ip }); check(r.status === 429, 'and so is a right one, until the 15 minutes are over');
   r = await call('GET', '?a=' + x6.a, { ip: '198.51.100.10' }); check(r.status === 200, 'another visitor is not affected');
   clock.now += 901000;

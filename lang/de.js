@@ -1,4 +1,5 @@
 window.TT_LANG = {
+ "Looking for your progress… This can take a minute.": "Ich suche deinen Fortschritt… Das kann eine Minute dauern.",
  "Bring your progress onto your other device with a picture or a short code. No account needed. Nothing is lost on either device.": "Nimm deinen Fortschritt auf dein anderes Gerät mit: mit einem Bild oder einem kurzen Code. Kein Konto nötig. Auf keinem Gerät geht etwas verloren.",
  "Move my progress": "Fortschritt mitnehmen",
  "I have a code": "Ich habe einen Code",

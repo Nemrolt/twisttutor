@@ -1,4 +1,5 @@
 window.TT_LANG = {
+ "Looking for your progress… This can take a minute.": "Đang tìm tiến độ của bạn… Có thể mất một phút.",
  "Bring your progress onto your other device with a picture or a short code. No account needed. Nothing is lost on either device.": "Mang tiến độ của bạn sang thiết bị khác bằng một hình hoặc một mã ngắn. Không cần tài khoản. Không thiết bị nào bị mất gì.",
  "Move my progress": "Chuyển tiến độ của tôi",
  "I have a code": "Tôi có mã",

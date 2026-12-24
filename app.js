@@ -5564,15 +5564,22 @@
       make();
     });
   }
-  const moveGet = async (q, bytes) => {
-    try {
-      const res = await fetch('/api/move?' + q, { cache: 'no-store', credentials: 'omit' });
-      if (res.status !== 200) return { error: moveErrOf(res.status) };
-      return { v: bytes ? new Uint8Array(await res.arrayBuffer()) : await res.text() };
-    } catch (e) { return { error: 'net' }; }
+  // The server's store needs up to a minute until a new entry can be read everywhere, and it remembers "not there" for 30 seconds.
+  // So "not there" is asked again three times over about a minute before the code counts as not valid (the server counts the same name once).
+  const moveGet = async (q, bytes, w, note) => {
+    for (let i = 0; ; i++) {
+      let res = null;
+      try { res = await fetch('/api/move?' + q, { cache: 'no-store', credentials: 'omit' }); } catch (e) { return { error: 'net' }; }
+      if (res.status === 200) return { v: bytes ? new Uint8Array(await res.arrayBuffer()) : await res.text() };
+      const pause = (window.__ttMovePauses || [6000, 27000, 33000])[i];
+      if (res.status !== 404 || pause === undefined || (w && !w.open)) return { error: moveErrOf(res.status) };
+      if (note) note.textContent = 'Looking for your progress… This can take a minute.';
+      await new Promise((ok) => setTimeout(ok, pause));
+      if (w && !w.open) return { error: 'gone' };
+    }
   };
-  async function moveFetch(a, dk) { // fetch, unlock, check: { saved, data, left } or { error }
-    const M = window.Move, r = await moveGet('a=' + a, true);
+  async function moveFetch(a, dk, w, note) { // fetch, unlock, check: { saved, data, left } or { error }
+    const M = window.Move, r = await moveGet('a=' + a, true, w, note);
     if (r.error) return r;
     let o = null;
     try { o = await M.open(r.v, dk); } catch (e) { /* handled below */ }
@@ -5617,9 +5624,9 @@
         go.disabled = true; msg.textContent = 'One moment…';
         let r = null;
         try {
-          const wrap = await moveGet('b=' + (await M.fromCode(code)).b, false);
+          const wrap = await moveGet('b=' + (await M.fromCode(code)).b, false, w, msg);
           const k = wrap.error ? null : await M.openWrap(code, wrap.v);
-          r = wrap.error ? wrap : k ? await moveFetch(k.a, k.dk) : { error: 'gone' };
+          r = wrap.error ? wrap : k ? await moveFetch(k.a, k.dk, w, msg) : { error: 'gone' };
         } catch (e) { r = { error: 'net' }; }
         if (!w.open) return;
         if (r.error) { go.disabled = false; msg.textContent = MOVE_ERR[r.error]; return; }
@@ -5634,9 +5641,10 @@
       const M = window.Move, k = M.readLink(hash);
       if (!k) { toast('This link cannot be read. Make a new code on your other device.'); return; }
       const w = moveWin();
-      w.add('h3', '', 'Move my progress'); w.add('p', '', 'One moment…');
+      w.add('h3', '', 'Move my progress'); const note = w.add('p', '', 'One moment…');
+      w.add('button', 'btn', 'Close', w.add('div', 'mvrow')).onclick = w.close;
       if (!M.canMove()) return moveFail(w, 'nocrypto');
-      const r = await moveFetch(k.a, k.dk);
+      const r = await moveFetch(k.a, k.dk, w, note);
       if (!w.open) return;
       if (r.error) moveFail(w, r.error); else moveAsk(w, r);
     });

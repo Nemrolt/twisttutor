@@ -1,4 +1,5 @@
 window.TT_LANG = {
+ "Looking for your progress… This can take a minute.": "進み具合をさがしています… 1分ほどかかることがあります。",
  "Bring your progress onto your other device with a picture or a short code. No account needed. Nothing is lost on either device.": "絵か短いコードで、進み具合を別の端末に持っていけます。アカウントはいりません。どちらの端末でも何もなくなりません。",
  "Move my progress": "進み具合を移す",
  "I have a code": "コードがあります",
