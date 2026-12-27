@@ -6882,11 +6882,11 @@ let wish = GF.unpack(raw('tt-finder'), g), all = false; // the choices of the la
 back('All gear', 'Buying guide', home);
 head('Find my cube');
 el('p', 'gflead', 'Choose what your cube should have. You see the cubes that fit.');
-const form = el('div', 'gfform'), hint = el('p', 'gfhint', 'Grey choices cannot be picked: we know no cube that has them together with your other choices.'), res = el('div', 'gfres'), sels = {};
+const form = el('div', 'gfform'), hint = el('p', 'gfhint', 'Grey choices cannot be picked. We know no cube that has them together with your other choices. There may still be such a cube.'), res = el('div', 'gfres'), sels = {};
 res.setAttribute('aria-live', 'polite');
 const FIELD = { puzzle: ['Puzzle', 'Any puzzle'], coat: ['Coating', 'Any coating'], core: ['Core', 'Any core'], magnets: ['Magnets', 'With or without magnets'], count: ['Number of magnets', 'Any number'],
 tension: ['Tension', 'Springs or MagLev'], level: ['Price level', 'Any price'], smart: ['Smart cube', 'Smart or not'] };
-const VALUE = { coat: { uv: 'UV coating', frosted: 'Frosted', matte: 'Matte', other: 'Other coating' }, core: { yes: 'Core magnets (ball core)', no: 'No core magnets' }, magnets: { yes: 'With magnets', no: 'No magnets' },
+const VALUE = { coat: { uv: 'UV coating', frosted: 'Frosted', matte: 'Matte', glossy: 'Glossy', other: 'Other coating' }, core: { yes: 'Core magnets (ball core)', no: 'No core magnets' }, magnets: { yes: 'With magnets', no: 'No magnets' },
 count: { a: 'Up to 60', b: '61 to 120', c: '121 to 200', d: 'More than 200' }, tension: { spring: 'Springs', maglev: 'MagLev' },
 level: { budget: GEAR_LEVEL.budget[0], mid: GEAR_LEVEL.mid[0], flagship: GEAR_LEVEL.flagship[0] }, smart: { yes: 'Smart cube (Bluetooth)', no: 'Not a smart cube' } };
 const name = (k, v) => (k === 'puzzle' ? v : VALUE[k][v]);

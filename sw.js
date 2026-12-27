@@ -33,7 +33,7 @@ self.addEventListener('install', (e) => {
       if (k === CACHE || !(k.startsWith('twisttutor-') || k.startsWith('twistmentor-'))) continue;
       const old = await caches.open(k);
       for (const req of await old.keys()) {
-        if (/\/(lang\/[a-z]+(\.gear)?\.js|data\/(gear|seo)\.js|gearfind\.js|scan(cube|puz|live)?\.js|solver[45]\.js|megasolver\.js|bundle\/(scan|solve|print)\.js)$/.test(new URL(req.url).pathname)) { const r = await old.match(req); if (r) await c.put(req, r); }
+        if (/\/(lang\/[a-z]+(\.gear)?\.js|data\/(gear|seo)\.js|gear(find|facts)\.js|scan(cube|puz|live)?\.js|solver[45]\.js|megasolver\.js|bundle\/(scan|solve|print)\.js)$/.test(new URL(req.url).pathname)) { const r = await old.match(req); if (r) await c.put(req, r); }
       }
     }
     if (LANGS.includes(guess) && !(await c.match(withV('lang/' + guess + '.js')))) {

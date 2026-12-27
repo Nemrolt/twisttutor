@@ -12,6 +12,10 @@
 // Rules used when reading an entry: "MagLev: No" or a version "without MagLev" = springs (the guide: MagLev replaces the springs);
 // "no magnets" = no core magnets either; a ball core is magnetic, so a version with a ball core has magnets; "UV on version X"
 // says the other versions have no UV coating, but not which finish they have ('?').
+// Researched values: tools/gearfacts.mjs fills the '?' of this table from the feature research (each value with its source
+// addresses, see tools/gearfacts-sources.json) and writes the result to gearfacts.js. That file is loaded before this one and
+// is the table the finder uses; without it the finder uses the table below. A value this table has is never replaced.
+// There a 4th letter g = glossy can appear too.
 // When data/gear.js changes, test/gearfind-test.js stops until every puzzle product has a line here.
 // Loadable in the browser (window.GearFind) and from Node for the tests.
 (function (root) {
@@ -105,32 +109,36 @@
   const PUZZLE_OF = { 'gan-251-m-ui-smart': '2x2' };
   const CATS = ['Cubes', 'Other puzzles', 'Smart cubes']; // the categories of data/gear.js that hold puzzles
   const LEVELS = ['budget', 'mid', 'flagship'];
-  const YN = { y: 'yes', n: 'no' }, TENSION = { s: 'spring', l: 'maglev' }, COAT = { u: 'uv', f: 'frosted', m: 'matte', o: 'other' };
+  const YN = { y: 'yes', n: 'no' }, TENSION = { s: 'spring', l: 'maglev' }, COAT = { u: 'uv', f: 'frosted', m: 'matte', g: 'glossy', o: 'other' };
   const band = (n) => (!n ? '' : n <= 60 ? 'a' : n <= 120 ? 'b' : n <= 200 ? 'c' : 'd'); // number of magnets: up to 60, 61-120, 121-200, more
   // the drop-down fields, in the order of the screen, with the values each can have ('' = any); the puzzles come from the guide
-  const FIELDS = [['puzzle', null], ['coat', ['uv', 'frosted', 'matte', 'other']], ['core', ['yes', 'no']], ['magnets', ['yes', 'no']], ['count', ['a', 'b', 'c', 'd']],
+  const FIELDS = [['puzzle', null], ['coat', ['uv', 'frosted', 'matte', 'glossy', 'other']], ['core', ['yes', 'no']], ['magnets', ['yes', 'no']], ['count', ['a', 'b', 'c', 'd']],
     ['tension', ['spring', 'maglev']], ['level', LEVELS], ['smart', ['yes', 'no']]];
   const KEYS = FIELDS.map((f) => f[0]);
   const list = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 
   // every puzzle of the guide with its versions: [{ p (the product), pick, vars: [{ n, puzzle, level, smart, magnets, core, tension, coat, count, num }] }]
   // a value '' = the guide does not say
+  // the table in use: with the researched values (gearfacts.js) when that file is loaded, else the table above
+  const FULL = root.GEAR_FACTS && typeof root.GEAR_FACTS === 'object' ? root.GEAR_FACTS : FACTS;
   const memo = new WeakMap();
-  function items(gear) {
-    if (gear && memo.has(gear)) return memo.get(gear);
+  const plain = (gear) => items(gear, FACTS); // only what data/gear.js itself says (for the tests and the import tool)
+  function items(gear, table) {
+    if (!table && gear && memo.has(gear)) return memo.get(gear);
+    const T = table || FULL;
     const cats = new Map(), picked = new Set(), out = [];
     for (const c of list(gear && gear.cats)) if (c.id && c.puzzle && CATS.includes(c.group)) { cats.set(c.id, c); for (const k of list(c.picks)) picked.add(k.id); }
     for (const p of list(gear && gear.products)) {
       const c = cats.get(p.cat);
       if (!c || !p.id || !p.n) continue;
-      const rows = Array.isArray(FACTS[p.id]) && FACTS[p.id].length ? FACTS[p.id] : one('????'); // a product without a line here: nothing is known
+      const rows = Array.isArray(T[p.id]) && T[p.id].length ? T[p.id] : one('????'); // a product without a line here: nothing is known
       const base = { puzzle: PUZZLE_OF[p.id] || c.puzzle, level: LEVELS.includes(p.level) ? p.level : '', smart: c.group === 'Smart cubes' ? 'yes' : 'no' };
       out.push({ p, pick: picked.has(p.id), vars: rows.map(([n, code, num]) => {
-        const s = /^[yn?][yn?][sl?][ufmo?]$/.test(code) ? code : '????';
+        const s = /^[yn?][yn?][sl?][ufmgo?]$/.test(code) ? code : '????';
         return Object.assign({ n: n || '', magnets: YN[s[0]] || '', core: YN[s[1]] || '', tension: TENSION[s[2]] || '', coat: COAT[s[3]] || '', count: band(num), num: num || 0 }, base);
       }) });
     }
-    if (gear) memo.set(gear, out);
+    if (gear && !table) memo.set(gear, out);
     return out;
   }
   // the puzzles that can be chosen, in the order of the guide's categories
@@ -175,9 +183,9 @@
     return vals.length > 1 ? 'mixed' : vals[0] || '';
   }
   // for how many puzzles the guide gives a value at all, per field: { key: number }
-  const known = (gear) => { const out = {}; for (const k of KEYS) out[k] = items(gear).filter((x) => x.vars.some((v) => v[k])).length; return out; };
+  const known = (gear, table) => { const out = {}; for (const k of KEYS) out[k] = items(gear, table).filter((x) => x.vars.some((v) => v[k])).length; return out; };
 
-  const api = { FACTS, KEYS, LEVELS, items, puzzles, values, fits, find, options, shape, clean, count, pack, unpack, said, known };
+  const api = { FACTS, FULL, KEYS, LEVELS, items, plain, puzzles, values, fits, find, options, shape, clean, count, pack, unpack, said, known };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.GearFind = api;
 })(typeof window !== 'undefined' ? window : globalThis);

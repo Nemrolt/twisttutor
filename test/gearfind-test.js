@@ -5,16 +5,24 @@
 // 4. The linked drop-down fields: a value is grey exactly when no cube is left with it (checked by counting cubes another way),
 //    on the small guide and, for thousands of random choices, on the real guide. Choices that can be picked never end in an empty list.
 // 5. The real guide: the owner's examples.
+// 6. The researched values (gearfacts.js, made by tools/gearfacts.mjs): a value of the guide is never changed, every researched
+//    value fills a gap and has a source address, and nothing has a source without being in the table.
 global.window = {};
 const dir = process.cwd();
 require(dir + '/data/gear.js');
-const GF = require(dir + '/gearfind.js'), GEAR = window.GEAR;
+const FULL = require(dir + '/gearfacts.js'), SOURCES = require(dir + '/tools/gearfacts-sources.json');
+const WITH = require(dir + '/gearfind.js'), GEAR = window.GEAR;
+// a second copy of the finder without the researched values: the small made-up guide below is checked on the guide's own table
+delete window.GEAR_FACTS; delete require.cache[require.resolve(dir + '/gearfind.js')];
+const ALONE = require(dir + '/gearfind.js');
+window.GEAR_FACTS = FULL;
+let GF = WITH;
 let bad = 0, n = 0;
 const ok = (cond, what) => { n++; if (!cond) { bad++; if (bad < 40) console.log('FAIL: ' + what); } };
 const same = (a, b, what) => ok(JSON.stringify(a) === JSON.stringify(b), what + ': ' + JSON.stringify(a) + ' instead of ' + JSON.stringify(b));
 
 // ---- 1. the table and the guide ----
-const all = GF.items(GEAR), ids = new Set(all.map((x) => x.p.id));
+const all = GF.plain(GEAR), ids = new Set(all.map((x) => x.p.id));
 ok(all.length >= 80, 'the guide has puzzles (' + all.length + ')');
 for (const x of all) {
   const rows = GF.FACTS[x.p.id];
@@ -58,6 +66,8 @@ for (const x of all) {
 }
 
 // ---- 3. matching on a small made-up guide ----
+GF = ALONE;
+ok(ALONE.FULL === ALONE.FACTS, 'without gearfacts.js the finder uses its own table');
 const P = (id, cat, level, status) => ({ id, cat, n: id, level, status: status || 'current' });
 const MINI = { cats: [{ id: '3x3', group: 'Cubes', puzzle: '3x3', picks: [{ id: 'gan-17-magdrive' }] }, { id: '2x2', group: 'Cubes', puzzle: '2x2' }, { id: 'smart', group: 'Smart cubes', puzzle: '3x3' }, { id: 'timer', group: 'Timers and mats' }],
   products: [P('gan-356-rs-2', '3x3', 'budget'),            // no magnets, springs, frosted
@@ -104,7 +114,7 @@ const linked = (gear, w, what) => { // every value of every field, checked by co
   return o;
 };
 let o = linked(MINI, {}, 'small guide, no choice');
-same(o.coat.map((x) => x.on), [true, true, false, false], 'small guide: UV and frosted exist, matte and another finish do not');
+same(o.coat.map((x) => x.on), [true, true, false, false, false], 'small guide: UV and frosted exist, matte, glossy and another finish do not');
 o = linked(MINI, { tension: 'spring' }, 'small guide, springs');
 same(o.coat.find((x) => x.v === 'uv').on, false, 'springs chosen: UV is grey (no version has both)');
 same(o.coat.find((x) => x.v === 'frosted').on, true, 'springs chosen: frosted can be picked');
@@ -117,6 +127,7 @@ o = linked(MINI, { coat: 'uv', count: 'a' }, 'small guide, UV and up to 60');
 same(o.tension.map((x) => x.on), [false, true], 'UV with up to 60 magnets: MagLev only');
 // clearing a choice makes values selectable again
 ok(!GF.options(MINI, { tension: 'spring' }).coat[0].on && GF.options(MINI, { tension: '' }).coat[0].on, 'clearing springs: UV can be picked again');
+GF = WITH;
 // random walks on the real guide: only values that are offered are picked; the list is never empty; grey is always exact
 let seed = 20261227;
 const rnd = (k) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * k); };
@@ -152,7 +163,7 @@ same(GF.shape({ puzzle: '9x9', coat: 'gold', core: 'yes', x: 1 }, GEAR), Object.
 r = GF.find(GEAR, { puzzle: '3x3', coat: 'uv', core: 'yes', magnets: 'yes', tension: 'maglev' });
 ok(r.length >= 5, 'the owner\'s first example finds cubes (' + r.length + ')');
 ok(r[0].item.pick && r[0].item.p.status === 'current' && idsOf(r).includes('gan-17-magdrive'), 'first: a pick of the guide that is still made; the GAN 17 MagDrive is in the list');
-for (const x of r) { const p = x.item.p, txt = JSON.stringify([p.n, p.specs || [], p.versions || []]); ok(/UV/.test(txt) && /mag-?lev|repelling/i.test(txt) && /core/i.test(txt), p.id + ': the guide itself names UV, MagLev and a core'); }
+for (const x of ALONE.find(GEAR, { puzzle: '3x3', coat: 'uv', core: 'yes', magnets: 'yes', tension: 'maglev' })) { ok(idsOf(r).includes(x.item.p.id), x.item.p.id + ': fits by the guide alone, so it fits with the research too'); const p = x.item.p, txt = JSON.stringify([p.n, p.specs || [], p.versions || []]); ok(/UV/.test(txt) && /mag-?lev|repelling/i.test(txt) && /core/i.test(txt), p.id + ': the guide itself names UV, MagLev and a core'); }
 r = GF.find(GEAR, { tension: 'spring', coat: 'frosted' });
 ok(r.length > 0 && r.every((x) => x.fit.every((v) => v.tension === 'spring' && v.coat === 'frosted')), 'springs and frosted: cubes exist, each with a version that has both');
 ok(GF.options(GEAR, { tension: 'spring' }).coat.find((x) => x.v === 'frosted').on, 'so with springs chosen, frosted can be picked');
@@ -160,6 +171,36 @@ ok(!GF.options(GEAR, { puzzle: 'Clock' }).tension.some((x) => x.on) && !GF.optio
 ok(!GF.options(GEAR, { smart: 'yes' }).puzzle.find((x) => x.v === '7x7').on, 'smart cube chosen: 7x7 is grey');
 const known = GF.known(GEAR);
 ok(known.puzzle === all.length && known.level === all.length && known.smart === all.length && known.magnets > known.core && known.count < known.coat, 'how many cubes have a known value, per field: ' + JSON.stringify(known));
+
+// ---- 6. the researched values ----
+ok(GF.FULL === FULL && GF.items(GEAR) !== all, 'the finder uses the table with the researched values');
+same(Object.keys(FULL).sort(), Object.keys(GF.FACTS).sort(), 'gearfacts.js has the same puzzles as gearfind.js (run node tools/gearfacts.mjs)');
+const PLACE = ['magnets', 'core', 'tension', 'coating', 'magnet_count'];
+let researched = 0, weak = 0;
+for (const id of Object.keys(FULL)) {
+  const base = GF.FACTS[id] || [], rows = FULL[id], own = rows.some((r) => r[4] === 1);
+  ok(own ? base.length === 1 && rows.every((r) => r[4] === 1) : rows.length === base.length, id + ': versions from the research only where the guide has one line');
+  ok(rows.length === 1 || new Set(rows.map((r) => r[0])).size === rows.length && rows.every((r) => r[0]), id + ': several versions need different names');
+  ok(rows.every((r) => !/cuboss|speedcubeshop|cubicle|listing|shop/i.test(r[0])), id + ': no shop names in version names');
+  rows.forEach((r, i) => {
+    const b = own ? base[0] : base[i] || [], src = (SOURCES[id] || {})[r[0]] || {};
+    ok(typeof r[0] === 'string' && /^[yn?][yn?][sl?][ufmgo?]$/.test(r[1]) && Number.isInteger(r[2]) && r[2] >= 0 && /^[-rw]{5}$/.test(r[3]), id + ': a line of the wrong shape ' + JSON.stringify(r));
+    if (!own) ok(r[0] === b[0], id + ': version ' + i + ' keeps the name of gearfind.js');
+    if (!/^[-rw]{5}$/.test(r[3] || '')) return;
+    PLACE.forEach((f, k) => {
+      const now = k < 4 ? r[1][k] : r[2] || '?', was = k < 4 ? (b[1] || '????')[k] : b[2] || '?', what = id + ' "' + r[0] + '" ' + f;
+      if (r[3][k] === '-') { ok(now === was, what + ': a value of the guide was changed (' + was + ' to ' + now + ')'); ok(!src[f], what + ': has a source, but is not marked as researched'); return; }
+      researched++; if (r[3][k] === 'w') weak++;
+      ok(was === '?', what + ': a researched value may only fill a gap of the guide');
+      ok(now !== '?', what + ': marked as researched, but has no value');
+      ok(Array.isArray(src[f]) && src[f].length > 0 && src[f].every((u) => /^https?:\/\/[^\s]+\.[^\s]+$/.test(u)), what + ': a researched value needs a source address');
+    });
+  });
+}
+for (const id of Object.keys(SOURCES)) for (const v of Object.keys(SOURCES[id])) ok((FULL[id] || []).some((r) => r[0] === v), id + ': sources for "' + v + '", which is not a version of the table');
+ok(researched > 150 && weak > 0 && weak < researched, 'researched values: ' + researched + ', weak: ' + weak);
+{ const a = GF.known(GEAR, GF.FACTS), b = GF.known(GEAR); for (const k of GF.KEYS) ok(b[k] >= a[k], 'the research never makes fewer cubes known (' + k + ')'); console.log('cubes with a known value, guide alone:  ' + JSON.stringify(a)); console.log('cubes with a known value, with research: ' + JSON.stringify(b) + '; researched values ' + researched + ', weak ' + weak); }
+for (const x of GF.items(GEAR)) for (const q of x.vars) { if (q.num) ok(q.magnets === 'yes', x.p.id + ': a number of magnets needs magnets'); if (q.core === 'yes') ok(q.magnets === 'yes', x.p.id + ': core magnets are magnets'); }
 
 console.log(bad ? bad + ' of ' + n + ' checks FAILED' : 'gearfind: all ' + n + ' checks passed (' + all.length + ' puzzles, ' + walks + ' random choices)');
 process.exit(bad ? 1 : 0);

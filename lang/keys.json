@@ -1,7 +1,7 @@
 [
  "Choose what your cube should have",
  "Choose what your cube should have. You see the cubes that fit.",
- "Grey choices cannot be picked: we know no cube that has them together with your other choices.",
+ "Grey choices cannot be picked. We know no cube that has them together with your other choices. There may still be such a cube.",
  "Coating",
  "Any coating",
  "Any core",
@@ -12,6 +12,7 @@
  "Smart cube",
  "Smart or not",
  "Matte",
+ "Glossy",
  "Other coating",
  "No core magnets",
  "With magnets",
