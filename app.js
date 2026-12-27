@@ -4671,7 +4671,7 @@
         el('i', '', '›', b).setAttribute('aria-hidden', 'true');
         b.onclick = () => openGear('product', p.id);
       }
-      if (window.GearFind) row(el('ul', 'glist gfindrow'), null, { text: 'Find my cube' }, { text: 'Choose your wishes and see the cubes that fit' }, () => openGear('find'), '✓', RT ? atPath('buying-guide/find/') : '');
+      if (window.GearFind) row(el('ul', 'glist gfindrow'), null, { text: 'Find my cube' }, { text: 'Choose what your cube should have' }, () => openGear('find'), '✓', RT ? atPath('buying-guide/find/') : '');
       const groups = GEAR_GROUPS.concat([...new Set(cats.map((c) => c.group || ''))].filter((x) => !GEAR_GROUPS.includes(x)));
       for (const grp of groups) {
         const mine = cats.filter((c) => (c.group || '') === grp);
@@ -4880,60 +4880,68 @@
       back('All gear', 'Buying guide', home);
       head('Competition rules for puzzles and timers');
       paras(g.rules, el('div', 'gtext'));
-    } else if (G.view === 'find') { // Find my cube: wishes as buttons, then the puzzles that meet them (gearfind.js does the matching)
+    } else if (G.view === 'find') { // Find my cube: one drop-down field per feature, then the puzzles that have all of it (gearfind.js does the matching)
       const GF = window.GearFind;
-      let wish = GF.unpack(raw('tt-finder'), g); // the wishes of the last visit on this device
+      let wish = GF.unpack(raw('tt-finder'), g), all = false; // the choices of the last visit on this device
       back('All gear', 'Buying guide', home);
       head('Find my cube');
-      el('p', 'gflead', 'Tap what you wish for. See the cubes that have it all.');
-      const form = el('div', 'gfform'), res = el('div', 'gfres'), chips = [];
+      el('p', 'gflead', 'Choose what your cube should have. You see the cubes that fit.');
+      const form = el('div', 'gfform'), hint = el('p', 'gfhint', 'Grey choices cannot be picked: we know no cube that has them together with your other choices.'), res = el('div', 'gfres'), sels = {};
       res.setAttribute('aria-live', 'polite');
-      const NAME = { magnets: 'Magnets', core: 'Core magnets (ball core)', maglev: 'MagLev', uv: 'UV coating', smart: 'Smart cube (Bluetooth)' };
-      const STATE = { yes: ['✓', 'Has it'], some: ['✓', 'Only some versions'], no: ['✕', 'Does not have it'], unknown: ['?', 'Not known'] };
-      const group = (label) => { const f = el('div', 'gfgroup', '', form), id = 'gf-' + form.childNodes.length, h = el('h3', 'gflabel', label, f), c = el('div', 'gfchips', '', f); h.id = id; c.setAttribute('role', 'group'); c.setAttribute('aria-labelledby', id); return c; };
-      const chip = (to, text, on, tap) => { const b = el('button', 'pill', text, to); b.type = 'button'; chips.push([b, on]); b.onclick = () => { tap(); all = false; keep('tt-finder', GF.pack(wish)); sync(); draw(); }; };
-      const sync = () => { for (const [b, on] of chips) { const o = !!on(); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o ? 'true' : 'false'); } clear.hidden = !(wish.puzzle || wish.level || wish.feats.length); };
-      const pz = group('Which puzzle?');
-      chip(pz, 'Any puzzle', () => !wish.puzzle, () => { wish.puzzle = ''; });
-      for (const p of GF.puzzles(g)) chip(pz, p, () => wish.puzzle === p, () => { wish.puzzle = wish.puzzle === p ? '' : p; });
-      const ft = group('What should it have?');
-      for (const k of GF.FEATS) chip(ft, NAME[k], () => wish.feats.includes(k), () => { wish.feats = wish.feats.includes(k) ? wish.feats.filter((x) => x !== k) : wish.feats.concat(k); });
-      const pr = group('Price level');
-      chip(pr, 'Any price', () => !wish.level, () => { wish.level = ''; });
-      for (const lv of GF.LEVELS) chip(pr, GEAR_LEVEL[lv][0], () => wish.level === lv, () => { wish.level = wish.level === lv ? '' : lv; });
+      const FIELD = { puzzle: ['Puzzle', 'Any puzzle'], coat: ['Coating', 'Any coating'], core: ['Core', 'Any core'], magnets: ['Magnets', 'With or without magnets'], count: ['Number of magnets', 'Any number'],
+        tension: ['Tension', 'Springs or MagLev'], level: ['Price level', 'Any price'], smart: ['Smart cube', 'Smart or not'] };
+      const VALUE = { coat: { uv: 'UV coating', frosted: 'Frosted', matte: 'Matte', other: 'Other coating' }, core: { yes: 'Core magnets (ball core)', no: 'No core magnets' }, magnets: { yes: 'With magnets', no: 'No magnets' },
+        count: { a: 'Up to 60', b: '61 to 120', c: '121 to 200', d: 'More than 200' }, tension: { spring: 'Springs', maglev: 'MagLev' },
+        level: { budget: GEAR_LEVEL.budget[0], mid: GEAR_LEVEL.mid[0], flagship: GEAR_LEVEL.flagship[0] }, smart: { yes: 'Smart cube (Bluetooth)', no: 'Not a smart cube' } };
+      const name = (k, v) => (k === 'puzzle' ? v : VALUE[k][v]);
+      for (const k of GF.KEYS) {
+        const lab = el('label', 'gffield', '', form), sel = el('select', '', '', lab);
+        lab.insertBefore(el('span', '', FIELD[k][0], lab), sel);
+        sel.add(new Option(FIELD[k][1], ''));
+        for (const v of GF.values(g, k)) sel.add(new Option(name(k, v), v));
+        sel.onchange = () => { wish[k] = sel.value; wish = GF.clean(wish, g); all = false; keep('tt-finder', GF.pack(wish)); sync(); draw(); };
+        sels[k] = sel;
+      }
       const clear = el('button', 'linkbtn gfclear', 'Clear all', form);
       clear.type = 'button';
-      clear.onclick = () => { wish = GF.clean(null); keep('tt-finder', ''); sync(); draw(); };
-      const label = (key) => (key === 'puzzle' ? wish.puzzle : key === 'level' ? GEAR_LEVEL[wish.level][0] : NAME[key]);
-      let all = false;
+      clear.onclick = () => { wish = GF.clean(null, g); all = false; keep('tt-finder', ''); sync(); draw(); };
+      const sync = () => { // every field shows its choice; a value no cube has together with the other choices is grey and cannot be picked
+        const opts = GF.options(g, wish);
+        let grey = false;
+        for (const k of GF.KEYS) {
+          sels[k].value = wish[k];
+          sels[k].classList.toggle('on', !!wish[k]);
+          for (const o of opts[k]) { const op = [].find.call(sels[k].options, (x) => x.value === o.v); if (op) { op.disabled = !o.on; if (!o.on) grey = true; } }
+        }
+        hint.hidden = !grey; clear.hidden = !GF.count(wish);
+      };
+      const SHOWN = ['coat', 'core', 'magnets', 'count', 'tension'];
       const draw = () => {
         res.textContent = '';
-        const r = GF.find(g, wish), rows = r.exact.length ? r.exact : r.close;
-        if (!r.wishes) { el('p', 'empty', 'Tap a wish to see cubes.', res); return; }
-        if (r.exact.length) el('h3', 'ghead', 'Cubes that have all your wishes', res);
-        else el('p', 'gfnone', rows.length ? 'No cube has all your wishes. These are the closest ones.' : 'No cube is close to your wishes.', res);
-        if (!rows.length) return;
-        const grid = el('div', 'gcards gfcards', '', res), shown = all ? rows : rows.slice(0, 12);
+        const rows = GF.find(g, wish), shown = all ? rows : rows.slice(0, 12);
+        const h = el('h3', 'ghead', '', res); el('span', '', 'Cubes that fit:', h); el('span', 'notr', ' ' + rows.length, h);
+        const grid = el('div', 'gcards gfcards', '', res);
         for (const x of shown) {
           const p = x.item.p, card = el('button', 'gcard gfcard', '', grid), top = el('span', 'gcardtop', '', card);
-          if (!r.exact.length) { const sc = el('span', 'gbadge', '', top); el('span', '', 'Wishes met:', sc); el('span', 'notr', ' ' + x.met + ' / ' + r.wishes, sc); }
           level(p.level, top); status(p, top);
           el('b', 'gname notr', p.n, card);
           if (p.maker || p.year) el('small', 'gmaker notr', [p.maker, p.year].filter(Boolean).join(' · '), card);
-          const list = el('span', 'gfchecks', '', card);
-          for (const k of x.checks) { // each wish: met, met by some versions only, not met, or not known
-            const li = el('span', 'gfcheck ' + k.state, '', list);
-            el('i', 'notr', STATE[k.state][0], li).setAttribute('aria-hidden', 'true');
-            el('b', '', label(k.key), li);
-            el('small', '', STATE[k.state][1], li);
+          if (!x.whole) { // only some versions of this cube have everything: say which
+            const vs = el('span', 'gfvers', '', card);
+            el('b', '', 'Versions that fit:', vs);
+            x.fit.forEach((v, i) => { if (i) vs.append(', '); else vs.append(' '); el('span', '', v.n, vs); });
+          }
+          const list = el('span', 'gffacts', '', card);
+          for (const k of SHOWN) { // what the guide says about the versions that fit
+            const v = GF.said(x.fit, k), li = el('span', 'gffact' + (v ? '' : ' unknown'), '', list);
+            el('small', '', FIELD[k][0], li);
+            if (k === 'count' && v && v !== 'mixed') el('b', 'notr', v, li); else el('b', '', !v ? 'Not known' : v === 'mixed' ? 'Depends on the version' : name(k, v), li);
           }
           el('span', 'gmore', 'Read the review ›', card);
           card.onclick = () => openGear('product', p.id);
         }
         if (rows.length > shown.length) { const more = el('button', 'btn gfmore', 'Show all', res); more.type = 'button'; more.onclick = () => { all = true; draw(); }; }
-        const notes = el('div', 'gfnotes', '', res);
-        if (shown.some((x) => x.some)) el('p', '', 'Some cubes come in several versions. “Only some versions” means: not every version has it. Check the version in the shop before you buy.', notes);
-        if (shown.some((x) => x.unknown)) el('p', '', '“Not known” means: our notes do not say if the cube has it.', notes);
+        if (SHOWN.some((k) => wish[k])) el('p', 'gfnotes', 'A cube is only shown if our notes say it has what you chose. Cubes where we do not know it are left out.', res);
       };
       sync(); draw();
       const foot = el('p', 'gfoot');

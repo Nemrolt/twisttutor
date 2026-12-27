@@ -371,9 +371,9 @@ function buildAll() {
             body.push('<p>' + link('buying-guide/', ui.gear) + '</p>');
           } else if (r.view === 'rules') {
             body.push(paras(G.rules));
-          } else if (r.view === 'find') { // Find my cube: the app draws the wishes and the cubes; the page itself says what can be chosen
-            body.push('<p>' + esc(t('Tap what you wish for. See the cubes that have it all.')) + '</p>');
-            body.push('<h2>' + esc(t('What should it have?')) + '</h2><ul>' + ['Magnets', 'Core magnets (ball core)', 'MagLev', 'UV coating', 'Smart cube (Bluetooth)', 'Price level'].map((x) => '<li>' + esc(t(x)) + '</li>').join('') + '</ul>');
+          } else if (r.view === 'find') { // Find my cube: the app draws the drop-down fields and the cubes; the page itself says what can be chosen
+            body.push('<p>' + esc(t('Choose what your cube should have. You see the cubes that fit.')) + '</p>');
+            body.push('<ul>' + ['Puzzle', 'Coating', 'Core', 'Magnets', 'Number of magnets', 'Tension', 'Price level', 'Smart cube'].map((x) => '<li>' + esc(t(x)) + '</li>').join('') + '</ul>');
             body.push('<p>' + link('buying-guide/', ui.gear) + '</p>');
           }
           break;
