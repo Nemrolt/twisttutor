@@ -12,7 +12,7 @@
   const plain = (d) => { const o = {}; for (const k of Object.keys(d)) o[k] = d[k]; return o; };
 
   // ---------- the keys that may move, and how each is merged ----------
-  const DEVICE = ['tt-lang', 'tt-theme', 'tt-cb', 'tt-region', 'tt-langhint', 'tt-app', 'tt-ready']; // this device keeps its own
+  const DEVICE = ['tt-lang', 'tt-theme', 'tt-cb', 'tt-region', 'tt-finder', 'tt-langhint', 'tt-app', 'tt-ready']; // this device keeps its own
   const SETTING = ['tt-level', 'tt-method', 'tt-learnpuz', 'tt-algpick', 'tt-tview', 'tt-puzzle', 'tt-playpuz', 'tt-playclock', 'tt-insp', 'tt-steps', 'tt-marks',
     'tt-first', 'tt-hint', 'tt-duelname']; // short plain text: the moved device's value wins
   const SETTING_JSON = ['tt-topt', 'tt-train', 'tt-print', 'tt-recent', 'tt-last']; // small JSON settings: the moved device's value wins

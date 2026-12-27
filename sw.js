@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v97';
+const CACHE = 'twistmentor-v98';
 // The files the app needs to start come from tt-load.js (one list for the page and for this worker). Parts that only one screen uses
 // (the buying guide, the camera scan, the 4x4/5x5/Megaminx solvers) are saved the first time they are used, like the language files.
 self.window = self; self.TT_MEASURE = true; // tt-load.js then only lists its files
@@ -33,7 +33,7 @@ self.addEventListener('install', (e) => {
       if (k === CACHE || !(k.startsWith('twisttutor-') || k.startsWith('twistmentor-'))) continue;
       const old = await caches.open(k);
       for (const req of await old.keys()) {
-        if (/\/(lang\/[a-z]+(\.gear)?\.js|data\/(gear|seo)\.js|scan(cube|puz|live)?\.js|solver[45]\.js|megasolver\.js|bundle\/(scan|solve|print)\.js)$/.test(new URL(req.url).pathname)) { const r = await old.match(req); if (r) await c.put(req, r); }
+        if (/\/(lang\/[a-z]+(\.gear)?\.js|data\/(gear|seo)\.js|gearfind\.js|scan(cube|puz|live)?\.js|solver[45]\.js|megasolver\.js|bundle\/(scan|solve|print)\.js)$/.test(new URL(req.url).pathname)) { const r = await old.match(req); if (r) await c.put(req, r); }
       }
     }
     if (LANGS.includes(guess) && !(await c.match(withV('lang/' + guess + '.js')))) {

@@ -350,6 +350,7 @@ function buildAll() {
           if (r.view !== 'home') crumbs.push([ui.gear, 'buying-guide/']);
           if (r.view === 'home') {
             body.push(paras(arr(G.note).slice(0, 2)));
+            body.push('<p>' + link('buying-guide/find/', t('Find my cube')) + '</p>');
             const groups = [...new Set(G.cats.map((x) => x.group))];
             for (const gr of groups) body.push('<h2>' + esc(t(gr)) + '</h2><ul class="links">' + G.cats.filter((x) => x.group === gr).map((x) => '<li>' + link('buying-guide/' + R.slug(x.id) + '/', t(x.n)) + '</li>').join('') + '</ul>');
             body.push('<h2>' + esc(ui.guides) + '</h2><ul class="links">' + G.guide.map((x) => '<li>' + link('buying-guide/guides/' + R.slug(x.id) + '/', t(x.n)) + '</li>').join('') + '<li>' + link('buying-guide/rules/', ui.rules) + '</li></ul>');
@@ -370,6 +371,10 @@ function buildAll() {
             body.push('<p>' + link('buying-guide/', ui.gear) + '</p>');
           } else if (r.view === 'rules') {
             body.push(paras(G.rules));
+          } else if (r.view === 'find') { // Find my cube: the app draws the wishes and the cubes; the page itself says what can be chosen
+            body.push('<p>' + esc(t('Tap what you wish for. See the cubes that have it all.')) + '</p>');
+            body.push('<h2>' + esc(t('What should it have?')) + '</h2><ul>' + ['Magnets', 'Core magnets (ball core)', 'MagLev', 'UV coating', 'Smart cube (Bluetooth)', 'Price level'].map((x) => '<li>' + esc(t(x)) + '</li>').join('') + '</ul>');
+            body.push('<p>' + link('buying-guide/', ui.gear) + '</p>');
           }
           break;
         }

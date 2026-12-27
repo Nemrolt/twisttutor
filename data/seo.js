@@ -21,7 +21,7 @@
       caseD: 'The {K} is a {X} case on the {P}. Best algorithm: {A} ({m} moves). Practise it in the free trainer.',
       algs: "Rubik's Cube Algorithms: All Sets with Pictures", algsD: 'All {S} algorithm sets for the Rubik’s Cube and other puzzles: PLL, OLL, F2L and more, {N} cases with pictures. Free.',
       gear: 'Which Cube to Buy: Buying Guide for Speedcubes and Puzzles', gearD: 'Our picks for a first cube, faster cubes, other puzzles, timers and lube, with notes on who each one suits. No paid rankings.',
-      gearCat: 'Best {X} for Beginners and Speedcubers', gearGuide: '{X}: Buying Guide', gearRules: 'How We Choose the Cubes in the Buying Guide',
+      gearCat: 'Best {X} for Beginners and Speedcubers', gearGuide: '{X}: Buying Guide', gearRules: 'How We Choose the Cubes in the Buying Guide', gearFind: 'Cube Finder: Find the Speedcube That Fits Your Wishes', gearFindD: 'Choose a puzzle, magnets, core magnets, MagLev, UV coating and a price level. See the cubes that have it all, or the closest ones.',
       moves: 'moves', courseNames: { CFOP2: 'CFOP Method', Roux: 'Roux Method', ZZ: 'ZZ Method', Petrus: 'Petrus Method', Mehta: 'Mehta Method', Heise: 'Heise Method', BLD: 'Blindfolded Solving', 'BLD-3style': '3-Style Blindfolded Method', FMC: 'Fewest Moves (FMC)', Yau: 'Yau Method', 'Sq1-Vandenbergh': 'Vandenbergh Method', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': '1-Flip Method' },
       tools: {
         TIMER: ["Rubik's Cube Timer with Scrambles: Free Online", 'A free speedcubing timer with scrambles for the 3x3 and nine other puzzles, averages of 5 and 12, and your times saved on your device.'],
@@ -61,7 +61,7 @@
       caseD: '{K} ist ein {X}-Fall für den {P}. Bester Algorithmus: {A} ({m} Züge). Übe ihn im kostenlosen Trainer.',
       algs: 'Zauberwürfel Algorithmen: alle Sets mit Bildern', algsD: 'Alle {S} Algorithmen-Sets für den Zauberwürfel und andere Puzzles: PLL, OLL, F2L und mehr, {N} Fälle mit Bildern. Kostenlos.',
       gear: 'Welchen Würfel kaufen? Kaufratgeber für Speedcubes', gearD: 'Unsere Empfehlungen für den ersten Würfel, schnellere Würfel, andere Puzzles, Timer und Lube, mit Hinweisen, für wen sie passen.',
-      gearCat: '{X}: die besten für Anfänger und Speedcuber', gearGuide: '{X}: Kaufratgeber', gearRules: 'So wählen wir die Würfel im Kaufratgeber aus',
+      gearCat: '{X}: die besten für Anfänger und Speedcuber', gearGuide: '{X}: Kaufratgeber', gearRules: 'So wählen wir die Würfel im Kaufratgeber aus', gearFind: 'Würfel-Finder: Finde den Speedcube, der zu dir passt', gearFindD: 'Wähle Puzzle, Magnete, Kernmagnete, MagLev, UV-Beschichtung und Preisklasse. Sieh die Würfel, die alles haben, oder die ähnlichsten.',
       moves: 'Züge', courseNames: { CFOP2: 'CFOP-Methode', Roux: 'Roux-Methode', ZZ: 'ZZ-Methode', Petrus: 'Petrus-Methode', Mehta: 'Mehta-Methode', Heise: 'Heise-Methode', BLD: 'Blind lösen', 'BLD-3style': '3-Style (blind lösen)', FMC: 'Fewest Moves (FMC)', Yau: 'Yau-Methode', 'Sq1-Vandenbergh': 'Vandenbergh-Methode', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': '1-Flip-Methode' },
       tools: {
         TIMER: ['Zauberwürfel Timer mit Scrambles: kostenlos online', 'Ein kostenloser Speedcubing-Timer mit Scrambles für den 3x3 und neun andere Puzzles, Durchschnitt aus 5 und 12, deine Zeiten bleiben auf deinem Gerät.'],
@@ -101,7 +101,7 @@
       caseD: '{K} es un caso de {X} del {P}. Mejor algoritmo: {A} ({m} movimientos). Practícalo en el entrenador gratuito.',
       algs: 'Algoritmos del cubo de Rubik: todos los sets con imágenes', algsD: 'Los {S} sets de algoritmos para el cubo de Rubik y otros puzles: PLL, OLL, F2L y más, {N} casos con imágenes. Gratis.',
       gear: 'Qué cubo comprar: guía de compra de speedcubes', gearD: 'Nuestras recomendaciones para el primer cubo, cubos más rápidos, otros puzles, cronómetros y lubricante, con notas sobre para quién es cada uno.',
-      gearCat: '{X}: los mejores para principiantes y speedcubers', gearCatS: '{X}: los mejores', gearGuideS: '{X}', setS: 'Algoritmos {X}: {N} casos', printCourseS: 'Chuleta del {P} en PDF para principiantes', gearGuide: '{X}: guía de compra', gearRules: 'Cómo elegimos los cubos de la guía de compra',
+      gearCat: '{X}: los mejores para principiantes y speedcubers', gearCatS: '{X}: los mejores', gearGuideS: '{X}', setS: 'Algoritmos {X}: {N} casos', printCourseS: 'Chuleta del {P} en PDF para principiantes', gearGuide: '{X}: guía de compra', gearRules: 'Cómo elegimos los cubos de la guía de compra', gearFind: 'Buscador de cubos: encuentra el speedcube ideal para ti', gearFindD: 'Elige puzle, imanes, imanes de núcleo, MagLev, recubrimiento UV y nivel de precio. Mira los cubos que lo tienen todo, o los más parecidos.',
       moves: 'movimientos', courseNames: { CFOP2: 'Método CFOP', Roux: 'Método Roux', ZZ: 'Método ZZ', Petrus: 'Método Petrus', Mehta: 'Método Mehta', Heise: 'Método Heise', BLD: 'Resolver a ciegas', 'BLD-3style': '3-Style a ciegas', FMC: 'Menos movimientos (FMC)', Yau: 'Método Yau', 'Sq1-Vandenbergh': 'Método Vandenbergh', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': 'Método 1-Flip' },
       tools: {
         TIMER: ['Cronómetro para el cubo de Rubik con mezclas: gratis online', 'Un cronómetro gratis para speedcubing con mezclas para el 3x3 y otros nueve puzles, medias de 5 y 12, y tus tiempos guardados en tu dispositivo.'],
@@ -141,7 +141,7 @@
       caseD: '{K} é um caso de {X} do {P}. Melhor algoritmo: {A} ({m} movimentos). Pratique no treinador grátis.',
       algs: 'Algoritmos do cubo mágico: todos os sets com imagens', algsD: 'Os {S} sets de algoritmos para o cubo mágico e outros quebra-cabeças: PLL, OLL, F2L e mais, {N} casos com imagens. Grátis.',
       gear: 'Qual cubo comprar: guia de compra de speedcubes', gearD: 'Nossas indicações para o primeiro cubo, cubos mais rápidos, outros quebra-cabeças, cronômetros e lubrificante, com notas sobre para quem cada um serve.',
-      gearCat: '{X}: os melhores para iniciantes e speedcubers', gearCatS: '{X}: os melhores', gearGuideS: '{X}', setS: 'Algoritmos {X}: {N} casos', printCourseS: 'Cola do {P} em PDF para iniciantes', gearGuide: '{X}: guia de compra', gearRules: 'Como escolhemos os cubos do guia de compra',
+      gearCat: '{X}: os melhores para iniciantes e speedcubers', gearCatS: '{X}: os melhores', gearGuideS: '{X}', setS: 'Algoritmos {X}: {N} casos', printCourseS: 'Cola do {P} em PDF para iniciantes', gearGuide: '{X}: guia de compra', gearRules: 'Como escolhemos os cubos do guia de compra', gearFind: 'Buscador de cubos: encontre o speedcube ideal para você', gearFindD: 'Escolha quebra-cabeça, ímãs, ímãs do núcleo, MagLev, revestimento UV e faixa de preço. Veja os cubos que têm tudo, ou os mais parecidos.',
       moves: 'movimentos', courseNames: { CFOP2: 'Método CFOP', Roux: 'Método Roux', ZZ: 'Método ZZ', Petrus: 'Método Petrus', Mehta: 'Método Mehta', Heise: 'Método Heise', BLD: 'Montar às cegas', 'BLD-3style': '3-Style às cegas', FMC: 'Menos movimentos (FMC)', Yau: 'Método Yau', 'Sq1-Vandenbergh': 'Método Vandenbergh', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': 'Método 1-Flip' },
       tools: {
         TIMER: ['Cronômetro de cubo mágico com embaralhamentos: grátis online', 'Um cronômetro grátis de speedcubing com embaralhamentos para o 3x3 e mais nove quebra-cabeças, médias de 5 e 12, e seus tempos salvos no seu aparelho.'],
@@ -181,7 +181,7 @@
       caseD: '{K} là một trường hợp {X} của {P}. Công thức tốt nhất: {A} ({m} bước xoay). Luyện tập miễn phí.',
       algs: 'Công thức rubik: tất cả các bộ công thức có hình', algsD: 'Tất cả {S} bộ công thức cho rubik và các khối xoay khác: PLL, OLL, F2L và nhiều hơn, {N} trường hợp có hình. Miễn phí.',
       gear: 'Nên mua rubik nào: hướng dẫn chọn mua speedcube', gearD: 'Gợi ý của chúng tôi cho khối rubik đầu tiên, khối nhanh hơn, các khối xoay khác, đồng hồ và dầu bôi trơn, kèm ghi chú phù hợp với ai.',
-      gearCat: '{X}: tốt nhất cho người mới và speedcuber', gearGuide: '{X}: hướng dẫn mua', gearRules: 'Cách chúng tôi chọn khối rubik trong hướng dẫn mua',
+      gearCat: '{X}: tốt nhất cho người mới và speedcuber', gearGuide: '{X}: hướng dẫn mua', gearRules: 'Cách chúng tôi chọn khối rubik trong hướng dẫn mua', gearFind: 'Tìm rubik: tìm speedcube hợp với bạn', gearFindD: 'Chọn loại khối, nam châm, nam châm lõi, MagLev, lớp phủ UV và mức giá. Xem các khối có đủ tất cả, hoặc các khối gần nhất.',
       moves: 'bước xoay', courseNames: { CFOP2: 'Phương pháp CFOP', Roux: 'Phương pháp Roux', ZZ: 'Phương pháp ZZ', Petrus: 'Phương pháp Petrus', Mehta: 'Phương pháp Mehta', Heise: 'Phương pháp Heise', BLD: 'Giải rubik bịt mắt', 'BLD-3style': '3-Style bịt mắt', FMC: 'Ít bước nhất (FMC)', Yau: 'Phương pháp Yau', 'Sq1-Vandenbergh': 'Phương pháp Vandenbergh', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': 'Phương pháp 1-Flip' },
       tools: {
         TIMER: ['Đồng hồ bấm giờ rubik có xáo trộn: miễn phí online', 'Đồng hồ speedcubing miễn phí với xáo trộn cho rubik 3x3 và chín khối xoay khác, trung bình 5 và 12, thời gian lưu trên thiết bị của bạn.'],
@@ -221,7 +221,7 @@
       caseD: '{K} {P} का एक {X} केस है। सबसे अच्छा एल्गोरिदम: {A} ({m} मूव)। मुफ़्त ट्रेनर में अभ्यास करें।',
       algs: 'रूबिक क्यूब एल्गोरिदम: सभी सेट चित्रों के साथ', algsD: 'रूबिक क्यूब और दूसरी पज़ल के सभी {S} एल्गोरिदम सेट: PLL, OLL, F2L और भी, {N} केस चित्रों के साथ। मुफ़्त।',
       gear: 'कौन सा क्यूब खरीदें: स्पीडक्यूब खरीदने की गाइड', gearD: 'पहले क्यूब, तेज़ क्यूब, दूसरी पज़ल, टाइमर और ल्यूब के लिए हमारे सुझाव, यह बताते हुए कि हर एक किसके लिए ठीक है।',
-      gearCat: '{X}: शुरुआती और स्पीडक्यूबर के लिए सबसे अच्छे', gearCatS: '{X}: सबसे अच्छे', gearGuideS: '{X}', gearGuide: '{X}: खरीदने की गाइड', gearRules: 'हम खरीदने की गाइड में क्यूब कैसे चुनते हैं',
+      gearCat: '{X}: शुरुआती और स्पीडक्यूबर के लिए सबसे अच्छे', gearCatS: '{X}: सबसे अच्छे', gearGuideS: '{X}', gearGuide: '{X}: खरीदने की गाइड', gearRules: 'हम खरीदने की गाइड में क्यूब कैसे चुनते हैं', gearFind: 'क्यूब फ़ाइंडर: अपने लिए सही स्पीडक्यूब खोजें', gearFindD: 'पज़ल, मैग्नेट, कोर मैग्नेट, MagLev, UV कोटिंग और कीमत का स्तर चुनें। वे क्यूब देखें जिनमें सब कुछ है, या जो सबसे पास हैं।',
       moves: 'मूव', courseNames: { CFOP2: 'CFOP तरीका', Roux: 'Roux तरीका', ZZ: 'ZZ तरीका', Petrus: 'Petrus तरीका', Mehta: 'Mehta तरीका', Heise: 'Heise तरीका', BLD: 'आँखें बंद करके सॉल्व', 'BLD-3style': '3-Style (आँखें बंद)', FMC: 'सबसे कम मूव (FMC)', Yau: 'Yau तरीका', 'Sq1-Vandenbergh': 'Vandenbergh तरीका', 'Mega-S2L': 'Megaminx S2L', 'Pyra-1flip': '1-Flip तरीका' },
       tools: {
         TIMER: ['रूबिक क्यूब टाइमर स्क्रैम्बल के साथ: मुफ़्त ऑनलाइन', '3x3 और नौ दूसरी पज़ल के लिए स्क्रैम्बल वाला मुफ़्त स्पीडक्यूबिंग टाइमर, 5 और 12 का औसत, आपके टाइम आपके डिवाइस पर सेव।'],
@@ -261,7 +261,7 @@
       caseD: '{K}是{P}的一种{X}情况。最佳公式：{A}（{m}步）。在免费训练器里练习。',
       algs: '魔方公式大全：所有公式集（附图）', algsD: '魔方和其他异形魔方的全部{S}个公式集：PLL、OLL、F2L等，共{N}种情况，附图片。免费。',
       gear: '买哪个魔方：速拧魔方选购指南', gearD: '第一个魔方、更快的魔方、其他魔方、计时器和润滑油的推荐，并说明各自适合谁。',
-      gearCat: '{X}：新手和速拧玩家的最佳选择', gearGuide: '{X}：选购指南', gearRules: '我们如何在选购指南中挑选魔方',
+      gearCat: '{X}：新手和速拧玩家的最佳选择', gearGuide: '{X}：选购指南', gearRules: '我们如何在选购指南中挑选魔方', gearFind: '魔方查找器：找到适合你的速拧魔方', gearFindD: '选择魔方种类、磁力、核心磁铁、MagLev、UV 涂层和价位，查看全都符合的魔方，或最接近的魔方。',
       moves: '步', courseNames: { CFOP2: 'CFOP法', Roux: '桥式（Roux）', ZZ: 'ZZ法', Petrus: 'Petrus法', Mehta: 'Mehta法', Heise: 'Heise法', BLD: '盲拧', 'BLD-3style': '三循环盲拧（3-Style）', FMC: '最少步（FMC）', Yau: 'Yau法', 'Sq1-Vandenbergh': 'Vandenbergh法', 'Mega-S2L': '五魔方S2L', 'Pyra-1flip': '1-Flip法' },
       tools: {
         TIMER: ['魔方计时器（带打乱）：免费在线', '免费的速拧计时器，为三阶和其他九种魔方生成打乱，计算5次和12次平均，成绩保存在你的设备上。'],
@@ -301,7 +301,7 @@
       caseD: '{K}は{P}の{X}のパターンです。最良の手順：{A}（{m}手）。無料のトレーナーで練習できます。',
       algs: 'ルービックキューブの手順一覧：全セット図解', algsD: 'ルービックキューブと他のパズルの全{S}セット：PLL、OLL、F2Lなど、{N}パターンを図で。無料。',
       gear: 'どのキューブを買う？スピードキューブの選び方', gearD: '最初のキューブ、速いキューブ、他のパズル、タイマー、ルブのおすすめと、それぞれが誰に合うか。',
-      gearCat: '{X}：初心者とスピードキューバーにおすすめ', gearCatS: '{X}：おすすめ', gearGuide: '{X}：選び方', gearRules: '選び方ガイドのキューブの選定方法',
+      gearCat: '{X}：初心者とスピードキューバーにおすすめ', gearCatS: '{X}：おすすめ', gearGuide: '{X}：選び方', gearRules: '選び方ガイドのキューブの選定方法', gearFind: 'キューブ検索：自分に合うスピードキューブを探す', gearFindD: 'パズル、磁石、コア磁石、MagLev、UVコーティング、価格帯を選ぶと、全部そろったキューブか、近いキューブが見つかります。',
       moves: '手', courseNames: { CFOP2: 'CFOP法', Roux: 'ルー法（Roux）', ZZ: 'ZZ法', Petrus: 'ペトルス法', Mehta: 'Mehta法', Heise: 'Heise法', BLD: '目隠し', 'BLD-3style': '3-Style（目隠し）', FMC: '最少手数（FMC）', Yau: 'Yau法', 'Sq1-Vandenbergh': 'Vandenbergh法', 'Mega-S2L': 'メガミンクス S2L', 'Pyra-1flip': '1-Flip法' },
       tools: {
         TIMER: ['ルービックキューブ タイマー（スクランブル付き）無料', '3x3と他の9種類のパズルのスクランブル付き無料タイマー。5回と12回の平均、記録は端末に保存されます。'],
@@ -412,6 +412,7 @@
       case 'gear': {
         const g = ctx.gear;
         if (r.view === 'home' || !g) { title = w.gear; d = w.gearD; break; }
+        if (r.view === 'find') { title = w.gearFind || L.en.gearFind; d = w.gearFindD || L.en.gearFindD; break; }
         if (r.view === 'rules') { title = w.gearRules; d = tr(((g.rules || [])[0] || {}).t ? g.rules[0].t[0] : (g.rules || [])[0]) || w.gearD; break; }
         if (r.view === 'cat') { const c = (g.cats || []).find((x) => x.id === r.id) || {}; title = fit(w, 'gearCat', { X: tr(c.n) }); if (lang === 'en' && title.length > 60) title = title.replace(/ for [^:]*$/, ''); d = tr((c.intro || c.t || [])[0] || c.line || '') || w.gearD; break; }
         if (r.view === 'guide') { const c = (g.guide || []).find((x) => x.id === r.id) || {}; title = fit(w, 'gearGuide', { X: tr(c.n) }); d = tr((c.t || c.p || [])[0] || ''); break; }

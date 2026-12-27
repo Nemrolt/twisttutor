@@ -92,6 +92,7 @@
 
     // the buying guide: categories and guides (products are sections of their category page, site-plan §1.2)
     add('buying-guide/', { kind: 'gear', view: 'home', id: '' });
+    add('buying-guide/find/', { kind: 'gear', view: 'find', id: '' }); // Find my cube (gearfind.js)
     const gearPaths = (g) => {
       if (!g) return;
       for (const c of g.cats || []) if (c && c.id) add('buying-guide/' + slug(c.id) + '/', { kind: 'gear', view: 'cat', id: c.id });
@@ -132,6 +133,7 @@
         const k = /^(cat|guide):(.*)$/.exec(v);
         if (!v) return 'buying-guide/';
         if (v === 'rules') return 'buying-guide/rules/';
+        if (v === 'find') return 'buying-guide/find/';
         if (k && k[1] === 'cat') return 'buying-guide/' + slug(k[2]) + '/';
         if (k) { const g = 'buying-guide/guides/' + slug(k[2]) + '/'; return MOVED[g] || g; } // a guide renamed in v75: its new address
         const pr = gear && (gear.products || []).find((x) => x.id === v); // a product: a section of its category page

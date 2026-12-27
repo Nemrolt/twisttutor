@@ -263,6 +263,7 @@ buying-guide/clock/index.html
 buying-guide/cover/index.html
 buying-guide/display/index.html
 buying-guide/extras/index.html
+buying-guide/find/index.html
 buying-guide/fto/index.html
 buying-guide/guides/avoid/index.html
 buying-guide/guides/beginner/index.html
@@ -575,6 +576,7 @@ de/buying-guide/clock/index.html
 de/buying-guide/cover/index.html
 de/buying-guide/display/index.html
 de/buying-guide/extras/index.html
+de/buying-guide/find/index.html
 de/buying-guide/fto/index.html
 de/buying-guide/guides/avoid/index.html
 de/buying-guide/guides/beginner/index.html
@@ -964,6 +966,7 @@ es/buying-guide/clock/index.html
 es/buying-guide/cover/index.html
 es/buying-guide/display/index.html
 es/buying-guide/extras/index.html
+es/buying-guide/find/index.html
 es/buying-guide/fto/index.html
 es/buying-guide/guides/avoid/index.html
 es/buying-guide/guides/beginner/index.html
@@ -1358,6 +1361,7 @@ hi/buying-guide/clock/index.html
 hi/buying-guide/cover/index.html
 hi/buying-guide/display/index.html
 hi/buying-guide/extras/index.html
+hi/buying-guide/find/index.html
 hi/buying-guide/fto/index.html
 hi/buying-guide/guides/avoid/index.html
 hi/buying-guide/guides/beginner/index.html
@@ -1749,6 +1753,7 @@ ja/buying-guide/clock/index.html
 ja/buying-guide/cover/index.html
 ja/buying-guide/display/index.html
 ja/buying-guide/extras/index.html
+ja/buying-guide/find/index.html
 ja/buying-guide/fto/index.html
 ja/buying-guide/guides/avoid/index.html
 ja/buying-guide/guides/beginner/index.html
@@ -4810,6 +4815,7 @@ pt/buying-guide/clock/index.html
 pt/buying-guide/cover/index.html
 pt/buying-guide/display/index.html
 pt/buying-guide/extras/index.html
+pt/buying-guide/find/index.html
 pt/buying-guide/fto/index.html
 pt/buying-guide/guides/avoid/index.html
 pt/buying-guide/guides/beginner/index.html
@@ -5246,6 +5252,7 @@ vi/buying-guide/clock/index.html
 vi/buying-guide/cover/index.html
 vi/buying-guide/display/index.html
 vi/buying-guide/extras/index.html
+vi/buying-guide/find/index.html
 vi/buying-guide/fto/index.html
 vi/buying-guide/guides/avoid/index.html
 vi/buying-guide/guides/beginner/index.html
@@ -5635,6 +5642,7 @@ zh/buying-guide/clock/index.html
 zh/buying-guide/cover/index.html
 zh/buying-guide/display/index.html
 zh/buying-guide/extras/index.html
+zh/buying-guide/find/index.html
 zh/buying-guide/fto/index.html
 zh/buying-guide/guides/avoid/index.html
 zh/buying-guide/guides/beginner/index.html

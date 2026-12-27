@@ -1680,6 +1680,32 @@ html[data-theme=dark] .ghero { background: #141C36; box-shadow: 0 0 0 100vmax #1
   .gear .glist .step { min-height: 76px; gap: 16px; } .gear .glist .step b { font-size: 19px; }
 }
 
+/* Find my cube (buying-guide/find/): wishes as round buttons, then the cubes with one line per wish */
+.gear .gfindrow { grid-template-columns: 1fr; margin-top: 8px; }
+.gear .gfindrow .step { border-bottom: 1px solid var(--line); }
+.gear .gflead { margin: 0 0 8px; max-width: 34em; font-size: 19px; color: var(--dim); }
+.gfgroup { margin-top: 22px; }
+.gear .gflabel { margin: 0 0 10px; font-family: var(--ui); font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--text); }
+.gfchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gfchips .pill { min-height: 44px; padding: 8px 16px; font-size: 16px; white-space: normal; text-align: left; border: 2px solid transparent; }
+.gfchips .pill.on { background: var(--fill); border-color: var(--fill); color: #fff; }
+.gear .gfclear { margin-top: 14px; min-height: 44px; font-size: 15px; color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
+.gfres { margin-top: 26px; }
+.gfres .ghead { margin-top: 0; }
+.gear .gfnone { margin: 0 0 14px; padding: 14px 16px; border-radius: 16px; background: var(--panel2); font-size: 18px; font-weight: 600; }
+.gfcards { margin-top: 14px; }
+.gfchecks { display: grid; gap: 6px; margin: 10px 0 6px; }
+.gfcheck { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; align-items: start; font-size: 16px; line-height: 1.35; text-align: left; }
+.gfcheck i { grid-row: 1 / span 2; width: 24px; height: 24px; border-radius: 50%; font-style: normal; font-weight: 700; font-size: 14px; line-height: 24px; text-align: center; background: var(--okbg); color: var(--accent2); }
+.gfcheck b { font-weight: 600; overflow-wrap: anywhere; }
+.gfcheck small { grid-column: 2; font-size: 14px; color: var(--dim); }
+.gfcheck.no i { background: var(--badbg); color: var(--bad); }
+.gfcheck.unknown i { background: var(--donebg); color: var(--dim); }
+.gfcheck.some i { background: none; box-shadow: inset 0 0 0 2px var(--accent2); }
+.gear .gfmore { display: block; margin: 18px auto 0; min-height: 48px; }
+.gfnotes { margin-top: 18px; max-width: 46em; font-size: 15px; color: var(--dim); }
+.gfnotes p { margin: 0 0 6px; }
+
 /* ---------- the pre-made text pages (articles, stories, About, Privacy, 404) ---------- */
 #pre { max-width: 1320px; padding: 20px 32px 60px; font-size: 19px; line-height: 1.65; }
 #pre > * { max-width: 800px; }

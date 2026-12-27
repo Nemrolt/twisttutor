@@ -72,6 +72,7 @@ const printPath = (x) => printPaths.get(x) || null;
 for (const [id, p] of Object.entries(TOOLS)) add(p, { kind: 'tool', tool: id });
 for (const [p, id] of Object.entries(PAGES)) add(p, { kind: 'page', page: id });
 add('buying-guide/', { kind: 'gear', view: 'home', id: '' });
+add('buying-guide/find/', { kind: 'gear', view: 'find', id: '' }); // Find my cube (gearfind.js)
 const gearPaths = (g) => {
 if (!g) return;
 for (const c of g.cats || []) if (c && c.id) add('buying-guide/' + slug(c.id) + '/', { kind: 'gear', view: 'cat', id: c.id });
@@ -107,6 +108,7 @@ let v = ''; try { v = decodeURIComponent(m[1] || ''); } catch (e) { return 'buyi
 const k = /^(cat|guide):(.*)$/.exec(v);
 if (!v) return 'buying-guide/';
 if (v === 'rules') return 'buying-guide/rules/';
+if (v === 'find') return 'buying-guide/find/';
 if (k && k[1] === 'cat') return 'buying-guide/' + slug(k[2]) + '/';
 if (k) { const g = 'buying-guide/guides/' + slug(k[2]) + '/'; return MOVED[g] || g; } // a guide renamed in v75: its new address
 const pr = gear && (gear.products || []).find((x) => x.id === v); // a product: a section of its category page
@@ -5599,6 +5601,7 @@ if (S.page === 'gear') {
 if (G.view === 'cat') return 'buying-guide/' + gslug(G.id) + '/';
 if (G.view === 'guide') return 'buying-guide/guides/' + gslug(G.id) + '/';
 if (G.view === 'rules') return 'buying-guide/rules/';
+if (G.view === 'find') return 'buying-guide/find/';
 if (G.view === 'product') { const p = gearProd(G.id); return p ? 'buying-guide/' + gslug(p.cat) + '/#' + gslug(p.id) : 'buying-guide/'; }
 return 'buying-guide/';
 }
@@ -6498,6 +6501,7 @@ if (G.view === 'cat') return '#gear=cat:' + encodeURIComponent(G.id);
 if (G.view === 'product') return '#gear=' + encodeURIComponent(G.id);
 if (G.view === 'guide') return '#gear=guide:' + encodeURIComponent(G.id);
 if (G.view === 'rules') return '#gear=rules';
+if (G.view === 'find') return '#gear=find';
 return '#gear';
 }
 function openGear(view, id) { G.view = view || 'home'; G.id = id || ''; showPage('gear'); }
@@ -6516,6 +6520,7 @@ const k = /^(cat|guide):(.*)$/.exec(v), g = gearData();
 let view = null, id = '';
 if (!v) view = 'home';
 else if (v === 'rules') view = g && gearList(g.rules).length ? 'rules' : null;
+else if (v === 'find') view = g && window.GearFind ? 'find' : null;
 else if (k && k[1] === 'cat') { view = gearCat(k[2]) ? 'cat' : null; id = k[2]; }
 else if (k) { // a guide; one renamed in v75 is found by its old address in routes.js MOVED
 const mv = window.TT_ROUTES && window.TT_ROUTES.MOVED['buying-guide/guides/' + k[2] + '/'], gid = mv ? mv.split('/')[2] : k[2];
@@ -6637,6 +6642,7 @@ if (G.view === 'product' && !gearProd(G.id)) G.view = 'home';
 if (G.view === 'cat' && !gearCat(G.id)) G.view = 'home';
 if (G.view === 'guide' && !gearList(g.guide).some((c) => c.id === G.id)) G.view = 'home';
 if (G.view === 'rules' && !gearList(g.rules).length) G.view = 'home';
+if (G.view === 'find' && !window.GearFind) G.view = 'home';
 if (G.view === 'home') {
 const hero = el('div', 'ghero'), hw = el('div', '', '', hero);
 el('h2', 'gtitle', 'Which cube should I buy?', hw);
@@ -6662,6 +6668,7 @@ el('small', 'notr', p.n, s);
 el('i', '', '›', b).setAttribute('aria-hidden', 'true');
 b.onclick = () => openGear('product', p.id);
 }
+if (window.GearFind) row(el('ul', 'glist gfindrow'), null, { text: 'Find my cube' }, { text: 'Choose your wishes and see the cubes that fit' }, () => openGear('find'), '✓', RT ? atPath('buying-guide/find/') : '');
 const groups = GEAR_GROUPS.concat([...new Set(cats.map((c) => c.group || ''))].filter((x) => !GEAR_GROUPS.includes(x)));
 for (const grp of groups) {
 const mine = cats.filter((c) => (c.group || '') === grp);
@@ -6869,6 +6876,64 @@ if (next) { const l = el('div', 'links gnext'); el('span', '', 'Next:', l); cons
 back('All gear', 'Buying guide', home);
 head('Competition rules for puzzles and timers');
 paras(g.rules, el('div', 'gtext'));
+} else if (G.view === 'find') { // Find my cube: wishes as buttons, then the puzzles that meet them (gearfind.js does the matching)
+const GF = window.GearFind;
+let wish = GF.unpack(raw('tt-finder'), g); // the wishes of the last visit on this device
+back('All gear', 'Buying guide', home);
+head('Find my cube');
+el('p', 'gflead', 'Tap what you wish for. See the cubes that have it all.');
+const form = el('div', 'gfform'), res = el('div', 'gfres'), chips = [];
+res.setAttribute('aria-live', 'polite');
+const NAME = { magnets: 'Magnets', core: 'Core magnets (ball core)', maglev: 'MagLev', uv: 'UV coating', smart: 'Smart cube (Bluetooth)' };
+const STATE = { yes: ['✓', 'Has it'], some: ['✓', 'Only some versions'], no: ['✕', 'Does not have it'], unknown: ['?', 'Not known'] };
+const group = (label) => { const f = el('div', 'gfgroup', '', form), id = 'gf-' + form.childNodes.length, h = el('h3', 'gflabel', label, f), c = el('div', 'gfchips', '', f); h.id = id; c.setAttribute('role', 'group'); c.setAttribute('aria-labelledby', id); return c; };
+const chip = (to, text, on, tap) => { const b = el('button', 'pill', text, to); b.type = 'button'; chips.push([b, on]); b.onclick = () => { tap(); all = false; keep('tt-finder', GF.pack(wish)); sync(); draw(); }; };
+const sync = () => { for (const [b, on] of chips) { const o = !!on(); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o ? 'true' : 'false'); } clear.hidden = !(wish.puzzle || wish.level || wish.feats.length); };
+const pz = group('Which puzzle?');
+chip(pz, 'Any puzzle', () => !wish.puzzle, () => { wish.puzzle = ''; });
+for (const p of GF.puzzles(g)) chip(pz, p, () => wish.puzzle === p, () => { wish.puzzle = wish.puzzle === p ? '' : p; });
+const ft = group('What should it have?');
+for (const k of GF.FEATS) chip(ft, NAME[k], () => wish.feats.includes(k), () => { wish.feats = wish.feats.includes(k) ? wish.feats.filter((x) => x !== k) : wish.feats.concat(k); });
+const pr = group('Price level');
+chip(pr, 'Any price', () => !wish.level, () => { wish.level = ''; });
+for (const lv of GF.LEVELS) chip(pr, GEAR_LEVEL[lv][0], () => wish.level === lv, () => { wish.level = wish.level === lv ? '' : lv; });
+const clear = el('button', 'linkbtn gfclear', 'Clear all', form);
+clear.type = 'button';
+clear.onclick = () => { wish = GF.clean(null); keep('tt-finder', ''); sync(); draw(); };
+const label = (key) => (key === 'puzzle' ? wish.puzzle : key === 'level' ? GEAR_LEVEL[wish.level][0] : NAME[key]);
+let all = false;
+const draw = () => {
+res.textContent = '';
+const r = GF.find(g, wish), rows = r.exact.length ? r.exact : r.close;
+if (!r.wishes) { el('p', 'empty', 'Tap a wish to see cubes.', res); return; }
+if (r.exact.length) el('h3', 'ghead', 'Cubes that have all your wishes', res);
+else el('p', 'gfnone', rows.length ? 'No cube has all your wishes. These are the closest ones.' : 'No cube is close to your wishes.', res);
+if (!rows.length) return;
+const grid = el('div', 'gcards gfcards', '', res), shown = all ? rows : rows.slice(0, 12);
+for (const x of shown) {
+const p = x.item.p, card = el('button', 'gcard gfcard', '', grid), top = el('span', 'gcardtop', '', card);
+if (!r.exact.length) { const sc = el('span', 'gbadge', '', top); el('span', '', 'Wishes met:', sc); el('span', 'notr', ' ' + x.met + ' / ' + r.wishes, sc); }
+level(p.level, top); status(p, top);
+el('b', 'gname notr', p.n, card);
+if (p.maker || p.year) el('small', 'gmaker notr', [p.maker, p.year].filter(Boolean).join(' · '), card);
+const list = el('span', 'gfchecks', '', card);
+for (const k of x.checks) { // each wish: met, met by some versions only, not met, or not known
+const li = el('span', 'gfcheck ' + k.state, '', list);
+el('i', 'notr', STATE[k.state][0], li).setAttribute('aria-hidden', 'true');
+el('b', '', label(k.key), li);
+el('small', '', STATE[k.state][1], li);
+}
+el('span', 'gmore', 'Read the review ›', card);
+card.onclick = () => openGear('product', p.id);
+}
+if (rows.length > shown.length) { const more = el('button', 'btn gfmore', 'Show all', res); more.type = 'button'; more.onclick = () => { all = true; draw(); }; }
+const notes = el('div', 'gfnotes', '', res);
+if (shown.some((x) => x.some)) el('p', '', 'Some cubes come in several versions. “Only some versions” means: not every version has it. Check the version in the shop before you buy.', notes);
+if (shown.some((x) => x.unknown)) el('p', '', '“Not known” means: our notes do not say if the cube has it.', notes);
+};
+sync(); draw();
+const foot = el('p', 'gfoot');
+el('button', 'linkbtn', 'Found a mistake? Report it', foot).onclick = () => reportMistake('Buying guide · Find my cube');
 }
 box.appendChild(wrap);
 }
@@ -6959,6 +7024,7 @@ for (const [w, d] of WORDS) add(w, 'Cube words explained', () => showWord(w), d 
 const gd = gearData();
 if (gd && gearList(gd.cats).length) { // the buying guide: the guide itself, its categories, its products by name and maker
 add('Which cube should I buy?', 'Buying guide', () => openGear('home'), 'buy buying shop store purchase gift present best cube recommendation gear speedcube magnetic timer mat lube', true);
+if (window.GearFind) add('Find my cube', 'Buying guide', () => openGear('find'), 'finder filter features magnets maglev uv ball core smart buy which cube', true, 0.3);
 for (const c of gearList(gd.cats)) if (c.id && c.n) add(c.n, 'Buying guide', () => openGear('cat', c.id), 'buy best ' + (c.puzzle || '') + ' ' + (c.group || '') + ' ' + tr(c.group || ''), false, 0.4);
 for (const p of gearList(gd.products)) if (p.id && p.n) { const c = gearCatOf(p); add(p.n, c ? 'Buying guide · ' + c.n : 'Buying guide', () => openGear('product', p.id), (p.maker || '') + ' buy ' + (c ? c.puzzle || '' : '')); }
 for (const ch of gearList(gd.guide)) if (ch.id && ch.n) add(ch.n, 'Buying basics', () => openGear('guide', ch.id), 'buy');
