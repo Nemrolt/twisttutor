@@ -1,55 +1,56 @@
 {
  "_read_me": "The news articles of the site. tools/build.mjs makes the pages in news/ from this file. The local news tool adds an article here when the owner presses Publish; do not edit the pages in news/ by hand.",
- "region": "Germany, Austria, Switzerland",
- "compsAsOf": "20 Dec 2026",
+ "region": "The biggest competitions of the next 4 weeks",
+ "compsTitle": "Coming up around the world",
+ "compsAsOf": "29 Dec 2026",
  "comps": [
   [
-   "2026-12-27",
-   "Veni Vidi Vellmar 2026",
-   "Vellmar, DE",
-   "VeniVidiVellmar2026"
-  ],
-  [
-   "2026-12-31",
-   "NxN New Year in Lugano 2026",
-   "Lugano, CH",
-   "NxNNewYearinLugano2026"
+   "2027-01-02",
+   "Beijing Winter 2027",
+   "Beijing, CN",
+   "BeijingWinter2027"
   ],
   [
    "2027-01-02",
-   "Graz FTO 2027",
-   "Graz, AT",
-   "GrazFTO2027"
-  ],
-  [
-   "2027-01-02",
-   "Oldenburg 2027",
-   "Oldenburg, DE",
-   "Oldenburg2027"
-  ],
-  [
-   "2027-01-02",
-   "Rhein-Neckar Tick Tock Clock 2027",
-   "Laudenbach, DE",
-   "RheinNeckarTTC2027"
-  ],
-  [
-   "2027-01-02",
-   "Eight Turns Kreuzlingen 2027",
-   "Kreuzlingen, CH",
-   "EightTurnsKreuzlingen2027"
+   "Canton New Year 2027",
+   "Guangzhou, Guangdong, CN",
+   "CantonNewYear2027"
   ],
   [
    "2027-01-09",
-   "Munich Open 2027",
-   "München, DE",
-   "MunichOpen2027"
+   "Stevenage January 2027",
+   "Stevenage, Hertfordshire, GB",
+   "StevenageJanuary2027"
+  ],
+  [
+   "2027-01-09",
+   "Super Duper San Diego 2027",
+   "San Diego, California, US",
+   "SuperDuperSanDiego2027"
   ],
   [
    "2027-01-16",
-   "FTO in Versoix 2027",
-   "Versoix, CH",
-   "FTOinVersoix2027"
+   "Cubing at The Cube 2027",
+   "Sydney, New South Wales, AU",
+   "CubingatTheCube2027"
+  ],
+  [
+   "2027-01-16",
+   "DFW Cubing Winter 2027",
+   "Grapevine, Texas, US",
+   "DFWCubingWinter2027"
+  ],
+  [
+   "2027-01-22",
+   "Melbourne Summer 2027",
+   "Melbourne, Victoria, AU",
+   "MelbourneSummer2027"
+  ],
+  [
+   "2027-01-23",
+   "KCF Nairobi Expo I 2027",
+   "Kiambu, KE",
+   "KCFNairobiExpoI2027"
   ]
  ],
  "dates": [
@@ -62,6 +63,11 @@
    "2027-01-31",
    "FTO transition rule for scrambling mistakes ends",
    "fto-official-clock-last-year"
+  ],
+  [
+   "2027-03-06",
+   "Registration opens: Canadian Championship 2027",
+   "canadian-championship-2027-announced-26-29-august-2027-in"
   ],
   [
    "2027-03-31",
@@ -80,6 +86,173 @@
   ]
  ],
  "articles": [
+  {
+   "slug": "competitions-around-the-world-the-next-4-weeks",
+   "cat": "comp",
+   "kicker": "Competitions",
+   "title": "Competitions around the world: the next 4 weeks",
+   "dek": "10 official competitions between 2 January and 24 January, 8 of them with the FTO.",
+   "date": "2026-12-29T21:36:22+07:00",
+   "img": "n-20261229-competitions-around-the-world-the-next-4-weeks",
+   "alt": "Graphic: list of 8 competitions with their dates",
+   "caption": "Graphic: TwistMentor, data: WCA.",
+   "body": "\n<p>These are the championships and the biggest official WCA competitions around the world in the next 4 weeks. Registration usually closes a few days before; check the competition page.</p>\n<ul>\n<li><b>2–3 January · <a href=\"https://www.worldcubeassociation.org/competitions/BeijingWinter2027\">Beijing Winter 2027</a></b>, Beijing, China. 8 events, the FTO among them. Up to 300 competitors.</li>\n<li><b>2–3 January · <a href=\"https://www.worldcubeassociation.org/competitions/CantonNewYear2027\">Canton New Year 2027</a></b>, Guangzhou, Guangdong, China. 8 events, the FTO among them. Up to 360 competitors.</li>\n<li><b>9–10 January · <a href=\"https://www.worldcubeassociation.org/competitions/StevenageJanuary2027\">Stevenage January 2027</a></b>, Stevenage, Hertfordshire, United Kingdom. 8 events, the FTO among them. Up to 200 competitors. Registration closes 4 January.</li>\n<li><b>9–10 January · <a href=\"https://www.worldcubeassociation.org/competitions/SuperDuperSanDiego2027\">Super Duper San Diego 2027</a></b>, San Diego, California, United States. 9 events, the FTO among them. Up to 200 competitors. Registration closes 2 January.</li>\n<li><b>16–17 January · <a href=\"https://www.worldcubeassociation.org/competitions/CubingatTheCube2027\">Cubing at The Cube 2027</a></b>, Sydney, New South Wales, Australia. 8 events, the FTO among them. Up to 250 competitors. Registration closes 8 January.</li>\n<li><b>16–17 January · <a href=\"https://www.worldcubeassociation.org/competitions/DFWCubingWinter2027\">DFW Cubing Winter 2027</a></b>, Grapevine, Texas, United States. 9 events, the FTO among them. Up to 200 competitors. Registration closes 9 January.</li>\n<li><b>22–24 January · <a href=\"https://www.worldcubeassociation.org/competitions/MelbourneSummer2027\">Melbourne Summer 2027</a></b>, Melbourne, Victoria, Australia. 18 events, the FTO among them. Up to 400 competitors. Registration closes 13 January.</li>\n<li><b>23 January · <a href=\"https://www.worldcubeassociation.org/competitions/KCFNairobiExpoI2027\">KCF Nairobi Expo I 2027</a></b>, Kiambu, Kenya. 3 events. Up to 300 competitors. Registration closes 21 January.</li>\n<li><b>23 January · <a href=\"https://www.worldcubeassociation.org/competitions/UCLABruiNxN2027\">UCLA BruiNxN 2027</a></b>, Los Angeles, California, United States. 5 events. Up to 200 competitors.</li>\n<li><b>24 January · <a href=\"https://www.worldcubeassociation.org/competitions/HappySuseong2027\">Happy Suseong 2027</a></b>, 대구광역시 (Daegu), South Korea. 5 events, the FTO among them. Up to 200 competitors.</li>\n</ul>\n<p>First competition? Practise full averages of five with the timer in the app, so the competition format feels familiar.</p>",
+   "facts": [
+    [
+     "Region",
+     "Around the world"
+    ],
+    [
+     "Period",
+     "the next 4 weeks"
+    ],
+    [
+     "Number of competitions",
+     "10"
+    ],
+    [
+     "Competitions with the FTO",
+     "8"
+    ]
+   ],
+   "links": [
+    [
+     "../#gear=cat:fto",
+     "FTO puzzles in the buying guide",
+     "Current picks compared"
+    ],
+    [
+     "../",
+     "Practise with the timer",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "WCA competition pages (linked in the list above)",
+     "https://www.worldcubeassociation.org/competitions"
+    ]
+   ],
+   "data": "Data: World Cube Association, retrieved 29 December 2026. Not checked: whether places are still free."
+  },
+  {
+   "slug": "canadian-championship-2027-announced-26-29-august-2027-in",
+   "cat": "comp",
+   "kicker": "Competitions",
+   "title": "Canadian Championship 2027 announced: 26–29 August 2027 in Edmonton, Alberta",
+   "dek": "26–29 August 2027 in Edmonton, Alberta, Canada, with 16 events and room for 400 competitors.",
+   "date": "2026-12-29T21:36:22+07:00",
+   "img": "n-20261229-canadian-championship-2027-announced-26-29-august-",
+   "alt": "Graphic: Canadian Championship 2027, 26–29 August 2027, Edmonton, Alberta, Canada",
+   "caption": "Graphic: TwistMentor, data: WCA.",
+   "body": "\n<p><a href=\"https://www.worldcubeassociation.org/competitions/CanadianChampionship2027\" rel=\"noopener\">Canadian Championship 2027</a> takes place in Edmonton, Alberta, Canada from 26 to 29 August 2027. There is room for 400 competitors.</p>\n<p>Registration opens on 6 March 2027 and closes on 14 August 2027. Check the competition page for the qualifying times and the fee.</p>\n<p>The events are 3x3, 2x2, 4x4, 5x5, 6x6, 7x7, 3x3 Blindfolded, 3x3 One-Handed, Megaminx, Pyraminx, Skewb, Square-1, 4x4 Blindfolded, 5x5 Blindfolded, 3x3 Multi-Blind and FTO.</p>",
+   "facts": [
+    [
+     "Championship",
+     "Canadian Championship 2027"
+    ],
+    [
+     "Dates",
+     "26–29 August 2027"
+    ],
+    [
+     "Place",
+     "MacEwan University, Edmonton, Alberta, Canada"
+    ],
+    [
+     "Events",
+     "16"
+    ],
+    [
+     "Competitor limit",
+     "400"
+    ],
+    [
+     "Registration opens",
+     "6 March 2027"
+    ]
+   ],
+   "links": [
+    [
+     "../#gear=cat:fto",
+     "FTO puzzles in the buying guide",
+     "Current picks compared"
+    ],
+    [
+     "../",
+     "Practise with the timer",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "WCA competition page: Canadian Championship 2027",
+     "https://www.worldcubeassociation.org/competitions/CanadianChampionship2027"
+    ]
+   ],
+   "data": "Data: World Cube Association, retrieved 29 December 2026."
+  },
+  {
+   "slug": "andrew-feng-wins-the-3x3-final-at-taiwan-championship-2026",
+   "cat": "comp",
+   "kicker": "Competitions",
+   "title": "Andrew Feng wins the 3x3 final at Taiwan Championship 2026",
+   "dek": "An average of 5.72 seconds was enough for first place in New Taipei City.",
+   "date": "2026-12-29T21:36:22+07:00",
+   "img": "n-20261229-andrew-feng-wins-the-3x3-final-at-taiwan-champions",
+   "alt": "Graphic: the first three places of the 3x3 final at Taiwan Championship 2026",
+   "caption": "The first three places of the 3x3 final. Graphic: TwistMentor, data: WCA.",
+   "body": "\n<p>Andrew Feng from New Zealand has won the 3x3 final of <a href=\"https://www.worldcubeassociation.org/competitions/TaiwanChampionship2026/results/all\" rel=\"noopener\">Taiwan Championship 2026</a> in New Taipei City, Taiwan with an average of 5.72 seconds. <a href=\"https://www.worldcubeassociation.org/competitions/TaiwanChampionship2026\" rel=\"noopener\">The competition</a> ran from 19 to 20 December 2026.</p>\n<p>Seung Hyuk Nahm from South Korea came second with 6.61 seconds, and Kantaro Sakamoto from Japan third with 7.52 seconds.</p>\n<p>In a final, every competitor solves the cube five times. The best and the worst solve are dropped, and the other three are averaged.</p>",
+   "facts": [
+    [
+     "Championship",
+     "Taiwan Championship 2026"
+    ],
+    [
+     "Dates",
+     "19–20 December 2026"
+    ],
+    [
+     "Place",
+     "New Taipei City, Taiwan"
+    ],
+    [
+     "Event",
+     "3x3 final"
+    ],
+    [
+     "First place",
+     "Andrew Feng (New Zealand), average 5.72 seconds"
+    ],
+    [
+     "Second place",
+     "Seung Hyuk Nahm (South Korea), average 6.61 seconds"
+    ]
+   ],
+   "links": [
+    [
+     "../#gear=cat:3x3",
+     "3x3 puzzles in the buying guide",
+     "Current picks compared"
+    ],
+    [
+     "../",
+     "Practise with the timer",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "WCA results: Taiwan Championship 2026",
+     "https://www.worldcubeassociation.org/competitions/TaiwanChampionship2026/results/all"
+    ],
+    [
+     "WCA competition page: Taiwan Championship 2026",
+     "https://www.worldcubeassociation.org/competitions/TaiwanChampionship2026"
+    ]
+   ],
+   "data": "Data: World Cube Association, retrieved 29 December 2026. Results are official once posted by the WCA."
+  },
   {
    "slug": "wc2027-last-registration-phase",
    "cat": "comp",
