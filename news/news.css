@@ -118,6 +118,7 @@ img { display: block; max-width: 100%; height: auto; }
 .body { max-width: 760px; font-size: 20px; line-height: 1.7; }
 .body p, .body ul { margin: 0 0 22px; }
 .body li { margin: 0 0 8px; }
+.body p a { text-decoration: underline; text-underline-offset: 3px; }
 .facts { background: none; padding: 0; margin: 40px 0; }
 .facts h2 { margin: 0 0 14px; font: 700 22px/1.2 var(--head); letter-spacing: -.045em; color: var(--text); }
 .facts div { display: block; padding: 14px 0; font-size: 19px; border-top: 1px solid var(--line); }
