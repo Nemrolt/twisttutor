@@ -87,6 +87,165 @@
  ],
  "articles": [
   {
+   "slug": "diansheng-releases-the-ronnaminx-a-puzzle-with-3-752-pieces",
+   "cat": "prod",
+   "kicker": "New puzzle",
+   "title": "DianSheng releases the Ronnaminx, a puzzle with 3,752 pieces",
+   "dek": "According to speedcubing.org, it is the largest mass-produced twisty puzzle by number of pieces.",
+   "date": "2026-12-29T22:06:30+07:00",
+   "img": "n-20261229-diansheng-ronnaminx-the-world-s-largest-mass-produ",
+   "alt": "Graphic: the Ronnaminx has 3,752 visible pieces, compared with 2,942 for the Yottaminx and 2,402 for a 21×21 cube",
+   "caption": "The number of visible pieces in three very large puzzles. Hidden parts inside are not counted. Graphic: TwistMentor, data: speedcubing.org.",
+   "body": "\n<p>The maker DianSheng has released a very large twisty puzzle called the Ronnaminx. It has 17 layers and 3,752 visible pieces. <a href=\"https://speedcubing.org/blogs/news/diansheng-ronnaminx-the-worlds-largest-mass-produced-twisty-puzzle\" rel=\"noopener\">According to speedcubing.org</a>, it is the largest mass-produced twisty puzzle by piece count. Mass-produced means that it is made in large numbers and not as a single handmade puzzle.</p>\n<p>The Ronnaminx is a dodecahedron, a shape with 12 faces. Each face is a pentagon, which means it has five sides. The Megaminx, a well-known twisty puzzle, has the same shape but far fewer layers.</p>\n<p>Two other very large puzzles help to compare. The Yottaminx has 15 layers and 2,942 pieces, so the Ronnaminx has about 27.5% more. A 21×21 cube has 2,402 pieces. These numbers count only the pieces you can see, not the hidden parts inside.</p>\n<p>DianSheng is not the only maker of this kind of puzzle. ShengShou has also released a Ronnaminx with 17 layers. The DianSheng version costs less than the ShengShou version, according to the same report. The report is our only source for this news.</p>",
+   "facts": [
+    [
+     "Product",
+     "Ronnaminx"
+    ],
+    [
+     "Maker",
+     "DianSheng"
+    ],
+    [
+     "Layers",
+     "17"
+    ],
+    [
+     "Shape",
+     "Dodecahedron with 12 pentagonal faces"
+    ],
+    [
+     "Number of pieces",
+     "3,752 visible pieces"
+    ],
+    [
+     "Price",
+     "Lower than the ShengShou version (no amount given)"
+    ]
+   ],
+   "links": [
+    [
+     "../#gear=cat:megaminx",
+     "Megaminx puzzles in the buying guide",
+     "Current picks compared"
+    ],
+    [
+     "../",
+     "Practise with the timer",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "speedcubing.org: DianSheng Ronnaminx – The World's Largest Mass-Produced Twisty Puzzle",
+     "https://speedcubing.org/blogs/news/diansheng-ronnaminx-the-worlds-largest-mass-produced-twisty-puzzle"
+    ]
+   ],
+   "note": "Source note: these details come only from speedcubing.org and have not been confirmed by a second source."
+  },
+  {
+   "slug": "danny-morgan-sets-a-new-uk-4-4-record-average-of-24-27",
+   "cat": "rec",
+   "kicker": "UK record",
+   "title": "Danny Morgan sets a new UK 4×4 record average of 24.27 seconds",
+   "dek": "The new mark from Wiltshire Winter 2026 is 0.32 seconds faster than the previous record by Caleb Wolf Dunn.",
+   "date": "2026-12-29T22:06:30+07:00",
+   "img": "n-20261229-danny-morgan-breaks-uk-4-4-national-record-with-24",
+   "alt": "Graphic: UK national record average in 4×4, 24.27 seconds by Danny Morgan, with the previous record, the improvement and the fastest solve in the final",
+   "caption": "The new UK record average in 4×4, next to the previous record and the fastest solve in the final. Graphic: TwistMentor, data: speedcubing.org.",
+   "body": "\n<p>Danny Morgan has set a new UK national record for the 4×4 average: 24.27 seconds. It happened at Wiltshire Winter 2026 in Chippenham on Sunday, 13 December 2026, <a href=\"https://speedcubing.org/blogs/news/danny-morgan-breaks-uk-4-4-national-record-with-24-27-average\" rel=\"noopener\">as speedcubing.org reports</a>.</p>\n<p>The 4×4 is a cube with four rows of four stickers on each side. For an average, competitors solve the cube five times. The best and the worst time are dropped, and the other three are averaged. The fastest solve in the 4×4 final took Danny Morgan 22.97 seconds.</p>\n<p>The previous record was 24.59 seconds. Caleb Wolf Dunn set it at Southport Autumn 2026. The new average is 0.32 seconds faster. Caleb Wolf Dunn still holds the UK record for the 4×4 single, which is the time of just one solve.</p>\n<p>The competition had 175 competitors and 9 events. Danny Morgan won 4 of them: 3×3, 4×4, 5×5 and 6×6. He also set the UK records in 5×5 at Leicestershire Autumn 2026, with a single of 33.50 and an average of 41.42 seconds.</p>",
+   "facts": [
+    [
+     "Event",
+     "4×4 average"
+    ],
+    [
+     "New UK record",
+     "24.27 seconds"
+    ],
+    [
+     "Previous UK record",
+     "24.59 seconds by Caleb Wolf Dunn"
+    ],
+    [
+     "Improvement",
+     "0.32 seconds"
+    ],
+    [
+     "Competition",
+     "Wiltshire Winter 2026, Chippenham"
+    ],
+    [
+     "Date",
+     "Sunday, 13 December 2026"
+    ]
+   ],
+   "links": [
+    [
+     "../",
+     "Practise with the timer",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "speedcubing.org: Danny Morgan Breaks UK 4×4 National Record with 24.27 Average!",
+     "https://speedcubing.org/blogs/news/danny-morgan-breaks-uk-4-4-national-record-with-24-27-average"
+    ]
+   ]
+  },
+  {
+   "slug": "daniel-partridge-sets-a-new-uk-7-7-record-mean-of-1-57-63",
+   "cat": "rec",
+   "kicker": "UK record",
+   "title": "Daniel Partridge sets a new UK 7×7 record mean of 1:57.63",
+   "dek": "The new mark from Manchester Duals 2026 is 2.04 seconds faster than the previous UK record, which was also his.",
+   "date": "2026-12-29T22:06:30+07:00",
+   "img": "n-20261229-daniel-partridge-breaks-7-7-uk-national-record-mea",
+   "alt": "Graphic: UK national record mean in 7×7, 1:57.63 by Daniel Partridge, with the previous record, the improvement and the fastest single",
+   "caption": "The new UK record mean in 7×7, next to the previous record and the fastest of the three solves. Graphic: TwistMentor, data: speedcubing.org.",
+   "body": "\n<p>Daniel Partridge has set a new UK national record for the 7×7 mean: 1:57.63. That is 1 minute and 57.63 seconds. The record was set at Manchester Duals 2026 on Saturday, 19 December 2026, <a href=\"https://speedcubing.org/blogs/news/daniel-partridge-7x7-national-record-mean-2026\" rel=\"noopener\">as speedcubing.org reports</a>.</p>\n<p>The 7×7 is a large cube with seven rows of seven stickers on each side. The result is a mean of three. Competitors solve the cube three times, and the mean is the average of all three times. Every solve counts, so one slow solve makes the result slower.</p>\n<p>The previous record was 1:59.67. Daniel Partridge set it himself at Stevenage October 2025. The new mean is 2.04 seconds faster. The fastest of the three solves took 1:53.34. The UK record for a single 7×7 solve did not change: it is 1:48.10, and he holds that one too.</p>\n<p>Daniel Partridge also became UK 7×7 Champion at the UK Championship 2026, with a mean of 2:01.43. In October, he set two UK records in 6×6 at Grantham Autumn 2026: a single of 1:07.14 and a mean of 1:15.32.</p>",
+   "facts": [
+    [
+     "Event",
+     "7×7, mean of three"
+    ],
+    [
+     "New UK record",
+     "1:57.63"
+    ],
+    [
+     "Previous UK record",
+     "1:59.67"
+    ],
+    [
+     "Improvement",
+     "2.04 seconds"
+    ],
+    [
+     "Competition",
+     "Manchester Duals 2026"
+    ],
+    [
+     "Date",
+     "Saturday, 19 December 2026"
+    ]
+   ],
+   "links": [
+    [
+     "../",
+     "Practise with the timer",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "speedcubing.org: Daniel Partridge Breaks 7×7 UK National Record Mean – 1:57.63!",
+     "https://speedcubing.org/blogs/news/daniel-partridge-7x7-national-record-mean-2026"
+    ]
+   ]
+  },
+  {
    "slug": "competitions-around-the-world-the-next-4-weeks",
    "cat": "comp",
    "kicker": "Competitions",
