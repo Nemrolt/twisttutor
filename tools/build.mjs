@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as CFG from './site.mjs';
 import * as ART from './articles.mjs';
+import * as NEWS from './news.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -594,40 +595,29 @@ function cloudflare(out, moved, langs) {
   else { out.set('tools/cloudflare/_headers', headers); out.set('tools/cloudflare/_redirects', redirects); }
 }
 
-// the base address also lives in the news pages and their feed: the same switch changes it there
-function newsBase() {
-  const OLD = 'https://nemrolt.github.io/twisttutor/';
-  if (SITE + '/' === OLD) return 0;
-  let n = 0;
-  for (const f of fs.readdirSync(path.join(ROOT, 'news')).filter((x) => /\.(html|xml)$/.test(x))) {
-    const p = path.join(ROOT, 'news', f), s = fs.readFileSync(p, 'utf8'), next = s.split(OLD).join(SITE + '/');
-    if (next !== s) { fs.writeFileSync(p, next); n++; }
-  }
-  return n;
-}
-
+// ---------- the news pages: made from tools/news-data.json by tools/news.mjs (the local news tool only adds to that file) ----------
 // Cloudflare Pages answers /news/x.html with a redirect to /news/x: on that host the news addresses lose ".html"
 // (canonical, og:url, feed, links between articles), so nothing points at a redirect
-function newsCleanUrls() {
-  if (CFG.HOST !== 'cloudflare') return 0;
-  let n = 0;
-  for (const f of fs.readdirSync(path.join(ROOT, 'news')).filter((x) => /\.(html|xml)$/.test(x))) {
-    const p = path.join(ROOT, 'news', f), s = fs.readFileSync(p, 'utf8');
-    const next = s.split(SITE + '/news/').map((part, i) => (i ? part.replace(/^([a-z0-9-]+)\.html/, '$1') : part)).join(SITE + '/news/')
-      .replace(/(href=")(?!https?:|\.\.\/|#)([a-z0-9-]+)\.html(["#])/g, (all, a, name, end) => (name === 'index' ? a + './' + end : a + name + end));
-    if (next !== s) { fs.writeFileSync(p, next); n++; }
-  }
-  return n;
+function newsCleanUrls(s) {
+  if (CFG.HOST !== 'cloudflare') return s;
+  return s.split(SITE + '/news/').map((part, i) => (i ? part.replace(/^([a-z0-9-]+)\.html/, '$1') : part)).join(SITE + '/news/')
+    .replace(/(href=")(?!https?:|\.\.\/|#)([a-z0-9-]+)\.html(["#])/g, (all, a, name, end) => (name === 'index' ? a + './' + end : a + name + end));
 }
-// the news articles link to the app with old # links (../#course=BLD): they get the real addresses (no redirect on the way)
-function newsLinks() {
+// the news articles link to the app with # links (../#course=BLD): they get the real addresses (no redirect on the way)
+function newsBuild() {
+  const data = JSON.parse(rd('tools/news-data.json'));
   const c = sandbox('en'), RT = c.TT_ROUTES.make(c.TT_SITE); RT.gearPaths(c.GEAR);
+  const links = (s) => s.replace(/href="\.\.\/(?:index\.html)?(#[^"]+)"/g, (all, hash) => { const to = RT.fromHash(hash.replace(/&amp;/g, '&'), c.GEAR); return to === null || to === undefined ? all : 'href="../' + esc(to) + '"'; });
+  const dir = path.join(ROOT, 'news');
+  for (const a of data.articles) for (const ext of ['.svg', '.png']) if (!fs.existsSync(path.join(dir, 'img', a.img + ext))) throw new Error('news: the picture news/img/' + a.img + ext + ' of "' + a.slug + '" is missing');
   let n = 0;
-  for (const f of fs.readdirSync(path.join(ROOT, 'news')).filter((x) => x.endsWith('.html'))) {
-    const p = path.join(ROOT, 'news', f), s = fs.readFileSync(p, 'utf8');
-    const next = s.replace(/href="\.\.\/(?:index\.html)?(#[^"]+)"/g, (all, hash) => { const to = RT.fromHash(hash.replace(/&amp;/g, '&'), c.GEAR); return to === null || to === undefined ? all : 'href="../' + esc(to) + '"'; });
-    if (next !== s) { fs.writeFileSync(p, next); n++; }
+  const made = NEWS.newsPages(SITE + '/', data);
+  for (const [f, raw] of made) {
+    const next = newsCleanUrls(f.endsWith('.html') ? links(raw) : raw), p = path.join(dir, f);
+    if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== next) { fs.writeFileSync(p, next); n++; }
   }
+  // a page in news/ that no article stands for is an error: nothing is deleted without a person looking
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.html'))) if (!made.has(f)) throw new Error('news: news/' + f + ' is not in tools/news-data.json. Add the article there or remove the page.');
   return n;
 }
 
@@ -654,7 +644,7 @@ const t0 = Date.now();
 const { out, pages, LANGS, MOVED } = buildAll();
 sitemaps(pages, out);
 cloudflare(out, MOVED, LANGS);
-const newsChanged = newsBase() + newsLinks() + newsCleanUrls();
+const newsChanged = newsBuild();
 const w = write(out);
 fs.writeFileSync(path.join(ROOT, 'tools', 'pages.json'), JSON.stringify(pages.map(({ lang, path: p, listed, title, description, canonical, alternates, kind }) => ({ lang, path: p, listed, title, description, canonical, alternates, kind }))));
 const listedN = pages.filter((p) => p.listed).length;

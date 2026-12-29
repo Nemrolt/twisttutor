@@ -1,0 +1,433 @@
+{
+ "_read_me": "The news articles of the site. tools/build.mjs makes the pages in news/ from this file. The local news tool adds an article here when the owner presses Publish; do not edit the pages in news/ by hand.",
+ "region": "Germany, Austria, Switzerland",
+ "compsAsOf": "20 Dec 2026",
+ "comps": [
+  [
+   "2026-12-27",
+   "Veni Vidi Vellmar 2026",
+   "Vellmar, DE",
+   "VeniVidiVellmar2026"
+  ],
+  [
+   "2026-12-31",
+   "NxN New Year in Lugano 2026",
+   "Lugano, CH",
+   "NxNNewYearinLugano2026"
+  ],
+  [
+   "2027-01-02",
+   "Graz FTO 2027",
+   "Graz, AT",
+   "GrazFTO2027"
+  ],
+  [
+   "2027-01-02",
+   "Oldenburg 2027",
+   "Oldenburg, DE",
+   "Oldenburg2027"
+  ],
+  [
+   "2027-01-02",
+   "Rhein-Neckar Tick Tock Clock 2027",
+   "Laudenbach, DE",
+   "RheinNeckarTTC2027"
+  ],
+  [
+   "2027-01-02",
+   "Eight Turns Kreuzlingen 2027",
+   "Kreuzlingen, CH",
+   "EightTurnsKreuzlingen2027"
+  ],
+  [
+   "2027-01-09",
+   "Munich Open 2027",
+   "München, DE",
+   "MunichOpen2027"
+  ],
+  [
+   "2027-01-16",
+   "FTO in Versoix 2027",
+   "Versoix, CH",
+   "FTOinVersoix2027"
+  ]
+ ],
+ "dates": [
+  [
+   "2027-01-02",
+   "New WCA rules start. FTO becomes official.",
+   "fto-official-clock-last-year"
+  ],
+  [
+   "2027-01-31",
+   "FTO transition rule for scrambling mistakes ends",
+   "fto-official-clock-last-year"
+  ],
+  [
+   "2027-03-31",
+   "World Championship registration closes",
+   "wc2027-last-registration-phase"
+  ],
+  [
+   "2027-05-23",
+   "Last day for qualifying results for the World Championship",
+   "wc2027-last-registration-phase"
+  ],
+  [
+   "2027-07-22",
+   "World Championship in Uppsala (until 25 July), Clock’s last time",
+   "wc2027-last-registration-phase"
+  ]
+ ],
+ "articles": [
+  {
+   "slug": "wc2027-last-registration-phase",
+   "cat": "comp",
+   "kicker": "World Championship",
+   "title": "Last registration phase opens for the 2027 World Championship in Uppsala",
+   "dek": "Easier qualifying times, sign-up until 31 March, and the last Worlds with Clock.",
+   "date": "2026-12-20T16:00:00+01:00",
+   "lead": true,
+   "img": "wc2027",
+   "alt": "Graphic: World Championship 2027, 22 to 25 July in Uppsala, with tiles for the 18 events",
+   "caption": "The 18 events of the 2027 World Championship. Graphic: TwistMentor, data: WCA.",
+   "body": "\n<p>The next Speedcubing World Championship takes place in Uppsala, Sweden, from 22 to 25 July 2027, at the IFU Arena. It is the thirteenth World Championship of the World Cube Association (WCA), the body that runs official cubing competitions.</p>\n<p>The third and last registration phase opened on 20 December 2026 at 15:00 CET and runs until 31 March 2027. The championship has room for 2,000 competitors. Registration works in phases: the first two phases, in November and December, were open only to the fastest solvers. In phase 3 the qualifying times are much easier, for example an average under 1 minute for the 3x3 or under 30 seconds for the 2x2.</p>\n<p>You can only sign up for events in which you already meet the requirement, and you can add events later if you qualify at another competition before 23 May 2027. Your registration counts only once the fee is paid. If the list fills up, a waiting list opens.</p>\n<p>18 events are on the schedule, from the 3x3 cube to the FTO (Face Turning Octahedron), which becomes an official WCA event on 2 January 2027. It is also a farewell: the WCA is removing Clock from its official events, and this World Championship is the last competition where Clock will be held.</p>\n<p>Spectators are welcome too. Ticket and travel information is on the championship’s own website.</p>",
+   "facts": [
+    [
+     "Dates",
+     "22–25 July 2027"
+    ],
+    [
+     "Place",
+     "IFU Arena, Råbyvägen 77, Uppsala, Sweden"
+    ],
+    [
+     "Registration, phase 3",
+     "20 Dec 2026 (15:00 CET) – 31 Mar 2027"
+    ],
+    [
+     "Qualifying example, phase 3",
+     "3x3 average under 1:00.00"
+    ],
+    [
+     "Competitor limit",
+     "2,000"
+    ],
+    [
+     "Events",
+     "18"
+    ]
+   ],
+   "links": [
+    [
+     "../#gear=cat:fto",
+     "FTO puzzles in the buying guide",
+     "New at the World Championship"
+    ],
+    [
+     "../",
+     "Practise averages with the timer",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "WCA competition page: MoYu WCA World Championship 2027",
+     "https://www.worldcubeassociation.org/competitions/WC2027"
+    ],
+    [
+     "Championship website, qualification page",
+     "https://wcaworlds27.com/qualification/"
+    ],
+    [
+     "WCA announcement: Changes to the list of official WCA events (June 2026)",
+     "https://www.worldcubeassociation.org/posts"
+    ],
+    [
+     "WCA announcement: Announcing the MoYu WCA World Championship 2027",
+     "https://www.worldcubeassociation.org/posts/announcing-the-moyu-wca-world-championship-2027"
+    ],
+    [
+     "Championship website (spectators, tickets)",
+     "https://wcaworlds27.com/"
+    ]
+   ],
+   "data": "Data: World Cube Association, retrieved 20 December 2026."
+  },
+  {
+   "slug": "world-record-3bld-average-13-95",
+   "cat": "rec",
+   "kicker": "World record",
+   "title": "New world record: 13.95 seconds average in 3x3 blindfolded",
+   "dek": "Charlie Eggins from Australia beat the old mark by two hundredths of a second at the Oceanic Championship.",
+   "date": "2026-12-20T15:00:00+01:00",
+   "img": "wr3bld",
+   "alt": "Graphic: world record 13.95 seconds, 3x3 blindfolded average, with the five attempts",
+   "caption": "The five attempts of the record average. The best and the worst attempt (in brackets) do not count. Graphic: TwistMentor, data: WCA.",
+   "body": "\n<p>Charlie Eggins from Australia has set a new world record for the average in 3x3 blindfolded solving: 13.95 seconds. He did it in the first round of the Oceanic Championship in Auckland, New Zealand, which ran from 10 to 13 December 2026.</p>\n<p>In blindfolded solving, competitors first memorise the scrambled cube, then put on a blindfold and solve it without looking. The clock runs for both parts. The average counts five attempts: the best and the worst are dropped, and the other three are averaged. His five attempts were 14.15, one unsuccessful attempt, 13.46, 13.83 and 13.86 seconds.</p>\n<p>The previous record was 13.97 seconds, set by Tommy Cherry from the United States at the Hefei August Open 2026 in China. Charlie Eggins went on to win the blindfolded final at the Oceanic Championship.</p>",
+   "facts": [
+    [
+     "Event",
+     "3x3 Blindfolded, average of 5"
+    ],
+    [
+     "New record",
+     "13.95 s"
+    ],
+    [
+     "Previous record",
+     "13.97 s"
+    ],
+    [
+     "Competition",
+     "Oceanic Championship 2026, Auckland"
+    ],
+    [
+     "Results posted",
+     "16 Dec 2026"
+    ]
+   ],
+   "links": [
+    [
+     "../#course=BLD",
+     "Learn blindfolded solving",
+     "The beginner method, step by step"
+    ],
+    [
+     "../",
+     "Time your own solves",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "WCA results: Oceanic Championship 2026, 3x3 Blindfolded",
+     "https://www.worldcubeassociation.org/competitions/OC2026/results/all"
+    ],
+    [
+     "WCA profile: Charlie Eggins",
+     "https://www.worldcubeassociation.org/persons/2019EGGI02"
+    ],
+    [
+     "WCA profile: Tommy Cherry",
+     "https://www.worldcubeassociation.org/persons/2015CHER07"
+    ]
+   ],
+   "data": "Data: World Cube Association, retrieved 20 December 2026. Results are official once posted by the WCA."
+  },
+  {
+   "slug": "fto-official-clock-last-year",
+   "cat": "rule",
+   "kicker": "Rules",
+   "title": "From 2 January the FTO is an official event, and Clock’s last year begins",
+   "dek": "The eight-sided puzzle joins the WCA events. Clock will be held one last time at the 2027 World Championship.",
+   "date": "2026-12-20T14:00:00+01:00",
+   "img": "fto",
+   "alt": "Drawing of an FTO, an eight-sided puzzle with triangular faces",
+   "caption": "An FTO seen from one corner: four of its eight faces. Drawing: TwistMentor.",
+   "body": "\n<p>From 2 January 2027, competitions can hold the FTO (Face Turning Octahedron) as an official event of the World Cube Association (WCA). The FTO is an eight-sided puzzle whose triangular faces turn, a little like a Pyraminx with twice as many faces.</p>\n<p>The WCA board decided this in June 2026, together with a second change: Clock leaves the list of official events. Clock will still be held until the 2027 World Championship in Uppsala (22 to 25 July 2027). That will be the last competition where Clock is an official event. Until then there are 18 official events.</p>\n<p>The new rules, published on 15 December and valid for all competitions from 2 January, set out how the FTO is held for scrambling, which notation it uses, and that it is solved as an average of five, like the 3x3. For the first weeks a transition rule applies: for FTO results set on or before 31 January 2027, a scrambling mistake usually does not lead to a new attempt, unless the result is a record.</p>\n<p>Many competitions in Germany, Austria and Switzerland are already holding the FTO in January, among them Graz FTO 2027, FTO in Versoix 2027 and Bern FTO Night 2027.</p>",
+   "facts": [
+    [
+     "Official from",
+     "2 January 2027"
+    ],
+    [
+     "Format",
+     "Average of 5"
+    ],
+    [
+     "Transition rule",
+     "until 31 January 2027"
+    ],
+    [
+     "Clock",
+     "last held at the 2027 World Championship"
+    ]
+   ],
+   "links": [
+    [
+     "../#gear=cat:fto",
+     "FTO puzzles in the buying guide",
+     "Five FTOs compared"
+    ],
+    [
+     "../#gear=cat:clock",
+     "Clock in the buying guide",
+     "Still official until July 2027"
+    ]
+   ],
+   "sources": [
+    [
+     "WCA announcement: Changes to the list of official WCA events (June 2026), 24 June 2026",
+     "https://www.worldcubeassociation.org/posts"
+    ],
+    [
+     "WCA announcement: WCA Regulations – January 2027, 15 December 2026",
+     "https://www.worldcubeassociation.org/posts"
+    ],
+    [
+     "WCA Regulations, version of 2 January 2027 (9b1, 4d6, 11i1g, 12f)",
+     "https://github.com/thewca/wca-regulations/blob/draft/wca-regulations.md"
+    ],
+    [
+     "The changes for 2027",
+     "https://github.com/thewca/wca-regulations/pull/1302"
+    ],
+    [
+     "Graz FTO 2027",
+     "https://www.worldcubeassociation.org/competitions/GrazFTO2027"
+    ],
+    [
+     "FTO in Versoix 2027",
+     "https://www.worldcubeassociation.org/competitions/FTOinVersoix2027"
+    ],
+    [
+     "Bern FTO Night 2027",
+     "https://www.worldcubeassociation.org/competitions/BernFTONight2027"
+    ]
+   ]
+  },
+  {
+   "slug": "smart-cubes-banned-even-switched-off",
+   "cat": "rule",
+   "kicker": "Rules",
+   "title": "Smart cubes stay out of competitions, even when switched off",
+   "dek": "The 2027 rules make it clear: a cube with electronics is not allowed, even with its Bluetooth turned off.",
+   "date": "2026-12-20T13:00:00+01:00",
+   "img": "smart",
+   "alt": "Drawing of a cube with a crossed-out Bluetooth symbol",
+   "caption": "Electronic parts are not allowed, even when they are switched off. Drawing: TwistMentor.",
+   "body": "\n<p>Bluetooth “smart cubes”, which send your turns to an app, are great for practice, but you cannot use them at an official competition. The WCA rules already said that puzzles must not have electronic parts such as Bluetooth, motors, sensors or lights.</p>\n<p>The new version of the rules, valid for competitions from 2 January 2027, makes one point clear: this also applies when the electronics are switched off. A smart cube with its Bluetooth turned off is still not allowed.</p>\n<p>If you practise on a smart cube, bring a normal cube to the competition, ideally one that feels similar. Many smart cubes are based on a maker’s normal flagship model.</p>\n<p>The same new version also makes the FTO an official event (<a href=\"fto-official-clock-last-year.html\">see the separate article</a>).</p>",
+   "facts": [
+    [
+     "Rule",
+     "WCA Regulation 3a4"
+    ],
+    [
+     "New wording",
+     "“including deactivated components”"
+    ],
+    [
+     "Valid from",
+     "2 January 2027"
+    ]
+   ],
+   "links": [
+    [
+     "../#gear=cat:3x3",
+     "Normal 3x3 cubes in the buying guide",
+     "For competitions"
+    ],
+    [
+     "../#gear=cat:smart",
+     "Smart cubes in the buying guide",
+     "For practice at home"
+    ]
+   ],
+   "sources": [
+    [
+     "WCA announcement: WCA Regulations – January 2027, 15 December 2026",
+     "https://www.worldcubeassociation.org/posts"
+    ],
+    [
+     "WCA Regulations, version of 2 January 2027, Regulation 3a4",
+     "https://github.com/thewca/wca-regulations/blob/draft/wca-regulations.md"
+    ],
+    [
+     "Current WCA Regulations (1 April 2026)",
+     "https://www.worldcubeassociation.org/regulations"
+    ],
+    [
+     "The changes for 2027",
+     "https://github.com/thewca/wca-regulations/pull/1302"
+    ]
+   ]
+  },
+  {
+   "slug": "competitions-holidays-germany-austria-switzerland",
+   "cat": "comp",
+   "kicker": "Competitions",
+   "title": "Competitions over the holidays in Germany, Austria and Switzerland",
+   "dek": "Eight official competitions between 27 December and 17 January, three of them with the new FTO.",
+   "date": "2026-12-20T12:00:00+01:00",
+   "img": "comps",
+   "alt": "Graphic: list of eight competitions with their dates",
+   "caption": "Graphic: TwistMentor, data: WCA.",
+   "body": "\n<p>Want to compete between the holidays and mid-January? These official WCA competitions are coming up. Registration usually closes a few days before; check the competition page.</p>\n<ul>\n<li><b>27–28 Dec · <a href=\"https://www.worldcubeassociation.org/competitions/VeniVidiVellmar2026\">Veni Vidi Vellmar 2026</a></b>, Vellmar (DE). 10 events, including 6x6, 7x7, blindfolded and fewest moves. Up to 60 competitors. Registration closes 24 Dec.</li>\n<li><b>31 Dec – 1 Jan · <a href=\"https://www.worldcubeassociation.org/competitions/NxNNewYearinLugano2026\">NxN New Year in Lugano 2026</a></b>, Sonvico, Lugano (CH). 2x2, 4x4, 5x5, 6x6 and 7x7 (no 3x3). Up to 40 competitors.</li>\n<li><b>2–3 Jan · <a href=\"https://www.worldcubeassociation.org/competitions/GrazFTO2027\">Graz FTO 2027</a></b>, Graz (AT). 12 events, the FTO among them. Up to 70 competitors.</li>\n<li><b>2–3 Jan · <a href=\"https://www.worldcubeassociation.org/competitions/Oldenburg2027\">Oldenburg 2027</a></b>, Oldenburg (DE), and <b><a href=\"https://www.worldcubeassociation.org/competitions/RheinNeckarTTC2027\">Rhein-Neckar Tick Tock Clock 2027</a></b>, Laudenbach (DE). Big cubes, blindfolded and side events.</li>\n<li><b>2 Jan · <a href=\"https://www.worldcubeassociation.org/competitions/EightTurnsKreuzlingen2027\">Eight Turns Kreuzlingen 2027</a></b>, Kreuzlingen (CH). 5x5, 7x7, one-handed, Megaminx and FTO.</li>\n<li><b>9–10 Jan · <a href=\"https://www.worldcubeassociation.org/competitions/MunichOpen2027\">Munich Open 2027</a></b>, München (DE). The largest one in the list, with up to 150 competitors and 10 events including 3x3, 2x2 and Pyraminx.</li>\n<li><b>16–17 Jan · <a href=\"https://www.worldcubeassociation.org/competitions/FTOinVersoix2027\">FTO in Versoix 2027</a></b>, Versoix (CH). 9 events. Up to 70 competitors.</li>\n</ul>\n<p>First competition? Practise full averages of five with the timer in the app, so the competition format feels familiar.</p>",
+   "links": [
+    [
+     "../#gear=cat:fto",
+     "FTO puzzles in the buying guide",
+     "Three of these competitions hold the FTO"
+    ],
+    [
+     "../",
+     "Practise with the timer",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "WCA competition pages (linked in the list above)",
+     "https://www.worldcubeassociation.org/competitions"
+    ]
+   ],
+   "data": "Data: World Cube Association, retrieved 20 December 2026. Not checked: whether places are still free."
+  },
+  {
+   "slug": "moyu-aolong-v6",
+   "cat": "prod",
+   "kicker": "New puzzles",
+   "title": "MoYu AoLong V6: a new 3x3 in five versions",
+   "dek": "A new competition cube from MoYu, from a plain magnetic version to a top model with a matte “Nano Skin Feel” surface.",
+   "date": "2026-12-20T11:00:00+01:00",
+   "img": "aolong",
+   "alt": "Drawing of a 3x3 cube with the five versions of the AoLong V6 listed",
+   "caption": "Illustration, not a photo of the product. Drawing: TwistMentor.",
+   "body": "\n<p>MoYu has a new competition 3x3, the AoLong V6 3x3 M. The European shop Cuboss lists it since 25 November 2026.</p>\n<p>It comes in five versions:</p>\n<ul>\n<li>magnetic;</li>\n<li>magnetic with a UV coating;</li>\n<li>two versions with a magnetic ball core (8 or 20 magnets in the centre), MagLev and UV coating;</li>\n<li>a top version with what MoYu calls “Nano Skin Feel”, a matte surface meant to give more grip.</li>\n</ul>\n<p>All versions have a dual adjustment system and a ball core reinforced with carbon fibre.</p>\n<p>The AoLong V6 is not in TwistMentor’s buying guide yet, and there are no reviews of it so far. If you are choosing a 3x3 today, the guide compares current MoYu cubes such as the WeiLong V11 and the RS3M V5 with models from other brands.</p>",
+   "note": "Source note: these details come from a shop listing, not from MoYu itself.",
+   "links": [
+    [
+     "../#gear=cat:3x3",
+     "3x3 cubes in the buying guide",
+     "All current picks compared"
+    ],
+    [
+     "../#gear=moyu-weilong-v11",
+     "MoYu WeiLong V11",
+     "In the buying guide"
+    ],
+    [
+     "../#gear=moyu-rs3m-v5",
+     "MoYu RS3M V5",
+     "In the buying guide"
+    ]
+   ],
+   "sources": [
+    [
+     "Cuboss product page: MoYu AoLong V6 3x3 M",
+     "https://cuboss.com/shop/moyu-aolong-v6-3x3-m/"
+    ]
+   ]
+  },
+  {
+   "slug": "wca-lead-organizer-pilot",
+   "cat": "org",
+   "kicker": "WCA",
+   "title": "WCA tests a new “Lead Organizer” rule for competitions",
+   "dek": "A pilot in four regions from 1 January 2027. For competitors nothing changes at first.",
+   "date": "2026-12-20T10:00:00+01:00",
+   "img": "leadorg",
+   "alt": "Graphic: Lead Organizer pilot in Canada, Oceania, the United Kingdom and the United States from 1 January 2027",
+   "caption": "Graphic: TwistMentor, data: WCA.",
+   "body": "\n<p>The World Cube Association is introducing Lead Organizers: one accredited person or organisation who is responsible for a competition’s finances, venue and organisation. The WCA says the aim is more financial transparency, less legal risk and steady growth of the sport.</p>\n<p>It starts with a pilot in Canada, Oceania, the United Kingdom and the United States. There, competitions announced on or after 1 January 2027 need an accredited Lead Organizer. Organisers in other regions are not affected yet. The WCA plans the full introduction for the third quarter of 2027, and in the long run every competition should have exactly one Lead Organizer.</p>\n<p>For competitors nothing changes at first. You find and register for competitions as before.</p>",
+   "links": [],
+   "sources": [
+    [
+     "WCA announcement: WCA Lead Organizer Overview & Pilot (November 2026), 4 November 2026",
+     "https://www.worldcubeassociation.org/posts/wca-lead-organizer-overview-pilot-november-2026"
+    ]
+   ]
+  }
+ ]
+}
