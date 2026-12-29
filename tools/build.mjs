@@ -560,8 +560,10 @@ function sitemaps(pages, out) {
     const urls = pages.filter((p) => p.lang === lang && p.listed).map((p) => '  <url><loc>' + esc(p.canonical) + '</loc><lastmod>' + p.lastmod + '</lastmod>' + (p.alternates.length > 1 ? p.alternates.map(([h, u]) => '<xhtml:link rel="alternate" hreflang="' + h + '" href="' + esc(u) + '"/>').join('') : '') + '</url>');
     out.set('sitemaps/' + lang + '.xml', xml(urls)); maps.push('sitemaps/' + lang + '.xml');
   }
-  const news = fs.readdirSync(path.join(ROOT, 'news')).filter((f) => f.endsWith('.html')).sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
-  out.set('sitemaps/news.xml', xml(news.map((f) => { const d = gitDate('news/' + f); return '  <url><loc>' + esc(SITE + '/news/' + (f === 'index.html' ? '' : CFG.HOST === 'cloudflare' ? f.replace(/\.html$/, '') : f)) + '</loc>' + (d ? '<lastmod>' + d + '</lastmod>' : '') + '</url>'; })));
+  // the news pages come from the list in tools/news-data.json (not from the folder: a new article's page is written later in this run)
+  const newsDay = Object.fromEntries(JSON.parse(rd('tools/news-data.json')).articles.map((x) => [x.slug + '.html', String(x.date).slice(0, 10)]));
+  const news = ['index.html', ...Object.keys(newsDay)].sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
+  out.set('sitemaps/news.xml', xml(news.map((f) => { const d = gitDate('news/' + f) || newsDay[f] || Object.values(newsDay).sort().pop(); return '  <url><loc>' + esc(SITE + '/news/' + (f === 'index.html' ? '' : CFG.HOST === 'cloudflare' ? f.replace(/\.html$/, '') : f)) + '</loc>' + (d ? '<lastmod>' + d + '</lastmod>' : '') + '</url>'; })));
   maps.push('sitemaps/news.xml');
   out.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + maps.map((m) => '  <sitemap><loc>' + esc(SITE + '/' + m) + '</loc></sitemap>').join('\n') + '\n</sitemapindex>\n');
   const AI = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'Meta-ExternalAgent'];
