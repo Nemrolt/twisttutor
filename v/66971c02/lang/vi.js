@@ -94,7 +94,7 @@ window.TT_LANG = {
  "Get my progress": "Lấy tiến độ của tôi",
  "A code has 8 letters and numbers. Check it and try again.": "Mã có 8 chữ và số. Hãy xem lại rồi thử lại.",
  "This link cannot be read. Make a new code on your other device.": "Không đọc được liên kết này. Hãy tạo mã mới trên thiết bị kia.",
- "Questions about this privacy policy: phillipottiger01@gmail.com": "Câu hỏi về chính sách quyền riêng tư này: phillipottiger01@gmail.com",
+ "Questions about this privacy policy: admin@twistmentor.com": "Câu hỏi về chính sách quyền riêng tư này: admin@twistmentor.com",
  "TwistMentor publishes videos on its YouTube channel. To upload these videos, we use a small internal tool (\"TwistMentor Uploader\") that uses the YouTube API Services.": "TwistMentor đăng video trên kênh YouTube của mình. Để tải các video này lên, chúng tôi dùng một công cụ nội bộ nhỏ (“TwistMentor Uploader”) sử dụng YouTube API Services.",
  "This tool is used only by the owner of TwistMentor to upload TwistMentor's own videos to TwistMentor's own YouTube channel. Visitors of this website do not use the tool. The tool does not collect, store or share any personal data of visitors or of other YouTube users.": "Công cụ này chỉ do chủ của TwistMentor dùng để tải video của chính TwistMentor lên kênh YouTube của chính TwistMentor. Người xem trang web này không dùng công cụ đó. Công cụ không thu thập, lưu hay chia sẻ dữ liệu cá nhân nào của người xem hoặc của người dùng YouTube khác.",
  "YouTube is a service of Google. When you watch a YouTube video, Google may collect data as described in the Google Privacy Policy.": "YouTube là một dịch vụ của Google. Khi bạn xem một video YouTube, Google có thể thu thập dữ liệu như mô tả trong Chính sách quyền riêng tư của Google.",

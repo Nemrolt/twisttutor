@@ -94,7 +94,7 @@ window.TT_LANG = {
  "Get my progress": "進み具合を受け取る",
  "A code has 8 letters and numbers. Check it and try again.": "コードは8文字の英数字です。確かめて、もう一度ためしてください。",
  "This link cannot be read. Make a new code on your other device.": "このリンクは読めません。別の端末で新しいコードを作ってください。",
- "Questions about this privacy policy: phillipottiger01@gmail.com": "このプライバシーポリシーについての質問: phillipottiger01@gmail.com",
+ "Questions about this privacy policy: admin@twistmentor.com": "このプライバシーポリシーについての質問: admin@twistmentor.com",
  "TwistMentor publishes videos on its YouTube channel. To upload these videos, we use a small internal tool (\"TwistMentor Uploader\") that uses the YouTube API Services.": "TwistMentor は自分の YouTube チャンネルで動画を公開しています。動画のアップロードには、YouTube API Services を使う小さな内部ツール(「TwistMentor Uploader」)を使っています。",
  "This tool is used only by the owner of TwistMentor to upload TwistMentor's own videos to TwistMentor's own YouTube channel. Visitors of this website do not use the tool. The tool does not collect, store or share any personal data of visitors or of other YouTube users.": "このツールは TwistMentor の運営者だけが使い、TwistMentor 自身の動画を TwistMentor 自身の YouTube チャンネルにアップロードします。このサイトの訪問者はこのツールを使いません。このツールは、訪問者やほかの YouTube ユーザーの個人データを集めたり、保存したり、共有したりしません。",
  "YouTube is a service of Google. When you watch a YouTube video, Google may collect data as described in the Google Privacy Policy.": "YouTube は Google のサービスです。YouTube の動画を見ると、Google プライバシーポリシーに書かれているとおり、Google がデータを集めることがあります。",
