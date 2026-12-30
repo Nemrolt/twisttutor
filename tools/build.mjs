@@ -469,6 +469,9 @@ function pageBody(r, o) {
   const { t, ui, link, S, R, RT, SEO, setLine, lang } = o;
   const L = SEO.L[lang], b = [];
   const lead = (s) => b.push('<p class="lead">' + esc(s) + '</p>');
+  const mail = (h) => h.replace(/[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]+/gi, (m) => '<a href="mailto:' + m + '">' + m + '</a>');
+  const ps = (list) => list.map((x) => '<p>' + mail(esc(t(x))) + '</p>').join('');
+  const pic = (file, alt, w, h, cap) => '<figure class="photo"><img src="' + esc(relTo(o.own, file)) + '" alt="' + esc(t(alt)) + '" width="' + w + '" height="' + h + '" loading="lazy"><figcaption>' + esc(t(cap)) + '</figcaption></figure>';
   const draft = (s) => b.push('<div class="draft"><p><b>' + esc(ui.draft) + '</b></p>' + (s ? '<p>' + esc(s) + '</p>' : '') + '</div>');
   switch (r.page) {
     case 'algs': {
@@ -521,16 +524,32 @@ function pageBody(r, o) {
     }
     case 'contact': {
       lead(L.pages.contact[1]);
+      b.push('<h2>' + esc(t('Write to me')) + '</h2>' + ps(['You can write to me by email: admin@twistmentor.com', 'I read every message myself. I answer as soon as I can.']));
       b.push('<h2>' + esc(ui.report) + '</h2><p>' + esc(ui.reportText) + '</p><p><a href="' + esc(REPORT_AT) + '" rel="nofollow">' + esc(ui.report) + '</a></p>');
-      draft('');
       break;
     }
-    case 'about': lead(L.pages.about[1]); b.push('<p>' + esc(t('Free. No account. No ads. Works offline.')) + '</p>'); draft('[Your own words: who you are as the maker of the site (as much or as little as you want to say), why you made it, since when.]'); break;
+    case 'about': {
+      lead(L.pages.about[1]);
+      b.push('<p>' + esc(t('Free. No account. No ads. Works offline.')) + '</p>');
+      b.push('<h2>' + esc(t('Who makes TwistMentor')) + '</h2>' + pic('about/phillip.jpg', 'Phillip Ottiger, the maker of TwistMentor', 600, 800, 'Phillip Ottiger') +
+        ps(['Hi, I am Phillip Ottiger. I come from Switzerland. I have lived in Vietnam for 5 years.', 'I make everything on this site myself.']));
+      b.push('<h2>' + esc(t('Why I made it')) + '</h2>' + ps(['I started it for my son. He is 8 years old and wanted to solve his first cube. So I learned the 3x3 first, to teach it to him.',
+        'I began with a small 3D tool that shows the basic steps, so he could learn with it. It grew fast. Now it is my second little baby.',
+        'In December 2026 my son solved his first cube.']) + pic('about/phillip-vietnam.jpg', 'Two people with helmets and face masks in front of green hills', 800, 600, 'On the road in Vietnam'));
+      b.push('<h2>' + esc(t('What you find here')) + '</h2><ul>' + ['Guides for beginners, step by step.', 'Hundreds of algorithms. Not just for the 3x3, also for the 2x2, the 4x4, the Pyraminx and many more.', 'A timer.',
+        'A scanner: you scan your cube, you get a 3D model of it and a way to solve it.', 'A trainer to learn the letters and how to turn the cube.', 'A news page with everything about cubes that I can find.'].map((x) => '<li>' + esc(t(x)) + '</li>').join('') + '</ul>');
+      b.push('<h2>' + esc(t('Free, and your data stays with you')) + '</h2>' + ps(['TwistMentor is free. It has no ads. You need no account.', 'Your progress is saved on your own device. You can move it to another device with a QR code.']));
+      break;
+    }
     case 'how': {
       lead(L.pages.how[1]);
-      // the one fact this page states today (test/sets-test.js, test/findcase-test.js and the course tests); English until translated
-      b.push('<h2>' + esc(ui.algs) + '</h2><p lang="en">A program turns a model cube through the algorithms of the courses and of many algorithm sets and checks that each one solves its case. These checks are run before an update is put online.</p>');
-      draft('[Your own words: who writes and checks the courses, how the translations are made and checked, where the algorithms come from in general, how mistakes are fixed.]');
+      b.push('<h2>' + esc(t('Who makes it')) + '</h2>' + ps(['One person makes TwistMentor: Phillip Ottiger. AI tools help me to build the site and to write the texts.', 'I am not a professional cuber. That is why nothing on this site is invented. Every method and every algorithm comes from a published source.']));
+      b.push('<h2>' + esc(ui.algs) + '</h2>' + ps(['The algorithms come from published sources of the cubing community. No algorithm is made up for this site.',
+        'A program turns a model cube through the algorithms of the courses and of many algorithm sets and checks that each one solves its case. These checks are run before an update is put online.']));
+      b.push('<h2>' + esc(t('Courses')) + '</h2>' + ps(['The courses use the simplest words we can find, so that children can follow them. Each step has pictures or a 3D cube that shows the moves.', 'A course teaches the same steps as the video that is linked with it.']));
+      b.push('<h2>' + esc(t('Translations')) + '</h2>' + ps(['The site is written in English first. The other languages are translated with the help of AI tools.', 'Not every language has been checked by a native speaker yet. If you find a mistake, please tell me.']));
+      b.push('<h2>' + esc(ui.news) + '</h2>' + ps(['News articles are written in our own words, from facts. Each article names its sources and links to them.']));
+      b.push('<h2>' + esc(t('Mistakes')) + '</h2>' + ps(['If you find a mistake, please report it. I fix mistakes as fast as I can.']) + '<p><a href="' + esc(REPORT_AT) + '" rel="nofollow">' + esc(ui.report) + '</a></p>');
       break;
     }
     case 'notice': lead(L.pages.notice[1]); draft('[The legal details that your country asks of a website owner, if any. Nothing is shown here until you fill it in.]'); break;

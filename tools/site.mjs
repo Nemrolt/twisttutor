@@ -27,7 +27,7 @@ export const ZH_SCRIPT = 'Hans';
 
 // The trust pages (About, How we make this, Contact, Site notice) are drafts: they say "noindex" until the owner
 // has written their own part and switched them on here, e.g. ['about', 'how'].
-export const TRUST_PAGES_READY = [];
+export const TRUST_PAGES_READY = ['about', 'how', 'contact'];
 
 // Case pages (algs/pll/t-perm/ ...) are built for the batch-1 sets; a case page is listed in search only when it
 // meets the quality bar (site-plan §1.3: a recognition tip and a note on why or how; 2+ algorithms).

@@ -1913,3 +1913,5 @@ body.flow #casetabs { display: block; }
 .mvsum b { font-size: 18px; text-align: right; }
 .mecard + .mecard { margin-top: 14px; }
 @media (max-width: 420px) { .mvwin { padding: 20px 16px 16px; } .mvcode { font-size: 28px; } .mvinput { font-size: 24px; } }
+#pre figure.photo { display: block; max-width: 340px; margin: 14px 0 18px; opacity: 1; text-align: left; }
+#pre figure.photo img { border-radius: 14px; margin: 0 0 6px; }
