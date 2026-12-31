@@ -9268,6 +9268,7 @@ if (plain.indexOf(BASE) !== 0 || u.search) return;
 if (u.hash && plain === location.href.replace(/#.*$/, '')) return; // a section of this page
 const r = RT.resolve(plain.slice(BASE.length));
 if (!r || r.lang !== LANG || u.hash || ['page', 'hub'].includes(r.kind) && r.page !== 'me') return;
+if (r.kind === 'print' || r.kind === 'printhub') return; // the printable sheets are pre-made pages: load them normally
 e.preventDefault();
 closeVideo();
 openR(r);
