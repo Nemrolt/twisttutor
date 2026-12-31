@@ -2,7 +2,7 @@
  "_read_me": "The news articles of the site. tools/build.mjs makes the pages in news/ from this file. The local news tool adds an article here when the owner presses Publish; do not edit the pages in news/ by hand.",
  "region": "The biggest competitions of the next 4 weeks",
  "compsTitle": "Coming up around the world",
- "compsAsOf": "29 Dec 2026",
+ "compsAsOf": "31 Dec 2026",
  "comps": [
   [
    "2027-01-02",
@@ -86,6 +86,57 @@
   ]
  ],
  "articles": [
+  {
+   "slug": "teodor-zajder-sets-a-new-2-2-world-record-average-of-0-83",
+   "cat": "rec",
+   "kicker": "World record",
+   "title": "Teodor Zajder sets a new 2×2 world record average of 0.83 seconds",
+   "dek": "The solver from Poland beat the old mark of 0.86 seconds, which he shared with Sujan Feist from the United States.",
+   "date": "2026-12-31T14:15:18+07:00",
+   "img": "n-20261229-teodor-zajder-breaks-2-2-world-record-with-0-83-av",
+   "alt": "Graphic: world record 0.83 seconds, 2×2 average by Teodor Zajder, with the previous record of 0.86 seconds and the five solves",
+   "caption": "The five solves of the record average. The best and the worst solve (in brackets) do not count. Graphic: TwistMentor, data: speedcubing.org.",
+   "body": "\n<p>Teodor Zajder from Poland has set a new world record for the 2×2 average: 0.83 seconds. He did it at Cube4fun Żyrardów 2026 on Saturday, 19 December 2026, <a href=\"https://speedcubing.org/blogs/news/teodor-zajder-2x2-world-record-average-0-83\" rel=\"noopener\">as speedcubing.org reports</a>.</p>\n<p>The 2×2 is a small cube with two rows of two stickers on each side. For an average, competitors solve it five times. The best and the worst solve are dropped, and the other three are averaged. The three solves that counted were 0.84, 0.73 and 0.93 seconds.</p>\n<p>The fastest solve took 0.65 seconds, but as the best one it was dropped. The second solve was a DNF. That means that the solve has no valid time. It was the worst result, so it was dropped too.</p>\n<p>The previous record was 0.86 seconds. Teodor Zajder and Sujan Feist from the United States held it together. Teodor Zajder had reached that time at the Polish Championship 2026. Before that, on 14 November, he set a European record of 0.88 at GLS Gdańsk VII 2026.</p>\n<p>A new timing rule starts soon. From 2 January 2027, four-pad timing is mandatory at official WCA competitions, for events that use speedsolving timers. This means that the timer has four touch pads for the hands. The WCA is the World Cube Association. World records that already exist stay valid after the change.</p>",
+   "facts": [
+    [
+     "Event",
+     "2×2 average"
+    ],
+    [
+     "New world record",
+     "0.83 seconds"
+    ],
+    [
+     "Previous world record",
+     "0.86 seconds"
+    ],
+    [
+     "Counting solves",
+     "0.84, 0.73 and 0.93 seconds"
+    ],
+    [
+     "Competition",
+     "Cube4fun Żyrardów 2026"
+    ],
+    [
+     "Date",
+     "Saturday, 19 December 2026"
+    ]
+   ],
+   "links": [
+    [
+     "../",
+     "Practise with the timer",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "speedcubing.org: Teodor Zajder Breaks 2×2 World Record with 0.83 Average",
+     "https://speedcubing.org/blogs/news/teodor-zajder-2x2-world-record-average-0-83"
+    ]
+   ]
+  },
   {
    "slug": "diansheng-releases-the-ronnaminx-a-puzzle-with-3-752-pieces",
    "cat": "prod",
