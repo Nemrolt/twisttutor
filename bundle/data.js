@@ -2164,11 +2164,12 @@ jpF: { id: 'Ar_Zit1VLG0', t: 'Learn F2L in 6 minutes (Full Intuitive F2L Tutoria
 const own = (n, id, t) => ({ id, t: 'Lesson ' + n + ': ' + t, by: 'TwistMentor', short: true });
 const L = { 1: own(1, 'G4AMWcbVQGo', 'The 6 letters'), 2: own(2, 'jSj_jqHX9AA', 'Centers, edges, corners'), 3: own(3, '9rqRJwlEmd8', 'What a layer is'), 4: own(4, 'ecBBJW52Vkc', 'How to hold the cube'),
 5: own(5, 'qqG_Z80bWIE', 'Your first trigger'), 6: own(6, 'S3CuCmVeCQ4', 'The left-hand trigger'), 8: own(8, 'QEgKVuQsYNk', 'Wide moves'), 9: own(9, '2tl4wFrDuN4', 'Middle layers'),
-10: own(10, 'GjdHBsF8d2Y', 'Turning the whole cube'), 11: own(11, 'mQWTHfPyYv4', 'Reading a full algorithm'), 13: own(13, '-9yLVvEq0BI', 'The 7 steps at a glance') };
+10: own(10, 'GjdHBsF8d2Y', 'Turning the whole cube'), 11: own(11, 'mQWTHfPyYv4', 'Reading a full algorithm'), 13: own(13, '-9yLVvEq0BI', 'The 7 steps at a glance'),
+14: own(14, 'Tuvi-VCrjUQ', 'The daisy'), 15: own(15, 'qbiVv_3l8Tc', 'The daisy: flipped edge'), 16: own(16, 'JLnqgqhVuNE', 'From the daisy to the white cross') };
 window.OWN_VIDEOS = { DRILL: [L[1], L[3], L[8], L[9], L[10], L[11]] }; // added to the "Videos" list of a tool (data/site.js)
 window.STEP_VIDEOS = {
 Beginner: { tops: { 0: [V.jpN, 0, 'Watch this step: the letters'] }, steps: { 0: [V.jp3, 104, 'Watch this step: the 4 moves'], 1: [V.jp3, 20], 2: [V.jp3, 104], 3: [V.jp3, 240], 4: [V.jp3, 345], 5: [V.jp3, 388], 6: [V.jp3, 438], 7: [V.jp3, 501] },
-own: { 0: [L[1], L[4], L[5], L[6]], 1: [L[2]] }, ownTop: [L[13]] }, // the video's own chapters; 0: the step before Step 1. own: our short lessons under a step, ownTop: in the course's video list
+own: { 0: [L[1], L[2], L[4], L[5], L[6]], 1: [L[14], L[15], L[16]] }, ownTop: [L[13]] }, // the video's own chapters; 0: the step before Step 1. own: our short lessons under a step, ownTop: in the course's video list
 '2x2': { v: V.jp2, steps: { 1: [V.jp2, 60], 2: [V.jp2, 180], 3: [V.jp2, 287] } }, // the video's chapters: step 1 starts at the 1:00 mark (the owner checked: the white layer starts there, 2026-12-21), aligning the top corners 3:00, orienting them 4:47 (read 2026-12-21)
 '4x4': { steps: { 1: [V.jp4, 0], 2: [V.jp4, 27], 3: [V.jp4, 65], 4: [V.jp4, 204], 5: [V.jp4, 298], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp4, 501], 9: [V.jp3, 388], 10: [V.jp4, 543], 11: [V.jp3, 501] } },
 '5x5': { v: V.jp5, steps: { 1: [V.jp5, 0], 2: [V.jp5, 35], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp3, 345], 9: [V.jp3, 388], 10: [V.jp3, 438], 11: [V.jp3, 501] } },
