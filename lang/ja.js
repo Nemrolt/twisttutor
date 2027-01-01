@@ -4333,5 +4333,11 @@ window.TT_LANG = {
  "Not every language has been checked by a native speaker yet. If you find a mistake, please tell me.": "まだすべての言語がネイティブの人に確認されたわけではありません。まちがいを見つけたら、教えてください。",
  "News articles are written in our own words, from facts. Each article names its sources and links to them.": "ニュースは、事実をもとに自分たちの言葉で書いています。それぞれの記事は情報源を示し、リンクしています。",
  "Mistakes": "まちがい",
- "If you find a mistake, please report it. I fix mistakes as fast as I can.": "まちがいを見つけたら、知らせてください。できるだけ早く直します。"
+ "If you find a mistake, please report it. I fix mistakes as fast as I can.": "まちがいを見つけたら、知らせてください。できるだけ早く直します。",
+ "Follow TwistMentor": "TwistMentorをフォロー",
+ "Story videos": "ストーリー動画",
+ "Social media": "SNS",
+ "Our short video": "私たちのショート動画",
+ "News, cube tests and short lessons.": "ニュース、キューブのレビュー、短いレッスン。",
+ "Small cube stories, just for fun.": "キューブの小さなお話。楽しむための動画です。"
 };

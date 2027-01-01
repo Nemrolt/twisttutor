@@ -4333,5 +4333,11 @@ window.TT_LANG = {
  "Not every language has been checked by a native speaker yet. If you find a mistake, please tell me.": "Noch nicht jede Sprache wurde von einem Muttersprachler geprüft. Wenn du einen Fehler findest, sag es mir bitte.",
  "News articles are written in our own words, from facts. Each article names its sources and links to them.": "News-Artikel sind in unseren eigenen Worten geschrieben, aus Fakten. Jeder Artikel nennt seine Quellen und verlinkt sie.",
  "Mistakes": "Fehler",
- "If you find a mistake, please report it. I fix mistakes as fast as I can.": "Wenn du einen Fehler findest, melde ihn bitte. Ich behebe Fehler, so schnell ich kann."
+ "If you find a mistake, please report it. I fix mistakes as fast as I can.": "Wenn du einen Fehler findest, melde ihn bitte. Ich behebe Fehler, so schnell ich kann.",
+ "Follow TwistMentor": "TwistMentor folgen",
+ "Story videos": "Geschichten-Videos",
+ "Social media": "Soziale Medien",
+ "Our short video": "Unser kurzes Video",
+ "News, cube tests and short lessons.": "News, Würfel-Tests und kurze Lektionen.",
+ "Small cube stories, just for fun.": "Kleine Würfel-Geschichten, einfach zum Spaß."
 };

@@ -9,6 +9,7 @@
   // the sets, courses and learning paths are put together in data/site.js (shared with the sheets and the page generator)
   const BEGIN = window.LEARN_SET; // beginner course: steps with explanations and playable examples
   const VIDEOS = window.VIDEOS || {};
+  for (const k in window.OWN_VIDEOS || {}) VIDEOS[k] = (VIDEOS[k] || []).concat(window.OWN_VIDEOS[k]); // our own short lessons, after the others
   // Saved data of the wrong shape (a hand-edited or damaged backup file, an old bug) must not stop the app: every saved value is
   // checked once at the start, a broken one is repaired or removed; a backup file is checked the same way before it is loaded.
   const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -5155,7 +5156,7 @@
       big.onclick = () => mini(false);
       head.insertBefore(big, head.lastChild);
     }
-    frame.className = 'vframe';
+    frame.className = 'vframe' + (v.short ? ' short' : '');
     if (navigator.onLine === false) {
       frame.textContent = 'Videos need an internet connection. Everything else in TwistMentor works offline.';
     } else {
@@ -6638,6 +6639,7 @@
       sync();
     }
     if (g.v) videoButtons(text, g.v, null, g.v[0].label || 'Watch this step');
+    if (g.own) videoButtons(text, g.own, null, 'Our short video');
     // the examples of this step: a picture button for each one, above the 3D cube; a tap shows it on the cube
     if (g.c.length > 1) {
       const grid = el('div', 'grid stepcases', '', $('casetabs'));
@@ -6819,6 +6821,7 @@
       if (course && g.vtop) videoButtons(text, g.vtop, null, g.vtop[0].label || 'Watch this step'); // a second video part, before the first sentence
       (g.t || []).forEach((t, i) => { const p = document.createElement('p'); p.textContent = t; text.appendChild(p); lessonPics(g, i, text); });
       if (course && g.v) videoButtons(text, g.v, null, g.v[0].label || 'Watch this step');
+      if (course && g.own) videoButtons(text, g.own, null, 'Our short video');
       for (const k of cases) {
         const href = RT && RT.hasCasePages(S.set) && !course ? atPath(RT.casePath(S.set, k)) : ''; // a case with a page of its own: a real link
         const card = document.createElement(href ? 'a' : 'div');

@@ -397,7 +397,7 @@ function buildAll() {
         '<meta property="og:image" content="' + esc(SITE + '/social-card.png') + '">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
         '<meta property="og:image:alt" content="TwistMentor">', '<meta name="twitter:card" content="summary_large_image">',
         '<title>' + esc(meta.title) + '</title>',
-        jsonLd(r, crumbs, { lang, own, canonical, meta, R, art }),
+        jsonLd(r, crumbs, { lang, own, canonical, meta, R, art, S }),
       ].filter(Boolean).join('\n');
 
       // ---------- the text ----------
@@ -405,7 +405,7 @@ function buildAll() {
       const langLinks = LANGS.map((l) => '<a href="' + esc(relTo(own, R.withLang(l, r.path))) + '" hreflang="' + R.HREFLANG[l] + '" lang="' + R.HREFLANG[l] + '" data-lang="' + l + '"' + (l === lang ? ' aria-current="page"' : '') + '>' + esc(R.LANG_NAMES[l]) + '</a>').join('');
       const foot = '<footer id="foot" class="notr"><nav>' + '<a href="' + esc(relTo(own, 'news/')) + '">' + esc(ui.news) + '</a>' + link('buying-guide/', t('Which cube should I buy?')) + link('the-cube/', ART.label(lang, 'area')) +
         [['about/', ui.about], ['how-we-make-this/', ui.how], ['contact/', ui.contact], ['privacy/', ui.privacy], ['site-notice/', ui.notice]].map(([p, n]) => link(p, n)).join('') +
-        '</nav><nav aria-label="' + esc(ui.langs) + '">' + langLinks + '</nav><p>' + esc(t('Free. No account. No ads. Works offline.')) + '</p></footer>';
+        '</nav><nav aria-label="' + esc(ui.langs) + '">' + langLinks + '</nav>' + socialNav(S, t) + '<p>' + esc(t('Free. No account. No ads. Works offline.')) + '</p></footer>';
       const pre = '<div id="pre"' + (r.kind === 'page' && r.page === 'notfound' ? '' : ' class="notr"') + '>' + crumbHtml + '<h1>' + esc(meta.h1) + '</h1>' + body.join('\n') + '</div>';
       const html = fill(SHELL, { code: lang, lang: R.HREFLANG[lang], R: own === '' ? '' : relTo(own, ''), home: relTo(own, at('')), head, pre, foot, VV, path: own, h1: meta.h1 });
       out.set(fileOf(own), html);
@@ -421,7 +421,7 @@ function buildAll() {
       '<h2>' + esc(ui.courses) + '</h2><ul class="links">' + pages.filter((p) => p.lang === 'en' && p.kind === 'hub').map((p) => '<li><a href="' + abs(p.path) + '">' + esc(p.title.replace(/ - TwistMentor$/, '')) + '</a></li>').join('') + '</ul>' +
       '<p>' + LANGS.filter((l) => l !== 'en').map((l) => '<a href="' + abs(l + '/') + '" hreflang="' + R.HREFLANG[l] + '" lang="' + R.HREFLANG[l] + '">' + esc(R.LANG_NAMES[l]) + '</a>').join(' · ') + '</p>';
     const head = '<meta name="description" content="' + esc(meta.description) + '">\n<meta name="robots" content="noindex">\n<title>' + esc(meta.title) + '</title>';
-    const foot = '<footer id="foot" class="notr"><nav>' + [['news/', ui.news], ['buying-guide/', 'Which cube should I buy?'], ['the-cube/', ART.label('en', 'area')], ['about/', ui.about], ['how-we-make-this/', ui.how], ['contact/', ui.contact], ['privacy/', ui.privacy], ['site-notice/', ui.notice]].map(([p, n]) => '<a href="' + abs(p) + '">' + esc(n) + '</a>').join('') + '</nav></footer>';
+    const foot = '<footer id="foot" class="notr"><nav>' + [['news/', ui.news], ['buying-guide/', 'Which cube should I buy?'], ['the-cube/', ART.label('en', 'area')], ['about/', ui.about], ['how-we-make-this/', ui.how], ['contact/', ui.contact], ['privacy/', ui.privacy], ['site-notice/', ui.notice]].map(([p, n]) => '<a href="' + abs(p) + '">' + esc(n) + '</a>').join('') + '</nav>' + socialNav(c.TT_SITE, (s) => s) + '</footer>';
     out.set('404.html', fill(SHELL, { code: 'en', lang: 'en', R: SITE_PATH, home: SITE_PATH, head, pre: '<div id="pre"><h1>' + esc(meta.h1) + '</h1>' + body + '</div>', foot, VV, path: '', h1: meta.h1 }));
   }
   // old step addresses (routes.js MOVED): a small page at each that forwards to the new address, in every language; not listed in search
@@ -451,11 +451,23 @@ function fill(shell, v) {
     .replace(/\{V:([a-z.-]+)\}/g, (_, f) => v.VV[f] || '0').replace('data-tt-page>', 'data-tt-page data-tt-path="' + esc(v.path) + '">');
 }
 
+// TwistMentor on other sites (data/site.js SOCIAL): our own small drawings, no outside files. A line without an address is left out.
+const SOCIAL_ICON = {
+  youtube: 'M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z',
+  tiktok: 'M16.5 3c.3 2.1 1.6 3.6 3.5 3.9v3c-1.3 0-2.5-.4-3.5-1v6.3a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.1a2.7 2.7 0 1 0 1.8 2.5V3h3Z',
+  facebook: 'M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3c-.6-.1-1.4-.2-2.3-.2-2.4 0-3.9 1.4-3.9 4v2.4H8v3h2.4V21h3.1Z',
+};
+const socialOn = (S) => (S.SOCIAL || []).filter((x) => /^https:\/\//.test(x.url) && SOCIAL_ICON[x.kind]);
+const isBrand = (x) => x.n.toLowerCase() === x.kind; // a brand name stays as it is in every language
+const socialLink = (x, t) => '<a href="' + esc(x.url) + '" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="' + SOCIAL_ICON[x.kind] + '"/></svg><span' + (isBrand(x) ? ' class="notr"' : '') + '>' + esc(isBrand(x) ? x.n : t(x.n)) + '</span></a>';
+const socialNav = (S, t) => (socialOn(S).length ? '<nav class="social" aria-label="' + esc(t('Social media')) + '">' + socialOn(S).map((x) => socialLink(x, t)).join('') + '</nav>' : '');
+const socialList = (S, t) => (socialOn(S).length ? '<h2>' + esc(t('Follow TwistMentor')) + '</h2><ul class="sociallist">' + socialOn(S).map((x) => '<li>' + socialLink(x, t) + (x.about ? '<span>' + esc(t(x.about)) + '</span>' : '') + '</li>').join('') + '</ul>' : '');
+
 function jsonLd(r, crumbs, o) {
   const items = [];
   if (r.kind === 'home') {
     items.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'TwistMentor', alternateName: ['TwistTutor', 'twistmentor.com'], url: SITE + '/' + o.own, inLanguage: o.R.HREFLANG[o.lang] });
-    items.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'TwistMentor', url: SITE + '/', logo: SITE + '/icon-512.png' });
+    items.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'TwistMentor', url: SITE + '/', logo: SITE + '/icon-512.png', ...(socialOn(o.S).length ? { sameAs: socialOn(o.S).map((x) => x.url) } : {}) });
   } else {
     // Article dates: datePublished is fixed in the head of each article (published:), dateModified is never before it
     if (o.art) items.push({ '@context': 'https://schema.org', '@type': 'Article', headline: o.meta.h1, description: o.meta.description, inLanguage: o.R.HREFLANG[o.lang], url: o.canonical, datePublished: o.art.meta.published, dateModified: [o.art.meta.published, o.art.meta.checked].sort().pop(), author: { '@type': 'Organization', name: 'TwistMentor', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'TwistMentor', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } }, image: SITE + '/social-card.png' });
@@ -525,7 +537,7 @@ function pageBody(r, o) {
     case 'contact': {
       lead(L.pages.contact[1]);
       b.push('<h2>' + esc(t('Write to me')) + '</h2>' + ps(['You can write to me by email: admin@twistmentor.com', 'I read every message myself. I answer as soon as I can.']));
-      b.push('<h2>' + esc(ui.report) + '</h2><p>' + esc(ui.reportText) + '</p><p><a href="' + esc(REPORT_AT) + '" rel="nofollow">' + esc(ui.report) + '</a></p>');
+      b.push('<h2>' + esc(ui.report) + '</h2><p>' + esc(ui.reportText) + '</p><p><a href="' + esc(REPORT_AT) + '" rel="nofollow">' + esc(ui.report) + '</a></p>' + socialList(S, t));
       break;
     }
     case 'about': {
@@ -539,6 +551,7 @@ function pageBody(r, o) {
       b.push('<h2>' + esc(t('What you find here')) + '</h2><ul>' + ['Guides for beginners, step by step.', 'Hundreds of algorithms. Not just for the 3x3, also for the 2x2, the 4x4, the Pyraminx and many more.', 'A timer.',
         'A scanner: you scan your cube, you get a 3D model of it and a way to solve it.', 'A trainer to learn the letters and how to turn the cube.', 'A news page with everything about cubes that I can find.'].map((x) => '<li>' + esc(t(x)) + '</li>').join('') + '</ul>');
       b.push('<h2>' + esc(t('Free, and your data stays with you')) + '</h2>' + ps(['TwistMentor is free. It has no ads. You need no account.', 'Your progress is saved on your own device. You can move it to another device with a QR code.']));
+      b.push(socialList(S, t));
       break;
     }
     case 'how': {

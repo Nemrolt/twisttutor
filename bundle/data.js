@@ -2161,8 +2161,14 @@ blQ: { id: 'Ds2lC5bVui4', t: 'How to Solve a Square-1', by: 'Brandon Lin' },
 jpX: { id: 'IWXpkfwimo0', t: "Rubik's Cube: 7 Tips For An Efficient Cross Every Solve (CFOP)", by: 'J Perm' },
 jpF: { id: 'Ar_Zit1VLG0', t: 'Learn F2L in 6 minutes (Full Intuitive F2L Tutorial)', by: 'J Perm' },
 };
+const own = (n, id, t) => ({ id, t: 'Lesson ' + n + ': ' + t, by: 'TwistMentor', short: true });
+const L = { 1: own(1, 'G4AMWcbVQGo', 'The 6 letters'), 2: own(2, 'jSj_jqHX9AA', 'Centers, edges, corners'), 3: own(3, '9rqRJwlEmd8', 'What a layer is'), 4: own(4, 'ecBBJW52Vkc', 'How to hold the cube'),
+5: own(5, 'qqG_Z80bWIE', 'Your first trigger'), 6: own(6, 'S3CuCmVeCQ4', 'The left-hand trigger'), 8: own(8, 'QEgKVuQsYNk', 'Wide moves'), 9: own(9, '2tl4wFrDuN4', 'Middle layers'),
+10: own(10, 'GjdHBsF8d2Y', 'Turning the whole cube'), 11: own(11, 'mQWTHfPyYv4', 'Reading a full algorithm'), 13: own(13, '-9yLVvEq0BI', 'The 7 steps at a glance') };
+window.OWN_VIDEOS = { DRILL: [L[1], L[3], L[8], L[9], L[10], L[11]] }; // added to the "Videos" list of a tool (data/site.js)
 window.STEP_VIDEOS = {
-Beginner: { tops: { 0: [V.jpN, 0, 'Watch this step: the letters'] }, steps: { 0: [V.jp3, 104, 'Watch this step: the 4 moves'], 1: [V.jp3, 20], 2: [V.jp3, 104], 3: [V.jp3, 240], 4: [V.jp3, 345], 5: [V.jp3, 388], 6: [V.jp3, 438], 7: [V.jp3, 501] } }, // the video's own chapters; 0: the step before Step 1
+Beginner: { tops: { 0: [V.jpN, 0, 'Watch this step: the letters'] }, steps: { 0: [V.jp3, 104, 'Watch this step: the 4 moves'], 1: [V.jp3, 20], 2: [V.jp3, 104], 3: [V.jp3, 240], 4: [V.jp3, 345], 5: [V.jp3, 388], 6: [V.jp3, 438], 7: [V.jp3, 501] },
+own: { 0: [L[1], L[4], L[5], L[6]], 1: [L[2]] }, ownTop: [L[13]] }, // the video's own chapters; 0: the step before Step 1. own: our short lessons under a step, ownTop: in the course's video list
 '2x2': { v: V.jp2, steps: { 1: [V.jp2, 60], 2: [V.jp2, 180], 3: [V.jp2, 287] } }, // the video's chapters: step 1 starts at the 1:00 mark (the owner checked: the white layer starts there, 2026-12-21), aligning the top corners 3:00, orienting them 4:47 (read 2026-12-21)
 '4x4': { steps: { 1: [V.jp4, 0], 2: [V.jp4, 27], 3: [V.jp4, 65], 4: [V.jp4, 204], 5: [V.jp4, 298], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp4, 501], 9: [V.jp3, 388], 10: [V.jp4, 543], 11: [V.jp3, 501] } },
 '5x5': { v: V.jp5, steps: { 1: [V.jp5, 0], 2: [V.jp5, 35], 3: [V.jp5, 102], 4: [V.jp5, 243], 5: [V.jp3, 20], 6: [V.jp3, 104], 7: [V.jp3, 240], 8: [V.jp3, 345], 9: [V.jp3, 388], 10: [V.jp3, 438], 11: [V.jp3, 501] } },
@@ -2214,7 +2220,9 @@ for (const c of COURSES) { const sv = (window.STEP_VIDEOS || {})[c.id || 'Beginn
 if (sv.v && !c.v) { c.v = [sv.v]; c.vnote = 'The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.'; }
 for (const g of c.g) { const m = /Step (\d+)/.exec(g.n), e = sv.steps[m ? m[1] : 0], t = (sv.tops || {})[m ? m[1] : 0];
 if (e) g.v = [Object.assign({}, e[0], { s: e[1], label: e[2] })];
-if (t) g.vtop = [Object.assign({}, t[0], { s: t[1], label: t[2] })]; } } // 0: a first step without a number; tops: a video part shown above the text
+if (t) g.vtop = [Object.assign({}, t[0], { s: t[1], label: t[2] })];
+const o = (sv.own || {})[m ? m[1] : 0]; if (o) g.own = o; }
+if (sv.ownTop) c.v = (c.v || []).concat(sv.ownTop); } // 0: a first step without a number; tops: a video part shown above the text
 for (const m of MORE) if (!m.nocases) SETS.push({ id: m.id + '-algs', n: 'Course cases', size: m.size, puzzle: m.puzzle, model: m.model, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
 { const first = SETS[0], rest = SETS.slice(1), isCourse = (x) => /-algs$/.test(x.id);
 SETS.splice(0, SETS.length, first, ...rest.filter((x) => !x.size && !x.puzzle), ...rest.filter((x) => (x.size || x.puzzle) && isCourse(x)), ...rest.filter((x) => (x.size || x.puzzle) && !isCourse(x))); }
@@ -2422,6 +2430,12 @@ const PRIVACY = [
 'Reporting a mistake opens GitHub, where you need a free account. What you write there is public.',
 "Questions about this privacy policy: admin@twistmentor.com",
 ];
-root.TT_SITE = { NOTE, WORDS, PRIVACY, SETS, ALGSETS, BEGIN, EXTRA, MORE, COURSES, PATH, PATH_OF, METHOD_INFO, COURSE_PATH, CPATH_OF, FAMS, LEARN_FAMS, famOf };
+const SOCIAL = [
+{ kind: 'youtube', n: 'YouTube', url: 'https://www.youtube.com/@twistmentor', about: 'News, cube tests and short lessons.' },
+{ kind: 'youtube', n: 'Story videos', url: 'https://www.youtube.com/@twistmentoryt', about: 'Small cube stories, just for fun.' },
+{ kind: 'tiktok', n: 'TikTok', url: '', about: '' },
+{ kind: 'facebook', n: 'Facebook', url: '', about: '' },
+];
+root.TT_SITE = { NOTE, WORDS, PRIVACY, SOCIAL, SETS, ALGSETS, BEGIN, EXTRA, MORE, COURSES, PATH, PATH_OF, METHOD_INFO, COURSE_PATH, CPATH_OF, FAMS, LEARN_FAMS, famOf };
 })(typeof window !== 'undefined' ? window : globalThis);
 ;

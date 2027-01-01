@@ -4333,5 +4333,11 @@ window.TT_LANG = {
  "Not every language has been checked by a native speaker yet. If you find a mistake, please tell me.": "还不是每种语言都由母语者检查过。如果你发现错误，请告诉我。",
  "News articles are written in our own words, from facts. Each article names its sources and links to them.": "新闻文章是根据事实用我们自己的话写的。每篇文章都写明来源并附上链接。",
  "Mistakes": "错误",
- "If you find a mistake, please report it. I fix mistakes as fast as I can.": "如果你发现错误，请告诉我。我会尽快改正。"
+ "If you find a mistake, please report it. I fix mistakes as fast as I can.": "如果你发现错误，请告诉我。我会尽快改正。",
+ "Follow TwistMentor": "关注 TwistMentor",
+ "Story videos": "故事视频",
+ "Social media": "社交媒体",
+ "Our short video": "我们的短视频",
+ "News, cube tests and short lessons.": "新闻、魔方测评和短课程。",
+ "Small cube stories, just for fun.": "魔方小故事，只为好玩。"
 };

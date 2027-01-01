@@ -4333,5 +4333,11 @@ window.TT_LANG = {
  "Not every language has been checked by a native speaker yet. If you find a mistake, please tell me.": "अभी हर भाषा को किसी मूल भाषी ने नहीं जाँचा है। अगर तुम्हें कोई गलती मिले, तो कृपया मुझे बताओ।",
  "News articles are written in our own words, from facts. Each article names its sources and links to them.": "समाचार हमारे अपने शब्दों में, तथ्यों से लिखे जाते हैं। हर लेख अपने स्रोत बताता है और उनका लिंक देता है।",
  "Mistakes": "गलतियाँ",
- "If you find a mistake, please report it. I fix mistakes as fast as I can.": "अगर तुम्हें कोई गलती मिले, तो कृपया बताओ। मैं गलतियाँ जितनी जल्दी हो सके ठीक करता हूँ।"
+ "If you find a mistake, please report it. I fix mistakes as fast as I can.": "अगर तुम्हें कोई गलती मिले, तो कृपया बताओ। मैं गलतियाँ जितनी जल्दी हो सके ठीक करता हूँ।",
+ "Follow TwistMentor": "TwistMentor को फ़ॉलो करें",
+ "Story videos": "कहानी वाले वीडियो",
+ "Social media": "सोशल मीडिया",
+ "Our short video": "हमारा छोटा वीडियो",
+ "News, cube tests and short lessons.": "ख़बरें, क्यूब की जाँच और छोटे पाठ।",
+ "Small cube stories, just for fun.": "क्यूब की छोटी कहानियाँ, बस मज़े के लिए।"
 };

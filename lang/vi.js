@@ -4333,5 +4333,11 @@ window.TT_LANG = {
  "Not every language has been checked by a native speaker yet. If you find a mistake, please tell me.": "Chưa phải ngôn ngữ nào cũng đã được người bản ngữ kiểm tra. Nếu bạn thấy lỗi, hãy cho tôi biết.",
  "News articles are written in our own words, from facts. Each article names its sources and links to them.": "Tin tức được viết bằng lời của chính chúng tôi, dựa trên sự thật. Mỗi bài nêu nguồn và có liên kết đến nguồn.",
  "Mistakes": "Lỗi",
- "If you find a mistake, please report it. I fix mistakes as fast as I can.": "Nếu bạn thấy lỗi, hãy báo cho tôi. Tôi sửa lỗi nhanh nhất có thể."
+ "If you find a mistake, please report it. I fix mistakes as fast as I can.": "Nếu bạn thấy lỗi, hãy báo cho tôi. Tôi sửa lỗi nhanh nhất có thể.",
+ "Follow TwistMentor": "Theo dõi TwistMentor",
+ "Story videos": "Video kể chuyện",
+ "Social media": "Mạng xã hội",
+ "Our short video": "Video ngắn của chúng tôi",
+ "News, cube tests and short lessons.": "Tin tức, đánh giá rubik và bài học ngắn.",
+ "Small cube stories, just for fun.": "Những câu chuyện nhỏ về rubik, chỉ để cho vui."
 };

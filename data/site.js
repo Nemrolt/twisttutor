@@ -45,7 +45,9 @@
     if (sv.v && !c.v) { c.v = [sv.v]; c.vnote = 'The video shows the same steps. Some details are done a little differently there. Both ways work, pick one.'; }
     for (const g of c.g) { const m = /Step (\d+)/.exec(g.n), e = sv.steps[m ? m[1] : 0], t = (sv.tops || {})[m ? m[1] : 0];
       if (e) g.v = [Object.assign({}, e[0], { s: e[1], label: e[2] })];
-      if (t) g.vtop = [Object.assign({}, t[0], { s: t[1], label: t[2] })]; } } // 0: a first step without a number; tops: a video part shown above the text
+      if (t) g.vtop = [Object.assign({}, t[0], { s: t[1], label: t[2] })];
+      const o = (sv.own || {})[m ? m[1] : 0]; if (o) g.own = o; }
+    if (sv.ownTop) c.v = (c.v || []).concat(sv.ownTop); } // 0: a first step without a number; tops: a video part shown above the text
   for (const m of MORE) if (!m.nocases) SETS.push({ id: m.id + '-algs', n: 'Course cases', size: m.size, puzzle: m.puzzle, model: m.model, alt: m.alt, g: m.g.filter((g) => g.c.length && !/The moves$/.test(g.n)).map((g) => ({ n: g.n, c: g.c.map((k) => Object.assign({}, k)) })) });
   { const first = SETS[0], rest = SETS.slice(1), isCourse = (x) => /-algs$/.test(x.id);
     SETS.splice(0, SETS.length, first, ...rest.filter((x) => !x.size && !x.puzzle), ...rest.filter((x) => (x.size || x.puzzle) && isCourse(x)), ...rest.filter((x) => (x.size || x.puzzle) && !isCourse(x))); }
@@ -264,5 +266,14 @@
     'Reporting a mistake opens GitHub, where you need a free account. What you write there is public.',
     "Questions about this privacy policy: admin@twistmentor.com",
   ];
-  root.TT_SITE = { NOTE, WORDS, PRIVACY, SETS, ALGSETS, BEGIN, EXTRA, MORE, COURSES, PATH, PATH_OF, METHOD_INFO, COURSE_PATH, CPATH_OF, FAMS, LEARN_FAMS, famOf };
+  // TwistMentor on other sites: shown in the footer of every page, on the About page and on the Contact page.
+  // TO ADD TIKTOK OR FACEBOOK: put the address between the quotes of its url. A line with an empty url is never shown.
+  // kind picks the icon (youtube, tiktok, facebook). n is the name on the link, about is the line on the About page.
+  const SOCIAL = [
+    { kind: 'youtube', n: 'YouTube', url: 'https://www.youtube.com/@twistmentor', about: 'News, cube tests and short lessons.' },
+    { kind: 'youtube', n: 'Story videos', url: 'https://www.youtube.com/@twistmentoryt', about: 'Small cube stories, just for fun.' },
+    { kind: 'tiktok', n: 'TikTok', url: '', about: '' },
+    { kind: 'facebook', n: 'Facebook', url: '', about: '' },
+  ];
+  root.TT_SITE = { NOTE, WORDS, PRIVACY, SOCIAL, SETS, ALGSETS, BEGIN, EXTRA, MORE, COURSES, PATH, PATH_OF, METHOD_INFO, COURSE_PATH, CPATH_OF, FAMS, LEARN_FAMS, famOf };
 })(typeof window !== 'undefined' ? window : globalThis);

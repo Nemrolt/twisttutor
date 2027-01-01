@@ -2199,6 +2199,7 @@ const tr = (text) => (window.i18n ? window.i18n.t(text) : text); // for text the
 const $ = (id) => document.getElementById(id);
 const BEGIN = window.LEARN_SET; // beginner course: steps with explanations and playable examples
 const VIDEOS = window.VIDEOS || {};
+for (const k in window.OWN_VIDEOS || {}) VIDEOS[k] = (VIDEOS[k] || []).concat(window.OWN_VIDEOS[k]); // our own short lessons, after the others
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const isNum = (v) => typeof v === 'number' && isFinite(v);
 const strs = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string');
@@ -7142,7 +7143,7 @@ big.className = 'btn vmax'; big.textContent = '⤢'; big.title = 'Make the video
 big.onclick = () => mini(false);
 head.insertBefore(big, head.lastChild);
 }
-frame.className = 'vframe';
+frame.className = 'vframe' + (v.short ? ' short' : '');
 if (navigator.onLine === false) {
 frame.textContent = 'Videos need an internet connection. Everything else in TwistMentor works offline.';
 } else {
@@ -8565,6 +8566,7 @@ allb.onclick = () => { const open = !folds.every((f) => !f.w.hidden); folds.forE
 sync();
 }
 if (g.v) videoButtons(text, g.v, null, g.v[0].label || 'Watch this step');
+if (g.own) videoButtons(text, g.own, null, 'Our short video');
 if (g.c.length > 1) {
 const grid = el('div', 'grid stepcases', '', $('casetabs'));
 for (const k of g.c) {
@@ -8743,6 +8745,7 @@ text.className = 'lesson';
 if (course && g.vtop) videoButtons(text, g.vtop, null, g.vtop[0].label || 'Watch this step'); // a second video part, before the first sentence
 (g.t || []).forEach((t, i) => { const p = document.createElement('p'); p.textContent = t; text.appendChild(p); lessonPics(g, i, text); });
 if (course && g.v) videoButtons(text, g.v, null, g.v[0].label || 'Watch this step');
+if (course && g.own) videoButtons(text, g.own, null, 'Our short video');
 for (const k of cases) {
 const href = RT && RT.hasCasePages(S.set) && !course ? atPath(RT.casePath(S.set, k)) : ''; // a case with a page of its own: a real link
 const card = document.createElement(href ? 'a' : 'div');
