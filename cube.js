@@ -383,6 +383,7 @@
         const hd = homeDirIndex(c, d);
         if (hd < 0) continue;
         if (opts.hits && !anim) opts.hits.push({ pts: quad(0.5), pos: c.pos.slice(), d });
+        if (opts.quads) opts.quads.push({ c, d, hd, at: quad }); // step clips (clip.js): where every tile is on screen, also while a layer turns
         const dim = opts.lit && opts.lit.layers.indexOf(c.pos[opts.lit.axis]) < 0; // a turn picture: only the layer that turns keeps its colours
         const col = opts.paint ? opts.paint(c.pos, d) || GREY : !dim && stickerShown(c, hd, mask) ? colors[FACE_OF_DIR[hd]] : GREY;
         const pts = quad(0.44);
@@ -412,6 +413,7 @@
         }
       }
     }
+    if (opts.quads) opts.quads.project = (p) => project(view(p));
     if (opts.turn) drawTurnArrow(ctx, turnArrow(opts.turn, cubies[0].e, cam), (p) => project(view(p)), focal / dist * sc);
     if (opts.marks && opts.marks.alpha > 0.01) drawMarks(ctx, opts.marks, {
       unit: focal / dist * sc, cam, project, view, cubies,

@@ -46,7 +46,8 @@ const hold = async (sec) => { await shot(); const first = path.join(work, String
 await hold(INTRO); // the step page with the play button
 await js(`document.querySelector('.clipbtn').click(); 1`);
 for (let i = 0; i < 60; i++) { await sleep(250); if (await js(`!!(window.TTClip && TTClip.current() && TTClip.current().debug.length())`)) break; }
-const info = await js(`(() => { const d = TTClip.current().debug; d.seek(0.001); return { length: d.length(), sounds: d.state.scene.sounds, notes: TTClip.SOUNDS, id: d.state.T.id, lang: d.state.T.lang }; })()`);
+const info = await js(`(() => { const d = TTClip.current().debug; d.seek(0.001); return { length: d.length(), sounds: d.state.scene.sounds, id: d.state.T.id, lang: d.state.T.lang }; })()`);
+const sounds = {}; for (const s of info.sounds) if (!sounds[s.name]) sounds[s.name] = await js(`Array.from(TTClip.render(${JSON.stringify(s.name)}, ${RATE}))`);
 const frames = Math.round(info.length * FPS);
 for (let i = 0; i <= frames; i++) { await js(`TTClip.current().debug.seek(${Math.max(0.001, i / FPS)}); 1`); await shot(); if (i % 100 === 0) console.log('picture ' + i + ' of ' + frames); }
 await hold(OUTRO);
@@ -54,10 +55,7 @@ await hold(OUTRO);
 const wav = fs.readFileSync(path.join(ROOT, 'clips', 'src', info.id + '.' + info.lang + '.wav.tmp')), voice = wav.subarray(44);
 const total = Math.round((INTRO + info.length + OUTRO + 1 / FPS) * RATE), mix = new Float32Array(total), off = Math.round(INTRO * RATE);
 for (let i = 0; i < voice.length / 2 && off + i < total; i++) mix[off + i] = voice.readInt16LE(i * 2) / 32768;
-for (const s of info.sounds) for (const [hz, at, gain, ring] of info.notes[s.name]) {
-  const i0 = off + Math.round((s.t + at) * RATE), len = Math.round(ring * RATE), k = Math.log(0.5 * gain / 0.0001) / ring;
-  for (let i = 0; i < len && i0 + i < total; i++) { const t = i / RATE; mix[i0 + i] += Math.sin(2 * Math.PI * hz * t) * 0.5 * gain * Math.min(1, t / 0.012) * Math.exp(-k * t); }
-}
+for (const s of info.sounds) { const d = sounds[s.name], i0 = off + Math.round(s.t * RATE); for (let i = 0; i < d.length && i0 + i < total; i++) mix[i0 + i] += d[i]; }
 const pcm = Buffer.alloc(total * 2), head = Buffer.alloc(44);
 for (let i = 0; i < total; i++) pcm.writeInt16LE(Math.round(Math.max(-1, Math.min(1, mix[i])) * 32767), i * 2);
 head.write('RIFF', 0); head.writeUInt32LE(36 + pcm.length, 4); head.write('WAVEfmt ', 8); head.writeUInt32LE(16, 16); head.writeUInt16LE(1, 20); head.writeUInt16LE(1, 22);

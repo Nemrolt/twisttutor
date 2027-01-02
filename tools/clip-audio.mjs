@@ -1,5 +1,8 @@
 // Makes the voice file and the timing list of a step clip (clip.js plays them together with the scene on the 3D cube).
 //   node tools/clip-audio.mjs clips/src/b3-find.en.json            the stand-in voice (the Windows computer voice, nothing to install)
+//   node tools/clip-audio.mjs clips/src/b3-find.en.json --take <file.mp3> --voice <name>
+//                                   a real voice: one take of all lines from tools/clip-voice.mjs (with <file.mp3>.json, the time of
+//                                   every character). The take is cut into its lines and the silences are put between them.
 // In:  clips/src/<id>.<lang>.json   the lines the voice says; {name} in front of a word marks where a cue of the scene starts;
 //                                   after = silence after the line in seconds (room for the scene's highlights)
 // Out: clips/<id>.<lang>.mp3        all lines in one file, with the silences
@@ -16,7 +19,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const specFile = process.argv[2];
 if (!specFile) { console.error('usage: node tools/clip-audio.mjs clips/src/<id>.<lang>.json'); process.exit(1); }
 const spec = JSON.parse(fs.readFileSync(path.resolve(ROOT, specFile), 'utf8'));
-const LEAD = 0.5, RATE = 22050;
+const argv = (n) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : ''; };
+const TAKE = argv('take'), VOICE = argv('voice');
+const LEAD = 0.5, RATE = TAKE ? 44100 : 22050;
 const CULTURE = { en: 'en-US', de: 'de-DE', zh: 'zh-CN' }[spec.lang] || 'en-US';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tt-clip-'));
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
@@ -37,10 +42,30 @@ const silence = (sec) => Buffer.alloc(Math.round(sec * RATE) * 2);
 const parts = [silence(LEAD)], lines = [], cues = {};
 let t = LEAD, voice = '';
 try {
+  let take = null, al = null, cursor = 0;
+  if (TAKE) { // the whole take as plain samples, and the time of every character
+    const w = path.join(tmp, 'take.wav');
+    const r = spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', path.resolve(ROOT, TAKE), '-ac', '1', '-ar', String(RATE), '-c:a', 'pcm_s16le', w], { encoding: 'utf8' });
+    if (r.status !== 0) throw new Error('ffmpeg failed: ' + r.stderr);
+    take = wavData(w); al = JSON.parse(fs.readFileSync(path.resolve(ROOT, TAKE) + '.json', 'utf8'));
+  }
   spec.lines.forEach((ln, i) => {
     // take the {name} marks out of the text and remember the character each one stands in front of
     const marks = []; let text = '';
     for (const piece of ln.text.split(/(\{[a-z0-9]+\})/)) { const m = /^\{([a-z0-9]+)\}$/.exec(piece); if (m) marks.push([m[1], text.length]); else text += piece; }
+    if (TAKE) {
+      const all = al.characters.join(''), c0 = all.indexOf(text, cursor);
+      if (c0 < 0) throw new Error('line ' + (i + 1) + ' is not in the take');
+      const c1 = c0 + text.length - 1; cursor = c1 + 1;
+      const from = Math.max(0, al.character_start_times_seconds[c0] - 0.04), to = al.character_end_times_seconds[c1] + 0.1;
+      const pcm = take.subarray(Math.round(from * RATE) * 2, Math.min(take.length, Math.round(to * RATE) * 2)), len = pcm.length / 2 / RATE;
+      for (const [name, ch] of marks) cues[name] = +(t + al.character_start_times_seconds[c0 + ch] - from).toFixed(3);
+      lines.push({ text, t0: +t.toFixed(3), t1: +(t + len).toFixed(3) });
+      parts.push(pcm, silence(ln.after || 0.4));
+      t += len + (ln.after || 0.4);
+      voice = VOICE || 'ElevenLabs';
+      return;
+    }
     const wav = path.join(tmp, 'line' + i + '.wav');
     const r = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(ROOT, 'tools', 'clip-standin.ps1'), '-Text', text, '-Out', wav, '-Culture', CULTURE], { encoding: 'utf8' });
     if (r.status !== 0) throw new Error('the stand-in voice failed: ' + r.stderr);
@@ -57,10 +82,10 @@ try {
   head.writeUInt32LE(RATE, 24); head.writeUInt32LE(RATE * 2, 28); head.writeUInt16LE(2, 32); head.writeUInt16LE(16, 34); head.write('data', 36); head.writeUInt32LE(all.length, 40);
   const wavAll = path.join(tmp, 'all.wav'), base = spec.id + '.' + spec.lang, out = path.join(ROOT, 'clips', base + '.mp3');
   fs.writeFileSync(wavAll, Buffer.concat([head, all]));
-  const f = spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', wavAll, '-ac', '1', '-ar', '22050', '-b:a', '48k', out], { encoding: 'utf8' });
+  const f = spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', wavAll, '-ac', '1', '-ar', String(RATE), '-b:a', TAKE ? '64k' : '48k', out], { encoding: 'utf8' });
   if (f.status !== 0) throw new Error('ffmpeg failed: ' + (f.stderr || f.error));
-  fs.copyFileSync(wavAll, path.join(ROOT, 'clips', 'src', base + '.wav.tmp')); // the plain sound, for the screen recording tool (not part of the site)
-  const timing = { id: spec.id, lang: spec.lang, standIn: true, voice, audio: base + '.mp3', length: +t.toFixed(3), lines, cues };
+  spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', wavAll, '-ac', '1', '-ar', '22050', '-c:a', 'pcm_s16le', '-bitexact', '-f', 'wav', path.join(ROOT, 'clips', 'src', base + '.wav.tmp')]); // the plain sound, for the screen recording tool (not part of the site)
+  const timing = { id: spec.id, lang: spec.lang, standIn: !TAKE, voice, audio: base + '.mp3', length: +t.toFixed(3), lines, cues };
   fs.writeFileSync(path.join(ROOT, 'clips', base + '.json'), JSON.stringify(timing, null, 1) + '\n');
   console.log(JSON.stringify(timing));
   console.log(out + ' ' + fs.statSync(out).size + ' bytes');

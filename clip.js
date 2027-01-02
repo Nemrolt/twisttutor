@@ -11,12 +11,16 @@
   const ease = (f) => { f = clamp(f); return f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2; };
   const ramp = (t, a, b) => ease((t - a) / (b - a)); // 0 before a, 1 after b
   const band = (t, a, b, fade) => Math.min(ramp(t, a, a + fade), 1 - ramp(t, b, b + fade)); // 1 between a and b
-  const F = 4; // the number of the front side in cube.js (R L U D F B)
+  const pop = (t, t0) => (t < t0 || t > t0 + 0.9 ? 0 : Math.sin(Math.PI * Math.pow((t - t0) / 0.9, 0.55))); // a quick swell that settles
+  const F = 4, U = 2; // the numbers of the front and the top side in cube.js (R L U D F B)
   const key = (p) => p.join();
+  const SLOT_UF = [[-0.5, 1.5, 0.5], [0.5, 1.5, 0.5], [0.5, 1.5, 1.5], [0.5, 0.5, 1.5], [-0.5, 0.5, 1.5], [-0.5, 1.5, 1.5]]; // the outline of the place at the top front (its top tile and its front tile)
 
   // ---------- the scenes ----------
   // A scene gets the timing list T (lines and cues of the voice file) and the course's own picture entry, and gives back
   // at(t): what the cube looks like at time t. Every time in it hangs on a cue of the voice, so a new voice moves the scene with it.
+  // lights: groups of tiles that are lit together. Each group gets ONE frame round all its tiles (never frame over frame).
+  //   { tiles: [{ home } (every tile of that piece) or { pos, d } (one tile)], a: 0..1, pop: 0..1 (swell), sheen: 0..1 (a band of light passing over) }
   const SCENES = {
     // Beginner course, Step 3: find the edge with no yellow, turn the top until it matches, the upside-down T.
     'b3-find': function (T, pic) {
@@ -25,37 +29,39 @@
       const mv = C.parseAlg(pic.f[0].arrow, 3)[0]; // the turn the course shows there
       const end = C.clone(start); C.applyMove(end, mv); // the course's second picture: the upside-down T
       const edge = start.find((c) => key(c.pos) === '-1,1,0').home; // the edge with no yellow
-      const tee = [[-1, -1, 1], [0, -1, 1], [1, -1, 1], [0, 0, 1], [0, 1, 1]].map(key);
-      const ding = A.t1 + 0.05, zoomIn = A.t1, zoomOut = A.t1 + 2.0, zoomEnd = A.t1 + 2.7;
-      const turn0 = q.turn + 0.85, turn1 = Math.max(q.match + 0.35, turn0 + 1.8), centre = Math.max(q.centre, turn1 + 0.15);
+      const tee = [[-1, -1, 1], [0, -1, 1], [1, -1, 1], [0, 0, 1], [0, 1, 1]];
+      const found = A.t1 + 0.05, zoomIn = A.t1, zoomOut = A.t1 + 2.0, zoomEnd = A.t1 + 2.7;
+      const turn0 = q.turn + 0.85, turn1 = Math.max(q.match + 0.35, turn0 + 1.8), match = turn1 + 0.14, centre = Math.max(q.centre, match + 0.2);
       const cam = [[0, -0.6, 0.5], [A.t0, -0.6, 0.5], [q.noyellow, 0.75, 0.55], [zoomEnd, 0.75, 0.55], [B.t0 + 0.8, -0.5, 0.5], [Cn.t0, -0.5, 0.5], [Cn.t0 + 1.7, 0, 0.22], [T.length, 0, 0.22]];
       return {
         length: T.length,
-        sounds: [{ t: ding, name: 'ding' }, { t: turn1, name: 'match' }, { t: q.tee, name: 'tee' }],
+        sounds: [{ t: A.t0, name: 'whooshLong' }, { t: zoomIn, name: 'whoosh' }, { t: found + 0.25, name: 'found' }, { t: zoomEnd, name: 'whoosh' },
+          { t: turn1 - 0.03, name: 'click' }, { t: match, name: 'match' }, { t: Cn.t0, name: 'whooshLong' }, { t: q.tee, name: 'shape' }],
         at(t) {
-          const o = { cubies: t >= turn1 ? end : start, anim: null, arrow: null, gold: [], sparks: [] };
+          const o = { cubies: t >= turn1 ? end : start, anim: null, lights: [], ghost: null };
           let i = 0; while (i < cam.length - 2 && t >= cam[i + 1][0]) i++;
           const f = ramp(t, cam[i][0], cam[i + 1][0]);
           o.yaw = cam[i][1] + (cam[i + 1][1] - cam[i][1]) * f; o.pitch = cam[i][2] + (cam[i + 1][2] - cam[i][2]) * f;
           // a little zoom on the edge once it is found, then back out
           const z = Math.min(ramp(t, zoomIn, zoomIn + 0.7), 1 - ramp(t, zoomOut, zoomEnd));
-          o.zoom = 1 + 0.55 * z; o.focus = { pos: [-1, 1, 0], d: 2, k: 0.8 * z };
-          // the slow turn of the top, with the big arrow first
-          if (t >= turn0 && t < turn1) o.anim = { axis: mv.axis, layers: mv.layers, angle: mv.q * Math.PI / 2 * ease((t - turn0) / (turn1 - turn0)) };
-          if (t >= q.turn && t < turn0 + (turn1 - turn0) * 0.85) o.arrow = mv;
-          // what stays bright: first the top layer, then only the edge, at the end only the T
-          const top = band(t, q.top, q.noyellow, 0.3), one = band(t, q.noyellow, zoomOut, 0.5), shape = ramp(t, q.tee, q.tee + 0.4);
-          o.dim = (c, d) => Math.max(c.pos[1] === 1 ? 0 : 0.62 * top, key(c.home) === key(edge) ? 0 : 0.66 * one, d === F && tee.includes(key(c.pos)) ? 0 : 0.6 * shape);
-          // the white outline round the edge: it blinks when the edge is found and stays on while the edge travels
-          const blink = t >= ding && t < ding + 1.6 ? Math.pow(Math.sin((t - ding) / 1.6 * Math.PI * 3), 2) : 0;
-          o.marks = { homes: [edge], alpha: Math.min(ramp(t, q.noyellow, q.noyellow + 0.3), 1 - ramp(t, turn1 + 0.2, turn1 + 0.7)), pulse: blink };
-          if (t >= ding && t < ding + 0.9) o.sparks.push({ pos: [-1, 1, 0], d: 2, f: (t - ding) / 0.9 });
-          // the match: the front colour of the edge lights up, then the centre below it; at the end the whole T
-          const beat = (t0) => 0.55 + 0.45 * Math.pow(Math.sin(clamp((t - t0) / 1.2) * Math.PI * 2), 2) * (t < t0 + 1.2 ? 1 : 0) + (t >= t0 + 1.2 ? 0.25 : 0);
-          if (t >= turn1) o.gold.push({ pos: [0, 1, 1], d: F, a: ramp(t, turn1, turn1 + 0.2) * beat(turn1) });
-          if (t >= centre) o.gold.push({ pos: [0, 0, 1], d: F, a: ramp(t, centre, centre + 0.2) * beat(centre) });
-          if (t >= turn1 && t < turn1 + 0.9) o.sparks.push({ pos: [0, 1, 1], d: F, f: (t - turn1) / 0.9 });
-          if (t >= q.tee) for (const p of [[-1, -1, 1], [0, -1, 1], [1, -1, 1]]) o.gold.push({ pos: p, d: F, a: ramp(t, q.tee, q.tee + 0.3) * beat(q.tee) });
+          o.zoom = 1 + 0.55 * z; o.focus = { pos: [-1, 1, 0], d: U, k: 0.8 * z };
+          // the slow turn of the top; a dashed frame shows the place the edge goes to, until it arrives there
+          const g = t < turn0 ? 0 : ease((t - turn0) / (turn1 - turn0));
+          if (t >= turn0 && t < turn1) o.anim = { axis: mv.axis, layers: mv.layers, angle: mv.q * Math.PI / 2 * g };
+          const way = Math.min(ramp(t, q.turn, q.turn + 0.5), 1 - ramp(t, turn1 - 0.35, turn1 - 0.05));
+          if (way > 0.01) o.ghost = { place: SLOT_UF, a: way, beat: 0.5 + 0.5 * Math.sin((t - q.turn) * 5) };
+          // what stays bright: first the top layer, then only the edge, the top again while it turns, at the end only the T
+          const top = Math.max(band(t, q.top, q.noyellow, 0.3), 0.75 * band(t, q.turn, turn1, 0.4)), one = band(t, q.noyellow, zoomOut, 0.5), shape = ramp(t, q.tee, q.tee + 0.4);
+          const teeKeys = tee.map(key);
+          o.dim = (c, d) => Math.max(c.pos[1] === 1 ? 0 : 0.62 * top, key(c.home) === key(edge) ? 0 : 0.66 * one, d === F && teeKeys.includes(key(c.pos)) ? 0 : 0.62 * shape);
+          // the edge is lit from the moment it is found until it has arrived
+          const eA = Math.min(ramp(t, q.noyellow, q.noyellow + 0.35), 1 - ramp(t, turn1, turn1 + 0.3));
+          if (eA > 0.01) o.lights.push({ tiles: [{ home: edge }], a: eA, pop: Math.max(pop(t, found + 0.25), 0.6 * pop(t, found + 0.95)), sheen: clamp((t - found - 0.25) / 0.8) });
+          // the match: the front colour of the edge, then the centre below it joins the same frame
+          const mA = Math.min(ramp(t, turn1, turn1 + 0.25), 1 - ramp(t, q.tee - 0.1, q.tee + 0.3));
+          if (mA > 0.01) o.lights.push({ tiles: t >= centre ? [{ pos: [0, 1, 1], d: F }, { pos: [0, 0, 1], d: F }] : [{ pos: [0, 1, 1], d: F }], a: mA, pop: Math.max(pop(t, match), pop(t, centre)), sheen: clamp((t - centre) / 0.8) });
+          // the upside-down T: one frame round all five tiles
+          if (t >= q.tee - 0.1) o.lights.push({ tiles: tee.map((p) => ({ pos: p, d: F })), a: ramp(t, q.tee - 0.1, q.tee + 0.3), pop: pop(t, q.tee), sheen: clamp((t - q.tee) / 1.0) });
           return o;
         },
       };
@@ -64,79 +70,130 @@
 
   // ---------- drawing one moment of a scene ----------
   const BODY = [11, 16, 32];
+  const LIGHT = '#FF3D9A', CORE = '#FFF2F8'; // the colour of the light: a pink that is on no side of the cube, so it shows on every colour
   const rgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
   function draw(ctx, w, h, o, scheme) {
     const colors = C.SCHEMES[scheme || 'yellow'], by = new Map();
     for (const c of o.cubies) by.set(key(c.pos), c);
-    const hits = [];
+    const quads = [];
     const opts = {
-      yaw: o.yaw, pitch: o.pitch, scheme, mask: 'full', zoom: 0.93, anim: o.anim, turn: o.arrow, hits,
+      yaw: o.yaw, pitch: o.pitch, scheme, mask: 'full', zoom: 0.93, anim: o.anim, quads,
       paint(pos, d) { // the real colour of every sticker, darker where the scene does not look
         const c = by.get(key(pos)), col = rgb(colors[C.facelet(o.cubies, pos, d, 'full')] || '#454C5C'), k = c ? o.dim(c, d) : 0;
         return 'rgb(' + col.map((v, i) => Math.round(v + (BODY[i] + 20 - v) * k)).join(',') + ')';
       },
     };
-    if (o.marks && o.marks.alpha > 0.01) opts.marks = { pieces: o.marks.homes.map((home) => ({ home, st: [] })), alpha: o.marks.alpha, pulse: o.marks.pulse, arrows: false, dest: false };
-    const find = (s) => hits.find((x) => x.d === s.d && key(x.pos) === key(s.pos));
-    const mid = (x) => [(x.pts[0][0] + x.pts[2][0]) / 2, (x.pts[0][1] + x.pts[2][1]) / 2];
+    const find = (s) => quads.find((x) => x.d === s.d && key(x.c.pos) === key(s.pos));
+    const mid = (pts) => [(pts[0][0] + pts[2][0]) / 2, (pts[0][1] + pts[2][1]) / 2];
     ctx.clearRect(0, 0, w, h);
     ctx.save();
     ctx.translate(0, -h * 0.045); // a little room under the cube for the caption
-    if (o.zoom > 1.001 && !o.anim) { // zoom towards one sticker: find where it is on screen, then draw again, bigger and moved
+    if (o.zoom > 1.001) { // zoom towards one sticker: find where it is on screen, then draw again, bigger and moved
       C.draw3D(ctx, w, h, o.cubies, opts);
-      const at = find(o.focus), p = at ? mid(at) : [w / 2, h / 2];
-      ctx.clearRect(0, 0, w, h * 1.1); hits.length = 0;
+      const at = find(o.focus), p = at ? mid(at.at(0.5)) : [w / 2, h / 2];
+      ctx.clearRect(0, 0, w, h * 1.1); quads.length = 0;
       const fx = w / 2 + (p[0] - w / 2) * o.focus.k, fy = h / 2 + (p[1] - h / 2) * o.focus.k;
       ctx.translate(w / 2, h / 2); ctx.scale(o.zoom, o.zoom); ctx.translate(-fx, -fy);
     }
     C.draw3D(ctx, w, h, o.cubies, opts);
     const unit = Math.min(w, h) * 0.93 * 1.75 / 11;
-    for (const g of o.gold) { // a warm light on single stickers
-      const x = find(g); if (!x || g.a <= 0.01) continue;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // where the edge has to go: a quiet dashed frame on that place, which breathes a little
+    if (o.ghost && o.ghost.a > 0.01 && quads.project) {
+      const pts = o.ghost.place.map(quads.project), dash = unit * 0.16;
+      const path = () => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };
       ctx.save();
-      ctx.beginPath(); x.pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath();
-      ctx.globalAlpha = Math.min(1, g.a);
-      ctx.fillStyle = 'rgba(255,240,170,0.28)'; ctx.fill();
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = 'rgba(12,14,22,0.9)'; ctx.lineWidth = unit * 0.2; ctx.stroke();
-      ctx.shadowColor = '#FFD14A'; ctx.shadowBlur = unit * 0.7;
-      ctx.strokeStyle = '#FFE27A'; ctx.lineWidth = unit * 0.11; ctx.stroke();
+      ctx.globalAlpha = o.ghost.a * (0.7 + 0.3 * o.ghost.beat);
+      ctx.fillStyle = 'rgba(255,61,154,0.16)'; path(); ctx.fill();
+      ctx.setLineDash([dash, dash * 1.1]);
+      ctx.shadowColor = LIGHT; ctx.shadowBlur = unit * 0.35;
+      ctx.strokeStyle = LIGHT; ctx.lineWidth = unit * 0.09; path(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = CORE; ctx.lineWidth = unit * 0.035; path(); ctx.stroke();
       ctx.restore();
     }
-    for (const s of o.sparks) { // a ring of light that opens and fades, with the sound
-      const x = find(s); if (!x) continue;
-      const p = mid(x), r = unit * (0.5 + 1.9 * ease(s.f));
+    // the lights: every group of tiles gets a soft shine and one frame round the whole group
+    for (const g of o.lights) {
+      const tiles = [];
+      for (const s of g.tiles) {
+        if (s.home) { for (const x of quads) if (key(x.c.home) === key(s.home)) tiles.push(x); }
+        else { const x = find(s); if (x) tiles.push(x); }
+      }
+      if (!tiles.length || g.a <= 0.01) continue;
+      const cells = tiles.map((x) => x.at(0.5)), inner = tiles.map((x) => x.at(0.44));
+      const path = (pts) => pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
       ctx.save();
-      ctx.globalAlpha = 1 - s.f;
-      ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(12,14,22,0.55)'; ctx.lineWidth = unit * 0.2; ctx.stroke();
-      ctx.strokeStyle = '#FFE27A'; ctx.lineWidth = unit * 0.1; ctx.stroke();
+      ctx.globalAlpha = g.a;
+      // 1. the tiles themselves get a little brighter, and a band of light passes over them once
+      ctx.save();
+      ctx.beginPath(); for (const q of inner) { path(q); ctx.closePath(); }
+      ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.1 + 0.16 * g.pop).toFixed(3) + ')'; ctx.fillRect(-w, -h, 3 * w, 3 * h);
+      if (g.sheen > 0 && g.sheen < 1) {
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        for (const q of cells) for (const p of q) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+        const span = (x1 - x0) + (y1 - y0), c = x0 + y0 - span * 0.3 + span * 1.6 * ease(g.sheen), wd = span * 0.28;
+        const gr = ctx.createLinearGradient((c - wd) / 2, (c - wd) / 2, (c + wd) / 2, (c + wd) / 2);
+        gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gr; ctx.fillRect(-w, -h, 3 * w, 3 * h);
+      }
+      ctx.restore();
+      // 2. one frame round the group: only the sides that no other tile of the group shares
+      const sides = new Map(), r = (p) => Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2);
+      for (const q of cells) for (let i = 0; i < 4; i++) { const a = q[i], b = q[(i + 1) % 4], k = [r(a), r(b)].sort().join('|'); if (sides.has(k)) sides.get(k).n++; else sides.set(k, { a, b, n: 1 }); }
+      const frame = () => { ctx.beginPath(); for (const s of sides.values()) if (s.n === 1) { ctx.moveTo(s.a[0], s.a[1]); ctx.lineTo(s.b[0], s.b[1]); } };
+      const swell = 1 + 0.9 * g.pop;
+      ctx.shadowColor = LIGHT; ctx.shadowBlur = unit * 0.55 * swell;
+      ctx.strokeStyle = LIGHT; ctx.lineWidth = unit * 0.13 * swell; frame(); ctx.stroke();
+      ctx.shadowBlur = unit * 0.25 * swell; ctx.stroke(); // a second, tighter glow
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = CORE; ctx.lineWidth = unit * 0.05 * (1 + 0.4 * g.pop); frame(); ctx.stroke();
       ctx.restore();
     }
     ctx.restore();
   }
 
   // ---------- the small sounds, made here (no sound files) ----------
-  // each sound: notes of [pitch in Hz, start in seconds, loudness, how long it rings]
-  const SOUNDS = {
-    ding: [[1318.5, 0, 0.5, 0.7], [2637, 0, 0.18, 0.4]],
-    match: [[1046.5, 0, 0.4, 0.5], [1568, 0.13, 0.45, 0.8], [3136, 0.13, 0.12, 0.4]],
-    tee: [[784, 0, 0.3, 0.6], [1046.5, 0.11, 0.3, 0.6], [1318.5, 0.22, 0.35, 1.0]],
-  };
-  let AC = null;
+  // Every sound is worked out as plain numbers, so the player and the recording tool get exactly the same sound.
+  function render(name, rate) {
+    const len = { found: 1.6, match: 1.7, shape: 2.2, click: 0.16, whoosh: 0.6, whooshLong: 1.3 }[name] || 1, n = Math.round(len * rate), out = new Float32Array(n);
+    let seed = 12345; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x3fffffff - 1; };
+    // a soft bell: a tone with a few quieter tones above it that fade faster
+    const bell = (hz, at, gain, ring) => {
+      const i0 = Math.round(at * rate);
+      for (const [mul, g, rr] of [[1, 1, 1], [2, 0.28, 0.55], [3.01, 0.1, 0.35], [4.1, 0.04, 0.2]]) {
+        const k = 6.9 / (ring * rr), w = 2 * Math.PI * hz * mul / rate;
+        for (let i = 0; i0 + i < n; i++) { const t = i / rate; out[i0 + i] += Math.sin(w * i) * gain * g * Math.min(1, t / 0.006) * Math.exp(-k * t); }
+      }
+    };
+    // moving air: soft noise through a filter that opens and closes
+    const air = (gain, lo, hi) => {
+      let low = 0, bandv = 0;
+      for (let i = 0; i < n; i++) {
+        const x = i / n, fc = lo + (hi - lo) * Math.sin(Math.PI * x), fq = 2 * Math.sin(Math.PI * fc / rate), env = Math.pow(Math.sin(Math.PI * x), 2);
+        const high = rnd() - low - 0.9 * bandv; bandv += fq * high; low += fq * bandv;
+        out[i] += bandv * gain * env;
+      }
+    };
+    if (name === 'found') { bell(987.8, 0, 0.26, 1.0); bell(1318.5, 0.11, 0.24, 1.3); } // two notes going up
+    else if (name === 'match') { bell(783.99, 0, 0.2, 0.8); bell(987.77, 0.09, 0.2, 0.9); bell(1174.7, 0.18, 0.2, 1.0); bell(1568, 0.29, 0.22, 1.3); } // a small run up
+    else if (name === 'shape') { for (const hz of [523.25, 659.25, 783.99]) bell(hz, 0, 0.13, 1.9); bell(1046.5, 0.16, 0.15, 1.8); } // a soft chord
+    else if (name === 'click') { // the layer snaps into place: two tiny ticks and a low knock
+      for (const at of [0, 0.022]) { const i0 = Math.round(at * rate); let prev = 0; for (let i = 0; i0 + i < n && i < rate * 0.03; i++) { const v = rnd(), t = i / rate; out[i0 + i] += (v - prev) * 0.32 * Math.exp(-t / 0.004); prev = v; } }
+      for (let i = 0; i < n; i++) { const t = i / rate; out[i] += Math.sin(2 * Math.PI * 170 * t) * 0.3 * Math.exp(-t / 0.028) + Math.sin(2 * Math.PI * 2100 * t) * 0.1 * Math.exp(-t / 0.005); }
+    }
+    else if (name === 'whoosh') air(0.16, 350, 1500);
+    else if (name === 'whooshLong') air(0.13, 250, 1100);
+    return out;
+  }
+  let AC = null; const BUF = {};
   function beep(name) {
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
       if (!AC) AC = new Ctx();
       if (AC.state === 'suspended') AC.resume();
-      const now = AC.currentTime + 0.01;
-      for (const [hz, at, gain, ring] of SOUNDS[name]) {
-        const osc = AC.createOscillator(), g = AC.createGain();
-        osc.type = 'sine'; osc.frequency.value = hz;
-        g.gain.setValueAtTime(0.0001, now + at); g.gain.exponentialRampToValueAtTime(gain * 0.5, now + at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, now + at + ring);
-        osc.connect(g); g.connect(AC.destination);
-        osc.start(now + at); osc.stop(now + at + ring + 0.05);
-      }
+      if (!BUF[name]) { const d = render(name, AC.sampleRate), b = AC.createBuffer(1, d.length, AC.sampleRate); b.getChannelData(0).set(d); BUF[name] = b; }
+      const src = AC.createBufferSource(); src.buffer = BUF[name]; src.connect(AC.destination); src.start();
     } catch (e) { /* no sound on this device: the clip still plays */ }
   }
 
@@ -184,7 +241,7 @@
     }
     function label() {
       const end = st.scene && st.t >= st.scene.length;
-      bPlay.innerHTML = st.playing ? ICON.pause : ICON.play; bPlay.setAttribute('aria-label', tr(st.playing ? 'Pause' : 'Play'));
+      bPlay.innerHTML = st.playing || st.pretend ? ICON.pause : ICON.play; bPlay.setAttribute('aria-label', tr(st.playing ? 'Pause' : 'Play'));
       big.hidden = st.playing || st.t > 0; // the big button only before the clip starts: later it would hide the cube
       bCap.setAttribute('aria-pressed', st.cc ? 'true' : 'false');
     }
@@ -257,8 +314,8 @@
     }, () => { cap.textContent = tr('This part of the app could not be loaded. Check your internet connection and try again.'); cap.hidden = false; });
     label();
     // for the tests and the screen recording: show any moment of the clip
-    open.debug = { seek: (t) => { if (st.playing) pause(); seek(t); }, length: () => (st.scene ? st.scene.length : 0), state: st, play, pause };
+    open.debug = { seek: (t) => { if (st.playing) pause(); st.pretend = true; seek(t); }, length: () => (st.scene ? st.scene.length : 0), state: st, play, pause };
     return open;
   }
-  window.TTClip = { open: openClip, close, has: (id) => !!SCENES[id], current: () => open, SOUNDS };
+  window.TTClip = { open: openClip, close, has: (id) => !!SCENES[id], current: () => open, render };
 })();
