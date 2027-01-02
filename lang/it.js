@@ -4449,5 +4449,17 @@ window.TT_LANG = {
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "L'angolo è in alto. Il suo spigolo è bloccato nello slot all'angolo opposto del cubo.",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "Lo spigolo è in alto. Il suo angolo è bloccato in basso, in uno slot proprio accanto a quello dove va la coppia.",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "Lo spigolo è in alto. Il suo angolo è bloccato in basso, nello slot all'angolo opposto del cubo.",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Lo slot con il pezzo bloccato deve essere ancora aperto. Gli adesivi grigi non contano: sul tuo cubo possono essere diversi."
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Lo slot con il pezzo bloccato deve essere ancora aperto. Gli adesivi grigi non contano: sul tuo cubo possono essere diversi.",
+ "Expert F2L": "F2L esperto",
+ "When both pieces of a pair sit in slots.": "Quando i due pezzi di una coppia sono negli slot.",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.": "Qui i due pezzi della tua coppia sono negli slot, e almeno uno è nel posto sbagliato. Un algoritmo li tira fuori e inserisce la coppia. Funziona solo se un altro slot è ancora aperto: la sua coppia non è ancora dentro. 17 casi. Sono quelli facili, non tutti i casi di questo tipo. Impara prima F2L avanzato. Per esperti.",
+ "Corner solved, edge in another slot": "Angolo risolto, spigolo in un altro slot",
+ "Pair in another slot": "Coppia in un altro slot",
+ "Edge flipped, corner in the next slot": "Spigolo capovolto, angolo nello slot accanto",
+ "Corner turned, edge in the next slot": "Angolo ruotato, spigolo nello slot accanto",
+ "The corner is already in its place. Its edge sits in another slot.": "L'angolo è già al suo posto. Il suo spigolo è in un altro slot.",
+ "The corner and the edge are already joined, but they sit together in another slot.": "L'angolo e lo spigolo sono già una coppia, ma sono insieme in un altro slot.",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.": "Lo spigolo è nel suo slot, ma capovolto. Il suo angolo è in basso, nello slot accanto.",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.": "L'angolo è nel suo slot, ma ruotato. Il suo spigolo è nello slot accanto.",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different.": "Quell'altro slot deve essere ancora aperto. Gli adesivi grigi non contano: sul tuo cubo possono essere diversi."
 };

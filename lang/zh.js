@@ -4449,5 +4449,17 @@ window.TT_LANG = {
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "角块在顶层。它的棱块卡在魔方对角的那个槽里。",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "棱块在顶层。它的角块卡在下面的一个槽里，这个槽就在这一对该去的槽旁边。",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "棱块在顶层。它的角块卡在下面，在魔方对角的那个槽里。",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "卡着块的那个槽必须还空着。灰色贴纸不用管：你魔方上的可能不一样。"
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "卡着块的那个槽必须还空着。灰色贴纸不用管：你魔方上的可能不一样。",
+ "Expert F2L": "高手 F2L",
+ "When both pieces of a pair sit in slots.": "一对的两个块都在槽里的时候用。",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.": "这里，一对的两个块都在槽里，至少有一个位置不对。一个公式把它们拿出来，再把这一对放进去。只有另一个槽还空着的时候才能用：那个槽自己的一对还没有放进去。共 17 种情况。这些是容易的，不是这一类的全部情况。请先学进阶 F2L。适合高手。",
+ "Corner solved, edge in another slot": "角块已还原，棱块在别的槽里",
+ "Pair in another slot": "一对在别的槽里",
+ "Edge flipped, corner in the next slot": "棱块翻转，角块在旁边的槽里",
+ "Corner turned, edge in the next slot": "角块扭转，棱块在旁边的槽里",
+ "The corner is already in its place. Its edge sits in another slot.": "角块已经在自己的位置。它的棱块在别的槽里。",
+ "The corner and the edge are already joined, but they sit together in another slot.": "角块和棱块已经配成一对，但它们一起在别的槽里。",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.": "棱块在自己的槽里，但是翻转了。它的角块在旁边那个槽的下面。",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.": "角块在自己的槽里，但是扭转了。它的棱块在旁边的槽里。",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different.": "另一个槽必须还空着。灰色贴纸不用管：你魔方上的可能不一样。"
 };

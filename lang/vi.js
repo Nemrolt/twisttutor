@@ -4449,5 +4449,17 @@ window.TT_LANG = {
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "Góc ở mặt trên. Cạnh của nó bị kẹt trong khe ở góc đối diện của khối.",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "Cạnh ở mặt trên. Góc của nó bị kẹt ở dưới, trong một khe ngay bên cạnh khe mà cặp phải vào.",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "Cạnh ở mặt trên. Góc của nó bị kẹt ở dưới, trong khe ở góc đối diện của khối.",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Khe có mảnh bị kẹt phải còn trống. Các ô xám không quan trọng: trên khối của bạn chúng có thể trông khác."
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Khe có mảnh bị kẹt phải còn trống. Các ô xám không quan trọng: trên khối của bạn chúng có thể trông khác.",
+ "Expert F2L": "F2L cao thủ",
+ "When both pieces of a pair sit in slots.": "Khi cả hai mảnh của một cặp đều nằm trong khe.",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.": "Ở đây cả hai mảnh của cặp đều nằm trong khe, và ít nhất một mảnh nằm sai chỗ. Một công thức lấy chúng ra và đặt cặp vào chỗ. Nó chỉ dùng được khi một khe khác còn trống: cặp của khe đó chưa vào. 17 trường hợp. Đây là các trường hợp dễ, không phải tất cả các trường hợp loại này. Hãy học F2L nâng cao trước. Dành cho cao thủ.",
+ "Corner solved, edge in another slot": "Góc đã đúng, cạnh ở khe khác",
+ "Pair in another slot": "Cặp nằm ở khe khác",
+ "Edge flipped, corner in the next slot": "Cạnh bị lật, góc ở khe bên cạnh",
+ "Corner turned, edge in the next slot": "Góc bị xoay, cạnh ở khe bên cạnh",
+ "The corner is already in its place. Its edge sits in another slot.": "Góc đã ở đúng chỗ. Cạnh của nó nằm trong một khe khác.",
+ "The corner and the edge are already joined, but they sit together in another slot.": "Góc và cạnh đã ghép thành cặp, nhưng chúng nằm cùng nhau trong một khe khác.",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.": "Cạnh ở trong khe của nó, nhưng bị lật. Góc của nó nằm ở dưới, trong khe bên cạnh.",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.": "Góc ở trong khe của nó, nhưng bị xoay. Cạnh của nó nằm trong khe bên cạnh.",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different.": "Khe kia phải còn trống. Các ô xám không quan trọng: trên khối của bạn chúng có thể trông khác."
 };

@@ -4449,5 +4449,17 @@ window.TT_LANG = {
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "コーナーは上にあります。そのエッジは、キューブの反対がわの角のスロットに入っています。",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "エッジは上にあります。そのコーナーは、ペアが入るスロットのすぐとなりのスロットの下に入っています。",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "エッジは上にあります。そのコーナーは、キューブの反対がわの角のスロットの下に入っています。",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "ピースが入っているスロットは、まだ空いていなければいけません。灰色のシールは気にしなくてだいじょうぶです。キューブではちがって見えるかもしれません。"
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "ピースが入っているスロットは、まだ空いていなければいけません。灰色のシールは気にしなくてだいじょうぶです。キューブではちがって見えるかもしれません。",
+ "Expert F2L": "エキスパートF2L",
+ "When both pieces of a pair sit in slots.": "ペアのピースが、ふたつともスロットに入っているときに使います。",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.": "ここでは、ペアのピースがふたつともスロットに入っていて、少なくともひとつは場所がちがいます。ひとつの手順で取り出して、ペアを入れます。使えるのは、べつのスロットがひとつ、まだ空いているときだけです。つまり、そのスロットのペアがまだ入っていないときです。17ケースあります。これはかんたんなケースで、この種類のぜんぶではありません。さきに上級F2Lをおぼえましょう。上級者向けです。",
+ "Corner solved, edge in another slot": "コーナーは完成、エッジがべつのスロット",
+ "Pair in another slot": "ペアがべつのスロットにある",
+ "Edge flipped, corner in the next slot": "エッジが反転、コーナーがとなりのスロット",
+ "Corner turned, edge in the next slot": "コーナーがねじれ、エッジがとなりのスロット",
+ "The corner is already in its place. Its edge sits in another slot.": "コーナーは、もう自分の場所にあります。そのエッジは、べつのスロットに入っています。",
+ "The corner and the edge are already joined, but they sit together in another slot.": "コーナーとエッジは、もうペアになっています。でも、いっしょにべつのスロットに入っています。",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.": "エッジは自分のスロットにありますが、反転しています。そのコーナーは、となりのスロットの下に入っています。",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.": "コーナーは自分のスロットにありますが、ねじれています。そのエッジは、となりのスロットに入っています。",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different.": "そのべつのスロットは、まだ空いていなければいけません。灰色のシールは気にしなくてだいじょうぶです。キューブではちがって見えるかもしれません。"
 };

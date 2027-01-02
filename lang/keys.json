@@ -6525,5 +6525,17 @@
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different."
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.",
+ "Expert F2L",
+ "When both pieces of a pair sit in slots.",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.",
+ "Corner solved, edge in another slot",
+ "Pair in another slot",
+ "Edge flipped, corner in the next slot",
+ "Corner turned, edge in the next slot",
+ "The corner is already in its place. Its edge sits in another slot.",
+ "The corner and the edge are already joined, but they sit together in another slot.",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different."
 ]

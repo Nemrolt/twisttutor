@@ -4449,5 +4449,17 @@ window.TT_LANG = {
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "O canto está no topo. A aresta dele está presa no slot do canto oposto do cubo.",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "A aresta está no topo. O canto dela está preso embaixo, em um slot bem ao lado do slot onde o par deve ficar.",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "A aresta está no topo. O canto dela está preso embaixo, no slot do canto oposto do cubo.",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "O slot com a peça presa ainda precisa estar aberto. Adesivos cinza não importam: no seu cubo eles podem parecer diferentes."
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "O slot com a peça presa ainda precisa estar aberto. Adesivos cinza não importam: no seu cubo eles podem parecer diferentes.",
+ "Expert F2L": "Expert F2L",
+ "When both pieces of a pair sit in slots.": "Quando as duas peças de um par estão em slots.",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.": "Aqui as duas peças do seu par estão em slots, e pelo menos uma está no lugar errado. Um algoritmo tira as peças e coloca o par. Ele só funciona se outro slot ainda estiver aberto: o par dele ainda não entrou. 17 casos. São os fáceis, não todos os casos deste tipo. Aprenda o F2L avançado primeiro. Para especialistas.",
+ "Corner solved, edge in another slot": "Canto resolvido, aresta em outro slot",
+ "Pair in another slot": "Par em outro slot",
+ "Edge flipped, corner in the next slot": "Aresta virada, canto no slot ao lado",
+ "Corner turned, edge in the next slot": "Canto girado, aresta no slot ao lado",
+ "The corner is already in its place. Its edge sits in another slot.": "O canto já está no lugar. A aresta dele está em outro slot.",
+ "The corner and the edge are already joined, but they sit together in another slot.": "O canto e a aresta já estão juntos, mas estão em outro slot.",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.": "A aresta está no slot dela, mas virada. O canto dela está embaixo, no slot ao lado.",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.": "O canto está no slot dele, mas girado. A aresta dele está no slot ao lado.",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different.": "Esse outro slot ainda precisa estar aberto. Adesivos cinza não importam: no seu cubo eles podem parecer diferentes."
 };

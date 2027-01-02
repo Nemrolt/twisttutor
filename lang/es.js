@@ -4449,5 +4449,17 @@ window.TT_LANG = {
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "La esquina está arriba. Su arista está atrapada en el hueco de la esquina opuesta del cubo.",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "La arista está arriba. Su esquina está atrapada abajo, en un hueco justo al lado del hueco donde va el par.",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "La arista está arriba. Su esquina está atrapada abajo, en el hueco de la esquina opuesta del cubo.",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "El hueco con la pieza atrapada tiene que seguir abierto. Las pegatinas grises no importan: en tu cubo pueden verse distintas."
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "El hueco con la pieza atrapada tiene que seguir abierto. Las pegatinas grises no importan: en tu cubo pueden verse distintas.",
+ "Expert F2L": "F2L experto",
+ "When both pieces of a pair sit in slots.": "Cuando las dos piezas de un par están en huecos.",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.": "Aquí las dos piezas de tu par están en huecos, y al menos una está en el sitio equivocado. Un algoritmo las saca y coloca el par. Solo sirve si otro hueco sigue abierto: su propio par aún no está dentro. 17 casos. Son los fáciles, no todos los casos de este tipo. Aprende primero F2L avanzado. Para expertos.",
+ "Corner solved, edge in another slot": "Esquina resuelta, arista en otro hueco",
+ "Pair in another slot": "Par en otro hueco",
+ "Edge flipped, corner in the next slot": "Arista girada, esquina en el hueco de al lado",
+ "Corner turned, edge in the next slot": "Esquina girada, arista en el hueco de al lado",
+ "The corner is already in its place. Its edge sits in another slot.": "La esquina ya está en su sitio. Su arista está en otro hueco.",
+ "The corner and the edge are already joined, but they sit together in another slot.": "La esquina y la arista ya están juntas, pero están en otro hueco.",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.": "La arista está en su propio hueco, pero girada. Su esquina está abajo, en el hueco de al lado.",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.": "La esquina está en su propio hueco, pero girada. Su arista está en el hueco de al lado.",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different.": "Ese otro hueco tiene que seguir abierto. Las pegatinas grises no importan: en tu cubo pueden verse distintas."
 };

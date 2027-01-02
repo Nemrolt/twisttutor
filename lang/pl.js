@@ -4449,5 +4449,17 @@ window.TT_LANG = {
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "Róg jest na górze. Jego krawędź utknęła w slocie w przeciwległym rogu kostki.",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "Krawędź jest na górze. Jej róg utknął na dole, w slocie tuż obok slotu, do którego należy para.",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "Krawędź jest na górze. Jej róg utknął na dole, w slocie w przeciwległym rogu kostki.",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Slot z elementem, który utknął, musi być jeszcze otwarty. Szare naklejki nie są ważne: na twojej kostce mogą wyglądać inaczej."
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Slot z elementem, który utknął, musi być jeszcze otwarty. Szare naklejki nie są ważne: na twojej kostce mogą wyglądać inaczej.",
+ "Expert F2L": "Expert F2L",
+ "When both pieces of a pair sit in slots.": "Gdy oba elementy pary siedzą w slotach.",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.": "Tutaj oba elementy twojej pary siedzą w slotach, a co najmniej jeden jest w złym miejscu. Jeden algorytm wyjmuje je i wkłada parę. Działa tylko wtedy, gdy inny slot jest jeszcze otwarty: jego własnej pary jeszcze tam nie ma. 17 przypadków. To te łatwe, nie wszystkie przypadki tego rodzaju. Najpierw naucz się Advanced F2L. Dla ekspertów.",
+ "Corner solved, edge in another slot": "Róg ułożony, krawędź w innym slocie",
+ "Pair in another slot": "Para w innym slocie",
+ "Edge flipped, corner in the next slot": "Krawędź odwrócona, róg w slocie obok",
+ "Corner turned, edge in the next slot": "Róg obrócony, krawędź w slocie obok",
+ "The corner is already in its place. Its edge sits in another slot.": "Róg jest już na swoim miejscu. Jego krawędź siedzi w innym slocie.",
+ "The corner and the edge are already joined, but they sit together in another slot.": "Róg i krawędź są już parą, ale siedzą razem w innym slocie.",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.": "Krawędź jest w swoim slocie, ale odwrócona. Jej róg siedzi na dole, w slocie obok.",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.": "Róg jest w swoim slocie, ale obrócony. Jego krawędź siedzi w slocie obok.",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different.": "Ten inny slot musi być jeszcze otwarty. Szare naklejki nie są ważne: na twojej kostce mogą wyglądać inaczej."
 };

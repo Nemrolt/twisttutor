@@ -4449,5 +4449,17 @@ window.TT_LANG = {
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "कॉर्नर ऊपर है। उसका एज क्यूब के उलटे कोने वाले स्लॉट में फँसा है।",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "एज ऊपर है। उसका कॉर्नर नीचे, उस स्लॉट के ठीक बगल वाले स्लॉट में फँसा है जहाँ जोड़ी को जाना है।",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "एज ऊपर है। उसका कॉर्नर नीचे, क्यूब के उलटे कोने वाले स्लॉट में फँसा है।",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "जिस स्लॉट में पीस फँसा है, वह अभी खुला होना चाहिए। धूसर स्टिकर मायने नहीं रखते: आपके क्यूब पर वे अलग दिख सकते हैं।"
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "जिस स्लॉट में पीस फँसा है, वह अभी खुला होना चाहिए। धूसर स्टिकर मायने नहीं रखते: आपके क्यूब पर वे अलग दिख सकते हैं।",
+ "Expert F2L": "एक्सपर्ट F2L",
+ "When both pieces of a pair sit in slots.": "जब जोड़ी के दोनों पीस स्लॉट में बैठे हों।",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.": "यहाँ आपकी जोड़ी के दोनों पीस स्लॉट में बैठे हैं, और कम से कम एक ग़लत जगह पर है। एक एल्गोरिदम उन्हें बाहर निकालता है और जोड़ी को अंदर डालता है। यह तभी काम करता है जब कोई दूसरा स्लॉट अभी खुला हो: उसकी अपनी जोड़ी अभी अंदर नहीं गई है। 17 केस। ये आसान वाले हैं, इस तरह के सारे केस नहीं। पहले एडवांस्ड F2L सीखें। एक्सपर्ट के लिए।",
+ "Corner solved, edge in another slot": "कॉर्नर सही, एज दूसरे स्लॉट में",
+ "Pair in another slot": "जोड़ी दूसरे स्लॉट में",
+ "Edge flipped, corner in the next slot": "एज पलटा हुआ, कॉर्नर बगल के स्लॉट में",
+ "Corner turned, edge in the next slot": "कॉर्नर घूमा हुआ, एज बगल के स्लॉट में",
+ "The corner is already in its place. Its edge sits in another slot.": "कॉर्नर पहले से अपनी जगह पर है। उसका एज किसी दूसरे स्लॉट में बैठा है।",
+ "The corner and the edge are already joined, but they sit together in another slot.": "कॉर्नर और एज पहले से जुड़े हैं, पर दोनों साथ में किसी दूसरे स्लॉट में बैठे हैं।",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.": "एज अपने ही स्लॉट में है, पर पलटा हुआ। उसका कॉर्नर नीचे, बगल के स्लॉट में बैठा है।",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.": "कॉर्नर अपने ही स्लॉट में है, पर घूमा हुआ। उसका एज बगल के स्लॉट में बैठा है।",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different.": "वह दूसरा स्लॉट अभी खुला होना चाहिए। धूसर स्टिकर मायने नहीं रखते: आपके क्यूब पर वे अलग दिख सकते हैं।"
 };

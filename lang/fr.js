@@ -4449,5 +4449,17 @@ window.TT_LANG = {
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "Le coin est en haut. Son arête est coincée dans l'emplacement du coin opposé du cube.",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "L'arête est en haut. Son coin est coincé en bas, dans un emplacement juste à côté de celui où va la paire.",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "L'arête est en haut. Son coin est coincé en bas, dans l'emplacement du coin opposé du cube.",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "L'emplacement avec la pièce coincée doit être encore ouvert. Les autocollants gris ne comptent pas : sur ton cube, ils peuvent être différents."
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "L'emplacement avec la pièce coincée doit être encore ouvert. Les autocollants gris ne comptent pas : sur ton cube, ils peuvent être différents.",
+ "Expert F2L": "F2L expert",
+ "When both pieces of a pair sit in slots.": "Quand les deux pièces d'une paire sont dans des emplacements.",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.": "Ici, les deux pièces de ta paire sont dans des emplacements, et au moins une est au mauvais endroit. Un algorithme les sort et place la paire. Il marche seulement si un autre emplacement est encore ouvert : sa propre paire n'est pas encore placée. 17 cas. Ce sont les cas faciles, pas tous les cas de ce type. Apprends d'abord F2L avancé. Pour les experts.",
+ "Corner solved, edge in another slot": "Coin résolu, arête dans un autre emplacement",
+ "Pair in another slot": "Paire dans un autre emplacement",
+ "Edge flipped, corner in the next slot": "Arête retournée, coin dans l'emplacement d'à côté",
+ "Corner turned, edge in the next slot": "Coin tourné, arête dans l'emplacement d'à côté",
+ "The corner is already in its place. Its edge sits in another slot.": "Le coin est déjà à sa place. Son arête est dans un autre emplacement.",
+ "The corner and the edge are already joined, but they sit together in another slot.": "Le coin et l'arête forment déjà une paire, mais ils sont ensemble dans un autre emplacement.",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.": "L'arête est dans son propre emplacement, mais retournée. Son coin est en bas, dans l'emplacement d'à côté.",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.": "Le coin est dans son propre emplacement, mais tourné. Son arête est dans l'emplacement d'à côté.",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different.": "Cet autre emplacement doit être encore ouvert. Les autocollants gris ne comptent pas : sur ton cube, ils peuvent être différents."
 };

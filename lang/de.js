@@ -4449,5 +4449,17 @@ window.TT_LANG = {
  "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "Die Ecke ist oben. Ihre Kante steckt im Slot an der gegenüberliegenden Ecke des Würfels.",
  "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "Die Kante ist oben. Ihre Ecke steckt unten in einem Slot direkt neben dem Slot, in den das Paar gehört.",
  "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "Die Kante ist oben. Ihre Ecke steckt unten im Slot an der gegenüberliegenden Ecke des Würfels.",
- "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Der Slot mit dem festsitzenden Teil muss noch offen sein. Graue Sticker sind egal: Auf deinem Würfel können sie anders aussehen."
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Der Slot mit dem festsitzenden Teil muss noch offen sein. Graue Sticker sind egal: Auf deinem Würfel können sie anders aussehen.",
+ "Expert F2L": "Expert F2L",
+ "When both pieces of a pair sit in slots.": "Wenn beide Teile eines Paars in Slots sitzen.",
+ "Here both pieces of your pair sit in slots, and at least one of them is in the wrong place. One algorithm takes them out and puts the pair in. It only works when one other slot is still open: its own pair is not in yet. 17 cases. These are the easy ones, not every case of this kind. Learn Advanced F2L first. For experts.": "Hier sitzen beide Teile deines Paars in Slots, und mindestens eines ist am falschen Platz. Ein Algorithmus holt sie heraus und setzt das Paar ein. Das geht nur, wenn ein anderer Slot noch offen ist: Sein eigenes Paar ist noch nicht drin. 17 Fälle. Das sind die leichten, nicht alle Fälle dieser Art. Lerne zuerst Advanced F2L. Für Profis.",
+ "Corner solved, edge in another slot": "Ecke gelöst, Kante in einem anderen Slot",
+ "Pair in another slot": "Paar in einem anderen Slot",
+ "Edge flipped, corner in the next slot": "Kante verdreht, Ecke im Slot daneben",
+ "Corner turned, edge in the next slot": "Ecke verdreht, Kante im Slot daneben",
+ "The corner is already in its place. Its edge sits in another slot.": "Die Ecke ist schon an ihrem Platz. Ihre Kante sitzt in einem anderen Slot.",
+ "The corner and the edge are already joined, but they sit together in another slot.": "Die Ecke und die Kante sind schon ein Paar, aber sie sitzen zusammen in einem anderen Slot.",
+ "The edge is in its own slot, but flipped. Its corner sits at the bottom of the slot next to it.": "Die Kante ist in ihrem eigenen Slot, aber verdreht. Ihre Ecke sitzt unten im Slot daneben.",
+ "The corner is in its own slot, but turned. Its edge sits in the slot next to it.": "Die Ecke ist in ihrem eigenen Slot, aber verdreht. Ihre Kante sitzt im Slot daneben.",
+ "That other slot must still be open. Grey stickers do not matter: on your cube they may look different.": "Dieser andere Slot muss noch offen sein. Graue Sticker sind egal: Auf deinem Würfel können sie anders aussehen."
 };
