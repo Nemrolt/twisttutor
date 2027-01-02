@@ -33,12 +33,14 @@
       const found = A.t1 + 0.05, zoomIn = A.t1, zoomOut = A.t1 + 2.0, zoomEnd = A.t1 + 2.7;
       const turn0 = q.turn + 0.85, turn1 = Math.max(q.match + 0.35, turn0 + 1.8), match = turn1 + 0.14, centre = Math.max(q.centre, match + 0.2);
       const cam = [[0, -0.6, 0.5], [A.t0, -0.6, 0.5], [q.noyellow, 0.75, 0.55], [zoomEnd, 0.75, 0.55], [B.t0 + 0.8, -0.5, 0.5], [Cn.t0, -0.5, 0.5], [Cn.t0 + 1.7, 0, 0.22], [T.length, 0, 0.22]];
+      // while the top turns it ticks like an old machine: one tick for every sixth of the way (the turn is slow at both ends, so are the ticks)
+      const ticks = [1, 2, 3, 4, 5].map((k) => { const f = k / 6, x = f < 0.5 ? Math.sqrt(f / 2) : 1 - Math.sqrt((1 - f) / 2); return { t: turn0 + (turn1 - turn0) * x, name: 'tick' }; });
       return {
         length: T.length,
-        sounds: [{ t: A.t0, name: 'whooshLong' }, { t: zoomIn, name: 'whoosh' }, { t: found + 0.25, name: 'found' }, { t: zoomEnd, name: 'whoosh' },
+        sounds: [...ticks, { t: A.t0, name: 'whooshLong' }, { t: zoomIn, name: 'whoosh' }, { t: found + 0.25, name: 'found' }, { t: zoomEnd, name: 'whoosh' },
           { t: turn1 - 0.03, name: 'click' }, { t: match, name: 'match' }, { t: Cn.t0, name: 'whooshLong' }, { t: q.tee, name: 'shape' }],
         at(t) {
-          const o = { cubies: t >= turn1 ? end : start, anim: null, lights: [], ghost: null, black: !!look.black, soft: !!look.soft };
+          const o = { cubies: t >= turn1 ? end : start, anim: null, lights: [], ghost: null, black: !!look.black, soft: look.soft !== false };
           let i = 0; while (i < cam.length - 2 && t >= cam[i + 1][0]) i++;
           const f = ramp(t, cam[i][0], cam[i + 1][0]);
           o.yaw = cam[i][1] + (cam[i + 1][1] - cam[i][1]) * f; o.pitch = cam[i][2] + (cam[i + 1][2] - cam[i][2]) * f;
@@ -50,21 +52,18 @@
           if (t >= turn0 && t < turn1) o.anim = { axis: mv.axis, layers: mv.layers, angle: mv.q * Math.PI / 2 * g };
           const way = Math.min(ramp(t, q.turn, q.turn + 0.5), 1 - ramp(t, turn1 - 0.35, turn1 - 0.05));
           if (way > 0.01) o.ghost = { place: SLOT_UF, a: way, beat: 0.5 + 0.5 * Math.sin((t - q.turn) * 5) };
-          // what stays bright: first the top layer, then only the edge, the top again while it turns, at the end only the T
-          const top = Math.max(band(t, q.top, q.noyellow, 0.3), 0.75 * band(t, q.turn, turn1, 0.4)), one = band(t, q.noyellow, zoomOut, 0.5), shape = ramp(t, q.tee, q.tee + 0.4);
-          const teeKeys = tee.map(key);
-          o.dim = (c, d) => Math.max(c.pos[1] === 1 ? 0 : 0.62 * top, key(c.home) === key(edge) ? 0 : 0.66 * one, d === F && teeKeys.includes(key(c.pos)) ? 0 : 0.62 * shape);
-          if (look.black) { // the other look: every tile that is not in use right now is deep black, from the first highlight to the end
-            const isEdge = (c) => key(c.home) === key(edge), mid = (c, d) => d === F && key(c.pos) === '0,0,1';
-            const ph = [[q.top, q.noyellow, (c) => c.pos[1] === 1], [q.noyellow, q.turn, isEdge], [q.turn, turn1, (c, d) => c.pos[1] === 1 || mid(c, d)],
-              [turn1, q.tee - 0.1, (c, d) => isEdge(c) || mid(c, d)], [q.tee - 0.1, 1e9, (c, d) => d === F && teeKeys.includes(key(c.pos))]].map((p) => [band(t, p[0], p[1], 0.35), p[2]]);
-            o.dim = (c, d) => { let all = 0, lit = 0; for (const [s, keep] of ph) { all += s; if (keep(c, d)) lit += s; } return Math.max(0, Math.min(1, all) - Math.min(1, lit)); };
-          }
+          // what stays bright: the top layer, then only the edge, the top layer and the front centre while it turns, the edge and that centre
+          // at the match, at the end only the T. Each part starts exactly while the one before ends, so a tile that is dark in both
+          // stays dark in between (nothing gets bright again for a moment). From the first highlight on the rest stays dimmed to the end.
+          const teeKeys = tee.map(key), isEdge = (c) => key(c.home) === key(edge), mid = (c, d) => d === F && key(c.pos) === '0,0,1', depth = look.black ? 1 : 0.64;
+          const ph = [[q.top, q.noyellow, (c) => c.pos[1] === 1], [q.noyellow, q.turn, isEdge], [q.turn, turn1, (c, d) => c.pos[1] === 1 || mid(c, d)],
+            [turn1, q.tee - 0.1, (c, d) => isEdge(c) || mid(c, d)], [q.tee - 0.1, 1e9, (c, d) => d === F && teeKeys.includes(key(c.pos))]].map((p) => [band(t, p[0], p[1], 0.35), p[2]]);
+          o.dim = (c, d) => { let all = 0, lit = 0; for (const [s, keep] of ph) { all += s; if (keep(c, d)) lit += s; } return depth * Math.max(0, Math.min(1, all) - Math.min(1, lit)); };
           // the edge is lit from the moment it is found until it has arrived
-          const eA = Math.min(ramp(t, q.noyellow, q.noyellow + 0.35), 1 - ramp(t, turn1, turn1 + 0.3));
+          const eA = Math.min(ramp(t, q.noyellow, q.noyellow + 0.35), 1 - ramp(t, turn1 + 0.25, turn1 + 0.6)); // it goes only after the frame of the match is fully there
           if (eA > 0.01) o.lights.push({ tiles: [{ home: edge }], a: eA, pop: Math.max(pop(t, found + 0.25), 0.6 * pop(t, found + 0.95)), sheen: clamp((t - found - 0.25) / 0.8) });
           // the match: the front colour of the edge, then the centre below it joins the same frame
-          const mA = Math.min(ramp(t, turn1, turn1 + 0.25), 1 - ramp(t, q.tee - 0.1, q.tee + 0.3));
+          const mA = Math.min(ramp(t, turn1, turn1 + 0.25), 1 - ramp(t, q.tee + 0.3, q.tee + 0.7)); // it goes only after the frame of the T is fully there
           if (mA > 0.01) o.lights.push({ tiles: t >= centre ? [{ pos: [0, 1, 1], d: F }, { pos: [0, 0, 1], d: F }] : [{ pos: [0, 1, 1], d: F }], a: mA, pop: Math.max(pop(t, match), pop(t, centre)), sheen: clamp((t - centre) / 0.8) });
           // the upside-down T: one frame round all five tiles
           if (t >= q.tee - 0.1) o.lights.push({ tiles: tee.map((p) => ({ pos: p, d: F })), a: ramp(t, q.tee - 0.1, q.tee + 0.3), pop: pop(t, q.tee), sheen: clamp((t - q.tee) / 1.0) });
@@ -170,7 +169,7 @@
   // ---------- the small sounds, made here (no sound files) ----------
   // Every sound is worked out as plain numbers, so the player and the recording tool get exactly the same sound.
   function render(name, rate) {
-    const len = { found: 1.6, match: 1.7, shape: 2.2, click: 0.16, whoosh: 0.6, whooshLong: 1.3 }[name] || 1, n = Math.round(len * rate), out = new Float32Array(n);
+    const len = { tick: 0.09, found: 1.6, match: 1.7, shape: 2.2, click: 0.16, whoosh: 0.6, whooshLong: 1.3 }[name] || 1, n = Math.round(len * rate), out = new Float32Array(n);
     let seed = 12345; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x3fffffff - 1; };
     // a soft bell: a tone with a few quieter tones above it that fade faster
     const bell = (hz, at, gain, ring) => {
@@ -195,6 +194,9 @@
     else if (name === 'click') { // the layer snaps into place: two tiny ticks and a low knock
       for (const at of [0, 0.022]) { const i0 = Math.round(at * rate); let prev = 0; for (let i = 0; i0 + i < n && i < rate * 0.03; i++) { const v = rnd(), t = i / rate; out[i0 + i] += (v - prev) * 0.32 * Math.exp(-t / 0.004); prev = v; } }
       for (let i = 0; i < n; i++) { const t = i / rate; out[i] += Math.sin(2 * Math.PI * 170 * t) * 0.3 * Math.exp(-t / 0.028) + Math.sin(2 * Math.PI * 2100 * t) * 0.1 * Math.exp(-t / 0.005); }
+    }
+    else if (name === 'tick') { // one tooth of a ratchet: a short dry tick with a little wooden body
+      let prev = 0; for (let i = 0; i < n; i++) { const v = rnd(), t = i / rate; out[i] += (v - prev) * 0.2 * Math.exp(-t / 0.003) + Math.sin(2 * Math.PI * 1250 * t) * 0.13 * Math.exp(-t / 0.007) + Math.sin(2 * Math.PI * 320 * t) * 0.12 * Math.exp(-t / 0.012); prev = v; }
     }
     else if (name === 'whoosh') air(0.16, 350, 1500);
     else if (name === 'whooshLong') air(0.13, 250, 1100);
@@ -325,7 +327,7 @@
     const load = (lang) => fetch(base + lang + '.json').then((r) => { if (!r.ok) throw new Error('no clip'); return r.json(); });
     (a.timing ? Promise.resolve(a.timing) : load(a.lang || 'en').catch(() => load('en'))).then((T) => {
       if (st.shut) return;
-      let look = a.look || {}; try { const l = localStorage.getItem('tt-clip-look') || ''; if (l) look = { black: /black/.test(l), soft: /soft/.test(l) }; } catch (e) { /* blocked */ } // tt-clip-look: only for comparing looks while testing
+      let look = a.look || {}; try { const l = localStorage.getItem('tt-clip-look') || ''; if (l) look = { black: /black/.test(l), soft: !/solid/.test(l) }; } catch (e) { /* blocked */ } // tt-clip-look: only for comparing looks while testing
       st.T = T; st.scene = SCENES[a.id](T, a.pic, look);
       note.textContent = T.standIn ? 'Test voice: this is the computer voice. The real voice comes later.' : '';
       note.hidden = !T.standIn;
