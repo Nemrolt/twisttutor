@@ -5598,6 +5598,7 @@ row.appendChild(b);
 if (own) return;
 $('list').classList.toggle('choosing', listView && !!pageOf(set));
 document.body.classList.toggle('learnpick', listView && !!pageOf(set) && !(bootQuiet && location.hash)); // (an old # link opens its own screen right after)
+if (document.body.classList.contains('learnpick')) $('courseend').textContent = ''; // a puzzle's own page is no course step: no "Did it work?" bar left over from the step before
 if (COURSES.includes(set)) { buildCoursePicker(set, pick); return; }
 if (!ALGSETS.includes(set)) return;
 buildSetPicker(set, pick);

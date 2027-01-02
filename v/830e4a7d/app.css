@@ -1317,6 +1317,7 @@ body.learnpick #list #setpick small { display: block; }
 
 /* ---------- an open course: one page that scrolls. All steps in a row on top, the step's text on the left, the 3D cube stays in view on the right ---------- */
 #steprail, #steprail:empty, #casetabs:empty, #courseend:empty { display: none !important; }
+body.learnpick #courseend, body.page #courseend { display: none !important; } /* a puzzle's own page or a page like Home is no course step: no "Did it work?" bar there */
 body.flow #steprail:not(:empty) { display: block !important; }
 body.flow { height: auto; min-height: 100%; overflow: visible; overscroll-behavior: auto; }
 body.flow > main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 64px; align-content: start; flex: 1 0 auto; width: 100%; max-width: 1320px; height: auto; min-height: 100vh; margin: 0 auto; padding: 0 32px; }
