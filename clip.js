@@ -73,6 +73,78 @@
     },
   };
 
+  // ---------- scenes made of "shots": one move per shot, shown from a fitting side ----------
+  // A shot starts from the solved cube (the picture fades from one shot to the next, like a cut in a film). Its parts, all optional but mv:
+  //   { t0, t1, mv, d: the side that turns (its number), label: the letter shown in the corner, before: the letter shown before tFace,
+  //     tFace: when the side lights up, tTurn + dur: the slow turn, row + rowD: the three tiles the voice talks about ("its top"),
+  //     cam(t): [yaw, pitch], quiet: the side is lit from the start (no bell) }
+  function shotScene(T, shots) {
+    const base = C.solved(3), sounds = [];
+    shots.forEach((s, i) => {
+      s.end = C.clone(base); C.applyMove(s.end, s.mv);
+      s.first = i === 0; s.last = i === shots.length - 1;
+      s.inLayer = (c) => s.mv.layers.indexOf(c.pos[s.mv.axis]) >= 0;
+      s.face = base.filter(s.inLayer).map((c) => ({ home: c.home, hd: s.d })); // on the solved cube a tile's own side is the side it shows
+      s.rowTiles = (s.row || []).map((p) => ({ home: p, hd: s.rowD }));
+      if (s.tTurn == null) s.tTurn = 1e9;
+      if (!s.first) sounds.push({ t: Math.max(0, s.t0 - 0.1), name: 'whoosh' });
+      if (!s.quiet) sounds.push({ t: s.tFace, name: 'note' });
+      if (s.tTurn < 1e8) {
+        const n = Math.abs(s.mv.q) === 2 ? 6 : 4; // a tick for every part of the way; a half turn has more
+        for (let k = 1; k < n; k++) { const f = k / n, x = f < 0.5 ? Math.sqrt(f / 2) : 1 - Math.sqrt((1 - f) / 2); sounds.push({ t: s.tTurn + s.dur * x, name: 'tick' }); }
+        sounds.push({ t: s.tTurn + s.dur - 0.03, name: 'click' });
+      }
+    });
+    return {
+      length: T.length, sounds,
+      at(t) {
+        let s = shots[0]; for (const x of shots) if (t >= x.t0 - 0.08) s = x;
+        const turn1 = s.tTurn + s.dur, o = { cubies: t >= turn1 ? s.end : base, anim: null, lights: [], ghost: null, soft: true, zoom: 1, focus: null };
+        if (t >= s.tTurn && t < turn1) o.anim = { axis: s.mv.axis, layers: s.mv.layers, angle: s.mv.q * Math.PI / 2 * ease((t - s.tTurn) / s.dur) };
+        const cam = s.cam ? s.cam(t) : [-0.6, 0.5]; o.yaw = cam[0]; o.pitch = cam[1];
+        o.fade = Math.min(s.first ? 1 : ramp(t, s.t0 - 0.08, s.t0 + 0.25), s.last ? 1 : 1 - ramp(t, s.t1 - 0.45, s.t1 - 0.1));
+        const lit = s.quiet ? 1 : ramp(t, s.tFace, s.tFace + 0.35);
+        o.dim = (c) => (s.inLayer(c) ? 0 : 0.64 * lit);
+        const hasRow = s.rowTiles.length > 0;
+        const fA = Math.min(lit, hasRow ? 1 - ramp(t, s.tTurn, s.tTurn + 0.3) : 1); // the frame of the row is fully there before the frame of the side goes
+        if (fA > 0.01) o.lights.push({ tiles: s.face, a: fA, pop: s.quiet ? 0 : pop(t, s.tFace), sheen: 0 });
+        if (hasRow) { const rA = ramp(t, s.tTurn - 0.35, s.tTurn - 0.05); if (rA > 0.01) o.lights.push({ tiles: s.rowTiles, a: rA, pop: pop(t, s.tTurn - 0.3), sheen: 0 }); }
+        const after = s.quiet || t >= s.tFace;
+        o.badge = { text: after ? s.label : s.before || '', pop: s.quiet ? 0 : pop(t, s.tFace) };
+        return o;
+      },
+    };
+  }
+  const R = 0, L = 1, D = 3, B = 5;
+  const VIEW = { F: [-0.6, 0.5], R: [-0.6, 0.5], U: [-0.6, 0.5], L: [0.6, 0.5], D: [-0.6, -0.5] };
+  // the three tiles each line of the course talks about ("its top goes to the right", "its front goes up" ...)
+  const ROW = {
+    F: [[[-1, 1, 1], [0, 1, 1], [1, 1, 1]], F], R: [[[1, 1, 1], [1, 0, 1], [1, -1, 1]], R], U: [[[-1, 1, 1], [0, 1, 1], [1, 1, 1]], U],
+    L: [[[-1, 1, 1], [-1, 0, 1], [-1, -1, 1]], L], D: [[[-1, -1, 1], [0, -1, 1], [1, -1, 1]], D], B: [[[-1, 1, -1], [0, 1, -1], [1, 1, -1]], U],
+  };
+  const SIDE = { F, R, U, L, D, B };
+  // Beginner course, before you start: the six moves F R U L D B, one shot each (the course's pictures give the moves).
+  SCENES['b0-moves'] = function (T, pic) {
+    const q = T.cues;
+    return shotScene(T, pic.f.map((fr, i) => {
+      const name = fr.turn, mv = C.parseAlg(name, 3)[0], tFace = q['f' + i], tTurn = q['r' + i], t0 = T.lines[i].t0, t1 = i + 1 < T.lines.length ? T.lines[i + 1].t0 : T.length;
+      const s = { t0, t1, mv, d: SIDE[name], label: name, tFace, tTurn, dur: 1.9, row: ROW[name][0], rowD: ROW[name][1], cam: () => VIEW[name] };
+      // the back: first seen from behind, then from above and the front, because the course says which way its top goes "seen from the front"
+      if (name === 'B') s.cam = (t) => { const f = ramp(t, tFace + 1.0, tTurn - 0.15); return [-2.54 + (-0.45 + 2.54) * f, 0.5 + 0.5 * f]; };
+      return s;
+    }));
+  };
+  // Beginner course, before you start: the dash (R') and the 2 (R2).
+  SCENES['b0-prime'] = function (T) {
+    const q = T.cues, ln = T.lines, P = (m) => C.parseAlg(m, 3)[0];
+    return shotScene(T, [
+      { t0: ln[0].t0, t1: ln[1].t0, mv: P("R'"), d: R, before: 'R', label: "R'", tFace: q.dash },
+      { t0: ln[1].t0, t1: ln[2].t0, mv: P("R'"), d: R, label: "R'", tFace: q.f1, tTurn: q.r1, dur: 1.9, row: ROW.R[0], rowD: R },
+      { t0: ln[2].t0, t1: q.both, mv: P('R2'), d: R, label: 'R2', tFace: q.two, tTurn: q.twice + 0.1, dur: Math.max(1.6, Math.min(2.4, q.both - 0.6 - (q.twice + 0.1))) }, // done before the picture fades to the other way
+      { t0: q.both, t1: T.length, mv: P("R2'"), d: R, label: 'R2', quiet: true, tTurn: q.both + 0.5, dur: 2.3 }, // the half turn the other way: it ends the same
+    ]);
+  };
+
   // ---------- drawing one moment of a scene ----------
   const BODY = [11, 16, 32], BLACK = [7, 8, 11]; // BLACK: a tile that is not in use, in the look with black tiles
   const LIGHT = '#FF3D9A', CORE = '#FFF2F8'; // the colour of the light: a pink that is on no side of the cube, so it shows on every colour
@@ -93,7 +165,7 @@
     ctx.clearRect(0, 0, w, h);
     ctx.save();
     ctx.translate(0, -h * 0.045); // a little room under the cube for the caption
-    if (o.zoom > 1.001) { // zoom towards one sticker: find where it is on screen, then draw again, bigger and moved
+    if (o.zoom > 1.001 && o.focus) { // zoom towards one sticker: find where it is on screen, then draw again, bigger and moved
       C.draw3D(ctx, w, h, o.cubies, opts);
       const at = find(o.focus), p = at ? mid(at.at(0.5)) : [w / 2, h / 2];
       ctx.clearRect(0, 0, w, h * 1.1); quads.length = 0;
@@ -121,7 +193,7 @@
     for (const g of o.lights) {
       const tiles = [];
       for (const s of g.tiles) {
-        if (s.home) { for (const x of quads) if (key(x.c.home) === key(s.home)) tiles.push(x); }
+        if (s.home) { for (const x of quads) if (key(x.c.home) === key(s.home) && (s.hd == null || x.hd === s.hd)) tiles.push(x); } // hd: only the tile of that piece that belongs to this side
         else { const x = find(s); if (x) tiles.push(x); }
       }
       if (!tiles.length || g.a <= 0.01) continue;
@@ -164,12 +236,24 @@
       ctx.restore();
     }
     ctx.restore();
+    if (o.badge && o.badge.text) { // the letter of the move, big, in the corner
+      const sz = Math.min(w, h) * 0.15 * (1 + 0.18 * o.badge.pop), pad = sz * 0.32;
+      ctx.save();
+      ctx.font = '800 ' + sz.toFixed(1) + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+      const tw = ctx.measureText(o.badge.text).width, x = Math.min(w, h) * 0.05, y = Math.min(w, h) * 0.05, bw = tw + pad * 2, bh = sz * 1.3, r = bh * 0.28;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, bw, bh, r); else ctx.rect(x, y, bw, bh);
+      ctx.fillStyle = 'rgba(8,10,18,0.86)'; ctx.fill();
+      if (o.badge.pop > 0.01) { ctx.shadowColor = LIGHT; ctx.shadowBlur = sz * 0.5 * o.badge.pop; ctx.strokeStyle = 'rgba(255,61,154,' + (0.8 * o.badge.pop).toFixed(3) + ')'; ctx.lineWidth = sz * 0.05; ctx.stroke(); ctx.shadowBlur = 0; }
+      ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      ctx.fillText(o.badge.text, x + pad, y + bh / 2 + sz * 0.04);
+      ctx.restore();
+    }
   }
 
   // ---------- the small sounds, made here (no sound files) ----------
   // Every sound is worked out as plain numbers, so the player and the recording tool get exactly the same sound.
   function render(name, rate) {
-    const len = { tick: 0.09, found: 1.6, match: 1.7, shape: 2.2, click: 0.16, whoosh: 0.6, whooshLong: 1.3 }[name] || 1, n = Math.round(len * rate), out = new Float32Array(n);
+    const len = { tick: 0.09, note: 0.9, found: 1.6, match: 1.7, shape: 2.2, click: 0.16, whoosh: 0.6, whooshLong: 1.3 }[name] || 1, n = Math.round(len * rate), out = new Float32Array(n);
     let seed = 12345; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x3fffffff - 1; };
     // a soft bell: a tone with a few quieter tones above it that fade faster
     const bell = (hz, at, gain, ring) => {
@@ -188,7 +272,8 @@
         out[i] += bandv * gain * env;
       }
     };
-    if (name === 'found') { bell(987.8, 0, 0.26, 1.0); bell(1318.5, 0.11, 0.24, 1.3); } // two notes going up
+    if (name === 'note') bell(880, 0, 0.2, 0.7); // one soft note: a side lights up
+    else if (name === 'found') { bell(987.8, 0, 0.26, 1.0); bell(1318.5, 0.11, 0.24, 1.3); } // two notes going up
     else if (name === 'match') { bell(783.99, 0, 0.2, 0.8); bell(987.77, 0.09, 0.2, 0.9); bell(1174.7, 0.18, 0.2, 1.0); bell(1568, 0.29, 0.22, 1.3); } // a small run up
     else if (name === 'shape') { for (const hz of [523.25, 659.25, 783.99]) bell(hz, 0, 0.13, 1.9); bell(1046.5, 0.16, 0.15, 1.8); } // a soft chord
     else if (name === 'click') { // the layer snaps into place: two tiny ticks and a low knock
@@ -248,7 +333,7 @@
       if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
       const ctx = cv.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      try { draw(ctx, w, h, st.scene.at(st.t), a.scheme); } catch (e) { /* nothing to draw */ }
+      try { const o = st.scene.at(st.t); draw(ctx, w, h, o, a.scheme); cv.style.opacity = o.fade == null ? '' : String(o.fade); } catch (e) { /* nothing to draw */ }
       const ln = st.T.lines.filter((l) => st.t >= l.t0 - 0.15).pop(), on = st.cc && ln && st.t < st.scene.length;
       cap.hidden = !on;
       if (on && cap._ln !== ln) { // the line as words, so the word that is being said can light up

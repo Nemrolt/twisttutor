@@ -1,0 +1,37 @@
+{
+ "id": "b0-moves",
+ "lang": "en",
+ "note": "Beginner course, before you start, points 4 to 9. text = the caption (the course text), say = what the voice says, with {name} marks for the cues.",
+ "lines": [
+  {
+   "text": "F (front): the front turns. Its top goes to the right.",
+   "say": "{f0}F. Front. The front turns. {r0}Its top goes to the right.",
+   "after": 1.7
+  },
+  {
+   "text": "R (right): the right side turns. Its front goes up.",
+   "say": "{f1}R. Right. The right side turns. {r1}Its front goes up.",
+   "after": 1.7
+  },
+  {
+   "text": "U (up): the top turns. Its front goes to the left.",
+   "say": "{f2}U. Up. The top turns. {r2}Its front goes to the left.",
+   "after": 1.7
+  },
+  {
+   "text": "L (left): the left side turns. Its front goes down.",
+   "say": "{f3}L. Left. The left side turns. {r3}Its front goes down.",
+   "after": 1.7
+  },
+  {
+   "text": "D (down): the bottom turns. Its front goes to the right.",
+   "say": "{f4}D. Down. The bottom turns. {r4}Its front goes to the right.",
+   "after": 1.7
+  },
+  {
+   "text": "B (back): the back turns. Seen from the front, its top goes to the left.",
+   "say": "{f5}B. Back. The back turns. {r5}Seen from the front, its top goes to the left.",
+   "after": 2.2
+  }
+ ]
+}

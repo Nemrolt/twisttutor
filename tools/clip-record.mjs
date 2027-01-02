@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = path.resolve(arg('out', 'clip.mp4')), PORT = arg('port', '8095'), PAGE = arg('page', '3x3/beginner/3-middle-layer/'), W = +arg('w', 400), H = +arg('h', 720), THEME = arg('theme', 'light');
+const NTH = +arg('nth', 0); // which play button of the page (0 = the first)
 const FPS = 30, INTRO = 1.6, OUTRO = 1.2, RATE = 22050;
 const BROWSER = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find((b) => fs.existsSync(b));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -36,15 +37,15 @@ await send('Page.navigate', { url });
 await sleep(1500);
 await js(`localStorage.setItem('tt-theme', ${JSON.stringify(THEME)}); localStorage.setItem('tt-clip-look', ${JSON.stringify(arg('look', ''))}); 1`);
 await send('Page.navigate', { url });
-for (let i = 0; i < 60; i++) { await sleep(250); if (await js(`!!document.querySelector('.clipbtn')`)) break; }
+for (let i = 0; i < 60; i++) { await sleep(250); if (await js(`!!document.querySelectorAll('.clipbtn')[${NTH}]`)) break; }
 await sleep(1200);
-await js(`document.querySelector('.clipbtn').scrollIntoView({ block: 'center' }); 1`);
+await js(`document.querySelectorAll('.clipbtn')[${NTH}].scrollIntoView({ block: 'center' }); 1`);
 await sleep(600);
 let n = 0;
 const shot = async () => { const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 92 }); fs.writeFileSync(path.join(work, String(n++).padStart(5, '0') + '.jpg'), Buffer.from(r.data, 'base64')); };
 const hold = async (sec) => { await shot(); const first = path.join(work, String(n - 1).padStart(5, '0') + '.jpg'); for (let i = 1; i < Math.round(sec * FPS); i++) fs.copyFileSync(first, path.join(work, String(n++).padStart(5, '0') + '.jpg')); };
 await hold(INTRO); // the step page with the play button
-await js(`document.querySelector('.clipbtn').click(); 1`);
+await js(`document.querySelectorAll('.clipbtn')[${NTH}].click(); 1`);
 for (let i = 0; i < 60; i++) { await sleep(250); if (await js(`!!(window.TTClip && TTClip.current() && TTClip.current().debug.length())`)) break; }
 const info = await js(`(() => { const d = TTClip.current().debug; d.seek(0.001); return { length: d.length(), sounds: d.state.scene.sounds, id: d.state.T.id, lang: d.state.T.lang }; })()`);
 const sounds = {}; for (const s of info.sounds) if (!sounds[s.name]) sounds[s.name] = await js(`Array.from(TTClip.render(${JSON.stringify(s.name)}, ${RATE}))`);

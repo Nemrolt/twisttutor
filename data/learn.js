@@ -49,8 +49,8 @@
           'Do the right 4 moves 6 times in a row: your cube looks like before again. Practise until your hands know the moves.',
         ],
         pics: [
-          { at: 8, f: [{ turn: 'F', cap: 'F front' }, { turn: 'R', cap: 'R right' }, { turn: 'U', cap: 'U top' }, { side: 'L', turn: 'L', cap: 'L left' }, { under: true, turn: 'D', cap: 'D bottom' }, { side: 'B', turn: 'B', cap: 'B back' }] },
-          { at: 11, f: [{ turn: 'R', cap: 'R' }, { turn: "R'", cap: "R'" }, { turn: 'R2', cap: 'R2' }] },
+          { at: 8, clip: 'b0-moves', f: [{ turn: 'F', cap: 'F front' }, { turn: 'R', cap: 'R right' }, { turn: 'U', cap: 'U top' }, { side: 'L', turn: 'L', cap: 'L left' }, { under: true, turn: 'D', cap: 'D bottom' }, { side: 'B', turn: 'B', cap: 'B back' }] },
+          { at: 11, clip: 'b0-prime', f: [{ turn: 'R', cap: 'R' }, { turn: "R'", cap: "R'" }, { turn: 'R2', cap: 'R2' }] },
           { at: 13, seq: true, play: R4, f: [{ turn: 'R', full: true, cap: 'R' }, { s: 'R', turn: 'U', full: true, cap: 'U' }, { s: 'R U', turn: "R'", full: true, cap: "R'" }, { s: "R U R'", turn: "U'", full: true, cap: "U'" }, { s: R4, cap: 'done' }] },
           { at: 14, seq: true, play: "L' U' L U", side: 'L', f: [{ side: 'L', turn: "L'", full: true, cap: "L'" }, { side: 'L', s: "L'", turn: "U'", full: true, cap: "U'" }, { side: 'L', s: "L' U'", turn: 'L', full: true, cap: 'L' }, { side: 'L', s: "L' U' L", turn: 'U', full: true, cap: 'U' }, { side: 'L', s: "L' U' L U", cap: 'done' }] },
         ],

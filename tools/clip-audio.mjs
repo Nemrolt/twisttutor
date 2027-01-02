@@ -54,15 +54,18 @@ try {
   };
   spec.lines.forEach((ln, i) => {
     // take the {name} marks out of the text and remember the character each one stands in front of
+    // say: what the voice says (letters and signs written as words); text: the caption. Without say both are the text.
+    const caption = ln.text.replace(/\{[a-z0-9]+\}/g, '');
     const marks = []; let text = '';
-    for (const piece of ln.text.split(/(\{[a-z0-9]+\})/)) { const m = /^\{([a-z0-9]+)\}$/.exec(piece); if (m) marks.push([m[1], text.length]); else text += piece; }
+    for (const piece of (ln.say || ln.text).split(/(\{[a-z0-9]+\})/)) { const m = /^\{([a-z0-9]+)\}$/.exec(piece); if (m) marks.push([m[1], text.length]); else text += piece; }
     if (TAKE) {
       const { pcm, al } = lineTake(i), len = pcm.length / 2 / RATE, c0 = 0, from = 0;
       if (al.characters.join('') !== text) throw new Error('recording ' + i + ' does not say this line: ' + al.characters.join(''));
       for (const [name, ch] of marks) cues[name] = +(t + al.character_start_times_seconds[ch]).toFixed(3);
       const words = []; // [first character, time]: the captions light up the word that is being said
-      for (const m of text.matchAll(/\S+/g)) words.push([m.index, +(t + al.character_start_times_seconds[c0 + m.index] - from).toFixed(3)]);
-      lines.push({ text, t0: +t.toFixed(3), t1: +(t + len).toFixed(3), words });
+      const said = [...text.matchAll(/\S+/g)].map((m) => al.character_start_times_seconds[m.index]), cw = [...caption.matchAll(/\S+/g)];
+      cw.forEach((m, j) => words.push([m.index, +(t + said[cw.length > 1 ? Math.round(j * (said.length - 1) / (cw.length - 1)) : 0]).toFixed(3)])); // caption word -> the word said at the same place in the line
+      lines.push({ text: caption, t0: +t.toFixed(3), t1: +(t + len).toFixed(3), words });
       parts.push(pcm, silence(ln.after || 0.4));
       t += len + (ln.after || 0.4);
       voice = VOICE || 'ElevenLabs';

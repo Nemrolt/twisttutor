@@ -24,5 +24,16 @@ try {
     fs.writeFileSync(out, Buffer.from(r.audio_base64, 'base64'));
     fs.writeFileSync(out + '.json', JSON.stringify(r.alignment || r.normalized_alignment || null));
     console.log(out + ' ' + fs.statSync(out).size + ' bytes, ' + text.length + ' characters');
-  } else console.log('account | voices | models | say');
+  } else if (cmd === 'takes') { // node tools/clip-voice.mjs takes <clips/src/x.json> <voiceId> <model>: one recording per line, only the ones not there yet
+    const [specFile, voice, model] = a, spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
+    let used = 0;
+    for (let i = 0; i < spec.lines.length; i++) {
+      const text = (spec.lines[i].say || spec.lines[i].text).replace(/\{[a-z0-9]+\}/g, ''), out = 'clips/src/takes/' + spec.id + '.' + spec.lang + '.' + i + '.mp3';
+      if (fs.existsSync(out) && fs.existsSync(out + '.txt') && fs.readFileSync(out + '.txt', 'utf8') === text) continue;
+      const r = await call('/v1/text-to-speech/' + voice + '/with-timestamps?output_format=mp3_44100_128', { method: 'POST', body: JSON.stringify({ text, model_id: model }) });
+      fs.writeFileSync(out, Buffer.from(r.audio_base64, 'base64')); fs.writeFileSync(out + '.json', JSON.stringify(r.alignment)); fs.writeFileSync(out + '.txt', text);
+      used += text.length; console.log(out + ' ' + text.length + ' characters');
+    }
+    console.log('new characters sent: ' + used);
+  } else console.log('account | voices | models | say | takes');
 } catch (e) { console.error(String(e.message)); process.exit(1); }

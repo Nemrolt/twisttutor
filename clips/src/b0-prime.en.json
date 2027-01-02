@@ -1,0 +1,22 @@
+{
+ "id": "b0-prime",
+ "lang": "en",
+ "note": "Beginner course, before you start, points 10 to 12.",
+ "lines": [
+  {
+   "text": "A dash (') means: turn the other way. Say \"prime\". R' is \"R prime\".",
+   "say": "A {dash}dash means: turn the other way. Say: prime. R with a dash is R prime.",
+   "after": 1
+  },
+  {
+   "text": "R': the right side turns. Its front goes down.",
+   "say": "{f1}R prime. The right side turns. {r1}Its front goes down.",
+   "after": 1.7
+  },
+  {
+   "text": "A 2 means: turn twice. That is a half turn. Both ways give the same.",
+   "say": "A {two}two means: turn {twice}twice. That is a half turn. {both}Both ways give the same.",
+   "after": 3
+  }
+ ]
+}
