@@ -4339,5 +4339,10 @@ window.TT_LANG = {
  "Social media": "Mạng xã hội",
  "Our short video": "Video ngắn của chúng tôi",
  "News, cube tests and short lessons.": "Tin tức, đánh giá rubik và bài học ngắn.",
- "Small cube stories, just for fun.": "Những câu chuyện nhỏ về rubik, chỉ để cho vui."
+ "Small cube stories, just for fun.": "Những câu chuyện nhỏ về rubik, chỉ để cho vui.",
+ "Show me how": "Chỉ cho tôi cách làm",
+ "Play again": "Chạy lại",
+ "Captions": "Phụ đề",
+ "Position": "Vị trí",
+ "(in English)": "(tiếng Anh)"
 };

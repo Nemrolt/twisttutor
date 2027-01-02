@@ -291,6 +291,21 @@ function cases(origin, base) {
       { name: 'find my case', do: `window.__tt.X.st = window.Solver.SOLVED.slice(), window.__tt.openFind(${PLLSET}), true`, wait: '!!window.FindCase' },
       { name: 'solve analysis', do: "window.__tt.analyseSolve('R U', \"U' R'\", '', null), true", wait: '!!window.SolveAnalysis && !!window.__tt.A.r' },
       { name: 'duel', do: "window.TT.need('duel'), true", wait: '!!window.Duel' }] });
+  // the "Show me how" clips of the beginner course (clip.js): the player opens, the English caption is not touched by the page's translator,
+  // and a clip that was watched once plays again without internet (its voice file is answered in pieces by sw.js clipSound)
+  const CLIPPAGE = '3x3/beginner/6-yellow-corners-to-their-places/', CLIPOPEN = "document.querySelector('.clipbtn').click(), true",
+    CLIPCAP = "/Look at the top/.test((document.querySelector('#clip .clipcap') || {}).textContent || '')",
+    CLIPMP3 = "new URL(document.baseURI).href.replace(/(de\\/)?3x3\\/.*$/, '') + 'clips/b6-place.en.mp3'";
+  list.push({ name: `${base} desktop de clip: player opens, caption stays English`, url: u('de/' + CLIPPAGE), storage: { 'tt-lang': 'de' }, ready: appUp,
+    steps: [{ name: 'button in German', check: "/Zeig mir, wie \\(auf Englisch\\)/.test(document.querySelector('.clipbtn').textContent) || 'button: ' + document.querySelector('.clipbtn').textContent" },
+      { name: 'player open', do: CLIPOPEN, wait: "!!document.querySelector('#clip canvas')" }, { name: 'caption shown in English', wait: CLIPCAP }] });
+  list.push({ name: `${base} desktop en offline: a clip watched once`, url: u(CLIPPAGE), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, offline: u(CLIPPAGE),
+    steps: [{ name: 'worker controls the page', wait: '!!navigator.serviceWorker.controller', ms: 20000 }, { name: 'clip watched', do: CLIPOPEN, wait: CLIPCAP },
+      { name: 'voice file saved', wait: `caches.match(${CLIPMP3}).then(function (r) { return !!r; })`, ms: 20000 }],
+    offlineReady: "document.documentElement.classList.contains('tt-ready') && !!document.querySelector('.clipbtn')",
+    offlineSteps: [{ name: 'clip opens offline', do: CLIPOPEN, wait: CLIPCAP },
+      { name: 'a piece of the voice file', wait: `fetch(${CLIPMP3}, { headers: { Range: 'bytes=100-199' } }).then(function (r) { return r.status === 206 && r.arrayBuffer().then(function (b) { return b.byteLength === 100; }); })` },
+      { name: 'the voice can play', wait: `new Promise(function (ok) { var a = new Audio(${CLIPMP3}); a.oncanplaythrough = function () { ok(a.duration > 60); }; a.onerror = function () { ok(false); }; a.load(); })`, ms: 20000 }] });
   list.push({ name: `${base} desktop en search finds a product`, url: u(''), storage: { 'tt-lang': 'en' }, ready: appUp,
     steps: [{ name: 'search', do: 'window.__tt.openSearch(), true', wait: "!!window.GEAR" }] });
   list.push({ name: `${base} desktop en print sheet`, url: u('print.html?set=PLL'), storage: {}, ready: "document.documentElement.getAttribute('data-ready') === '1'",

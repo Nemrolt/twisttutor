@@ -4339,5 +4339,10 @@ window.TT_LANG = {
  "Social media": "Soziale Medien",
  "Our short video": "Unser kurzes Video",
  "News, cube tests and short lessons.": "News, Würfel-Tests und kurze Lektionen.",
- "Small cube stories, just for fun.": "Kleine Würfel-Geschichten, einfach zum Spaß."
+ "Small cube stories, just for fun.": "Kleine Würfel-Geschichten, einfach zum Spaß.",
+ "Show me how": "Zeig mir, wie",
+ "Play again": "Nochmal abspielen",
+ "Captions": "Untertitel",
+ "Position": "Position",
+ "(in English)": "(auf Englisch)"
 };

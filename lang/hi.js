@@ -4339,5 +4339,10 @@ window.TT_LANG = {
  "Social media": "सोशल मीडिया",
  "Our short video": "हमारा छोटा वीडियो",
  "News, cube tests and short lessons.": "ख़बरें, क्यूब की जाँच और छोटे पाठ।",
- "Small cube stories, just for fun.": "क्यूब की छोटी कहानियाँ, बस मज़े के लिए।"
+ "Small cube stories, just for fun.": "क्यूब की छोटी कहानियाँ, बस मज़े के लिए।",
+ "Show me how": "मुझे दिखाओ कैसे",
+ "Play again": "फिर से चलाओ",
+ "Captions": "कैप्शन",
+ "Position": "स्थिति",
+ "(in English)": "(अंग्रेज़ी में)"
 };

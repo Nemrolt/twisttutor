@@ -762,9 +762,9 @@
       if (on && cap._ln !== ln) { // the line as words, so the word that is being said can light up
         cap._ln = ln; cap.textContent = ''; cap._w = [];
         const ws = ln.words && ln.words.length ? ln.words : [[0, ln.t0]];
-        ws.forEach((wd, i) => { const sp = document.createElement('span'); sp.textContent = ln.text.slice(wd[0], i + 1 < ws.length ? ws[i + 1][0] : ln.text.length).trim(); cap.appendChild(sp); cap.appendChild(document.createTextNode(' ')); cap._w.push([sp, wd[1]]); });
+        ws.forEach((wd, i) => { const sp = document.createElement('span'); sp.className = 'notr'; /* notr: the page's translator must not swap single words of the English caption */ sp.textContent = ln.text.slice(wd[0], i + 1 < ws.length ? ws[i + 1][0] : ln.text.length).trim(); cap.appendChild(sp); cap.appendChild(document.createTextNode(' ')); cap._w.push([sp, wd[1]]); });
       }
-      if (on) { let now = -1; cap._w.forEach((x, i) => { if (st.t >= x[1] - 0.04) now = i; }); const over = st.t > ln.t1 + 0.25; cap._w.forEach((x, i) => { x[0].className = over || i < now ? 'said' : i === now ? 'now' : ''; }); }
+      if (on) { let now = -1; cap._w.forEach((x, i) => { if (st.t >= x[1] - 0.04) now = i; }); const over = st.t > ln.t1 + 0.25; cap._w.forEach((x, i) => { x[0].className = 'notr' + (over || i < now ? ' said' : i === now ? ' now' : ''); }); }
       fill.style.width = (100 * clamp(st.t / st.scene.length)).toFixed(2) + '%';
       time.textContent = fmt(st.t) + ' / ' + fmt(st.scene.length);
       prog.setAttribute('aria-valuenow', String(Math.round(st.t))); prog.setAttribute('aria-valuemax', String(Math.round(st.scene.length)));
@@ -832,14 +832,15 @@
 
     // the timing list and the voice file of the page's language (English until a language has its own)
     const base = (a.base || '') + 'clips/' + a.id + '.';
+    const CLIP_LANGS = ['en']; // the languages that have their own voice files
     const load = (lang) => fetch(base + lang + '.json').then((r) => { if (!r.ok) throw new Error('no clip'); return r.json(); });
-    (a.timing ? Promise.resolve(a.timing) : load(a.lang || 'en').catch(() => load('en'))).then((T) => {
+    (a.timing ? Promise.resolve(a.timing) : load(CLIP_LANGS.indexOf(a.lang) >= 0 ? a.lang : 'en')).then((T) => {
       if (st.shut) return;
       let look = a.look || {}; try { const l = localStorage.getItem('tt-clip-look') || ''; if (l) look = { black: /black/.test(l), soft: !/solid/.test(l), raw: l }; } catch (e) { /* blocked */ } // tt-clip-look: only for comparing looks while testing
       st.T = T; st.scene = SCENES[a.id](T, a.pic, look);
       note.textContent = T.standIn ? 'Test voice: this is the computer voice. The real voice comes later.' : '';
       note.hidden = !T.standIn;
-      if (T.audio && !a.silent) { st.audio = new Audio(base.replace(/[^/]*$/, '') + T.audio); st.audio.preload = 'auto'; }
+      if (T.audio && !a.silent) { st.audio = new Audio(base.replace(/[^/]*$/, '') + T.audio); st.audio.preload = 'auto'; fetch(st.audio.src).catch(() => {}); } // the fetch saves a whole copy for use without internet (sw.js clipSound)
       label(); paint();
       if (!a.still) play();
     }, () => { cap.textContent = tr('This part of the app could not be loaded. Check your internet connection and try again.'); cap.hidden = false; });

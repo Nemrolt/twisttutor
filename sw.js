@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v105-cliptest';
+const CACHE = 'twistmentor-v105';
 // The files the app needs to start come from tt-load.js (one list for the page and for this worker). Parts that only one screen uses
 // (the buying guide, the camera scan, the 4x4/5x5/Megaminx solvers) are saved the first time they are used, like the language files.
 self.window = self; self.TT_MEASURE = true; // tt-load.js then only lists its files
@@ -50,12 +50,34 @@ self.addEventListener('activate', (e) => {
 // A file with v/<hash>/ in its path (or the older ?v=) never changes (a new version gets a new address): the saved copy is used without asking the server.
 // Everything else (the pages, tt-load.js, app.css): online, fetch the newest version and refresh the saved copy (this is also how
 // a language file or a page gets saved); offline, use the saved copy.
+// The voice file of a "Show me how" clip. The player asks for pieces of it ("Range"), and pieces cannot be saved. So clip.js also
+// fetches the whole file once; that saved copy then answers the player's pieces, also without internet.
+async function clipSound(req) {
+  const range = req.headers.get('range');
+  if (!range) {
+    try {
+      const res = await fetch(req);
+      if (res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req.url, copy)); }
+      return res;
+    } catch (err) { return (await caches.match(req.url)) || Response.error(); }
+  }
+  const hit = await caches.match(req.url);
+  if (!hit) return fetch(req);
+  const buf = await hit.arrayBuffer(), n = buf.byteLength, m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+  let a = m[1] ? +m[1] : 0, b = m[2] ? +m[2] : n - 1;
+  if (!m[1] && m[2]) { a = Math.max(0, n - +m[2]); b = n - 1; } // "the last so many bytes"
+  b = Math.min(b, n - 1);
+  if (a > b) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + n } });
+  return new Response(buf.slice(a, b + 1), { status: 206, headers: { 'Content-Type': 'audio/mpeg', 'Content-Range': 'bytes ' + a + '-' + b + '/' + n, 'Content-Length': String(b - a + 1), 'Accept-Ranges': 'bytes' } });
+}
+
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return; // other sites (YouTube videos) are not ours to cache
   if (url.pathname.indexOf('/api/') === 0) return; // "Move my progress": always the server, never a saved copy
   if (url.pathname.indexOf('/cdn-cgi/') === 0) return; // Cloudflare's own addresses (the Web Analytics beacon): straight to the network, never saved
+  if (/\/clips\/[^/]+\.mp3$/.test(url.pathname)) { e.respondWith(clipSound(e.request)); return; }
   if (/[?&]v=[0-9a-f]{6,}/.test(url.search) || /\/v\/[0-9a-f]{8}\//.test(url.pathname)) {
     e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }

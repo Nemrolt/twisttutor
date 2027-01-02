@@ -6503,7 +6503,7 @@
     const b = document.createElement('button'), i = document.createElement('i'), t = document.createElement('span');
     b.type = 'button'; b.className = 'clipbtn';
     i.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-    t.textContent = 'Show me how';
+    t.textContent = tr('Show me how') + (LANG && LANG !== 'en' ? ' ' + tr('(in English)') : ''); // the voice and the captions are English until a language has its own
     b.append(i, t);
     b.onclick = () => withPart('clip', () => !!window.TTClip, () => window.TTClip.open({ id: pic.clip, pic, title: stepShort(g), scheme: S.scheme, base: BASE, lang: LANG || 'en' }));
     row.appendChild(b);

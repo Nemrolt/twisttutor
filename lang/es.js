@@ -4339,5 +4339,10 @@ window.TT_LANG = {
  "Social media": "Redes sociales",
  "Our short video": "Nuestro video corto",
  "News, cube tests and short lessons.": "Noticias, pruebas de cubos y lecciones cortas.",
- "Small cube stories, just for fun.": "Pequeñas historias de cubos, solo para divertirse."
+ "Small cube stories, just for fun.": "Pequeñas historias de cubos, solo para divertirse.",
+ "Show me how": "Muéstrame cómo",
+ "Play again": "Reproducir otra vez",
+ "Captions": "Subtítulos",
+ "Position": "Posición",
+ "(in English)": "(en inglés)"
 };

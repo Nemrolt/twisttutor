@@ -4339,5 +4339,10 @@ window.TT_LANG = {
  "Social media": "社交媒体",
  "Our short video": "我们的短视频",
  "News, cube tests and short lessons.": "新闻、魔方测评和短课程。",
- "Small cube stories, just for fun.": "魔方小故事，只为好玩。"
+ "Small cube stories, just for fun.": "魔方小故事，只为好玩。",
+ "Show me how": "演示给我看",
+ "Play again": "再播放一次",
+ "Captions": "字幕",
+ "Position": "位置",
+ "(in English)": "（英语）"
 };

@@ -4339,5 +4339,10 @@ window.TT_LANG = {
  "Social media": "SNS",
  "Our short video": "私たちのショート動画",
  "News, cube tests and short lessons.": "ニュース、キューブのレビュー、短いレッスン。",
- "Small cube stories, just for fun.": "キューブの小さなお話。楽しむための動画です。"
+ "Small cube stories, just for fun.": "キューブの小さなお話。楽しむための動画です。",
+ "Show me how": "やり方を見せて",
+ "Play again": "もう一度再生",
+ "Captions": "字幕",
+ "Position": "位置",
+ "(in English)": "（英語）"
 };
