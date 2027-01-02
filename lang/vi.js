@@ -4437,5 +4437,17 @@ window.TT_LANG = {
  "OLL 45": "OLL 45",
  "Aa perm": "Aa perm",
  "H perm": "H perm",
- "OLL 6": "OLL 6"
+ "OLL 6": "OLL 6",
+ "Advanced F2L": "F2L nâng cao",
+ "When a corner or an edge is stuck in the wrong slot.": "Khi một góc hoặc một cạnh bị kẹt trong khe sai.",
+ "Sometimes one piece of your pair sits in a slot where it does not belong. Normally you take it out first and then build the pair. These algorithms do both in one go. They only work when that other slot is still open: its own pair is not in yet. 36 cases: in 18 the edge is stuck, in 18 the corner is stuck. Learn F2L first. For advanced solvers.": "Đôi khi một mảnh của cặp nằm trong một khe không phải của nó. Thường thì bạn lấy nó ra trước, rồi mới ghép cặp. Các công thức này làm cả hai việc cùng lúc. Chúng chỉ dùng được khi khe kia còn trống: cặp của khe đó chưa vào. 36 trường hợp: 18 trường hợp cạnh bị kẹt, 18 trường hợp góc bị kẹt. Hãy học F2L trước. Dành cho người giải nâng cao.",
+ "Edge stuck in the next slot": "Cạnh kẹt ở khe bên cạnh",
+ "Edge stuck in the far slot": "Cạnh kẹt ở khe đối diện",
+ "Corner stuck in the next slot": "Góc kẹt ở khe bên cạnh",
+ "Corner stuck in the far slot": "Góc kẹt ở khe đối diện",
+ "The corner is on top. Its edge is stuck in a slot right next to the slot where the pair belongs.": "Góc ở mặt trên. Cạnh của nó bị kẹt trong một khe ngay bên cạnh khe mà cặp phải vào.",
+ "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "Góc ở mặt trên. Cạnh của nó bị kẹt trong khe ở góc đối diện của khối.",
+ "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "Cạnh ở mặt trên. Góc của nó bị kẹt ở dưới, trong một khe ngay bên cạnh khe mà cặp phải vào.",
+ "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "Cạnh ở mặt trên. Góc của nó bị kẹt ở dưới, trong khe ở góc đối diện của khối.",
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Khe có mảnh bị kẹt phải còn trống. Các ô xám không quan trọng: trên khối của bạn chúng có thể trông khác."
 };

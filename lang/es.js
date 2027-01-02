@@ -4437,5 +4437,17 @@ window.TT_LANG = {
  "OLL 45": "OLL 45",
  "Aa perm": "Aa perm",
  "H perm": "H perm",
- "OLL 6": "OLL 6"
+ "OLL 6": "OLL 6",
+ "Advanced F2L": "F2L avanzado",
+ "When a corner or an edge is stuck in the wrong slot.": "Cuando una esquina o una arista está atrapada en el hueco equivocado.",
+ "Sometimes one piece of your pair sits in a slot where it does not belong. Normally you take it out first and then build the pair. These algorithms do both in one go. They only work when that other slot is still open: its own pair is not in yet. 36 cases: in 18 the edge is stuck, in 18 the corner is stuck. Learn F2L first. For advanced solvers.": "A veces una pieza de tu par está en un hueco que no es el suyo. Normalmente primero la sacas y luego formas el par. Estos algoritmos hacen las dos cosas a la vez. Solo sirven si ese otro hueco sigue abierto: su propio par aún no está dentro. 36 casos: en 18 la arista está atrapada y en 18 la esquina. Aprende primero F2L. Para solucionadores avanzados.",
+ "Edge stuck in the next slot": "Arista atrapada en el hueco de al lado",
+ "Edge stuck in the far slot": "Arista atrapada en el hueco opuesto",
+ "Corner stuck in the next slot": "Esquina atrapada en el hueco de al lado",
+ "Corner stuck in the far slot": "Esquina atrapada en el hueco opuesto",
+ "The corner is on top. Its edge is stuck in a slot right next to the slot where the pair belongs.": "La esquina está arriba. Su arista está atrapada en un hueco justo al lado del hueco donde va el par.",
+ "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "La esquina está arriba. Su arista está atrapada en el hueco de la esquina opuesta del cubo.",
+ "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "La arista está arriba. Su esquina está atrapada abajo, en un hueco justo al lado del hueco donde va el par.",
+ "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "La arista está arriba. Su esquina está atrapada abajo, en el hueco de la esquina opuesta del cubo.",
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "El hueco con la pieza atrapada tiene que seguir abierto. Las pegatinas grises no importan: en tu cubo pueden verse distintas."
 };

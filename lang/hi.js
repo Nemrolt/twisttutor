@@ -4437,5 +4437,17 @@ window.TT_LANG = {
  "OLL 45": "OLL 45",
  "Aa perm": "Aa perm",
  "H perm": "H perm",
- "OLL 6": "OLL 6"
+ "OLL 6": "OLL 6",
+ "Advanced F2L": "एडवांस्ड F2L",
+ "When a corner or an edge is stuck in the wrong slot.": "जब कोई कॉर्नर या एज ग़लत स्लॉट में फँसा हो।",
+ "Sometimes one piece of your pair sits in a slot where it does not belong. Normally you take it out first and then build the pair. These algorithms do both in one go. They only work when that other slot is still open: its own pair is not in yet. 36 cases: in 18 the edge is stuck, in 18 the corner is stuck. Learn F2L first. For advanced solvers.": "कभी-कभी आपकी जोड़ी का एक पीस ऐसे स्लॉट में बैठा होता है जो उसका नहीं है। आम तौर पर आप पहले उसे बाहर निकालते हैं और फिर जोड़ी बनाते हैं। ये एल्गोरिदम दोनों काम एक साथ करते हैं। ये तभी काम करते हैं जब वह दूसरा स्लॉट अभी खुला हो: उसकी अपनी जोड़ी अभी अंदर नहीं गई है। 36 केस: 18 में एज फँसा है, 18 में कॉर्नर। पहले F2L सीखें। एडवांस्ड सॉल्वर के लिए।",
+ "Edge stuck in the next slot": "एज बगल के स्लॉट में फँसा",
+ "Edge stuck in the far slot": "एज उलटी तरफ़ के स्लॉट में फँसा",
+ "Corner stuck in the next slot": "कॉर्नर बगल के स्लॉट में फँसा",
+ "Corner stuck in the far slot": "कॉर्नर उलटी तरफ़ के स्लॉट में फँसा",
+ "The corner is on top. Its edge is stuck in a slot right next to the slot where the pair belongs.": "कॉर्नर ऊपर है। उसका एज उस स्लॉट के ठीक बगल वाले स्लॉट में फँसा है जहाँ जोड़ी को जाना है।",
+ "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "कॉर्नर ऊपर है। उसका एज क्यूब के उलटे कोने वाले स्लॉट में फँसा है।",
+ "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "एज ऊपर है। उसका कॉर्नर नीचे, उस स्लॉट के ठीक बगल वाले स्लॉट में फँसा है जहाँ जोड़ी को जाना है।",
+ "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "एज ऊपर है। उसका कॉर्नर नीचे, क्यूब के उलटे कोने वाले स्लॉट में फँसा है।",
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "जिस स्लॉट में पीस फँसा है, वह अभी खुला होना चाहिए। धूसर स्टिकर मायने नहीं रखते: आपके क्यूब पर वे अलग दिख सकते हैं।"
 };

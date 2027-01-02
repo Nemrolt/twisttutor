@@ -4437,5 +4437,17 @@ window.TT_LANG = {
  "OLL 45": "OLL 45",
  "Aa perm": "Aa perm",
  "H perm": "H perm",
- "OLL 6": "OLL 6"
+ "OLL 6": "OLL 6",
+ "Advanced F2L": "Advanced F2L",
+ "When a corner or an edge is stuck in the wrong slot.": "Wenn eine Ecke oder eine Kante im falschen Slot steckt.",
+ "Sometimes one piece of your pair sits in a slot where it does not belong. Normally you take it out first and then build the pair. These algorithms do both in one go. They only work when that other slot is still open: its own pair is not in yet. 36 cases: in 18 the edge is stuck, in 18 the corner is stuck. Learn F2L first. For advanced solvers.": "Manchmal sitzt ein Teil deines Paars in einem Slot, in den es nicht gehört. Normalerweise holst du es zuerst heraus und baust dann das Paar. Diese Algorithmen machen beides auf einmal. Sie gehen nur, wenn der andere Slot noch offen ist: Sein eigenes Paar ist noch nicht drin. 36 Fälle: In 18 steckt die Kante fest, in 18 die Ecke. Lerne zuerst F2L. Für Fortgeschrittene.",
+ "Edge stuck in the next slot": "Kante steckt im Slot daneben",
+ "Edge stuck in the far slot": "Kante steckt im Slot gegenüber",
+ "Corner stuck in the next slot": "Ecke steckt im Slot daneben",
+ "Corner stuck in the far slot": "Ecke steckt im Slot gegenüber",
+ "The corner is on top. Its edge is stuck in a slot right next to the slot where the pair belongs.": "Die Ecke ist oben. Ihre Kante steckt in einem Slot direkt neben dem Slot, in den das Paar gehört.",
+ "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "Die Ecke ist oben. Ihre Kante steckt im Slot an der gegenüberliegenden Ecke des Würfels.",
+ "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "Die Kante ist oben. Ihre Ecke steckt unten in einem Slot direkt neben dem Slot, in den das Paar gehört.",
+ "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "Die Kante ist oben. Ihre Ecke steckt unten im Slot an der gegenüberliegenden Ecke des Würfels.",
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Der Slot mit dem festsitzenden Teil muss noch offen sein. Graue Sticker sind egal: Auf deinem Würfel können sie anders aussehen."
 };

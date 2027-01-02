@@ -4437,5 +4437,17 @@ window.TT_LANG = {
  "OLL 45": "OLL 45",
  "Aa perm": "Aa perm",
  "H perm": "H perm",
- "OLL 6": "OLL 6"
+ "OLL 6": "OLL 6",
+ "Advanced F2L": "F2L avançado",
+ "When a corner or an edge is stuck in the wrong slot.": "Quando um canto ou uma aresta está preso no slot errado.",
+ "Sometimes one piece of your pair sits in a slot where it does not belong. Normally you take it out first and then build the pair. These algorithms do both in one go. They only work when that other slot is still open: its own pair is not in yet. 36 cases: in 18 the edge is stuck, in 18 the corner is stuck. Learn F2L first. For advanced solvers.": "Às vezes uma peça do seu par está em um slot que não é o dela. Normalmente você tira a peça primeiro e depois monta o par. Estes algoritmos fazem as duas coisas de uma vez. Eles só funcionam se esse outro slot ainda estiver aberto: o par dele ainda não entrou. 36 casos: em 18 a aresta está presa e em 18 o canto. Aprenda o F2L primeiro. Para quem já está avançado.",
+ "Edge stuck in the next slot": "Aresta presa no slot ao lado",
+ "Edge stuck in the far slot": "Aresta presa no slot oposto",
+ "Corner stuck in the next slot": "Canto preso no slot ao lado",
+ "Corner stuck in the far slot": "Canto preso no slot oposto",
+ "The corner is on top. Its edge is stuck in a slot right next to the slot where the pair belongs.": "O canto está no topo. A aresta dele está presa em um slot bem ao lado do slot onde o par deve ficar.",
+ "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "O canto está no topo. A aresta dele está presa no slot do canto oposto do cubo.",
+ "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "A aresta está no topo. O canto dela está preso embaixo, em um slot bem ao lado do slot onde o par deve ficar.",
+ "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "A aresta está no topo. O canto dela está preso embaixo, no slot do canto oposto do cubo.",
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "O slot com a peça presa ainda precisa estar aberto. Adesivos cinza não importam: no seu cubo eles podem parecer diferentes."
 };

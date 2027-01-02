@@ -4437,5 +4437,17 @@ window.TT_LANG = {
  "OLL 45": "OLL 45",
  "Aa perm": "Aa perm",
  "H perm": "H perm",
- "OLL 6": "OLL 6"
+ "OLL 6": "OLL 6",
+ "Advanced F2L": "F2L avancé",
+ "When a corner or an edge is stuck in the wrong slot.": "Quand un coin ou une arête est coincé dans le mauvais emplacement.",
+ "Sometimes one piece of your pair sits in a slot where it does not belong. Normally you take it out first and then build the pair. These algorithms do both in one go. They only work when that other slot is still open: its own pair is not in yet. 36 cases: in 18 the edge is stuck, in 18 the corner is stuck. Learn F2L first. For advanced solvers.": "Parfois, une pièce de ta paire est dans un emplacement qui n'est pas le sien. D'habitude, tu la sors d'abord, puis tu formes la paire. Ces algorithmes font les deux en une fois. Ils marchent seulement si cet autre emplacement est encore ouvert : sa propre paire n'est pas encore placée. 36 cas : dans 18, l'arête est coincée, dans 18, le coin. Apprends d'abord F2L. Pour les cubeurs avancés.",
+ "Edge stuck in the next slot": "Arête coincée dans l'emplacement d'à côté",
+ "Edge stuck in the far slot": "Arête coincée dans l'emplacement opposé",
+ "Corner stuck in the next slot": "Coin coincé dans l'emplacement d'à côté",
+ "Corner stuck in the far slot": "Coin coincé dans l'emplacement opposé",
+ "The corner is on top. Its edge is stuck in a slot right next to the slot where the pair belongs.": "Le coin est en haut. Son arête est coincée dans un emplacement juste à côté de celui où va la paire.",
+ "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "Le coin est en haut. Son arête est coincée dans l'emplacement du coin opposé du cube.",
+ "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "L'arête est en haut. Son coin est coincé en bas, dans un emplacement juste à côté de celui où va la paire.",
+ "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "L'arête est en haut. Son coin est coincé en bas, dans l'emplacement du coin opposé du cube.",
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "L'emplacement avec la pièce coincée doit être encore ouvert. Les autocollants gris ne comptent pas : sur ton cube, ils peuvent être différents."
 };

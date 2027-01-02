@@ -4437,5 +4437,17 @@ window.TT_LANG = {
  "OLL 45": "OLL 45",
  "Aa perm": "Aa perm",
  "H perm": "H perm",
- "OLL 6": "OLL 6"
+ "OLL 6": "OLL 6",
+ "Advanced F2L": "F2L avanzato",
+ "When a corner or an edge is stuck in the wrong slot.": "Quando un angolo o uno spigolo è bloccato nello slot sbagliato.",
+ "Sometimes one piece of your pair sits in a slot where it does not belong. Normally you take it out first and then build the pair. These algorithms do both in one go. They only work when that other slot is still open: its own pair is not in yet. 36 cases: in 18 the edge is stuck, in 18 the corner is stuck. Learn F2L first. For advanced solvers.": "A volte un pezzo della tua coppia è in uno slot che non è il suo. Di solito prima lo tiri fuori e poi formi la coppia. Questi algoritmi fanno le due cose insieme. Funzionano solo se quell'altro slot è ancora aperto: la sua coppia non è ancora dentro. 36 casi: in 18 è bloccato lo spigolo, in 18 l'angolo. Impara prima F2L. Per esperti.",
+ "Edge stuck in the next slot": "Spigolo bloccato nello slot accanto",
+ "Edge stuck in the far slot": "Spigolo bloccato nello slot opposto",
+ "Corner stuck in the next slot": "Angolo bloccato nello slot accanto",
+ "Corner stuck in the far slot": "Angolo bloccato nello slot opposto",
+ "The corner is on top. Its edge is stuck in a slot right next to the slot where the pair belongs.": "L'angolo è in alto. Il suo spigolo è bloccato in uno slot proprio accanto a quello dove va la coppia.",
+ "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "L'angolo è in alto. Il suo spigolo è bloccato nello slot all'angolo opposto del cubo.",
+ "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "Lo spigolo è in alto. Il suo angolo è bloccato in basso, in uno slot proprio accanto a quello dove va la coppia.",
+ "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "Lo spigolo è in alto. Il suo angolo è bloccato in basso, nello slot all'angolo opposto del cubo.",
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "Lo slot con il pezzo bloccato deve essere ancora aperto. Gli adesivi grigi non contano: sul tuo cubo possono essere diversi."
 };

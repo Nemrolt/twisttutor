@@ -2377,7 +2377,7 @@ const METHODS = [
 ['Roux method: specialist sets', (r) => r.m === 'Roux' && r.lv === 3],
 ['Just for fun', (r) => r.m === 'Fun'],
 ].map(([label, test]) => [label, PATH.filter(test).sort((a, b) => a.p - b.p).map((r) => r.id)]);
-const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'Summer-Variation': true, 'VLS': true, 'VHLS': true, 'ZBLS': true, 'CLS': true, 'ELS': true, 'Mehta-6CO': true, 'TSLE': true, 'TTLL': true, 'ZZ': true, 'Petrus': true, 'Mehta': true, 'Heise': true, 'FMC': true, 'BLD-3style': true, 'Patterns': true, 'CMLL': true, 'CMLL-OH': true, '2-Look-CMLL': true, 'SBLS': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
+const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Advanced-F2L': true, 'Winter-Variation': true, 'Summer-Variation': true, 'VLS': true, 'VHLS': true, 'ZBLS': true, 'CLS': true, 'ELS': true, 'Mehta-6CO': true, 'TSLE': true, 'TTLL': true, 'ZZ': true, 'Petrus': true, 'Mehta': true, 'Heise': true, 'FMC': true, 'BLD-3style': true, 'Patterns': true, 'CMLL': true, 'CMLL-OH': true, '2-Look-CMLL': true, 'SBLS': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
 const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
 const S = {
 set: SETS[0], kase: null, group: '', algIdx: 0,
@@ -8151,7 +8151,7 @@ Q.kase = pick; Q.shown = false;
 S.kase = pick; S.group = ORIGIN.get(pick).group;
 const sid = ORIGIN.get(pick).set.id;
 Q.pre = !Q.turn || sid === 'Cross' || sid === 'Beginner' ? '' : sid === 'F2L' ? any(['', 'y', "y'", 'y2']) : any(['', 'U', "U'", 'U2']);
-Q.mir = !!Q.flip && Q.mode === 'recall' && sid !== 'Beginner' && Math.random() < 0.5;
+Q.mir = !!Q.flip && Q.mode === 'recall' && sid !== 'Beginner' && sid !== 'Advanced-F2L' && Math.random() < 0.5; // Advanced F2L: each picture names its own slots, so it is not mirrored
 if (Q.neutral) { // another colour on top each time
 let m = Object.assign({}, C.SCHEMES.yellow);
 const turn = (o, c) => { const n = Object.assign({}, o); c.forEach((f, i) => { n[c[(i + 1) % 4]] = o[f]; }); return n; };

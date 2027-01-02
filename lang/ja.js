@@ -4437,5 +4437,17 @@ window.TT_LANG = {
  "OLL 45": "OLL 45",
  "Aa perm": "Aa perm",
  "H perm": "H perm",
- "OLL 6": "OLL 6"
+ "OLL 6": "OLL 6",
+ "Advanced F2L": "上級F2L",
+ "When a corner or an edge is stuck in the wrong slot.": "コーナーやエッジが、ちがうスロットに入っているときに使います。",
+ "Sometimes one piece of your pair sits in a slot where it does not belong. Normally you take it out first and then build the pair. These algorithms do both in one go. They only work when that other slot is still open: its own pair is not in yet. 36 cases: in 18 the edge is stuck, in 18 the corner is stuck. Learn F2L first. For advanced solvers.": "ペアのピースが、ちがうスロットに入っていることがあります。ふつうは、まずそれを取り出してから、ペアを作ります。この手順は、そのふたつを一度にやります。使えるのは、そのスロットがまだ空いているときだけです。つまり、そのスロットのペアがまだ入っていないときです。36ケースあります。18ケースはエッジが、18ケースはコーナーが入っています。さきにF2Lをおぼえましょう。上級者むけです。",
+ "Edge stuck in the next slot": "エッジがとなりのスロットにある",
+ "Edge stuck in the far slot": "エッジが対角のスロットにある",
+ "Corner stuck in the next slot": "コーナーがとなりのスロットにある",
+ "Corner stuck in the far slot": "コーナーが対角のスロットにある",
+ "The corner is on top. Its edge is stuck in a slot right next to the slot where the pair belongs.": "コーナーは上にあります。そのエッジは、ペアが入るスロットのすぐとなりのスロットに入っています。",
+ "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "コーナーは上にあります。そのエッジは、キューブの反対がわの角のスロットに入っています。",
+ "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "エッジは上にあります。そのコーナーは、ペアが入るスロットのすぐとなりのスロットの下に入っています。",
+ "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "エッジは上にあります。そのコーナーは、キューブの反対がわの角のスロットの下に入っています。",
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "ピースが入っているスロットは、まだ空いていなければいけません。灰色のシールは気にしなくてだいじょうぶです。キューブではちがって見えるかもしれません。"
 };

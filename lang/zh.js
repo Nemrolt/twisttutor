@@ -4437,5 +4437,17 @@ window.TT_LANG = {
  "OLL 45": "OLL 45",
  "Aa perm": "Aa perm",
  "H perm": "H perm",
- "OLL 6": "OLL 6"
+ "OLL 6": "OLL 6",
+ "Advanced F2L": "进阶 F2L",
+ "When a corner or an edge is stuck in the wrong slot.": "角块或棱块卡在别的槽里的时候用。",
+ "Sometimes one piece of your pair sits in a slot where it does not belong. Normally you take it out first and then build the pair. These algorithms do both in one go. They only work when that other slot is still open: its own pair is not in yet. 36 cases: in 18 the edge is stuck, in 18 the corner is stuck. Learn F2L first. For advanced solvers.": "有时候，一对里的一个块在不属于它的槽里。平时你要先把它拿出来，再配成一对。这些公式一次把两件事都做完。只有另一个槽还空着的时候才能用：那个槽自己的一对还没有放进去。共 36 种情况：18 种是棱块卡住，18 种是角块卡住。请先学 F2L。适合进阶玩家。",
+ "Edge stuck in the next slot": "棱块卡在旁边的槽里",
+ "Edge stuck in the far slot": "棱块卡在对角的槽里",
+ "Corner stuck in the next slot": "角块卡在旁边的槽里",
+ "Corner stuck in the far slot": "角块卡在对角的槽里",
+ "The corner is on top. Its edge is stuck in a slot right next to the slot where the pair belongs.": "角块在顶层。它的棱块卡在一个槽里，这个槽就在这一对该去的槽旁边。",
+ "The corner is on top. Its edge is stuck in the slot at the opposite corner of the cube.": "角块在顶层。它的棱块卡在魔方对角的那个槽里。",
+ "The edge is on top. Its corner is stuck at the bottom of a slot right next to the slot where the pair belongs.": "棱块在顶层。它的角块卡在下面的一个槽里，这个槽就在这一对该去的槽旁边。",
+ "The edge is on top. Its corner is stuck at the bottom of the slot at the opposite corner of the cube.": "棱块在顶层。它的角块卡在下面，在魔方对角的那个槽里。",
+ "The slot with the stuck piece must still be open. Grey stickers do not matter: on your cube they may look different.": "卡着块的那个槽必须还空着。灰色贴纸不用管：你魔方上的可能不一样。"
 };
