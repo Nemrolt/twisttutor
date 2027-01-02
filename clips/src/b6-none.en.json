@@ -1,0 +1,22 @@
+{
+ "id": "b6-none",
+ "lang": "en",
+ "note": "Beginner course, Step 6, point 4.",
+ "lines": [
+  {
+   "text": "Is no corner in its right place? Then hold any corner at the front right and do the moves.",
+   "say": "Is {no}no corner in its right place? Then hold any corner at the front right and do the moves.",
+   "after": 7
+  },
+  {
+   "text": "Now one corner is in its right place.",
+   "say": "{one}Now one corner is in its right place.",
+   "after": 0.6
+  },
+  {
+   "text": "Hold it at the front right and go on as shown above.",
+   "say": "{hold}Hold it at the front right and go on as shown above.",
+   "after": 2.6
+  }
+ ]
+}

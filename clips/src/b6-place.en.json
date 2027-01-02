@@ -1,0 +1,42 @@
+{
+ "id": "b6-place",
+ "lang": "en",
+ "note": "Beginner course, Step 6, points 2, 3, 6 and 7. The moves come in four small parts.",
+ "lines": [
+  {
+   "text": "Find a corner that is in its right place: its 3 colours are the same as the 3 centres around it. It may be turned the wrong way.",
+   "say": "Find a {find}corner that is in its right place: its 3 colours are the same as the 3 {cent}centres around it. It may be turned the wrong way.",
+   "after": 0.8
+  },
+  {
+   "text": "Hold it at the front right.",
+   "say": "{hold}Hold it at the front right.",
+   "after": 1.8
+  },
+  {
+   "text": "Top left, right side up: U R.",
+   "say": "Top left, right side up. U, R.",
+   "after": 2.8
+  },
+  {
+   "text": "Top right, left side up: U' L'.",
+   "say": "Top right, left side up. U prime, L prime.",
+   "after": 2.8
+  },
+  {
+   "text": "Top left, right side down: U R'.",
+   "say": "Top left, right side down. U, R prime.",
+   "after": 2.8
+  },
+  {
+   "text": "Top right, left side down: U' L.",
+   "say": "Top right, left side down. U prime, L.",
+   "after": 2.8
+  },
+  {
+   "text": "Look again. Now all 4 corners are in their places. They may still be turned the wrong way.",
+   "say": "Look again. {all}Now all 4 corners are in their places. They may still be turned the wrong way.",
+   "after": 3.4
+  }
+ ]
+}

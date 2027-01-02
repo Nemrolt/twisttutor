@@ -192,8 +192,8 @@
           'Are exactly 2 corners in their places and the other 2 not? That cannot happen on a normal cube: it was put together wrong.',
         ],
         pics: [
-          { at: 4, f: [{ s: X6, top: 'net', cap: 'all 4 in their places: done' }] },
-          { at: 1, f: [{ s: TW, lit: ['UFR', 'U', 'F', 'R'], ring: ['UFR', 'U', 'F', 'R'], cap: 'in its place, only turned' }, { side: 'L', s: N6, lit: ['UFL', 'U', 'F', 'L'], ring: ['UFL', 'U', 'F', 'L'], cap: 'not in its place' }] },
+          { at: 4, clip: 'b6-none', f: [{ s: X6, top: 'net', cap: 'all 4 in their places: done' }] },
+          { at: 1, clip: 'b6-place', f: [{ s: TW, x6: X6, lit: ['UFR', 'U', 'F', 'R'], ring: ['UFR', 'U', 'F', 'R'], cap: 'in its place, only turned' }, { side: 'L', s: N6, lit: ['UFL', 'U', 'F', 'L'], ring: ['UFL', 'U', 'F', 'L'], cap: 'not in its place' }] },
           { at: 7, f: [{ swap: ['UFL', 'UBL'], top: 'net', ring: ['UFL', 'UBL'], cap: 'only 2 in place: impossible' }] },
         ],
         c: [

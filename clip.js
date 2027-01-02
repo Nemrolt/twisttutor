@@ -451,6 +451,38 @@
     }]);
   };
 
+  // Beginner course, Step 6: the yellow corners go to their places. A corner is in its place when its 3 colours are the 3 centres around it.
+  const N6 = "U R U' L' U R' U' L", N6I = "L' U R U' L U R' U'";
+  const cornerKeep = (c) => (c.pos[1] === 1 && c.pos[0] !== 0 && c.pos[2] !== 0) || c.pos.filter((v) => v === 0).length === 2; // the 4 top corners and the centres
+  const cen = (names, t0, t1, pops) => names.split('').map((n) => ({ tiles: [n === 'U' ? { pos: [0, 1, 0], d: U } : { pos: SIDES[n][1], d: SIDES[n][2] }], t0, t1, pops }));
+  SCENES['b6-place'] = function (T, pic) {
+    const q = T.cues, ln = T.lines, base = build(pic.f[0].x6 + ' ' + N6I), K = homeAt(base, [1, 1, 1]), isK = (c) => key(c.home) === key(K), near = (c) => isK(c) || ['0,1,0', '0,0,1', '1,0,0'].indexOf(key(c.pos)) >= 0;
+    const g = [['U R', 2.2], ["U' L'", 2.2], ["U R'", 2.2], ["U' L", 2.2]].map((x, i) => ({ alg: x[0], t0: ln[2 + i].t1 + 0.2, dur: x[1] })), m0 = g[0].t0, m1 = g[3].t0 + 2.2, o0 = q.all + 1.2;
+    const end = build(pic.f[0].x6);
+    return story(T, [{
+      t0: 0, t1: T.length, base, showMoves: true,
+      cam: [[0, -0.6, 0.5], ...round(o0, -0.6).map((k) => [k[0], k[1], 0.5])],
+      zooms: [{ t0: q.find, out: q.hold + 1.6, focus: { pos: [1, 1, 1], d: F } }],
+      turns: g,
+      phases: [[0.3, cornerKeep], [q.find, near], [ln[2].t0 - 0.2, cornerKeep]],
+      lights: [{ tiles: [{ home: K }], t0: q.find, t1: m0 - 0.2, pops: [q.find + 0.1, q.hold] }, ...cen('UFR', q.cent, ln[2].t0 - 0.3, [q.cent + 0.1]),
+        ...[[1, 1, 1], [-1, 1, 1], [1, 1, -1], [-1, 1, -1]].map((p) => ({ tiles: [{ home: homeAt(end, p) }], t0: Math.max(m1, q.all - 0.1), t1: 1e9, pops: [q.all] }))],
+      sounds: [{ t: q.find + 0.1, name: 'found' }, { t: q.cent + 0.1, name: 'match' }, { t: q.all, name: 'shape' }, { t: o0, name: 'whooshLong' }],
+    }]);
+  };
+  SCENES['b6-none'] = function (T, pic) {
+    const q = T.cues, ln = T.lines, base = build(pic.f[0].s + ' ' + N6I + " y' " + N6I + ' y'), a0 = ln[0].t1 + 0.2, d = 6.4, y0 = q.hold + 0.3, y1 = y0 + 1.6;
+    const after = build(pic.f[0].s + ' ' + N6I + " y' " + N6I + ' y ' + N6), K = homeAt(after, [1, 1, -1]), isK = (c) => key(c.home) === key(K);
+    return story(T, [{
+      t0: 0, t1: T.length, base, showMoves: true,
+      cam: [[0, -0.6, 0.5]],
+      turns: [{ alg: N6, t0: a0, dur: d }, { alg: 'y', t0: y0, dur: 1.6, quiet: true, label: ' ' }],
+      phases: [[0.3, cornerKeep], [q.one, (c) => isK(c) || c.pos.filter((v) => v === 0).length === 2]],
+      lights: [{ tiles: [{ home: K }], t0: q.one - 0.1, t1: 1e9, pops: [q.one, y1 + 0.1] }, ...cen('UFR', y1, 1e9, [y1 + 0.1])],
+      sounds: [{ t: q.one, name: 'found' }, { t: y0, name: 'whoosh' }, { t: y1 + 0.1, name: 'match' }],
+    }]);
+  };
+
   // ---------- drawing one moment of a scene ----------
   const BODY = [11, 16, 32], BLACK = [7, 8, 11]; // BLACK: a tile that is not in use, in the look with black tiles
   const LIGHT = '#FF3D9A', CORE = '#FFF2F8'; // the colour of the light: a pink that is on no side of the cube, so it shows on every colour
