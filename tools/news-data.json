@@ -2,7 +2,7 @@
  "_read_me": "The news articles of the site. tools/build.mjs makes the pages in news/ from this file. The local news tool adds an article here when the owner presses Publish; do not edit the pages in news/ by hand.",
  "region": "The biggest competitions of the next 4 weeks",
  "compsTitle": "Coming up around the world",
- "compsAsOf": "31 Dec 2026",
+ "compsAsOf": "2 Jan 2027",
  "comps": [
   [
    "2027-01-02",
@@ -21,12 +21,6 @@
    "Stevenage January 2027",
    "Stevenage, Hertfordshire, GB",
    "StevenageJanuary2027"
-  ],
-  [
-   "2027-01-09",
-   "Super Duper San Diego 2027",
-   "San Diego, California, US",
-   "SuperDuperSanDiego2027"
   ],
   [
    "2027-01-16",
@@ -51,6 +45,12 @@
    "KCF Nairobi Expo I 2027",
    "Kiambu, KE",
    "KCFNairobiExpoI2027"
+  ],
+  [
+   "2027-01-24",
+   "Happy Suseong 2027",
+   "대구광역시 (Daegu), KR",
+   "HappySuseong2027"
   ]
  ],
  "dates": [
@@ -86,6 +86,66 @@
   ]
  ],
  "articles": [
+  {
+   "slug": "jack-mcdougall-sets-fto-world-records-16-10-average-and-14",
+   "cat": "rec",
+   "kicker": "World record",
+   "title": "Jack McDougall sets FTO world records: 16.10 average and 14.80 single",
+   "dek": "The solver from New Zealand set both marks in Wellington on 2 January 2027, the day the FTO became an official event.",
+   "date": "2027-01-02T10:20:17+07:00",
+   "img": "n-20270102-jack-mcdougall-sets-fto-world-records-16-10-averag",
+   "alt": "Graphic: FTO world record average of 16.10 seconds by Jack McDougall, with his solves and the 14.80 single",
+   "caption": "The solves of the record average. The fastest and the slowest solve (in brackets) do not count. Graphic: TwistMentor, data: WCA Live results.",
+   "body": "\n<p>Jack McDougall from New Zealand has set world records in the FTO: an average of 16.10 seconds and a single solve of 14.80 seconds. He did it in round 1 of <a href=\"https://www.worldcubeassociation.org/competitions/NewtownNewEvent2027/live/rounds/fto-r1\" rel=\"noopener\">Newtown New Event 2027</a> in Wellington, New Zealand, on 2 January 2027, as the WCA Live results show.</p>\n<p>FTO stands for Face Turning Octahedron. It is a puzzle made of triangles, and its faces turn. The FTO has been an official WCA event since 2 January 2027, so these are some of the very first official records for this puzzle.</p>\n<p>For an average, a competitor solves the puzzle several times in a row. The fastest and the slowest solve are dropped, and the rest are averaged. His first solve took 14.80 seconds, and that is also the world record for a single solve. Then came 15.87, a slower 20.93, then 14.96 and 17.48. Only the 15.87, the 14.96 and the 17.48 count for the average.</p>\n<p>It was not his only record of the day. Earlier the same day, at <a href=\"https://www.worldcubeassociation.org/competitions/FTOPremiereKapiti2027/live/rounds/fto-r1\" rel=\"noopener\">FTO Midnight Premiere - Kapiti 2027</a> in Paraparaumu, he had an average of 18.31 seconds and a single of 15.93 seconds. Both were marked as world records at that moment. In Wellington he then beat his own marks.</p>\n<p>Second place in the round went to James Macdiarmid from New Zealand with an average of 23.08 seconds. All of this comes from the live results. A record only becomes official once the WCA has posted the results of the competition. When we looked, the FTO final in Wellington had no results yet.</p>",
+   "facts": [
+    [
+     "Event",
+     "FTO (Face Turning Octahedron)"
+    ],
+    [
+     "World record average",
+     "16.10 seconds"
+    ],
+    [
+     "World record single",
+     "14.80 seconds"
+    ],
+    [
+     "Competition",
+     "Newtown New Event 2027, round 1"
+    ],
+    [
+     "Place and date",
+     "Wellington, New Zealand, 2 January 2027"
+    ],
+    [
+     "Status",
+     "Live results, not official until the WCA has posted the results"
+    ]
+   ],
+   "links": [
+    [
+     "../#gear=cat:fto",
+     "FTO puzzles in the buying guide",
+     "Current picks compared"
+    ],
+    [
+     "../",
+     "Practise with the timer",
+     "Open the app, then Practice"
+    ]
+   ],
+   "sources": [
+    [
+     "WCA Live results: Jack McDougall sets FTO world records: 16.10 average and 14.80 single",
+     "https://www.worldcubeassociation.org/competitions/NewtownNewEvent2027/live/rounds/fto-r1"
+    ],
+    [
+     "WCA Live results: FTO Midnight Premiere - Kapiti 2027, FTO round 1",
+     "https://www.worldcubeassociation.org/competitions/FTOPremiereKapiti2027/live/rounds/fto-r1"
+    ]
+   ]
+  },
   {
    "slug": "teodor-zajder-sets-a-new-2-2-world-record-average-of-0-83",
    "cat": "rec",
