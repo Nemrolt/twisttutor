@@ -1,0 +1,22 @@
+{
+ "id": "b6-none",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Ist keine Ecke an ihrem richtigen Platz? Dann halte irgendeine Ecke vorne rechts und mach die Züge.",
+   "say": "Ist {no}keine Ecke an ihrem richtigen Platz? Dann halte irgendeine Ecke vorne rechts und mach die Züge.",
+   "after": 7
+  },
+  {
+   "text": "Jetzt ist eine Ecke an ihrem richtigen Platz.",
+   "say": "{one}Jetzt ist eine Ecke an ihrem richtigen Platz.",
+   "after": 0.6
+  },
+  {
+   "text": "Halte sie vorne rechts und mach weiter wie oben gezeigt.",
+   "say": "{hold}Halte sie vorne rechts und mach weiter wie oben gezeigt.",
+   "after": 2.6
+  }
+ ]
+}

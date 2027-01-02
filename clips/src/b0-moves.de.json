@@ -1,0 +1,37 @@
+{
+ "id": "b0-moves",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "F (vorne): Die Vorderseite dreht sich. Ihr oberer Teil geht nach rechts.",
+   "say": "{f0}F. Vorne. Die Vorderseite dreht sich. {r0}Ihr oberer Teil geht nach rechts.",
+   "after": 1.7
+  },
+  {
+   "text": "R (rechts): Die rechte Seite dreht sich. Ihr vorderer Teil geht nach oben.",
+   "say": "{f1}R. Rechts. Die rechte Seite dreht sich. {r1}Ihr vorderer Teil geht nach oben.",
+   "after": 1.7
+  },
+  {
+   "text": "U (oben): Die obere Seite dreht sich. Ihr vorderer Teil geht nach links.",
+   "say": "{f2}U. Oben. Die obere Seite dreht sich. {r2}Ihr vorderer Teil geht nach links.",
+   "after": 1.7
+  },
+  {
+   "text": "L (links): Die linke Seite dreht sich. Ihr vorderer Teil geht nach unten.",
+   "say": "{f3}L. Links. Die linke Seite dreht sich. {r3}Ihr vorderer Teil geht nach unten.",
+   "after": 1.7
+  },
+  {
+   "text": "D (unten): Die untere Seite dreht sich. Ihr vorderer Teil geht nach rechts.",
+   "say": "{f4}D. Unten. Die untere Seite dreht sich. {r4}Ihr vorderer Teil geht nach rechts.",
+   "after": 1.7
+  },
+  {
+   "text": "B (hinten): Die Rückseite dreht sich. Von vorne gesehen geht ihr oberer Teil nach links.",
+   "say": "{f5}B. Hinten. Die Rückseite dreht sich. {r5}Von vorne gesehen geht ihr oberer Teil nach links.",
+   "after": 2.2
+  }
+ ]
+}

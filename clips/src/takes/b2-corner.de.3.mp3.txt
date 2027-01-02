@@ -1,0 +1,1 @@
+Halte den Würfel so, dass diese Ecke vorne rechts oben ist.

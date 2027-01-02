@@ -1,0 +1,27 @@
+{
+ "id": "b4-line",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Schau von oben auf die gelbe Oberseite. Schau nur auf die 4 Kanten. Siehst du eine Linie?",
+   "say": "Schau von oben auf die {top}gelbe Oberseite. Schau nur auf die 4 Kanten. Siehst du eine {line}Linie?",
+   "after": 0.8
+  },
+  {
+   "text": "Halte den Würfel so, dass die Linie von links nach rechts geht.",
+   "say": "{hold}Halte den Würfel so, dass die Linie von links nach rechts geht.",
+   "after": 1
+  },
+  {
+   "text": "Mach jetzt F R U R' U' F'. Das heißt: Dreh vorne einmal, mach die rechten 4 Züge, dreh vorne zurück.",
+   "say": "Mach jetzt F, R, U, R prime, U prime, F prime. Das heißt: Dreh vorne einmal, mach die rechten 4 Züge, dreh vorne zurück.",
+   "after": 7.4
+  },
+  {
+   "text": "Aus der Linie wird das Kreuz.",
+   "say": "{cross}Aus der Linie wird das Kreuz.",
+   "after": 2.4
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "b0-prime",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Ein Strich (') heißt: andersherum drehen. Sag „prime“. R' heißt „R prime“.",
+   "say": "Ein {dash}Strich heißt: andersherum drehen. Sag: prime. R mit Strich heißt R prime.",
+   "after": 1
+  },
+  {
+   "text": "R': Die rechte Seite dreht sich. Ihr vorderer Teil geht nach unten.",
+   "say": "{f1}R prime. Die rechte Seite dreht sich. {r1}Ihr vorderer Teil geht nach unten.",
+   "after": 1.7
+  },
+  {
+   "text": "Eine 2 heißt: zweimal drehen. Das ist eine halbe Drehung. Beide Richtungen ergeben dasselbe.",
+   "say": "Eine {two}Zwei heißt: {twice}zweimal drehen. Das ist eine halbe Drehung. {both}Beide Richtungen ergeben dasselbe.",
+   "after": 3
+  }
+ ]
+}

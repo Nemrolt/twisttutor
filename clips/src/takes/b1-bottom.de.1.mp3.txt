@@ -1,0 +1,1 @@
+Dreh die untere Schicht, bis diese Kante genau unter der Mitte mit derselben Farbe ist.

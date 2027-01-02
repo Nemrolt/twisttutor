@@ -1,0 +1,42 @@
+{
+ "id": "b4-shapes",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Siehst du nur einen Punkt? Mach dieselben Züge.",
+   "say": "Siehst du nur einen {dot}Punkt? Mach dieselben Züge.",
+   "after": 5.2
+  },
+  {
+   "text": "Aus dem Punkt wird ein L.",
+   "say": "Aus dem Punkt wird ein {ell}L.",
+   "after": 0.6
+  },
+  {
+   "text": "Halte das L so: Eine gelbe Kante zeigt von dir weg und eine nach links.",
+   "say": "{hold}Halte das L so: Eine gelbe Kante zeigt von dir weg und eine nach links.",
+   "after": 1
+  },
+  {
+   "text": "Mach die Züge noch einmal.",
+   "say": "Mach die Züge noch einmal.",
+   "after": 5.2
+  },
+  {
+   "text": "Aus dem L wird eine Linie. Sie geht von links nach rechts.",
+   "say": "Aus dem L wird eine {lin}Linie. Sie geht von links nach rechts.",
+   "after": 0.6
+  },
+  {
+   "text": "Mach die Züge noch einmal.",
+   "say": "Mach die Züge noch einmal.",
+   "after": 5.2
+  },
+  {
+   "text": "Aus der Linie wird das Kreuz. Hör auf, wenn du das Kreuz hast.",
+   "say": "{cross}Aus der Linie wird das Kreuz. Hör auf, wenn du das Kreuz hast.",
+   "after": 2.4
+  }
+ ]
+}

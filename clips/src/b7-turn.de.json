@@ -1,0 +1,42 @@
+{
+ "id": "b7-turn",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Dreh den ganzen Würfel auf den Kopf, sodass Gelb unten ist. Dieselbe Seite schaut weiter zu dir.",
+   "say": "{over}Dreh den ganzen Würfel auf den Kopf, sodass Gelb unten ist. Dieselbe Seite schaut weiter zu dir.",
+   "after": 1
+  },
+  {
+   "text": "Schau dir die 4 Ecken der unteren Schicht an. Such eine Ecke, bei der Gelb nicht nach unten zeigt, sondern zur Seite.",
+   "say": "Schau dir die 4 Ecken der unteren Schicht an. Such eine Ecke, bei der Gelb nicht nach unten zeigt, sondern zur {side}Seite.",
+   "after": 0.8
+  },
+  {
+   "text": "Halte diese Ecke vorne rechts in der unteren Schicht.",
+   "say": "{hold}Halte diese Ecke vorne rechts in der unteren Schicht.",
+   "after": 1.2
+  },
+  {
+   "text": "Mach die rechten 4 Züge immer wieder, bis bei dieser Ecke Gelb nach unten zeigt.",
+   "say": "Mach die rechten 4 Züge immer wieder, bis bei dieser Ecke Gelb nach unten zeigt.",
+   "after": 10.4
+  },
+  {
+   "text": "Jetzt zeigt Gelb nach unten. Du brauchst sie 2- oder 4-mal.",
+   "say": "{done}Jetzt zeigt Gelb nach unten. Du brauchst sie zweimal oder viermal.",
+   "after": 0.8
+  },
+  {
+   "text": "Der Rest vom Würfel sieht jetzt kaputt aus. Das ist normal. Hör nicht auf.",
+   "say": "{broken}Der Rest vom Würfel sieht jetzt kaputt aus. Das ist normal. Hör nicht auf.",
+   "after": 0.8
+  },
+  {
+   "text": "Und mach immer alle 4 Züge fertig, auch wenn die Ecke nach 3 Zügen fertig aussieht.",
+   "say": "Und mach immer alle 4 Züge fertig, auch wenn die Ecke nach 3 Zügen fertig aussieht.",
+   "after": 2
+  }
+ ]
+}

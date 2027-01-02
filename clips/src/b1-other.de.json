@@ -1,0 +1,47 @@
+{
+ "id": "b1-other",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Ist eine weiße Kante in der mittleren Schicht? Dreh den Würfel so, dass sie vorne rechts ist.",
+   "say": "Ist eine weiße Kante in der {mid}mittleren Schicht? {turnc}Dreh den Würfel so, dass sie vorne rechts ist.",
+   "after": 1
+  },
+  {
+   "text": "Mach R' D' R.",
+   "say": "Mach R prime, D prime, R.",
+   "after": 4.6
+  },
+  {
+   "text": "Jetzt ist sie in der unteren Schicht. Mach weiter wie oben.",
+   "say": "{b1}Jetzt ist sie in der unteren Schicht. Mach weiter wie oben.",
+   "after": 1.8
+  },
+  {
+   "text": "Warum nicht einfach mit einer Drehung nach oben? Das schiebt eine weiße Kante weg, die schon richtig ist.",
+   "say": "Warum nicht einfach mit einer Drehung nach oben? {one}Das schiebt eine weiße Kante weg, die schon richtig ist.",
+   "after": 2.4
+  },
+  {
+   "text": "Ist eine weiße Kante oben, aber am falschen Platz?",
+   "say": "Ist eine weiße Kante {top}oben, aber am {wrong}falschen Platz?",
+   "after": 1
+  },
+  {
+   "text": "Dreh diese Seite zweimal.",
+   "say": "{twice}Dreh diese Seite zweimal.",
+   "after": 3.6
+  },
+  {
+   "text": "Jetzt ist sie in der unteren Schicht. Mach weiter wie oben.",
+   "say": "{b2}Jetzt ist sie in der unteren Schicht. Mach weiter wie oben.",
+   "after": 1.8
+  },
+  {
+   "text": "Warum nicht einfach oben drehen? Das verschiebt die anderen weißen Kanten. Die sind schon richtig.",
+   "say": "Warum nicht einfach oben drehen? {one2}Das verschiebt die anderen weißen Kanten. Die sind schon richtig.",
+   "after": 2.6
+  }
+ ]
+}

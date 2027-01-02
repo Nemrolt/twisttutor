@@ -1,0 +1,22 @@
+{
+ "id": "b2-stuck",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Steckt eine weiße Ecke in der unteren Schicht fest, am falschen Platz oder falsch gedreht?",
+   "say": "Steckt eine weiße Ecke in der unteren Schicht {stuck}fest, am falschen Platz oder falsch gedreht?",
+   "after": 1.2
+  },
+  {
+   "text": "Halte sie vorne rechts und mach die rechten 4 Züge einmal.",
+   "say": "Halte sie vorne rechts und mach die rechten 4 Züge einmal.",
+   "after": 5.6
+  },
+  {
+   "text": "Jetzt ist sie oben. Mach weiter wie oben.",
+   "say": "{top}Jetzt ist sie oben. Mach weiter wie oben.",
+   "after": 2.2
+  }
+ ]
+}

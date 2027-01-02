@@ -1,0 +1,27 @@
+{
+ "id": "b2-again",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Hier zeigt Weiß nach oben. Mach die rechten 4 Züge.",
+   "say": "Hier zeigt {up}Weiß nach oben. Mach die rechten 4 Züge.",
+   "after": 2.9
+  },
+  {
+   "text": "Ist die Ecke jetzt an ihrem Platz, mit Weiß unten? Noch nicht.",
+   "say": "Ist die Ecke jetzt an ihrem Platz, mit {not}Weiß unten? Noch nicht.",
+   "after": 0.8
+  },
+  {
+   "text": "Mach die 4 Züge noch einmal. Mach weiter, bis es passt.",
+   "say": "Mach die 4 Züge noch einmal. Mach weiter, bis es passt.",
+   "after": 5.8
+  },
+  {
+   "text": "Jetzt passt es. Du brauchst sie 1-, 3- oder 5-mal.",
+   "say": "{done}Jetzt passt es. Du brauchst sie einmal, dreimal oder fünfmal.",
+   "after": 2.2
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Halte den Würfel so, dass die 2 passenden Kanten hinten und rechts sind.

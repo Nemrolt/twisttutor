@@ -1,0 +1,27 @@
+{
+ "id": "b3-stuck",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Steckt eine Kante in der mittleren Schicht fest, am falschen Platz oder falsch herum?",
+   "say": "Steckt eine Kante in der mittleren Schicht {stuck}fest, am falschen Platz oder falsch herum?",
+   "after": 1.2
+  },
+  {
+   "text": "Nimm irgendeine obere Kante mit Gelb darauf.",
+   "say": "Nimm {any}irgendeine obere Kante mit Gelb darauf.",
+   "after": 0.8
+  },
+  {
+   "text": "Setz sie mit den Zügen für rechts ein.",
+   "say": "Setz sie mit den Zügen für rechts ein.",
+   "after": 11
+  },
+  {
+   "text": "Das schiebt die festsitzende Kante nach oben. Jetzt setz sie ganz normal ein.",
+   "say": "{up}Das schiebt die festsitzende Kante nach oben. Jetzt setz sie ganz normal ein.",
+   "after": 2.4
+  }
+ ]
+}

@@ -6499,13 +6499,14 @@
   }
   // A play button next to a step's pictures (a g.pics entry with clip: the name of its scene in clip.js): it opens a short clip
   // with voice that shows this part of the step again on the 3D cube. clip.js is fetched when the button is first used.
+  const CLIP_LANGS = ['en', 'de']; // the languages that have their own voice and captions for the clips (clips/<id>.<lang>.mp3); all others hear English
   function clipButton(pic, g, row) {
     const b = document.createElement('button'), i = document.createElement('i'), t = document.createElement('span');
     b.type = 'button'; b.className = 'clipbtn';
     i.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-    t.textContent = tr('Show me how') + (LANG && LANG !== 'en' ? ' ' + tr('(in English)') : ''); // the voice and the captions are English until a language has its own
+    t.textContent = tr('Show me how') + (CLIP_LANGS.indexOf(LANG || 'en') < 0 ? ' ' + tr('(in English)') : ''); // the voice and the captions are English until a language has its own
     b.append(i, t);
-    b.onclick = () => withPart('clip', () => !!window.TTClip, () => window.TTClip.open({ id: pic.clip, pic, title: stepShort(g), scheme: S.scheme, base: BASE, lang: LANG || 'en' }));
+    b.onclick = () => withPart('clip', () => !!window.TTClip, () => window.TTClip.open({ id: pic.clip, pic, title: stepShort(g), scheme: S.scheme, base: BASE, lang: CLIP_LANGS.indexOf(LANG || 'en') < 0 ? 'en' : LANG || 'en' }));
     row.appendChild(b);
   }
   function lessonPics(g, i, to) {

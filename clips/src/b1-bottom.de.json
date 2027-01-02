@@ -1,0 +1,22 @@
+{
+ "id": "b1-bottom",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Such dir eine Kante mit Weiß in der unteren Schicht. Schau dir ihre andere Farbe an.",
+   "say": "Such dir eine Kante mit Weiß in der {bottom}unteren Schicht. {other}Schau dir ihre andere Farbe an.",
+   "after": 2
+  },
+  {
+   "text": "Dreh die untere Schicht, bis diese Kante genau unter der Mitte mit derselben Farbe ist.",
+   "say": "{turnb}Dreh die untere Schicht, bis diese Kante genau {under}unter der Mitte mit derselben Farbe ist.",
+   "after": 2
+  },
+  {
+   "text": "Dreh jetzt diese Seite zweimal. Die Kante kommt nach oben, neben die weiße Mitte.",
+   "say": "Dreh jetzt diese Seite {twice}zweimal. Die Kante kommt nach oben, neben die weiße Mitte.",
+   "after": 2.6
+  }
+ ]
+}

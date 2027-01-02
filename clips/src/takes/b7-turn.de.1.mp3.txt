@@ -1,0 +1,1 @@
+Schau dir die 4 Ecken der unteren Schicht an. Such eine Ecke, bei der Gelb nicht nach unten zeigt, sondern zur Seite.

@@ -1,0 +1,42 @@
+{
+ "id": "b3-left",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Schau dir jetzt die obere Farbe der Kante an. Gleich wie die linke Mitte? Dann kommt die Kante nach links.",
+   "say": "Schau dir jetzt die {topc}obere Farbe der Kante an. Gleich wie die {sidec}linke Mitte? Dann kommt die Kante {goes}nach links.",
+   "after": 1.2
+  },
+  {
+   "text": "Dreh oben eine Vierteldrehung nach rechts (U'). Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.",
+   "say": "{away}Dreh oben eine Vierteldrehung nach rechts. Das ist U prime. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.",
+   "after": 1
+  },
+  {
+   "text": "Mach die linken 4 Züge.",
+   "say": "Mach die linken 4 Züge.",
+   "after": 5.6
+  },
+  {
+   "text": "Die weiße Ecke vorne links kommt nach oben. Die Kante bleibt oben.",
+   "say": "Die {corner}weiße Ecke vorne links kommt nach oben. Die Kante bleibt oben.",
+   "after": 1
+  },
+  {
+   "text": "Dreh den ganzen Würfel, sodass die linke Seite zu dir zeigt (y').",
+   "say": "{whole}Dreh den ganzen Würfel, sodass die linke Seite zu dir zeigt.",
+   "after": 1.6
+  },
+  {
+   "text": "Mach die rechten 4 Züge.",
+   "say": "Mach die rechten 4 Züge.",
+   "after": 5.6
+  },
+  {
+   "text": "Jetzt gehen die Kante und die weiße Ecke nach unten. Die Kante sitzt an ihrem Platz.",
+   "say": "{down}Jetzt gehen die Kante und die weiße Ecke nach unten. Die Kante sitzt an ihrem Platz.",
+   "after": 2.4
+  }
+ ]
+}

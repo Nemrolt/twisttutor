@@ -432,7 +432,7 @@
       lights: [...pairs('FR', u1, y0 - 0.2, [u1 + 0.1]), ...pairs('RB', y1, m0 - 0.2, [y1 + 0.1]), ...pairs('FRBL', Math.max(m1, q.all - 0.1), 1e9, [q.all])],
       extra(t, o) {
         const a = on(t); if (a < 0.01) return;
-        if (way === 'xray') o.xray = { a, text: 'back', tiles: [{ pos: SIDES.B[0], d: 5 }, { pos: SIDES.B[1], d: 5 }] };
+        if (way === 'xray') o.xray = { a, text: tr('back'), tiles: [{ pos: SIDES.B[0], d: 5 }, { pos: SIDES.B[1], d: 5 }] };
         else if (way === 'mirror') o.inset = { kind: 'back', a, title: 'back side' };
         else if (way === 'map') o.inset = { kind: 'map', a, title: 'from above', lit: 'RB' };
       },
@@ -832,9 +832,8 @@
 
     // the timing list and the voice file of the page's language (English until a language has its own)
     const base = (a.base || '') + 'clips/' + a.id + '.';
-    const CLIP_LANGS = ['en']; // the languages that have their own voice files
     const load = (lang) => fetch(base + lang + '.json').then((r) => { if (!r.ok) throw new Error('no clip'); return r.json(); });
-    (a.timing ? Promise.resolve(a.timing) : load(CLIP_LANGS.indexOf(a.lang) >= 0 ? a.lang : 'en')).then((T) => {
+    (a.timing ? Promise.resolve(a.timing) : load(a.lang || 'en')).then((T) => {
       if (st.shut) return;
       let look = a.look || {}; try { const l = localStorage.getItem('tt-clip-look') || ''; if (l) look = { black: /black/.test(l), soft: !/solid/.test(l), raw: l }; } catch (e) { /* blocked */ } // tt-clip-look: only for comparing looks while testing
       st.T = T; st.scene = SCENES[a.id](T, a.pic, look);

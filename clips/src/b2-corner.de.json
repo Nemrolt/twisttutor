@@ -1,0 +1,42 @@
+{
+ "id": "b2-corner",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Dreh den Würfel um: Das weiße Kreuz kommt nach unten, Gelb ist oben.",
+   "say": "{over}Dreh den Würfel um: Das weiße Kreuz kommt nach unten, Gelb ist oben.",
+   "after": 1
+  },
+  {
+   "text": "Such dir eine Ecke mit Weiß in der oberen Schicht.",
+   "say": "Such dir eine Ecke mit Weiß in der {top}oberen Schicht.",
+   "after": 1.8
+  },
+  {
+   "text": "Dreh oben, bis die Ecke genau über ihrem Platz ist.",
+   "say": "{turn}Dreh oben, bis die Ecke genau {above}über ihrem Platz ist.",
+   "after": 1.8
+  },
+  {
+   "text": "Halte den Würfel so, dass diese Ecke vorne rechts oben ist.",
+   "say": "Halte den Würfel so, dass diese Ecke vorne rechts oben ist.",
+   "after": 0.8
+  },
+  {
+   "text": "Mach die rechten 4 Züge.",
+   "say": "Mach die rechten 4 Züge.",
+   "after": 5.6
+  },
+  {
+   "text": "Jetzt ist die Ecke an ihrem Platz, mit Weiß unten.",
+   "say": "{in}Jetzt ist die Ecke an ihrem Platz, mit Weiß unten.",
+   "after": 2
+  },
+  {
+   "text": "Warum nicht einfach die rechte Seite nach unten drehen? Das macht das weiße Kreuz kaputt.",
+   "say": "Warum nicht einfach die rechte Seite nach unten drehen? {brk}Das macht das weiße Kreuz kaputt.",
+   "after": 3.4
+  }
+ ]
+}

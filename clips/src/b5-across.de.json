@@ -1,0 +1,27 @@
+{
+ "id": "b5-across",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Liegen die 2 passenden Kanten einander gegenüber? Dann kannst du den Würfel halten, wie du willst, und mit den Zügen anfangen.",
+   "say": "Liegen die 2 passenden Kanten einander {across}gegenüber? Dann kannst du den Würfel halten, wie du willst, und mit den Zügen anfangen.",
+   "after": 1
+  },
+  {
+   "text": "Mach dieselben Züge.",
+   "say": "Mach dieselben Züge.",
+   "after": 7
+  },
+  {
+   "text": "Dreh jetzt oben, bis 2 Kanten passen.",
+   "say": "{turn}Dreh jetzt oben, bis {two}2 Kanten passen.",
+   "after": 1.2
+  },
+  {
+   "text": "Jetzt liegen die 2 passenden Kanten nebeneinander. Mach weiter wie oben gezeigt.",
+   "say": "{next}Jetzt liegen die 2 passenden Kanten nebeneinander. Mach weiter wie oben gezeigt.",
+   "after": 2.4
+  }
+ ]
+}

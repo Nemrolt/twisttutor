@@ -1,0 +1,1 @@
+Dreh den ganzen Würfel, sodass die rechte Seite zu dir zeigt.

@@ -1,0 +1,42 @@
+{
+ "id": "b7-next",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Dreh jetzt nur die untere Schicht, nicht den ganzen Würfel.",
+   "say": "Dreh jetzt nur die {bottom}untere Schicht, nicht den ganzen Würfel.",
+   "after": 0.6
+  },
+  {
+   "text": "Hör auf, wenn die nächste Ecke mit Gelb zur Seite vorne rechts ist.",
+   "say": "Hör auf, wenn die {next}nächste Ecke mit Gelb zur Seite vorne rechts ist.",
+   "after": 0.8
+  },
+  {
+   "text": "Mach wieder die 4 Züge, bis Gelb nach unten zeigt.",
+   "say": "Mach wieder die 4 Züge, bis Gelb nach unten zeigt.",
+   "after": 5.4
+  },
+  {
+   "text": "Mach das für jede Ecke.",
+   "say": "{all}Mach das für jede Ecke.",
+   "after": 1.2
+  },
+  {
+   "text": "Warum nicht den ganzen Würfel drehen, um zur nächsten Ecke zu kommen? Dann treffen die 4 Züge die falschen Teile, und der Würfel bleibt kaputt.",
+   "say": "Warum nicht den ganzen Würfel drehen, um zur nächsten Ecke zu kommen? {wrong}Dann treffen die 4 Züge die falschen Teile, und der Würfel bleibt kaputt.",
+   "after": 2
+  },
+  {
+   "text": "Zum Schluss dreh die untere Schicht, bis alle Farben passen.",
+   "say": "{last}Zum Schluss dreh die untere Schicht, bis alle Farben passen.",
+   "after": 0.8
+  },
+  {
+   "text": "Dein Würfel ist gelöst! Gut gemacht!",
+   "say": "{solved}Dein Würfel ist gelöst! Gut gemacht!",
+   "after": 4.6
+  }
+ ]
+}

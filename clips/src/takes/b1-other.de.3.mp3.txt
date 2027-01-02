@@ -1,0 +1,1 @@
+Warum nicht einfach mit einer Drehung nach oben? Das schiebt eine weiße Kante weg, die schon richtig ist.

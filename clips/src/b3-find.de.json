@@ -1,0 +1,22 @@
+{
+ "id": "b3-find",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Such dir eine Kante in der oberen Schicht ohne Gelb.",
+   "say": "Such dir eine Kante in der {top}oberen Schicht {noyellow}ohne Gelb.",
+   "after": 3.4
+  },
+  {
+   "text": "Dreh oben, bis die vordere Farbe dieser Kante zur Mitte darunter passt.",
+   "say": "{turn}Dreh oben, bis die {front}vordere Farbe dieser Kante zur {centre}Mitte darunter {match}passt.",
+   "after": 2.2
+  },
+  {
+   "text": "Kante und Mitte sehen jetzt aus wie ein umgedrehtes T.",
+   "say": "Kante und Mitte sehen jetzt aus wie ein {tee}umgedrehtes T.",
+   "after": 2.6
+  }
+ ]
+}

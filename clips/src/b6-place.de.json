@@ -1,0 +1,67 @@
+{
+ "id": "b6-place",
+ "lang": "de",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/de.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Schau nach oben. Schau dir alle 4 Ecken an und zähle: Wie viele sind an ihrem richtigen Platz?",
+   "say": "Schau nach oben. Schau dir alle 4 Ecken an und zähle: Wie viele sind an ihrem richtigen Platz?",
+   "after": 1.4
+  },
+  {
+   "text": "Diese Ecke. Ihre Farben sind nicht die Farben der 3 Mitten um sie herum. Falscher Platz.",
+   "say": "{c1}Diese Ecke. Ihre Farben sind nicht die Farben der 3 Mitten um sie herum. {x1}Falscher Platz.",
+   "after": 1.5
+  },
+  {
+   "text": "Die nächste Ecke. Falscher Platz.",
+   "say": "{c2}Die nächste Ecke. {x2}Falscher Platz.",
+   "after": 1.5
+  },
+  {
+   "text": "Die nächste Ecke. Falscher Platz.",
+   "say": "{c3}Die nächste Ecke. {x3}Falscher Platz.",
+   "after": 1.5
+  },
+  {
+   "text": "Die letzte Ecke. Ihre 3 Farben sind dieselben wie die 3 Mitten um sie herum. Richtiger Platz. Sie kann noch falsch gedreht sein.",
+   "say": "{c4}Die letzte Ecke. Ihre 3 Farben sind dieselben wie die 3 Mitten um sie herum. {x4}Richtiger Platz. Sie kann noch falsch gedreht sein.",
+   "after": 0.8
+  },
+  {
+   "text": "Also ist nur 1 Ecke richtig. Halte sie vorne rechts.",
+   "say": "Also ist nur eine Ecke richtig. {hold}Halte sie vorne rechts.",
+   "after": 1.2
+  },
+  {
+   "text": "Jetzt die Züge. Oben dreht sich nur hin und wieder zurück. Dazwischen bewegt sich eine Seite.",
+   "say": "Jetzt die Züge. Oben dreht sich nur hin und wieder zurück. Dazwischen bewegt sich eine Seite.",
+   "after": 0.8
+  },
+  {
+   "text": "Dreh oben. Rechte Seite hoch.",
+   "say": "Dreh oben. Rechte Seite hoch.",
+   "after": 3
+  },
+  {
+   "text": "Dreh oben zurück. Linke Seite hoch.",
+   "say": "Dreh oben zurück. Linke Seite hoch.",
+   "after": 3
+  },
+  {
+   "text": "Dreh oben. Rechte Seite runter.",
+   "say": "Dreh oben. Rechte Seite runter.",
+   "after": 3
+  },
+  {
+   "text": "Dreh oben zurück. Linke Seite runter.",
+   "say": "Dreh oben zurück. Linke Seite runter.",
+   "after": 3
+  },
+  {
+   "text": "Schau noch einmal hin. Jetzt sind alle 4 Ecken an ihrem richtigen Platz. Sie können noch falsch gedreht sein.",
+   "say": "Schau noch einmal hin. {all}Jetzt sind alle 4 Ecken an ihrem richtigen Platz. Sie können noch falsch gedreht sein.",
+   "after": 3.4
+  }
+ ]
+}
