@@ -1,0 +1,32 @@
+{
+ "id": "b5-across",
+ "lang": "en",
+ "note": "Beginner course, Step 5, points 4 and 6.",
+ "lines": [
+  {
+   "text": "Are the 2 matching edges across from each other? Then hold the cube any way.",
+   "say": "Are the 2 matching edges {across}across from each other? Then hold the cube any way.",
+   "after": 1.6
+  },
+  {
+   "text": "Do the same moves.",
+   "say": "Do the same moves.",
+   "after": 6.4
+  },
+  {
+   "text": "Now turn the top until 2 edges match.",
+   "say": "{turn}Now turn the top until {two}2 edges match.",
+   "after": 1.2
+  },
+  {
+   "text": "Hold them at the back and on the right and do the moves again.",
+   "say": "{hold}Hold them at the back and on the right and do the moves again.",
+   "after": 6.6
+  },
+  {
+   "text": "Now all 4 edges match the centres.",
+   "say": "{all}Now all 4 edges match the centres.",
+   "after": 4.4
+  }
+ ]
+}

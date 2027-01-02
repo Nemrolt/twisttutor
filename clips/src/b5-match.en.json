@@ -1,0 +1,27 @@
+{
+ "id": "b5-match",
+ "lang": "en",
+ "note": "Beginner course, Step 5, points 2, 3 and 5.",
+ "lines": [
+  {
+   "text": "Turn the top until 2 edges match the centres of their sides.",
+   "say": "{turn}Turn the top until {two}2 edges match the centres of their sides.",
+   "after": 1.2
+  },
+  {
+   "text": "Hold the cube so the 2 matching edges are at the back and on the right.",
+   "say": "{hold}Hold the cube so the 2 matching edges are at the back and on the right.",
+   "after": 1.2
+  },
+  {
+   "text": "Do R U R' U R U2 R' U. It starts like the 4 moves: R U R'. Then U, then R U2 R', and at the end U.",
+   "say": "Do R, U, R prime, U, R, U two, R prime, U. It starts like the 4 moves: R, U, R prime. Then U, then R, U two, R prime, and at the end U.",
+   "after": 8.4
+  },
+  {
+   "text": "Now all 4 edges match the centres.",
+   "say": "{all}Now all 4 edges match the centres.",
+   "after": 4.4
+  }
+ ]
+}

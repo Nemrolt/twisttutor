@@ -411,6 +411,37 @@
     }]);
   };
 
+  // Beginner course, Step 5: match the colours of the yellow cross. What counts: the side colour of each top edge and the centre below it.
+  const S5 = "R U R' U R U2 R' U";
+  const SIDES = { F: [[0, 1, 1], [0, 0, 1], 4], R: [[1, 1, 0], [1, 0, 0], 0], B: [[0, 1, -1], [0, 0, -1], 5], L: [[-1, 1, 0], [-1, 0, 0], 1] };
+  const pairKeep = (c, d) => d !== U && c.pos[1] >= 0 && (c.pos[0] === 0) !== (c.pos[2] === 0); // the 4 top edges (their side tile) and the 4 side centres
+  const pairs = (names, t0, t1, pops) => names.split('').map((n) => ({ tiles: [{ pos: SIDES[n][0], d: SIDES[n][2] }, { pos: SIDES[n][1], d: SIDES[n][2] }], t0, t1, pops }));
+  const peek = (t, v, fast) => (fast ? [[t, v, 0.45], [t + 0.7, v - 1.57, 0.45], [t + 1.2, v - 1.57, 0.45], [t + 1.8, v, 0.45]] : [[t, v, 0.45], [t + 1.0, v - 1.57, 0.45], [t + 2.0, v - 1.57, 0.45], [t + 3.0, v, 0.45]]); // a look at the back and the right side, then back
+  const round = (t, v) => [[t, v, 0.45], [t + 1.1, v - 2.1, 0.45], [t + 2.2, v - 4.2, 0.45], [t + 3.3, v - 6.2832, 0.45]]; // the camera goes once round the cube
+  SCENES['b5-match'] = function (T, pic) {
+    const q = T.cues, ln = T.lines, base = build(pic.f[0].s + ' y U'), u0 = q.turn + 0.6, u1 = Math.max(u0 + 1.5, q.two - 0.1), y0 = q.hold + 0.4, y1 = y0 + 1.6, m0 = ln[2].t1 + 0.25, m1 = m0 + 7.6, o0 = q.all + 0.6;
+    return story(T, [{
+      t0: 0, t1: T.length, base, showMoves: true,
+      cam: [[0, -0.6, 0.45], ...peek(y1, -0.6), ...round(o0, -0.6)],
+      turns: [{ alg: "U'", t0: u0, dur: u1 - u0, label: ' ' }, { alg: "y'", t0: y0, dur: 1.6, quiet: true, label: ' ' }, { alg: S5, t0: m0, dur: 7.6 }],
+      phases: [[0.3, pairKeep]],
+      lights: [...pairs('FR', u1, y0 - 0.2, [u1 + 0.1]), ...pairs('RB', y1, m0 - 0.2, [y1 + 0.1]), ...pairs('FRBL', Math.max(m1, q.all - 0.1), 1e9, [q.all])],
+      sounds: [{ t: u1 + 0.1, name: 'match' }, { t: y0, name: 'whoosh' }, { t: q.all, name: 'shape' }, { t: o0, name: 'whooshLong' }],
+    }]);
+  };
+  SCENES['b5-across'] = function (T, pic) {
+    const q = T.cues, ln = T.lines, base = build(pic.f[0].s), d = 5.8, o0 = q.across + 0.4, a0 = ln[1].t1 + 0.2, u0 = q.turn + 0.5, u1 = Math.max(u0 + 1.4, q.two - 0.1);
+    const y0 = q.hold + 0.3, y1 = y0 + 1.6, b0 = ln[3].t1 + 0.2, o1 = q.all + 0.6;
+    return story(T, [{
+      t0: 0, t1: T.length, base, showMoves: true,
+      cam: [[0, -0.6, 0.45], ...round(o0, -0.6), ...peek(y1, -0.6 - 6.2832, true), ...round(o1, -0.6 - 6.2832)],
+      turns: [{ alg: S5, t0: a0, dur: d }, { alg: "U'", t0: u0, dur: u1 - u0, label: ' ' }, { alg: "y'", t0: y0, dur: 1.6, quiet: true, label: ' ' }, { alg: S5, t0: b0, dur: d }],
+      phases: [[0.3, pairKeep]],
+      lights: [...pairs('FB', q.across - 0.1, a0 - 0.2, [q.across]), ...pairs('FR', u1, y0 - 0.2, [u1 + 0.1]), ...pairs('RB', y1, b0 - 0.2, [y1 + 0.1]), ...pairs('FRBL', Math.max(b0 + d, q.all - 0.1), 1e9, [q.all])],
+      sounds: [{ t: q.across, name: 'found' }, { t: o0, name: 'whooshLong' }, { t: u1 + 0.1, name: 'match' }, { t: y0, name: 'whoosh' }, { t: q.all, name: 'shape' }, { t: o1, name: 'whooshLong' }],
+    }]);
+  };
+
   // ---------- drawing one moment of a scene ----------
   const BODY = [11, 16, 32], BLACK = [7, 8, 11]; // BLACK: a tile that is not in use, in the look with black tiles
   const LIGHT = '#FF3D9A', CORE = '#FFF2F8'; // the colour of the light: a pink that is on no side of the cube, so it shows on every colour

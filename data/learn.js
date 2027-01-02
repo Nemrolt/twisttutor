@@ -173,8 +173,8 @@
           'Now turn the top until the colours match. Do only 2 match? Hold them at the back and on the right and do the moves again.',
         ],
         pics: [
-          { at: 2, f: [{ s: X4 + " R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UB', 'UR'], cap: 'matching: back and right' }] },
-          { at: 3, f: [{ s: X4 + " R U R' U R U2 R' R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UF', 'UB'], cap: 'matching: across' }] },
+          { at: 2, clip: 'b5-match', f: [{ s: X4 + " R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UB', 'UR'], cap: 'matching: back and right' }] },
+          { at: 3, clip: 'b5-across', f: [{ s: X4 + " R U R' U R U2 R' R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UF', 'UB'], cap: 'matching: across' }] },
         ],
         c: [
           { n: 'Back and right match', mask: 'lledges', pre: X4 + " R U R' U R U2 R' U U " + S5, h: 'After the moves all 4 edges match.', a: [{ m: S5 }] },
