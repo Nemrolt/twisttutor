@@ -376,6 +376,38 @@
     }]);
   };
 
+  // Beginner course, Step 4: the yellow cross. Seen from above; only the centre and the 4 edges of the top count, so the rest is dimmed.
+  const A4 = "F R U R' U' F'", LINE = "F U R U' R' F'", DOT = LINE + ' ' + LINE + ' U2 ' + LINE;
+  const TOPX = [[0, 1, 0], [0, 1, -1], [-1, 1, 0], [1, 1, 0], [0, 1, 1]];
+  const plus = (c, d) => d === U && c.pos[1] === 1 && Math.abs(c.pos[0]) + Math.abs(c.pos[2]) <= 1; // the tiles of the plus sign on top
+  const yellowUp = (state) => TOPX.filter((p) => C.facelet(state, p, U, 'full') === 'U').map((p) => ({ pos: p, d: U })); // the yellow shape on top
+  // stages: [{ from, to, state }]: the shape that is lit in that time
+  const shapeLights = (stages) => stages.map((s) => ({ tiles: yellowUp(build(s.state)), t0: s.from, t1: s.to, pops: [s.from + 0.1].concat(s.pops || []), sheen: s.sheen }));
+  SCENES['b4-line'] = function (T) {
+    const q = T.cues, ln = T.lines, y0 = q.hold + 0.3, y1 = y0 + 1.6, m0 = ln[2].t1 + 0.25, m1 = m0 + 6.6;
+    return story(T, [{
+      t0: 0, t1: T.length, base: build(LINE + ' y'), showMoves: true,
+      cam: [[0, -0.6, 0.5], [q.top - 0.3, -0.6, 0.5], [q.top + 1.0, -0.35, 0.95]],
+      turns: [{ alg: "y'", t0: y0, dur: 1.6, quiet: true, label: ' ' }, { alg: A4, t0: m0, dur: 6.6 }],
+      phases: [[q.top + 0.6, plus]],
+      lights: shapeLights([{ from: q.line - 0.1, to: y0 - 0.3, state: LINE + ' y' }, { from: y1, to: m0 - 0.2, state: LINE }, { from: m1, to: 1e9, state: '', pops: [q.cross], sheen: q.cross }]),
+      sounds: [{ t: q.top - 0.3, name: 'whooshLong' }, { t: q.line, name: 'found' }, { t: y0, name: 'whoosh' }, { t: q.cross, name: 'shape' }],
+    }]);
+  };
+  SCENES['b4-shapes'] = function (T) {
+    const q = T.cues, ln = T.lines, d = 4.5, a0 = ln[0].t1 + 0.2, y0 = q.hold + 0.3, y1 = y0 + 1.6, b0 = ln[3].t1 + 0.2, c0 = ln[5].t1 + 0.2;
+    const s1 = DOT + ' ' + A4, s2 = s1 + ' y2', s3 = s2 + ' ' + A4, s4 = s3 + ' ' + A4;
+    return story(T, [{
+      t0: 0, t1: T.length, base: build(DOT), showMoves: true,
+      cam: [[0, -0.35, 0.95]],
+      turns: [{ alg: A4, t0: a0, dur: d }, { alg: 'y2', t0: y0, dur: 1.6, quiet: true, label: ' ' }, { alg: A4, t0: b0, dur: d }, { alg: A4, t0: c0, dur: d }],
+      phases: [[0.2, plus]],
+      lights: shapeLights([{ from: q.dot - 0.1, to: a0 - 0.2, state: DOT }, { from: a0 + d, to: y0 - 0.3, state: s1, pops: [q.ell] }, { from: y1, to: b0 - 0.2, state: s2 },
+        { from: b0 + d, to: c0 - 0.2, state: s3, pops: [q.lin] }, { from: c0 + d, to: 1e9, state: s4, pops: [q.cross], sheen: q.cross }]),
+      sounds: [{ t: q.dot, name: 'found' }, { t: q.ell, name: 'match' }, { t: y0, name: 'whoosh' }, { t: q.lin, name: 'match' }, { t: q.cross, name: 'shape' }],
+    }]);
+  };
+
   // ---------- drawing one moment of a scene ----------
   const BODY = [11, 16, 32], BLACK = [7, 8, 11]; // BLACK: a tile that is not in use, in the look with black tiles
   const LIGHT = '#FF3D9A', CORE = '#FFF2F8'; // the colour of the light: a pink that is on no side of the cube, so it shows on every colour

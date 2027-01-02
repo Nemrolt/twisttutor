@@ -1,0 +1,42 @@
+{
+ "id": "b4-shapes",
+ "lang": "en",
+ "note": "Beginner course, Step 4, points 6 and 7: from the dot to the cross.",
+ "lines": [
+  {
+   "text": "Do you see only a dot? Do the same moves.",
+   "say": "Do you see only a {dot}dot? Do the same moves.",
+   "after": 5.2
+  },
+  {
+   "text": "The dot turns into an L.",
+   "say": "The dot turns into an {ell}L.",
+   "after": 0.6
+  },
+  {
+   "text": "Hold the L like this: one yellow edge points away from you and one points to the left.",
+   "say": "{hold}Hold the L like this: one yellow edge points away from you and one points to the left.",
+   "after": 1
+  },
+  {
+   "text": "Do the moves again.",
+   "say": "Do the moves again.",
+   "after": 5.2
+  },
+  {
+   "text": "The L turns into a line. It goes from left to right.",
+   "say": "The L turns into a {lin}line. It goes from left to right.",
+   "after": 0.6
+  },
+  {
+   "text": "Do the moves again.",
+   "say": "Do the moves again.",
+   "after": 5.2
+  },
+  {
+   "text": "The line turns into the cross. Stop when you have the cross.",
+   "say": "{cross}The line turns into the cross. Stop when you have the cross.",
+   "after": 2.4
+  }
+ ]
+}

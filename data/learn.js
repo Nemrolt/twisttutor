@@ -154,8 +154,8 @@
           'Do you see exactly 1 or 3 yellow edges on top? That cannot happen on a normal cube. Someone took it apart and put it back together wrong. Take it apart and put it together right.',
         ],
         pics: [
-          { at: 3, f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: ELL, top: true, mask: 'llcross', cap: 'L: top left' }, { s: LINE, top: true, mask: 'llcross', cap: 'line: left to right' }] },
-          { at: 5, seq: true, f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: DOT + ' ' + A4, top: true, mask: 'llcross', cap: 'L' }, { s: ELL, top: true, mask: 'llcross', cap: 'turn the top: U2' }, { s: LINE, top: true, mask: 'llcross', cap: 'line' }, { s: '', top: true, mask: 'llcross', cap: 'cross' }] },
+          { at: 3, clip: 'b4-line', f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: ELL, top: true, mask: 'llcross', cap: 'L: top left' }, { s: LINE, top: true, mask: 'llcross', cap: 'line: left to right' }] },
+          { at: 5, seq: true, clip: 'b4-shapes', f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: DOT + ' ' + A4, top: true, mask: 'llcross', cap: 'L' }, { s: ELL, top: true, mask: 'llcross', cap: 'turn the top: U2' }, { s: LINE, top: true, mask: 'llcross', cap: 'line' }, { s: '', top: true, mask: 'llcross', cap: 'cross' }] },
           { at: 7, f: [{ s: DOT, flip: 'UF', top: true, mask: 'llcross', cap: '1 edge: impossible' }, { s: ELL, flip: 'UF', top: true, mask: 'llcross', cap: '3 edges: impossible' }] },
         ],
         c: [

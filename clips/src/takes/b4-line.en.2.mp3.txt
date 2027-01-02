@@ -1,0 +1,1 @@
+Now do F, R, U, R prime, U prime, F prime. That means: turn the front once, do the right 4 moves, turn the front back.

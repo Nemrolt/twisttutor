@@ -1,0 +1,27 @@
+{
+ "id": "b4-line",
+ "lang": "en",
+ "note": "Beginner course, Step 4, points 4 and 5, shown on the line.",
+ "lines": [
+  {
+   "text": "Look down at the yellow top. Only look at the 4 edges. Do you see a line?",
+   "say": "Look down at the {top}yellow top. Only look at the 4 edges. Do you see a {line}line?",
+   "after": 0.8
+  },
+  {
+   "text": "Hold the cube so the line goes from left to right.",
+   "say": "{hold}Hold the cube so the line goes from left to right.",
+   "after": 1
+  },
+  {
+   "text": "Now do F R U R' U' F'. That means: turn the front once, do the right 4 moves, turn the front back.",
+   "say": "Now do F, R, U, R prime, U prime, F prime. That means: turn the front once, do the right 4 moves, turn the front back.",
+   "after": 7.4
+  },
+  {
+   "text": "The line turns into the cross.",
+   "say": "{cross}The line turns into the cross.",
+   "after": 2.4
+  }
+ ]
+}
