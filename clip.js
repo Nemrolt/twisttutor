@@ -246,19 +246,20 @@
     const b1 = build("z2 B2 D2 R' D R"), // this edge belongs at the back: no single turn puts it right, so the three moves are really needed
      E1 = homeAt(b1, [1, 0, 1]), is1 = (c) => key(c.home) === key(E1);
     const b2 = build('z2 F2 D R2'), E2 = homeAt(b2, [1, 1, 0]), is2 = (c) => key(c.home) === key(E2), Rc = isAt([1, 0, 0], R);
-    const alg = "R' D' R", ms = C.parseAlg(alg, 3), m0 = ln[1].t1 + 0.25, dur = 1.3 * ms.length, m1 = m0 + dur;
+    const alg = "R' D' R", ms = C.parseAlg(alg, 3), m0 = ln[2].t1 + 0.25, dur = 1.3 * ms.length, m1 = m0 + dur;
+    const G = homeAt(b1, [1, 1, 0]), x0 = q.one + 0.2, x1 = x0 + 3.6; // "why not one turn": the side turns up, the good edge G is pushed out, the side turns back
     const layer = (mv, isE) => (c) => mv.layers.indexOf(c.pos[mv.axis]) >= 0 || isE(c);
     const r0 = q.twice + 0.8, r1 = r0 + 2.4;
     return story(T, [{
-      t0: 0, t1: ln[3].t0, base: b1, mask: 'cross', showMoves: true,
+      t0: 0, t1: ln[4].t0, base: b1, mask: 'cross', showMoves: true,
       cam: [[0, -1.35, 0.5], [q.turnc, -1.35, 0.5], [q.turnc + 1.7, -0.6, 0.5], [m1 - 0.1, -0.6, 0.5], [m1 + 0.8, -0.6, -0.26]], // the cube is turned until the edge is at the front right
-      turns: [{ alg, t0: m0, dur }],
-      phases: [[q.mid, (c) => c.pos[1] === 0], [q.mid + 0.8, is1], ...ms.map((mv, i) => [m0 + i * 1.3 - 0.15, layer(mv, is1)]), [m1 - 0.2, is1]],
-      lights: [{ tiles: [{ home: E1 }], t0: q.mid + 0.8, t1: 1e9, pops: [q.mid + 1.0, q.b1], sheen: q.b1 }],
+      turns: [{ alg: 'R', t0: x0, dur: 1.4 }, { alg: "R'", t0: x0 + 2.3, dur: 1.3 }, { alg, t0: m0, dur }],
+      phases: [[q.mid, (c) => c.pos[1] === 0], [q.mid + 0.8, is1], [x0 - 0.5, (c) => is1(c) || key(c.home) === key(G)], [x1 + 0.1, is1], ...ms.map((mv, i) => [m0 + i * 1.3 - 0.15, layer(mv, is1)]), [m1 - 0.2, is1]],
+      lights: [{ tiles: [{ home: E1 }], t0: q.mid + 0.8, t1: 1e9, pops: [q.mid + 1.0, q.b1], sheen: q.b1 }, { tiles: [{ home: G }], t0: x0 - 0.5, t1: x1, pops: [x0 - 0.3, x0 + 1.5] }],
       sounds: [{ t: q.mid + 1.0, name: 'found' }, { t: q.turnc, name: 'whooshLong' }, { t: m1 - 0.1, name: 'whoosh' }, { t: q.b1, name: 'match' }],
     }, {
-      t0: ln[3].t0, t1: T.length, base: b2, mask: 'cross',
-      cam: [[ln[3].t0, -0.6, 0.5], [r1 - 0.1, -0.6, 0.5], [r1 + 0.8, -0.6, -0.26]],
+      t0: ln[4].t0, t1: T.length, base: b2, mask: 'cross',
+      cam: [[ln[4].t0, -0.6, 0.5], [r1 - 0.1, -0.6, 0.5], [r1 + 0.8, -0.6, -0.26]],
       turns: [{ alg: 'R2', t0: r0, dur: 2.4 }],
       phases: [[q.top, (c) => c.pos[1] === 1], [q.wrong, (c, d) => is2(c) || Rc(c, d)], [q.twice, (c) => c.pos[0] === 1], [r1 - 0.2, is2]],
       lights: [{ tiles: [{ home: E2 }], t0: q.top + 0.4, t1: 1e9, pops: [q.wrong, q.b2], sheen: q.b2 }],

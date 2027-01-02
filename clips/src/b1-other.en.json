@@ -1,12 +1,17 @@
 {
  "id": "b1-other",
  "lang": "en",
- "note": "Beginner course, Step 1, points 9 and 10.",
+ "note": "Beginner course, Step 1, points 9 and 10. Line 2 (why not one turn) is the owner's wish, it is not in the course text.",
  "lines": [
   {
    "text": "Is a white edge in the middle layer? Turn the cube so it is at the front right.",
    "say": "Is a white edge in the {mid}middle layer? {turnc}Turn the cube so it is at the front right.",
    "after": 1
+  },
+  {
+   "text": "Why not just turn it up with one turn? That pushes out a white edge that is already right.",
+   "say": "Why not just turn it up with one turn? {one}That pushes out a white edge that is already right.",
+   "after": 1.8
   },
   {
    "text": "Do R' D' R.",
