@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it" data-tt-page data-tt-path="it/3x3/petrus/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Costruisci un blocco e fallo crescere, così ogni giro conta. Pochissimi algoritmi, più ragionamento.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/it/3x3/petrus/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/petrus/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/petrus/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/petrus/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/petrus/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/petrus/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/petrus/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/petrus/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/petrus/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/petrus/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/petrus/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/petrus/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/petrus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Metodo Petrus: corso passo dopo passo per il cubo di Rubik">
+<meta property="og:description" content="Costruisci un blocco e fallo crescere, così ogni giro conta. Pochissimi algoritmi, più ragionamento.">
+<meta property="og:url" content="https://twistmentor.com/it/3x3/petrus/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Metodo Petrus: corso passo dopo passo per il cubo di Rubik</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://twistmentor.com/it/"},{"@type":"ListItem","position":2,"name":"il cubo di Rubik (3x3)","item":"https://twistmentor.com/it/3x3/"},{"@type":"ListItem","position":3,"name":"Metodo Petrus: corso passo dopo passo per il cubo di Rubik","item":"https://twistmentor.com/it/3x3/petrus/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/48065993/lang/it.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../it/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Sei qui"><a href="../../../it/">Home</a> › <a href="../../../it/3x3/">il cubo di Rubik (3x3)</a> › <span aria-current="page">Metodo Petrus: corso passo dopo passo per il cubo di Rubik</span></nav><h1>Metodo Petrus: corso passo dopo passo per il cubo di Rubik</h1><p class="lead">Costruisci un blocco e fallo crescere, così ogni giro conta. Pochissimi algoritmi, più ragionamento.</p>
+<p>Il metodo Petrus prende il nome dal cuber che l'ha creato. Con questo metodo ha vinto il campionato svedese nel 1981. Un tempo era il secondo metodo di velocità più usato. Oggi CFOP, Roux e ZZ sono più popolari, ma il suo modo di costruire blocchi si usa ancora, per esempio da chi fa CFOP e all'inizio costruisce più della croce.</p><p>L'idea: un principiante risolve il primo strato e poi deve romperlo di continuo per fare qualsiasi altra cosa. Petrus costruisce un blocco solido e lo fa crescere, così ogni giro serve a qualcosa. Una risoluzione veloce richiede circa 55-60 giri; se cerchi di usare pochi giri, 40-45.</p><p>Petrus richiede pochissimi algoritmi, ancora meno del metodo per principianti. In cambio bisogna ragionare di più. Prima di iniziare dovresti conoscere le lettere dei giri.</p>
+<p><a class="start" href="#step-1-plan">Inizia il corso</a></p>
+<h2>I passi</h2><ol><li><a href="#step-1-plan">Il piano</a></li><li><a href="#step-2-2-x-2-x-2-block">Il blocco 2 x 2 x 2</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Fallo crescere a 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Aggiusta gli spigoli cattivi</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">I primi due strati con R e U</a></li><li><a href="#step-6-last-layer">L'ultimo strato</a></li></ol>
+<section id="step-1-plan"><h2>Petrus · Passo 1 · Il piano</h2>
+<p>I passi: costruisci un blocco 2 x 2 x 2, fallo crescere fino a 2 x 2 x 3, aggiusta gli spigoli cattivi, finisci i primi due strati girando solo due facce e risolvi l'ultimo strato.</p><p>Aggiustare gli spigoli a metà della risoluzione è ciò che rende speciale Petrus. Dopo quel passo giri solo due facce, e gli spigoli in alto si trovano già da soli nel verso giusto.</p><p>Gli svantaggi: costruire bene i blocchi è difficile da imparare, i giri per costruire i blocchi non sempre scorrono bene, e dopo il passo degli spigoli ti serve una rotazione di tutto il cubo per finire comodamente.</p>
+
+</section>
+<section id="step-2-2-x-2-x-2-block"><h2>Petrus · Passo 2 · Il blocco 2 x 2 x 2</h2>
+<p>Costruisci un blocco con un angolo, i suoi tre spigoli e i tre centri intorno. Sono 4 dei 20 pezzi che si muovono.</p><p>All'inizio parti sempre dallo stesso angolo, così sai quali pezzi ti servono. Trova l'angolo e i suoi tre spigoli. Poi: fai una coppia con l'angolo e uno spigolo. Fai una coppia con un altro spigolo e il suo centro. Unisci le due coppie in un blocco 2 x 2 x 1. Unisci l'ultimo spigolo con i suoi due centri. Metti tutto insieme con l'ultimo giro.</p><p>Questo passo non ha algoritmi. Puoi girare qualsiasi faccia, perché non c'è ancora niente di risolto. Più avanti, durante l'ispezione guarda tutti gli 8 angoli e inizia da quello più facile. I bravi solutori pianificano tutto il blocco prima di iniziare.</p>
+
+</section>
+<section id="step-3-grow-it-to-2-x-2-x-3"><h2>Petrus · Passo 3 · Fallo crescere a 2 x 2 x 3</h2>
+<p>Ora hai tre facce libere che puoi girare senza rompere il blocco. Aggiungi un angolo e i suoi due spigoli per fare un blocco 2 x 2 x 3. Allora 7 dei 20 pezzi sono risolti.</p><p>Puoi far crescere il blocco in tre direzioni. Scegli la più facile. Le posizioni più difficili sono quelle con un pezzo al suo posto ma girato nel verso sbagliato: allora fai semplicemente crescere il blocco in un'altra direzione.</p><p>Lavora come nel passo 2: unisci l'angolo con uno spigolo, poi aggiungi il resto. Devi sempre sapere dov'è il tuo blocco, altrimenti lo romperai per sbaglio.</p>
+
+</section>
+<section id="step-4-fix-the-bad-edges"><h2>Petrus · Passo 4 · Aggiusta gli spigoli cattivi</h2>
+<p>Tieni il cubo con il blocco 2 x 2 x 3 in basso a sinistra. Sono liberi solo la faccia in alto (U) e il lato destro (R). Il piano è finire tutto solo con questi due. Ma alcuni spigoli non si possono risolvere così, perché sono capovolti: questi sono gli spigoli cattivi. È la stessa idea degli spigoli cattivi di ZZ.</p><p>Come trovarli: prendi uno dei 7 spigoli liberi e, solo con U e R, spostalo tra i suoi due centri. Se è capovolto, è cattivo. Ricorda la risposta e controlla lo spigolo successivo. Non serve lasciare al loro posto gli spigoli precedenti.</p><p>Gli spigoli cattivi sono sempre in numero pari, e li sistemi due alla volta. Il modo più semplice: con U e R, porta uno spigolo cattivo davanti a destra e un altro in alto a sinistra. Poi fai F' U' F: la F' solleva in alto lo spigolo davanti a destra, la U' lo sposta via e porta davanti lo spigolo in alto a sinistra, e la F mette giù quest'ultimo davanti a destra. Durante queste mosse tutti e due gli spigoli si capovolgono, così ora sono buoni e il blocco è di nuovo intero.</p><p>Gli esempi mostrano il modo più veloce per aggiustare varie posizioni con due e quattro spigoli cattivi. Dopo ogni correzione controlla che gli spigoli siano davvero diventati buoni.</p>
+
+<ul><li><b>2 spigoli cattivi: in alto a sinistra, davanti a destra</b>: <code class="notr">F' U' F</code></li><li><b>2 spigoli cattivi: in alto davanti, in alto a destra</b>: <code class="notr">F R' F'</code></li><li><b>2 spigoli cattivi: in alto davanti, dietro a destra</b>: <code class="notr">B U2 B'</code></li><li><b>2 spigoli cattivi: in alto a sinistra, in alto a destra</b>: <code class="notr">R B U B'</code></li><li><b>2 spigoli cattivi: in alto davanti, in alto a sinistra</b>: <code class="notr">U' F R' F'</code></li><li><b>4 spigoli cattivi: in alto davanti, in alto dietro, davanti a destra, dietro a destra</b>: <code class="notr">F' U2 F2 R2 F'</code></li><li><b>4 spigoli cattivi: in alto davanti, in alto a sinistra, davanti a destra, dietro a destra</b>: <code class="notr">F' U' F2 R2 F'</code></li><li><b>4 spigoli cattivi: in alto davanti, in alto a sinistra, in alto dietro, in alto a destra</b>: <code class="notr">R' F' U2 F2 R' F'</code></li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-and-u"><h2>Petrus · Passo 5 · I primi due strati con R e U</h2>
+<p>Questo è il passo più difficile: aggiungi 2 angoli e 3 spigoli per finire i primi due strati, usando solo R e U. Tieni ben fermo il blocco con una mano, così non lo giri per sbaglio.</p><p>Attenzione: quando il primo angolo e i suoi spigoli sono a posto, il cubo ha un secondo blocco 2 x 2 x 3. Continua a girare le stesse due facce di prima. Se passi all'altro blocco, tornano gli spigoli cattivi.</p><p>Dividilo in due. Prima metti a posto un angolo e i suoi due spigoli. Poi l'ultimo angolo e spigolo: uniscili nello strato superiore e inserisci la coppia. Qui hai poca scelta, quindi i giri sono pochi ma obbligati.</p><p>La buona notizia: con solo due facce puoi girare molto veloce senza cambiare presa. Quando l'ultimo angolo e l'ultimo spigolo sono vicini ma non combaciano, un Sune (passo 6) spesso li sistema più in fretta.</p>
+
+<ul><li><b>L'ultimo angolo e spigolo, esempio 1</b>: <code class="notr">U' R' U' R</code></li><li><b>L'ultimo angolo e spigolo, esempio 2</b>: <code class="notr">U2 R' U' R U2 R' U R</code></li><li><b>Manca solo l'ultimo spigolo</b>: <code class="notr">R U R U R U' R' U' R'</code></li><li><b>Manca solo l'ultimo angolo</b>: <code class="notr">R2 U R2 U R2 U2 R2</code></li><li><b>L'ultimo angolo e spigolo, esempio 3</b>: <code class="notr">R' U2 R2 U R2 U R</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>Petrus · Passo 6 · L'ultimo strato</h2>
+<p>Ora resta solo lo strato superiore, e i suoi spigoli sono già nel verso giusto. Il metodo Petrus originale richiede tre passi corti. Prima metti gli angoli al loro posto: gira lo strato in alto finché due angoli vicini sono giusti, tienili a sinistra e scambia i due a destra. Una volta su 6 gli angoli sono già giusti; se devono scambiarsi due angoli in diagonale, fai lo scambio due volte.</p><p>Poi orienta gli angoli con Sune o il suo speculare. Bastano sempre due Sune. Per ultimo, metti gli spigoli al loro posto con uno dei quattro casi degli spigoli qui sotto. Nei casi in cui tre spigoli girano in tondo, tieni dietro l'unico spigolo che è già giusto.</p><p>Poiché gli spigoli in alto sono sempre buoni, qui va bene anche l'ultimo strato di CFOP e ZZ: gira gli angoli (7 casi) e poi PLL, oppure COLL e uno scambio di spigoli, oppure ZBLL in un colpo solo.</p>
+
+<ul><li><b>Scambia due angoli in alto</b>: <code class="notr">L U' R' U L' U' R U2</code> · Gli spigoli in alto restano nel verso giusto. Qui contano solo i posti degli angoli, non come sono ruotati.</li><li><b>Ruota tre angoli in alto (Sune)</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Ruota tre angoli in alto, a specchio</b>: <code class="notr">L' U' L U' L' U2 L</code></li><li><b>Tre spigoli girano in cerchio, in senso orario (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>Tre spigoli girano in cerchio, in senso antiorario (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>Gli spigoli opposti si scambiano (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>Gli spigoli vicini si scambiano (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>Cosa imparare dopo</h2><ul class="links"><li><a href="../../../it/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../it/algs/2-look-pll/">2-Look PLL</a></li></ul></div>
+<p id="pagehead">Metodo Petrus: corso passo dopo passo per il cubo di Rubik</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Notizie sul cubo</a><a href="../../../it/buying-guide/">Quale cubo comprare?</a><a href="../../../it/the-cube/">Tutto sul cubo</a><a href="../../../it/about/">Chi siamo</a><a href="../../../it/how-we-make-this/">Come facciamo il sito</a><a href="../../../it/contact/">Contatti</a><a href="../../../it/privacy/">Privacy</a><a href="../../../it/site-notice/">Note legali</a></nav><nav aria-label="Questa pagina in altre lingue"><a href="../../../3x3/petrus/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/petrus/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/petrus/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/petrus/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/petrus/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/petrus/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/petrus/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/petrus/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/petrus/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../pl/3x3/petrus/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../it/3x3/petrus/" hreflang="it" lang="it" data-lang="it" aria-current="page">Italiano</a></nav><nav class="social" aria-label="Social"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Video di storie</span></a></nav><p>Gratis. Senza account. Senza pubblicità. Funziona offline.</p></footer>
+</body>
+</html>

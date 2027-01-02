@@ -15,12 +15,12 @@ const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</
 
 export const DATA = (() => { const c = {}; c.globalThis = c; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(DIR, 'data.js'), 'utf8'), c); return c.TT_ARTICLE_DATA; })();
 // the box sentences and labels of the other languages: articles/<language>/data.json ({ BOX: {...}, LABELS: {...} })
-for (const l of ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja']) { const f = path.join(DIR, l, 'data.json'); if (fs.existsSync(f)) { const j = JSON.parse(fs.readFileSync(f, 'utf8')); if (j.BOX) DATA.BOX[l] = j.BOX; if (j.LABELS) DATA.LABELS[l] = j.LABELS; } }
+for (const l of ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it']) { const f = path.join(DIR, l, 'data.json'); if (fs.existsSync(f)) { const j = JSON.parse(fs.readFileSync(f, 'utf8')); if (j.BOX) DATA.BOX[l] = j.BOX; if (j.LABELS) DATA.LABELS[l] = j.LABELS; } }
 export const SOURCES = JSON.parse(fs.readFileSync(path.join(DIR, 'sources.json'), 'utf8'));
 export const FILE_OF = { cube: 'overview', 'cube-history': 'history', 'cube-pop-culture': 'pop-culture', 'cube-speedcubing': 'speedcubing', 'cube-world-record': 'world-record', 'cube-fastest-woman': 'fastest-woman' };
 export const isArticle = (r) => r.kind === 'page' && !!FILE_OF[r.page];
 
-const LOCALE = { en: 'en-GB', de: 'de-DE', es: 'es-ES', pt: 'pt-BR', vi: 'vi-VN', hi: 'hi-IN', zh: 'zh-CN', ja: 'ja-JP' };
+const LOCALE = { en: 'en-GB', de: 'de-DE', es: 'es-ES', pt: 'pt-BR', vi: 'vi-VN', hi: 'hi-IN', zh: 'zh-CN', ja: 'ja-JP', fr: 'fr-FR', pl: 'pl-PL', it: 'it-IT' };
 export function fmtDate(iso, lang) { const [y, m, d] = iso.split('-').map(Number); return new Intl.DateTimeFormat(LOCALE[lang] || 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(y, m - 1, d)); }
 export function fmtTime(x, lang) { const dec = (String(x).split('.')[1] || '').length; return Number(x).toLocaleString(LOCALE[lang] || 'en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
 const recVals = (id, lang) => { const r = DATA.RECORDS[id]; return { asOf: fmtDate(r.asOf, lang), time: fmtTime(r.time, lang), name: r.name, competition: r.competition || '', date: fmtDate(r.date, lang) }; };

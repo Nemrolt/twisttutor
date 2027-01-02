@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the device so it works without internet.
 // The seven language files are NOT in the first download: the one a visitor uses is saved when it is first loaded
 // (by the fetch handler below), and a language that is never used is never downloaded.
-const CACHE = 'twistmentor-v104';
+const CACHE = 'twistmentor-v105';
 // The files the app needs to start come from tt-load.js (one list for the page and for this worker). Parts that only one screen uses
 // (the buying guide, the camera scan, the 4x4/5x5/Megaminx solvers) are saved the first time they are used, like the language files.
 self.window = self; self.TT_MEASURE = true; // tt-load.js then only lists its files
@@ -12,7 +12,7 @@ const FILES = ['./', 'index.html', 'tt-load.js', withV('app.css'), '404.html', '
   .concat(['unbounded-latin-700', 'unbounded-latin-ext-700', 'unbounded-vietnamese-700'].concat(...[400, 500, 700].map((w) => ['be-vietnam-pro-latin-' + w, 'be-vietnam-pro-latin-ext-' + w, 'be-vietnam-pro-vietnamese-' + w])).map((f) => 'fonts/' + f + '-normal.woff2'))
   .concat(self.TT_PARTS.start.map(withV), (self.TT_PARTS.later || []).map(withV), self.TT_PARTS.print.filter((f) => self.TT_PARTS.start.indexOf(f) < 0).map(withV));
 const OPTIONAL = [];
-const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
+const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -101,7 +101,10 @@ function offlinePage() {
     + 'vi:["Trang này cần kết nối internet","Bạn đang ngoại tuyến và trang này chưa được lưu trên thiết bị của bạn. Bản thân ứng dụng vẫn chạy khi không có mạng.","Quay lại ứng dụng"],'
     + 'hi:["इस पेज के लिए इंटरनेट चाहिए","आप ऑफ़लाइन हैं, और यह पेज अभी आपके डिवाइस पर सेव नहीं हुआ है। ऐप खुद ऑफ़लाइन भी चलता है।","ऐप पर वापस जाएँ"],'
     + 'zh:["此页面需要联网","你现在处于离线状态，此页面尚未保存到你的设备上。应用本身可以离线使用。","返回应用"],'
-    + 'ja:["このページはインターネット接続が必要です","現在オフラインで、このページはまだ端末に保存されていません。アプリ自体はオフラインでも使えます。","アプリに戻る"]};'
+    + 'ja:["このページはインターネット接続が必要です","現在オフラインで、このページはまだ端末に保存されていません。アプリ自体はオフラインでも使えます。","アプリに戻る"],'
+    + 'fr:["Cette page a besoin d’internet","Tu es hors ligne, et cette page n’est pas encore enregistrée sur ton appareil. L’appli elle-même marche hors ligne.","Retour à l’appli"],'
+    + 'pl:["Ta strona potrzebuje internetu","Jesteś offline, a ta strona nie jest jeszcze zapisana na twoim urządzeniu. Sama aplikacja działa offline.","Wróć do aplikacji"],'
+    + 'it:["Questa pagina ha bisogno di internet","Sei offline e questa pagina non è ancora salvata sul tuo dispositivo. L’app funziona anche offline.","Torna all’app"]};'
     + 'var l="";try{l=localStorage.getItem("tt-lang")||"";}catch(e){}if(!l)l=(navigator.language||"en").slice(0,2).toLowerCase();var t=T[l];if(!t)return;'
     + 'document.documentElement.lang=l;document.querySelector("h1").textContent=t[0];document.querySelector("p").textContent=t[1];document.querySelector("a").textContent=t[2];})();</script>'
     + '</body></html>';

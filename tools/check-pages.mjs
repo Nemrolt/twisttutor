@@ -70,7 +70,7 @@ export async function check(opts = {}) {
     }
   }
   // 5. orphans: every page has a link from another page (home is the start)
-  for (const [p, n] of inbound) if (n === 0 && !['', ...CFG.INDEX_LANGS.map((l) => l + '/'), 'de/', 'es/', 'pt/', 'vi/', 'hi/', 'zh/', 'ja/'].includes(p)) bad('no page links here (orphan): ' + p);
+  for (const [p, n] of inbound) if (n === 0 && !['', ...CFG.INDEX_LANGS.map((l) => l + '/'), 'de/', 'es/', 'pt/', 'vi/', 'hi/', 'zh/', 'ja/', 'fr/', 'pl/', 'it/'].includes(p)) bad('no page links here (orphan): ' + p);
 
   // 6. sitemaps: exactly the listed pages, no noindex page
   const index = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');

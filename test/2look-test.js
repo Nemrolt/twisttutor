@@ -76,7 +76,7 @@ for (const k of set.g[1].c) ok(!k.mask, `${k.n}: corner case uses the set pictur
 const texts = [fs.readFileSync('app.js', 'utf8') + fs.readFileSync('data/site.js', 'utf8'), fs.readFileSync('data/extra.js', 'utf8')]; // the learning paths are in data/site.js
 ok(!/two easier steps\. Only 9 algorithms|two steps \(9 algorithms\)/.test(texts.join('')), 'no "9 algorithms" left for 2-look OLL');
 ok(/Only 10 algorithms instead of 57/.test(texts[0]) && /two steps \(10 algorithms\)/.test(texts[1]) && /10 algorithms in all/.test(texts[0]), 'the counts say 10');
-for (const l of ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja']) {
+for (const l of ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it']) {
   const t = fs.readFileSync('lang/' + l + '.js', 'utf8'), o = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
   for (const key of ['Turn the top face yellow in two easier steps. Only 10 algorithms instead of 57.', 'Start with the two-look versions: turn the top yellow in two steps (10 algorithms), then place the pieces in two steps (6 algorithms).'])
     ok(o[key] && o[key].includes('10') && !/\b9\b|९/.test(o[key]), `${l}: "${key.slice(0, 40)}…" says 10`);

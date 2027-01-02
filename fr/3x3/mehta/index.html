@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr" data-tt-page data-tt-path="fr/3x3/mehta/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Surtout des algorithmes : réfléchis moins, tourne plus. Tu ne tournes jamais tout le cube.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/fr/3x3/mehta/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/mehta/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/mehta/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/mehta/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/mehta/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/mehta/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/mehta/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/mehta/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/mehta/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/mehta/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/mehta/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/mehta/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/mehta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Méthode Mehta : cours pas à pas pour le Rubik's Cube">
+<meta property="og:description" content="Surtout des algorithmes : réfléchis moins, tourne plus. Tu ne tournes jamais tout le cube.">
+<meta property="og:url" content="https://twistmentor.com/fr/3x3/mehta/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Méthode Mehta : cours pas à pas pour le Rubik's Cube</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://twistmentor.com/fr/"},{"@type":"ListItem","position":2,"name":"Rubik's Cube (3x3)","item":"https://twistmentor.com/fr/3x3/"},{"@type":"ListItem","position":3,"name":"Méthode Mehta : cours pas à pas pour le Rubik's Cube","item":"https://twistmentor.com/fr/3x3/mehta/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/ab12488c/lang/fr.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../fr/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Tu es ici"><a href="../../../fr/">Accueil</a> › <a href="../../../fr/3x3/">Rubik's Cube (3x3)</a> › <span aria-current="page">Méthode Mehta : cours pas à pas pour le Rubik's Cube</span></nav><h1>Méthode Mehta : cours pas à pas pour le Rubik's Cube</h1><p class="lead">Surtout des algorithmes : réfléchis moins, tourne plus. Tu ne tournes jamais tout le cube.</p>
+<p>Mehta est une méthode de vitesse de 2020, qui porte le nom du cubeur qui l'a créée. Elle s'appuie sur des algorithmes pour presque toute la résolution. Les algorithmes peuvent s'apprendre par cœur et se tourner très vite, donc l'idée est de moins réfléchir et de tourner plus.</p><p>Elle demande à peu près aussi peu de mouvements que Roux (45 à 50) et moins que CFOP. Tu ne tournes jamais tout le cube pendant une résolution.</p><p>La méthode complète a bien plus de 100 algorithmes. Ce cours enseigne la méthode débutant, avec environ 20 petits algorithmes. Beaucoup sont les mêmes que dans la dernière couche de CFOP, donc si tu connais un peu CFOP, tu as déjà fait la moitié du chemin. Tu dois connaître les lettres des mouvements avant de commencer.</p>
+<p><a class="start" href="#step-1-plan">Commencer le cours</a></p>
+<h2>Les étapes</h2><ol><li><a href="#step-1-plan">Le plan</a></li><li><a href="#step-2-first-block">Le premier bloc</a></li><li><a href="#step-3-belt">La ceinture</a></li><li><a href="#step-4-turn-all-edges-the-right-way">Orienter toutes les arêtes</a></li><li><a href="#step-5-last-two-bottom-corners">Les deux derniers coins du bas</a></li><li><a href="#step-6-top-corners">Les coins du haut</a></li><li><a href="#step-7-bottom-right-edge">L'arête en bas à droite</a></li><li><a href="#step-8-top-edges">Les arêtes du haut</a></li></ol>
+<section id="step-1-plan"><h2>Mehta · Étape 1 · Le plan</h2>
+<p>Une résolution Mehta se passe comme ça. D'abord un bloc de 1 x 2 x 3 pièces en bas à gauche. Puis les quatre arêtes de la couche du milieu, qu'on appelle la ceinture. Puis toutes les arêtes sont orientées dans le bon sens. Ensuite viennent les deux derniers coins du bas, les coins du haut, la dernière arête du bas et les arêtes du haut.</p><p>Les deux premières étapes se font en réfléchissant, comme dans Roux. À partir de la troisième étape, presque tout se fait avec des algorithmes.</p><p>Tiens toujours le cube de la même façon : le bloc en bas à gauche. Tu n'as jamais besoin de retourner le cube.</p>
+
+</section>
+<section id="step-2-first-block"><h2>Mehta · Étape 2 · Le premier bloc</h2>
+<p>Construis un bloc de 1 x 2 x 3 pièces dans la couche du bas, à gauche. Il est fait du centre du bas, des trois arêtes en bas devant, en bas à gauche et en bas derrière, et des deux coins du bas à gauche.</p><p>C'est le même bloc que le premier bloc de Roux, sauf qu'il est couché en bas au lieu d'être debout à gauche. La plupart du temps, tu peux le construire avec la face de droite (R), le haut (U), le bas (D) et l'avant (F).</p><p>Il n'y a pas d'algorithme pour cette étape. Commence par une arête et un coin déjà côte à côte, puis ajoute les autres pièces une par une. Les bons cubeurs préparent tout le bloc pendant les 15 secondes d'inspection.</p>
+
+</section>
+<section id="step-3-belt"><h2>Mehta · Étape 3 · La ceinture</h2>
+<p>Maintenant, place les quatre arêtes de la couche du milieu : avant gauche, arrière gauche, avant droite et arrière droite. Chaque arête doit aller avec les deux centres à côté d'elle.</p><p>Utilise R et U pour mettre une arête dans un emplacement à droite. Pour atteindre un emplacement à gauche, utilise u : un mouvement des deux couches du haut ensemble. Il amène un emplacement de gauche du côté droit, où R et U peuvent le remplir. Puis u' le ramène.</p><p>Comme u tourne aussi la couche du milieu, la ceinture peut finir décalée par rapport à la couche du bas. Ce n'est pas grave. La ceinture doit seulement aller avec ses propres centres. Tu l'alignes tout à la fin de la résolution.</p><p>Ici non plus, il n'y a pas d'algorithme. Commence par l'arête la plus facile : souvent, il y en a déjà une à sa place.</p>
+
+</section>
+<section id="step-4-turn-all-edges-the-right-way"><h2>Mehta · Étape 4 · Orienter toutes les arêtes</h2>
+<p>Cinq arêtes ne sont pas encore résolues : les quatre arêtes du haut et l'arête en bas à droite. Maintenant, tu orientes les cinq dans le bon sens, sans changer l'endroit où elles iront plus tard.</p><p>Une arête peut être retournée : même à sa place, elle montrerait ses couleurs à l'envers. Une telle arête est dite mauvaise. Vérifie chacune des cinq : si son autocollant du dessus (ou, pour l'arête en bas à droite, du dessous) a la couleur du centre du haut ou du bas, elle est bonne. Si cet autocollant a la couleur du centre de gauche ou de droite, elle est mauvaise. S'il a la couleur du centre de devant ou de derrière, regarde son autre autocollant : s'il a la couleur du haut ou du bas, l'arête est mauvaise, sinon elle est bonne.</p><p>Il y a toujours 0, 2 ou 4 mauvaises arêtes. Trouve ton cas ci-dessous et tourne d'abord le haut jusqu'à ce que les mauvaises arêtes soient comme sur l'image. f est un mouvement des deux couches de devant ensemble. S est la couche du milieu entre l'avant et l'arrière, tournée comme F.</p><p>Tous ces algorithmes laissent le premier bloc et la ceinture à leur place.</p>
+
+<ul><li><b>Deux mauvaises arêtes : haut-avant, haut-arrière</b>: <code class="notr">F R U R' U' F'</code></li><li><b>Deux mauvaises arêtes : haut-avant, haut-droite</b>: <code class="notr">F U R U' R' F'</code></li><li><b>Deux mauvaises arêtes : haut-gauche, haut-arrière</b>: <code class="notr">f R U R' U' f'</code></li><li><b>Deux mauvaises arêtes : haut-avant, bas-droite</b>: <code class="notr">R' F R2 F' R'</code></li><li><b>Quatre mauvaises arêtes : haut-avant, haut-arrière, haut-droite, bas-droite</b>: <code class="notr">S' U S</code></li><li><b>Quatre mauvaises arêtes : haut-avant, haut-gauche, haut-arrière, haut-droite</b>: <code class="notr">R2 U2 R2 S' U S</code></li></ul>
+</section>
+<section id="step-5-last-two-bottom-corners"><h2>Mehta · Étape 5 · Les deux derniers coins du bas</h2>
+<p>Maintenant, finis la couche du bas : place le coin bas avant droit et le coin bas arrière droit. L'arête en bas à droite ne compte pas encore.</p><p>Réfléchis en quatre temps. D'abord, tourne le bas (D') pour amener la place vide du coin arrière à l'avant droit. Puis mets le coin arrière droit à cette place, comme s'il y était résolu. L'arête avant droite de la ceinture peut sortir pendant ce temps : ignore-la.</p><p>Remets le bas en place (D). Le coin arrière est maintenant à sa place. Enfin, assemble le coin avant droit avec l'arête avant droite dans la couche du haut, comme tu formes les paires en CFOP, et fais entrer la paire. N'utilise pour cela que des mouvements de R, U et D : un quart de tour de l'avant ou de l'arrière retournerait à nouveau des arêtes.</p><p>Cette étape n'a pas d'algorithme. Si tu ne sais pas encore placer une paire, les cas F2L te le montrent.</p>
+
+</section>
+<section id="step-6-top-corners"><h2>Mehta · Étape 6 · Les coins du haut</h2>
+<p>Maintenant, résous les quatre coins du haut en deux temps. Les arêtes de la couche du haut et l'arête en bas à droite ne sont pas encore résolues, mais ces algorithmes ne changent pas le reste du cube et ne retournent aucune arête.</p><p>Premier temps : tourne les coins pour que les quatre montrent la couleur du haut. Ce sont les 7 cas de coins de l'OLL en deux temps. Tourne le haut jusqu'à ce que ton image corresponde.</p><p>Deuxième temps : mets les coins à leur place. Regarde les autocollants sur les côtés des coins du haut. Si deux coins voisins montrent la même couleur sur un côté, tourne le haut jusqu'à ce que ce côté soit à gauche et fais la Jb perm (ici, seuls les coins comptent). Si aucun côté n'a deux coins pareils, fais la Y perm. Puis tourne le haut jusqu'à ce que les coins soient bien placés.</p>
+
+<ul><li><b>Tourne les coins : Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Tourne les coins : Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>Tourne les coins : H</b>: <code class="notr">U R U R' U R U' R' U R U2 R'</code></li><li><b>Tourne les coins : T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>Tourne les coins : L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>Tourne les coins : Pi</b>: <code class="notr">R U2 R2' U' R2 U' R2' U2' R</code></li><li><b>Tourne les coins : U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>Échanger deux coins côte à côte (Jb perm)</b>: <code class="notr">R U R' F' R U R' U' R' F R2 U' R'</code></li><li><b>Échanger deux coins en diagonale (Y perm)</b>: <code class="notr">F R U' R' U' R U R' F' R U R' U' R' F R F'</code></li></ul>
+</section>
+<section id="step-7-bottom-right-edge"><h2>Mehta · Étape 7 · L'arête en bas à droite</h2>
+<p>Trouve l'arête qui a la couleur du bas et la couleur des deux coins du bas à droite. Si elle est déjà en bas à droite, elle est résolue : passe à l'étape suivante.</p><p>Si elle est dans la couche du haut, tourne le haut jusqu'à ce qu'elle soit en haut à gauche, puis fais S R2 S' R2. Elle descend à sa place dans le bon sens. Les coins du haut bougent avec le haut, alors tourne le haut dans l'autre sens jusqu'à ce qu'ils soient de nouveau bien placés.</p>
+
+<ul><li><b>Arête du bas à droite, en attente en haut à gauche</b>: <code class="notr">S R2 S' R2</code></li></ul>
+</section>
+<section id="step-8-top-edges"><h2>Mehta · Étape 8 · Les arêtes du haut</h2>
+<p>Il ne reste que les quatre arêtes du haut, et peut-être que la ceinture est tournée. Regarde les arêtes du haut et utilise l'un des quatre cas d'arêtes de PLL. Pour les cas où trois arêtes changent de place, tiens le cube pour que l'arête déjà bonne soit derrière. Tant que la ceinture est tournée, les arêtes du haut doivent être assorties aux coins du haut, pas aux centres des côtés.</p><p>Enfin, aligne la couche du milieu avec celle du bas : fais u U' (ou u' U) jusqu'à ce que ça corresponde. Voilà toute la résolution.</p><p>Plus tard, tu peux apprendre la méthode complète. Son chemin principal résout les coins du bas avec des algorithmes (DCAL), les coins du haut en une seule fois (CDRLL, comme COLL) et les cinq dernières arêtes avec un seul algorithme (L5EP), avec environ 140 algorithmes en tout.</p>
+
+<ul><li><b>Trois arêtes tournent dans le sens des aiguilles d'une montre (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>Trois arêtes tournent dans le sens inverse des aiguilles d'une montre (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>Les arêtes opposées s'échangent (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>Les arêtes voisines s'échangent (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li><li><b>La couche du milieu est décalée d'un quart de tour</b>: <code class="notr">u U'</code> · u tourne les deux couches du haut, U' remet le haut en place. Ensemble, ils ne tournent que la couche du milieu.</li></ul>
+</section>
+<h2>Quoi apprendre ensuite</h2><ul class="links"><li><a href="../../../fr/algs/mehta-6co/">Mehta 6CO</a></li></ul></div>
+<p id="pagehead">Méthode Mehta : cours pas à pas pour le Rubik's Cube</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Actus du cube</a><a href="../../../fr/buying-guide/">Quel cube acheter ?</a><a href="../../../fr/the-cube/">À propos du cube</a><a href="../../../fr/about/">À propos</a><a href="../../../fr/how-we-make-this/">Comment nous faisons le site</a><a href="../../../fr/contact/">Contact</a><a href="../../../fr/privacy/">Confidentialité</a><a href="../../../fr/site-notice/">Mentions légales</a></nav><nav aria-label="Cette page dans d'autres langues"><a href="../../../3x3/mehta/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/mehta/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/mehta/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/mehta/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/mehta/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/mehta/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/mehta/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/mehta/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/mehta/" hreflang="fr" lang="fr" data-lang="fr" aria-current="page">Français</a><a href="../../../pl/3x3/mehta/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../it/3x3/mehta/" hreflang="it" lang="it" data-lang="it">Italiano</a></nav><nav class="social" aria-label="Réseaux sociaux"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Histoires en vidéo</span></a></nav><p>Gratuit. Sans compte. Sans pub. Marche sans internet.</p></footer>
+</body>
+</html>

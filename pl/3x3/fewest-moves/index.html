@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pl" data-tt-page data-tt-path="pl/3x3/fewest-moves/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Bez zegara: znajdź jak najkrótsze ułożenie. Zagadka dla myślicieli. Poznajesz zasady i sztuczki, które pomagają znaleźć krótkie ułożenia.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/pl/3x3/fewest-moves/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/fewest-moves/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/fewest-moves/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/fewest-moves/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/fewest-moves/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/fewest-moves/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/fewest-moves/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/fewest-moves/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/fewest-moves/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/fewest-moves/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/fewest-moves/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/fewest-moves/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/fewest-moves/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Najmniejsza liczba ruchów (FMC): kurs krok po kroku na kostkę Rubika">
+<meta property="og:description" content="Bez zegara: znajdź jak najkrótsze ułożenie. Zagadka dla myślicieli. Poznajesz zasady i sztuczki, które pomagają znaleźć krótkie ułożenia.">
+<meta property="og:url" content="https://twistmentor.com/pl/3x3/fewest-moves/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Najmniejsza liczba ruchów (FMC): kurs krok po kroku na kostkę Rubika</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://twistmentor.com/pl/"},{"@type":"ListItem","position":2,"name":"Kostka Rubika (3x3)","item":"https://twistmentor.com/pl/3x3/"},{"@type":"ListItem","position":3,"name":"Najmniejsza liczba ruchów (FMC): kurs krok po kroku na kostkę Rubika","item":"https://twistmentor.com/pl/3x3/fewest-moves/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-ext-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-ext-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-ext-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/941f52fa/lang/pl.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../pl/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Jesteś tutaj"><a href="../../../pl/">Start</a> › <a href="../../../pl/3x3/">Kostka Rubika (3x3)</a> › <span aria-current="page">Najmniejsza liczba ruchów (FMC): kurs krok po kroku na kostkę Rubika</span></nav><h1>Najmniejsza liczba ruchów (FMC): kurs krok po kroku na kostkę Rubika</h1><p class="lead">Bez zegara: znajdź jak najkrótsze ułożenie. Zagadka dla myślicieli. Poznajesz zasady i sztuczki, które pomagają znaleźć krótkie ułożenia.</p>
+<p>W układaniu na najmniejszą liczbę ruchów nie liczy się, jak szybko układasz. Dostajesz mieszanie i próbujesz znaleźć jak najkrótsze ułożenie. Na zawodach masz godzinę, długopis, papier i najwyżej trzy kostki.</p><p>Nie ma jednej ustalonej metody. Próbujesz różnych rzeczy, zostawiasz te, które działają, i wszystko zapisujesz. Dlatego to zagadka bardziej dla myślicieli niż dla szybkich rąk.</p>
+<p><a class="start" href="#step-1-rules">Zacznij kurs</a></p>
+<h2>Kroki</h2><ol><li><a href="#step-1-rules">Zasady</a></li><li><a href="#step-2-start-with-what-you-know">Zacznij od tego, co znasz</a></li><li><a href="#step-3-blocks">Bloki</a></li><li><a href="#step-4-inverse-scramble">Odwrotne mieszanie</a></li><li><a href="#step-5-insertions">Wstawki</a></li><li><a href="#step-6-tips">Porady</a></li></ol>
+<section id="step-1-rules"><h2>Najmniej ruchów · Krok 1 · Zasady</h2>
+<p>Wszyscy dostają to samo mieszanie na kartce. Możesz użyć najwyżej trzech kostek i kolorowych naklejek do zaznaczania klocków. Po godzinie zapisujesz na kartce swoje ułożenie. Może mieć najwyżej 80 ruchów.</p><p>Po twoim ułożeniu kostka musi być naprawdę ułożona. Jeden zły ruch i próba się nie liczy, więc sprawdź wszystko dokładnie, zanim skończy się czas.</p><p>Nie możesz po prostu cofnąć mieszania i żadna część twojego ułożenia nie może być wzięta z mieszania.</p><p>Każdy obrót ścianki liczy się jako jeden ruch, a pół obrotu, jak R2, też liczy się jako jeden. Ruchy warstwą środkową, jak M, są niedozwolone. Obrót całej kostki (x, y, z) jest dozwolony i nie liczy się jako ruch.</p>
+
+</section>
+<section id="step-2-start-with-what-you-know"><h2>Najmniej ruchów · Krok 2 · Zacznij od tego, co znasz</h2>
+<p>Najłatwiej zacząć od swojej zwykłej metody, wykonanej jak najstaranniej. Zwykłe szybkie ułożenie to około 60 ruchów. Mając całą godzinę na myślenie, zrobisz to dużo lepiej.</p><p>Spróbuj innego koloru na krzyż, jeśli wychodzi krócej. Spróbuj kilku kolejności par i zobacz, jaki przypadek ostatniej warstwy zostaje po każdej z nich. Często warto poświęcić kilka ruchów, żeby dostać krótki przypadek ostatniej warstwy albo nawet pominąć krok.</p><p>Zapisuj każdą próbę: ruchy na krzyż i pary, mały rysunek przypadku ostatniej warstwy i liczbę ruchów. Po godzinie nie będziesz pamiętać, jakie próby masz już za sobą.</p>
+
+</section>
+<section id="step-3-blocks"><h2>Najmniej ruchów · Krok 3 · Bloki</h2>
+<p>Dobrzy zawodnicy FMC nie budują krzyża. Budują bloki: grupy klocków, które już do siebie pasują.</p><p>Zacznij od małego kwadratu z czterech klocków (1x2x2). Połącz go z jego krawędzią i środkiem w blok 2x2x2. Powiększ go do bloku 2x2x3, a potem do dwóch pierwszych warstw.</p><p>Najpierw przyjrzyj się mieszaniu: czasem para albo blok już tam jest. Wykorzystywanie takiego szczęścia to duża część gry.</p>
+
+</section>
+<section id="step-4-inverse-scramble"><h2>Najmniej ruchów · Krok 4 · Odwrotne mieszanie</h2>
+<p>Odwrotne mieszanie to mieszanie czytane od tyłu, z każdym ruchem w przeciwną stronę. Odwrotność R' U' F D to D' F' U R.</p><p>Oto sztuczka. Wykonaj odwrotne mieszanie na ułożonej kostce i znajdź dla niego ułożenie. Potem przeczytaj swoje ułożenie od tyłu, z każdym ruchem w przeciwną stronę: to jest ułożenie dla prawdziwego mieszania.</p><p>Masz więc dwa mieszania zamiast jednego i dwie szanse na szczęśliwy początek. Jeśli zwykłe mieszanie nie daje nic dobrego, spróbuj odwrotnego.</p><p>Przykład pokazuje tylko, co znaczy „odwrotność”: kostka pokazuje mieszanie, a jego odwrotność je cofa. Na zawodach nie możesz po prostu cofnąć mieszania.</p>
+
+<ul><li><b>Mieszanie i jego odwrotność</b>: <code class="notr">D' F' U R</code> · Kostka pokazuje mieszanie R' U' F D. Jego odwrotność D' F' U R je cofa: przeczytaj mieszanie od tyłu i wykonaj każdy ruch w przeciwną stronę.</li></ul>
+</section>
+<section id="step-5-insertions"><h2>Najmniej ruchów · Krok 5 · Wstawki</h2>
+<p>Często znajdujesz ułożenie, po którym wszystko jest na miejscu oprócz trzech klocków. Takie prawie gotowe ułożenie nazywa się szkieletem. Trzy ostatnie klocki można ułożyć na końcu, ale jest coś lepszego.</p><p>Algorytm, który rusza tylko trzy klocki, można włożyć w środek szkieletu, w dowolnym miejscu. Przejdź przez szkielet ruch po ruchu i znajdź moment, w którym te trzy klocki leżą akurat tak, jak trzeba. Zaznacz je naklejkami, żeby móc je śledzić.</p><p>W dobrym miejscu ruchy algorytmu często skracają się z ruchami szkieletu i całe ułożenie robi się krótsze. Wstawki są prawie zawsze lepsze niż dodanie algorytmu na końcu.</p><p>Najlepiej działają krótkie algorytmy, które ruszają tylko trzy klocki. Przykłady to algorytm na sześć ruchów z trzema innymi sposobami na ten sam pomysł oraz algorytm na osiem ruchów do rogów. Jak samemu budować takie algorytmy na osiem ruchów, nauczysz się w kursie 3-style.</p>
+
+<ul><li><b>Cykl 3 klocków na sześć ruchów</b>: <code class="notr">R' L F2 R L' U2</code> · Rusza tylko trzy krawędzie: dół-przód → góra-tył → góra-przód → dół-przód.</li><li><b>Odmiana 2</b>: <code class="notr">R' F2 R L' U2 L</code> · Rusza tylko trzy krawędzie: dół-przód → góra-tył → góra-przód → dół-przód.</li><li><b>Odmiana 3</b>: <code class="notr">L F2 L' R U2 R'</code> · Rusza tylko trzy krawędzie: dół-przód → góra-tył → góra-przód → dół-przód.</li><li><b>Odmiana 4</b>: <code class="notr">F2 R L' U2 R' L</code> · Rusza tylko trzy krawędzie: dół-przód → góra-tył → góra-przód → dół-przód.</li><li><b>Cykl 3 rogów na osiem ruchów</b>: <code class="notr">R' D' R U' R' D R U</code> · Rusza tylko trzy rogi: góra-przód-lewo → dół-przód-prawo → góra-przód-prawo → góra-przód-lewo.</li></ul>
+</section>
+<section id="step-6-tips"><h2>Najmniej ruchów · Krok 6 · Porady</h2>
+<p>Próbuj wciąż różnych rzeczy. Nawet jeśli uda ci się pominąć krok, może być coś krótszego.</p><p>Użyj wszystkich kostek: zostaw jedną w ustawieniu, do którego chcesz wrócić.</p><p>Zostaw na końcu czas, żeby sprawdzić swoje ułożenie na ułożonej kostce, ruch po ruchu, i zapisać je czytelnie.</p><p>Baw się dobrze. Niektóre z najlepszych ułożeń biorą się z dziwnych ruchów, które ułatwiają następny krok.</p>
+
+</section></div>
+<p id="pagehead">Najmniejsza liczba ruchów (FMC): kurs krok po kroku na kostkę Rubika</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Wiadomości o kostkach</a><a href="../../../pl/buying-guide/">Którą kostkę kupić?</a><a href="../../../pl/the-cube/">O kostce</a><a href="../../../pl/about/">O nas</a><a href="../../../pl/how-we-make-this/">Jak tworzymy stronę</a><a href="../../../pl/contact/">Kontakt</a><a href="../../../pl/privacy/">Prywatność</a><a href="../../../pl/site-notice/">Nota prawna</a></nav><nav aria-label="Ta strona w innych językach"><a href="../../../3x3/fewest-moves/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/fewest-moves/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/fewest-moves/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/fewest-moves/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/fewest-moves/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/fewest-moves/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/fewest-moves/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/fewest-moves/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/fewest-moves/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../pl/3x3/fewest-moves/" hreflang="pl" lang="pl" data-lang="pl" aria-current="page">Polski</a><a href="../../../it/3x3/fewest-moves/" hreflang="it" lang="it" data-lang="it">Italiano</a></nav><nav class="social" aria-label="Media społecznościowe"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Filmy z historyjkami</span></a></nav><p>Za darmo. Bez konta. Bez reklam. Działa bez internetu.</p></footer>
+</body>
+</html>

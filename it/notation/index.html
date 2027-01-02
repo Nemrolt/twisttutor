@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it" data-tt-page data-tt-path="it/notation/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Cosa significano le lettere degli algoritmi: R, L, U, D, F, B, l'apostrofo, il 2, le mosse larghe, gli strati centrali e le rotazioni del cubo.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/it/notation/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/notation/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/notation/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/notation/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/notation/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/notation/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/notation/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/notation/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/notation/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/notation/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/notation/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/notation/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/notation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Notazione del cubo di Rubik spiegata: R, U, R’ e altro">
+<meta property="og:description" content="Cosa significano le lettere degli algoritmi: R, L, U, D, F, B, l'apostrofo, il 2, le mosse larghe, gli strati centrali e le rotazioni del cubo.">
+<meta property="og:url" content="https://twistmentor.com/it/notation/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Notazione del cubo di Rubik spiegata: R, U, R’ e altro</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://twistmentor.com/it/"},{"@type":"ListItem","position":2,"name":"Notazione del cubo di Rubik spiegata: R, U, R’ e altro","item":"https://twistmentor.com/it/notation/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../manifest.json">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="icon" href="../../icon.png">
+<script src="../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../v/48065993/lang/it.js">
+<link rel="preload" as="script" href="../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../it/" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Sei qui"><a href="../../it/">Home</a> › <span aria-current="page">Notazione del cubo di Rubik spiegata: R, U, R’ e altro</span></nav><h1>Notazione del cubo di Rubik spiegata: R, U, R’ e altro</h1><p class="lead">Cosa significano le lettere degli algoritmi: R, L, U, D, F, B, l'apostrofo, il 2, le mosse larghe, gli strati centrali e le rotazioni del cubo.</p>
+<h2>il cubo di Rubik (3x3)</h2><table><tr><th>Lettere</th><th>Cosa significa</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Gira quella faccia di un quarto di giro in senso orario, come se la guardassi di fronte (Destra, Sinistra, Alto, Basso, Davanti, Dietro).</td></tr><tr><td><code class="notr">'</code></td><td>Lo stesso giro dall'altra parte (in senso antiorario).</td></tr><tr><td><code class="notr">2</code></td><td>Mezzo giro (due volte).</td></tr><tr><td><code class="notr">r l u d f b</code></td><td>Lettera minuscola = mossa larga: la faccia e lo strato centrale accanto, insieme.</td></tr><tr><td><code class="notr">M</code></td><td>Strato centrale tra sinistra e destra, gira come L.</td></tr><tr><td><code class="notr">E</code></td><td>Strato centrale tra alto e basso, gira come D.</td></tr><tr><td><code class="notr">S</code></td><td>Strato centrale tra davanti e dietro, gira come F.</td></tr><tr><td><code class="notr">x y z</code></td><td>Gira tutto il cubo: x come R, y come U, z come F.</td></tr></table>
+<h2>2x2</h2><table><tr><th>Lettere</th><th>Cosa significa</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Gira quella faccia di un quarto di giro in senso orario, come se la guardassi di fronte (Destra, Sinistra, Alto, Basso, Davanti, Dietro).</td></tr><tr><td><code class="notr">'</code></td><td>Lo stesso giro dall'altra parte (in senso antiorario).</td></tr><tr><td><code class="notr">2</code></td><td>Mezzo giro (due volte).</td></tr><tr><td><code class="notr">x y z</code></td><td>Gira tutto il cubo: x come R, y come U, z come F.</td></tr></table>
+<h2>4x4</h2><table><tr><th>Lettere</th><th>Cosa significa</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Gira quella faccia di un quarto di giro in senso orario, come se la guardassi di fronte (Destra, Sinistra, Alto, Basso, Davanti, Dietro).</td></tr><tr><td><code class="notr">'</code></td><td>Lo stesso giro dall'altra parte (in senso antiorario).</td></tr><tr><td><code class="notr">2</code></td><td>Mezzo giro (due volte).</td></tr><tr><td><code class="notr">Rw Lw Uw Dw Fw Bw</code></td><td>Mossa larga: i due strati di quel lato insieme.</td></tr><tr><td><code class="notr">2R 2L 2U 2D 2F 2B</code></td><td>Solo il secondo strato da quel lato, senza quello esterno.</td></tr><tr><td><code class="notr">x y z</code></td><td>Gira tutto il cubo: x come R, y come U, z come F.</td></tr></table>
+<h2>5x5</h2><table><tr><th>Lettere</th><th>Cosa significa</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Gira quella faccia di un quarto di giro in senso orario, come se la guardassi di fronte (Destra, Sinistra, Alto, Basso, Davanti, Dietro).</td></tr><tr><td><code class="notr">'</code></td><td>Lo stesso giro dall'altra parte (in senso antiorario).</td></tr><tr><td><code class="notr">2</code></td><td>Mezzo giro (due volte).</td></tr><tr><td><code class="notr">Rw Lw Uw Dw Fw Bw</code></td><td>Mossa larga: i due strati di quel lato insieme.</td></tr><tr><td><code class="notr">3Rw 3Uw 3Fw</code></td><td>I tre strati di quel lato insieme, fino a quello centrale compreso.</td></tr><tr><td><code class="notr">2R 2L 2U 2D 2F 2B</code></td><td>Solo il secondo strato da quel lato, senza quello esterno.</td></tr><tr><td><code class="notr">M</code></td><td>Strato centrale tra sinistra e destra, gira come L.</td></tr><tr><td><code class="notr">E</code></td><td>Strato centrale tra alto e basso, gira come D.</td></tr><tr><td><code class="notr">S</code></td><td>Strato centrale tra davanti e dietro, gira come F.</td></tr><tr><td><code class="notr">x y z</code></td><td>Gira tutto il cubo: x come R, y come U, z come F.</td></tr></table>
+<h2>6x6</h2><table><tr><th>Lettere</th><th>Cosa significa</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Gira quella faccia di un quarto di giro in senso orario, come se la guardassi di fronte (Destra, Sinistra, Alto, Basso, Davanti, Dietro).</td></tr><tr><td><code class="notr">'</code></td><td>Lo stesso giro dall'altra parte (in senso antiorario).</td></tr><tr><td><code class="notr">2</code></td><td>Mezzo giro (due volte).</td></tr><tr><td><code class="notr">Rw Lw Uw Dw Fw Bw</code></td><td>Mossa larga: i due strati di quel lato insieme.</td></tr><tr><td><code class="notr">3Rw 3Lw 3Uw 3Dw 3Fw 3Bw</code></td><td>I tre strati di quel lato insieme: metà del cubo.</td></tr><tr><td><code class="notr">2R 2L 2U 2D 2F 2B</code></td><td>Solo il secondo strato da quel lato, senza quello esterno.</td></tr><tr><td><code class="notr">3R 3U 3F</code></td><td>Solo il terzo strato da quel lato, proprio accanto a quello centrale.</td></tr><tr><td><code class="notr">x y z</code></td><td>Gira tutto il cubo: x come R, y come U, z come F.</td></tr></table>
+<h2>Pyraminx</h2><table><tr><th>Lettere</th><th>Cosa significa</th></tr><tr><td><code class="notr">U L R B</code></td><td>Un angolo con lo strato dietro (U in alto, L sinistra, R destra, B dietro). Un terzo di giro, in senso orario guardando quell'angolo.</td></tr><tr><td><code class="notr">'</code></td><td>Lo stesso giro dall'altra parte (in senso antiorario).</td></tr><tr><td><code class="notr">u l r b</code></td><td>Solo la puntina di quell'angolo.</td></tr></table>
+<h2>Skewb</h2><table><tr><th>Lettere</th><th>Cosa significa</th></tr><tr><td><code class="notr">R U L B</code></td><td>Un angolo con metà dello Skewb. Un terzo di giro, in senso orario guardando quell'angolo.</td></tr><tr><td><code class="notr">R</code></td><td>L'angolo in basso a destra dietro, con metà dello Skewb.</td></tr><tr><td><code class="notr">U</code></td><td>L'angolo in alto a sinistra dietro, con metà dello Skewb.</td></tr><tr><td><code class="notr">L</code></td><td>L'angolo in basso a sinistra davanti, con metà dello Skewb.</td></tr><tr><td><code class="notr">B</code></td><td>L'angolo in basso a sinistra dietro, con metà dello Skewb.</td></tr><tr><td><code class="notr">'</code></td><td>Lo stesso giro dall'altra parte (in senso antiorario).</td></tr></table>
+<h2>Megaminx</h2><table><tr><th>Lettere</th><th>Cosa significa</th></tr><tr><td><code class="notr">U F R L D</code></td><td>U la faccia in alto, F la faccia verso di te, R in alto a destra, L in alto a sinistra, D in basso a destra (sotto R). Un quinto di giro, in senso orario guardando quella faccia.</td></tr><tr><td><code class="notr">'</code></td><td>Lo stesso giro dall'altra parte (in senso antiorario).</td></tr><tr><td><code class="notr">R++ R--</code></td><td>Mosse di scramble: tutto tranne la faccia sinistra, due quinti di giro. ++ in senso orario, -- al contrario, visto da destra.</td></tr><tr><td><code class="notr">D++ D--</code></td><td>Mosse di scramble: tutto tranne la faccia in alto, due quinti di giro. ++ in senso orario, -- al contrario, visto dal basso.</td></tr></table>
+<h2>Square-1</h2><table><tr><th>Lettere</th><th>Cosa significa</th></tr><tr><td><code class="notr">(1,0)</code></td><td>La parte in alto, uno scatto in senso orario, vista dall'alto. Uno scatto è largo quanto un pezzo piccolo.</td></tr><tr><td><code class="notr">(0,1)</code></td><td>La parte in basso, uno scatto in senso orario, vista dal basso.</td></tr><tr><td><code class="notr">(3,0) (6,0)</code></td><td>3 scatti sono un quarto di giro, 6 scatti sono mezzo giro.</td></tr><tr><td><code class="notr">(-1,0)</code></td><td>Con il meno si gira al contrario.</td></tr><tr><td><code class="notr">/</code></td><td>La barra: la metà destra fa mezzo giro.</td></tr></table>
+<h2>Le parole del cubo spiegate</h2><table><tr><th>Algoritmo</th><td>Una serie fissa di giri che fa un lavoro, per esempio capovolgere un pezzo. La ripeti a memoria.</td></tr><tr><th>Notazione</th><td>Lettere che indicano i giri: R = faccia destra, L = sinistra, U = in alto, D = in basso, F = davanti, B = dietro. Una lettera da sola è un quarto di giro in senso orario, con ' gira dall'altra parte, con 2 è un mezzo giro.</td></tr><tr><th>Mescola</th><td>Una serie di giri a caso che mescola il cubo prima di risolverlo.</td></tr><tr><th>Croce</th><td>Il primo passo: quattro spigoli di un colore intorno al loro centro, e ognuno ha anche lo stesso colore del centro del suo lato.</td></tr><tr><th>F2L</th><td>I primi due strati. Un angolo e il suo spigolo vengono uniti e inseriti insieme, così i due strati in basso sono finiti in una volta sola.</td></tr><tr><th>OLL</th><td>Un algoritmo fa diventare gialla tutta la faccia in alto. Ci sono 57 casi.</td></tr><tr><th>PLL</th><td>Un algoritmo porta i pezzi in alto al loro posto. Dopo, il cubo è risolto. Ci sono 21 casi.</td></tr><tr><th>2-Look OLL</th><td>Fai diventare gialla la faccia in alto in due passi più facili. Solo 10 algoritmi invece di 57.</td></tr><tr><th>2-Look PLL</th><td>Porta i pezzi in alto al loro posto in due passi più facili. Solo 6 algoritmi invece di 21.</td></tr><tr><th>CFOP</th><td>Il metodo di velocità più usato: Cross, F2L, OLL, PLL.</td></tr><tr><th>Winter Variation</th><td>Fa diventare gialli gli angoli in alto mentre inserisci l'ultima coppia F2L. Per livelli avanzati.</td></tr><tr><th>Summer Variation</th><td>Fa diventare gialli gli angoli in alto mentre inserisci l'ultima coppia F2L con R U R'. Il compagno di Winter Variation, per solutori avanzati.</td></tr><tr><th>VHLS</th><td>Rende gialli i quattro spigoli in alto mentre inserisci l'ultima coppia F2L, così la croce gialla viene gratis. 32 casi, per esperti.</td></tr><tr><th>VLS</th><td>Rende gialla tutta la faccia in alto mentre inserisci l'ultima coppia F2L, anche quando gli spigoli in alto sono capovolti. Va avanti dove Winter Variation si ferma. Un set molto grande, per grandi esperti.</td></tr><tr><th>ZZ</th><td>Un metodo di velocità: prima gira tutti gli spigoli nel verso giusto e costruisci una linea, poi finisci i primi due strati solo con giri R, U e L, poi l'ultimo strato.</td></tr><tr><th>Petrus</th><td>Un metodo di velocità: costruisci un piccolo blocco, fallo crescere, gira gli spigoli nel verso giusto e finisci solo con giri R e U, poi l'ultimo strato.</td></tr><tr><th>COLL</th><td>Risolve del tutto gli angoli in alto quando la croce gialla c'è già. Per livelli avanzati.</td></tr><tr><th>OLLCP</th><td>Come OLL, ma mette anche al loro posto gli angoli in alto. Per esperti.</td></tr><tr><th>OCLL</th><td>Fa diventare gialli i quattro angoli in alto quando la croce gialla c'è già. 7 casi, si usa in ZZ prima di PLL.</td></tr><tr><th>2GLL</th><td>Risolve tutto lo strato superiore solo con giri R e U quando c'è la croce gialla e lo strato in alto si può risolvere così. Per esperti.</td></tr><tr><th>COLL a una mano</th><td>Di nuovo i 40 casi di COLL, con algoritmi comodi da girare con una mano. Solo per risolvere a una mano.</td></tr><tr><th>ZBLL</th><td>Risolve tutto lo strato superiore con un solo algoritmo quando la croce gialla c'è già. Centinaia di casi, per esperti.</td></tr><tr><th>Trigger</th><td>Un piccolo gruppo di giri che si trova in molti algoritmi, come R U R' U'.</td></tr><tr><th>Parità</th><td>Una situazione sul 4x4 e sui cubi più grandi che non può capitare su un 3x3. Serve un algoritmo speciale.</td></tr><tr><th>Ispezione</th><td>Fino a 15 secondi per guardare il cubo prima che parta il tempo.</td></tr><tr><th>ao5</th><td>Media di 5: i tuoi ultimi cinque tempi, senza il migliore e il peggiore.</td></tr><tr><th>ao12</th><td>Media di 12: i tuoi ultimi dodici tempi, senza il migliore e il peggiore.</td></tr><tr><th>DNF</th><td>Non finito (DNF). La risoluzione non conta.</td></tr><tr><th>+2</th><td>Due secondi aggiunti a un tempo come penalità, per esempio quando alla fine al cubo manca un giro per essere risolto.</td></tr><tr><th>AUF</th><td>Aggiusta la faccia in alto: l'ultimo giro dello strato superiore che allinea tutto.</td></tr><tr><th>Look-ahead</th><td>Cercare i prossimi pezzi mentre le mani stanno ancora finendo il passo in corso, così non ti devi mai fermare.</td></tr><tr><th>Color neutral</th><td>Saper iniziare la risoluzione da qualsiasi colore, non solo dal bianco.</td></tr><tr><th>Finger tricks</th><td>Girare una faccia con la spinta di un dito invece che con tutta la mano. Così si gira più veloce e in modo più fluido.</td></tr><tr><th>Roux</th><td>Un metodo di velocità: due blocchi sui lati, poi gli angoli in alto, poi gli ultimi sei spigoli.</td></tr><tr><th>CMLL</th><td>Il passo di Roux che risolve i quattro angoli in alto con un solo algoritmo. Ci sono 42 casi.</td></tr><tr><th>SBLS</th><td>L'ultima coppia del secondo blocco Roux: mancano ancora un angolo e uno spigolo del blocco di destra, e un solo algoritmo li inserisce entrambi. La maggior parte delle persone fa questo passo a intuito; il set è per chi vuole avere ogni caso pronto. UF è in alto davanti, UB in alto dietro, UL in alto a sinistra, UR in alto a destra, DF in basso davanti, DB in basso dietro.</td></tr><tr><th>2-Look CMLL</th><td>CMLL in due passi più facili: prima orienta gli angoli in alto, poi mettili al loro posto. Solo 9 algoritmi invece di 42.</td></tr><tr><th>CMLL a una mano</th><td>Di nuovo i 42 casi CMLL, con algoritmi comodi da girare con una mano. Solo per risolvere a una mano.</td></tr><tr><th>LSE</th><td>L'ultimo passo di Roux: gli ultimi sei spigoli. Prima gira tutti e sei gli spigoli nel verso giusto (4a), poi metti a posto lo spigolo sinistro e quello destro (4b), poi finisci i quattro spigoli della striscia centrale (4c). Uno spigolo è capovolto quando il suo adesivo giallo o bianco non guarda né in alto né in basso. UF vuol dire in alto davanti, UB in alto dietro, UL in alto a sinistra, UR in alto a destra, DF in basso davanti, DB in basso dietro.</td></tr><tr><th>EOLR</th><td>Un set Roux per esperti. Un solo algoritmo gira gli ultimi sei spigoli nel verso giusto e intanto porta lo spigolo sinistro e quello destro in basso, pronti da inserire con M2. UF vuol dire in alto davanti, UB in alto dietro, UL in alto a sinistra, UR in alto a destra, DF in basso davanti, DB in basso dietro.</td></tr><tr><th>A una mano</th><td>Risolvere con una mano sola. Nelle gare è una specialità a parte, con algoritmi scelti per una mano.</td></tr><tr><th>Da bendati</th><td>Memorizza il cubo, poi risolvilo senza guardare. Conta anche il tempo per memorizzare.</td></tr><tr><th>Buffer</th><td>Nella risoluzione da bendati: il posto da cui passa ogni scambio.</td></tr><tr><th>Coppia di lettere</th><td>Nella risoluzione da bendati: due lettere trasformate in un'immagine, per ricordarle più facilmente.</td></tr><tr><th>Media di 3</th><td>La media semplice di tre risoluzioni, usata in alcune specialità nelle gare.</td></tr><tr><th>Cutoff</th><td>Un tempo che devi battere nelle prime risoluzioni di un turno per poter fare le altre.</td></tr><tr><th>Disegno</th><td>Un bel disegno fatto partendo da un cubo risolto, con una breve serie di giri.</td></tr></table>
+<p><a href="../../it/move-practice/">Mosse del cubo di Rubik</a></p></div>
+<p id="pagehead">Notazione del cubo di Rubik spiegata: R, U, R’ e altro</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Notizie sul cubo</a><a href="../../it/buying-guide/">Quale cubo comprare?</a><a href="../../it/the-cube/">Tutto sul cubo</a><a href="../../it/about/">Chi siamo</a><a href="../../it/how-we-make-this/">Come facciamo il sito</a><a href="../../it/contact/">Contatti</a><a href="../../it/privacy/">Privacy</a><a href="../../it/site-notice/">Note legali</a></nav><nav aria-label="Questa pagina in altre lingue"><a href="../../notation/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/notation/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/notation/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/notation/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/notation/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/notation/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/notation/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/notation/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../fr/notation/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../pl/notation/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../it/notation/" hreflang="it" lang="it" data-lang="it" aria-current="page">Italiano</a></nav><nav class="social" aria-label="Social"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Video di storie</span></a></nav><p>Gratis. Senza account. Senza pubblicità. Funziona offline.</p></footer>
+</body>
+</html>

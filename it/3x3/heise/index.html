@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it" data-tt-page data-tt-path="it/3x3/heise/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Nessun algoritmo: pianifichi ogni giro. Pochissimi giri, ma difficile da fare in fretta. Alla fine sai risolvere il cubo in circa 40 giri, solo ragionando.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/it/3x3/heise/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/heise/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/heise/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/heise/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/heise/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/heise/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/heise/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/heise/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/heise/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/heise/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/heise/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/heise/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/heise/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Metodo Heise: corso passo dopo passo per il cubo di Rubik">
+<meta property="og:description" content="Nessun algoritmo: pianifichi ogni giro. Pochissimi giri, ma difficile da fare in fretta. Alla fine sai risolvere il cubo in circa 40 giri, solo ragionando.">
+<meta property="og:url" content="https://twistmentor.com/it/3x3/heise/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Metodo Heise: corso passo dopo passo per il cubo di Rubik</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://twistmentor.com/it/"},{"@type":"ListItem","position":2,"name":"il cubo di Rubik (3x3)","item":"https://twistmentor.com/it/3x3/"},{"@type":"ListItem","position":3,"name":"Metodo Heise: corso passo dopo passo per il cubo di Rubik","item":"https://twistmentor.com/it/3x3/heise/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/48065993/lang/it.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../it/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Sei qui"><a href="../../../it/">Home</a> › <a href="../../../it/3x3/">il cubo di Rubik (3x3)</a> › <span aria-current="page">Metodo Heise: corso passo dopo passo per il cubo di Rubik</span></nav><h1>Metodo Heise: corso passo dopo passo per il cubo di Rubik</h1><p class="lead">Nessun algoritmo: pianifichi ogni giro. Pochissimi giri, ma difficile da fare in fretta. Alla fine sai risolvere il cubo in circa 40 giri, solo ragionando.</p>
+<p>Il metodo Heise prende il nome dallo speedcuber che l'ha pubblicato nel 2003. Non ha nessun algoritmo: ogni passo si fa ragionando. In cambio richiede pochissimi giri, circa 40 o anche meno. Per questo è uno dei preferiti nel Fewest Moves, dove cerchi di risolvere il cubo con il minor numero di giri possibile.</p><p>Siccome devi pianificare ogni giro, è difficile fare tempi molto veloci con questo metodo. È adatto a chi ama i rompicapo e vuole capire davvero come funziona il cubo. Per i principianti il terzo passo può sembrare difficile all'inizio: prenditi il tuo tempo.</p><p>Prima devi conoscere le lettere dei giri e saper risolvere il cubo con un metodo.</p>
+<p><a class="start" href="#step-1-plan">Inizia il corso</a></p>
+<h2>I passi</h2><ol><li><a href="#step-1-plan">Il piano</a></li><li><a href="#step-2-four-squares">Quattro quadrati</a></li><li><a href="#step-3-join-the-squares-and-fix-the-edges">Unisci i quadrati e sistema gli spigoli</a></li><li><a href="#step-4-five-edges-and-two-corners">Cinque spigoli e due angoli</a></li><li><a href="#step-5-commutators">Commutatori</a></li><li><a href="#step-6-last-three-corners">Gli ultimi tre angoli</a></li></ol>
+<section id="step-1-plan"><h2>Heise · Passo 1 · Il piano</h2>
+<p>Una risoluzione Heise ha sei passi, e il primo è un piano. Costruisci quattro quadrati. Unisci i quadrati e gira nel verso giusto gli spigoli liberi. Risolvi gli ultimi cinque spigoli e due angoli. Risolvi gli ultimi tre angoli con un commutatore, una breve serie di giri che imparerai qui.</p><p>Dopo il secondo passo il cubo sembra avere i primi due strati di CFOP con una coppia angolo-spigolo mancante. Da quel momento lavori su pochissimi pezzi alla volta.</p>
+
+</section>
+<section id="step-2-four-squares"><h2>Heise · Passo 2 · Quattro quadrati</h2>
+<p>Un quadrato è un blocco di 2 x 2 x 1 pezzi. Costruiscine quattro, uno dopo l'altro, e attacca ognuno dove non dà fastidio al successivo.</p><p>La sorpresa: per ora non serve che i colori dei quadrati combacino tra loro. Così hai la libertà di usare pezzi che sono già vicini, di qualunque colore. Più tardi, con dei giri, porti i quadrati al posto giusto.</p><p>Due regole. Primo, tutti e quattro i quadrati devono avere un colore in comune. Come colore dell'ultimo strato scegli quello che non compare in nessuno di loro. Secondo, un quadrato deve essere un quadrato interno: due centri e lo spigolo tra loro. Gli altri tre sono quadrati esterni: un centro, due spigoli e un angolo.</p><p>Qui non c'è un algoritmo. Cerca coppie di pezzi che sono già vicini e falle diventare quadrati.</p>
+
+</section>
+<section id="step-3-join-the-squares-and-fix-the-edges"><h2>Heise · Passo 3 · Unisci i quadrati e sistema gli spigoli</h2>
+<p>Se il passo 2 è andato bene, ora puoi portare ogni quadrato al suo posto con dei giri. Allora il cubo mostra i primi due strati tranne un angolo e il suo spigolo. Tienilo con il colore dell'ultimo strato in alto e la coppia mancante davanti a destra.</p><p>Ora guarda i cinque spigoli liberi: i quattro spigoli in alto e lo spigolo per lo slot davanti a destra. Nel passo 4 li risolverai solo con R e U. Funziona solo se nessuno spigolo è capovolto. Uno spigolo è capovolto (cattivo) se non può arrivare al suo posto, nel verso giusto, usando solo R e U.</p><p>Puoi vederlo senza girare: guarda l'adesivo dello spigolo che ha il colore della faccia in alto (lo spigolo davanti a destra non ha quel colore, quindi prendi il suo adesivo del colore della faccia davanti). In alto, lo spigolo è buono se quell'adesivo guarda in alto. Nello slot davanti a destra, è buono se quell'adesivo guarda in avanti.</p><p>Per sistemare gli spigoli cattivi, usa quarti di giro della faccia davanti. Se lo spigolo nello slot davanti a destra è cattivo, gira lo strato in alto finché uno spigolo cattivo è in alto a destra e fai F' U F: scambia quei due spigoli e diventano buoni tutti e due. Se lo spigolo davanti a destra è buono, gira lo strato in alto finché due spigoli cattivi sono in alto davanti e in alto a destra e fai F R' F' R: capovolge solo quei due. Se i due spigoli cattivi in alto sono uno di fronte all'altro, fai F' U F con uno di loro in alto a destra; ora lo spigolo davanti a destra è cattivo, quindi continua come sopra. Gli spigoli cattivi sono sempre in numero pari.</p><p>All'inizio, unisci i quadrati e sistema gli spigoli una cosa dopo l'altra. Più avanti vedrai che i giri che uniscono i quadrati capovolgono anche gli spigoli, e potrai fare le due cose insieme.</p>
+
+<ul><li><b>Spigoli cattivi in alto a destra, davanti a destra</b>: <code class="notr">F' U F</code></li><li><b>Spigoli cattivi in alto davanti, in alto a destra</b>: <code class="notr">F R' F' R</code></li></ul>
+</section>
+<section id="step-4-five-edges-and-two-corners"><h2>Heise · Passo 4 · Cinque spigoli e due angoli</h2>
+<p>Ora risolvi i cinque spigoli liberi solo con R e U. Gli angoli per ora non contano.</p><p>Un modo facile: prima inserisci lo spigolo davanti a destra. Gira lo strato in alto finché quello spigolo è in alto dietro, in alto a sinistra o in alto davanti, poi fai R U R', R U2 R' o R U' R'. La R solleva lo slot vuoto, il giro dello strato in alto porta lo spigolo lì sopra e la R' lo mette dentro. Il resto dei primi due strati rimane com'è.</p><p>Poi i quattro spigoli in alto. Gira lo strato in alto finché esattamente uno di loro combacia con il suo lato, tieni il cubo in modo che questo spigolo sia dietro e fai uno dei due casi qui sotto. Se nessun giro dello strato in alto lascia esattamente uno spigolo giusto, fai uno dei casi da un lato qualsiasi, poi guarda di nuovo.</p><p>Quando gli spigoli sono fatti, restano cinque angoli: i quattro angoli in alto e l'angolo in basso davanti a destra. Risolvine due con i cicli di 3 angoli (passo successivo) e pensa solo a quei due. Gli ultimi tre angoli sono il passo finale.</p><p>Gli esperti risolvono due angoli insieme agli spigoli, tenendo ogni angolo unito al suo spigolo come un unico pezzo lungo. È difficile, quindi comincia prima dagli spigoli.</p>
+
+<ul><li><b>Tre spigoli girano in cerchio, in senso orario (Ua)</b>: <code class="notr">R U' R U R U R U' R' U' R2</code></li><li><b>Tre spigoli girano in cerchio, in senso antiorario (Ub)</b>: <code class="notr">R2 U R U R' U' R' U' R' U R'</code></li></ul>
+</section>
+<section id="step-5-commutators"><h2>Heise · Passo 5 · Commutatori</h2>
+<p>Un commutatore muove solo tre pezzi e lascia stare tutto il resto. Ha la forma X Y X' Y'. X e Y sono due brevi sequenze. X' vuol dire X fatta al contrario, Y' vuol dire Y fatta al contrario.</p><p>Come costruirne uno per tre angoli: trova una faccia con esattamente due angoli non risolti, dove uno di loro deve solo spostarsi nell'altro posto su quella faccia. Diciamo che è la faccia in basso. X toglie quell'angolo dalla faccia in basso e porta l'angolo giusto dall'alto al suo posto (3 giri, come F' U F). Y gira la faccia in basso, così sotto il vuoto aspetta un posto diverso. X' rimette il primo angolo in quel posto. Y' riporta indietro la faccia in basso.</p><p>X tocca la faccia in basso solo nel posto di un angolo, e Y gira solo la faccia in basso. Quindi alla fine si sono mossi solo i tre angoli nel punto in cui si incontrano.</p><p>Se gli angoli non sono in una buona posizione, prima gira una o due facce per portarceli (il setup). Fai il commutatore, poi annulla il setup. Questo si chiama coniugato. Gli ultimi esempi lo mostrano.</p>
+
+<ul><li><b>Un ciclo di 3 angoli: X = F' U F, Y = D</b>: <code class="notr">F' U F D F' U' F D'</code></li><li><b>Un altro ciclo di 3: X = R U R', Y = D'</b>: <code class="notr">R U R' D' R U' R' D</code></li><li><b>Con un mezzo giro: X = R U2 R', Y = D'</b>: <code class="notr">R U2 R' D' R U2' R' D</code></li><li><b>Con un setup (coniugato): prima R2, poi un commutatore, poi R2 per tornare</b>: <code class="notr">R2' R U2 R' D' R U2' R' D R2</code> · I primi due giri, R2' e R, insieme sono un solo R'.</li><li><b>Un altro coniugato: R2, il commutatore con D2, R2 per tornare</b>: <code class="notr">R2' R U R' D2 R U' R' D2 R2</code> · I primi due giri, R2' e R, insieme sono un solo R'.</li></ul>
+</section>
+<section id="step-6-last-three-corners"><h2>Heise · Passo 6 · Gli ultimi tre angoli</h2>
+<p>Restano solo tre angoli. Sono sempre in una di due situazioni.</p><p>Non sono al loro posto: usa un ciclo di 3 angoli, con un setup se serve. Funziona sempre, perché un ciclo di 3 può muovere tre angoli qualsiasi.</p><p>Sono al loro posto ma ruotati: usa una rotazione degli angoli. Anche questa è un commutatore. X ruota l'angolo A al suo posto e può scombinare tutto tranne la faccia che contiene A e B. Y gira quella faccia in modo che B prenda il posto di A. X' ruota B nell'altro verso, e Y' riporta indietro la faccia. Due angoli ruotano sempre in versi opposti. Se tutti e tre sono ruotati nello stesso verso, ruotane prima due: allora restano due angoli ruotati in versi opposti, e con un'altra rotazione hai finito.</p><p>Con un setup di al massimo due giri, questi commutatori risolvono ogni posizione di tre angoli. Fai ogni esempio una volta lentamente, poi prova a trovare i tuoi commutatori.</p>
+
+<ul><li><b>Ruota due angoli: X = R B' R' U' B' U, Y = F</b>: <code class="notr">R B' R' U' B' U F U' B U R B R' F'</code></li><li><b>Ruota due angoli: Y = F2</b>: <code class="notr">R B' R' U' B' U F2 U' B U R B R' F2'</code></li><li><b>Ruota due angoli con un setup: prima R', alla fine R</b>: <code class="notr">R' R B' R' U' B' U F2 U' B U R B R' F2' R</code> · Il setup R' e il primo R di X si annullano, quindi in pratica inizi con B'.</li></ul>
+</section>
+<h2>Cosa imparare dopo</h2><ul class="links"><li><a href="../../../it/3x3/fewest-moves/">Fewest Moves (FMC)</a></li></ul></div>
+<p id="pagehead">Metodo Heise: corso passo dopo passo per il cubo di Rubik</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Notizie sul cubo</a><a href="../../../it/buying-guide/">Quale cubo comprare?</a><a href="../../../it/the-cube/">Tutto sul cubo</a><a href="../../../it/about/">Chi siamo</a><a href="../../../it/how-we-make-this/">Come facciamo il sito</a><a href="../../../it/contact/">Contatti</a><a href="../../../it/privacy/">Privacy</a><a href="../../../it/site-notice/">Note legali</a></nav><nav aria-label="Questa pagina in altre lingue"><a href="../../../3x3/heise/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/heise/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/heise/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/heise/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/heise/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/heise/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/heise/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/heise/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/heise/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../pl/3x3/heise/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../it/3x3/heise/" hreflang="it" lang="it" data-lang="it" aria-current="page">Italiano</a></nav><nav class="social" aria-label="Social"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Video di storie</span></a></nav><p>Gratis. Senza account. Senza pubblicità. Funziona offline.</p></footer>
+</body>
+</html>

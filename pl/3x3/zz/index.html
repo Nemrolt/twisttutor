@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl" data-tt-page data-tt-path="pl/3x3/zz/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Najpierw ustaw każdą krawędź właściwą stroną, a potem układaj tylko ruchami prawej, górnej i lewej ścianki. Pełne ułożenie metodą ZZ w sześciu krokach.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/pl/3x3/zz/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/zz/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/zz/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/zz/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/zz/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/zz/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/zz/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/zz/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/zz/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/zz/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/zz/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/zz/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/zz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Metoda ZZ: kurs krok po kroku na kostkę Rubika - TwistMentor">
+<meta property="og:description" content="Najpierw ustaw każdą krawędź właściwą stroną, a potem układaj tylko ruchami prawej, górnej i lewej ścianki. Pełne ułożenie metodą ZZ w sześciu krokach.">
+<meta property="og:url" content="https://twistmentor.com/pl/3x3/zz/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Metoda ZZ: kurs krok po kroku na kostkę Rubika - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://twistmentor.com/pl/"},{"@type":"ListItem","position":2,"name":"Kostka Rubika (3x3)","item":"https://twistmentor.com/pl/3x3/"},{"@type":"ListItem","position":3,"name":"Metoda ZZ: kurs krok po kroku na kostkę Rubika","item":"https://twistmentor.com/pl/3x3/zz/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-ext-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-ext-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-ext-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/941f52fa/lang/pl.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../pl/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Jesteś tutaj"><a href="../../../pl/">Start</a> › <a href="../../../pl/3x3/">Kostka Rubika (3x3)</a> › <span aria-current="page">Metoda ZZ: kurs krok po kroku na kostkę Rubika</span></nav><h1>Metoda ZZ: kurs krok po kroku na kostkę Rubika</h1><p class="lead">Najpierw ustaw każdą krawędź właściwą stroną, a potem układaj tylko ruchami prawej, górnej i lewej ścianki. Pełne ułożenie metodą ZZ w sześciu krokach.</p>
+<p>ZZ to metoda szybkiego układania z 2006 roku. Jej nazwa pochodzi od inicjałów polskiego speedcubera, który ją stworzył. Główny pomysł: na samym początku dobrze obracasz wszystkie krawędzie. Potem dwie pierwsze warstwy potrzebują tylko trzech ścianek: prawej (R), górnej (U) i lewej (L).</p><p>Ponieważ nigdy nie obracasz przodu ani tyłu i nigdy nie obracasz całej kostki, twoje ręce zostają po bokach i mogą obracać szybko. Dlatego ZZ to też mocna metoda do układania jedną ręką. Całe ułożenie to od około 45 do 60 obrotów, zależnie od tego, jak kończysz ostatnią warstwę.</p><p>Najtrudniejszy jest pierwszy krok. Planowanie go w 15 sekund inspekcji wymaga miesięcy treningu. Do tego czasu możesz go dzielić na dwie części, a kurs pokazuje jak.</p>
+<p><a class="start" href="#step-1-plan">Zacznij kurs</a></p>
+<h2>Kroki</h2><ol><li><a href="#step-1-plan">Plan</a></li><li><a href="#step-2-good-and-bad-edges">Dobre i złe krawędzie</a></li><li><a href="#step-3-fixing-bad-edges">Naprawianie złych krawędzi</a></li><li><a href="#step-4-eoline-and-eocross">EOLine i EOCross</a></li><li><a href="#step-5-first-two-layers-with-r-u-and-l">Dwie pierwsze warstwy ruchami R, U i L</a></li><li><a href="#step-6-last-layer">Ostatnia warstwa</a></li></ol>
+<section id="step-1-plan"><h2>ZZ · Krok 1 · Plan</h2>
+<p>Ułożenie metodą ZZ ma trzy części. Najpierw EOLine: wszystkie krawędzie zostają dobrze obrócone, a dwie dolne krawędzie trafiają na swoje miejsca (z przodu i z tyłu). Po drugie, dwie pierwsze warstwy, budowane jako jeden blok po lewej i jeden po prawej, tylko ruchami R, U i L. Po trzecie, ostatnia warstwa, układana algorytmami.</p><p>Wybierz jeden sposób trzymania kostki, kolor z przodu i kolor na górze, i zachowaj go przez całe ułożenie. W ZZ nigdy nie odwracasz kostki.</p><p>Na start trzeba już znać litery obrotów i umieć ułożyć kostkę dowolną metodą. Jeśli znasz CFOP, nowy jest dla ciebie tylko pierwszy krok.</p>
+
+</section>
+<section id="step-2-good-and-bad-edges"><h2>ZZ · Krok 2 · Dobre i złe krawędzie</h2>
+<p>Krawędź może być odwrócona: nawet na swoim miejscu pokazywałaby kolory na odwrót. W ZZ taką krawędź nazywa się złą. Dokładnie: krawędź jest dobra, jeśli da się ją przenieść na miejsce tylko obrotami L, R, U, D oraz półobrotami F2 i B2. Zła krawędź potrzebuje ćwierci obrotu przodu lub tyłu.</p><p>Widać to bez ruszania czegokolwiek. Trzymaj kostkę po swojemu. Popatrz na 4 krawędzie górnej warstwy, 4 dolnej i 4 środkowej. Na górnej lub dolnej krawędzi patrz na jej naklejkę na górze lub na dole. Na środkowej krawędzi patrz na jej naklejkę z przodu lub z tyłu.</p><p>Jeśli ta naklejka ma kolor lewego lub prawego środka, krawędź jest zła. Jeśli ma kolor przedniego lub tylnego środka, popatrz na drugą naklejkę krawędzi: jeśli ona ma kolor górnego lub dolnego środka, krawędź jest zła. Każda inna krawędź jest dobra.</p><p>Na początku zapisuj, które krawędzie są złe. W treningu to w porządku, ale nie na zawodach. Liczba złych krawędzi jest zawsze parzysta: 0, 2, 4 i tak dalej aż do 12.</p>
+
+</section>
+<section id="step-3-fixing-bad-edges"><h2>ZZ · Krok 3 · Naprawianie złych krawędzi</h2>
+<p>Ćwierć obrotu przodu lub tyłu odwraca wszystkie cztery krawędzie na tej ściance: dobre stają się złe, a złe stają się dobre. Każdy inny obrót (R, L, U, D, F2, B2) zostawia wszystkie krawędzie takie, jakie są. To cała sztuczka.</p><p>Cztery złe krawędzie: przenieś je wszystkie na przód (albo wszystkie na tył) ruchami R, L, U, D, F2 i B2, a potem zrób ćwierć obrotu tej ścianki. Osiem lub dwanaście: zrób to samo w grupach po cztery.</p><p>Dwie złe krawędzie: przenieś jedną z nich na przód lub tył i obróć tę ściankę raz. Teraz masz cztery złe krawędzie, a to już umiesz naprawić.</p><p>Sześć złych krawędzi: możesz naprawić cztery, a potem dwie. Często krócej jest przenieść trzy złe krawędzie na jedną ściankę i ją obrócić: zostają cztery. Z dziesięcioma złymi krawędziami jest tak samo: jako czwórki i dwójka albo jako czwórka i szóstka.</p>
+
+<ul><li><b>Cztery złe krawędzie, wszystkie z przodu</b>: <code class="notr">F</code></li><li><b>Cztery złe krawędzie, wszystkie z tyłu</b>: <code class="notr">B</code></li></ul>
+</section>
+<section id="step-4-eoline-and-eocross"><h2>ZZ · Krok 4 · EOLine i EOCross</h2>
+<p>EOLine oznacza: wszystkie krawędzie dobre, a krawędzie na dole z przodu i na dole z tyłu ułożone. Razem z dolnym środkiem tworzą linię. Gdy naprawiasz krawędzie, staraj się od razu kierować dwie krawędzie linii blisko ich miejsc, zamiast robić linię potem. Najkrótsza EOLine ma średnio trochę ponad 6 obrotów i nigdy więcej niż 9. Celuj w około 8.</p><p>Aby ustawić krawędzie linii, nigdy nie używaj ćwierci obrotów przodu ani tyłu: krawędzie znów stałyby się złe.</p><p>EOCross to nowoczesny wybór: wszystkie krawędzie dobre i wszystkie cztery dolne krawędzie ułożone, jak krzyż w CFOP. Kosztuje kilka obrotów więcej na początku, ale reszta dwóch pierwszych warstw idzie płynniej i łatwiej ją zobaczyć. Dziś większość układających metodą ZZ używa EOCross przy układaniu dwiema rękami; EOLine stosuje się głównie przy układaniu jedną ręką.</p><p>Przykład poniżej pochodzi z prawdziwego ułożenia. Spróbuj najpierw znaleźć cztery złe krawędzie, a potem śledź obroty.</p>
+
+<ul><li><b>EOLine z prawdziwego ułożenia</b>: <code class="notr">R U' D F' D L' D'</code> · Mieszanie: L D R U L2 B L2 U' F2 R2 F' U2 L2 U B L' D2 B2 L U, potem odwróć kostkę. Cztery krawędzie są złe. R, U' i D zbierają je z przodu, F' naprawia wszystkie cztery naraz, a trzy ostatnie obroty przenoszą dwie krawędzie linii na miejsce.</li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-u-and-l"><h2>ZZ · Krok 5 · Dwie pierwsze warstwy ruchami R, U i L</h2>
+<p>Od teraz obracasz tylko R, U i L (oraz D do niektórych sztuczek). Przy tych obrotach wszystkie krawędzie pozostają dobre, więc w slocie nigdy nie znajdziesz odwróconej krawędzi.</p><p>Po EOLine zbuduj po każdej stronie linii blok 1 x 2 x 3 klocki. Dobra kolejność: najpierw kwadrat 2 x 2 klocki, potem ostatnia para (róg i krawędź) po tej stronie. Możesz zacząć od lewej albo od prawej strony, albo je mieszać, byle każdy kwadrat był przed swoją parą.</p><p>Po EOCross praca wygląda jak F2L w CFOP: włóż cztery pary (róg i krawędź). Przypadków jest mniej więcej o połowę mniej, bo żadna krawędź nigdy nie jest odwrócona.</p><p>Łatwy sposób na start: najpierw dolna lewa i dolna prawa krawędź. Jeśli krawędzi nie ma w górnej warstwie, obracaj jej ściankę, aż wyjdzie na górę, obróć raz górę i cofnij ściankę. Potem obracaj górę, aż krawędź będzie nad swoim miejscem, i obróć tę ściankę dwa razy (R2 lub L2).</p><p>Potem włóż cztery pary róg–krawędź jak w kroku 3 kursu CFOP, ale tylko ruchami z prawej i ich lustrzanymi odbiciami z lewej, pokazanymi poniżej. Do tylnego slotu rób je od tyłu: R' U' R i U' R' U R po prawej, L U L' i U L U' L' po lewej. Później naucz się zamiast tego budować kwadraty i bloki: to oszczędza wiele ruchów.</p>
+
+<ul><li><b>Para jest połączona: włóż ją z prawej</b>: <code class="notr">R U R'</code></li><li><b>Róg i krawędź osobno: z prawej</b>: <code class="notr">U R U' R'</code></li><li><b>Para jest połączona: włóż ją od lewej</b>: <code class="notr">L' U' L</code></li><li><b>Róg i krawędź są osobno: od lewej</b>: <code class="notr">U' L' U L</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>ZZ · Krok 6 · Ostatnia warstwa</h2>
+<p>Gdy dwie pierwsze warstwy są gotowe, górne krawędzie są już dobre: na górze zawsze widać krzyż. Dlatego nigdy nie potrzebujesz krawędziowej części OLL.</p><p>Zacznij od dwóch etapów. Najpierw obróć górne rogi tak, żeby góra miała jeden kolor (7 przypadków, pokazanych niżej), a potem ustaw wszystkie klocki za pomocą PLL (21 przypadków). To razem 28 algorytmów. Możesz zacząć od mniejszej liczby: Sune do rogów oraz zamiany rogów i krawędzi z 2-look PLL.</p><p>Drugi sposób: COLL układa wszystkie górne rogi naraz, nie psując krawędzi (42 przypadki: 40 jest tutaj, a reszta w innych zestawach na tej stronie). Potem zostają tylko krawędzie i jedna z 4 zamian krawędzi.</p><p>Najmocniejszy sposób to ZBLL: cała ostatnia warstwa jednym algorytmem. Są 493 przypadki: 472 są tutaj, a reszta w zestawie PLL, więc najpierw naucz się COLL i pełnego PLL. Niektórzy układający obracają też górne rogi podczas wkładania ostatniej pary; Winter Variation to jeden z takich zestawów.</p>
+
+<ul><li><b>Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>H</b>: <code class="notr">R U R' U R U' R' U R U2 R'</code></li><li><b>Pi</b>: <code class="notr">R U2 R2 U' R2 U' R2 U2 R</code></li></ul>
+</section>
+<h2>Czego uczyć się dalej</h2><ul class="links"><li><a href="../../../pl/algs/ocll/">OCLL</a></li><li><a href="../../../pl/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../pl/algs/2-look-pll/">2-Look PLL</a></li></ul></div>
+<p id="pagehead">Metoda ZZ: kurs krok po kroku na kostkę Rubika</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Wiadomości o kostkach</a><a href="../../../pl/buying-guide/">Którą kostkę kupić?</a><a href="../../../pl/the-cube/">O kostce</a><a href="../../../pl/about/">O nas</a><a href="../../../pl/how-we-make-this/">Jak tworzymy stronę</a><a href="../../../pl/contact/">Kontakt</a><a href="../../../pl/privacy/">Prywatność</a><a href="../../../pl/site-notice/">Nota prawna</a></nav><nav aria-label="Ta strona w innych językach"><a href="../../../3x3/zz/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/zz/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/zz/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/zz/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/zz/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/zz/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/zz/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/zz/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/zz/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../pl/3x3/zz/" hreflang="pl" lang="pl" data-lang="pl" aria-current="page">Polski</a><a href="../../../it/3x3/zz/" hreflang="it" lang="it" data-lang="it">Italiano</a></nav><nav class="social" aria-label="Media społecznościowe"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Filmy z historyjkami</span></a></nav><p>Za darmo. Bez konta. Bez reklam. Działa bez internetu.</p></footer>
+</body>
+</html>

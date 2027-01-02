@@ -15,7 +15,7 @@ export const HOST = 'cloudflare';
 // 2027-01-01, the owner's decision: German, Vietnamese and Chinese open too (machine-translated, no native check yet),
 // so all 8 languages are open now.
 // To close a language again: take its code out here.
-export const INDEX_LANGS = process.env.TT_INDEX_LANGS ? process.env.TT_INDEX_LANGS.split(',') : ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja']; // (TT_INDEX_LANGS: only for a test run)
+export const INDEX_LANGS = process.env.TT_INDEX_LANGS ? process.env.TT_INDEX_LANGS.split(',') : ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it']; // (TT_INDEX_LANGS: only for a test run)
 
 // AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended ...): true = allowed in robots.txt, false = blocked.
 export const AI_BOTS = true;

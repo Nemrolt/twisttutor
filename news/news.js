@@ -35,6 +35,6 @@
 (function () {
   var l = '';
   try { l = localStorage.getItem('tt-lang') || ''; } catch (e) { /* private mode */ }
-  if (['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'].indexOf(l) < 0) return;
+  if (['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it'].indexOf(l) < 0) return;
   [].forEach.call(document.querySelectorAll('.nav a, .logo'), function (a) { a.setAttribute('href', a.getAttribute('href').replace(/^\.\.\//, '../' + l + '/')); });
 })();
