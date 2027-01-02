@@ -104,9 +104,9 @@
         ],
         pics: [
           { at: 2, f: [{ under: true, lit: ['DFR', 'D', 'F', 'R'], ring: ['DFR', 'D', 'F', 'R'], cap: 'a corner and its 3 centres' }] },
-          { at: 5, seq: true, f: [{ s: X2 + " U R U' R' U", mask: 'layer1', arrow: "U'", cap: 'turn the top' }, { s: X2 + " U R U' R'", mask: 'layer1', ring: ['UFR', 'F', 'R'], cap: 'above its place' }] },
-          { at: 7, f: [{ s: X2 + " U R U' R'", mask: 'layer1', ring: ['UFR'], cap: 'white right: 1 time' }, { s: X2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'white up: 3 times' }, { s: X2 + ' ' + R4, mask: 'layer1', ring: ['UFR'], cap: 'white front: 5 times' }] },
-          { at: 9, seq: true, f: [{ s: X2 + ' ' + times(R4, 2), mask: 'layer1', ring: ['DFR'], cap: 'stuck' }, { s: X2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'now on top' }] },
+          { at: 5, clip: 'b2-corner', seq: true, f: [{ s: X2 + " U R U' R' U", mask: 'layer1', arrow: "U'", cap: 'turn the top' }, { s: X2 + " U R U' R'", mask: 'layer1', ring: ['UFR', 'F', 'R'], cap: 'above its place' }] },
+          { at: 7, clip: 'b2-again', f: [{ s: X2 + " U R U' R'", mask: 'layer1', ring: ['UFR'], cap: 'white right: 1 time' }, { s: X2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'white up: 3 times' }, { s: X2 + ' ' + R4, mask: 'layer1', ring: ['UFR'], cap: 'white front: 5 times' }] },
+          { at: 9, clip: 'b2-stuck', seq: true, f: [{ s: X2 + ' ' + times(R4, 2), mask: 'layer1', ring: ['DFR'], cap: 'stuck' }, { s: X2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'now on top' }] },
         ],
         c: [
           { n: 'White faces right', mask: 'layer1', pre: X2 + " U R U' R' " + R4, h: '1 time the 4 moves.', a: [{ m: R4 }] },

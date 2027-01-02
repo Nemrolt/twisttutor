@@ -168,10 +168,11 @@
       p.first = i === 0; p.last = i === parts.length - 1;
       p.base = p.base || build(p.start);
       p.moves = [];
-      for (const tn of p.turns || []) { const ms = C.parseAlg(tn.alg, 3), each = tn.dur / ms.length; ms.forEach((mv, j) => p.moves.push({ mv, a: tn.t0 + j * each, b: tn.t0 + (j + 1) * each - (ms.length > 1 ? 0.28 : 0) })); }
+      for (const tn of p.turns || []) { const ms = C.parseAlg(tn.alg, 3), each = tn.dur / ms.length; ms.forEach((mv, j) => p.moves.push({ mv, quiet: tn.quiet, label: tn.label, a: tn.t0 + j * each, b: tn.t0 + (j + 1) * each - (ms.length > 1 ? Math.min(0.28, each * 0.25) : 0) })); }
       p.states = [p.base];
       for (const m of p.moves) { const s = C.clone(p.states[p.states.length - 1]); C.applyMove(s, m.mv); p.states.push(s); }
       for (const m of p.moves) {
+        if (m.quiet) continue;
         const n = Math.abs(m.mv.q) === 2 ? 6 : 4;
         for (let k = 1; k < n; k++) { const f = k / n, x = f < 0.5 ? Math.sqrt(f / 2) : 1 - Math.sqrt((1 - f) / 2); sounds.push({ t: m.a + (m.b - m.a) * x, name: 'tick' }); }
         sounds.push({ t: m.b - 0.03, name: 'click' });
@@ -198,7 +199,7 @@
           if (a > 0.01) o.lights.push({ tiles: l.tiles, a, pop: Math.max(0, ...(l.pops || []).map((x) => pop(t, x))), sheen: l.sheen == null ? 0 : clamp((t - l.sheen) / 0.8) });
         }
         for (const g of p.ghosts || []) { const a = Math.min(ramp(t, g.t0, g.t0 + 0.5), 1 - ramp(t, g.t1 - 0.35, g.t1 - 0.05)); if (a > 0.01) o.ghost = { place: g.place, a, beat: 0.5 + 0.5 * Math.sin((t - g.t0) * 5) }; }
-        if (p.showMoves && cur) o.badge = { text: cur.mv.text, pop: pop(t, cur.a) };
+        if (p.showMoves && cur) o.badge = { text: (cur.label || cur.mv.text).trim(), pop: pop(t, cur.a) };
         o.fade = Math.min(p.first ? 1 : ramp(t, p.t0 - 0.08, p.t0 + 0.25), p.last ? 1 : 1 - ramp(t, p.t1 - 0.45, p.t1 - 0.1));
         return o;
       },
@@ -276,6 +277,66 @@
       lights: [{ tiles: [{ home: E2 }], t0: q.top + 0.4, t1: 1e9, pops: [q.wrong, q.b2], sheen: q.b2 }],
       sounds: [{ t: q.wrong, name: 'found' }, { t: r1 - 0.1, name: 'whoosh' }, { t: q.b2, name: 'match' }],
     }, w2]);
+  };
+
+  // "Why not the easy turn?": back at the position, the easy turn is shown, the pieces that are already right (good) are lit and get moved away, then the turn goes back.
+  function whyPart(line, base, mask, E, turn, back, good, tw, cam) {
+    const isE = (c) => key(c.home) === key(E), isG = (c) => good.some((g) => key(c.home) === key(g)), x0 = tw + 0.2;
+    return {
+      t0: line.t0, t1: line.t1 + 1.6, base, mask, showMoves: true, cam: [[line.t0, cam ? cam[0] : -0.6, cam ? cam[1] : 0.55]],
+      turns: [{ alg: turn, t0: x0, dur: 1.4 }, { alg: back, t0: x0 + 2.3, dur: 1.3 }],
+      phases: [[line.t0 + 0.3, isE], [x0 - 0.5, (c) => isE(c) || isG(c)]],
+      lights: [{ tiles: [{ home: E }], t0: line.t0 + 0.3, t1: 1e9, pops: [line.t0 + 0.5] }, ...good.map((g) => ({ tiles: [{ home: g }], t0: x0 - 0.5, t1: 1e9, pops: [x0 - 0.3, x0 + 1.5] }))],
+    };
+  }
+  const R4 = "R U R' U'";
+  // Beginner course, Step 2: turn the cube over, find a white corner on top, turn the top until it is above its place, do the right 4 moves.
+  SCENES['b2-corner'] = function (T, pic) {
+    const q = T.cues, ln = T.lines, P = pic.f[0].s, base = build(P + ' z2'), S = build(P), K = homeAt(S, [-1, 1, 1]), isK = (c) => key(c.home) === key(K);
+    const Fc = isAt([0, 0, 1], F), Rc = isAt([1, 0, 0], R), place = (c) => key(c.pos) === '1,-1,1';
+    const o0 = q.over + 0.3, o1 = o0 + 2.2, found = q.top + 0.8, u0 = q.turn + 0.9, u1 = Math.max(q.above + 0.3, u0 + 1.8);
+    const ms = C.parseAlg(R4, 3), m0 = ln[4].t1 + 0.25, m1 = m0 + 4.8, layer = (mv) => (c) => mv.layers.indexOf(c.pos[mv.axis]) >= 0 || isK(c);
+    const above = build(P + " U'"), w = whyPart(ln[6], above, 'layer1', K, "R'", 'R', [homeAt(above, [1, -1, 0])], q.brk, [-0.65, 0.4]);
+    w.t1 = T.length;
+    return story(T, [{
+      t0: 0, t1: w.t0, base, mask: 'layer1', showMoves: true,
+      cam: [[0, -0.3, 0.5], [ln[3].t0, -0.3, 0.5], [ln[3].t0 + 1.4, -0.65, 0.5], [q.in - 0.4, -0.65, 0.5], [q.in + 0.6, -0.65, -0.28]],
+      zooms: [{ t0: found, out: ln[1].t1 + 0.9, focus: { pos: [-1, 1, 1], d: F } }],
+      turns: [{ alg: 'z2', t0: o0, dur: 2.2, quiet: true, label: ' ' }, { alg: "U'", t0: u0, dur: u1 - u0, label: ' ' }, { alg: R4, t0: m0, dur: 4.8 }],
+      phases: [[q.top, (c) => c.pos[1] === 1], [found, isK], [q.turn, (c, d) => c.pos[1] === 1 || place(c)], [u1, (c, d) => isK(c) || place(c) || Fc(c, d) || Rc(c, d)], ...ms.map((mv, i) => [m0 + i * 1.2 - 0.15, layer(mv)]), [m1 - 0.2, isK]],
+      lights: [{ tiles: [{ home: K }], t0: found, t1: 1e9, pops: [found + 0.2, u1 + 0.14, q.in], sheen: q.in },
+        { tiles: [{ pos: [1, -1, 1], d: F }, { pos: [1, -1, 1], d: R }], t0: q.turn, t1: m0, pops: [q.turn + 0.2, u1 + 0.14] }],
+      sounds: [{ t: o0, name: 'whooshLong' }, { t: found + 0.2, name: 'found' }, { t: u1 + 0.14, name: 'match' }, { t: ln[3].t0, name: 'whoosh' }, { t: q.in - 0.4, name: 'whoosh' }, { t: q.in, name: 'shape' }],
+    }, w]);
+  };
+  // Beginner course, Step 2: the corner is not right after the 4 moves: do them again (here white faces up: 3 times).
+  SCENES['b2-again'] = function (T, pic) {
+    const q = T.cues, ln = T.lines, base = build(pic.f[1].s), K = homeAt(base, [1, 1, 1]), isK = (c) => key(c.home) === key(K);
+    const Fc = isAt([0, 0, 1], F), Rc = isAt([1, 0, 0], R), keep = (c, d) => isK(c) || Fc(c, d) || Rc(c, d);
+    const r1 = ln[0].t1 + 0.2, r2 = ln[2].t1 + 0.2, r3 = r2 + 2.8, end = r3 + 2.2;
+    return story(T, [{
+      t0: 0, t1: T.length, base, mask: 'layer1', showMoves: true,
+      cam: [[0, -0.65, 0.5], [q.done - 0.3, -0.65, 0.5], [q.done + 0.7, -0.65, -0.28]],
+      zooms: [{ t0: q.up - 0.2, out: ln[0].t1 - 0.5, focus: { pos: [1, 1, 1], d: U } }],
+      turns: [{ alg: R4, t0: r1, dur: 2.2, label: '1\u00d7' }, { alg: R4, t0: r2, dur: 2.2, label: '2\u00d7' }, { alg: R4, t0: r3, dur: 2.2, label: '3\u00d7' }],
+      phases: [[q.up - 0.2, keep]],
+      lights: [{ tiles: [{ home: K }], t0: q.up - 0.2, t1: 1e9, pops: [q.up, q.not, end + 0.1, q.done], sheen: q.done }],
+      sounds: [{ t: q.up, name: 'found' }, { t: q.done - 0.3, name: 'whoosh' }, { t: q.done, name: 'shape' }],
+    }]);
+  };
+  // Beginner course, Step 2: a white corner stuck in the bottom layer. The right 4 moves once bring it to the top.
+  SCENES['b2-stuck'] = function (T, pic) {
+    const q = T.cues, ln = T.lines, base = build(pic.f[0].s), K = homeAt(base, [1, -1, 1]), isK = (c) => key(c.home) === key(K);
+    const ms = C.parseAlg(R4, 3), m0 = ln[1].t1 + 0.25, m1 = m0 + 4.8, layer = (mv) => (c) => mv.layers.indexOf(c.pos[mv.axis]) >= 0 || isK(c);
+    return story(T, [{
+      t0: 0, t1: T.length, base, mask: 'layer1', showMoves: true,
+      cam: [[0, -0.25, 0.25], [ln[1].t0, -0.25, 0.25], [ln[1].t0 + 1.4, -0.65, 0.5]],
+      zooms: [{ t0: q.stuck, out: ln[0].t1 + 0.6, focus: { pos: [1, -1, 1], d: F } }],
+      turns: [{ alg: R4, t0: m0, dur: 4.8 }],
+      phases: [[q.stuck - 0.5, (c) => c.pos[1] === -1], [q.stuck, isK], ...ms.map((mv, i) => [m0 + i * 1.2 - 0.15, layer(mv)]), [m1 - 0.2, isK]],
+      lights: [{ tiles: [{ home: K }], t0: q.stuck, t1: 1e9, pops: [q.stuck + 0.2, q.top], sheen: q.top }],
+      sounds: [{ t: q.stuck + 0.2, name: 'found' }, { t: ln[1].t0, name: 'whoosh' }, { t: q.top, name: 'match' }],
+    }]);
   };
 
   // ---------- drawing one moment of a scene ----------

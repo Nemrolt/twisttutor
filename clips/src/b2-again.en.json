@@ -1,0 +1,27 @@
+{
+ "id": "b2-again",
+ "lang": "en",
+ "note": "Beginner course, Step 2, point 8 (second half).",
+ "lines": [
+  {
+   "text": "Here white faces up. Do the right 4 moves.",
+   "say": "Here {up}white faces up. Do the right 4 moves.",
+   "after": 2.9
+  },
+  {
+   "text": "Is the corner in its place now, with white at the bottom? Not yet.",
+   "say": "Is the corner in its place now, with {not}white at the bottom? Not yet.",
+   "after": 0.8
+  },
+  {
+   "text": "Do the 4 moves again. Keep going until it is.",
+   "say": "Do the 4 moves again. Keep going until it is.",
+   "after": 5.8
+  },
+  {
+   "text": "Now it is right. It takes 1, 3 or 5 times.",
+   "say": "{done}Now it is right. It takes 1, 3 or 5 times.",
+   "after": 2.2
+  }
+ ]
+}

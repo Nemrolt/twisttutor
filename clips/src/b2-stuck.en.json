@@ -1,0 +1,22 @@
+{
+ "id": "b2-stuck",
+ "lang": "en",
+ "note": "Beginner course, Step 2, point 10.",
+ "lines": [
+  {
+   "text": "Is a white corner stuck in the bottom layer, in the wrong place or turned wrong?",
+   "say": "Is a white corner {stuck}stuck in the bottom layer, in the wrong place or turned wrong?",
+   "after": 1.2
+  },
+  {
+   "text": "Hold it at the front right and do the right 4 moves once.",
+   "say": "Hold it at the front right and do the right 4 moves once.",
+   "after": 5.6
+  },
+  {
+   "text": "Now it is on top. Go on as above.",
+   "say": "{top}Now it is on top. Go on as above.",
+   "after": 2.2
+  }
+ ]
+}

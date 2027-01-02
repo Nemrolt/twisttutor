@@ -1,0 +1,42 @@
+{
+ "id": "b2-corner",
+ "lang": "en",
+ "note": "Beginner course, Step 2, points 1 and 5 to 8. The \"Why not\" line is the owner's wish, it is not in the course text.",
+ "lines": [
+  {
+   "text": "Turn the cube over: the white cross goes to the bottom, yellow is on top.",
+   "say": "{over}Turn the cube over: the white cross goes to the bottom, yellow is on top.",
+   "after": 1
+  },
+  {
+   "text": "Find a corner with white on it in the top layer.",
+   "say": "Find a corner with white on it in the {top}top layer.",
+   "after": 1.8
+  },
+  {
+   "text": "Turn the top until the corner is right above its place.",
+   "say": "{turn}Turn the top until the corner is right {above}above its place.",
+   "after": 1.8
+  },
+  {
+   "text": "Hold the cube so this corner is at the front right, at the top.",
+   "say": "Hold the cube so this corner is at the front right, at the top.",
+   "after": 0.8
+  },
+  {
+   "text": "Do the right 4 moves.",
+   "say": "Do the right 4 moves.",
+   "after": 5.6
+  },
+  {
+   "text": "Now the corner is in its place, with white at the bottom.",
+   "say": "{in}Now the corner is in its place, with white at the bottom.",
+   "after": 2
+  },
+  {
+   "text": "Why not just turn the right side down? That breaks the white cross.",
+   "say": "Why not just turn the right side down? {brk}That breaks the white cross.",
+   "after": 3.4
+  }
+ ]
+}
