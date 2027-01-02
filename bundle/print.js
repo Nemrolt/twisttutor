@@ -362,6 +362,7 @@ ctx.fillText(LETTER[col], (pts[0][0] + pts[1][0] + pts[2][0] + pts[3][0]) / 4, (
 }
 if (opts.quads) opts.quads.project = (p) => project(view(p));
 if (opts.turn) drawTurnArrow(ctx, turnArrow(opts.turn, cubies[0].e, cam), (p) => project(view(p)), focal / dist * sc);
+if (opts.fingers) drawFingers(ctx, opts.fingers, cubies[0].e, cam, (p) => project(view(p)), focal / dist * sc);
 if (opts.marks && opts.marks.alpha > 0.01) drawMarks(ctx, opts.marks, {
 unit: focal / dist * sc, cam, project, view, cubies,
 spin: (pos) => (anim && anim.layers.indexOf(pos[ax]) >= 0 ? spin : null),
@@ -404,6 +405,25 @@ line(); ctx.strokeStyle = CASING; ctx.lineWidth = Math.max(3, unit * 0.42); ctx.
 for (const i of tips) { tip(i); ctx.fillStyle = CASING; ctx.strokeStyle = CASING; ctx.lineWidth = Math.max(2, unit * 0.26); ctx.fill(); ctx.stroke(); }
 line(); ctx.strokeStyle = CORE; ctx.lineWidth = Math.max(1.5, unit * 0.2); ctx.stroke();
 for (const i of tips) { tip(i); ctx.fillStyle = CORE; ctx.fill(); }
+ctx.restore();
+}
+const SKIN = '#F4C9A4', SKIN_EDGE = '#3A2414', NAIL = '#FBE6D4';
+function fingerTip(f, e) { const p = namedPos(f.at, e), a = NAMEDIR[f.d]; const t = p.slice(); t[a[0]] += a[1] * 0.5; return { p, t, n: [0, 1, 2].map((i) => (i === a[0] ? a[1] : 0)) }; }
+function fingerSeen(f, e, cam) { const { t, n } = fingerTip(f, e); return n[0] * (cam[0] - t[0]) + n[1] * (cam[1] - t[1]) + n[2] * (cam[2] - t[2]) > 0; }
+function drawFingers(ctx, fingers, e, cam, toScreen, unit) {
+ctx.save();
+ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+const list = fingers.map((f) => { const { t, n } = fingerTip(f, e), tip = [t[0] + n[0] * 0.12, t[1] + n[1] * 0.12, t[2] + n[2] * 0.12]; const d = [0, 1, 2].reduce((s, i) => s + (tip[i] - cam[i]) * (tip[i] - cam[i]), 0); return { f, tip, d }; })
+.sort((a, b) => b.d - a.d); // far fingers first
+for (const { f, tip } of list) {
+const a = toScreen(f.from), b = toScreen(tip), w = unit * (f.thumb ? 0.74 : 0.6);
+const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+const bar = () => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); };
+bar(); ctx.strokeStyle = SKIN_EDGE; ctx.lineWidth = w + Math.max(2, unit * 0.12); ctx.stroke();
+bar(); ctx.strokeStyle = SKIN; ctx.lineWidth = w; ctx.stroke();
+ctx.beginPath(); ctx.moveTo(b[0] - ux * w * 0.42, b[1] - uy * w * 0.42); ctx.lineTo(b[0] - ux * w * 0.02, b[1] - uy * w * 0.02);
+ctx.strokeStyle = NAIL; ctx.lineWidth = w * 0.52; ctx.stroke();
+}
 ctx.restore();
 }
 const CASING = 'rgba(12,14,22,0.92)', CORE = '#ffffff';
@@ -714,7 +734,8 @@ const c = picState(fr), mask = fr.mask || 'full', size = fr.n || 3, e = (size - 
 if (fr.lit) { const keep = [].concat(...fr.lit.map((n) => posList(n, e))).map((p) => p.join()); for (const x of c) if (!keep.includes(x.pos.join())) x.hidden = true; }
 if (fr.top === 'net') { drawNet(ctx, w, h, c, { scheme, mask, ring: fr.ring }); return c; }
 if (fr.top) { drawTop(ctx, w, h, c, { scheme, mask }); return c; }
-const o = { yaw: fr.side === 'L' ? 0.6 : fr.side === 'B' ? -2.54 : -0.6, pitch: fr.under ? -0.5 : 0.5, scheme, mask, zoom: 1.0 };
+const o = { yaw: fr.yaw != null ? fr.yaw : fr.side === 'L' ? 0.6 : fr.side === 'B' ? -2.54 : -0.6, pitch: fr.pitch != null ? fr.pitch : fr.under ? -0.5 : 0.5, scheme, mask, zoom: fr.zoom || 1.0 };
+if (fr.fingers) o.fingers = fr.fingers; // the finger tricks lesson: which sticker a finger touches
 if (fr.turn) { // one turn: the layer lit, the rest grey (unless full), and one big arrow round that layer
 const mv = parseAlg(fr.turn, size)[0];
 o.turn = mv; if (!fr.full) o.lit = mv;
@@ -743,6 +764,7 @@ state.some((b) => near(b.pos[1], -e) && near(b.pos[0], x.pos[0]) && near(b.pos[2
 const api = {
 topPlaced,
 picState, drawPic, turnArrow, camAt, posList, stickerShown,
+fingerSeen,
 crossPickState, crossPlacements, solveCross,
 parseAlg, invertMove, invertMoves, solved, clone, applyMove, applyMoves, facelet,
 isSolvedOriented, looksSolved, normalize, startState, draw3D, drawTop, SCHEMES, movingPieces,

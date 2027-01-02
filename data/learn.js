@@ -261,3 +261,171 @@ window.VIDEOS = {
     { id: 'EI_ZVEphfuo', t: "Rubik's Cube: 7 Last Layer Tips (CFOP)", by: 'J Perm' },
   ],
 };
+
+// Finger tricks lesson: how to hold the cube and which finger makes which turn. Texts written for TwistMentor.
+// The cube has no hands: a picture shows one drawn finger on the sticker it touches (cube.js drawFingers) and the turn's arrow,
+// which the cube engine draws. test/fingers-test.js checks that every finger sticker faces the viewer, that every finger moves the
+// way the text says, and that every algorithm is one of the site's own sets.
+// Every trick here is described by at least two published pages (read 2027-01-02); tricks with one source or none are left out
+// (pinch, drag, rolling R2, S turns, how to turn M, which layer each back finger holds, the word "overworking").
+//   the hold, thumbs in front, index fingers free: speedcubeshop.com/a/blog/sub-1-minute-on-3x3, twistycube.com/get-faster/,
+//     cubelelo.com/blogs/cubing/finger-tricks-for-faster-solves-pro-techniques-to-learn, solvingrubikscube.com/blog/en/finger-tricks-101-increase-tps
+//   regrip: speedcubing.org/pages/glossary-of-common-speedcubing-terms, speedcube.quest/guides/glossary
+//   R, L with the wrist; the other hand holds: speedcubeshop (above), twistycube (above), ruwix.com/the-rubiks-cube/fingertricks/
+//   U right index, U' left index, on the back corner, pulled towards you: cubelelo, speedcubeshop, ruwix, twistycube, cubeisme.com/en/learn/solve-faster
+//   R U R' U' finger by finger: twistycube, ramkrishna-js.github.io/learn-cube/guides/finger-tricks/
+//   U2 double flick (index, then middle): cubelelo, twistycube, speedcubeshop, cubeskills.com/blog/improving-turning-speed; the Sune with it: twistycube
+//   F right index on the top right corner, F' right thumb on the bottom right corner: cubefreak.net/speed/cfop/oll.php, cubelelo, speedcubeshop
+//   D left ring finger, D' right ring finger: cubelelo, speedcubeshop, twistycube (one page, zeroplay.io, says the opposite); D2 ring then little finger: speedcubeshop
+//   M' ring finger from behind: cubelelo, adventuresincubing.com/2012/03/13/learning-the-h-and-z-perms/, cubefreak; M2 ring then middle:
+//     cubelelo, adventuresincubing.com/2012/12/28/double-m-flicks/, cubesolver.ai/blog/h-perm (also U2 in the H perm, and loose thumbs)
+//   wide turns like R with two layers: cubefluent.com/guide/fluidite-et-fingertricks/, cuberpal.com/blog/wide-and-slice-moves
+//   push (U with the left index, U' with the right index): cubefluent, cubefreak, jaydenmcneillcubing.com/blog/blog-post-five-7llsk
+//   practice advice (slow first, short groups, loose hold, fingers not the whole hand, left hand too): speedcubing.org/pages/pages-how-to-solve-a-3x3-cube-in-under-one-minute,
+//     twistycube, cubeskills, cubelelo
+//   the order of the parts follows the video linked on top (notes from its transcript, given by the site owner)
+(function () {
+  const TH = (side) => ({ at: side > 0 ? 'DFR' : 'DFL', d: 'F', from: [side * 2.2, -2.6, 2.3], thumb: true }); // a thumb, low on the front
+  const BK = (at, y) => ({ at, d: 'B', from: [at.indexOf('R') >= 0 ? 3.2 : -3.2, y, -2.0] }); // a finger lying on the back, coming from its hand's side
+  const RI = { at: 'UBR', d: 'B', from: [2.9, -0.9, -2.4] }, LI = { at: 'UBL', d: 'B', from: [-2.9, -0.9, -2.4] }; // the index fingers on the back corners of the top
+  const R4 = "R U R' U'", SUNE = "R U R' U R U2 R'", HPERM = "M2 U' M2 U2 M2 U' M2";
+  const WR = 'right wrist', RIF = 'right index finger', LIF = 'left index finger', RDF = 'right index finger, then right middle finger', LM2 = 'left ring finger, then left middle finger';
+  const fingers = { id: 'FingerTricks', n: 'Finger tricks', nocases: true,
+    intro: [
+      'Finger tricks make you faster. You turn each side with one finger or with your wrist, not with the whole hand.',
+      'This lesson shows one trick at a time. The cube in the pictures has no hands. A drawn finger shows which sticker your finger touches. The arrow shows which way the side turns.',
+      'Some pictures show the cube from behind, because that is where your fingers are. Go slowly at first. Being fast comes later.',
+    ],
+    v: [{ id: 'wLuVF9Dk3AQ', t: "Rubik's Cube: Finger Tricks Tutorial (Beginner to Advanced)", by: 'J Perm' }],
+    vnote: 'The video shows more tricks than this lesson. Start with the ones here.',
+    g: [
+      { n: 'Finger tricks · Step 1 · How to hold the cube',
+        t: [
+          'Hold the cube with both hands. Your thumbs are on the front, low down. Your other fingers are at the back.',
+          'Your two index fingers stay free. They rest at the back of the top layer, ready to turn it.',
+          'Speedcubers call this hold the home grip. Most tricks start from it and end in it.',
+          'Hold the cube loosely. A tight hold makes you slow.',
+          'Changing your hold in the middle of an algorithm is called a regrip. A regrip costs time. Good finger tricks need few regrips.',
+        ],
+        pics: [
+          { at: 0, px: 150, f: [
+            { yaw: 0, pitch: 0.45, fingers: [TH(-1), TH(1)], cap: 'from the front: your thumbs' },
+            { yaw: Math.PI, pitch: 0.45, fingers: [BK('UBR', 1), BK('BR', 0), BK('DBR', -1), BK('UBL', 1), BK('BL', 0), BK('DBL', -1)], cap: 'from behind: your other fingers' },
+          ] },
+        ],
+        c: [] },
+      { n: 'Finger tricks · Step 2 · R and L: turn your wrist',
+        t: [
+          "R and R' are made by the right hand. Do not push with a finger. Turn your wrist.",
+          "For R, your right wrist turns up. For R', it turns back down.",
+          'Your left hand holds the rest of the cube still.',
+          "L and L' work the same way with the left wrist. Then the right hand holds the cube still.",
+        ],
+        pics: [
+          { at: 1, px: 150, f: [{ turn: 'R', full: true, fingers: [TH(1)], cap: 'R: right wrist up' }, { turn: "R'", full: true, fingers: [TH(1)], cap: "R': right wrist down" }] },
+          { at: 3, px: 150, f: [{ side: 'L', turn: "L'", full: true, fingers: [TH(-1)], cap: "L': left wrist up" }, { side: 'L', turn: 'L', full: true, fingers: [TH(-1)], cap: 'L: left wrist down' }] },
+        ],
+        c: [] },
+      { n: "Finger tricks · Step 3 · U and U': the index fingers",
+        t: [
+          'U is made by the right index finger. It sits on the back right corner of the top layer. Pull that corner towards you.',
+          "U' is made by the left index finger. It sits on the back left corner of the top layer. Pull that corner towards you.",
+          'Only the finger moves. The rest of the hand stays where it is.',
+          "Now try the right 4 moves: R U R' U'. Right wrist, right index finger, right wrist, left index finger.",
+          'Do them 6 times in a row. Then your cube looks like before again. Go slowly until it feels smooth.',
+        ],
+        pics: [
+          { at: 0, px: 150, f: [{ turn: 'U', yaw: -2.15, fingers: [RI], cap: 'U, seen from behind: right index finger' }] },
+          { at: 1, px: 150, f: [{ turn: "U'", yaw: 2.15, fingers: [LI], cap: "U', seen from behind: left index finger" }] },
+          { at: 3, play: R4, who: [WR, RIF, WR, LIF], f: [] },
+        ],
+        c: [{ n: 'Right 4 moves', mask: 'full', pre: R4, h: "R U R' U'. Do it 6 times and the cube is back to the start.", a: [{ m: R4 }] }] },
+      { n: 'Finger tricks · Step 4 · U2: two fingers',
+        t: [
+          'U2 is a half turn of the top. Do not use one finger twice. Use two fingers, one after the other.',
+          'First the right index finger pulls. Right after it, the right middle finger pulls the top layer on. This is called a double flick.',
+          'It also works with the two fingers of the left hand. Then the top turns the other way. That feels hard at first.',
+          "Try it on the Sune: R U R' U R U2 R'. You never have to change your hold.",
+        ],
+        pics: [
+          { at: 3, play: SUNE, s: "R U2 R' U' R U' R'", who: [WR, RIF, WR, RIF, WR, RDF, WR], f: [] },
+        ],
+        go: [['2-Look-OLL', '2-Look OLL']],
+        c: [{ n: 'Sune', mask: 'full', h: 'The U2 is a double flick: right index finger, then right middle finger.', a: [{ m: SUNE }] }] },
+      { n: "Finger tricks · Step 5 · F and F'",
+        t: [
+          'For F, the right index finger goes on the top right corner of the front layer. It pushes that corner down.',
+          'For this you have to change your hold a little.',
+          "F' is made by the right thumb. It pushes the bottom right corner of the front layer up.",
+          'There are other ways to turn the front. Try these two first.',
+          "Try it: F R U R' U' F'. That is F, then the right 4 moves, then F'.",
+        ],
+        pics: [
+          { at: 0, px: 150, f: [{ turn: 'F', fingers: [{ at: 'UFR', d: 'U', from: [2.3, 2.5, -1.6] }], cap: 'F: right index finger' }] },
+          { at: 2, px: 150, f: [{ turn: "F'", under: true, fingers: [{ at: 'DFR', d: 'D', from: [2.4, -2.6, -0.4], thumb: true }], cap: "F', seen from below: right thumb" }] },
+        ],
+        go: [['OLL', 'OLL']],
+        c: [{ n: 'OLL 45', mask: 'full', h: "F, then the right 4 moves, then F'.", a: [{ m: "F R U R' U' F'" }] }] },
+      { n: "Finger tricks · Step 6 · D and D'",
+        t: [
+          'D is made by the left ring finger. It reaches the bottom layer from behind and pulls it towards you.',
+          "D' is made by the right ring finger, the same way on the other side.",
+          'Your thumbs stay on the front and hold the other layers still.',
+          'D2 is a double flick too: ring finger first, then the little finger.',
+        ],
+        pics: [
+          { at: 0, px: 150, f: [{ turn: 'D', yaw: 2.15, pitch: -0.5, fingers: [{ at: 'DBL', d: 'B', from: [-2.9, 0.9, -2.4] }], cap: 'D, seen from behind and below: left ring finger' }] },
+          { at: 1, px: 150, f: [{ turn: "D'", yaw: -2.15, pitch: -0.5, fingers: [{ at: 'DBR', d: 'B', from: [2.9, 0.9, -2.4] }], cap: "D', seen from behind and below: right ring finger" }] },
+        ],
+        go: [['PLL', 'PLL']],
+        c: [{ n: 'Aa perm', mask: 'full', h: 'It has D2 two times. Each D2 is a double flick: ring finger, then little finger.', a: [{ m: "x (R' U R') D2 (R U' R') D2 R2 x'" }] }] },
+      { n: 'Finger tricks · Step 7 · The middle layer',
+        t: [
+          "M' turns the middle layer up at the front. A ring finger does it from behind. Many people use the left one.",
+          'The ring finger sits on the back of the middle layer, at the bottom. It pushes down and towards you.',
+          'Do not press your thumbs on the middle layer. It must move freely.',
+          'M2 is a double flick: ring finger first, then the middle finger of the same hand.',
+          "Try it on the H perm: M2 U' M2 U2 M2 U' M2.",
+        ],
+        pics: [
+          { at: 1, px: 150, f: [{ turn: "M'", yaw: 2.5, pitch: -0.6, fingers: [{ at: 'DB', d: 'B', from: [-2.6, 0.6, -2.4] }], cap: "M', seen from behind and below: left ring finger" }] },
+          { at: 4, play: HPERM, s: 'M2 U M2 U2 M2 U M2', who: [LM2, LIF, LM2, RDF, LM2, LIF, LM2], f: [] },
+        ],
+        go: [['PLL', 'PLL']],
+        c: [{ n: 'H perm', mask: 'full', h: 'M2 and U2 are double flicks.', a: [{ m: HPERM }] }] },
+      { n: 'Finger tricks · Step 8 · Wide turns',
+        t: [
+          'A small letter like r means a wide turn: two layers turn together.',
+          'r works like R: turn your right wrist. But your right hand holds two layers, not one.',
+          'Then the left hand holds only the left layer still.',
+        ],
+        pics: [
+          { at: 1, px: 150, f: [{ turn: 'R', cap: 'R: one layer' }, { turn: 'r', cap: 'r: two layers' }] },
+        ],
+        go: [['OLL', 'OLL']],
+        c: [{ n: 'OLL 6', mask: 'full', h: 'The first and the last turn are wide turns.', a: [{ m: "r U2 R' U' R U' r'" }] }] },
+      { n: 'Finger tricks · Step 9 · The push',
+        t: [
+          'Sometimes the right index finger is not ready for a U. Then the left index finger can do it.',
+          'It sits on the back left corner of the top layer and pushes it to the right. This is called a push.',
+          "A push also works for U': the right index finger pushes the back right corner to the left.",
+          'With a push you can often go on without a regrip.',
+        ],
+        pics: [
+          { at: 1, px: 150, f: [{ turn: 'U', yaw: 2.15, fingers: [LI], cap: 'U as a push, seen from behind: left index finger' }] },
+          { at: 2, px: 150, f: [{ turn: "U'", yaw: -2.15, fingers: [RI], cap: "U' as a push, seen from behind: right index finger" }] },
+        ],
+        c: [] },
+      { n: 'Finger tricks · Step 10 · How to practise',
+        t: [
+          'Learn one trick at a time. Do it slowly until it is smooth. Then go a little faster.',
+          'Practise short groups of moves again and again, like the right 4 moves.',
+          'Use your fingers and wrists, not your whole hand.',
+          'Practise with the left hand too.',
+          'When you learn a new algorithm, learn its finger tricks with it.',
+        ],
+        go: [['PLL', 'PLL'], ['OLL', 'OLL'], ['TIMER', 'Time your solves →']],
+        c: [] },
+    ] };
+  (window.EXTRA_COURSES = window.EXTRA_COURSES || []).push(fingers);
+})();

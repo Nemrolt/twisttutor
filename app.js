@@ -5208,6 +5208,10 @@
     body.className = 'vlist';
     if (list.length) videoButtons(body, list, openVideos);
     else { const p = document.createElement('p'); p.textContent = 'No hand-picked video for this section yet. Search YouTube instead:'; body.appendChild(p); }
+    { // next to the finger tricks video (Move practice): our own finger tricks lesson
+      const ft = set === DRILL && COURSES.find((c) => c.id === 'FingerTricks');
+      if (ft) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ul vlesson'; b.textContent = 'Our lesson: Finger tricks →'; b.onclick = () => { closeVideo(true); selectSet(ft); }; body.appendChild(b); }
+    }
     const link = (label, q) => {
       const a = document.createElement('a');
       a.className = 'vid';
@@ -6414,6 +6418,9 @@
     cv.setAttribute('aria-label', pic.play);
     line.className = 'lanimmoves notr';
     const size = pic.n || 3, moves = C.parseAlg(pic.play, size), pre = pic.s ? C.parseAlg(pic.s, size) : null, spans = pic.play.split(' ').map((w) => { const x = document.createElement('span'); x.textContent = w; line.appendChild(x); return x; });
+    // pic.who (the finger tricks lesson): one line per move that names the finger or hand that makes it, shown while that move plays
+    const who = pic.who ? document.createElement('div') : null, whoAt = { i: -2 };
+    if (who) { who.className = 'lanimwho notr'; who.setAttribute('aria-live', 'off'); }
     btn.type = 'button';
     btn.className = 'lanimbtn';
     const LOOK = 450, TURN = 1000, STEP = LOOK + TURN, END = 1700, TOTAL = moves.length * STEP + END;
@@ -6434,6 +6441,7 @@
         if (k > LOOK) { const mv = moves[i]; anim = { axis: mv.axis, layers: mv.layers, angle: mv.q * Math.PI / 2 * ease(Math.min(1, (k - LOOK) / TURN)) }; }
       }
       spans.forEach((x, j) => x.classList.toggle('on', j === i));
+      if (who && whoAt.i !== i) { whoAt.i = i; who.textContent = i < moves.length ? spans[i].textContent + ': ' + tr(pic.who[i]) : '\u00a0'; }
       try { C.draw3D(ctx, ANIM, ANIM, cubies, { yaw: pic.side === 'L' ? 0.6 : -0.6, pitch: 0.5, scheme: S.scheme, mask: pic.mask || 'full', zoom: 0.92, anim, turn: anim && Math.abs(anim.angle) > 0.9 * Math.PI / 2 * Math.abs(turn.q) ? null : turn }); } catch (e) { /* nothing to draw */ }
     }
     function tick(now) {
@@ -6447,7 +6455,7 @@
     function label() { btn.textContent = st.playing ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', st.playing ? 'true' : 'false'); }
     btn.onclick = () => { st.playing = !st.playing; label(); if (st.playing) run(); else { cancelAnimationFrame(st.raf); st.raf = 0; } };
     label();
-    fig.append(cv, line, btn);
+    if (who) fig.append(cv, line, who, btn); else fig.append(cv, line, btn);
     to.appendChild(fig);
     paint(0);
     if ('IntersectionObserver' in window) new IntersectionObserver((es) => { for (const e of es) { st.seen = e.isIntersecting; if (st.seen) run(); } }).observe(cv);
@@ -6516,7 +6524,8 @@
       row.className = 'lpics' + (pic.seq ? ' seq' : '') + (big ? ' big' : '');
       for (const fr of pic.f) {
         const fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption');
-        cv._fr = fr; cv._px = big ? PIC_BIG : PIC;
+        cv._fr = fr; cv._px = pic.px || (big ? PIC_BIG : PIC); // pic.px: a picture that needs more room (finger pictures)
+        if (pic.px) { fig.style.width = (pic.px + 6) + 'px'; cap.style.maxWidth = (pic.px + 6) + 'px'; cap.style.fontSize = '13px'; }
         cv.style.width = cv.style.height = cv._px + 'px';
         cap.textContent = fr.cap;
         fig.append(cv, cap);

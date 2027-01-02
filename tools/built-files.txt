@@ -17,6 +17,7 @@
 3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 3x3/cfop/index.html
 3x3/fewest-moves/index.html
+3x3/finger-tricks/index.html
 3x3/heise/index.html
 3x3/index.html
 3x3/mehta/index.html
@@ -333,6 +334,7 @@ de/3x3/blindfolded/index.html
 de/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 de/3x3/cfop/index.html
 de/3x3/fewest-moves/index.html
+de/3x3/finger-tricks/index.html
 de/3x3/heise/index.html
 de/3x3/index.html
 de/3x3/mehta/index.html
@@ -723,6 +725,7 @@ es/3x3/blindfolded/index.html
 es/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 es/3x3/cfop/index.html
 es/3x3/fewest-moves/index.html
+es/3x3/finger-tricks/index.html
 es/3x3/heise/index.html
 es/3x3/index.html
 es/3x3/mehta/index.html
@@ -1116,6 +1119,7 @@ fr/3x3/blindfolded/index.html
 fr/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 fr/3x3/cfop/index.html
 fr/3x3/fewest-moves/index.html
+fr/3x3/finger-tricks/index.html
 fr/3x3/heise/index.html
 fr/3x3/index.html
 fr/3x3/mehta/index.html
@@ -1508,6 +1512,7 @@ hi/3x3/blindfolded/index.html
 hi/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 hi/3x3/cfop/index.html
 hi/3x3/fewest-moves/index.html
+hi/3x3/finger-tricks/index.html
 hi/3x3/heise/index.html
 hi/3x3/index.html
 hi/3x3/mehta/index.html
@@ -1900,6 +1905,7 @@ it/3x3/blindfolded/index.html
 it/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 it/3x3/cfop/index.html
 it/3x3/fewest-moves/index.html
+it/3x3/finger-tricks/index.html
 it/3x3/heise/index.html
 it/3x3/index.html
 it/3x3/mehta/index.html
@@ -2290,6 +2296,7 @@ ja/3x3/blindfolded/index.html
 ja/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 ja/3x3/cfop/index.html
 ja/3x3/fewest-moves/index.html
+ja/3x3/finger-tricks/index.html
 ja/3x3/heise/index.html
 ja/3x3/index.html
 ja/3x3/mehta/index.html
@@ -3171,6 +3178,23 @@ pics/3x3/beginner/7-turn-the-last-corners-4.svg
 pics/3x3/beginner/7-turn-the-last-corners-5.svg
 pics/3x3/beginner/7-turn-the-last-corners-6.svg
 pics/3x3/beginner/7-turn-the-last-corners-7.svg
+pics/3x3/finger-tricks/1-how-to-hold-the-cube-1.svg
+pics/3x3/finger-tricks/1-how-to-hold-the-cube-2.svg
+pics/3x3/finger-tricks/2-r-and-l-turn-your-wrist-1.svg
+pics/3x3/finger-tricks/2-r-and-l-turn-your-wrist-2.svg
+pics/3x3/finger-tricks/2-r-and-l-turn-your-wrist-3.svg
+pics/3x3/finger-tricks/2-r-and-l-turn-your-wrist-4.svg
+pics/3x3/finger-tricks/3-u-and-u-the-index-fingers-1.svg
+pics/3x3/finger-tricks/3-u-and-u-the-index-fingers-2.svg
+pics/3x3/finger-tricks/5-f-and-f-1.svg
+pics/3x3/finger-tricks/5-f-and-f-2.svg
+pics/3x3/finger-tricks/6-d-and-d-1.svg
+pics/3x3/finger-tricks/6-d-and-d-2.svg
+pics/3x3/finger-tricks/7-middle-layer-1.svg
+pics/3x3/finger-tricks/8-wide-turns-1.svg
+pics/3x3/finger-tricks/8-wide-turns-2.svg
+pics/3x3/finger-tricks/9-push-1.svg
+pics/3x3/finger-tricks/9-push-2.svg
 pics/4x4-course-cases/across-from-each-other.svg
 pics/4x4-course-cases/back-and-right-match.svg
 pics/4x4-course-cases/case-1-different-slices.svg
@@ -5339,6 +5363,7 @@ pl/3x3/blindfolded/index.html
 pl/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 pl/3x3/cfop/index.html
 pl/3x3/fewest-moves/index.html
+pl/3x3/finger-tricks/index.html
 pl/3x3/heise/index.html
 pl/3x3/index.html
 pl/3x3/mehta/index.html
@@ -5742,6 +5767,7 @@ pt/3x3/blindfolded/index.html
 pt/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 pt/3x3/cfop/index.html
 pt/3x3/fewest-moves/index.html
+pt/3x3/finger-tricks/index.html
 pt/3x3/heise/index.html
 pt/3x3/index.html
 pt/3x3/mehta/index.html
@@ -6185,6 +6211,7 @@ vi/3x3/blindfolded/index.html
 vi/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 vi/3x3/cfop/index.html
 vi/3x3/fewest-moves/index.html
+vi/3x3/finger-tricks/index.html
 vi/3x3/heise/index.html
 vi/3x3/index.html
 vi/3x3/mehta/index.html
@@ -6575,6 +6602,7 @@ zh/3x3/blindfolded/index.html
 zh/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 zh/3x3/cfop/index.html
 zh/3x3/fewest-moves/index.html
+zh/3x3/finger-tricks/index.html
 zh/3x3/heise/index.html
 zh/3x3/index.html
 zh/3x3/mehta/index.html
