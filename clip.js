@@ -205,10 +205,12 @@
       },
     };
   }
+  // Step 1 is the first step: the rest of the cube is mixed up (MIX moves every piece but the white edges and the centres), so it does not look half solved
+  const MIX = "R U R' U2 L' U L U' B U B' U F' U2 F R' U' R U2 L U' L' B' U B U' F U F' ";
   const isAt = (p, dd) => { const k = key(p); return (c, d) => d === dd && key(c.pos) === k; };
   // Beginner course, Step 1: a white edge in the bottom layer. Turn the bottom under its colour, then turn that side twice.
   SCENES['b1-bottom'] = function (T) {
-    const q = T.cues, ln = T.lines, base = build('z2 F2 D'), E = homeAt(base, [1, -1, 0]), isE = (c) => key(c.home) === key(E);
+    const q = T.cues, ln = T.lines, base = build(MIX + 'z2 F2 D'), E = homeAt(base, [1, -1, 0]), isE = (c) => key(c.home) === key(E);
     const Fc = isAt([0, 0, 1], F), Uc = isAt([0, 1, 0], U);
     const found = q.bottom + 0.7, zo = ln[0].t1 + 1.2, d0 = q.turnb + 0.9, d1 = Math.max(q.under + 0.4, d0 + 1.8), up0 = ln[2].t0 - 0.1, f0 = Math.max(q.twice + 0.9, up0 + 1.1), f1 = f0 + 2.4;
     return story(T, [{
@@ -227,7 +229,7 @@
   };
   // Beginner course, Step 1: the edge came up flipped (white faces out to the side). F U' R U turns it the right way.
   SCENES['b1-flip'] = function (T) {
-    const q = T.cues, ln = T.lines, base = build("z2 U' R' U F'"), E = homeAt(base, [0, 1, 1]), isE = (c) => key(c.home) === key(E), Uc = isAt([0, 1, 0], U);
+    const q = T.cues, ln = T.lines, base = build(MIX + "z2 U' R' U F'"), E = homeAt(base, [0, 1, 1]), isE = (c) => key(c.home) === key(E), Uc = isAt([0, 1, 0], U);
     const alg = "F U' R U", ms = C.parseAlg(alg, 3), m0 = ln[1].t1 + 0.25, dur = 1.3 * ms.length, m1 = m0 + dur;
     const layer = (mv) => (c) => mv.layers.indexOf(c.pos[mv.axis]) >= 0 || isE(c);
     return story(T, [{
@@ -244,8 +246,8 @@
   // Beginner course, Step 1: a white edge in the middle layer (R' D' R), and a white edge on top in the wrong place (turn that side twice).
   SCENES['b1-other'] = function (T) {
     const q = T.cues, ln = T.lines;
-    const b1 = build("z2 B2 D2 R' D R"), E1 = homeAt(b1, [1, 0, 1]), is1 = (c) => key(c.home) === key(E1); // this edge belongs at the back: no single turn puts it right, so the three moves are really needed
-    const b2 = build('z2 F2 D R2'), E2 = homeAt(b2, [1, 1, 0]), is2 = (c) => key(c.home) === key(E2), Rc = isAt([1, 0, 0], R);
+    const b1 = build(MIX + "z2 B2 D2 R' D R"), E1 = homeAt(b1, [1, 0, 1]), is1 = (c) => key(c.home) === key(E1); // this edge belongs at the back: no single turn puts it right, so the three moves are really needed
+    const b2 = build(MIX + 'z2 F2 D R2'), E2 = homeAt(b2, [1, 1, 0]), is2 = (c) => key(c.home) === key(E2), Rc = isAt([1, 0, 0], R);
     const alg = "R' D' R", ms = C.parseAlg(alg, 3), m0 = ln[1].t1 + 0.25, dur = 1.3 * ms.length, m1 = m0 + dur;
     const layer = (mv, isE) => (c) => mv.layers.indexOf(c.pos[mv.axis]) >= 0 || isE(c);
     const r0 = q.twice + 0.8, r1 = r0 + 2.4;
@@ -377,7 +379,8 @@
   };
 
   // Beginner course, Step 4: the yellow cross. Seen from above; only the centre and the 4 edges of the top count, so the rest is dimmed.
-  const A4 = "F R U R' U' F'", LINE = "F U R U' R' F'", DOT = LINE + ' ' + LINE + ' U2 ' + LINE;
+  // LLMIX mixes the corners of the top first (the yellow shape of the edges stays the same), so the cube is not solved when the cross is there
+  const A4 = "F R U R' U' F'", LLMIX = "R U R' U R U2 R' U ", LINE = LLMIX + "F U R U' R' F'", DOT = LINE + " F U R U' R' F' U2 F U R U' R' F'";
   const TOPX = [[0, 1, 0], [0, 1, -1], [-1, 1, 0], [1, 1, 0], [0, 1, 1]];
   const plus = (c, d) => d === U && c.pos[1] === 1 && Math.abs(c.pos[0]) + Math.abs(c.pos[2]) <= 1; // the tiles of the plus sign on top
   const yellowUp = (state) => TOPX.filter((p) => C.facelet(state, p, U, 'full') === 'U').map((p) => ({ pos: p, d: U })); // the yellow shape on top
@@ -390,7 +393,7 @@
       cam: [[0, -0.6, 0.5], [q.top - 0.3, -0.6, 0.5], [q.top + 1.0, -0.35, 0.95]],
       turns: [{ alg: "y'", t0: y0, dur: 1.6, quiet: true, label: ' ' }, { alg: A4, t0: m0, dur: 6.6 }],
       phases: [[q.top + 0.6, plus]],
-      lights: shapeLights([{ from: q.line - 0.1, to: y0 - 0.3, state: LINE + ' y' }, { from: y1, to: m0 - 0.2, state: LINE }, { from: m1, to: 1e9, state: '', pops: [q.cross], sheen: q.cross }]),
+      lights: shapeLights([{ from: q.line - 0.1, to: y0 - 0.3, state: LINE + ' y' }, { from: y1, to: m0 - 0.2, state: LINE }, { from: m1, to: 1e9, state: LINE + ' ' + A4, pops: [q.cross], sheen: q.cross }]),
       sounds: [{ t: q.top - 0.3, name: 'whooshLong' }, { t: q.line, name: 'found' }, { t: y0, name: 'whoosh' }, { t: q.cross, name: 'shape' }],
     }]);
   };
