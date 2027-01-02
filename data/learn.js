@@ -78,7 +78,7 @@
           { at: 5, seq: true, clip: 'b1-bottom', f: [{ s: 'z2 F2 D', mask: 'cross', arrow: "D'", cap: 'turn the bottom' }, { s: 'z2 F2', mask: 'cross', ring: ['DF', 'F'], cap: 'under its colour' }] },
           { at: 6, seq: true, f: [{ s: 'z2 F2', mask: 'cross', arrow: 'F2', cap: 'F2' }, { s: 'z2', mask: 'cross', ring: ['UF'], cap: 'done' }] },
           { at: 7, seq: true, clip: 'b1-flip', f: [{ s: "z2 U' R' U F'", mask: 'cross', ring: ['UF'], cap: 'flipped' }, { s: 'z2', mask: 'cross', ring: ['UF'], cap: "after F U' R U" }] },
-          { at: 8, seq: true, clip: 'b1-other', f: [{ s: 'z2 F', mask: 'cross', arrow: "R' D' R", cap: "R' D' R" }, { s: "z2 F R' D' R", mask: 'cross', ring: ['DF'], cap: 'now in the bottom layer' }] },
+          { at: 8, seq: true, clip: 'b1-other', f: [{ s: "z2 B2 D2 R' D R", mask: 'cross', arrow: "R' D' R", cap: "R' D' R" }, { s: "z2 B2 D2", mask: 'cross', ring: ['DF'], cap: 'now in the bottom layer' }] },
           { at: 9, seq: true, f: [{ s: 'z2 F2 D R2', mask: 'cross', ring: ['UR'], cap: 'wrong place' }, { s: 'z2 F2 D', mask: 'cross', ring: ['DR'], cap: 'after R2' }] },
         ],
         go: [['Cross', 'More white cross examples →'], ['SOLVER', 'Cross helper: mark your cube, get the moves →']],

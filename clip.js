@@ -243,7 +243,8 @@
   // Beginner course, Step 1: a white edge in the middle layer (R' D' R), and a white edge on top in the wrong place (turn that side twice).
   SCENES['b1-other'] = function (T) {
     const q = T.cues, ln = T.lines;
-    const b1 = build('z2 F'), E1 = homeAt(b1, [1, 0, 1]), is1 = (c) => key(c.home) === key(E1);
+    const b1 = build("z2 B2 D2 R' D R"), // this edge belongs at the back: no single turn puts it right, so the three moves are really needed
+     E1 = homeAt(b1, [1, 0, 1]), is1 = (c) => key(c.home) === key(E1);
     const b2 = build('z2 F2 D R2'), E2 = homeAt(b2, [1, 1, 0]), is2 = (c) => key(c.home) === key(E2), Rc = isAt([1, 0, 0], R);
     const alg = "R' D' R", ms = C.parseAlg(alg, 3), m0 = ln[1].t1 + 0.25, dur = 1.3 * ms.length, m1 = m0 + dur;
     const layer = (mv, isE) => (c) => mv.layers.indexOf(c.pos[mv.axis]) >= 0 || isE(c);
