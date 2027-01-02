@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
+const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it'];
 
 // every text of the data files, by the global it lives in
 const loader = rd('tt-load.js');

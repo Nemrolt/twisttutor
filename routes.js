@@ -5,9 +5,9 @@
 // English is at the root, the other languages in a folder: 'de/algs/pll/'. The words in an address are English in every language.
 (function (root) {
   'use strict';
-  const LANGS = ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
-  const HREFLANG = { en: 'en', de: 'de', es: 'es', pt: 'pt-BR', vi: 'vi', hi: 'hi', zh: 'zh-Hans', ja: 'ja' };
-  const LANG_NAMES = { en: 'English', de: 'Deutsch', es: 'Español', pt: 'Português', vi: 'Tiếng Việt', hi: 'हिन्दी', zh: '中文', ja: '日本語' };
+  const LANGS = ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it'];
+  const HREFLANG = { en: 'en', de: 'de', es: 'es', pt: 'pt-BR', vi: 'vi', hi: 'hi', zh: 'zh-Hans', ja: 'ja', fr: 'fr', pl: 'pl', it: 'it' };
+  const LANG_NAMES = { en: 'English', de: 'Deutsch', es: 'Español', pt: 'Português', vi: 'Tiếng Việt', hi: 'हिन्दी', zh: '中文', ja: '日本語', fr: 'Français', pl: 'Polski', it: 'Italiano' };
   const PUZZLES = ['3x3', '2x2', '4x4', '5x5', '6x6', 'Pyraminx', 'Skewb', 'Megaminx', 'Square-1', 'Clock'];
   const puzzleSlug = (p) => String(p).toLowerCase();
   // course id -> its word in the address, under its puzzle (/3x3/cfop/)

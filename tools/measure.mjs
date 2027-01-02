@@ -16,7 +16,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LANGS = ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
+const LANGS = ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it'];
 const sizes = new Map();
 function size(rel) {
   rel = rel.replace(/^\.?\//, '').replace(/[?#].*$/, '');

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pl" data-tt-page data-tt-path="pl/3x3/petrus/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Zbuduj blok i powiększaj go, tak żeby każdy ruch się liczył. Bardzo mało algorytmów, więcej myślenia.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/pl/3x3/petrus/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/petrus/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/petrus/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/petrus/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/petrus/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/petrus/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/petrus/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/petrus/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/petrus/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/petrus/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/petrus/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/petrus/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/petrus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Metoda Petrus: kurs krok po kroku na kostkę Rubika - TwistMentor">
+<meta property="og:description" content="Zbuduj blok i powiększaj go, tak żeby każdy ruch się liczył. Bardzo mało algorytmów, więcej myślenia.">
+<meta property="og:url" content="https://twistmentor.com/pl/3x3/petrus/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Metoda Petrus: kurs krok po kroku na kostkę Rubika - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://twistmentor.com/pl/"},{"@type":"ListItem","position":2,"name":"Kostka Rubika (3x3)","item":"https://twistmentor.com/pl/3x3/"},{"@type":"ListItem","position":3,"name":"Metoda Petrus: kurs krok po kroku na kostkę Rubika","item":"https://twistmentor.com/pl/3x3/petrus/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-ext-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-ext-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-ext-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/941f52fa/lang/pl.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../pl/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Jesteś tutaj"><a href="../../../pl/">Start</a> › <a href="../../../pl/3x3/">Kostka Rubika (3x3)</a> › <span aria-current="page">Metoda Petrus: kurs krok po kroku na kostkę Rubika</span></nav><h1>Metoda Petrus: kurs krok po kroku na kostkę Rubika</h1><p class="lead">Zbuduj blok i powiększaj go, tak żeby każdy ruch się liczył. Bardzo mało algorytmów, więcej myślenia.</p>
+<p>Nazwa metody Petrus pochodzi od speedcubera, który ją stworzył. W 1981 roku przyniosła twórcy mistrzostwo Szwecji. Kiedyś była drugą najczęściej używaną metodą szybkiego układania. Dziś CFOP, Roux i ZZ są popularniejsze, ale jej sposób budowania bloków nadal się przydaje, na przykład tym, którzy w CFOP budują na początku więcej niż krzyż.</p><p>Pomysł: początkujący układa pierwszą warstwę, a potem musi ją wciąż psuć, żeby zrobić cokolwiek innego. Petrus buduje zwarty blok i go powiększa, tak że każdy obrót robi coś pożytecznego. Szybkie ułożenie to około 55 do 60 obrotów; gdy starasz się o mało obrotów, 40 do 45.</p><p>Petrus wymaga bardzo mało algorytmów, nawet mniej niż metoda dla początkujących. Za to wymaga więcej myślenia. Zanim zaczniesz, znaj litery obrotów.</p>
+<p><a class="start" href="#step-1-plan">Zacznij kurs</a></p>
+<h2>Kroki</h2><ol><li><a href="#step-1-plan">Plan</a></li><li><a href="#step-2-2-x-2-x-2-block">Blok 2 x 2 x 2</a></li><li><a href="#step-3-grow-it-to-2-x-2-x-3">Powiększ do 2 x 2 x 3</a></li><li><a href="#step-4-fix-the-bad-edges">Napraw złe krawędzie</a></li><li><a href="#step-5-first-two-layers-with-r-and-u">Dwie pierwsze warstwy ruchami R i U</a></li><li><a href="#step-6-last-layer">Ostatnia warstwa</a></li></ol>
+<section id="step-1-plan"><h2>Petrus · Krok 1 · Plan</h2>
+<p>Kroki: zbuduj blok 2 x 2 x 2, powiększ go do 2 x 2 x 3, napraw złe krawędzie, skończ dwie pierwsze warstwy tylko dwiema ściankami i ułóż ostatnią warstwę.</p><p>To naprawianie krawędzi w środku ułożenia sprawia, że Petrus jest wyjątkowy. Po tym kroku obracasz tylko dwie ścianki, a górne krawędzie same wychodzą dobrze obrócone.</p><p>Minusy: trudno nauczyć się dobrze budować bloki, obroty przy budowaniu bloków nie zawsze idą płynnie, a po kroku z krawędziami potrzebujesz jednego obrotu całej kostki, żeby wygodnie skończyć.</p>
+
+</section>
+<section id="step-2-2-x-2-x-2-block"><h2>Petrus · Krok 2 · Blok 2 x 2 x 2</h2>
+<p>Zbuduj blok z jednego rogu, jego trzech krawędzi i trzech środków wokół niego. To 4 z 20 ruchomych klocków.</p><p>Na początku zawsze zaczynaj od tego samego rogu, żeby wiedzieć, których klocków potrzebujesz. Znajdź róg i jego trzy krawędzie. Potem: połącz róg z jedną krawędzią w parę. Połącz inną krawędź z jej środkiem. Złącz obie pary w blok 2 x 2 x 1. Połącz ostatnią krawędź z jej dwoma środkami. Złóż wszystko razem ostatnim obrotem.</p><p>Ten krok nie ma algorytmu. Możesz obracać każdą ścianką, bo nic nie jest jeszcze ułożone. Później podczas inspekcji obejrzyj wszystkie 8 rogów i zacznij od najłatwiejszego. Dobrzy układający planują cały blok przed startem.</p>
+
+</section>
+<section id="step-3-grow-it-to-2-x-2-x-3"><h2>Petrus · Krok 3 · Powiększ do 2 x 2 x 3</h2>
+<p>Teraz masz trzy wolne ścianki, którymi możesz obracać bez psucia bloku. Dodaj jeden róg i jego dwie krawędzie, żeby powstał blok 2 x 2 x 3. Wtedy 7 z 20 klocków jest ułożonych.</p><p>Możesz powiększać w trzech kierunkach. Wybierz najłatwiejszy. Najtrudniej jest, gdy klocek leży na swoim miejscu, ale źle obrócony: wtedy po prostu powiększaj w innym kierunku.</p><p>Pracuj jak w kroku 2: połącz róg z jedną krawędzią, a potem dodaj resztę. Zawsze pamiętaj, gdzie jest twój blok, bo inaczej przypadkiem go zepsujesz.</p>
+
+</section>
+<section id="step-4-fix-the-bad-edges"><h2>Petrus · Krok 4 · Napraw złe krawędzie</h2>
+<p>Trzymaj kostkę z blokiem 2 x 2 x 3 na dole po lewej. Wolne są tylko góra (U) i prawa ścianka (R). Plan jest taki, żeby skończyć wszystko tylko tymi dwiema ściankami. Ale niektórych krawędzi tak się nie da ułożyć, bo są odwrócone: to złe krawędzie. To ten sam pomysł co złe krawędzie w ZZ.</p><p>Jak je znaleźć: weź jedną z 7 wolnych krawędzi i tylko ruchami U i R przenieś ją między jej dwa środki. Jeśli jest odwrócona, jest zła. Zapamiętaj wynik i sprawdź następną krawędź. Nie musisz trzymać wcześniejszych krawędzi na miejscu.</p><p>Liczba złych krawędzi jest zawsze parzysta i naprawiasz je po dwie. Najprostszy sposób: ruchami U i R przenieś jedną złą krawędź na przód po prawej, a drugą na górę po lewej. Potem zrób F' U' F: F' podnosi przednią prawą krawędź na górę, U' odsuwa ją i przenosi górną lewą krawędź do przodu, a F opuszcza tę krawędź na przód po prawej. Obie krawędzie odwracają się po drodze, więc teraz obie są dobre, a blok znów jest cały.</p><p>Przykłady pokazują najszybszą naprawę dla kilku ustawień z dwiema i czterema złymi krawędziami. Po każdej naprawie sprawdź, czy krawędzie naprawdę są już dobre.</p>
+
+<ul><li><b>2 złe krawędzie: góra po lewej, przód po prawej</b>: <code class="notr">F' U' F</code></li><li><b>2 złe krawędzie: góra z przodu, góra po prawej</b>: <code class="notr">F R' F'</code></li><li><b>2 złe krawędzie: góra z przodu, tył po prawej</b>: <code class="notr">B U2 B'</code></li><li><b>2 złe krawędzie: góra po lewej, góra po prawej</b>: <code class="notr">R B U B'</code></li><li><b>2 złe krawędzie: góra z przodu, góra po lewej</b>: <code class="notr">U' F R' F'</code></li><li><b>4 złe krawędzie: góra z przodu, góra z tyłu, przód po prawej, tył po prawej</b>: <code class="notr">F' U2 F2 R2 F'</code></li><li><b>4 złe krawędzie: góra z przodu, góra po lewej, przód po prawej, tył po prawej</b>: <code class="notr">F' U' F2 R2 F'</code></li><li><b>4 złe krawędzie: góra z przodu, góra po lewej, góra z tyłu, góra po prawej</b>: <code class="notr">R' F' U2 F2 R' F'</code></li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-and-u"><h2>Petrus · Krok 5 · Dwie pierwsze warstwy ruchami R i U</h2>
+<p>To najtrudniejszy krok: dodaj 2 rogi i 3 krawędzie, żeby skończyć dwie pierwsze warstwy, używając tylko R i U. Trzymaj blok mocno jedną ręką, żeby nigdy nie obrócić go przez pomyłkę.</p><p>Uwaga: gdy pierwszy róg i jego krawędzie są na miejscu, kostka ma drugi blok 2 x 2 x 3. Obracaj dalej te same dwie ścianki co przedtem. Jeśli przejdziesz na drugi blok, wrócą złe krawędzie.</p><p>Podziel to na dwie części. Najpierw ustaw jeden róg i jego dwie krawędzie. Potem ostatni róg i krawędź: połącz je w górnej warstwie i włóż parę. Masz tu mały wybór, więc obrotów jest niewiele, ale trzeba uważać.</p><p>Dobra wiadomość: mając tylko dwie ścianki, możesz obracać bardzo szybko bez zmiany chwytu. Gdy ostatni róg i krawędź są obok siebie, ale nie pasują, Sune (krok 6) często szybciej je rozplącze.</p>
+
+<ul><li><b>Ostatni róg i krawędź, przykład 1</b>: <code class="notr">U' R' U' R</code></li><li><b>Ostatni róg i krawędź, przykład 2</b>: <code class="notr">U2 R' U' R U2 R' U R</code></li><li><b>Brakuje tylko ostatniej krawędzi</b>: <code class="notr">R U R U R U' R' U' R'</code></li><li><b>Brakuje tylko ostatniego rogu</b>: <code class="notr">R2 U R2 U R2 U2 R2</code></li><li><b>Ostatni róg i krawędź, przykład 3</b>: <code class="notr">R' U2 R2 U R2 U R</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>Petrus · Krok 6 · Ostatnia warstwa</h2>
+<p>Teraz została tylko górna warstwa, a jej krawędzie są już dobrze obrócone. Oryginalna metoda Petrus wymaga trzech krótkich kroków. Najpierw wstaw rogi na miejsca: obracaj górę, aż dwa rogi obok siebie będą dobre, ustaw je po lewej i zamień dwa po prawej. Raz na 6 razy rogi są już dobre; jeśli trzeba zamienić dwa rogi po przekątnej, zrób zamianę dwa razy.</p><p>Potem obróć rogi algorytmem Sune lub jego lustrzanym odbiciem. Dwa Sune zawsze wystarczą. Na koniec wstaw krawędzie na miejsca jednym z czterech przypadków krawędzi poniżej. W przypadkach, gdzie trzy krawędzie krążą, trzymaj z tyłu tę jedną krawędź, która jest już dobra.</p><p>Ponieważ górne krawędzie są zawsze dobre, pasuje tu też ostatnia warstwa z CFOP i ZZ: obróć rogi (7 przypadków), a potem PLL, albo COLL i zamiana krawędzi, albo ZBLL za jednym razem.</p>
+
+<ul><li><b>Zamień dwa górne rogi</b>: <code class="notr">L U' R' U L' U' R U2</code> · Górne krawędzie zostają dobrze obrócone. Tu liczą się tylko miejsca rogów, nie to, jak są obrócone.</li><li><b>Obróć trzy górne rogi (Sune)</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Obróć trzy górne rogi, wersja lustrzana</b>: <code class="notr">L' U' L U' L' U2 L</code></li><li><b>Trzy krawędzie krążą zgodnie z ruchem wskazówek zegara (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>Trzy krawędzie krążą przeciwnie do ruchu wskazówek zegara (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>Zamiana przeciwległych krawędzi (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>Zamiana sąsiednich krawędzi (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li></ul>
+</section>
+<h2>Czego uczyć się dalej</h2><ul class="links"><li><a href="../../../pl/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../pl/algs/2-look-pll/">2-Look PLL</a></li></ul></div>
+<p id="pagehead">Metoda Petrus: kurs krok po kroku na kostkę Rubika</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Wiadomości o kostkach</a><a href="../../../pl/buying-guide/">Którą kostkę kupić?</a><a href="../../../pl/the-cube/">O kostce</a><a href="../../../pl/about/">O nas</a><a href="../../../pl/how-we-make-this/">Jak tworzymy stronę</a><a href="../../../pl/contact/">Kontakt</a><a href="../../../pl/privacy/">Prywatność</a><a href="../../../pl/site-notice/">Nota prawna</a></nav><nav aria-label="Ta strona w innych językach"><a href="../../../3x3/petrus/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/petrus/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/petrus/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/petrus/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/petrus/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/petrus/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/petrus/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/petrus/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/petrus/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../pl/3x3/petrus/" hreflang="pl" lang="pl" data-lang="pl" aria-current="page">Polski</a><a href="../../../it/3x3/petrus/" hreflang="it" lang="it" data-lang="it">Italiano</a></nav><nav class="social" aria-label="Media społecznościowe"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Filmy z historyjkami</span></a></nav><p>Za darmo. Bez konta. Bez reklam. Działa bez internetu.</p></footer>
+</body>
+</html>

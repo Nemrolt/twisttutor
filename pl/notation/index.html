@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl" data-tt-page data-tt-path="pl/notation/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Co znaczą litery w algorytmach: R, L, U, D, F, B, apostrof, 2, ruchy szerokie, warstwy środkowe i obroty całej kostki.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/pl/notation/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/notation/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/notation/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/notation/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/notation/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/notation/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/notation/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/notation/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/notation/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/notation/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/notation/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/notation/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/notation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Notacja kostki Rubika: co znaczą R, U, R’ i inne - TwistMentor">
+<meta property="og:description" content="Co znaczą litery w algorytmach: R, L, U, D, F, B, apostrof, 2, ruchy szerokie, warstwy środkowe i obroty całej kostki.">
+<meta property="og:url" content="https://twistmentor.com/pl/notation/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Notacja kostki Rubika: co znaczą R, U, R’ i inne - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://twistmentor.com/pl/"},{"@type":"ListItem","position":2,"name":"Notacja kostki Rubika: co znaczą R, U, R’ i inne","item":"https://twistmentor.com/pl/notation/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../manifest.json">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="icon" href="../../icon.png">
+<script src="../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/unbounded-latin-ext-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-ext-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/be-vietnam-pro-latin-ext-700-normal.woff2">
+<link rel="preload" as="script" href="../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../v/941f52fa/lang/pl.js">
+<link rel="preload" as="script" href="../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../pl/" title="Home"><img src="../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Jesteś tutaj"><a href="../../pl/">Start</a> › <span aria-current="page">Notacja kostki Rubika: co znaczą R, U, R’ i inne</span></nav><h1>Notacja kostki Rubika: co znaczą R, U, R’ i inne</h1><p class="lead">Co znaczą litery w algorytmach: R, L, U, D, F, B, apostrof, 2, ruchy szerokie, warstwy środkowe i obroty całej kostki.</p>
+<h2>Kostka Rubika (3x3)</h2><table><tr><th>Litery</th><th>Co to znaczy</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Obróć tę ściankę o ćwierć obrotu zgodnie z ruchem wskazówek zegara, tak, jakby patrzeć prosto na nią (Prawa, Lewa, Góra, Dół, Przód, Tył).</td></tr><tr><td><code class="notr">'</code></td><td>Ten sam obrót w drugą stronę (przeciwnie do ruchu wskazówek zegara).</td></tr><tr><td><code class="notr">2</code></td><td>Pół obrotu (dwa razy).</td></tr><tr><td><code class="notr">r l u d f b</code></td><td>Mała litera = ruch szeroki: ścianka i środkowa warstwa obok niej, razem.</td></tr><tr><td><code class="notr">M</code></td><td>Środkowa warstwa między lewą a prawą stroną, obraca się jak L.</td></tr><tr><td><code class="notr">E</code></td><td>Środkowa warstwa między górą a dołem, obraca się jak D.</td></tr><tr><td><code class="notr">S</code></td><td>Środkowa warstwa między przodem a tyłem, obraca się jak F.</td></tr><tr><td><code class="notr">x y z</code></td><td>Obróć całą kostkę: x jak R, y jak U, z jak F.</td></tr></table>
+<h2>2x2</h2><table><tr><th>Litery</th><th>Co to znaczy</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Obróć tę ściankę o ćwierć obrotu zgodnie z ruchem wskazówek zegara, tak, jakby patrzeć prosto na nią (Prawa, Lewa, Góra, Dół, Przód, Tył).</td></tr><tr><td><code class="notr">'</code></td><td>Ten sam obrót w drugą stronę (przeciwnie do ruchu wskazówek zegara).</td></tr><tr><td><code class="notr">2</code></td><td>Pół obrotu (dwa razy).</td></tr><tr><td><code class="notr">x y z</code></td><td>Obróć całą kostkę: x jak R, y jak U, z jak F.</td></tr></table>
+<h2>4x4</h2><table><tr><th>Litery</th><th>Co to znaczy</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Obróć tę ściankę o ćwierć obrotu zgodnie z ruchem wskazówek zegara, tak, jakby patrzeć prosto na nią (Prawa, Lewa, Góra, Dół, Przód, Tył).</td></tr><tr><td><code class="notr">'</code></td><td>Ten sam obrót w drugą stronę (przeciwnie do ruchu wskazówek zegara).</td></tr><tr><td><code class="notr">2</code></td><td>Pół obrotu (dwa razy).</td></tr><tr><td><code class="notr">Rw Lw Uw Dw Fw Bw</code></td><td>Ruch szeroki: dwie warstwy z tej strony razem.</td></tr><tr><td><code class="notr">2R 2L 2U 2D 2F 2B</code></td><td>Tylko druga warstwa od tej strony, bez zewnętrznej.</td></tr><tr><td><code class="notr">x y z</code></td><td>Obróć całą kostkę: x jak R, y jak U, z jak F.</td></tr></table>
+<h2>5x5</h2><table><tr><th>Litery</th><th>Co to znaczy</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Obróć tę ściankę o ćwierć obrotu zgodnie z ruchem wskazówek zegara, tak, jakby patrzeć prosto na nią (Prawa, Lewa, Góra, Dół, Przód, Tył).</td></tr><tr><td><code class="notr">'</code></td><td>Ten sam obrót w drugą stronę (przeciwnie do ruchu wskazówek zegara).</td></tr><tr><td><code class="notr">2</code></td><td>Pół obrotu (dwa razy).</td></tr><tr><td><code class="notr">Rw Lw Uw Dw Fw Bw</code></td><td>Ruch szeroki: dwie warstwy z tej strony razem.</td></tr><tr><td><code class="notr">3Rw 3Uw 3Fw</code></td><td>Trzy warstwy z tej strony razem, łącznie ze środkową.</td></tr><tr><td><code class="notr">2R 2L 2U 2D 2F 2B</code></td><td>Tylko druga warstwa od tej strony, bez zewnętrznej.</td></tr><tr><td><code class="notr">M</code></td><td>Środkowa warstwa między lewą a prawą stroną, obraca się jak L.</td></tr><tr><td><code class="notr">E</code></td><td>Środkowa warstwa między górą a dołem, obraca się jak D.</td></tr><tr><td><code class="notr">S</code></td><td>Środkowa warstwa między przodem a tyłem, obraca się jak F.</td></tr><tr><td><code class="notr">x y z</code></td><td>Obróć całą kostkę: x jak R, y jak U, z jak F.</td></tr></table>
+<h2>6x6</h2><table><tr><th>Litery</th><th>Co to znaczy</th></tr><tr><td><code class="notr">R L U D F B</code></td><td>Obróć tę ściankę o ćwierć obrotu zgodnie z ruchem wskazówek zegara, tak, jakby patrzeć prosto na nią (Prawa, Lewa, Góra, Dół, Przód, Tył).</td></tr><tr><td><code class="notr">'</code></td><td>Ten sam obrót w drugą stronę (przeciwnie do ruchu wskazówek zegara).</td></tr><tr><td><code class="notr">2</code></td><td>Pół obrotu (dwa razy).</td></tr><tr><td><code class="notr">Rw Lw Uw Dw Fw Bw</code></td><td>Ruch szeroki: dwie warstwy z tej strony razem.</td></tr><tr><td><code class="notr">3Rw 3Lw 3Uw 3Dw 3Fw 3Bw</code></td><td>Trzy warstwy z tej strony razem: połowa kostki.</td></tr><tr><td><code class="notr">2R 2L 2U 2D 2F 2B</code></td><td>Tylko druga warstwa od tej strony, bez zewnętrznej.</td></tr><tr><td><code class="notr">3R 3U 3F</code></td><td>Tylko trzecia warstwa od tej strony, tuż obok środka.</td></tr><tr><td><code class="notr">x y z</code></td><td>Obróć całą kostkę: x jak R, y jak U, z jak F.</td></tr></table>
+<h2>Pyraminx</h2><table><tr><th>Litery</th><th>Co to znaczy</th></tr><tr><td><code class="notr">U L R B</code></td><td>Róg z warstwą za nim (U góra, L lewo, R prawo, B tył). Jedna trzecia obrotu, zgodnie z ruchem wskazówek zegara, patrząc od tego rogu.</td></tr><tr><td><code class="notr">'</code></td><td>Ten sam obrót w drugą stronę (przeciwnie do ruchu wskazówek zegara).</td></tr><tr><td><code class="notr">u l r b</code></td><td>Tylko mały czubek tego rogu.</td></tr></table>
+<h2>Skewb</h2><table><tr><th>Litery</th><th>Co to znaczy</th></tr><tr><td><code class="notr">R U L B</code></td><td>Róg z połową Skewb. Jedna trzecia obrotu, zgodnie z ruchem wskazówek zegara, patrząc od tego rogu.</td></tr><tr><td><code class="notr">R</code></td><td>Róg na dole po prawej z tyłu, z połową Skewb.</td></tr><tr><td><code class="notr">U</code></td><td>Róg na górze po lewej z tyłu, z połową Skewb.</td></tr><tr><td><code class="notr">L</code></td><td>Róg na dole po lewej z przodu, z połową Skewb.</td></tr><tr><td><code class="notr">B</code></td><td>Róg na dole po lewej z tyłu, z połową Skewb.</td></tr><tr><td><code class="notr">'</code></td><td>Ten sam obrót w drugą stronę (przeciwnie do ruchu wskazówek zegara).</td></tr></table>
+<h2>Megaminx</h2><table><tr><th>Litery</th><th>Co to znaczy</th></tr><tr><td><code class="notr">U F R L D</code></td><td>U to górna ścianka, F ścianka przodem do ciebie, R u góry po prawej, L u góry po lewej, D na dole po prawej (pod R). Jedna piąta obrotu, zgodnie z ruchem wskazówek zegara, patrząc od tej ścianki.</td></tr><tr><td><code class="notr">'</code></td><td>Ten sam obrót w drugą stronę (przeciwnie do ruchu wskazówek zegara).</td></tr><tr><td><code class="notr">R++ R--</code></td><td>Ruchy mieszające: wszystko oprócz lewej ścianki, dwie piąte obrotu. ++ zgodnie z ruchem wskazówek zegara, -- w drugą stronę, patrząc od prawej.</td></tr><tr><td><code class="notr">D++ D--</code></td><td>Ruchy mieszające: wszystko oprócz górnej ścianki, dwie piąte obrotu. ++ zgodnie z ruchem wskazówek zegara, -- w drugą stronę, patrząc od dołu.</td></tr></table>
+<h2>Square-1</h2><table><tr><th>Litery</th><th>Co to znaczy</th></tr><tr><td><code class="notr">(1,0)</code></td><td>Góra o jeden krok zgodnie z ruchem wskazówek zegara, patrząc z góry. Jeden krok to szerokość jednego małego klocka.</td></tr><tr><td><code class="notr">(0,1)</code></td><td>Dół o jeden krok zgodnie z ruchem wskazówek zegara, patrząc od dołu.</td></tr><tr><td><code class="notr">(3,0) (6,0)</code></td><td>3 kroki to ćwierć obrotu, 6 kroków to pół obrotu.</td></tr><tr><td><code class="notr">(-1,0)</code></td><td>Minus obraca w drugą stronę.</td></tr><tr><td><code class="notr">/</code></td><td>Ukośnik: prawa połowa obraca się o pół obrotu.</td></tr></table>
+<h2>Słowa o kostce wyjaśnione</h2><table><tr><th>Algorytm</th><td>Stała seria obrotów, która robi jedną rzecz, na przykład odwraca jeden klocek. Powtarza się ją z pamięci.</td></tr><tr><th>Notacja</th><td>Litery, które oznaczają obroty: R = prawa ścianka, L = lewa, U = góra, D = dół, F = przód, B = tył. Sama litera to ćwierć obrotu zgodnie z ruchem wskazówek zegara, z ' obracasz w drugą stronę, z 2 to pół obrotu.</td></tr><tr><th>Pomieszaj</th><td>Losowa seria obrotów, która miesza kostkę przed ułożeniem.</td></tr><tr><th>Krzyż</th><td>Pierwszy krok: cztery krawędzie w jednym kolorze wokół jego środka, a każda pasuje też do środka na swojej ściance.</td></tr><tr><th>F2L</th><td>Pierwsze dwie warstwy. Róg i jego krawędź łączy się w parę i wkłada razem, więc dwie dolne warstwy są gotowe za jednym razem.</td></tr><tr><th>OLL</th><td>Jeden algorytm robi całą górną ściankę żółtą. Jest 57 przypadków.</td></tr><tr><th>PLL</th><td>Jeden algorytm przenosi górne klocki na ich miejsca. Po nim kostka jest ułożona. Jest 21 przypadków.</td></tr><tr><th>2-Look OLL</th><td>Zrób górną ściankę żółtą w dwóch łatwiejszych krokach. Tylko 10 algorytmów zamiast 57.</td></tr><tr><th>2-Look PLL</th><td>Przenieś górne klocki na miejsca w dwóch łatwiejszych krokach. Tylko 6 algorytmów zamiast 21.</td></tr><tr><th>CFOP</th><td>Najpopularniejsza szybka metoda: Cross, F2L, OLL, PLL.</td></tr><tr><th>Winter Variation</th><td>Robi górne rogi żółte, gdy wkładasz ostatnią parę F2L. Dla zaawansowanych.</td></tr><tr><th>Summer Variation</th><td>Obraca górne rogi na żółto, gdy wkładasz ostatnią parę F2L przez R U R'. Partner Winter Variation, dla zaawansowanych.</td></tr><tr><th>VHLS</th><td>Ustawia cztery górne krawędzie żółtym do góry podczas wkładania ostatniej pary F2L, więc żółty krzyż masz za darmo. 32 przypadki, dla zaawansowanych.</td></tr><tr><th>VLS</th><td>Układa całą żółtą górę podczas wkładania ostatniej pary F2L, także gdy górne krawędzie są odwrócone. Działa dalej tam, gdzie kończy się Winter Variation. Bardzo duży zestaw, dla ekspertów.</td></tr><tr><th>ZZ</th><td>Metoda szybkiego układania: najpierw obróć dobrze wszystkie krawędzie i zbuduj linię, potem skończ dwie pierwsze warstwy tylko obrotami R, U i L, a na końcu ostatnią warstwę.</td></tr><tr><th>Petrus</th><td>Metoda szybkiego układania: zbuduj mały blok, powiększ go, obróć dobrze krawędzie i skończ tylko obrotami R i U, a na końcu ostatnią warstwę.</td></tr><tr><th>COLL</th><td>Układa górne rogi do końca, gdy żółty krzyż już jest. Dla zaawansowanych.</td></tr><tr><th>OLLCP</th><td>Jak OLL, ale też ustawia górne rogi na miejsca. Dla ekspertów.</td></tr><tr><th>OCLL</th><td>Zmienia cztery górne rogi na żółte, gdy żółty krzyż już jest. 7 przypadków, używane w ZZ przed PLL.</td></tr><tr><th>2GLL</th><td>Układa całą górną warstwę tylko ruchami R i U, gdy jest żółty krzyż i górę da się tak ułożyć. Dla ekspertów.</td></tr><tr><th>COLL jedną ręką</th><td>Znowu 40 przypadków COLL, z algorytmami, które wygodnie wykonuje się jedną ręką. Tylko do układania jedną ręką.</td></tr><tr><th>ZBLL</th><td>Układa całą górną warstwę jednym algorytmem, gdy żółty krzyż już jest. Setki przypadków, dla ekspertów.</td></tr><tr><th>Trigger</th><td>Krótka grupa obrotów, która pojawia się w wielu algorytmach, na przykład R U R' U'.</td></tr><tr><th>Parity</th><td>Sytuacja na kostkach 4x4 i większych, która nie może się zdarzyć na 3x3. Potrzebny jest specjalny algorytm.</td></tr><tr><th>Inspekcja</th><td>Do 15 sekund na obejrzenie kostki, zanim ruszy zegar.</td></tr><tr><th>ao5</th><td>Średnia z 5: twoje ostatnie pięć czasów, bez najlepszego i najgorszego.</td></tr><tr><th>ao12</th><td>Średnia z 12: twoje ostatnie dwanaście czasów, bez najlepszego i najgorszego.</td></tr><tr><th>DNF</th><td>Nieukończone (DNF). To ułożenie się nie liczy.</td></tr><tr><th>+2</th><td>Dwie sekundy kary dodane do czasu, na przykład gdy na końcu kostce brakuje jednego obrotu do ułożenia.</td></tr><tr><th>AUF</th><td>Dopasowanie górnej ścianki: ostatni obrót górnej warstwy, który ustawia wszystko na miejsce.</td></tr><tr><th>Look-ahead</th><td>Szukanie następnych klocków, gdy ręce jeszcze kończą obecny krok, żeby nie trzeba było się zatrzymywać.</td></tr><tr><th>Neutralność kolorów</th><td>Umiejętność zaczynania układania od dowolnego koloru, nie tylko od białego.</td></tr><tr><th>Finger tricks</th><td>Obracanie ścianki pchnięciem jednego palca zamiast całą dłonią. Dzięki temu obroty są szybsze i płynniejsze.</td></tr><tr><th>Roux</th><td>Metoda szybkiego układania: dwa bloki po bokach, potem górne rogi, potem ostatnie sześć krawędzi.</td></tr><tr><th>CMLL</th><td>Krok Roux, który układa cztery górne rogi jednym algorytmem. Są 42 przypadki.</td></tr><tr><th>SBLS</th><td>Ostatnia para drugiego bloku Roux: brakuje jeszcze jednego rogu i jednej krawędzi prawego bloku, a jeden algorytm wkłada oba klocki. Większość osób robi ten krok na wyczucie; zestaw jest dla tych, którzy chcą mieć gotowy każdy przypadek. UF to góra-przód, UB góra-tył, UL góra-lewo, UR góra-prawo, DF dół-przód, DB dół-tył.</td></tr><tr><th>2-Look CMLL</th><td>CMLL w dwóch łatwiejszych krokach: najpierw obróć górne rogi, potem wstaw je na miejsca. Tylko 9 algorytmów zamiast 42.</td></tr><tr><th>CMLL jedną ręką</th><td>Znów 42 przypadki CMLL, z algorytmami wygodnymi do obracania jedną ręką. Tylko do układania jedną ręką.</td></tr><tr><th>LSE</th><td>Ostatni krok Roux: ostatnie sześć krawędzi. Najpierw obróć dobrze wszystkie sześć krawędzi (4a), potem ustaw lewą i prawą krawędź na miejscu (4b), a na koniec dokończ cztery krawędzie środkowego pasa (4c). Krawędź jest odwrócona, gdy jej żółta lub biała naklejka nie patrzy w górę ani w dół. UF to góra z przodu, UB góra z tyłu, UL góra po lewej, UR góra po prawej, DF dół z przodu, DB dół z tyłu.</td></tr><tr><th>EOLR</th><td>Zaawansowany zestaw Roux. Jeden algorytm obraca dobrze ostatnie sześć krawędzi i jednocześnie przenosi lewą i prawą krawędź na dół, gotowe do włożenia ruchem M2. UF to góra z przodu, UB góra z tyłu, UL góra po lewej, UR góra po prawej, DF dół z przodu, DB dół z tyłu.</td></tr><tr><th>Jedną ręką</th><td>Układanie tylko jedną ręką. To osobna konkurencja na zawodach, z algorytmami dobranymi do jednej ręki.</td></tr><tr><th>Bez patrzenia</th><td>Zapamiętaj kostkę, a potem ułóż ją bez patrzenia. Czas zapamiętywania też się liczy.</td></tr><tr><th>Bufor</th><td>W układaniu bez patrzenia: miejsce, przez które przechodzi każda zamiana.</td></tr><tr><th>Para liter</th><td>W układaniu bez patrzenia: dwie litery zamienione w jeden obrazek, żeby łatwiej je zapamiętać.</td></tr><tr><th>Średnia z 3</th><td>Zwykła średnia z trzech ułożeń, używana w niektórych konkurencjach na zawodach.</td></tr><tr><th>Cutoff</th><td>Czas, poniżej którego musisz zejść w pierwszych ułożeniach rundy, żeby móc zrobić resztę.</td></tr><tr><th>Wzór</th><td>Ładny obrazek zrobiony z ułożonej kostki krótką serią obrotów.</td></tr></table>
+<p><a href="../../pl/move-practice/">Ruchy kostki Rubika</a></p></div>
+<p id="pagehead">Notacja kostki Rubika: co znaczą R, U, R’ i inne</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../news/">Wiadomości o kostkach</a><a href="../../pl/buying-guide/">Którą kostkę kupić?</a><a href="../../pl/the-cube/">O kostce</a><a href="../../pl/about/">O nas</a><a href="../../pl/how-we-make-this/">Jak tworzymy stronę</a><a href="../../pl/contact/">Kontakt</a><a href="../../pl/privacy/">Prywatność</a><a href="../../pl/site-notice/">Nota prawna</a></nav><nav aria-label="Ta strona w innych językach"><a href="../../notation/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../de/notation/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../es/notation/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../pt/notation/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../vi/notation/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../hi/notation/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../zh/notation/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../ja/notation/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../fr/notation/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../pl/notation/" hreflang="pl" lang="pl" data-lang="pl" aria-current="page">Polski</a><a href="../../it/notation/" hreflang="it" lang="it" data-lang="it">Italiano</a></nav><nav class="social" aria-label="Media społecznościowe"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Filmy z historyjkami</span></a></nav><p>Za darmo. Bez konta. Bez reklam. Działa bez internetu.</p></footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr" data-tt-page data-tt-path="fr/square-1/vandenbergh/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Après le cours : les mêmes étapes, chacune en un seul regard. À la fin, tu connais l'ordre que suivent les cubeurs rapides et les séries d'algorithmes à…">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/fr/square-1/vandenbergh/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/square-1/vandenbergh/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/square-1/vandenbergh/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/square-1/vandenbergh/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/square-1/vandenbergh/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/square-1/vandenbergh/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/square-1/vandenbergh/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/square-1/vandenbergh/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/square-1/vandenbergh/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/square-1/vandenbergh/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/square-1/vandenbergh/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/square-1/vandenbergh/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/square-1/vandenbergh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Méthode Vandenbergh : cours pas à pas pour le Square-1">
+<meta property="og:description" content="Après le cours : les mêmes étapes, chacune en un seul regard. À la fin, tu connais l'ordre que suivent les cubeurs rapides et les séries d'algorithmes à…">
+<meta property="og:url" content="https://twistmentor.com/fr/square-1/vandenbergh/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Méthode Vandenbergh : cours pas à pas pour le Square-1</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://twistmentor.com/fr/"},{"@type":"ListItem","position":2,"name":"Square-1","item":"https://twistmentor.com/fr/square-1/"},{"@type":"ListItem","position":3,"name":"Méthode Vandenbergh : cours pas à pas pour le Square-1","item":"https://twistmentor.com/fr/square-1/vandenbergh/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/ab12488c/lang/fr.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../fr/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Tu es ici"><a href="../../../fr/">Accueil</a> › <a href="../../../fr/square-1/">Square-1</a> › <span aria-current="page">Méthode Vandenbergh : cours pas à pas pour le Square-1</span></nav><h1>Méthode Vandenbergh : cours pas à pas pour le Square-1</h1><p class="lead">Après le cours : les mêmes étapes, chacune en un seul regard. À la fin, tu connais l'ordre que suivent les cubeurs rapides et les séries d'algorithmes à…</p>
+<p>Le cours Square-1 suit déjà l'ordre que la plupart des cubeurs rapides utilisent : la forme, les coins dans leurs couches, les arêtes dans leurs couches, les coins à leur place, les arêtes à leur place. La méthode Vandenbergh garde cet ordre et fait chaque étape en un seul regard, avec une série d'algorithmes pour chacune.</p><p>Apprends d'abord le cours Square-1. Puis apprends les séries ci-dessous une par une. Chacune remplace une étape du cours où tu répétais le même algorithme plusieurs fois.</p>
+<p><a class="start" href="#step-1-cube-shape">Commencer le cours</a></p>
+<h2>Les étapes</h2><ol><li><a href="#step-1-cube-shape">Forme de cube</a></li><li><a href="#step-2-corners-to-their-layers">Coins dans leurs couches</a></li><li><a href="#step-3-edges-to-their-layers">Arêtes dans leurs couches</a></li><li><a href="#step-4-corners-in-place">Coins à leur place</a></li><li><a href="#step-5-edges-in-place-and-parity">Arêtes à leur place et parité</a></li><li><a href="#step-6-middle-layer-and-layers-swapped">Couche du milieu et couches échangées</a></li></ol>
+<section id="step-1-cube-shape"><h2>Vandenbergh · Étape 1 · Forme de cube</h2>
+<p>Chaque forme a un chemin court pour redevenir un cube. Il y a 170 combinaisons d'une forme du haut et d'une forme du bas, et l'une d'elles est déjà un cube. La série « Forme de cube » a un algorithme pour chacune des 169 autres.</p><p>Commence par les cas qui ont besoin d'un ou deux slashs seulement. Pour les autres, continue avec la méthode du cours. Plus tard, la série « Forme de cube avec parité » redonne la forme d'un cube et, en même temps, évite toute parité à la fin.</p>
+
+</section>
+<section id="step-2-corners-to-their-layers"><h2>Vandenbergh · Étape 2 · Coins dans leurs couches</h2>
+<p>Tous les coins vont dans leurs couches en trois slashs ou moins. La série montre les sept cas, pour que tu puisses le faire sans réfléchir.</p>
+
+</section>
+<section id="step-3-edges-to-their-layers"><h2>Vandenbergh · Étape 3 · Arêtes dans leurs couches</h2>
+<p>Sept cas amènent chaque arête dans sa couche en une seule fois, au lieu d'échanger une paire à la fois.</p>
+
+</section>
+<section id="step-4-corners-in-place"><h2>Vandenbergh · Étape 4 · Coins à leur place</h2>
+<p>Regarde les coins des deux couches en même temps. Huit cas, tous courts, mettent les coins des deux couches à leur place en une seule fois.</p>
+
+</section>
+<section id="step-5-edges-in-place-and-parity"><h2>Vandenbergh · Étape 5 · Arêtes à leur place et parité</h2>
+<p>C'est la plus grande étape. Sans parité, il y a 49 cas, avec un algorithme chacun. Apprends-en quelques-uns à la fois, en commençant par les cas où une couche est déjà résolue.</p><p>Si tu as la parité, utilise d'abord l'un des cinq algorithmes de parité. Ils échangent des arêtes dans une seule couche, donc après, tu es dans l'un des 49 cas.</p>
+
+</section>
+<section id="step-6-middle-layer-and-layers-swapped"><h2>Vandenbergh · Étape 6 · Couche du milieu et couches échangées</h2>
+<p>À la fin, la couche du milieu peut être retournée, ou le haut et le bas peuvent être échangés. Un algorithme court corrige chaque cas.</p>
+
+<ul><li><b>Échanger les couches</b>: <code class="notr">(1,0) / (6,6) / (-1,0)</code></li><li><b>Retourner la couche du milieu</b>: <code class="notr">/ (6,0) / (6,0) / (6,0)</code></li><li><b>Échanger les couches et retourner le milieu</b>: <code class="notr">/ (6,0) / (0,6) / (-1,-5)</code></li></ul>
+</section>
+<h2>Quoi apprendre ensuite</h2><ul class="links"><li><a href="../../../fr/algs/square-1-co/">Square-1 Coins dans leurs couches</a></li><li><a href="../../../fr/algs/square-1-cs/">Square-1 Forme de cube</a></li></ul></div>
+<p id="pagehead">Méthode Vandenbergh : cours pas à pas pour le Square-1</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Actus du cube</a><a href="../../../fr/buying-guide/">Quel cube acheter ?</a><a href="../../../fr/the-cube/">À propos du cube</a><a href="../../../fr/about/">À propos</a><a href="../../../fr/how-we-make-this/">Comment nous faisons le site</a><a href="../../../fr/contact/">Contact</a><a href="../../../fr/privacy/">Confidentialité</a><a href="../../../fr/site-notice/">Mentions légales</a></nav><nav aria-label="Cette page dans d'autres langues"><a href="../../../square-1/vandenbergh/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/square-1/vandenbergh/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/square-1/vandenbergh/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/square-1/vandenbergh/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/square-1/vandenbergh/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/square-1/vandenbergh/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/square-1/vandenbergh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/square-1/vandenbergh/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/square-1/vandenbergh/" hreflang="fr" lang="fr" data-lang="fr" aria-current="page">Français</a><a href="../../../pl/square-1/vandenbergh/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../it/square-1/vandenbergh/" hreflang="it" lang="it" data-lang="it">Italiano</a></nav><nav class="social" aria-label="Réseaux sociaux"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Histoires en vidéo</span></a></nav><p>Gratuit. Sans compte. Sans pub. Marche sans internet.</p></footer>
+</body>
+</html>

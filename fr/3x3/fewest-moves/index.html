@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr" data-tt-page data-tt-path="fr/3x3/fewest-moves/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Pas de chrono : trouve la solution la plus courte possible. Un casse-tête pour ceux qui aiment réfléchir.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/fr/3x3/fewest-moves/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/fewest-moves/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/fewest-moves/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/fewest-moves/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/fewest-moves/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/fewest-moves/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/fewest-moves/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/fewest-moves/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/fewest-moves/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/fewest-moves/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/fewest-moves/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/fewest-moves/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/fewest-moves/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Fewest Moves (FMC) : cours pas à pas pour le Rubik's Cube">
+<meta property="og:description" content="Pas de chrono : trouve la solution la plus courte possible. Un casse-tête pour ceux qui aiment réfléchir.">
+<meta property="og:url" content="https://twistmentor.com/fr/3x3/fewest-moves/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Fewest Moves (FMC) : cours pas à pas pour le Rubik's Cube</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://twistmentor.com/fr/"},{"@type":"ListItem","position":2,"name":"Rubik's Cube (3x3)","item":"https://twistmentor.com/fr/3x3/"},{"@type":"ListItem","position":3,"name":"Fewest Moves (FMC) : cours pas à pas pour le Rubik's Cube","item":"https://twistmentor.com/fr/3x3/fewest-moves/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/ab12488c/lang/fr.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../fr/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Tu es ici"><a href="../../../fr/">Accueil</a> › <a href="../../../fr/3x3/">Rubik's Cube (3x3)</a> › <span aria-current="page">Fewest Moves (FMC) : cours pas à pas pour le Rubik's Cube</span></nav><h1>Fewest Moves (FMC) : cours pas à pas pour le Rubik's Cube</h1><p class="lead">Pas de chrono : trouve la solution la plus courte possible. Un casse-tête pour ceux qui aiment réfléchir.</p>
+<p>En Fewest Moves (le moins de mouvements possible), ta vitesse ne compte pas. Tu reçois un mélange et tu essaies de trouver la solution la plus courte possible. En compétition, tu as une heure, un stylo, du papier et jusqu'à trois cubes.</p><p>Il n'y a pas de méthode fixe. Tu essaies des choses, tu gardes celles qui marchent et tu notes tout. C'est donc un casse-tête pour ceux qui aiment réfléchir plus que pour les mains rapides.</p>
+<p><a class="start" href="#step-1-rules">Commencer le cours</a></p>
+<h2>Les étapes</h2><ol><li><a href="#step-1-rules">Les règles</a></li><li><a href="#step-2-start-with-what-you-know">Commence avec ce que tu sais</a></li><li><a href="#step-3-blocks">Les blocs</a></li><li><a href="#step-4-inverse-scramble">Le mélange inverse</a></li><li><a href="#step-5-insertions">Les insertions</a></li><li><a href="#step-6-tips">Conseils</a></li></ol>
+<section id="step-1-rules"><h2>Fewest Moves · Étape 1 · Les règles</h2>
+<p>Tout le monde reçoit le même mélange sur une feuille de papier. Tu peux utiliser jusqu'à trois cubes et des autocollants de couleur pour marquer des pièces. Au bout d'une heure, tu écris ta solution sur la feuille. Elle peut avoir 80 mouvements au maximum.</p><p>Ta solution doit vraiment résoudre le cube. Un seul mauvais mouvement et l'essai ne compte pas, alors vérifie-la bien avant la fin du temps.</p><p>Tu n'as pas le droit de simplement défaire le mélange, et aucune partie de ta solution ne doit être prise dans le mélange.</p><p>Chaque mouvement d'une face compte pour un mouvement, et un demi-tour comme R2 compte aussi pour un. Les mouvements de la couche du milieu comme M ne sont pas permis. Tourner tout le cube (x, y, z) est permis et ne compte pas comme mouvement.</p>
+
+</section>
+<section id="step-2-start-with-what-you-know"><h2>Fewest Moves · Étape 2 · Commence avec ce que tu sais</h2>
+<p>Le plus facile pour commencer, c'est ta méthode habituelle, faite avec le plus grand soin. Une résolution rapide normale demande environ 60 mouvements. Avec une heure entière pour réfléchir, tu peux faire bien mieux.</p><p>Essaie une autre couleur pour la croix si elle est plus courte. Essaie plusieurs ordres pour les paires et regarde quel cas de la dernière couche chacun te laisse. Perdre quelques mouvements pour un cas court à la dernière couche, ou même pour sauter une étape, en vaut souvent la peine.</p><p>Note chaque essai : les mouvements de la croix et des paires, un petit dessin du cas de la dernière couche et le nombre de mouvements. Au bout d'une heure, tu ne te souviendras plus de ce que tu as essayé.</p>
+
+</section>
+<section id="step-3-blocks"><h2>Fewest Moves · Étape 3 · Les blocs</h2>
+<p>Les bons cubeurs en Fewest Moves ne font pas une croix. Ils construisent des blocs : des groupes de pièces qui vont déjà ensemble.</p><p>Commence par un petit carré de quatre pièces (1x2x2). Réunis-le avec son arête et son centre pour faire un bloc 2x2x2. Agrandis-le en un bloc 2x2x3, puis jusqu'aux deux premières couches.</p><p>Regarde d'abord le mélange : parfois, une paire ou un bloc est déjà là. Profiter de ce genre de chance est une grande partie du jeu.</p>
+
+</section>
+<section id="step-4-inverse-scramble"><h2>Fewest Moves · Étape 4 · Le mélange inverse</h2>
+<p>L'inverse d'un mélange, c'est le mélange lu à l'envers, avec chaque mouvement inversé. L'inverse de R' U' F D est D' F' U R.</p><p>Voici l'astuce. Fais le mélange inverse sur un cube résolu et trouve une solution pour ça. Puis lis ta solution à l'envers avec chaque mouvement inversé : c'est une solution pour le vrai mélange.</p><p>Tu as donc deux mélanges au lieu d'un, et deux chances d'avoir un bon début. Si le mélange normal ne te donne rien de bon, essaie l'inverse.</p><p>L'exemple montre seulement ce que veut dire « inverse » : le cube montre le mélange, et son inverse le défait. En compétition, tu n'as pas le droit de simplement défaire le mélange.</p>
+
+<ul><li><b>Le mélange et son inverse</b>: <code class="notr">D' F' U R</code> · Le cube montre le mélange R' U' F D. Son inverse D' F' U R le défait : lis le mélange à l'envers et tourne chaque mouvement dans l'autre sens.</li></ul>
+</section>
+<section id="step-5-insertions"><h2>Fewest Moves · Étape 5 · Les insertions</h2>
+<p>Souvent, tu obtiens une solution qui résout tout sauf trois pièces. Une presque-solution comme ça s'appelle un squelette. Tu pourrais résoudre les trois dernières pièces à la fin, mais il y a mieux.</p><p>Un algorithme qui ne déplace que trois pièces peut être placé au milieu de ton squelette, n'importe où. Parcours le squelette mouvement par mouvement et cherche l'endroit où les trois pièces sont exactement là où il faut. Marque-les avec des autocollants pour pouvoir les suivre.</p><p>Au bon endroit, des mouvements de l'algorithme s'annulent souvent avec des mouvements du squelette, et toute la solution devient plus courte. Les insertions sont presque toujours mieux que d'ajouter l'algorithme à la fin.</p><p>Les algorithmes courts qui ne déplacent que trois pièces marchent le mieux. Les exemples sont un algorithme de six mouvements avec trois autres façons d'appliquer la même idée, et un de huit mouvements pour les coins. Tu apprendras à construire toi-même ces algorithmes de huit mouvements dans le cours de 3-style.</p>
+
+<ul><li><b>Un cycle de 3 en six mouvements</b>: <code class="notr">R' L F2 R L' U2</code> · Déplace seulement trois arêtes : bas-avant → haut-arrière → haut-avant → bas-avant.</li><li><b>Variante 2</b>: <code class="notr">R' F2 R L' U2 L</code> · Déplace seulement trois arêtes : bas-avant → haut-arrière → haut-avant → bas-avant.</li><li><b>Variante 3</b>: <code class="notr">L F2 L' R U2 R'</code> · Déplace seulement trois arêtes : bas-avant → haut-arrière → haut-avant → bas-avant.</li><li><b>Variante 4</b>: <code class="notr">F2 R L' U2 R' L</code> · Déplace seulement trois arêtes : bas-avant → haut-arrière → haut-avant → bas-avant.</li><li><b>Cycle de 3 coins en huit mouvements</b>: <code class="notr">R' D' R U' R' D R U</code> · Déplace seulement trois coins : haut-avant-gauche → bas-avant-droite → haut-avant-droite → haut-avant-gauche.</li></ul>
+</section>
+<section id="step-6-tips"><h2>Fewest Moves · Étape 6 · Conseils</h2>
+<p>Continue à essayer des choses différentes. Même si tu trouves un moyen de sauter une étape, il y a peut-être plus court.</p><p>Utilise tous tes cubes : laisses-en un dans une position à laquelle tu veux revenir.</p><p>Garde du temps à la fin pour vérifier ta solution sur un cube résolu, mouvement par mouvement, et pour l'écrire proprement.</p><p>Amuse-toi. Certaines des meilleures solutions viennent de mouvements bizarres qui rendent l'étape suivante plus facile.</p>
+
+</section></div>
+<p id="pagehead">Fewest Moves (FMC) : cours pas à pas pour le Rubik's Cube</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Actus du cube</a><a href="../../../fr/buying-guide/">Quel cube acheter ?</a><a href="../../../fr/the-cube/">À propos du cube</a><a href="../../../fr/about/">À propos</a><a href="../../../fr/how-we-make-this/">Comment nous faisons le site</a><a href="../../../fr/contact/">Contact</a><a href="../../../fr/privacy/">Confidentialité</a><a href="../../../fr/site-notice/">Mentions légales</a></nav><nav aria-label="Cette page dans d'autres langues"><a href="../../../3x3/fewest-moves/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/fewest-moves/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/fewest-moves/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/fewest-moves/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/fewest-moves/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/fewest-moves/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/fewest-moves/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/fewest-moves/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/fewest-moves/" hreflang="fr" lang="fr" data-lang="fr" aria-current="page">Français</a><a href="../../../pl/3x3/fewest-moves/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../it/3x3/fewest-moves/" hreflang="it" lang="it" data-lang="it">Italiano</a></nav><nav class="social" aria-label="Réseaux sociaux"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Histoires en vidéo</span></a></nav><p>Gratuit. Sans compte. Sans pub. Marche sans internet.</p></footer>
+</body>
+</html>

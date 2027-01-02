@@ -88,7 +88,7 @@ for (const set of window.ALG_SETS.concat(window.MORE_SETS).filter((s) => s.puzzl
 }
 
 // 5
-const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'], L = {};
+const LANGS = ['de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it'], L = {};
 for (const l of LANGS) { const s = fs.readFileSync(dir + '/lang/' + l + '.js', 'utf8'); L[l] = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); }
 // as i18n.js does: "A · B" is translated part by part, "Step 3" through the pattern "Step {1}"
 const has = (d, s) => !!d[s] || (/^Step \d+$/.test(s) && !!d['Step {1}']) || (s.includes(' · ') && s.split(' · ').slice(1).every((x) => has(d, x))) // the first part is the course name, a name like Vandenbergh may stay;

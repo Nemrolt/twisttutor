@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl" data-tt-page data-tt-path="pl/3x3/heise/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Żadnych algorytmów: planujesz każdy ruch. Bardzo mało ruchów, ale trudno to robić szybko. Na koniec umiesz ułożyć kostkę w około 40 ruchach, samym myśleniem.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/pl/3x3/heise/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/heise/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/heise/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/heise/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/heise/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/heise/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/heise/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/heise/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/heise/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/heise/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/heise/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/heise/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/heise/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Metoda Heise: kurs krok po kroku na kostkę Rubika - TwistMentor">
+<meta property="og:description" content="Żadnych algorytmów: planujesz każdy ruch. Bardzo mało ruchów, ale trudno to robić szybko. Na koniec umiesz ułożyć kostkę w około 40 ruchach, samym myśleniem.">
+<meta property="og:url" content="https://twistmentor.com/pl/3x3/heise/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Metoda Heise: kurs krok po kroku na kostkę Rubika - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://twistmentor.com/pl/"},{"@type":"ListItem","position":2,"name":"Kostka Rubika (3x3)","item":"https://twistmentor.com/pl/3x3/"},{"@type":"ListItem","position":3,"name":"Metoda Heise: kurs krok po kroku na kostkę Rubika","item":"https://twistmentor.com/pl/3x3/heise/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-ext-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-ext-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-ext-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/941f52fa/lang/pl.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../pl/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Jesteś tutaj"><a href="../../../pl/">Start</a> › <a href="../../../pl/3x3/">Kostka Rubika (3x3)</a> › <span aria-current="page">Metoda Heise: kurs krok po kroku na kostkę Rubika</span></nav><h1>Metoda Heise: kurs krok po kroku na kostkę Rubika</h1><p class="lead">Żadnych algorytmów: planujesz każdy ruch. Bardzo mało ruchów, ale trudno to robić szybko. Na koniec umiesz ułożyć kostkę w około 40 ruchach, samym myśleniem.</p>
+<p>Nazwa metody Heise pochodzi od speedcubera, który opublikował ją w 2003 roku. Nie ma w niej żadnych algorytmów: w każdym kroku trzeba myśleć. W zamian potrzebuje bardzo mało ruchów, około 40 albo nawet mniej. Dlatego jest lubiana w układaniu na najmniejszą liczbę ruchów, gdzie próbujesz ułożyć kostkę jak najmniejszą liczbą ruchów.</p><p>Ponieważ trzeba zaplanować każdy ruch, trudno osiągnąć nią bardzo szybkie czasy. Pasuje do osób, które lubią zagadki i chcą naprawdę zrozumieć, jak działa kostka. Dla początkujących trzeci krok może być z początku trudny: nie spiesz się.</p><p>Najpierw musisz znać litery ruchów i umieć ułożyć kostkę jakąś metodą.</p>
+<p><a class="start" href="#step-1-plan">Zacznij kurs</a></p>
+<h2>Kroki</h2><ol><li><a href="#step-1-plan">Plan</a></li><li><a href="#step-2-four-squares">Cztery kwadraty</a></li><li><a href="#step-3-join-the-squares-and-fix-the-edges">Połącz kwadraty i popraw krawędzie</a></li><li><a href="#step-4-five-edges-and-two-corners">Pięć krawędzi i dwa rogi</a></li><li><a href="#step-5-commutators">Komutatory</a></li><li><a href="#step-6-last-three-corners">Trzy ostatnie rogi</a></li></ol>
+<section id="step-1-plan"><h2>Heise · Krok 1 · Plan</h2>
+<p>Ułożenie metodą Heise ma sześć kroków, a pierwszy to plan. Zbuduj cztery kwadraty. Połącz kwadraty i obróć wolne krawędzie właściwą stroną. Ułóż pięć ostatnich krawędzi i dwa rogi. Ułóż trzy ostatnie rogi komutatorem, czyli krótkim wzorem ruchów, którego się tu nauczysz.</p><p>Po drugim kroku kostka wygląda jak dwie pierwsze warstwy CFOP, w których brakuje jednej pary róg–krawędź. Od tej chwili pracujesz naraz tylko na kilku klockach.</p>
+
+</section>
+<section id="step-2-four-squares"><h2>Heise · Krok 2 · Cztery kwadraty</h2>
+<p>Kwadrat to blok 2 x 2 x 1 klocek. Zbuduj cztery, jeden po drugim, i umieszczaj każdy tam, gdzie nie przeszkadza następnemu.</p><p>Niespodzianka: kwadraty nie muszą jeszcze pasować do siebie kolorami. Dzięki temu możesz brać klocki, które już leżą razem, bez względu na ich kolor. Później obrócisz kwadraty na właściwe miejsca.</p><p>Dwie zasady. Po pierwsze, wszystkie cztery kwadraty muszą mieć jeden wspólny kolor. Jako kolor ostatniej warstwy wybierz ten, którego nie ma na żadnym z nich. Po drugie, jeden kwadrat musi być kwadratem wewnętrznym: dwa środki i krawędź między nimi. Pozostałe trzy to kwadraty zewnętrzne: środek, dwie krawędzie i róg.</p><p>Tu nie ma algorytmu. Szukaj par klocków, które już leżą obok siebie, i rozbudowuj je w kwadraty.</p>
+
+</section>
+<section id="step-3-join-the-squares-and-fix-the-edges"><h2>Heise · Krok 3 · Połącz kwadraty i popraw krawędzie</h2>
+<p>Jeśli krok 2 się udał, możesz teraz obrócić każdy kwadrat na jego właściwe miejsce. Wtedy kostka ma dwie pierwsze warstwy oprócz jednego rogu i jego krawędzi. Trzymaj ją z kolorem ostatniej warstwy na górze, a brakującą parą z przodu po prawej.</p><p>Teraz spójrz na pięć wolnych krawędzi: cztery górne i krawędź do slotu z przodu po prawej. W kroku 4 ułożysz je samymi ruchami R i U. Uda się to tylko wtedy, gdy żadna krawędź nie jest odwrócona. Krawędź jest odwrócona (zła), jeśli samymi ruchami R i U nie da się jej doprowadzić na miejsce dobrze obróconej.</p><p>Widać to bez obracania: spójrz na naklejkę krawędzi w kolorze góry (przednia prawa krawędź nie ma koloru góry, więc weź jej naklejkę w kolorze przedniej ścianki). Na górze krawędź jest dobra, jeśli ta naklejka patrzy w górę. W przednim prawym slocie jest dobra, jeśli ta naklejka patrzy do przodu.</p><p>Aby naprawić złe krawędzie, używaj obrotów przodu o 90°. Jeśli krawędź w przednim prawym slocie jest zła, obracaj górę, aż zła krawędź będzie na górze po prawej, i zrób F' U F: to zamienia te dwie krawędzie i obie stają się dobre. Jeśli przednia prawa krawędź jest dobra, obracaj górę, aż dwie złe krawędzie będą na górze z przodu i na górze po prawej, i zrób F R' F' R: to odwraca tylko te dwie. Jeśli dwie złe krawędzie na górze leżą naprzeciw siebie, zrób F' U F z jedną z nich na górze po prawej; teraz przednia prawa krawędź jest zła, więc dalej jak wyżej. Liczba złych krawędzi jest zawsze parzysta.</p><p>Na początku łącz kwadraty i poprawiaj krawędzie po kolei. Później zobaczysz, że ruchy łączące kwadraty też odwracają krawędzie i można robić obie rzeczy naraz.</p>
+
+<ul><li><b>Złe krawędzie: góra-prawo, przód-prawo</b>: <code class="notr">F' U F</code></li><li><b>Złe krawędzie: góra-przód, góra-prawo</b>: <code class="notr">F R' F' R</code></li></ul>
+</section>
+<section id="step-4-five-edges-and-two-corners"><h2>Heise · Krok 4 · Pięć krawędzi i dwa rogi</h2>
+<p>Teraz ułóż pięć wolnych krawędzi samymi ruchami R i U. Rogi na razie się nie liczą.</p><p>Łatwy sposób: najpierw włóż przednią prawą krawędź. Obracaj górę, aż ta krawędź będzie na górze z tyłu, po lewej albo z przodu, a potem zrób R U R', R U2 R' lub R U' R'. R podnosi pusty slot, obrót góry przynosi nad niego krawędź, a R' wkłada ją na miejsce. Reszta dwóch pierwszych warstw zostaje bez zmian.</p><p>Potem cztery górne krawędzie. Obracaj górę, aż dokładnie jedna z nich będzie pasować do swojej ścianki, trzymaj kostkę tak, aby ta krawędź była z tyłu, i zrób jeden z dwóch przypadków poniżej. Jeśli żaden obrót góry nie daje dokładnie jednej dobrej krawędzi, zrób jeden z przypadków z dowolnej strony i spójrz jeszcze raz.</p><p>Gdy krawędzie są gotowe, zostaje pięć rogów: cztery górne i przedni prawy dolny róg. Ułóż dwa z nich cyklami 3 rogów (następny krok) i pilnuj tylko tych dwóch. Trzy ostatnie rogi to ostatni krok.</p><p>Eksperci układają dwa rogi razem z krawędziami, trzymając każdy róg połączony z jego krawędzią jako jeden długi klocek. To trudne, więc zacznij od samych krawędzi.</p>
+
+<ul><li><b>Trzy krawędzie krążą zgodnie z ruchem wskazówek zegara (Ua)</b>: <code class="notr">R U' R U R U R U' R' U' R2</code></li><li><b>Trzy krawędzie krążą przeciwnie do ruchu wskazówek zegara (Ub)</b>: <code class="notr">R2 U R U R' U' R' U' R' U R'</code></li></ul>
+</section>
+<section id="step-5-commutators"><h2>Heise · Krok 5 · Komutatory</h2>
+<p>Komutator rusza tylko trzy klocki i zostawia całą resztę w spokoju. Ma kształt X Y X' Y'. X i Y to dwie krótkie serie ruchów. X' to X wykonane od tyłu, Y' to Y wykonane od tyłu.</p><p>Jak zbudować komutator dla trzech rogów: znajdź ściankę z dokładnie dwoma nieułożonymi rogami, gdzie jeden z nich musi tylko przejść na drugie miejsce na tej ściance. Powiedzmy, że to dolna ścianka. X wyjmuje ten róg z dołu i przynosi na jego miejsce właściwy róg z góry (3 ruchy, np. F' U F). Y obraca dół tak, żeby pod luką czekało inne miejsce. X' wkłada pierwszy róg z powrotem na to miejsce. Y' obraca dół z powrotem.</p><p>X dotyka dołu tylko w jednym miejscu rogu, a Y obraca tylko dół. Dlatego na koniec przesuwają się tylko trzy rogi, w miejscach, gdzie te ruchy się spotykają.</p><p>Jeśli rogi nie leżą w dobrym miejscu, najpierw obróć jedną lub dwie ścianki, żeby je tam przenieść (przygotowanie). Zrób komutator, a potem cofnij przygotowanie. To się nazywa koniugat. Pokazują go ostatnie przykłady.</p>
+
+<ul><li><b>Cykl 3 rogów: X = F' U F, Y = D</b>: <code class="notr">F' U F D F' U' F D'</code></li><li><b>Inny cykl 3 rogów: X = R U R', Y = D'</b>: <code class="notr">R U R' D' R U' R' D</code></li><li><b>Z pół obrotu: X = R U2 R', Y = D'</b>: <code class="notr">R U2 R' D' R U2' R' D</code></li><li><b>Z przygotowaniem (koniugat): najpierw R2, potem komutator, potem R2 z powrotem</b>: <code class="notr">R2' R U2 R' D' R U2' R' D R2</code> · Dwa pierwsze ruchy, R2' i R, razem to jeden R'.</li><li><b>Inny koniugat: R2, komutator z D2, R2 z powrotem</b>: <code class="notr">R2' R U R' D2 R U' R' D2 R2</code> · Dwa pierwsze ruchy, R2' i R, razem to jeden R'.</li></ul>
+</section>
+<section id="step-6-last-three-corners"><h2>Heise · Krok 6 · Trzy ostatnie rogi</h2>
+<p>Zostały tylko trzy rogi. Zawsze są w jednej z dwóch sytuacji.</p><p>Nie są na swoich miejscach: użyj jednego cyklu 3 rogów, w razie potrzeby z przygotowaniem. To zawsze działa, bo taki cykl może przesunąć dowolne trzy rogi.</p><p>Są na swoich miejscach, ale obrócone: użyj obracania rogów. To też komutator. X obraca róg A w miejscu i może pomieszać wszystko oprócz ścianki, na której są A i B. Y obraca tę ściankę tak, że B zajmuje miejsce A. X' obraca B w drugą stronę, a Y' obraca ściankę z powrotem. Dwa rogi zawsze obracają się w przeciwne strony. Jeśli wszystkie trzy są obrócone w tę samą stronę, najpierw obróć dwa z nich: wtedy zostaną dwa rogi obrócone w przeciwne strony i jeszcze jedno obrócenie to skończy.</p><p>Z przygotowaniem z najwyżej dwóch ruchów te komutatory kończą każde ustawienie trzech rogów. Wykonaj każdy przykład raz powoli, a potem spróbuj znaleźć własne komutatory.</p>
+
+<ul><li><b>Obróć dwa rogi: X = R B' R' U' B' U, Y = F</b>: <code class="notr">R B' R' U' B' U F U' B U R B R' F'</code></li><li><b>Obróć dwa rogi: Y = F2</b>: <code class="notr">R B' R' U' B' U F2 U' B U R B R' F2'</code></li><li><b>Obróć dwa rogi z przygotowaniem: najpierw R', na końcu R</b>: <code class="notr">R' R B' R' U' B' U F2 U' B U R B R' F2' R</code> · Przygotowanie R' i pierwsze R z X znoszą się nawzajem, więc w praktyce zaczynasz od B'.</li></ul>
+</section>
+<h2>Czego uczyć się dalej</h2><ul class="links"><li><a href="../../../pl/3x3/fewest-moves/">Najmniejsza liczba ruchów (FMC)</a></li></ul></div>
+<p id="pagehead">Metoda Heise: kurs krok po kroku na kostkę Rubika</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Wiadomości o kostkach</a><a href="../../../pl/buying-guide/">Którą kostkę kupić?</a><a href="../../../pl/the-cube/">O kostce</a><a href="../../../pl/about/">O nas</a><a href="../../../pl/how-we-make-this/">Jak tworzymy stronę</a><a href="../../../pl/contact/">Kontakt</a><a href="../../../pl/privacy/">Prywatność</a><a href="../../../pl/site-notice/">Nota prawna</a></nav><nav aria-label="Ta strona w innych językach"><a href="../../../3x3/heise/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/heise/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/heise/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/heise/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/heise/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/heise/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/heise/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/heise/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/heise/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../pl/3x3/heise/" hreflang="pl" lang="pl" data-lang="pl" aria-current="page">Polski</a><a href="../../../it/3x3/heise/" hreflang="it" lang="it" data-lang="it">Italiano</a></nav><nav class="social" aria-label="Media społecznościowe"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Filmy z historyjkami</span></a></nav><p>Za darmo. Bez konta. Bez reklam. Działa bez internetu.</p></footer>
+</body>
+</html>

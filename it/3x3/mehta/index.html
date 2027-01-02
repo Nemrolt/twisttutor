@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it" data-tt-page data-tt-path="it/3x3/mehta/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Quasi tutto algoritmi: pensa meno, gira di più. Non giri mai tutto il cubo. Alla fine sai fare una risoluzione Mehta completa nel modo per principianti, con…">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/it/3x3/mehta/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/mehta/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/mehta/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/mehta/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/mehta/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/mehta/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/mehta/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/mehta/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/mehta/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/mehta/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/mehta/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/mehta/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/mehta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Metodo Mehta: corso passo dopo passo per il cubo di Rubik">
+<meta property="og:description" content="Quasi tutto algoritmi: pensa meno, gira di più. Non giri mai tutto il cubo. Alla fine sai fare una risoluzione Mehta completa nel modo per principianti, con…">
+<meta property="og:url" content="https://twistmentor.com/it/3x3/mehta/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Metodo Mehta: corso passo dopo passo per il cubo di Rubik</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://twistmentor.com/it/"},{"@type":"ListItem","position":2,"name":"il cubo di Rubik (3x3)","item":"https://twistmentor.com/it/3x3/"},{"@type":"ListItem","position":3,"name":"Metodo Mehta: corso passo dopo passo per il cubo di Rubik","item":"https://twistmentor.com/it/3x3/mehta/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/48065993/lang/it.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../it/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Sei qui"><a href="../../../it/">Home</a> › <a href="../../../it/3x3/">il cubo di Rubik (3x3)</a> › <span aria-current="page">Metodo Mehta: corso passo dopo passo per il cubo di Rubik</span></nav><h1>Metodo Mehta: corso passo dopo passo per il cubo di Rubik</h1><p class="lead">Quasi tutto algoritmi: pensa meno, gira di più. Non giri mai tutto il cubo. Alla fine sai fare una risoluzione Mehta completa nel modo per principianti, con…</p>
+<p>Mehta è un metodo di velocità del 2020, che prende il nome dallo speedcuber che l'ha inventato. Usa algoritmi per quasi tutta la risoluzione. Gli algoritmi si possono imparare a memoria e girare molto in fretta, quindi l'idea è pensare meno e girare di più.</p><p>Richiede più o meno gli stessi pochi giri di Roux (da 45 a 50) e meno di CFOP. Durante una risoluzione non giri mai tutto il cubo.</p><p>Il metodo completo ha molto più di 100 algoritmi. Questo corso insegna il modo per principianti, con circa 20 algoritmi corti. Molti sono gli stessi dell'ultimo strato di CFOP, quindi se conosci un po' di CFOP sei già a metà strada. Prima di iniziare devi conoscere le lettere dei giri.</p>
+<p><a class="start" href="#step-1-plan">Inizia il corso</a></p>
+<h2>I passi</h2><ol><li><a href="#step-1-plan">Il piano</a></li><li><a href="#step-2-first-block">Il primo blocco</a></li><li><a href="#step-3-belt">La cintura</a></li><li><a href="#step-4-turn-all-edges-the-right-way">Gira tutti gli spigoli nel verso giusto</a></li><li><a href="#step-5-last-two-bottom-corners">Gli ultimi due angoli in basso</a></li><li><a href="#step-6-top-corners">Gli angoli in alto</a></li><li><a href="#step-7-bottom-right-edge">Lo spigolo in basso a destra</a></li><li><a href="#step-8-top-edges">Gli spigoli in alto</a></li></ol>
+<section id="step-1-plan"><h2>Mehta · Passo 1 · Il piano</h2>
+<p>Una risoluzione Mehta va così. Prima un blocco di 1 x 2 x 3 pezzi in basso a sinistra. Poi i quattro spigoli dello strato centrale, chiamato la cintura. Poi tutti gli spigoli vengono girati nel verso giusto. Dopo arrivano gli ultimi due angoli in basso, gli angoli in alto, l'ultimo spigolo in basso e gli spigoli in alto.</p><p>I primi due passi si fanno ragionando, come in Roux. Dal terzo passo in poi si fa quasi tutto con gli algoritmi.</p><p>Tieni il cubo sempre allo stesso modo: il blocco in basso a sinistra. Non devi mai capovolgere il cubo.</p>
+
+</section>
+<section id="step-2-first-block"><h2>Mehta · Passo 2 · Il primo blocco</h2>
+<p>Costruisci un blocco di 1 x 2 x 3 pezzi nello strato inferiore, a sinistra. È formato dal centro in basso, dai tre spigoli in basso davanti, in basso a sinistra e in basso dietro, e dai due angoli in basso a sinistra.</p><p>È uguale al primo blocco di Roux, solo che è sdraiato in basso invece di stare in piedi a sinistra. Quasi sempre puoi costruirlo con la faccia destra (R), quella in alto (U), quella in basso (D) e quella davanti (F).</p><p>Per questo passo non c'è un algoritmo. Comincia con uno spigolo e un angolo che sono già vicini e aggiungi gli altri pezzi uno alla volta. I bravi solutori pianificano tutto il blocco durante i 15 secondi di ispezione.</p>
+
+</section>
+<section id="step-3-belt"><h2>Mehta · Passo 3 · La cintura</h2>
+<p>Ora inserisci i quattro spigoli dello strato centrale: davanti a sinistra, dietro a sinistra, davanti a destra e dietro a destra. Ogni spigolo deve combaciare con i due centri che ha accanto.</p><p>Usa R e U per mettere uno spigolo in uno slot a destra. Per arrivare a uno slot a sinistra usa u: un giro dei due strati in alto insieme. Porta uno slot di sinistra sul lato destro, dove R e U possono riempirlo. Poi u' lo riporta indietro.</p><p>Siccome u gira anche lo strato centrale, alla fine la cintura può restare girata rispetto allo strato inferiore. Va bene così. La cintura deve solo combaciare con i suoi centri. La allinei alla fine della risoluzione.</p><p>Anche qui non c'è un algoritmo. Prendi prima lo spigolo più facile: spesso ce n'è già uno al suo posto.</p>
+
+</section>
+<section id="step-4-turn-all-edges-the-right-way"><h2>Mehta · Passo 4 · Gira tutti gli spigoli nel verso giusto</h2>
+<p>Cinque spigoli non sono ancora risolti: i quattro spigoli in alto e lo spigolo in basso a destra. Ora giri tutti e cinque nel verso giusto, senza ancora portarli al loro posto.</p><p>Uno spigolo può essere capovolto: anche al suo posto mostrerebbe i colori al contrario. Uno spigolo così si chiama cattivo. Controlla ognuno dei cinque: se il suo adesivo in alto (o, per lo spigolo in basso a destra, quello in basso) ha il colore del centro in alto o in basso, è buono. Se quell'adesivo ha il colore del centro sinistro o destro, è cattivo. Se ha il colore del centro davanti o dietro, guarda il suo altro adesivo: se quello ha il colore di sopra o di sotto, lo spigolo è cattivo, altrimenti è buono.</p><p>Ci sono sempre 0, 2 o 4 spigoli cattivi. Trova il tuo caso qui sotto e prima gira la faccia in alto finché gli spigoli cattivi sono dove mostra l'immagine. f è un giro dei due strati davanti insieme. S è lo strato centrale tra davanti e dietro, si gira come F.</p><p>Tutti questi algoritmi lasciano al loro posto il primo blocco e la cintura.</p>
+
+<ul><li><b>Due spigoli cattivi: in alto davanti, in alto dietro</b>: <code class="notr">F R U R' U' F'</code></li><li><b>Due spigoli cattivi: in alto davanti, in alto a destra</b>: <code class="notr">F U R U' R' F'</code></li><li><b>Due spigoli cattivi: in alto a sinistra, in alto dietro</b>: <code class="notr">f R U R' U' f'</code></li><li><b>Due spigoli cattivi: in alto davanti, in basso a destra</b>: <code class="notr">R' F R2 F' R'</code></li><li><b>Quattro spigoli cattivi: in alto davanti, in alto dietro, in alto a destra, in basso a destra</b>: <code class="notr">S' U S</code></li><li><b>Quattro spigoli cattivi: in alto davanti, in alto a sinistra, in alto dietro, in alto a destra</b>: <code class="notr">R2 U2 R2 S' U S</code></li></ul>
+</section>
+<section id="step-5-last-two-bottom-corners"><h2>Mehta · Passo 5 · Gli ultimi due angoli in basso</h2>
+<p>Ora finisci lo strato inferiore: inserisci l'angolo in basso davanti a destra e l'angolo in basso dietro a destra. Lo spigolo in basso a destra per ora non conta.</p><p>Fallo con quattro passi di ragionamento. Prima gira la faccia in basso (D') in modo che il posto vuoto dell'angolo dietro arrivi davanti a destra. Poi metti in quel posto l'angolo dietro a destra, come se lì fosse risolto. Mentre lo fai, lo spigolo davanti a destra della cintura può uscire: ignoralo.</p><p>Rimetti a posto la faccia in basso (D). L'angolo dietro ora è al suo posto. Per ultimo, unisci l'angolo davanti a destra con lo spigolo davanti a destra nello strato in alto, come li accoppi in CFOP, e inserisci la coppia. Per questo usa solo giri di R, U e D: un quarto di giro della faccia davanti o dietro capovolgerebbe di nuovo gli spigoli.</p><p>Questo passo non ha un algoritmo. Se non sai ancora inserire una coppia, i casi F2L te lo mostrano.</p>
+
+</section>
+<section id="step-6-top-corners"><h2>Mehta · Passo 6 · Gli angoli in alto</h2>
+<p>Ora risolvi i quattro angoli in alto in due look. Gli spigoli dello strato superiore e lo spigolo in basso a destra non sono ancora risolti, ma questi algoritmi lasciano intatto il resto del cubo e non capovolgono nessuno spigolo.</p><p>Primo look: gira gli angoli in modo che tutti e quattro mostrino il colore di sopra. Sono i 7 casi degli angoli della OLL in due look. Gira la faccia in alto finché il cubo è come nell'immagine.</p><p>Secondo look: metti gli angoli al loro posto. Guarda gli adesivi laterali degli angoli in alto. Se due angoli vicini mostrano lo stesso colore su un lato, gira la faccia in alto finché quel lato è a sinistra e fai la Jb perm (qui contano solo gli angoli). Se nessun lato ha due angoli uguali, fai la Y perm. Poi gira la faccia in alto finché gli angoli combaciano.</p>
+
+<ul><li><b>Ruota gli angoli: Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Ruota gli angoli: Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>Ruota gli angoli: H</b>: <code class="notr">U R U R' U R U' R' U R U2 R'</code></li><li><b>Ruota gli angoli: T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>Ruota gli angoli: L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>Ruota gli angoli: Pi</b>: <code class="notr">R U2 R2' U' R2 U' R2' U2' R</code></li><li><b>Ruota gli angoli: U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>Scambia due angoli vicini (Jb perm)</b>: <code class="notr">R U R' F' R U R' U' R' F R2 U' R'</code></li><li><b>Scambia due angoli in diagonale (Y perm)</b>: <code class="notr">F R U' R' U' R U R' F' R U R' U' R' F R F'</code></li></ul>
+</section>
+<section id="step-7-bottom-right-edge"><h2>Mehta · Passo 7 · Lo spigolo in basso a destra</h2>
+<p>Trova lo spigolo che ha il colore di sotto e il colore dei due angoli in basso a destra. Se è già in basso a destra, è risolto: vai al passo successivo.</p><p>Se è nello strato superiore, gira la faccia in alto finché arriva in alto a sinistra, poi fai S R2 S' R2. Scende al suo posto nel verso giusto. Gli angoli in alto si muovono con la faccia in alto, quindi gira la faccia in alto all'indietro finché combaciano di nuovo.</p>
+
+<ul><li><b>Lo spigolo in basso a destra aspetta in alto a sinistra</b>: <code class="notr">S R2 S' R2</code></li></ul>
+</section>
+<section id="step-8-top-edges"><h2>Mehta · Passo 8 · Gli spigoli in alto</h2>
+<p>Restano solo i quattro spigoli in alto, e forse la cintura è girata. Guarda gli spigoli in alto e usa uno dei quattro casi degli spigoli di PLL. Nei casi in cui tre spigoli girano in tondo, tieni il cubo con lo spigolo già giusto dietro. Finché la cintura è girata, gli spigoli in alto devono combaciare con gli angoli in alto, non con i centri dei lati.</p><p>Per ultimo, allinea lo strato centrale con quello inferiore: fai u U' (o u' U) finché combacia. Questa è tutta la risoluzione.</p><p>Più avanti puoi imparare il metodo completo. La sua strada principale risolve gli angoli in basso con algoritmi (DCAL), gli angoli in alto in un solo look (CDRLL, come COLL) e gli ultimi cinque spigoli con un algoritmo (L5EP), con circa 140 algoritmi in tutto.</p>
+
+<ul><li><b>Tre spigoli girano in cerchio, in senso orario (Ua)</b>: <code class="notr">M2 U M U2 M' U M2</code></li><li><b>Tre spigoli girano in cerchio, in senso antiorario (Ub)</b>: <code class="notr">M2 U' M U2 M' U' M2</code></li><li><b>Gli spigoli opposti si scambiano (H)</b>: <code class="notr">M2 U' M2 U2 M2 U' M2</code></li><li><b>Gli spigoli vicini si scambiano (Z)</b>: <code class="notr">M2 U' M2 U' M' U2 M2 U2 M' U2</code></li><li><b>Lo strato centrale è spostato di un quarto di giro</b>: <code class="notr">u U'</code> · u gira i due strati in alto, U' riporta indietro la faccia in alto. Insieme girano solo lo strato centrale.</li></ul>
+</section>
+<h2>Cosa imparare dopo</h2><ul class="links"><li><a href="../../../it/algs/mehta-6co/">Mehta 6CO</a></li></ul></div>
+<p id="pagehead">Metodo Mehta: corso passo dopo passo per il cubo di Rubik</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Notizie sul cubo</a><a href="../../../it/buying-guide/">Quale cubo comprare?</a><a href="../../../it/the-cube/">Tutto sul cubo</a><a href="../../../it/about/">Chi siamo</a><a href="../../../it/how-we-make-this/">Come facciamo il sito</a><a href="../../../it/contact/">Contatti</a><a href="../../../it/privacy/">Privacy</a><a href="../../../it/site-notice/">Note legali</a></nav><nav aria-label="Questa pagina in altre lingue"><a href="../../../3x3/mehta/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/mehta/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/mehta/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/mehta/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/mehta/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/mehta/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/mehta/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/mehta/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/mehta/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../pl/3x3/mehta/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../it/3x3/mehta/" hreflang="it" lang="it" data-lang="it" aria-current="page">Italiano</a></nav><nav class="social" aria-label="Social"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Video di storie</span></a></nav><p>Gratis. Senza account. Senza pubblicità. Funziona offline.</p></footer>
+</body>
+</html>

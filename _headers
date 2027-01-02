@@ -32,6 +32,15 @@
 /ja/*
   Content-Language: ja
 
+/fr/*
+  Content-Language: fr
+
+/pl/*
+  Content-Language: pl
+
+/it/*
+  Content-Language: it
+
 # the test addresses (twistmentor.pages.dev and each preview, abc123.twistmentor.pages.dev) must never be listed in search
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

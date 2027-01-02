@@ -1,0 +1,33 @@
+{
+  "BOX": {
+    "single333": [
+      "Rekord świata 3x3, pojedyncze ułożenie — stan na {asOf}",
+      "**{time} sekundy** — rekordzista: **{name}** (Chiny). Zawody: **{competition}** w Guangzhou, Chiny, data: **{date}**.",
+      "Rekordy się zmieniają. Ta ramka to jedyne miejsce, w którym zapisany jest rekord. Przed każdą aktualizacją porównujemy go z wynikami World Cube Association."
+    ],
+    "womenAvg333": [
+      "Najszybsza średnia 3x3 kobiety — stan na {asOf}",
+      "**{time} sekundy** — autorka wyniku: **{name}** (Chiny). Zawody: **{competition}** w Chinach, data: **{date}**.",
+      "Wyniki się zmieniają. Ta ramka to jedyne miejsce, w którym zapisany jest ten wynik. Przed każdą aktualizacją porównujemy go z rankingami World Cube Association."
+    ],
+    "womenSingle333": [
+      "Najszybsze pojedyncze ułożenie 3x3 kobiety — stan na {asOf}",
+      "**{time} sekundy** — autorka wyniku: **{name}** (Chiny). Zawody: **{competition}** w Chinach, data: **{date}**.",
+      "Wyniki się zmieniają. Ta ramka to jedyne miejsce, w którym zapisany jest ten wynik."
+    ],
+    "robot": [
+      "Rekord robota, stan na {asOf}",
+      "**{time} sekundy** — robot firmy {name} w Nagoi, w Japonii, data: {date} (Guinness World Records).",
+      ""
+    ]
+  },
+  "LABELS": {
+    "area": "O kostce",
+    "checked": "Fakty sprawdzone: {date}",
+    "sources": "Źródła",
+    "replay": "Zobacz na kostce 3D",
+    "video": "Film na YouTube: „{title}”, kanał {channel}. Dotknij, aby wczytać.",
+    "newsBlock": "Prawdziwe historie o kostce: historia, popkultura, speedcubing i rekordy.",
+    "homeLine": "Historia, rekordy i speedcubing prostymi słowami"
+  }
+}

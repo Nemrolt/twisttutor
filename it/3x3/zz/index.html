@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it" data-tt-page data-tt-path="it/3x3/zz/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Prima gira ogni spigolo nel verso giusto, poi risolvi solo con giri a destra, in alto e a sinistra. Una risoluzione ZZ completa in sei passi.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/it/3x3/zz/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/zz/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/zz/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/zz/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/zz/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/zz/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/zz/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/zz/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/zz/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/zz/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/zz/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/zz/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/zz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Metodo ZZ: corso passo dopo passo per il cubo di Rubik">
+<meta property="og:description" content="Prima gira ogni spigolo nel verso giusto, poi risolvi solo con giri a destra, in alto e a sinistra. Una risoluzione ZZ completa in sei passi.">
+<meta property="og:url" content="https://twistmentor.com/it/3x3/zz/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Metodo ZZ: corso passo dopo passo per il cubo di Rubik</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://twistmentor.com/it/"},{"@type":"ListItem","position":2,"name":"il cubo di Rubik (3x3)","item":"https://twistmentor.com/it/3x3/"},{"@type":"ListItem","position":3,"name":"Metodo ZZ: corso passo dopo passo per il cubo di Rubik","item":"https://twistmentor.com/it/3x3/zz/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/48065993/lang/it.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../it/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Sei qui"><a href="../../../it/">Home</a> › <a href="../../../it/3x3/">il cubo di Rubik (3x3)</a> › <span aria-current="page">Metodo ZZ: corso passo dopo passo per il cubo di Rubik</span></nav><h1>Metodo ZZ: corso passo dopo passo per il cubo di Rubik</h1><p class="lead">Prima gira ogni spigolo nel verso giusto, poi risolvi solo con giri a destra, in alto e a sinistra. Una risoluzione ZZ completa in sei passi.</p>
+<p>ZZ è un metodo di velocità del 2006. Il nome viene dalle iniziali del cuber polacco che l'ha creato. La sua grande idea: proprio all'inizio giri tutti gli spigoli nel verso giusto. Dopo, per i primi due strati bastano solo tre facce: destra (R), in alto (U) e sinistra (L).</p><p>Visto che non giri mai la faccia davanti o dietro e non giri mai tutto il cubo, le mani restano sui lati e possono girare veloci. Per questo ZZ è anche un ottimo metodo per risolvere con una mano. Una risoluzione completa richiede da circa 45 a 60 giri, a seconda di come finisci l'ultimo strato.</p><p>La parte difficile è il primo passo. Per pianificarlo nei 15 secondi di ispezione servono mesi di allenamento. Fino ad allora puoi dividerlo in due parti, e il corso mostra come.</p>
+<p><a class="start" href="#step-1-plan">Inizia il corso</a></p>
+<h2>I passi</h2><ol><li><a href="#step-1-plan">Il piano</a></li><li><a href="#step-2-good-and-bad-edges">Spigoli buoni e cattivi</a></li><li><a href="#step-3-fixing-bad-edges">Aggiusta gli spigoli cattivi</a></li><li><a href="#step-4-eoline-and-eocross">EOLine ed EOCross</a></li><li><a href="#step-5-first-two-layers-with-r-u-and-l">I primi due strati con R, U e L</a></li><li><a href="#step-6-last-layer">L'ultimo strato</a></li></ol>
+<section id="step-1-plan"><h2>ZZ · Passo 1 · Il piano</h2>
+<p>Una risoluzione ZZ ha tre parti. Prima la EOLine: tutti gli spigoli vengono girati nel verso giusto e due spigoli in basso vanno al loro posto (davanti e dietro). Poi i primi due strati, costruiti come un blocco a sinistra e uno a destra usando solo R, U e L. Infine l'ultimo strato, con gli algoritmi.</p><p>Scegli un modo di tenere il cubo, un colore davanti e un colore in alto, e mantienilo per tutta la risoluzione. In ZZ non capovolgi mai il cubo.</p><p>Dovresti già conoscere le lettere dei giri e saper risolvere il cubo con un metodo qualsiasi. Se conosci CFOP, per te di nuovo c'è solo il primo passo.</p>
+
+</section>
+<section id="step-2-good-and-bad-edges"><h2>ZZ · Passo 2 · Spigoli buoni e cattivi</h2>
+<p>Uno spigolo può essere capovolto: anche al suo posto mostrerebbe i colori al contrario. ZZ chiama cattivo uno spigolo così. Il significato preciso: uno spigolo è buono se puoi portarlo al suo posto solo con i giri L, R, U, D e i mezzi giri F2 e B2. Uno spigolo cattivo ha bisogno di un quarto di giro davanti o dietro.</p><p>Lo puoi vedere senza muovere niente. Tieni il cubo nel modo che hai scelto. Guarda i 4 spigoli dello strato superiore, i 4 dello strato inferiore e i 4 dello strato centrale. In uno spigolo in alto o in basso, guarda il suo adesivo in alto o in basso. In uno spigolo dello strato centrale, guarda il suo adesivo davanti o dietro.</p><p>Se quell'adesivo ha il colore del centro sinistro o destro, lo spigolo è cattivo. Se ha il colore del centro davanti o dietro, guarda l'altro adesivo dello spigolo: se quello ha il colore del centro in alto o in basso, lo spigolo è cattivo. Tutti gli altri spigoli sono buoni.</p><p>All'inizio, scrivi quali spigoli sono cattivi. Va bene per allenarti, ma non in gara. Il numero di spigoli cattivi è sempre pari: 0, 2, 4 e così via fino a 12.</p>
+
+</section>
+<section id="step-3-fixing-bad-edges"><h2>ZZ · Passo 3 · Aggiusta gli spigoli cattivi</h2>
+<p>Un quarto di giro davanti o dietro capovolge tutti e quattro gli spigoli di quella faccia: quelli buoni diventano cattivi e quelli cattivi diventano buoni. Ogni altro giro (R, L, U, D, F2, B2) lascia tutti gli spigoli come sono. Il trucco è tutto qui.</p><p>Quattro spigoli cattivi: portali tutti davanti (o tutti dietro) con R, L, U, D, F2 e B2, poi fai un quarto di giro di quella faccia. Otto o dodici: fai lo stesso a gruppi di quattro.</p><p>Due spigoli cattivi: porta uno di loro davanti o dietro e gira quella faccia una volta. Ora hai quattro spigoli cattivi, che sai già aggiustare.</p><p>Sei spigoli cattivi: puoi aggiustarne quattro e poi due. Spesso si fa prima portando tre spigoli cattivi su una faccia e girandola: così ne restano quattro. Con dieci spigoli cattivi funziona allo stesso modo: due gruppi di quattro e uno di due, oppure uno di quattro e uno di sei.</p>
+
+<ul><li><b>Quattro spigoli cattivi, tutti davanti</b>: <code class="notr">F</code></li><li><b>Quattro spigoli cattivi, tutti dietro</b>: <code class="notr">B</code></li></ul>
+</section>
+<section id="step-4-eoline-and-eocross"><h2>ZZ · Passo 4 · EOLine ed EOCross</h2>
+<p>EOLine vuol dire: tutti gli spigoli buoni e gli spigoli in basso davanti e in basso dietro risolti. Insieme al centro in basso formano una linea. Mentre aggiusti gli spigoli, prova a portare i due spigoli della linea vicino al loro posto, invece di fare la linea dopo. La EOLine più corta richiede in media poco più di 6 giri, e mai più di 9. Punta a circa 8.</p><p>Per mettere a posto gli spigoli della linea, non usare mai quarti di giro davanti o dietro: renderebbero di nuovo cattivi degli spigoli.</p><p>EOCross è la scelta moderna: tutti gli spigoli buoni e tutti e quattro gli spigoli in basso risolti, come la croce in CFOP. All'inizio costa qualche giro in più, ma il resto dei primi due strati diventa più fluido e più facile da vedere. Oggi la maggior parte di chi usa ZZ con due mani sceglie EOCross; EOLine si usa soprattutto con una mano.</p><p>L'esempio qui sotto viene da una vera risoluzione. Prova prima a trovare i quattro spigoli cattivi, poi segui i giri.</p>
+
+<ul><li><b>Una EOLine da una vera risoluzione</b>: <code class="notr">R U' D F' D L' D'</code> · Scramble: L D R U L2 B L2 U' F2 R2 F' U2 L2 U B L' D2 B2 L U, poi capovolgi il cubo. Quattro spigoli sono cattivi. R, U' e D li radunano davanti, F' li aggiusta tutti e quattro insieme, e gli ultimi tre giri portano i due spigoli della linea al loro posto.</li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-u-and-l"><h2>ZZ · Passo 5 · I primi due strati con R, U e L</h2>
+<p>Da ora in poi giri solo R, U e L (e D per alcuni trucchi). Questi giri lasciano buoni tutti gli spigoli, quindi non trovi mai uno spigolo capovolto in uno slot.</p><p>Dopo la EOLine, costruisci un blocco di 1 x 2 x 3 pezzi su ogni lato della linea. Un buon ordine: prima un quadrato di 2 x 2 pezzi, poi l'ultima coppia di angolo e spigolo di quel lato. Puoi fare prima il lato sinistro o quello destro, o alternarli, purché ogni quadrato venga prima della sua coppia.</p><p>Dopo la EOCross il lavoro è come F2L in CFOP: inserisci quattro coppie di angolo e spigolo. I casi sono solo circa la metà, perché nessuno spigolo è mai capovolto.</p><p>Un modo facile per iniziare: prima gli spigoli in basso a sinistra e in basso a destra. Se lo spigolo non è nello strato in alto, gira la sua faccia finché sale, gira una volta lo strato in alto e riporta indietro la faccia. Poi gira lo strato in alto finché lo spigolo è sopra il suo posto e gira quella faccia due volte (R2 o L2).</p><p>Dopo, inserisci le quattro coppie di angolo e spigolo come nel passo 3 del corso CFOP, ma solo con le mosse da destra e le loro speculari da sinistra, mostrate qui sotto. Per uno slot dietro, falle da dietro: R' U' R e U' R' U R a destra, L U L' e U L U' L' a sinistra. Più avanti, impara invece a costruire quadrati e blocchi: così risparmi molti giri.</p>
+
+<ul><li><b>La coppia è unita: inseriscila da destra</b>: <code class="notr">R U R'</code></li><li><b>Angolo e spigolo separati: da destra</b>: <code class="notr">U R U' R'</code></li><li><b>La coppia è unita: inseriscila da sinistra</b>: <code class="notr">L' U' L</code></li><li><b>Angolo e spigolo sono separati: da sinistra</b>: <code class="notr">U' L' U L</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>ZZ · Passo 6 · L'ultimo strato</h2>
+<p>Quando i primi due strati sono fatti, gli spigoli in alto sono già buoni: in alto si vede sempre una croce. Quindi non ti serve mai la parte di OLL per gli spigoli.</p><p>Inizia con due look. Prima gira gli angoli in alto in modo che la faccia superiore sia di un solo colore (7 casi, mostrati qui sotto), poi metti a posto tutti i pezzi con PLL (21 casi). Sono 28 algoritmi in tutto. Puoi iniziare con meno: Sune per gli angoli, e gli scambi di angoli e spigoli della PLL in due look.</p><p>Un secondo modo: COLL risolve tutti gli angoli in alto in una volta sola senza rovinare gli spigoli (42 casi: il sito ne elenca 40 qui e il resto in altri set). Poi restano solo gli spigoli, con uno di 4 scambi di spigoli.</p><p>Il modo più potente è ZBLL: tutto l'ultimo strato con un solo algoritmo. Ci sono 493 casi: il sito ne elenca 472 qui e il resto nel set PLL, quindi impara prima COLL e tutto il PLL. Alcuni solutori ruotano anche gli angoli in alto mentre inseriscono l'ultima coppia; la Winter Variation è uno di questi set.</p>
+
+<ul><li><b>Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>H</b>: <code class="notr">R U R' U R U' R' U R U2 R'</code></li><li><b>Pi</b>: <code class="notr">R U2 R2 U' R2 U' R2 U2 R</code></li></ul>
+</section>
+<h2>Cosa imparare dopo</h2><ul class="links"><li><a href="../../../it/algs/ocll/">OCLL</a></li><li><a href="../../../it/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../it/algs/2-look-pll/">2-Look PLL</a></li></ul></div>
+<p id="pagehead">Metodo ZZ: corso passo dopo passo per il cubo di Rubik</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Notizie sul cubo</a><a href="../../../it/buying-guide/">Quale cubo comprare?</a><a href="../../../it/the-cube/">Tutto sul cubo</a><a href="../../../it/about/">Chi siamo</a><a href="../../../it/how-we-make-this/">Come facciamo il sito</a><a href="../../../it/contact/">Contatti</a><a href="../../../it/privacy/">Privacy</a><a href="../../../it/site-notice/">Note legali</a></nav><nav aria-label="Questa pagina in altre lingue"><a href="../../../3x3/zz/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/zz/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/zz/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/zz/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/zz/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/zz/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/zz/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/zz/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/zz/" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../../../pl/3x3/zz/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../it/3x3/zz/" hreflang="it" lang="it" data-lang="it" aria-current="page">Italiano</a></nav><nav class="social" aria-label="Social"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Video di storie</span></a></nav><p>Gratis. Senza account. Senza pubblicità. Funziona offline.</p></footer>
+</body>
+</html>

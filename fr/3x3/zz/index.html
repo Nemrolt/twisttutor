@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr" data-tt-page data-tt-path="fr/3x3/zz/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Oriente d'abord toutes les arêtes, puis résous avec seulement des mouvements à droite, en haut et à gauche. Une résolution ZZ complète en six étapes.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://twistmentor.com/fr/3x3/zz/">
+<link rel="alternate" hreflang="en" href="https://twistmentor.com/3x3/zz/">
+<link rel="alternate" hreflang="de" href="https://twistmentor.com/de/3x3/zz/">
+<link rel="alternate" hreflang="es" href="https://twistmentor.com/es/3x3/zz/">
+<link rel="alternate" hreflang="pt-BR" href="https://twistmentor.com/pt/3x3/zz/">
+<link rel="alternate" hreflang="vi" href="https://twistmentor.com/vi/3x3/zz/">
+<link rel="alternate" hreflang="hi" href="https://twistmentor.com/hi/3x3/zz/">
+<link rel="alternate" hreflang="zh-Hans" href="https://twistmentor.com/zh/3x3/zz/">
+<link rel="alternate" hreflang="ja" href="https://twistmentor.com/ja/3x3/zz/">
+<link rel="alternate" hreflang="fr" href="https://twistmentor.com/fr/3x3/zz/">
+<link rel="alternate" hreflang="pl" href="https://twistmentor.com/pl/3x3/zz/">
+<link rel="alternate" hreflang="it" href="https://twistmentor.com/it/3x3/zz/">
+<link rel="alternate" hreflang="x-default" href="https://twistmentor.com/3x3/zz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwistMentor">
+<meta property="og:title" content="Méthode ZZ : cours pas à pas pour le Rubik's Cube - TwistMentor">
+<meta property="og:description" content="Oriente d'abord toutes les arêtes, puis résous avec seulement des mouvements à droite, en haut et à gauche. Une résolution ZZ complète en six étapes.">
+<meta property="og:url" content="https://twistmentor.com/fr/3x3/zz/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://twistmentor.com/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TwistMentor">
+<meta name="twitter:card" content="summary_large_image">
+<title>Méthode ZZ : cours pas à pas pour le Rubik's Cube - TwistMentor</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://twistmentor.com/fr/"},{"@type":"ListItem","position":2,"name":"Rubik's Cube (3x3)","item":"https://twistmentor.com/fr/3x3/"},{"@type":"ListItem","position":3,"name":"Méthode ZZ : cours pas à pas pour le Rubik's Cube","item":"https://twistmentor.com/fr/3x3/zz/"}]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // A "Move my progress" link carries its key after the #. It is taken out of the address before anything else runs, so no
+  // other script, no statistics and no copied link can ever hold it (the app reads window.__ttMove once and clears it)
+  (function () {
+    var h = location.hash;
+    if (h.indexOf('#mv=') !== 0) return;
+    window.__ttMove = h;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  })();
+  // A browser that blocks site storage throws on every use of localStorage, which would stop the app: it then keeps what it
+  // saves in memory for this visit only, and the app says so once (window.__ttNoSave)
+  (function () {
+    try { window.localStorage.getItem('tt-theme'); return; } catch (e) { /* blocked */ }
+    var mem = {}, store = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; },
+      key: function (i) { var k = Object.keys(mem); return i < k.length ? k[i] : null; }, get length() { return Object.keys(mem).length; } };
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return store; } }); window.__ttNoSave = true; } catch (e) { /* cannot help */ }
+  })();
+  // light or dark before the first paint
+  try { var t = localStorage.getItem('tt-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwistMentor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="apple-touch-icon" href="../../../icon-180.png">
+<link rel="icon" href="../../../icon.png">
+<script src="../../../tt-load.js?v=18cd7011" defer></script>
+<link rel="stylesheet" href="../../../v/f8603d21/app.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/unbounded-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/be-vietnam-pro-latin-700-normal.woff2">
+<link rel="preload" as="script" href="../../../v/9b8cd1d4/i18n.js">
+<link rel="preload" as="script" href="../../../v/ab12488c/lang/fr.js">
+<link rel="preload" as="script" href="../../../v/cdd1910f/bundle/data.js">
+<link rel="preload" as="script" href="../../../v/46ee1900/bundle/app.js">
+</head>
+<body>
+<noscript><style>#foot{visibility:visible!important}</style><p style="padding:1em;font:16px system-ui,sans-serif">TwistMentor teaches you to solve the Rubik's cube and other twisty puzzles. It is free, needs no account and works offline, but it needs JavaScript – please turn it on in your browser.</p></noscript>
+<header>
+  <a id="logo" href="../../../fr/" title="Home"><img src="../../../logo-mark.png" alt="" width="34" height="34">Twist<span>Mentor</span></a>
+  <nav id="sets" aria-label="Main menu"></nav>
+  <button id="streak" class="btn" title="Your progress">0</button>
+  <button id="langbtn" type="button" class="notr" aria-haspopup="true" aria-expanded="false"></button>
+  <button id="find" title="Search everything (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Search</span></button>
+</header>
+<div id="pre" class="notr"><nav class="crumbs" aria-label="Tu es ici"><a href="../../../fr/">Accueil</a> › <a href="../../../fr/3x3/">Rubik's Cube (3x3)</a> › <span aria-current="page">Méthode ZZ : cours pas à pas pour le Rubik's Cube</span></nav><h1>Méthode ZZ : cours pas à pas pour le Rubik's Cube</h1><p class="lead">Oriente d'abord toutes les arêtes, puis résous avec seulement des mouvements à droite, en haut et à gauche. Une résolution ZZ complète en six étapes.</p>
+<p>ZZ est une méthode de vitesse de 2006. Son nom vient des initiales du cubeur polonais qui l'a créée. Sa grande idée : tout au début, tu mets toutes les arêtes dans le bon sens. Après, les deux premières couches demandent seulement trois faces : droite (R), haut (U) et gauche (L).</p><p>Comme tu ne tournes jamais le devant ni l'arrière et jamais le cube entier, tes mains restent sur les côtés et peuvent tourner vite. C'est aussi pour ça que ZZ est une très bonne méthode à une main. Une résolution complète demande environ 45 à 60 mouvements, selon la façon de finir la dernière couche.</p><p>La partie difficile, c'est la première étape. La prévoir dans les 15 secondes d'inspection demande des mois d'entraînement. En attendant, tu peux la couper en deux parties, et le cours te montre comment.</p>
+<p><a class="start" href="#step-1-plan">Commencer le cours</a></p>
+<h2>Les étapes</h2><ol><li><a href="#step-1-plan">Le plan</a></li><li><a href="#step-2-good-and-bad-edges">Bonnes et mauvaises arêtes</a></li><li><a href="#step-3-fixing-bad-edges">Réparer les mauvaises arêtes</a></li><li><a href="#step-4-eoline-and-eocross">EOLine et EOCross</a></li><li><a href="#step-5-first-two-layers-with-r-u-and-l">Les deux premières couches avec R, U et L</a></li><li><a href="#step-6-last-layer">La dernière couche</a></li></ol>
+<section id="step-1-plan"><h2>ZZ · Étape 1 · Le plan</h2>
+<p>Une résolution ZZ a trois parties. D'abord l'EOLine : toutes les arêtes sont mises dans le bon sens, et deux arêtes du bas vont à leur place (devant et derrière). Ensuite, les deux premières couches, construites en deux blocs, un à gauche et un à droite, avec seulement R, U et L. Enfin, la dernière couche avec des algorithmes.</p><p>Choisis une façon de tenir le cube, une couleur devant et une couleur en haut, et garde-la pendant toute la résolution. En ZZ, tu ne retournes jamais le cube.</p><p>Tu dois déjà connaître les lettres des mouvements et savoir résoudre le cube avec une méthode. Si tu connais CFOP, seule la première étape est nouvelle pour toi.</p>
+
+</section>
+<section id="step-2-good-and-bad-edges"><h2>ZZ · Étape 2 · Bonnes et mauvaises arêtes</h2>
+<p>Une arête peut être retournée : même à sa place, elle montrerait ses couleurs à l'envers. ZZ appelle une telle arête mauvaise. Le sens exact : une arête est bonne si tu peux l'amener à sa place avec seulement les mouvements L, R, U, D et les demi-tours F2 et B2. Une mauvaise arête a besoin d'un quart de tour du devant ou de l'arrière.</p><p>Tu peux le voir sans rien bouger. Tiens le cube à ta façon. Regarde les 4 arêtes de la couche du haut, les 4 de la couche du bas et les 4 de la couche du milieu. Sur une arête du haut ou du bas, regarde son autocollant du haut ou du bas. Sur une arête du milieu, regarde son autocollant de devant ou de derrière.</p><p>Si cet autocollant a la couleur du centre de gauche ou de droite, l'arête est mauvaise. S'il a la couleur du centre de devant ou de derrière, regarde l'autre autocollant de l'arête : s'il a la couleur du centre du haut ou du bas, l'arête est mauvaise. Toutes les autres arêtes sont bonnes.</p><p>Au début, note quelles arêtes sont mauvaises. C'est bien pour s'entraîner, mais pas en compétition. Le nombre de mauvaises arêtes est toujours pair : 0, 2, 4 et ainsi de suite jusqu'à 12.</p>
+
+</section>
+<section id="step-3-fixing-bad-edges"><h2>ZZ · Étape 3 · Réparer les mauvaises arêtes</h2>
+<p>Un quart de tour du devant ou de l'arrière retourne les quatre arêtes de cette face : les bonnes deviennent mauvaises et les mauvaises deviennent bonnes. Tous les autres mouvements (R, L, U, D, F2, B2) laissent les arêtes comme elles sont. C'est toute l'astuce.</p><p>Quatre mauvaises arêtes : amène-les toutes devant (ou toutes derrière) avec R, L, U, D, F2 et B2, puis fais un quart de tour de cette face. Huit ou douze : fais pareil par groupes de quatre.</p><p>Deux mauvaises arêtes : amène l'une d'elles devant ou derrière et tourne cette face une fois. Tu as alors quatre mauvaises arêtes, que tu sais réparer.</p><p>Six mauvaises arêtes : tu peux en réparer quatre, puis deux. Souvent, c'est plus court d'amener trois mauvaises arêtes sur une face et de la tourner : il en reste quatre. Pour dix mauvaises arêtes, c'est pareil : quatre, quatre et deux, ou quatre et six.</p>
+
+<ul><li><b>Quatre mauvaises arêtes, toutes devant</b>: <code class="notr">F</code></li><li><b>Quatre mauvaises arêtes, toutes derrière</b>: <code class="notr">B</code></li></ul>
+</section>
+<section id="step-4-eoline-and-eocross"><h2>ZZ · Étape 4 · EOLine et EOCross</h2>
+<p>EOLine veut dire : toutes les arêtes sont bonnes, et les arêtes en bas devant et en bas derrière sont résolues. Avec le centre du bas, elles forment une ligne. Pendant que tu répares les arêtes, essaie d'amener les deux arêtes de la ligne près de leur place, au lieu de faire la ligne après. L'EOLine la plus courte demande un peu plus de 6 mouvements en moyenne, et jamais plus de 9. Vise environ 8.</p><p>Pour placer les arêtes de la ligne, n'utilise jamais de quarts de tour du devant ou de l'arrière : ils rendraient des arêtes à nouveau mauvaises.</p><p>EOCross est le choix moderne : toutes les arêtes bonnes et les quatre arêtes du bas résolues, comme la croix de CFOP. Elle coûte quelques mouvements de plus au début, mais le reste des deux premières couches devient plus fluide et plus facile à voir. Aujourd'hui, la plupart des cubeurs ZZ utilisent EOCross à deux mains ; EOLine sert surtout à une main.</p><p>L'exemple ci-dessous vient d'une vraie résolution. Essaie d'abord de trouver les quatre mauvaises arêtes, puis suis les mouvements.</p>
+
+<ul><li><b>Une EOLine d'une vraie résolution</b>: <code class="notr">R U' D F' D L' D'</code> · Mélange : L D R U L2 B L2 U' F2 R2 F' U2 L2 U B L' D2 B2 L U, puis retourne le cube. Quatre arêtes sont mauvaises. R, U' et D les rassemblent devant, F' répare les quatre d'un coup, et les trois derniers mouvements amènent les deux arêtes de la ligne à leur place.</li></ul>
+</section>
+<section id="step-5-first-two-layers-with-r-u-and-l"><h2>ZZ · Étape 5 · Les deux premières couches avec R, U et L</h2>
+<p>À partir de maintenant, tu tournes seulement R, U et L (et D pour quelques astuces). Ces mouvements gardent toutes les arêtes bonnes, donc tu ne trouves jamais d'arête retournée dans un emplacement.</p><p>Après l'EOLine, construis un bloc de 1 x 2 x 3 pièces de chaque côté de la ligne. Un bon ordre : d'abord un carré de 2 x 2 pièces, puis la dernière paire coin-arête de ce côté. Tu peux faire d'abord le côté gauche ou le droit, ou les mélanger, tant que chaque carré vient avant sa paire.</p><p>Après l'EOCross, c'est comme le F2L de CFOP : tu places quatre paires coin-arête. Il y a environ deux fois moins de cas, car aucune arête n'est jamais retournée.</p><p>Une façon facile de commencer : d'abord les arêtes en bas à gauche et en bas à droite. Si l'arête n'est pas dans la couche du haut, tourne son côté jusqu'à ce qu'elle monte, tourne le haut une fois et remets le côté en place. Puis tourne le haut jusqu'à ce que l'arête soit au-dessus de sa place et tourne ce côté deux fois (R2 ou L2).</p><p>Après ça, place les quatre paires coin et arête comme à l'étape 3 du cours CFOP, mais seulement avec les mouvements par la droite et leurs miroirs par la gauche, montrés ci-dessous. Pour un emplacement arrière, fais-les depuis l'arrière : R' U' R et U' R' U R à droite, L U L' et U L U' L' à gauche. Plus tard, apprends plutôt à construire des carrés et des blocs : ça économise beaucoup de mouvements.</p>
+
+<ul><li><b>La paire est formée : place-la par la droite</b>: <code class="notr">R U R'</code></li><li><b>Coin et arête séparés : par la droite</b>: <code class="notr">U R U' R'</code></li><li><b>La paire est formée : fais-la entrer par la gauche</b>: <code class="notr">L' U' L</code></li><li><b>Coin et arête séparés : par la gauche</b>: <code class="notr">U' L' U L</code></li></ul>
+</section>
+<section id="step-6-last-layer"><h2>ZZ · Étape 6 · La dernière couche</h2>
+<p>Quand les deux premières couches sont faites, les arêtes du haut sont déjà bonnes : le haut montre toujours une croix. Tu n'as donc jamais besoin de la partie des arêtes d'OLL.</p><p>Commence en deux temps. D'abord, tourne les coins du haut pour que le haut soit d'une seule couleur (7 cas, ci-dessous), puis place toutes les pièces avec PLL (21 cas). Cela fait 28 algorithmes en tout. Tu peux commencer avec moins : Sune pour les coins, et les échanges de coins et d'arêtes du PLL en deux temps.</p><p>Une deuxième façon : COLL résout tous les coins du haut d'un coup sans déranger les arêtes (42 cas : le site en montre 40 ici et le reste dans d'autres séries). Il ne reste alors que les arêtes, avec un des 4 échanges d'arêtes.</p><p>La méthode la plus puissante est ZBLL : toute la dernière couche avec un seul algorithme. Il y a 493 cas : le site en montre 472 ici et le reste dans la série PLL, alors apprends d'abord COLL et la PLL complète. Certains cubeurs orientent aussi les coins du haut pendant qu'ils placent la dernière paire ; la Winter Variation est une de ces séries.</p>
+
+<ul><li><b>Sune</b>: <code class="notr">R U R' U R U2 R'</code></li><li><b>Antisune</b>: <code class="notr">R U2 R' U' R U' R'</code></li><li><b>T</b>: <code class="notr">r U R' U' r' F R F'</code></li><li><b>L</b>: <code class="notr">F R' F' r U R U' r'</code></li><li><b>U</b>: <code class="notr">R2 D' R U2 R' D R U2 R</code></li><li><b>H</b>: <code class="notr">R U R' U R U' R' U R U2 R'</code></li><li><b>Pi</b>: <code class="notr">R U2 R2 U' R2 U' R2 U2 R</code></li></ul>
+</section>
+<h2>Quoi apprendre ensuite</h2><ul class="links"><li><a href="../../../fr/algs/ocll/">OCLL</a></li><li><a href="../../../fr/algs/2-look-oll/">2-Look OLL</a></li><li><a href="../../../fr/algs/2-look-pll/">2-Look PLL</a></li></ul></div>
+<p id="pagehead">Méthode ZZ : cours pas à pas pour le Rubik's Cube</p>
+<div id="subnav"></div>
+<div id="page"></div>
+<main>
+  <aside id="list">
+    <div id="grip" title="Drag up or down" role="button" tabindex="0"><span></span></div>
+    <nav id="steprail"></nav>
+    <div id="setpick"></div>
+    <input id="search" placeholder="Search cases or moves…" autocomplete="off">
+    <div id="cases"></div>
+    <div id="courseend"></div>
+    <label id="langrow"><span>Language</span> <select id="lang" class="notr"></select></label>
+  </aside>
+  <section id="stage">
+    <div id="crumb"><button id="tolist" class="btn">‹ Back to the list</button><button id="nextcase" class="btn">Next case ›</button></div>
+    <div id="casetabs"></div>
+    <div>
+      <div id="titlerow"><div id="title"></div><button id="scanbtn" class="btn" style="display:none">Scan</button><button id="fav" title="Add to favourites (F)">☆</button><button id="stat" class="btn">＋ Add to learning</button><button id="vids" class="btn" title="Video tutorials">Videos</button></div>
+      <div id="grouprow"><span id="group"></span><button id="what" class="q" title="What does this mean?">?</button></div>
+      <div id="tip"></div>
+    </div>
+    <div id="view"><canvas id="cube" role="img" aria-label="3D cube"></canvas><div id="tbar"></div><div id="scr"><div id="scrtag" style="display:none"></div><div id="scrtext"></div><div id="scrside"><canvas id="scrprev" title="Tap to see the other side"></canvas><button id="scrnew" class="btn">↻ New</button></div></div><div id="clock"><div id="clocktime">0.00</div><div id="clocksub"></div><div id="clockbtns"></div><div id="clockhint"></div></div><div id="tafter"><div id="thint"></div><div id="tnote"></div><section id="ttimes" aria-labelledby="ttimeshead"></section></div><div id="hint">drag to rotate · double-click to reset view</div></div>
+    <div id="markinfo" class="notr" aria-hidden="true" hidden></div>
+    <div id="algs"></div>
+    <div id="train"></div>
+    <div id="pad"></div>
+    <div id="moves"></div>
+    <div id="controls">
+      <button class="btn" id="reset" title="Back to start (Home)">Start</button>
+      <button class="btn" id="back" title="One move back (←)">Back</button>
+      <button class="btn" id="play" title="Play / pause (Space)">Play</button>
+      <button class="btn" id="next" title="One move forward (→)">Next</button>
+      <label>Speed <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1"></label>
+      <label title="Colour every sticker. When it is off, stickers that do not matter for this case are grey."><input type="checkbox" id="full"> all colours</label>
+      <label title="Show the cube with the white side on top instead of yellow."><input type="checkbox" id="white"> white on top <button id="viewhelp" class="q" type="button" title="What do these mean?">?</button></label>
+      <label title="Before the first move: a white outline round the pieces that move, a dashed outline and an arrow where they go."><input type="checkbox" id="marks" checked> show what moves</label>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+<footer id="foot" class="notr"><nav><a href="../../../news/">Actus du cube</a><a href="../../../fr/buying-guide/">Quel cube acheter ?</a><a href="../../../fr/the-cube/">À propos du cube</a><a href="../../../fr/about/">À propos</a><a href="../../../fr/how-we-make-this/">Comment nous faisons le site</a><a href="../../../fr/contact/">Contact</a><a href="../../../fr/privacy/">Confidentialité</a><a href="../../../fr/site-notice/">Mentions légales</a></nav><nav aria-label="Cette page dans d'autres langues"><a href="../../../3x3/zz/" hreflang="en" lang="en" data-lang="en">English</a><a href="../../../de/3x3/zz/" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../../../es/3x3/zz/" hreflang="es" lang="es" data-lang="es">Español</a><a href="../../../pt/3x3/zz/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a><a href="../../../vi/3x3/zz/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../../../hi/3x3/zz/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../../../zh/3x3/zz/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a><a href="../../../ja/3x3/zz/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../../../fr/3x3/zz/" hreflang="fr" lang="fr" data-lang="fr" aria-current="page">Français</a><a href="../../../pl/3x3/zz/" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../../../it/3x3/zz/" hreflang="it" lang="it" data-lang="it">Italiano</a></nav><nav class="social" aria-label="Réseaux sociaux"><a href="https://www.youtube.com/@twistmentor" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span class="notr">YouTube</span></a><a href="https://www.youtube.com/@twistmentoryt" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg><span>Histoires en vidéo</span></a></nav><p>Gratuit. Sans compte. Sans pub. Marche sans internet.</p></footer>
+</body>
+</html>

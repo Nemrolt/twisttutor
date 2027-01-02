@@ -1,0 +1,33 @@
+{
+  "BOX": {
+    "single333": [
+      "Record del mondo 3x3, singolo — aggiornato al {asOf}",
+      "**{time} secondi**, di **{name}** (Cina), alla gara **{competition}** a Guangzhou, in Cina, il **{date}**.",
+      "I record cambiano. Questo riquadro è l'unico posto in cui è scritto il record. Lo controlliamo con i risultati della World Cube Association prima di ogni aggiornamento."
+    ],
+    "womenAvg333": [
+      "Media 3x3 più veloce di una donna — aggiornata al {asOf}",
+      "**{time} secondi**, di **{name}** (Cina), alla gara **{competition}** in Cina, il **{date}**.",
+      "I risultati cambiano. Questo riquadro è l'unico posto in cui è scritto il risultato. Lo controlliamo con le classifiche della World Cube Association prima di ogni aggiornamento."
+    ],
+    "womenSingle333": [
+      "Singolo 3x3 più veloce di una donna — aggiornato al {asOf}",
+      "**{time} secondi**, di **{name}** (Cina), alla gara **{competition}** in Cina, il **{date}**.",
+      "I risultati cambiano. Questo riquadro è l'unico posto in cui è scritto il risultato."
+    ],
+    "robot": [
+      "Record dei robot, aggiornato al {asOf}",
+      "**{time} secondi**, di un robot di {name} a Nagoya, in Giappone, il {date} (Guinness World Records).",
+      ""
+    ]
+  },
+  "LABELS": {
+    "area": "Tutto sul cubo",
+    "checked": "Fatti controllati: {date}",
+    "sources": "Fonti",
+    "replay": "Guardalo sul cubo 3D",
+    "video": "Video su YouTube: \"{title}\", canale {channel}. Tocca per caricarlo.",
+    "newsBlock": "Storie vere sul cubo: storia, cultura pop, speedcubing e record.",
+    "homeLine": "Storia, record e speedcubing, in parole semplici"
+  }
+}

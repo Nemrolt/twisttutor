@@ -1,9 +1,9 @@
 // Made by tools/build.mjs from 8 files. Do not edit: change the files themselves and run the build.
 (function (root) {
 'use strict';
-const LANGS = ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja'];
-const HREFLANG = { en: 'en', de: 'de', es: 'es', pt: 'pt-BR', vi: 'vi', hi: 'hi', zh: 'zh-Hans', ja: 'ja' };
-const LANG_NAMES = { en: 'English', de: 'Deutsch', es: 'Español', pt: 'Português', vi: 'Tiếng Việt', hi: 'हिन्दी', zh: '中文', ja: '日本語' };
+const LANGS = ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it'];
+const HREFLANG = { en: 'en', de: 'de', es: 'es', pt: 'pt-BR', vi: 'vi', hi: 'hi', zh: 'zh-Hans', ja: 'ja', fr: 'fr', pl: 'pl', it: 'it' };
+const LANG_NAMES = { en: 'English', de: 'Deutsch', es: 'Español', pt: 'Português', vi: 'Tiếng Việt', hi: 'हिन्दी', zh: '中文', ja: '日本語', fr: 'Français', pl: 'Polski', it: 'Italiano' };
 const PUZZLES = ['3x3', '2x2', '4x4', '5x5', '6x6', 'Pyraminx', 'Skewb', 'Megaminx', 'Square-1', 'Clock'];
 const puzzleSlug = (p) => String(p).toLowerCase();
 const COURSE_SLUG = { Beginner: 'beginner', CFOP2: 'cfop', Roux: 'roux', ZZ: 'zz', Petrus: 'petrus', Mehta: 'mehta', Heise: 'heise',
@@ -6421,7 +6421,7 @@ if (m[1] === '419') { const l = regions.find((r) => r.id === 'latam'); if (l) re
 const cc = m[1].toUpperCase(), r = regionOfCc(regions, cc);
 if (r) return { region: r, cc };
 }
-const id = { de: 'de', hi: 'in', ja: 'jp', vi: 'vn', zh: 'asia', pt: 'br', es: 'latam' }[env.lang] || 'world';
+const id = { de: 'de', hi: 'in', ja: 'jp', vi: 'vn', zh: 'asia', pt: 'br', es: 'latam', fr: 'eu', pl: 'eu', it: 'eu' }[env.lang] || 'world';
 return { region: regions.find((r) => r.id === id) || world, cc: '' };
 };
 const auto = find(), kept = regions.find((r) => r.id === env.kept); // old saved ids (us uk de eu au in asia world) are all still regions
@@ -8944,6 +8944,9 @@ vi: '<path fill="#DA251D" d="M0 0h60v40H0z"/>' + star(30, 21, 11, '#FF0'),
 hi: bars(['#FF9933', '#fff', '#138808']) + '<circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.6"/><circle cx="30" cy="20" r="1.4" fill="#000080"/>',
 zh: '<path fill="#DE2910" d="M0 0h60v40H0z"/>' + star(11, 11, 7, '#FFDE00') + [[21, 4], [25, 9], [25, 16], [21, 21]].map((p) => star(p[0], p[1], 2.4, '#FFDE00')).join(''),
 ja: '<path fill="#fff" d="M0 0h60v40H0z"/><circle cx="30" cy="20" r="12" fill="#BC002D"/>',
+fr: '<path fill="#fff" d="M0 0h60v40H0z"/><path fill="#0055A4" d="M0 0h20v40H0z"/><path fill="#EF4135" d="M40 0h20v40H40z"/>',
+pl: bars(['#fff', '#DC143C']),
+it: '<path fill="#fff" d="M0 0h60v40H0z"/><path fill="#009246" d="M0 0h20v40H0z"/><path fill="#CE2B37" d="M40 0h20v40H40z"/>',
 };
 const flag = (code) => '<svg class="flag" viewBox="0 0 60 40" aria-hidden="true">' + (FLAGS[code] || '') + '</svg>';
 function wireLang() {
