@@ -60,7 +60,9 @@ try {
       const from = Math.max(0, al.character_start_times_seconds[c0] - 0.04), to = al.character_end_times_seconds[c1] + 0.1;
       const pcm = take.subarray(Math.round(from * RATE) * 2, Math.min(take.length, Math.round(to * RATE) * 2)), len = pcm.length / 2 / RATE;
       for (const [name, ch] of marks) cues[name] = +(t + al.character_start_times_seconds[c0 + ch] - from).toFixed(3);
-      lines.push({ text, t0: +t.toFixed(3), t1: +(t + len).toFixed(3) });
+      const words = []; // [first character, time]: the captions light up the word that is being said
+      for (const m of text.matchAll(/\S+/g)) words.push([m.index, +(t + al.character_start_times_seconds[c0 + m.index] - from).toFixed(3)]);
+      lines.push({ text, t0: +t.toFixed(3), t1: +(t + len).toFixed(3), words });
       parts.push(pcm, silence(ln.after || 0.4));
       t += len + (ln.after || 0.4);
       voice = VOICE || 'ElevenLabs';
@@ -73,7 +75,7 @@ try {
     voice = info.voice;
     const pcm = trimEnd(wavData(wav)), len = pcm.length / 2 / RATE;
     for (const [name, ch] of marks) { const w = info.words.find((x) => x[0] >= ch) || info.words[info.words.length - 1]; cues[name] = +(t + w[1] * 16000 / RATE).toFixed(3); } // the Windows voice counts its word times at 16000 samples a second, whatever the file has (checked against the sound itself)
-    lines.push({ text, t0: +t.toFixed(3), t1: +(t + len).toFixed(3) });
+    lines.push({ text, t0: +t.toFixed(3), t1: +(t + len).toFixed(3), words: info.words.map((w) => [w[0], +(t + w[1] * 16000 / RATE).toFixed(3)]) });
     parts.push(pcm, silence(ln.after || 0.4));
     t += len + (ln.after || 0.4);
   });

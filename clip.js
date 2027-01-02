@@ -234,7 +234,13 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       try { draw(ctx, w, h, st.scene.at(st.t), a.scheme); } catch (e) { /* nothing to draw */ }
       const ln = st.T.lines.filter((l) => st.t >= l.t0 - 0.15).pop(), on = st.cc && ln && st.t < st.scene.length;
-      cap.textContent = on ? ln.text : ''; cap.hidden = !on;
+      cap.hidden = !on;
+      if (on && cap._ln !== ln) { // the line as words, so the word that is being said can light up
+        cap._ln = ln; cap.textContent = ''; cap._w = [];
+        const ws = ln.words && ln.words.length ? ln.words : [[0, ln.t0]];
+        ws.forEach((wd, i) => { const sp = document.createElement('span'); sp.textContent = ln.text.slice(wd[0], i + 1 < ws.length ? ws[i + 1][0] : ln.text.length).trim(); cap.appendChild(sp); cap.appendChild(document.createTextNode(' ')); cap._w.push([sp, wd[1]]); });
+      }
+      if (on) { let now = -1; cap._w.forEach((x, i) => { if (st.t >= x[1] - 0.04) now = i; }); const over = st.t > ln.t1 + 0.25; cap._w.forEach((x, i) => { x[0].className = over || i < now ? 'said' : i === now ? 'now' : ''; }); }
       fill.style.width = (100 * clamp(st.t / st.scene.length)).toFixed(2) + '%';
       time.textContent = fmt(st.t) + ' / ' + fmt(st.scene.length);
       prog.setAttribute('aria-valuenow', String(Math.round(st.t))); prog.setAttribute('aria-valuemax', String(Math.round(st.scene.length)));

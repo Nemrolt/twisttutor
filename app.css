@@ -1953,3 +1953,6 @@ body.clipopen { overflow: hidden; }
 .cliptime { flex: none; font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
 .clipnote { margin-top: 8px; color: var(--dim); font-size: 13px; }
 @media (max-width: 520px) { .clipstage { aspect-ratio: 1 / 1; } .clipcap { font-size: 15px; } .clipbox { padding: 10px; } }
+.clipcap span { color: rgba(255, 255, 255, .6); padding: 1px 3px; margin: 0 -3px; border-radius: 6px; transition: color .12s, background-color .12s; }
+.clipcap span.said { color: #fff; }
+.clipcap span.now { color: #fff; background: #E0207F; }
