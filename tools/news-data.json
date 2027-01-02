@@ -2,7 +2,7 @@
  "_read_me": "The news articles of the site. tools/build.mjs makes the pages in news/ from this file. The local news tool adds an article here when the owner presses Publish; do not edit the pages in news/ by hand.",
  "region": "The biggest competitions of the next 4 weeks",
  "compsTitle": "Coming up around the world",
- "compsAsOf": "31 Dec 2026",
+ "compsAsOf": "2 Jan 2027",
  "comps": [
   [
    "2027-01-02",
@@ -21,12 +21,6 @@
    "Stevenage January 2027",
    "Stevenage, Hertfordshire, GB",
    "StevenageJanuary2027"
-  ],
-  [
-   "2027-01-09",
-   "Super Duper San Diego 2027",
-   "San Diego, California, US",
-   "SuperDuperSanDiego2027"
   ],
   [
    "2027-01-16",
@@ -51,6 +45,12 @@
    "KCF Nairobi Expo I 2027",
    "Kiambu, KE",
    "KCFNairobiExpoI2027"
+  ],
+  [
+   "2027-01-24",
+   "Happy Suseong 2027",
+   "대구광역시 (Daegu), KR",
+   "HappySuseong2027"
   ]
  ],
  "dates": [

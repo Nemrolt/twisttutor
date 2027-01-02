@@ -44,6 +44,15 @@ const check = (ok, msg) => { n++; if (!ok) { bad++; if (bad <= 60) console.log('
   const feed = pages.get('feed.xml');
   check(data.articles.every((a) => feed.includes('<title>' + a.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') + '</title>')), 'the feed names every article');
   check((feed.match(/<item>/g) || []).length === data.articles.length, 'the feed has one item per article');
+  // an article that was changed after publishing says so: "Updated" in the byline, the time for search engines, a note for readers
+  const first = data.articles[0], plainPage = pages.get(first.slug + '.html');
+  if (!first.modified) check(!plainPage.includes('· Updated <time') && !plainPage.includes('article:modified_time'), first.slug + ': an article that was never changed has no "Updated" line');
+  const later = { ...first, modified: '2030-02-03T10:00:00+07:00', correction: 'Correction: a test note <b>.' };
+  const laterPage = NEWS.newsPages(base, { ...data, articles: [later, ...data.articles.slice(1)] }).get(first.slug + '.html');
+  check(laterPage.includes('· Updated <time datetime="2030-02-03T10:00:00+07:00">3 Feb 2030</time>'), 'a changed article shows "Updated" with the day');
+  check(laterPage.includes('"dateModified":"2030-02-03T10:00:00+07:00"') && laterPage.includes('"datePublished":"' + first.date + '"') && laterPage.includes('<meta property="article:modified_time" content="2030-02-03T10:00:00+07:00">'), 'a changed article tells search engines when it was changed, and keeps its first date');
+  check(laterPage.includes('<p class="flag">Correction: a test note &lt;b&gt;.</p>'), 'a note for readers is shown under the article as plain text');
+  check(laterPage.includes('<link rel="canonical" href="' + base + 'news/' + first.slug + '.html">') || laterPage.includes('<link rel="canonical" href="' + base + 'news/' + first.slug + '">'), 'a changed article keeps its address');
 
   // ----- 3. the pages on disk
   const onDisk = fs.readdirSync(path.join(dir, 'news')).filter((f) => f.endsWith('.html'));

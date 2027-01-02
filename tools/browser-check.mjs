@@ -6,7 +6,7 @@
 //   node tools/browser-check.mjs --shots <folder>   also save screenshots there
 //   node tools/browser-check.mjs --only <text>      only the checks whose name contains <text>
 //   node tools/browser-check.mjs --live <address>   the offline copy on the real site: first visit, second visit, offline
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -38,9 +38,17 @@ function send(method, params = {}, sessionId) {
   return new Promise((ok, bad) => waiting.set(id, { ok, bad, method }));
 }
 async function startBrowser() {
+  // a run that was force-stopped could not delete its profile: clear those older than a day
+  for (const n of fs.readdirSync(os.tmpdir())) if (/^tt-check-\w{6}$/.test(n)) { const old = path.join(os.tmpdir(), n); try { if (Date.now() - fs.statSync(old).mtimeMs > 864e5) fs.rmSync(old, { recursive: true, force: true }); } catch (e) { /* in use */ } }
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'tt-check-'));
   const b = spawn(BROWSER, ['--headless=new', '--remote-debugging-port=9333', '--user-data-dir=' + prof, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking', '--disable-sync', 'about:blank'], { stdio: 'ignore' });
   servers.push(b);
+  // on every exit, also after an error: stop the whole browser, then delete its profile folder (about 10 to 90 MB each)
+  process.on('exit', () => {
+    if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(b.pid), '/T', '/F'], { stdio: 'ignore' }); else b.kill();
+    try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch (e) { console.error('could not delete ' + prof + ': ' + e.message); }
+  });
+  process.once('SIGINT', () => process.exit(130));
   let info = null;
   for (let i = 0; i < 50 && !info; i++) { await sleep(200); try { info = await (await fetch('http://127.0.0.1:9333/json/version')).json(); } catch (e) { /* not yet */ } }
   if (!info) throw new Error('the browser did not start: ' + BROWSER);

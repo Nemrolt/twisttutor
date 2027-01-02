@@ -100,17 +100,17 @@ function article(a, i) {
   const mins = Math.max(1, Math.round(words(a.body) / 200));
   const ld = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.title, description: a.dek, image: [shareImg(a)], datePublished: a.date, dateModified: a.modified || a.date, author: [{ '@type': 'Organization', name: 'TwistMentor News', url: NEWS }], publisher: { '@type': 'Organization', name: 'TwistMentor', url: BASE, logo: { '@type': 'ImageObject', url: BASE + 'icon-512.png' } }, mainEntityOfPage: url, articleSection: CATS[a.cat] };
   const others = ARTICLES.filter((b) => b !== a).slice(0, 3);
-  return head({ title: a.title + ' – TwistMentor News', desc: a.dek, url, image: shareImg(a), type: 'article', extra: `\n<meta property="article:published_time" content="${a.date}">\n<meta property="article:section" content="${CATS[a.cat]}">\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` }) + `<main class="wrap">
+  return head({ title: a.title + ' – TwistMentor News', desc: a.dek, url, image: shareImg(a), type: 'article', extra: `\n<meta property="article:published_time" content="${a.date}">${a.modified ? `\n<meta property="article:modified_time" content="${a.modified}">` : ''}\n<meta property="article:section" content="${CATS[a.cat]}">\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` }) + `<main class="wrap">
 <article class="art">
   <div class="crumb"><a href="./">‹ News</a> · <span>${CATS[a.cat]}</span></div>
   <span class="kicker">${esc(a.kicker)}</span>
   <h1>${esc(a.title)}</h1>
   <p class="standfirst">${esc(a.dek)}</p>
-  <p class="byline">TwistMentor News · ${tm(a.date, dlong(a.date))} · ${mins} min read <button class="share" type="button" hidden>Share</button></p>
+  <p class="byline">TwistMentor News · ${tm(a.date, dlong(a.date))}${a.modified ? ` · Updated ${tm(a.modified)}` : ''} · ${mins} min read <button class="share" type="button" hidden>Share</button></p>
   <figure class="fig"><img src="${imgFile(a)}" alt="${esc(a.alt)}" width="1200" height="675"><figcaption>${esc(a.caption)}${credit(a)}</figcaption></figure>
   <div class="body">${a.body}
   ${a.facts ? `<div class="facts"><h2>At a glance</h2>${a.facts.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
-  ${a.note ? `<p class="flag">${esc(a.note)}</p>` : ''}
+  ${a.note ? `<p class="flag">${esc(a.note)}</p>` : ''}${a.correction ? `<p class="flag">${esc(a.correction)}</p>` : ''}
   ${a.links.length ? `<h2 class="sh">On TwistMentor</h2><div class="links">${a.links.map(([h, t, s]) => `<a href="${h}"><span>${esc(t)}<small>${esc(s)}</small></span><i>›</i></a>`).join('')}</div>` : ''}
   <h2 class="sh">Sources</h2>
   <ol class="sources">${a.sources.map(([t, u]) => `<li><a href="${u}" rel="noopener">${esc(t)}</a></li>`).join('')}</ol>
