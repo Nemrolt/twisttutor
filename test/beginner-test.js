@@ -341,7 +341,7 @@ for (const g of COURSE.g) for (const p of g.pics || []) {
     if (cap === 'wrong place') check(has(c, 'UR', W) && !inPlace(c, 'UR'), 'picture "wrong place"');
     if (cap === 'above its place') check(colours(c, 'UFR').sort().join() === [W, ctr(c, 'F'), ctr(c, 'R')].sort().join(), 'picture "above its place"');
     if (/^white (right|up|front)/.test(cap)) { const f = { right: 'R', up: 'U', front: 'F' }[cap.split(' ')[1].replace(':', '')]; check(col(c, 'UFR', f) === W && colours(c, 'UFR').sort().join() === [W, ctr(c, 'F'), ctr(c, 'R')].sort().join(), 'picture "' + cap + '"'); }
-    if (cap === 'stuck' && g === step(2)) check(inPlace(c, 'DFR') && !ok(c, 'DFR'), 'picture "stuck" (step 2)');
+    if (cap === 'stuck' && g === step(2)) check(has(c, 'DFR', 'D') && !inPlace(c, 'DFR'), 'picture "stuck" (step 2)'); // a white corner in the bottom layer that belongs to another place (the owner's wish: not only turned wrong)
     if (cap === 'now on top') check(colours(c, 'UFR').includes(W), 'picture "now on top"');
     if (cap === 'upside-down T') check(col(c, 'UF', 'F') === ctr(c, 'F') && !has(c, 'UF', Yc), 'picture "upside-down T"');
     if (cap === 'goes right') check(col(c, 'UF', 'U') === ctr(c, 'R') && col(c, 'UF', 'F') === ctr(c, 'F'), 'picture "goes right"');
