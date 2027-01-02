@@ -513,6 +513,7 @@ ctx.stroke();
 const hd = homeDirIndex(c, d);
 if (hd < 0) continue;
 if (opts.hits && !anim) opts.hits.push({ pts: quad(0.5), pos: c.pos.slice(), d });
+if (opts.quads) opts.quads.push({ c, d, hd, at: quad }); // step clips (clip.js): where every tile is on screen, also while a layer turns
 const dim = opts.lit && opts.lit.layers.indexOf(c.pos[opts.lit.axis]) < 0; // a turn picture: only the layer that turns keeps its colours
 const col = opts.paint ? opts.paint(c.pos, d) || GREY : !dim && stickerShown(c, hd, mask) ? colors[FACE_OF_DIR[hd]] : GREY;
 const pts = quad(0.44);
@@ -542,6 +543,7 @@ ctx.fillText(LETTER[col], (pts[0][0] + pts[1][0] + pts[2][0] + pts[3][0]) / 4, (
 }
 }
 }
+if (opts.quads) opts.quads.project = (p) => project(view(p));
 if (opts.turn) drawTurnArrow(ctx, turnArrow(opts.turn, cubies[0].e, cam), (p) => project(view(p)), focal / dist * sc);
 if (opts.marks && opts.marks.alpha > 0.01) drawMarks(ctx, opts.marks, {
 unit: focal / dist * sc, cam, project, view, cubies,
@@ -8432,6 +8434,15 @@ paint(0);
 if ('IntersectionObserver' in window) new IntersectionObserver((es) => { for (const e of es) { st.seen = e.isIntersecting; if (st.seen) run(); } }).observe(cv);
 else { st.seen = true; run(); }
 }
+function clipButton(pic, g, row) {
+const b = document.createElement('button'), i = document.createElement('i'), t = document.createElement('span');
+b.type = 'button'; b.className = 'clipbtn';
+i.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+t.textContent = tr('Show me how') + (LANG && LANG !== 'en' ? ' ' + tr('(in English)') : ''); // the voice and the captions are English until a language has its own
+b.append(i, t);
+b.onclick = () => withPart('clip', () => !!window.TTClip, () => window.TTClip.open({ id: pic.clip, pic, title: stepShort(g), scheme: S.scheme, base: BASE, lang: LANG || 'en' }));
+row.appendChild(b);
+}
 function lessonPics(g, i, to) {
 for (const pic of (g.pics || []).filter((x) => x.at === i)) {
 if (pic.play) { lessonAnim(pic, to); continue; }
@@ -8447,6 +8458,7 @@ fig.append(cv, cap);
 row.appendChild(fig);
 if (observer) observer.observe(cv); else drawLessonPic(cv);
 }
+if (pic.clip) clipButton(pic, g, row);
 to.appendChild(row);
 }
 }

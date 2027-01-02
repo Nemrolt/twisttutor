@@ -167,8 +167,8 @@ t: [
 'Do the right 4 moves 6 times in a row: your cube looks like before again. Practise until your hands know the moves.',
 ],
 pics: [
-{ at: 8, f: [{ turn: 'F', cap: 'F front' }, { turn: 'R', cap: 'R right' }, { turn: 'U', cap: 'U top' }, { side: 'L', turn: 'L', cap: 'L left' }, { under: true, turn: 'D', cap: 'D bottom' }, { side: 'B', turn: 'B', cap: 'B back' }] },
-{ at: 11, f: [{ turn: 'R', cap: 'R' }, { turn: "R'", cap: "R'" }, { turn: 'R2', cap: 'R2' }] },
+{ at: 8, clip: 'b0-moves', f: [{ turn: 'F', cap: 'F front' }, { turn: 'R', cap: 'R right' }, { turn: 'U', cap: 'U top' }, { side: 'L', turn: 'L', cap: 'L left' }, { under: true, turn: 'D', cap: 'D bottom' }, { side: 'B', turn: 'B', cap: 'B back' }] },
+{ at: 11, clip: 'b0-prime', f: [{ turn: 'R', cap: 'R' }, { turn: "R'", cap: "R'" }, { turn: 'R2', cap: 'R2' }] },
 { at: 13, seq: true, play: R4, f: [{ turn: 'R', full: true, cap: 'R' }, { s: 'R', turn: 'U', full: true, cap: 'U' }, { s: 'R U', turn: "R'", full: true, cap: "R'" }, { s: "R U R'", turn: "U'", full: true, cap: "U'" }, { s: R4, cap: 'done' }] },
 { at: 14, seq: true, play: "L' U' L U", side: 'L', f: [{ side: 'L', turn: "L'", full: true, cap: "L'" }, { side: 'L', s: "L'", turn: "U'", full: true, cap: "U'" }, { side: 'L', s: "L' U'", turn: 'L', full: true, cap: 'L' }, { side: 'L', s: "L' U' L", turn: 'U', full: true, cap: 'U' }, { side: 'L', s: "L' U' L U", cap: 'done' }] },
 ],
@@ -193,10 +193,10 @@ t: [
 ],
 pics: [
 { at: 1, f: [{ s: 'z2', lit: ['UF'], ring: ['UF'], cap: 'edge: 2 colours' }, { s: 'z2', lit: ['UFR'], ring: ['UFR'], cap: 'corner: 3 colours' }, { s: 'z2', lit: ['U', 'F', 'R'], ring: ['U', 'F', 'R'], cap: 'centres' }] },
-{ at: 5, seq: true, f: [{ s: 'z2 F2 D', mask: 'cross', arrow: "D'", cap: 'turn the bottom' }, { s: 'z2 F2', mask: 'cross', ring: ['DF', 'F'], cap: 'under its colour' }] },
+{ at: 5, seq: true, clip: 'b1-bottom', f: [{ s: 'z2 F2 D', mask: 'cross', arrow: "D'", cap: 'turn the bottom' }, { s: 'z2 F2', mask: 'cross', ring: ['DF', 'F'], cap: 'under its colour' }] },
 { at: 6, seq: true, f: [{ s: 'z2 F2', mask: 'cross', arrow: 'F2', cap: 'F2' }, { s: 'z2', mask: 'cross', ring: ['UF'], cap: 'done' }] },
-{ at: 7, seq: true, f: [{ s: "z2 U' R' U F'", mask: 'cross', ring: ['UF'], cap: 'flipped' }, { s: 'z2', mask: 'cross', ring: ['UF'], cap: "after F U' R U" }] },
-{ at: 8, seq: true, f: [{ s: 'z2 F', mask: 'cross', arrow: "R' D' R", cap: "R' D' R" }, { s: "z2 F R' D' R", mask: 'cross', ring: ['DF'], cap: 'now in the bottom layer' }] },
+{ at: 7, seq: true, clip: 'b1-flip', f: [{ s: "z2 U' R' U F'", mask: 'cross', ring: ['UF'], cap: 'flipped' }, { s: 'z2', mask: 'cross', ring: ['UF'], cap: "after F U' R U" }] },
+{ at: 8, seq: true, clip: 'b1-other', f: [{ s: "z2 B2 D2 R' D R", mask: 'cross', arrow: "R' D' R", cap: "R' D' R" }, { s: "z2 B2 D2", mask: 'cross', ring: ['DF'], cap: 'now in the bottom layer' }] },
 { at: 9, seq: true, f: [{ s: 'z2 F2 D R2', mask: 'cross', ring: ['UR'], cap: 'wrong place' }, { s: 'z2 F2 D', mask: 'cross', ring: ['DR'], cap: 'after R2' }] },
 ],
 go: [['Cross', 'More white cross examples →'], ['SOLVER', 'Cross helper: mark your cube, get the moves →']],
@@ -222,9 +222,9 @@ t: [
 ],
 pics: [
 { at: 2, f: [{ under: true, lit: ['DFR', 'D', 'F', 'R'], ring: ['DFR', 'D', 'F', 'R'], cap: 'a corner and its 3 centres' }] },
-{ at: 5, seq: true, f: [{ s: X2 + " U R U' R' U", mask: 'layer1', arrow: "U'", cap: 'turn the top' }, { s: X2 + " U R U' R'", mask: 'layer1', ring: ['UFR', 'F', 'R'], cap: 'above its place' }] },
-{ at: 7, f: [{ s: X2 + " U R U' R'", mask: 'layer1', ring: ['UFR'], cap: 'white right: 1 time' }, { s: X2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'white up: 3 times' }, { s: X2 + ' ' + R4, mask: 'layer1', ring: ['UFR'], cap: 'white front: 5 times' }] },
-{ at: 9, seq: true, f: [{ s: X2 + ' ' + times(R4, 2), mask: 'layer1', ring: ['DFR'], cap: 'stuck' }, { s: X2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'now on top' }] },
+{ at: 5, clip: 'b2-corner', seq: true, f: [{ s: X2 + " U R U' R' U", mask: 'layer1', arrow: "U'", cap: 'turn the top' }, { s: X2 + " U R U' R'", mask: 'layer1', ring: ['UFR', 'F', 'R'], cap: 'above its place' }] },
+{ at: 7, clip: 'b2-again', f: [{ s: X2 + " U R U' R'", mask: 'layer1', ring: ['UFR'], cap: 'white right: 1 time' }, { s: X2 + ' ' + times(R4, 3), mask: 'layer1', ring: ['UFR'], cap: 'white up: 3 times' }, { s: X2 + ' ' + R4, mask: 'layer1', ring: ['UFR'], cap: 'white front: 5 times' }] },
+{ at: 9, clip: 'b2-stuck', seq: true, f: [{ s: X2 + " L' U L U' R U R'", mask: 'layer1', ring: ['DFR'], cap: 'stuck' }, { s: X2 + " L' U L U' R U R' " + R4, mask: 'layer1', ring: ['UFR'], cap: 'now on top' }] },
 ],
 c: [
 { n: 'White faces right', mask: 'layer1', pre: X2 + " U R U' R' " + R4, h: '1 time the 4 moves.', a: [{ m: R4 }] },
@@ -249,11 +249,11 @@ t: [
 'Do this until all 4 middle edges are done.',
 ],
 pics: [
-{ at: 3, seq: true, f: [{ s: X3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', arrow: "U'", cap: 'turn the top' }, { s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', ring: ['UF', 'F'], cap: 'upside-down T' }] },
+{ at: 3, seq: true, clip: 'b3-find', f: [{ s: X3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', arrow: "U'", cap: 'turn the top' }, { s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', ring: ['UF', 'F'], cap: 'upside-down T' }] },
 { at: 4, f: [{ s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', lit: ['UF', 'F', 'R'], ring: ['UF', 'R'], cap: 'goes right' }, { side: 'L', s: X3 + " U R U' R' y U' L' U L U", mask: 'f2l', lit: ['UF', 'F', 'L'], ring: ['UF', 'L'], cap: 'goes left' }] },
-{ at: 5, seq: true, f: [{ s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', turn: 'U', full: true, cap: 'U' }, { s: X3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', ring: ['UL'], cap: 'away: to the left' }] },
-{ at: 8, seq: true, f: [{ side: 'L', s: X3 + " U R U' R' y U' L' U L U", mask: 'f2l', turn: "U'", full: true, cap: "U'" }, { side: 'L', s: X3 + " U R U' R' y U' L' U L U U'", mask: 'f2l', ring: ['UR'], cap: 'away: to the right' }] },
-{ at: 11, f: [{ s: X3 + " U R U R' U' F' U' F U U U R U R' U' F' U' F U", mask: 'f2l', ring: ['FR'], cap: 'stuck' }] },
+{ at: 5, seq: true, clip: 'b3-right', f: [{ s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', turn: 'U', full: true, cap: 'U' }, { s: X3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', ring: ['UL'], cap: 'away: to the left' }] },
+{ at: 8, seq: true, clip: 'b3-left', f: [{ side: 'L', s: X3 + " U R U' R' y U' L' U L U", mask: 'f2l', turn: "U'", full: true, cap: "U'" }, { side: 'L', s: X3 + " U R U' R' y U' L' U L U U'", mask: 'f2l', ring: ['UR'], cap: 'away: to the right' }] },
+{ at: 11, clip: 'b3-stuck', f: [{ s: X3 + " y2 U R U' R' U' F' U F y2 U R U' R' U' F' U F", mask: 'f2l', ring: ['FR'], cap: 'stuck' }] },
 ],
 c: [
 { n: 'Edge goes right', mask: 'f2l', pre: X3, h: 'U, right 4 moves, turn the cube (y), left 4 moves.', a: [{ m: RI }] },
@@ -272,8 +272,8 @@ t: [
 'Do you see exactly 1 or 3 yellow edges on top? That cannot happen on a normal cube. Someone took it apart and put it back together wrong. Take it apart and put it together right.',
 ],
 pics: [
-{ at: 3, f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: ELL, top: true, mask: 'llcross', cap: 'L: top left' }, { s: LINE, top: true, mask: 'llcross', cap: 'line: left to right' }] },
-{ at: 5, seq: true, f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: DOT + ' ' + A4, top: true, mask: 'llcross', cap: 'L' }, { s: ELL, top: true, mask: 'llcross', cap: 'turn the top: U2' }, { s: LINE, top: true, mask: 'llcross', cap: 'line' }, { s: '', top: true, mask: 'llcross', cap: 'cross' }] },
+{ at: 3, clip: 'b4-line', f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: ELL, top: true, mask: 'llcross', cap: 'L: top left' }, { s: LINE, top: true, mask: 'llcross', cap: 'line: left to right' }] },
+{ at: 5, seq: true, clip: 'b4-shapes', f: [{ s: DOT, top: true, mask: 'llcross', cap: 'dot' }, { s: DOT + ' ' + A4, top: true, mask: 'llcross', cap: 'L' }, { s: ELL, top: true, mask: 'llcross', cap: 'turn the top: U2' }, { s: LINE, top: true, mask: 'llcross', cap: 'line' }, { s: '', top: true, mask: 'llcross', cap: 'cross' }] },
 { at: 7, f: [{ s: DOT, flip: 'UF', top: true, mask: 'llcross', cap: '1 edge: impossible' }, { s: ELL, flip: 'UF', top: true, mask: 'llcross', cap: '3 edges: impossible' }] },
 ],
 c: [
@@ -291,8 +291,8 @@ t: [
 'Now turn the top until the colours match. Do only 2 match? Hold them at the back and on the right and do the moves again.',
 ],
 pics: [
-{ at: 2, f: [{ s: X4 + " R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UB', 'UR'], cap: 'matching: back and right' }] },
-{ at: 3, f: [{ s: X4 + " R U R' U R U2 R' R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UF', 'UB'], cap: 'matching: across' }] },
+{ at: 2, clip: 'b5-match', f: [{ s: X4 + " R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UB', 'UR'], cap: 'matching: back and right' }] },
+{ at: 3, clip: 'b5-across', f: [{ s: X4 + " R U R' U R U2 R' R U R' U R U2 R' U U", top: 'net', mask: 'lledges', ring: ['UF', 'UB'], cap: 'matching: across' }] },
 ],
 c: [
 { n: 'Back and right match', mask: 'lledges', pre: X4 + " R U R' U R U2 R' U U " + S5, h: 'After the moves all 4 edges match.', a: [{ m: S5 }] },
@@ -310,8 +310,8 @@ t: [
 'Are exactly 2 corners in their places and the other 2 not? That cannot happen on a normal cube: it was put together wrong.',
 ],
 pics: [
-{ at: 4, f: [{ s: X6, top: 'net', cap: 'all 4 in their places: done' }] },
-{ at: 1, f: [{ s: TW, lit: ['UFR', 'U', 'F', 'R'], ring: ['UFR', 'U', 'F', 'R'], cap: 'in its place, only turned' }, { side: 'L', s: N6, lit: ['UFL', 'U', 'F', 'L'], ring: ['UFL', 'U', 'F', 'L'], cap: 'not in its place' }] },
+{ at: 4, clip: 'b6-none', f: [{ s: X6, top: 'net', cap: 'all 4 in their places: done' }] },
+{ at: 1, clip: 'b6-place', f: [{ s: TW, x6: X6, lit: ['UFR', 'U', 'F', 'R'], ring: ['UFR', 'U', 'F', 'R'], cap: 'in its place, only turned' }, { side: 'L', s: N6, lit: ['UFL', 'U', 'F', 'L'], ring: ['UFL', 'U', 'F', 'L'], cap: 'not in its place' }] },
 { at: 7, f: [{ swap: ['UFL', 'UBL'], top: 'net', ring: ['UFL', 'UBL'], cap: 'only 2 in place: impossible' }] },
 ],
 c: [
@@ -336,9 +336,9 @@ t: [
 'That is the whole cube. Well done! The Timer shows you how fast you are.',
 ],
 pics: [
-{ at: 3, seq: true, f: [{ s: X6, cap: 'yellow on top' }, { s: X6 + ' z2', cap: 'upside down' }] },
+{ at: 3, seq: true, clip: 'b7-turn', f: [{ s: X6, cap: 'yellow on top' }, { s: X6 + ' z2', cap: 'upside down' }] },
 { at: 5, f: [{ s: S7, under: true, ring: ['DFR'], cap: 'yellow right: 2 times' }, { s: X6 + ' z2', under: true, ring: ['DFR'], cap: 'yellow front: 4 times' }, { s: S7 + ' ' + times(R4, 2), under: true, ring: ['DFR'], cap: 'yellow down: done' }] },
-{ at: 7, f: [{ s: S7 + ' ' + times(R4, 2), under: true, arrow: 'D', cap: 'only the bottom (D)' }] },
+{ at: 7, clip: 'b7-next', f: [{ s: S7 + ' ' + times(R4, 2), under: true, arrow: 'D', cap: 'only the bottom (D)' }] },
 { at: 12, f: [{ s: 'z2', twist: 'DFR', under: true, ring: ['DFR'], cap: '1 corner turned: impossible' }] },
 ],
 go: [['TIMER', 'Time your solves →']],
