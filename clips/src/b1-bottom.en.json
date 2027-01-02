@@ -1,0 +1,22 @@
+{
+ "id": "b1-bottom",
+ "lang": "en",
+ "note": "Beginner course, Step 1, points 5 to 7.",
+ "lines": [
+  {
+   "text": "Find an edge with white on it in the bottom layer. Look at its other colour.",
+   "say": "Find an edge with white on it in the {bottom}bottom layer. {other}Look at its other colour.",
+   "after": 2
+  },
+  {
+   "text": "Turn the bottom layer until that edge is right under the centre with the same colour.",
+   "say": "{turnb}Turn the bottom layer until that edge is right {under}under the centre with the same colour.",
+   "after": 2
+  },
+  {
+   "text": "Now turn that side twice. The edge comes up to the top, next to the white centre.",
+   "say": "Now {twice}turn that side twice. The edge comes up to the top, next to the white centre.",
+   "after": 2.6
+  }
+ ]
+}

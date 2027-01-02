@@ -1,0 +1,1 @@
+Did it come up with white facing out to the side? Then it is flipped.

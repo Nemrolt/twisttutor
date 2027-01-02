@@ -1,0 +1,37 @@
+{
+ "id": "b1-other",
+ "lang": "en",
+ "note": "Beginner course, Step 1, points 9 and 10.",
+ "lines": [
+  {
+   "text": "Is a white edge in the middle layer? Turn the cube so it is at the front right.",
+   "say": "Is a white edge in the {mid}middle layer? {turnc}Turn the cube so it is at the front right.",
+   "after": 1
+  },
+  {
+   "text": "Do R' D' R.",
+   "say": "Do R prime, D prime, R.",
+   "after": 4.6
+  },
+  {
+   "text": "Now it is in the bottom layer. Go on as above.",
+   "say": "{b1}Now it is in the bottom layer. Go on as above.",
+   "after": 1.8
+  },
+  {
+   "text": "Is a white edge on top, but in the wrong place?",
+   "say": "Is a white edge on {top}top, but in the {wrong}wrong place?",
+   "after": 1
+  },
+  {
+   "text": "Turn that side twice.",
+   "say": "{twice}Turn that side twice.",
+   "after": 3.6
+  },
+  {
+   "text": "Now it is in the bottom layer. Go on as above.",
+   "say": "{b2}Now it is in the bottom layer. Go on as above.",
+   "after": 2.2
+  }
+ ]
+}

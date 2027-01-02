@@ -1,0 +1,1 @@
+Find an edge with white on it in the bottom layer. Look at its other colour.

@@ -1,0 +1,22 @@
+{
+ "id": "b1-flip",
+ "lang": "en",
+ "note": "Beginner course, Step 1, point 8.",
+ "lines": [
+  {
+   "text": "Did it come up with white facing out to the side? Then it is flipped.",
+   "say": "Did it come up with {white}white facing out to the side? Then it is {flipped}flipped.",
+   "after": 1.4
+  },
+  {
+   "text": "Hold it at the front and do F U' R U.",
+   "say": "Hold it at the front and do F, U prime, R, U.",
+   "after": 5.8
+  },
+  {
+   "text": "Now white faces up.",
+   "say": "{up}Now white faces up.",
+   "after": 2.4
+  }
+ ]
+}

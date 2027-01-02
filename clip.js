@@ -145,6 +145,126 @@
     ]);
   };
 
+  // ---------- scenes told as a small story: a real position, the camera, slow turns, what is lit, what is dimmed ----------
+  // story(T, parts): each part starts from its own position (the picture fades between parts). A part:
+  //   { t0, t1, start: the moves that build the position, mask: the course's mask for this step (grey tiles),
+  //     cam: [[t, yaw, pitch], ...], zooms: [{ t0, out, focus: { pos, d } }],
+  //     turns: [{ alg, t0, dur }] (an alg of several moves is split evenly; each move ticks and clicks), showMoves: the letter of the move in the corner,
+  //     phases: [[t, keep(c, d)], ...] what stays bright from t on (each phase starts exactly while the one before ends: nothing flashes bright in between),
+  //     lights: [{ tiles, t0, t1, pops: [t, ...], sheen: t }], ghosts: [{ place, t0, t1 }] (a dashed frame on the place a piece goes to),
+  //     sounds: [{ t, name }] }
+  const NORMAL = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  function slot(p) { // the outline of an edge place (its two tiles), for a ghost frame
+    const ax = [0, 1, 2].filter((i) => p[i] !== 0), f = [0, 1, 2].find((i) => p[i] === 0), na = [0, 0, 0], nb = [0, 0, 0], uf = [0, 0, 0];
+    na[ax[0]] = p[ax[0]]; nb[ax[1]] = p[ax[1]]; uf[f] = 1;
+    const e = p.map((v, i) => v + 0.5 * na[i] + 0.5 * nb[i]), pt = (a, b, s) => e.map((v, i) => v - a * na[i] - b * nb[i] + s * 0.5 * uf[i]);
+    return [pt(0, 1, -1), pt(0, 1, 1), pt(0, 0, 1), pt(1, 0, 1), pt(1, 0, -1), pt(0, 0, -1)];
+  }
+  const build = (moves) => { const c = C.solved(3); if (moves) C.applyMoves(c, C.parseAlg(moves, 3)); return c; };
+  const homeAt = (state, p) => state.find((c) => key(c.pos) === key(p)).home;
+  function story(T, parts) {
+    const sounds = [];
+    parts.forEach((p, i) => {
+      p.first = i === 0; p.last = i === parts.length - 1;
+      p.base = p.base || build(p.start);
+      p.moves = [];
+      for (const tn of p.turns || []) { const ms = C.parseAlg(tn.alg, 3), each = tn.dur / ms.length; ms.forEach((mv, j) => p.moves.push({ mv, a: tn.t0 + j * each, b: tn.t0 + (j + 1) * each - (ms.length > 1 ? 0.28 : 0) })); }
+      p.states = [p.base];
+      for (const m of p.moves) { const s = C.clone(p.states[p.states.length - 1]); C.applyMove(s, m.mv); p.states.push(s); }
+      for (const m of p.moves) {
+        const n = Math.abs(m.mv.q) === 2 ? 6 : 4;
+        for (let k = 1; k < n; k++) { const f = k / n, x = f < 0.5 ? Math.sqrt(f / 2) : 1 - Math.sqrt((1 - f) / 2); sounds.push({ t: m.a + (m.b - m.a) * x, name: 'tick' }); }
+        sounds.push({ t: m.b - 0.03, name: 'click' });
+      }
+      if (!p.first) sounds.push({ t: Math.max(0, p.t0 - 0.1), name: 'whoosh' });
+      for (const s of p.sounds || []) sounds.push(s);
+    });
+    sounds.sort((a, b) => a.t - b.t);
+    return {
+      length: T.length, sounds,
+      at(t) {
+        let p = parts[0]; for (const x of parts) if (t >= x.t0 - 0.08) p = x;
+        let k = 0, cur = null; for (const m of p.moves) { if (t >= m.b) k++; else if (t >= m.a) cur = m; }
+        const o = { cubies: p.states[k], anim: null, lights: [], ghost: null, soft: true, zoom: 1, focus: null, mask: p.mask };
+        if (cur) o.anim = { axis: cur.mv.axis, layers: cur.mv.layers, angle: cur.mv.q * Math.PI / 2 * ease((t - cur.a) / (cur.b - cur.a)) };
+        const cam = p.cam; let i = 0; while (i < cam.length - 2 && t >= cam[i + 1][0]) i++;
+        const nx = cam[Math.min(i + 1, cam.length - 1)], f = cam.length > 1 ? ramp(t, cam[i][0], nx[0]) : 0;
+        o.yaw = cam[i][1] + (nx[1] - cam[i][1]) * f; o.pitch = cam[i][2] + (nx[2] - cam[i][2]) * f;
+        for (const zm of p.zooms || []) { const z = Math.min(ramp(t, zm.t0, zm.t0 + 0.7), 1 - ramp(t, zm.out, zm.out + 0.7)); if (z > 0.001) { o.zoom = 1 + 0.5 * z; o.focus = { pos: zm.focus.pos, d: zm.focus.d, k: 0.8 * z }; } }
+        const ph = (p.phases || []).map((x, j, all) => [band(t, x[0], j + 1 < all.length ? all[j + 1][0] : 1e9, 0.35), x[1]]);
+        o.dim = (c, d) => { let all = 0, lit = 0; for (const [s, keep] of ph) { all += s; if (keep(c, d)) lit += s; } return 0.64 * Math.max(0, Math.min(1, all) - Math.min(1, lit)); };
+        for (const l of p.lights || []) {
+          const a = Math.min(ramp(t, l.t0, l.t0 + 0.3), 1 - ramp(t, l.t1, l.t1 + 0.3));
+          if (a > 0.01) o.lights.push({ tiles: l.tiles, a, pop: Math.max(0, ...(l.pops || []).map((x) => pop(t, x))), sheen: l.sheen == null ? 0 : clamp((t - l.sheen) / 0.8) });
+        }
+        for (const g of p.ghosts || []) { const a = Math.min(ramp(t, g.t0, g.t0 + 0.5), 1 - ramp(t, g.t1 - 0.35, g.t1 - 0.05)); if (a > 0.01) o.ghost = { place: g.place, a, beat: 0.5 + 0.5 * Math.sin((t - g.t0) * 5) }; }
+        if (p.showMoves && cur) o.badge = { text: cur.mv.text, pop: pop(t, cur.a) };
+        o.fade = Math.min(p.first ? 1 : ramp(t, p.t0 - 0.08, p.t0 + 0.25), p.last ? 1 : 1 - ramp(t, p.t1 - 0.45, p.t1 - 0.1));
+        return o;
+      },
+    };
+  }
+  const isAt = (p, dd) => { const k = key(p); return (c, d) => d === dd && key(c.pos) === k; };
+  // Beginner course, Step 1: a white edge in the bottom layer. Turn the bottom under its colour, then turn that side twice.
+  SCENES['b1-bottom'] = function (T) {
+    const q = T.cues, ln = T.lines, base = build('z2 F2 D'), E = homeAt(base, [1, -1, 0]), isE = (c) => key(c.home) === key(E);
+    const Fc = isAt([0, 0, 1], F), Uc = isAt([0, 1, 0], U);
+    const found = q.bottom + 0.7, zo = ln[0].t1 + 1.2, d0 = q.turnb + 0.9, d1 = Math.max(q.under + 0.4, d0 + 1.8), up0 = ln[2].t0 - 0.1, f0 = Math.max(q.twice + 0.9, up0 + 1.1), f1 = f0 + 2.4;
+    return story(T, [{
+      t0: 0, t1: T.length, base, mask: 'cross',
+      cam: [[0, -0.6, 0.5], [ln[0].t0, -0.6, 0.5], [found - 0.1, -0.7, -0.32], [up0, -0.7, -0.32], [up0 + 1.0, -0.6, 0.5]],
+      zooms: [{ t0: found, out: zo, focus: { pos: [1, -1, 0], d: R } }],
+      turns: [{ alg: "D'", t0: d0, dur: d1 - d0 }, { alg: 'F2', t0: f0, dur: 2.4 }],
+      phases: [[q.bottom, (c) => c.pos[1] === -1], [found, isE], [q.turnb, (c, d) => c.pos[1] === -1 || Fc(c, d)], [d1, (c, d) => isE(c) || Fc(c, d)], [q.twice, (c, d) => c.pos[2] === 1 || Uc(c, d)], [f1, (c, d) => isE(c) || Uc(c, d)]],
+      lights: [{ tiles: [{ home: E }], t0: found, t1: d1 + 0.3, pops: [found + 0.2, q.other + 0.15], sheen: q.other + 0.15 },
+        { tiles: [{ pos: [0, -1, 1], d: F }, { pos: [0, 0, 1], d: F }], t0: d1, t1: q.twice + 0.55, pops: [d1 + 0.14], sheen: d1 + 0.14 },
+        { tiles: [{ home: E }], t0: q.twice + 0.25, t1: f1 + 0.3 },
+        { tiles: [{ pos: [0, 1, 1], d: U }, { pos: [0, 1, 0], d: U }], t0: f1, t1: 1e9, pops: [f1 + 0.15], sheen: f1 + 0.15 }],
+      ghosts: [{ place: slot([0, -1, 1]), t0: q.turnb, t1: d1 }],
+      sounds: [{ t: ln[0].t0, name: 'whooshLong' }, { t: found + 0.2, name: 'found' }, { t: d1 + 0.14, name: 'match' }, { t: up0, name: 'whooshLong' }, { t: f1 + 0.15, name: 'shape' }],
+    }]);
+  };
+  // Beginner course, Step 1: the edge came up flipped (white faces out to the side). F U' R U turns it the right way.
+  SCENES['b1-flip'] = function (T) {
+    const q = T.cues, ln = T.lines, base = build("z2 U' R' U F'"), E = homeAt(base, [0, 1, 1]), isE = (c) => key(c.home) === key(E), Uc = isAt([0, 1, 0], U);
+    const alg = "F U' R U", ms = C.parseAlg(alg, 3), m0 = ln[1].t1 + 0.25, dur = 1.3 * ms.length, m1 = m0 + dur;
+    const layer = (mv) => (c) => mv.layers.indexOf(c.pos[mv.axis]) >= 0 || isE(c);
+    return story(T, [{
+      t0: 0, t1: T.length, base, mask: 'cross', showMoves: true,
+      cam: [[0, -0.6, 0.5]],
+      zooms: [{ t0: q.white - 0.2, out: ln[0].t1 + 0.9, focus: { pos: [0, 1, 1], d: F } }],
+      turns: [{ alg, t0: m0, dur }],
+      phases: [[q.white - 0.2, isE], ...ms.map((mv, i) => [m0 + i * 1.3 - 0.15, layer(mv)]), [m1 - 0.2, (c, d) => isE(c) || Uc(c, d)]],
+      lights: [{ tiles: [{ home: E }], t0: q.white - 0.2, t1: m1 + 0.1, pops: [q.white, q.flipped], sheen: q.flipped },
+        { tiles: [{ pos: [0, 1, 1], d: U }, { pos: [0, 1, 0], d: U }], t0: m1 - 0.2, t1: 1e9, pops: [q.up], sheen: q.up }],
+      sounds: [{ t: q.white - 0.2, name: 'whoosh' }, { t: q.white, name: 'found' }, { t: q.up, name: 'shape' }],
+    }]);
+  };
+  // Beginner course, Step 1: a white edge in the middle layer (R' D' R), and a white edge on top in the wrong place (turn that side twice).
+  SCENES['b1-other'] = function (T) {
+    const q = T.cues, ln = T.lines;
+    const b1 = build('z2 F'), E1 = homeAt(b1, [1, 0, 1]), is1 = (c) => key(c.home) === key(E1);
+    const b2 = build('z2 F2 D R2'), E2 = homeAt(b2, [1, 1, 0]), is2 = (c) => key(c.home) === key(E2), Rc = isAt([1, 0, 0], R);
+    const alg = "R' D' R", ms = C.parseAlg(alg, 3), m0 = ln[1].t1 + 0.25, dur = 1.3 * ms.length, m1 = m0 + dur;
+    const layer = (mv, isE) => (c) => mv.layers.indexOf(c.pos[mv.axis]) >= 0 || isE(c);
+    const r0 = q.twice + 0.8, r1 = r0 + 2.4;
+    return story(T, [{
+      t0: 0, t1: ln[3].t0, base: b1, mask: 'cross', showMoves: true,
+      cam: [[0, -1.35, 0.5], [q.turnc, -1.35, 0.5], [q.turnc + 1.7, -0.6, 0.5], [m1 - 0.1, -0.6, 0.5], [m1 + 0.8, -0.6, -0.26]], // the cube is turned until the edge is at the front right
+      turns: [{ alg, t0: m0, dur }],
+      phases: [[q.mid, (c) => c.pos[1] === 0], [q.mid + 0.8, is1], ...ms.map((mv, i) => [m0 + i * 1.3 - 0.15, layer(mv, is1)]), [m1 - 0.2, is1]],
+      lights: [{ tiles: [{ home: E1 }], t0: q.mid + 0.8, t1: 1e9, pops: [q.mid + 1.0, q.b1], sheen: q.b1 }],
+      sounds: [{ t: q.mid + 1.0, name: 'found' }, { t: q.turnc, name: 'whooshLong' }, { t: m1 - 0.1, name: 'whoosh' }, { t: q.b1, name: 'match' }],
+    }, {
+      t0: ln[3].t0, t1: T.length, base: b2, mask: 'cross',
+      cam: [[ln[3].t0, -0.6, 0.5], [r1 - 0.1, -0.6, 0.5], [r1 + 0.8, -0.6, -0.26]],
+      turns: [{ alg: 'R2', t0: r0, dur: 2.4 }],
+      phases: [[q.top, (c) => c.pos[1] === 1], [q.wrong, (c, d) => is2(c) || Rc(c, d)], [q.twice, (c) => c.pos[0] === 1], [r1 - 0.2, is2]],
+      lights: [{ tiles: [{ home: E2 }], t0: q.top + 0.4, t1: 1e9, pops: [q.wrong, q.b2], sheen: q.b2 }],
+      sounds: [{ t: q.wrong, name: 'found' }, { t: r1 - 0.1, name: 'whoosh' }, { t: q.b2, name: 'match' }],
+    }]);
+  };
+
   // ---------- drawing one moment of a scene ----------
   const BODY = [11, 16, 32], BLACK = [7, 8, 11]; // BLACK: a tile that is not in use, in the look with black tiles
   const LIGHT = '#FF3D9A', CORE = '#FFF2F8'; // the colour of the light: a pink that is on no side of the cube, so it shows on every colour
@@ -156,7 +276,7 @@
     const opts = {
       yaw: o.yaw, pitch: o.pitch, scheme, mask: 'full', zoom: 0.93, anim: o.anim, quads,
       paint(pos, d) { // the real colour of every sticker, darker where the scene does not look
-        const c = by.get(key(pos)), col = rgb(colors[C.facelet(o.cubies, pos, d, 'full')] || '#454C5C'), k = c ? o.dim(c, d) : 0;
+        const c = by.get(key(pos)), col = rgb(colors[C.facelet(o.cubies, pos, d, o.mask || 'full')] || '#454C5C'), k = c ? o.dim(c, d) : 0;
         return 'rgb(' + col.map((v, i) => Math.round(v + ((o.black ? BLACK[i] : BODY[i] + 20) - v) * k)).join(',') + ')';
       },
     };
