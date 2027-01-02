@@ -1,0 +1,42 @@
+{
+ "id": "b7-turn",
+ "lang": "en",
+ "note": "Beginner course, Step 7, points 4 to 7 and 12.",
+ "lines": [
+  {
+   "text": "Turn the whole cube upside down, so yellow is at the bottom. Keep the same side facing you.",
+   "say": "{over}Turn the whole cube upside down, so yellow is at the bottom. Keep the same side facing you.",
+   "after": 1
+  },
+  {
+   "text": "Look at the 4 corners of the bottom layer. Find a corner where the yellow does not point down, but to the side.",
+   "say": "Look at the 4 corners of the bottom layer. Find a corner where the yellow does not point down, but to the {side}side.",
+   "after": 0.8
+  },
+  {
+   "text": "Hold that corner at the front right, in the bottom layer.",
+   "say": "{hold}Hold that corner at the front right, in the bottom layer.",
+   "after": 1.2
+  },
+  {
+   "text": "Do the right 4 moves, again and again, until that corner has yellow facing down.",
+   "say": "Do the right 4 moves, again and again, until that corner has yellow facing down.",
+   "after": 10.4
+  },
+  {
+   "text": "Now yellow faces down. It takes 2 or 4 times.",
+   "say": "{done}Now yellow faces down. It takes 2 or 4 times.",
+   "after": 0.8
+  },
+  {
+   "text": "The rest of the cube now looks broken. That is normal. Do not stop.",
+   "say": "{broken}The rest of the cube now looks broken. That is normal. Do not stop.",
+   "after": 0.8
+  },
+  {
+   "text": "And always finish all 4 moves, even when the corner looks done after 3.",
+   "say": "And always finish all 4 moves, even when the corner looks done after 3.",
+   "after": 2
+  }
+ ]
+}

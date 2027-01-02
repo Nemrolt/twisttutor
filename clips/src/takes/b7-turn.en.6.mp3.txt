@@ -1,0 +1,1 @@
+And always finish all 4 moves, even when the corner looks done after 3.

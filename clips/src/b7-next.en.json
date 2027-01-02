@@ -1,0 +1,42 @@
+{
+ "id": "b7-next",
+ "lang": "en",
+ "note": "Beginner course, Step 7, points 8 to 11. The \"Why not\" line is the owner's style (mistake 1 of the course).",
+ "lines": [
+  {
+   "text": "Now turn only the bottom layer, not the whole cube.",
+   "say": "Now turn only the {bottom}bottom layer, not the whole cube.",
+   "after": 0.6
+  },
+  {
+   "text": "Stop when the next corner with yellow to the side is at the front right.",
+   "say": "Stop when the {next}next corner with yellow to the side is at the front right.",
+   "after": 0.8
+  },
+  {
+   "text": "Do the 4 moves again, until yellow faces down.",
+   "say": "Do the 4 moves again, until yellow faces down.",
+   "after": 5.4
+  },
+  {
+   "text": "Do this for every corner.",
+   "say": "{all}Do this for every corner.",
+   "after": 1.2
+  },
+  {
+   "text": "Why not turn the whole cube to get to the next corner? Then the 4 moves hit the wrong pieces, and the cube stays broken.",
+   "say": "Why not turn the whole cube to get to the next corner? {wrong}Then the 4 moves hit the wrong pieces, and the cube stays broken.",
+   "after": 2
+  },
+  {
+   "text": "At the end, turn the bottom layer until all colours match.",
+   "say": "{last}At the end, turn the bottom layer until all colours match.",
+   "after": 0.8
+  },
+  {
+   "text": "Your cube is solved! Well done!",
+   "say": "{solved}Your cube is solved! Well done!",
+   "after": 4.6
+  }
+ ]
+}

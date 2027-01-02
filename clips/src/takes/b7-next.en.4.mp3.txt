@@ -1,0 +1,1 @@
+Why not turn the whole cube to get to the next corner? Then the 4 moves hit the wrong pieces, and the cube stays broken.

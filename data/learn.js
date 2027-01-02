@@ -218,9 +218,9 @@
           'That is the whole cube. Well done! The Timer shows you how fast you are.',
         ],
         pics: [
-          { at: 3, seq: true, f: [{ s: X6, cap: 'yellow on top' }, { s: X6 + ' z2', cap: 'upside down' }] },
+          { at: 3, seq: true, clip: 'b7-turn', f: [{ s: X6, cap: 'yellow on top' }, { s: X6 + ' z2', cap: 'upside down' }] },
           { at: 5, f: [{ s: S7, under: true, ring: ['DFR'], cap: 'yellow right: 2 times' }, { s: X6 + ' z2', under: true, ring: ['DFR'], cap: 'yellow front: 4 times' }, { s: S7 + ' ' + times(R4, 2), under: true, ring: ['DFR'], cap: 'yellow down: done' }] },
-          { at: 7, f: [{ s: S7 + ' ' + times(R4, 2), under: true, arrow: 'D', cap: 'only the bottom (D)' }] },
+          { at: 7, clip: 'b7-next', f: [{ s: S7 + ' ' + times(R4, 2), under: true, arrow: 'D', cap: 'only the bottom (D)' }] },
           { at: 12, f: [{ s: 'z2', twist: 'DFR', under: true, ring: ['DFR'], cap: '1 corner turned: impossible' }] },
         ],
         go: [['TIMER', 'Time your solves →']],

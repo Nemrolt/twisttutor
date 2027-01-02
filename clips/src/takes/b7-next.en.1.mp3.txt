@@ -1,0 +1,1 @@
+Stop when the next corner with yellow to the side is at the front right.

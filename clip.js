@@ -489,6 +489,50 @@
     }]);
   };
 
+  // Beginner course, Step 7: turn the last corners. The cube is upside down (yellow at the bottom) and seen a little from below.
+  const TW7 = "z2 R U R' U' R U R' U' D R U R' U' R U R' U' R U R' U' R U R' U' D' z2"; // two top corners turned in place, all else solved
+  const lowCorner = (c) => c.pos[1] === -1 && c.pos[0] !== 0 && c.pos[2] !== 0;
+  const rounds = (n, t0, each, gap) => Array.from({ length: n }, (x, i) => ({ alg: R4, t0: t0 + i * (each + gap), dur: each, label: (i + 1) + '\u00d7' }));
+  SCENES['b7-turn'] = function (T) {
+    const q = T.cues, ln = T.lines, base = build(TW7), flipped = build(TW7 + ' z2'), K = homeAt(flipped, [1, -1, 1]), isK = (c) => key(c.home) === key(K);
+    const o0 = q.over + 0.4, o1 = o0 + 2.4, r0 = ln[3].t1 + 0.25, rs = rounds(4, r0, 2.1, 0.35), r1 = r0 + 4 * 2.45;
+    return story(T, [{
+      t0: 0, t1: T.length, base, showMoves: true,
+      cam: [[0, -0.6, 0.5], [o1 - 0.4, -0.6, 0.5], [o1 + 0.9, -0.6, -0.3]],
+      zooms: [{ t0: q.side, out: q.hold + 1.2, focus: { pos: [1, -1, 1], d: F } }],
+      turns: [{ alg: 'z2', t0: o0, dur: 2.4, quiet: true, label: ' ' }, ...rs],
+      phases: [[ln[1].t0, lowCorner], [q.side, isK], [q.broken - 0.3, () => true]],
+      lights: [{ tiles: [{ home: K }], t0: q.side, t1: 1e9, pops: [q.side + 0.1, q.hold, q.done], sheen: q.done }],
+      sounds: [{ t: o0, name: 'whooshLong' }, { t: o1 - 0.4, name: 'whoosh' }, { t: q.side + 0.1, name: 'found' }, { t: q.done, name: 'shape' }],
+    }]);
+  };
+  SCENES['b7-next'] = function (T) {
+    const q = T.cues, ln = T.lines, s0 = TW7 + ' z2 ' + [R4, R4, R4, R4].join(' '), base = build(s0), s1 = s0 + ' D', K = homeAt(build(s1), [1, -1, 1]), isK = (c) => key(c.home) === key(K);
+    const d0 = q.bottom + 0.5, d1 = Math.max(d0 + 1.6, q.next - 0.2), r0 = ln[2].t1 + 0.25, rs = rounds(2, r0, 2.1, 0.35), r1 = r0 + 2 * 2.45, s2 = s1 + ' ' + R4 + ' ' + R4;
+    const w = ln[4], y0 = w.t0 + 0.8, f0 = q.last + 0.6, f1 = Math.max(f0 + 1.6, q.solved - 0.2), o0 = q.solved + 0.5;
+    return story(T, [{
+      t0: 0, t1: w.t0, base, showMoves: true,
+      cam: [[0, -0.6, -0.3]],
+      turns: [{ alg: 'D', t0: d0, dur: d1 - d0 }, ...rs],
+      phases: [[0.3, (c) => c.pos[1] === -1], [d1, isK], [q.all - 0.2, lowCorner]],
+      lights: [{ tiles: [{ home: K }], t0: d1 - 0.1, t1: q.all - 0.3, pops: [d1 + 0.1, r1 + 0.1] }],
+      sounds: [{ t: d1 + 0.1, name: 'found' }, { t: r1 + 0.1, name: 'match' }],
+    }, { // the mistake: the whole cube is turned to get to the next corner
+      t0: w.t0, t1: ln[5].t0, base,
+      cam: [[w.t0, -0.6, -0.3]],
+      turns: [{ alg: 'y', t0: y0, dur: 1.6, quiet: true }, { alg: "y'", t0: q.wrong + 2.6, dur: 1.4, quiet: true }],
+      phases: [],
+      extra(t, o) { if (t >= y0 + 0.3 && t < q.wrong + 2.6) o.badge = { text: '\u2717', pop: pop(t, y0 + 0.3) }; },
+      sounds: [{ t: y0, name: 'whooshLong' }, { t: y0 + 0.5, name: 'click' }, { t: q.wrong + 2.6, name: 'whoosh' }],
+    }, {
+      t0: ln[5].t0, t1: T.length, base: build(s2), showMoves: true,
+      cam: [[ln[5].t0, -0.6, -0.3], [o0, -0.6, -0.3], [o0 + 1.2, -2.7, 0.1], [o0 + 2.4, -4.8, 0.4], [o0 + 3.6, -6.8832, 0.5]],
+      turns: [{ alg: "D'", t0: f0, dur: f1 - f0 }],
+      phases: [],
+      sounds: [{ t: q.solved, name: 'shape' }, { t: o0, name: 'whooshLong' }, { t: o0 + 3.4, name: 'found' }],
+    }]);
+  };
+
   // ---------- drawing one moment of a scene ----------
   const BODY = [11, 16, 32], BLACK = [7, 8, 11]; // BLACK: a tile that is not in use, in the look with black tiles
   const LIGHT = '#FF3D9A', CORE = '#FFF2F8'; // the colour of the light: a pink that is on no side of the cube, so it shows on every colour

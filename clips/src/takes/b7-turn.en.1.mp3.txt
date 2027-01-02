@@ -1,0 +1,1 @@
+Look at the 4 corners of the bottom layer. Find a corner where the yellow does not point down, but to the side.
