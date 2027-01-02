@@ -3074,7 +3074,7 @@
   const FIND = { set: null, res: null, going: false };
   const fillIn = (text, ...parts) => tr(text).replace(/\{(\d)\}/g, (m, i) => parts[i - 1]); // a sentence with changing parts, translated
   // the sets findcase.js knows (its CFG; test/findcase-test.js checks this list), so the button shows before findcase.js is fetched
-  const FIND_SETS = ['F2L', 'OLL', 'OH-OLL', '2-Look-OLL', 'OCLL', 'PLL', 'OH-PLL', '2-Look-PLL', 'Winter-Variation', 'Summer-Variation', 'VLS', 'VHLS', 'ZBLS', 'CLS', 'ELS', 'TSLE', 'TTLL', 'COLL', 'COLL-OH', 'OLLCP', 'ZBLL', '2GLL', 'ELL', 'OELLCP', 'CMLL', 'CMLL-OH', '2-Look-CMLL', 'SBLS'];
+  const FIND_SETS = ['F2L', 'Advanced-F2L', 'Expert-F2L', 'OLL', 'OH-OLL', '2-Look-OLL', 'OCLL', 'PLL', 'OH-PLL', '2-Look-PLL', 'Winter-Variation', 'Summer-Variation', 'VLS', 'VHLS', 'ZBLS', 'CLS', 'ELS', 'TSLE', 'TTLL', 'COLL', 'COLL-OH', 'OLLCP', 'ZBLL', '2GLL', 'ELL', 'OELLCP', 'CMLL', 'CMLL-OH', '2-Look-CMLL', 'SBLS'];
   const findOk = (set) => !!(ALGSETS.includes(set) && FIND_SETS.includes(set.id));
   function startFind(set) {
     FIND.set = set; FIND.res = null; FIND.going = true;
@@ -3138,7 +3138,7 @@
     wrap.insertBefore(add('h2', '', r.kind === 'found' ? (r.results.filter((x) => !x.alt).length > 1 ? 'Your cases' : 'Your case') : r.kind === 'solved' ? 'Already solved' : 'No case of this set fits'), btns);
     if (r.kind === 'found') {
       const main = r.results.filter((x) => !x.alt), alt = r.results.filter((x) => x.alt);
-      if (FC.CFG[set.id].slot) wrap.insertBefore(add('p', '', main.length > 1 ? 'One case for each open slot. Each one goes into the slot at the front right.' : 'The pair goes into the slot at the front right.'), btns);
+      if (FC.CFG[set.id].slot === true) wrap.insertBefore(add('p', '', main.length > 1 ? 'One case for each open slot. Each one goes into the slot at the front right.' : 'The pair goes into the slot at the front right.'), btns);
       const list = (items, to) => {
         const grid = document.createElement('div');
         grid.className = 'findlist';
@@ -3168,7 +3168,7 @@
       list(main, at);
       wrap.insertBefore(at, btns);
       wrap.insertBefore(add('small', '', tapWord('Tap a case to see its algorithm.')), btns);
-      if (FC.CFG[set.id].slot) { // pairs with a piece in another slot have no case here: say so
+      if (FC.CFG[set.id].slot === true) { // pairs with a piece in another slot have no case here: say so
         const open = FC.openSlots(X.st, main[0].bottom);
         if (open > main.length) wrap.insertBefore(add('p', '', 'Some other open slots have a piece stuck in a wrong slot. Take it out to the top layer first, then scan again.'), btns);
       }
