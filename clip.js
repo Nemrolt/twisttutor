@@ -440,15 +440,14 @@
     }]);
   };
   SCENES['b5-across'] = function (T, pic) {
-    const q = T.cues, ln = T.lines, base = build(pic.f[0].s), d = 5.8, o0 = q.across + 0.4, a0 = ln[1].t1 + 0.2, u0 = q.turn + 0.5, u1 = Math.max(u0 + 1.4, q.two - 0.1);
-    const y0 = q.hold + 0.3, y1 = y0 + 1.6, b0 = ln[3].t1 + 0.2, o1 = q.all + 0.6;
+    const q = T.cues, ln = T.lines, base = build(pic.f[0].s), d = 6.4, o0 = q.across + 0.4, a0 = ln[1].t1 + 0.2, u0 = q.turn + 0.5, u1 = Math.max(u0 + 1.4, q.two - 0.1);
     return story(T, [{
       t0: 0, t1: T.length, base, showMoves: true,
-      cam: [[0, -0.6, 0.45], ...round(o0, -0.6), ...peek(y1, -0.6 - 6.2832, true), ...round(o1, -0.6 - 6.2832)],
-      turns: [{ alg: S5, t0: a0, dur: d }, { alg: "U'", t0: u0, dur: u1 - u0, label: ' ' }, { alg: "y'", t0: y0, dur: 1.6, quiet: true, label: ' ' }, { alg: S5, t0: b0, dur: d }],
+      cam: [[0, -0.6, 0.45], ...round(o0, -0.6)],
+      turns: [{ alg: S5, t0: a0, dur: d }, { alg: "U'", t0: u0, dur: u1 - u0, label: ' ' }],
       phases: [[0.3, pairKeep]],
-      lights: [...pairs('FB', q.across - 0.1, a0 - 0.2, [q.across]), ...pairs('FR', u1, y0 - 0.2, [u1 + 0.1]), ...pairs('RB', y1, b0 - 0.2, [y1 + 0.1]), ...pairs('FRBL', Math.max(b0 + d, q.all - 0.1), 1e9, [q.all])],
-      sounds: [{ t: q.across, name: 'found' }, { t: o0, name: 'whooshLong' }, { t: u1 + 0.1, name: 'match' }, { t: y0, name: 'whoosh' }, { t: q.all, name: 'shape' }, { t: o1, name: 'whooshLong' }],
+      lights: [...pairs('FB', q.across - 0.1, a0 - 0.2, [q.across]), ...pairs('FR', u1, 1e9, [u1 + 0.1, q.next])],
+      sounds: [{ t: q.across, name: 'found' }, { t: o0, name: 'whooshLong' }, { t: u1 + 0.1, name: 'match' }, { t: q.next, name: 'shape' }],
     }]);
   };
 
