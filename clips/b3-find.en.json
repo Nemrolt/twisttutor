@@ -2,33 +2,33 @@
  "id": "b3-find",
  "lang": "en",
  "standIn": false,
- "voice": "Alice",
+ "voice": "George",
  "audio": "b3-find.en.mp3",
- "length": 20.42,
+ "length": 20.62,
  "lines": [
   {
    "text": "Find an edge in the top layer with no yellow on it.",
    "t0": 0.5,
-   "t1": 4
+   "t1": 4.12
   },
   {
    "text": "Turn the top until the front colour of that edge matches the centre below it.",
-   "t0": 7.4,
-   "t1": 12.14
+   "t0": 7.52,
+   "t1": 12.42
   },
   {
    "text": "Edge and centre now look like an upside-down T.",
-   "t0": 14.34,
-   "t1": 17.82
+   "t0": 14.62,
+   "t1": 18.02
   }
  ],
  "cues": {
   "top": 1.74,
-  "noyellow": 2.66,
-  "turn": 7.44,
-  "front": 8.72,
-  "match": 10.08,
-  "centre": 10.72,
-  "tee": 16.5
+  "noyellow": 2.62,
+  "turn": 7.56,
+  "front": 8.8,
+  "match": 10.32,
+  "centre": 11.08,
+  "tee": 16.58
  }
 }
