@@ -199,6 +199,7 @@
           if (a > 0.01) o.lights.push({ tiles: l.tiles, a, pop: Math.max(0, ...(l.pops || []).map((x) => pop(t, x))), sheen: l.sheen == null ? 0 : clamp((t - l.sheen) / 0.8) });
         }
         for (const g of p.ghosts || []) { const a = Math.min(ramp(t, g.t0, g.t0 + 0.5), 1 - ramp(t, g.t1 - 0.35, g.t1 - 0.05)); if (a > 0.01) o.ghost = { place: g.place, a, beat: 0.5 + 0.5 * Math.sin((t - g.t0) * 5) }; }
+        if (p.extra) p.extra(t, o);
         if (p.showMoves && cur) o.badge = { text: (cur.label || cur.mv.text).trim(), pop: pop(t, cur.a) };
         o.fade = Math.min(p.first ? 1 : ramp(t, p.t0 - 0.08, p.t0 + 0.25), p.last ? 1 : 1 - ramp(t, p.t1 - 0.45, p.t1 - 0.1));
         return o;
@@ -418,15 +419,24 @@
   const pairs = (names, t0, t1, pops) => names.split('').map((n) => ({ tiles: [{ pos: SIDES[n][0], d: SIDES[n][2] }, { pos: SIDES[n][1], d: SIDES[n][2] }], t0, t1, pops }));
   const peek = (t, v, fast) => (fast ? [[t, v, 0.45], [t + 0.7, v - 1.57, 0.45], [t + 1.2, v - 1.57, 0.45], [t + 1.8, v, 0.45]] : [[t, v, 0.45], [t + 1.0, v - 1.57, 0.45], [t + 2.0, v - 1.57, 0.45], [t + 3.0, v, 0.45]]); // a look at the back and the right side, then back
   const round = (t, v) => [[t, v, 0.45], [t + 1.1, v - 2.1, 0.45], [t + 2.2, v - 4.2, 0.45], [t + 3.3, v - 6.2832, 0.45]]; // the camera goes once round the cube
-  SCENES['b5-match'] = function (T, pic) {
-    const q = T.cues, ln = T.lines, base = build(pic.f[0].s + ' y U'), u0 = q.turn + 0.6, u1 = Math.max(u0 + 1.5, q.two - 0.1), y0 = q.hold + 0.4, y1 = y0 + 1.6, m0 = ln[2].t1 + 0.25, m1 = m0 + 7.6, o0 = q.all + 0.6;
+  SCENES['b5-match'] = function (T, pic, look) {
+    const q = T.cues, ln = T.lines, base = build(pic.f[0].s + ' y U'), u0 = q.turn + 0.6, u1 = Math.max(u0 + 1.5, q.two - 0.1), y0 = q.hold + 0.4, y1 = y0 + 1.6, o0 = q.all + 0.6;
+    const g = [["R U R'", 3.0], ['U', 1.2], ["R U2 R'", 3.3], ['U', 1.2]].map((x, i) => ({ alg: x[0], t0: ln[2 + i].t1 + 0.2, dur: x[1] })), m0 = g[0].t0, m1 = g[3].t0 + g[3].dur;
+    // how the matching edge at the back is shown (tt-clip-look, for choosing): xray = seen through the cube, mirror = a small picture of the back side, map = the top from above, round = the camera goes once round
+    const way = /mirror|map|round/.exec((look && look.raw) || '') ? /mirror|map|round/.exec(look.raw)[0] : 'xray', s0 = y1 + 0.1, s1 = ln[2].t0 - 0.5, on = (t) => Math.min(ramp(t, s0, s0 + 0.4), 1 - ramp(t, s1, s1 + 0.4));
     return story(T, [{
       t0: 0, t1: T.length, base, showMoves: true,
-      cam: [[0, -0.6, 0.45], ...peek(y1, -0.6), ...round(o0, -0.6)],
-      turns: [{ alg: "U'", t0: u0, dur: u1 - u0, label: ' ' }, { alg: "y'", t0: y0, dur: 1.6, quiet: true, label: ' ' }, { alg: S5, t0: m0, dur: 7.6 }],
+      cam: [[0, -0.6, 0.45], ...(way === 'round' ? [[s0, -0.6, 0.45], [s0 + 1.3, -0.6 - 2.1, 0.45], [s0 + 2.6, -0.6 - 4.2, 0.45], [s0 + 3.9, -0.6 - 6.2832, 0.45], ...round(o0, -0.6 - 6.2832)] : round(o0, -0.6))],
+      turns: [{ alg: "U'", t0: u0, dur: u1 - u0, label: ' ' }, { alg: "y'", t0: y0, dur: 1.6, quiet: true, label: ' ' }, ...g],
       phases: [[0.3, pairKeep]],
       lights: [...pairs('FR', u1, y0 - 0.2, [u1 + 0.1]), ...pairs('RB', y1, m0 - 0.2, [y1 + 0.1]), ...pairs('FRBL', Math.max(m1, q.all - 0.1), 1e9, [q.all])],
-      sounds: [{ t: u1 + 0.1, name: 'match' }, { t: y0, name: 'whoosh' }, { t: q.all, name: 'shape' }, { t: o0, name: 'whooshLong' }],
+      extra(t, o) {
+        const a = on(t); if (a < 0.01) return;
+        if (way === 'xray') o.xray = { a, text: 'back', tiles: [{ pos: SIDES.B[0], d: 5 }, { pos: SIDES.B[1], d: 5 }] };
+        else if (way === 'mirror') o.inset = { kind: 'back', a, title: 'back side' };
+        else if (way === 'map') o.inset = { kind: 'map', a, title: 'from above', lit: 'RB' };
+      },
+      sounds: [{ t: u1 + 0.1, name: 'match' }, { t: y0, name: 'whoosh' }, { t: s0 + 0.1, name: way === 'round' ? 'whooshLong' : 'note' }, { t: q.all, name: 'shape' }, { t: o0, name: 'whooshLong' }],
     }]);
   };
   SCENES['b5-across'] = function (T, pic) {
@@ -533,6 +543,41 @@
       ctx.restore();
     }
     ctx.restore();
+    const NRM = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    const shade = (pos, d, k) => { const col = rgb(colors[C.facelet(o.cubies, pos, d, 'full')] || '#454C5C'); return 'rgb(' + col.map((v, i) => Math.round(v + (BODY[i] + 20 - v) * k)).join(',') + ')'; };
+    if (o.xray && o.xray.a > 0.01 && quads.project) { // tiles on a hidden side, seen through the cube: their colour, a dashed frame, a small word
+      ctx.save(); ctx.translate(0, -h * 0.045); ctx.globalAlpha = o.xray.a; ctx.lineJoin = 'round';
+      const all = [];
+      for (const s of o.xray.tiles) {
+        const n = NRM[s.d], ax = [0, 1, 2].filter((i) => n[i] === 0), pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const p = s.pos.map((v, i) => v + 0.5 * n[i]); p[ax[0]] += 0.43 * a; p[ax[1]] += 0.43 * b; return quads.project(p); });
+        ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath();
+        ctx.fillStyle = shade(s.pos, s.d, 0); ctx.globalAlpha = o.xray.a * 0.78; ctx.fill(); ctx.globalAlpha = o.xray.a;
+        ctx.setLineDash([unit * 0.13, unit * 0.1]); ctx.shadowColor = LIGHT; ctx.shadowBlur = unit * 0.3; ctx.strokeStyle = CORE; ctx.lineWidth = unit * 0.05; ctx.stroke(); ctx.shadowBlur = 0; ctx.setLineDash([]);
+        all.push(...pts);
+      }
+      if (o.xray.text) { const x = all.reduce((m, p) => m + p[0], 0) / all.length, y = Math.min(...all.map((p) => p[1])) - unit * 0.28; ctx.font = '700 ' + (unit * 0.34).toFixed(1) + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = unit * 0.1; ctx.strokeStyle = 'rgba(8,10,18,0.9)'; ctx.strokeText(o.xray.text, x, y); ctx.fillStyle = '#fff'; ctx.fillText(o.xray.text, x, y); }
+      ctx.restore();
+    }
+    if (o.inset && o.inset.a > 0.01) { // a small flat picture in the corner: the back side (as in a mirror) or the top seen from above with the 4 sides folded out
+      const I = o.inset, map = I.kind === 'map', cell = Math.min(w, h) * (map ? 0.058 : 0.075), gap = cell * 0.1, n = map ? 7 : 3, pad = cell * 0.35, size = n * cell + pad * 2, x0 = w - size - Math.min(w, h) * 0.04, y0 = Math.min(w, h) * 0.04, head = cell * 0.62;
+      ctx.save(); ctx.globalAlpha = I.a;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x0, y0, size, size + head, cell * 0.35); else ctx.rect(x0, y0, size, size + head);
+      ctx.fillStyle = 'rgba(8,10,18,0.9)'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 ' + (cell * 0.46).toFixed(1) + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(I.title, x0 + size / 2, y0 + head * 0.62);
+      const put = (i, j, pos, d, lit) => { ctx.fillStyle = shade(pos, d, lit ? 0 : 0.6); ctx.beginPath(); const X = x0 + pad + i * cell + gap / 2, Y = y0 + head + pad + j * cell + gap / 2; if (ctx.roundRect) ctx.roundRect(X, Y, cell - gap, cell - gap, cell * 0.16); else ctx.rect(X, Y, cell - gap, cell - gap); ctx.fill(); };
+      const frame = (i, j, ni, nj) => { ctx.beginPath(); const X = x0 + pad + i * cell, Y = y0 + head + pad + j * cell; if (ctx.roundRect) ctx.roundRect(X, Y, ni * cell, nj * cell, cell * 0.2); else ctx.rect(X, Y, ni * cell, nj * cell); ctx.shadowColor = LIGHT; ctx.shadowBlur = cell * 0.5; ctx.strokeStyle = LIGHT; ctx.lineWidth = cell * 0.13; ctx.stroke(); ctx.shadowBlur = 0; ctx.strokeStyle = CORE; ctx.lineWidth = cell * 0.05; ctx.stroke(); };
+      const lit = I.lit || '';
+      if (map) { // the top in the middle; on each side the edge's side tile and the centre below it, folded out
+        for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) put(2 + i, 2 + j, [i - 1, 1, j - 1], 2, true);
+        put(3, 1, [0, 1, -1], 5, lit.includes('B')); put(3, 0, [0, 0, -1], 5, lit.includes('B')); put(3, 5, [0, 1, 1], 4, lit.includes('F')); put(3, 6, [0, 0, 1], 4, lit.includes('F'));
+        put(1, 3, [-1, 1, 0], 1, lit.includes('L')); put(0, 3, [-1, 0, 0], 1, lit.includes('L')); put(5, 3, [1, 1, 0], 0, lit.includes('R')); put(6, 3, [1, 0, 0], 0, lit.includes('R'));
+        if (lit.includes('B')) frame(3, 0, 1, 2); if (lit.includes('F')) frame(3, 5, 1, 2); if (lit.includes('L')) frame(0, 3, 2, 1); if (lit.includes('R')) frame(5, 3, 2, 1);
+      } else { // the back side as you see it when you look at it from behind
+        for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) put(i, j, [1 - i, 1 - j, -1], 5, i === 1 && j < 2);
+        frame(1, 0, 1, 2);
+      }
+      ctx.restore();
+    }
     if (o.badge && o.badge.text) { // the letter of the move, big, in the corner
       const sz = Math.min(w, h) * 0.15 * (1 + 0.18 * o.badge.pop), pad = sz * 0.32;
       ctx.save();
@@ -709,7 +754,7 @@
     const load = (lang) => fetch(base + lang + '.json').then((r) => { if (!r.ok) throw new Error('no clip'); return r.json(); });
     (a.timing ? Promise.resolve(a.timing) : load(a.lang || 'en').catch(() => load('en'))).then((T) => {
       if (st.shut) return;
-      let look = a.look || {}; try { const l = localStorage.getItem('tt-clip-look') || ''; if (l) look = { black: /black/.test(l), soft: !/solid/.test(l) }; } catch (e) { /* blocked */ } // tt-clip-look: only for comparing looks while testing
+      let look = a.look || {}; try { const l = localStorage.getItem('tt-clip-look') || ''; if (l) look = { black: /black/.test(l), soft: !/solid/.test(l), raw: l }; } catch (e) { /* blocked */ } // tt-clip-look: only for comparing looks while testing
       st.T = T; st.scene = SCENES[a.id](T, a.pic, look);
       note.textContent = T.standIn ? 'Test voice: this is the computer voice. The real voice comes later.' : '';
       note.hidden = !T.standIn;

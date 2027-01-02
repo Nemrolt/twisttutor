@@ -1,1 +1,1 @@
-Do R, U, R prime, U, R, U two, R prime, U. It starts like the 4 moves: R, U, R prime. Then U, then R, U two, R prime, and at the end U.
+It starts like the 4 moves you know: R, U, R prime.
