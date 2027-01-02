@@ -1,8 +1,9 @@
 // Makes the voice file and the timing list of a step clip (clip.js plays them together with the scene on the 3D cube).
 //   node tools/clip-audio.mjs clips/src/b3-find.en.json            the stand-in voice (the Windows computer voice, nothing to install)
 //   node tools/clip-audio.mjs clips/src/b3-find.en.json --take <file.mp3> --voice <name>
-//                                   a real voice: one take of all lines from tools/clip-voice.mjs (with <file.mp3>.json, the time of
-//                                   every character). The take is cut into its lines and the silences are put between them.
+//                                   a real voice: ONE RECORDING PER LINE from tools/clip-voice.mjs; write %d in the name where the
+//                                   number of the line stands (clips/src/takes/b3-find.en.%d.mp3, with <file>.json, the time of every
+//                                   character). A recording is never cut: each line is used whole, with plain silence between the lines.
 // In:  clips/src/<id>.<lang>.json   the lines the voice says; {name} in front of a word marks where a cue of the scene starts;
 //                                   after = silence after the line in seconds (room for the scene's highlights)
 // Out: clips/<id>.<lang>.mp3        all lines in one file, with the silences
@@ -42,24 +43,23 @@ const silence = (sec) => Buffer.alloc(Math.round(sec * RATE) * 2);
 const parts = [silence(LEAD)], lines = [], cues = {};
 let t = LEAD, voice = '';
 try {
-  let take = null, al = null, cursor = 0;
-  if (TAKE) { // the whole take as plain samples, and the time of every character
-    const w = path.join(tmp, 'take.wav');
-    const r = spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', path.resolve(ROOT, TAKE), '-ac', '1', '-ar', String(RATE), '-c:a', 'pcm_s16le', w], { encoding: 'utf8' });
+  const lineTake = (i) => { // the recording of one line as plain samples, and the time of every character
+    const file = path.resolve(ROOT, TAKE.replace('%d', String(i))), w = path.join(tmp, 'take' + i + '.wav');
+    const r = spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', file, '-ac', '1', '-ar', String(RATE), '-c:a', 'pcm_s16le', w], { encoding: 'utf8' });
     if (r.status !== 0) throw new Error('ffmpeg failed: ' + r.stderr);
-    take = wavData(w); al = JSON.parse(fs.readFileSync(path.resolve(ROOT, TAKE) + '.json', 'utf8'));
-  }
+    const pcm = Buffer.from(wavData(w)), n = pcm.length / 2, fin = Math.round(RATE * 0.004), fout = Math.round(RATE * 0.03);
+    for (let k = 0; k < fin; k++) pcm.writeInt16LE(Math.round(pcm.readInt16LE(k * 2) * k / fin), k * 2); // soft start and end, so no tick is heard
+    for (let k = 0; k < fout; k++) { const at = (n - 1 - k) * 2; pcm.writeInt16LE(Math.round(pcm.readInt16LE(at) * k / fout), at); }
+    return { pcm, al: JSON.parse(fs.readFileSync(file + '.json', 'utf8')) };
+  };
   spec.lines.forEach((ln, i) => {
     // take the {name} marks out of the text and remember the character each one stands in front of
     const marks = []; let text = '';
     for (const piece of ln.text.split(/(\{[a-z0-9]+\})/)) { const m = /^\{([a-z0-9]+)\}$/.exec(piece); if (m) marks.push([m[1], text.length]); else text += piece; }
     if (TAKE) {
-      const all = al.characters.join(''), c0 = all.indexOf(text, cursor);
-      if (c0 < 0) throw new Error('line ' + (i + 1) + ' is not in the take');
-      const c1 = c0 + text.length - 1; cursor = c1 + 1;
-      const from = Math.max(0, al.character_start_times_seconds[c0] - 0.04), to = al.character_end_times_seconds[c1] + 0.1;
-      const pcm = take.subarray(Math.round(from * RATE) * 2, Math.min(take.length, Math.round(to * RATE) * 2)), len = pcm.length / 2 / RATE;
-      for (const [name, ch] of marks) cues[name] = +(t + al.character_start_times_seconds[c0 + ch] - from).toFixed(3);
+      const { pcm, al } = lineTake(i), len = pcm.length / 2 / RATE, c0 = 0, from = 0;
+      if (al.characters.join('') !== text) throw new Error('recording ' + i + ' does not say this line: ' + al.characters.join(''));
+      for (const [name, ch] of marks) cues[name] = +(t + al.character_start_times_seconds[ch]).toFixed(3);
       const words = []; // [first character, time]: the captions light up the word that is being said
       for (const m of text.matchAll(/\S+/g)) words.push([m.index, +(t + al.character_start_times_seconds[c0 + m.index] - from).toFixed(3)]);
       lines.push({ text, t0: +t.toFixed(3), t1: +(t + len).toFixed(3), words });
