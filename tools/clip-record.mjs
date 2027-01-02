@@ -49,7 +49,7 @@ for (let i = 0; i < 60; i++) { await sleep(250); if (await js(`!!(window.TTClip 
 const info = await js(`(() => { const d = TTClip.current().debug; d.seek(0.001); return { length: d.length(), sounds: d.state.scene.sounds, id: d.state.T.id, lang: d.state.T.lang }; })()`);
 const sounds = {}; for (const s of info.sounds) if (!sounds[s.name]) sounds[s.name] = await js(`Array.from(TTClip.render(${JSON.stringify(s.name)}, ${RATE}))`);
 const frames = Math.round(info.length * FPS);
-for (let i = 0; i <= frames; i++) { await js(`TTClip.current().debug.seek(${Math.max(0.001, i / FPS)}); new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(1))))`); // wait until the browser has really drawn this moment await shot(); if (i % 100 === 0) console.log('picture ' + i + ' of ' + frames); }
+for (let i = 0; i <= frames; i++) { await js(`TTClip.current().debug.seek(${Math.max(0.001, i / FPS)}); new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(1))))`); /* waits until the browser has really drawn this moment */ await shot(); if (i % 100 === 0) console.log('picture ' + i + ' of ' + frames); }
 await hold(OUTRO);
 // the sound: silence, the voice, and the small sounds at their times
 const wav = fs.readFileSync(path.join(ROOT, 'clips', 'src', info.id + '.' + info.lang + '.wav.tmp')), voice = wav.subarray(44);
