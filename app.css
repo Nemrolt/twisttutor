@@ -1926,3 +1926,30 @@ body.flow #casetabs { display: block; }
 @media (max-width: 420px) { .mvwin { padding: 20px 16px 16px; } .mvcode { font-size: 28px; } .mvinput { font-size: 24px; } }
 #pre figure.photo { display: block; max-width: 340px; margin: 14px 0 18px; opacity: 1; text-align: left; }
 #pre figure.photo img { border-radius: 14px; margin: 0 0 6px; }
+
+/* ---------- step clips (clip.js): the play button next to a step's pictures, and the player ---------- */
+.clipbtn { align-self: center; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin: 0 0 18px 4px; padding: 6px 18px 6px 6px; border-radius: 999px; border: 2px solid var(--fill); background: var(--panel); color: var(--text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.clipbtn i { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--fill); display: flex; align-items: center; justify-content: center; }
+.clipbtn svg { width: 20px; height: 20px; fill: #fff; margin-left: 2px; }
+.clipbtn:hover { background: var(--panel2); }
+#clip { position: fixed; inset: 0; z-index: 90; background: rgba(5, 7, 14, .82); display: flex; align-items: center; justify-content: center; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+body.clipopen { overflow: hidden; }
+.clipbox { width: min(640px, 100%); max-height: 100%; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: 0 18px 50px rgba(5, 7, 14, .5); }
+.cliphead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.cliphead b { flex: 1; min-width: 0; font-size: 17px; }
+.clipstage { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: calc(100vh - 210px); max-height: calc(100dvh - 210px); min-height: 200px; border-radius: 12px; overflow: hidden; background: radial-gradient(ellipse at 50% 38%, var(--panel2), var(--bg) 120%); border: 1px solid var(--line); }
+.clipstage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+.clipcap { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 20px); padding: 7px 12px; border-radius: 10px; background: rgba(8, 10, 18, .86); color: #fff; font-size: 17px; line-height: 1.35; font-weight: 600; text-align: center; pointer-events: none; }
+.clipcap[hidden], .clipbig[hidden], .clipnote[hidden] { display: none; }
+.clipbig { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; border: 0; background: rgba(8, 10, 18, .72); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.clipbig svg { width: 40px; height: 40px; fill: currentColor; }
+.clipbar { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.clipctl { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--edge); background: var(--panel2); color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; font: inherit; font-size: 14px; font-weight: 700; padding: 0; }
+.clipctl svg { width: 22px; height: 22px; fill: currentColor; }
+.clipcc[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: #fff; }
+.clipprog { flex: 1; min-width: 40px; height: 28px; position: relative; cursor: pointer; touch-action: none; }
+.clipprog::before { content: ''; position: absolute; left: 0; right: 0; top: 11px; height: 6px; border-radius: 3px; background: var(--line); }
+.clipprog i { position: absolute; left: 0; top: 11px; height: 6px; border-radius: 3px; background: var(--fill); }
+.cliptime { flex: none; font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.clipnote { margin-top: 8px; color: var(--dim); font-size: 13px; }
+@media (max-width: 520px) { .clipstage { aspect-ratio: 1 / 1; } .clipcap { font-size: 15px; } .clipbox { padding: 10px; } }

@@ -1,0 +1,10 @@
+{
+  "id": "b3-find",
+  "lang": "en",
+  "note": "Beginner course, Step 3, sentences 3 and 4. {name} marks the word where a cue of the scene starts. after = silence after the line, in seconds (the scene needs it for its highlights).",
+  "lines": [
+    { "text": "Find an edge in the {top}top layer with {noyellow}no yellow on it.", "after": 3.4 },
+    { "text": "{turn}Turn the top until the {front}front colour of that edge {match}matches the {centre}centre below it.", "after": 2.2 },
+    { "text": "Edge and centre now look like an {tee}upside-down T.", "after": 2.6 }
+  ]
+}

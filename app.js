@@ -6497,6 +6497,17 @@
     if ('IntersectionObserver' in window) new IntersectionObserver((es) => { for (const e of es) { st.seen = e.isIntersecting; if (st.seen) run(); } }).observe(cv);
     else { st.seen = true; run(); }
   }
+  // A play button next to a step's pictures (a g.pics entry with clip: the name of its scene in clip.js): it opens a short clip
+  // with voice that shows this part of the step again on the 3D cube. clip.js is fetched when the button is first used.
+  function clipButton(pic, g, row) {
+    const b = document.createElement('button'), i = document.createElement('i'), t = document.createElement('span');
+    b.type = 'button'; b.className = 'clipbtn';
+    i.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    t.textContent = 'Show me how';
+    b.append(i, t);
+    b.onclick = () => withPart('clip', () => !!window.TTClip, () => window.TTClip.open({ id: pic.clip, pic, title: stepShort(g), scheme: S.scheme, base: BASE, lang: LANG || 'en' }));
+    row.appendChild(b);
+  }
   function lessonPics(g, i, to) {
     for (const pic of (g.pics || []).filter((x) => x.at === i)) {
       if (pic.play) { lessonAnim(pic, to); continue; }
@@ -6512,6 +6523,7 @@
         row.appendChild(fig);
         if (observer) observer.observe(cv); else drawLessonPic(cv);
       }
+      if (pic.clip) clipButton(pic, g, row);
       to.appendChild(row);
     }
   }

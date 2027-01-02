@@ -1,0 +1,34 @@
+{
+ "id": "b3-find",
+ "lang": "en",
+ "standIn": true,
+ "voice": "Microsoft Zira Desktop",
+ "audio": "b3-find.en.mp3",
+ "length": 20.254,
+ "lines": [
+  {
+   "text": "Find an edge in the top layer with no yellow on it.",
+   "t0": 0.5,
+   "t1": 3.942
+  },
+  {
+   "text": "Turn the top until the front colour of that edge matches the centre below it.",
+   "t0": 7.342,
+   "t1": 12.029
+  },
+  {
+   "text": "Edge and centre now look like an upside-down T.",
+   "t0": 14.229,
+   "t1": 17.654
+  }
+ ],
+ "cues": {
+  "top": 1.724,
+  "noyellow": 2.699,
+  "turn": 7.462,
+  "front": 8.727,
+  "match": 10.226,
+  "centre": 10.886,
+  "tee": 16.293
+ }
+}

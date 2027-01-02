@@ -131,7 +131,7 @@
           'Do this until all 4 middle edges are done.',
         ],
         pics: [
-          { at: 3, seq: true, f: [{ s: X3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', arrow: "U'", cap: 'turn the top' }, { s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', ring: ['UF', 'F'], cap: 'upside-down T' }] },
+          { at: 3, seq: true, clip: 'b3-find', f: [{ s: X3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', arrow: "U'", cap: 'turn the top' }, { s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', ring: ['UF', 'F'], cap: 'upside-down T' }] },
           { at: 4, f: [{ s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', lit: ['UF', 'F', 'R'], ring: ['UF', 'R'], cap: 'goes right' }, { side: 'L', s: X3 + " U R U' R' y U' L' U L U", mask: 'f2l', lit: ['UF', 'F', 'L'], ring: ['UF', 'L'], cap: 'goes left' }] },
           { at: 5, seq: true, f: [{ s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', turn: 'U', full: true, cap: 'U' }, { s: X3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', ring: ['UL'], cap: 'away: to the left' }] },
           { at: 8, seq: true, f: [{ side: 'L', s: X3 + " U R U' R' y U' L' U L U", mask: 'f2l', turn: "U'", full: true, cap: "U'" }, { side: 'L', s: X3 + " U R U' R' y U' L' U L U U'", mask: 'f2l', ring: ['UR'], cap: 'away: to the right' }] },
