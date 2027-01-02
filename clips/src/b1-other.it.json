@@ -1,0 +1,47 @@
+{
+ "id": "b1-other",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "C'è uno spigolo bianco nello strato centrale? Gira il cubo in modo che sia davanti a destra.",
+   "say": "C'è uno spigolo bianco nello {mid}strato centrale? {turnc}Gira il cubo in modo che sia davanti a destra.",
+   "after": 1
+  },
+  {
+   "text": "Fai R' D' R.",
+   "say": "Ora fai queste mosse: R primo, D primo, R.",
+   "after": 4.6
+  },
+  {
+   "text": "Ora è nello strato in basso. Continua come spiegato sopra.",
+   "say": "{b1}Ora è nello strato in basso. Continua come spiegato sopra.",
+   "after": 1.8
+  },
+  {
+   "text": "Perché non portarlo su con un solo giro? Così sposti via uno spigolo bianco che è già giusto.",
+   "say": "Perché non portarlo su con un solo giro? {one}Così sposti via uno spigolo bianco che è già giusto.",
+   "after": 2.4
+  },
+  {
+   "text": "C'è uno spigolo bianco in alto, ma nel posto sbagliato?",
+   "say": "C'è uno spigolo bianco in {top}alto, ma nel {wrong}posto sbagliato?",
+   "after": 1
+  },
+  {
+   "text": "Gira quella faccia due volte.",
+   "say": "{twice}Gira quella faccia due volte.",
+   "after": 3.6
+  },
+  {
+   "text": "Ora è nello strato in basso. Continua come spiegato sopra.",
+   "say": "{b2}Ora è nello strato in basso. Continua come spiegato sopra.",
+   "after": 1.8
+  },
+  {
+   "text": "Perché non girare solo lo strato in alto? Così sposti gli altri spigoli bianchi. Sono già giusti.",
+   "say": "Perché non girare solo lo strato in alto? {one2}Così sposti gli altri spigoli bianchi. Sono già giusti.",
+   "after": 2.6
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "b0-moves",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "F (przód): obraca się przód. Jego góra idzie w prawo.",
+   "say": "{f0}Litera F znaczy: przód. Obraca się przód. {r0}Jego góra idzie w prawo.",
+   "after": 1.7
+  },
+  {
+   "text": "R (prawa): obraca się prawa ścianka. Jej przód idzie w górę.",
+   "say": "{f1}Litera R znaczy: prawa. Obraca się prawa ścianka. {r1}Jej przód idzie w górę.",
+   "after": 1.7
+  },
+  {
+   "text": "U (góra): obraca się góra. Jej przód idzie w lewo.",
+   "say": "{f2}Litera U znaczy: góra. Obraca się góra. {r2}Jej przód idzie w lewo.",
+   "after": 1.7
+  },
+  {
+   "text": "L (lewa): obraca się lewa ścianka. Jej przód idzie w dół.",
+   "say": "{f3}Litera L znaczy: lewa. Obraca się lewa ścianka. {r3}Jej przód idzie w dół.",
+   "after": 1.7
+  },
+  {
+   "text": "D (dół): obraca się dół. Jego przód idzie w prawo.",
+   "say": "{f4}Litera D znaczy: dół. Obraca się dół. {r4}Jego przód idzie w prawo.",
+   "after": 1.7
+  },
+  {
+   "text": "B (tył): obraca się tył. Patrząc od przodu, jego góra idzie w lewo.",
+   "say": "{f5}Litera B znaczy: tył. Obraca się tył. {r5}Patrząc od przodu, jego góra idzie w lewo.",
+   "after": 2.2
+  }
+ ]
+}

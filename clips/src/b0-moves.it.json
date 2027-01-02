@@ -1,0 +1,37 @@
+{
+ "id": "b0-moves",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "F (front, davanti): gira la faccia davanti. La sua parte in alto va a destra.",
+   "say": "{f0}La lettera F vuol dire: davanti. Gira la faccia davanti. {r0}La sua parte in alto va a destra.",
+   "after": 1.7
+  },
+  {
+   "text": "R (right, destra): gira il lato destro. La sua parte davanti va su.",
+   "say": "{f1}La lettera R vuol dire: destra. Gira il lato destro. {r1}La sua parte davanti va su.",
+   "after": 1.7
+  },
+  {
+   "text": "U (up, in alto): gira la faccia in alto. La sua parte davanti va a sinistra.",
+   "say": "{f2}La lettera U vuol dire: in alto. Gira la faccia in alto. {r2}La sua parte davanti va a sinistra.",
+   "after": 1.7
+  },
+  {
+   "text": "L (left, sinistra): gira il lato sinistro. La sua parte davanti va giù.",
+   "say": "{f3}La lettera L vuol dire: sinistra. Gira il lato sinistro. {r3}La sua parte davanti va giù.",
+   "after": 1.7
+  },
+  {
+   "text": "D (down, in basso): gira la faccia in basso. La sua parte davanti va a destra.",
+   "say": "{f4}La lettera D vuol dire: in basso. Gira la faccia in basso. {r4}La sua parte davanti va a destra.",
+   "after": 1.7
+  },
+  {
+   "text": "B (back, dietro): gira la faccia dietro. Vista da davanti, la sua parte in alto va a sinistra.",
+   "say": "{f5}La lettera B vuol dire: dietro. Gira la faccia dietro. {r5}Vista da davanti, la sua parte in alto va a sinistra.",
+   "after": 2.2
+  }
+ ]
+}

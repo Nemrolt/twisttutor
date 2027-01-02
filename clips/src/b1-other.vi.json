@@ -1,0 +1,47 @@
+{
+ "id": "b1-other",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Có cạnh trắng ở tầng giữa? Xoay khối để nó ở phía trước bên phải.",
+   "say": "Có cạnh trắng ở {mid}tầng giữa? {turnc}Xoay khối để nó ở phía trước bên phải.",
+   "after": 1
+  },
+  {
+   "text": "Làm R' D' R.",
+   "say": "Giờ làm các nước này: R prime, D prime, R.",
+   "after": 4.6
+  },
+  {
+   "text": "Giờ nó ở tầng dưới. Tiếp tục như đã nói ở trên.",
+   "say": "{b1}Giờ nó ở tầng dưới. Tiếp tục như đã nói ở trên.",
+   "after": 1.8
+  },
+  {
+   "text": "Sao không xoay một lần cho nó lên luôn? Làm vậy sẽ đẩy mất một cạnh trắng đã đúng chỗ.",
+   "say": "Sao không xoay một lần cho nó lên luôn? {one}Làm vậy sẽ đẩy mất một cạnh trắng đã đúng chỗ.",
+   "after": 2.4
+  },
+  {
+   "text": "Có cạnh trắng ở trên, nhưng sai chỗ?",
+   "say": "Có cạnh trắng ở {top}trên, nhưng {wrong}sai chỗ?",
+   "after": 1
+  },
+  {
+   "text": "Xoay mặt đó hai lần.",
+   "say": "{twice}Xoay mặt đó hai lần.",
+   "after": 3.6
+  },
+  {
+   "text": "Giờ nó ở tầng dưới. Tiếp tục như đã nói ở trên.",
+   "say": "{b2}Giờ nó ở tầng dưới. Tiếp tục như đã nói ở trên.",
+   "after": 1.8
+  },
+  {
+   "text": "Sao không chỉ xoay tầng trên? Làm vậy sẽ dời các cạnh trắng khác. Chúng đã đúng chỗ rồi.",
+   "say": "Sao không chỉ xoay tầng trên? {one2}Làm vậy sẽ dời các cạnh trắng khác. Chúng đã đúng chỗ rồi.",
+   "after": 2.6
+  }
+ ]
+}

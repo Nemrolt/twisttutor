@@ -1,0 +1,27 @@
+{
+ "id": "b5-across",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "¿Las 2 aristas que coinciden están una enfrente de la otra? Entonces puedes sujetar el cubo como quieras y empezar los movimientos.",
+   "say": "¿Las 2 aristas que coinciden están una {across}enfrente de la otra? Entonces puedes sujetar el cubo como quieras y empezar los movimientos.",
+   "after": 1
+  },
+  {
+   "text": "Haz los mismos movimientos.",
+   "say": "Haz los mismos movimientos.",
+   "after": 7
+  },
+  {
+   "text": "Ahora gira la capa de arriba hasta que 2 aristas coincidan.",
+   "say": "{turn}Ahora gira la capa de arriba hasta que {two}2 aristas coincidan.",
+   "after": 1.2
+  },
+  {
+   "text": "Ahora las 2 aristas que coinciden están una al lado de la otra. Sigue como se mostró antes.",
+   "say": "{next}Ahora las 2 aristas que coinciden están una al lado de la otra. Sigue como se mostró antes.",
+   "after": 2.4
+  }
+ ]
+}

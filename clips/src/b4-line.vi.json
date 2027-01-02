@@ -1,0 +1,27 @@
+{
+ "id": "b4-line",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Nhìn từ trên xuống mặt vàng. Chỉ nhìn 4 cạnh. Bạn có thấy một đường thẳng không?",
+   "say": "Nhìn từ trên xuống {top}mặt vàng. Chỉ nhìn 4 cạnh. Bạn có thấy một {line}đường thẳng không?",
+   "after": 0.8
+  },
+  {
+   "text": "Cầm khối sao cho đường thẳng nằm từ trái sang phải.",
+   "say": "{hold}Cầm khối sao cho đường thẳng nằm từ trái sang phải.",
+   "after": 1
+  },
+  {
+   "text": "Giờ làm F R U R' U' F'. Nghĩa là: xoay mặt trước một lần, làm bộ 4 nước phải, xoay mặt trước trở lại.",
+   "say": "Giờ làm các nước này: F, R, U, R prime, U prime, F prime. Nghĩa là: xoay mặt trước một lần, làm bộ 4 nước phải, xoay mặt trước trở lại.",
+   "after": 7.4
+  },
+  {
+   "text": "Đường thẳng biến thành chữ thập.",
+   "say": "{cross}Đường thẳng biến thành chữ thập.",
+   "after": 2.4
+  }
+ ]
+}

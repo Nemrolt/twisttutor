@@ -1,0 +1,1 @@
+Tieni il cubo in modo che i 2 spigoli giusti siano dietro e a destra.

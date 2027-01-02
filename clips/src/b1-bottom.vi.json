@@ -1,0 +1,22 @@
+{
+ "id": "b1-bottom",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Tìm một cạnh có màu trắng ở tầng dưới. Nhìn màu còn lại của nó.",
+   "say": "Tìm một cạnh có màu trắng ở {bottom}tầng dưới. {other}Nhìn màu còn lại của nó.",
+   "after": 2
+  },
+  {
+   "text": "Xoay tầng dưới cho đến khi cạnh đó nằm ngay dưới tâm cùng màu.",
+   "say": "{turnb}Xoay tầng dưới cho đến khi cạnh đó nằm ngay {under}dưới tâm cùng màu.",
+   "after": 2
+  },
+  {
+   "text": "Bây giờ xoay mặt đó hai lần. Cạnh đi lên tầng trên, nằm cạnh tâm trắng.",
+   "say": "Bây giờ {twice}xoay mặt đó hai lần. Cạnh đi lên tầng trên, nằm cạnh tâm trắng.",
+   "after": 2.6
+  }
+ ]
+}

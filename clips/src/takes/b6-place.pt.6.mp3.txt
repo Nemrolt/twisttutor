@@ -1,0 +1,1 @@
+Agora os movimentos. O topo só gira, e depois volta. Entre um giro e outro, um lado se mexe.

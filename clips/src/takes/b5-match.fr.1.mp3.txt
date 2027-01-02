@@ -1,0 +1,1 @@
+Tiens le cube pour que les 2 arêtes assorties soient derrière et à droite.

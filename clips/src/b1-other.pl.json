@@ -1,0 +1,47 @@
+{
+ "id": "b1-other",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Biała krawędź jest w środkowej warstwie? Obróć kostkę tak, aby krawędź była z przodu po prawej.",
+   "say": "Biała krawędź jest w {mid}środkowej warstwie? {turnc}Obróć kostkę tak, aby krawędź była z przodu po prawej.",
+   "after": 1
+  },
+  {
+   "text": "Zrób R' D' R.",
+   "say": "Teraz zrób te ruchy: R prim, D prim, R.",
+   "after": 4.6
+  },
+  {
+   "text": "Teraz jest w dolnej warstwie. Rób dalej tak, jak opisano wyżej.",
+   "say": "{b1}Teraz jest w dolnej warstwie. Rób dalej tak, jak opisano wyżej.",
+   "after": 1.8
+  },
+  {
+   "text": "Dlaczego nie przenieść jej na górę jednym obrotem? To wypchnie białą krawędź, która już jest dobrze.",
+   "say": "Dlaczego nie przenieść jej na górę jednym obrotem? {one}To wypchnie białą krawędź, która już jest dobrze.",
+   "after": 2.4
+  },
+  {
+   "text": "Biała krawędź jest na górze, ale w złym miejscu?",
+   "say": "Biała krawędź jest na {top}górze, ale w {wrong}złym miejscu?",
+   "after": 1
+  },
+  {
+   "text": "Obróć tę ściankę dwa razy.",
+   "say": "{twice}Obróć tę ściankę dwa razy.",
+   "after": 3.6
+  },
+  {
+   "text": "Teraz jest w dolnej warstwie. Rób dalej tak, jak opisano wyżej.",
+   "say": "{b2}Teraz jest w dolnej warstwie. Rób dalej tak, jak opisano wyżej.",
+   "after": 1.8
+  },
+  {
+   "text": "Dlaczego nie obrócić po prostu góry? To przesunie inne białe krawędzie. One już są dobrze.",
+   "say": "Dlaczego nie obrócić po prostu góry? {one2}To przesunie inne białe krawędzie. One już są dobrze.",
+   "after": 2.6
+  }
+ ]
+}

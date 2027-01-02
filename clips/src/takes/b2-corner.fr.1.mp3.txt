@@ -1,0 +1,1 @@
+Cherche un coin avec du blanc dans la couche du haut.

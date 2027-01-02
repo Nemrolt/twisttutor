@@ -1,0 +1,27 @@
+{
+ "id": "b2-again",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Qui il bianco guarda in alto. Fai le 4 mosse di destra.",
+   "say": "Qui il {up}bianco guarda in alto. Fai le 4 mosse di destra.",
+   "after": 2.9
+  },
+  {
+   "text": "L'angolo è al suo posto ora, con il bianco in basso? Non ancora.",
+   "say": "L'angolo è al suo posto ora, con il {not}bianco in basso? Non ancora.",
+   "after": 0.8
+  },
+  {
+   "text": "Fai di nuovo le 4 mosse. Continua finché non lo è.",
+   "say": "Fai di nuovo le 4 mosse. Continua finché non lo è.",
+   "after": 5.8
+  },
+  {
+   "text": "Ora è giusto. Servono 1, 3 o 5 volte.",
+   "say": "{done}Ora è giusto. Servono una, tre o cinque volte.",
+   "after": 2.2
+  }
+ ]
+}

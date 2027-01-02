@@ -1,0 +1,1 @@
+Xoay tầng trên cho đến khi 2 cạnh khớp với tâm của mặt bên chúng.

@@ -1,0 +1,22 @@
+{
+ "id": "b3-find",
+ "lang": "ja",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/ja.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "上の層で、黄色がついていないエッジを探します。",
+   "say": "{top}上の層で、{noyellow}きいろがついていないエッジを探します。",
+   "after": 3.4
+  },
+  {
+   "text": "上の層を回して、そのエッジの前の色を、すぐ下のセンターと合わせます。",
+   "say": "{turn}上の層を回して、そのエッジの{front}前の色を、すぐ下の{centre}センターと{match}合わせます。",
+   "after": 2.2
+  },
+  {
+   "text": "エッジとセンターが、さかさまの T の形になります。",
+   "say": "エッジとセンターが、{tee}さかさまの T の形になります。",
+   "after": 2.6
+  }
+ ]
+}

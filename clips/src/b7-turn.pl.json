@@ -1,0 +1,42 @@
+{
+ "id": "b7-turn",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Odwróć całą kostkę do góry nogami, tak aby żółty był na dole. Ta sama ścianka ma dalej patrzeć na ciebie.",
+   "say": "{over}Odwróć całą kostkę do góry nogami, tak aby żółty był na dole. Ta sama ścianka ma dalej patrzeć na ciebie.",
+   "after": 1
+  },
+  {
+   "text": "Spójrz na 4 rogi dolnej warstwy. Znajdź róg, w którym żółty nie patrzy w dół, tylko w bok.",
+   "say": "Spójrz na cztery rogi dolnej warstwy. Znajdź róg, w którym żółty nie patrzy w dół, tylko w {side}bok.",
+   "after": 0.8
+  },
+  {
+   "text": "Ustaw ten róg z przodu po prawej, w dolnej warstwie.",
+   "say": "{hold}Ustaw ten róg z przodu po prawej, w dolnej warstwie.",
+   "after": 1.2
+  },
+  {
+   "text": "Rób prawe 4 ruchy raz za razem, aż ten róg będzie miał żółty skierowany w dół.",
+   "say": "Rób prawe cztery ruchy raz za razem, aż ten róg będzie miał żółty skierowany w dół.",
+   "after": 10.4
+  },
+  {
+   "text": "Teraz żółty jest skierowany w dół. Potrzeba 2 lub 4 razy.",
+   "say": "{done}Teraz żółty jest skierowany w dół. Trzeba to zrobić dwa albo cztery razy.",
+   "after": 0.8
+  },
+  {
+   "text": "Reszta kostki wygląda teraz na zepsutą. To normalne. Nie przerywaj.",
+   "say": "{broken}Reszta kostki wygląda teraz na zepsutą. To normalne. Nie przerywaj.",
+   "after": 0.8
+  },
+  {
+   "text": "I zawsze kończ wszystkie 4 ruchy, nawet gdy po 3 ruchach róg wygląda na gotowy.",
+   "say": "I zawsze kończ wszystkie cztery ruchy, nawet gdy po trzech ruchach róg wygląda na gotowy.",
+   "after": 2
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Sao không chỉ xoay tầng trên? Làm vậy sẽ dời các cạnh trắng khác. Chúng đã đúng chỗ rồi.

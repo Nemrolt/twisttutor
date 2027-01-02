@@ -1,0 +1,27 @@
+{
+ "id": "b3-stuck",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Une arête est coincée dans la couche du milieu, à la mauvaise place ou à l'envers ?",
+   "say": "Une arête est {stuck}coincée dans la couche du milieu, à la mauvaise place ou à l'envers ?",
+   "after": 1.2
+  },
+  {
+   "text": "Prends n'importe quelle arête du haut avec du jaune.",
+   "say": "Prends {any}n'importe quelle arête du haut avec du jaune.",
+   "after": 0.8
+  },
+  {
+   "text": "Fais-la entrer avec les mouvements pour la droite.",
+   "say": "Fais-la entrer avec les mouvements pour la droite.",
+   "after": 11
+  },
+  {
+   "text": "L'arête coincée arrive alors en haut. Maintenant, place-la normalement.",
+   "say": "{up}L'arête coincée arrive alors en haut. Maintenant, place-la normalement.",
+   "after": 2.4
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "b2-corner",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Retourne le cube : la croix blanche va en bas, le jaune est en haut.",
+   "say": "{over}Retourne le cube : la croix blanche va en bas, le jaune est en haut.",
+   "after": 1
+  },
+  {
+   "text": "Cherche un coin avec du blanc dans la couche du haut.",
+   "say": "Cherche un coin avec du blanc dans la {top}couche du haut.",
+   "after": 1.8
+  },
+  {
+   "text": "Tourne le haut jusqu'à ce que le coin soit juste au-dessus de sa place.",
+   "say": "{turn}Tourne le haut jusqu'à ce que le coin soit juste {above}au-dessus de sa place.",
+   "after": 1.8
+  },
+  {
+   "text": "Tiens le cube pour que ce coin soit à l'avant droit, en haut.",
+   "say": "Tiens le cube pour que ce coin soit à l'avant droit, en haut.",
+   "after": 0.8
+  },
+  {
+   "text": "Fais les 4 mouvements de droite.",
+   "say": "Fais les 4 mouvements de droite.",
+   "after": 5.6
+  },
+  {
+   "text": "Maintenant le coin est à sa place, avec le blanc en bas.",
+   "say": "{in}Maintenant le coin est à sa place, avec le blanc en bas.",
+   "after": 2
+  },
+  {
+   "text": "Pourquoi ne pas simplement tourner le côté droit vers le bas ? Ça casse la croix blanche.",
+   "say": "Pourquoi ne pas simplement tourner le côté droit vers le bas ? {brk}Ça casse la croix blanche.",
+   "after": 3.4
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Đường thẳng biến thành chữ thập. Dừng lại khi bạn có chữ thập.

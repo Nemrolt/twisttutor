@@ -1,0 +1,42 @@
+{
+ "id": "b2-corner",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Odwróć kostkę: biały krzyż idzie na dół, żółty jest na górze.",
+   "say": "{over}Odwróć kostkę: biały krzyż idzie na dół, żółty jest na górze.",
+   "after": 1
+  },
+  {
+   "text": "Znajdź w górnej warstwie róg z białym kolorem.",
+   "say": "Znajdź w {top}górnej warstwie róg z białym kolorem.",
+   "after": 1.8
+  },
+  {
+   "text": "Obracaj górę, aż róg będzie tuż nad swoim miejscem.",
+   "say": "{turn}Obracaj górę, aż róg będzie tuż {above}nad swoim miejscem.",
+   "after": 1.8
+  },
+  {
+   "text": "Trzymaj kostkę tak, aby ten róg był z przodu po prawej, na górze.",
+   "say": "Trzymaj kostkę tak, aby ten róg był z przodu po prawej, na górze.",
+   "after": 0.8
+  },
+  {
+   "text": "Zrób prawe 4 ruchy.",
+   "say": "Zrób prawe cztery ruchy.",
+   "after": 5.6
+  },
+  {
+   "text": "Teraz róg jest na swoim miejscu, z białym na dole.",
+   "say": "{in}Teraz róg jest na swoim miejscu, z białym na dole.",
+   "after": 2
+  },
+  {
+   "text": "Dlaczego nie obrócić po prostu prawej ścianki w dół? To psuje biały krzyż.",
+   "say": "Dlaczego nie obrócić po prostu prawej ścianki w dół? {brk}To psuje biały krzyż.",
+   "after": 3.4
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "b2-corner",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Lật ngược khối: chữ thập trắng xuống dưới, màu vàng ở trên.",
+   "say": "{over}Lật ngược khối: chữ thập trắng xuống dưới, màu vàng ở trên.",
+   "after": 1
+  },
+  {
+   "text": "Tìm một góc có màu trắng ở tầng trên.",
+   "say": "Tìm một góc có màu trắng ở {top}tầng trên.",
+   "after": 1.8
+  },
+  {
+   "text": "Xoay tầng trên cho đến khi góc nằm ngay trên chỗ của nó.",
+   "say": "{turn}Xoay tầng trên cho đến khi góc nằm ngay {above}trên chỗ của nó.",
+   "after": 1.8
+  },
+  {
+   "text": "Cầm khối sao cho góc này ở phía trước bên phải, ở trên.",
+   "say": "Cầm khối sao cho góc này ở phía trước bên phải, ở trên.",
+   "after": 0.8
+  },
+  {
+   "text": "Làm bộ 4 nước phải.",
+   "say": "Làm bộ 4 nước phải.",
+   "after": 5.6
+  },
+  {
+   "text": "Giờ góc đã vào chỗ, với màu trắng ở dưới.",
+   "say": "{in}Giờ góc đã vào chỗ, với màu trắng ở dưới.",
+   "after": 2
+  },
+  {
+   "text": "Sao không chỉ xoay mặt phải xuống? Làm vậy sẽ phá chữ thập trắng.",
+   "say": "Sao không chỉ xoay mặt phải xuống? {brk}Làm vậy sẽ phá chữ thập trắng.",
+   "after": 3.4
+  }
+ ]
+}

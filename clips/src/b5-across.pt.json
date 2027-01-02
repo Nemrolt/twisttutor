@@ -1,0 +1,27 @@
+{
+ "id": "b5-across",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "As 2 arestas que combinam estão uma de frente para a outra? Então você pode segurar o cubo de qualquer jeito e começar os movimentos.",
+   "say": "As 2 arestas que combinam estão uma {across}de frente para a outra? Então você pode segurar o cubo de qualquer jeito e começar os movimentos.",
+   "after": 1
+  },
+  {
+   "text": "Faça os mesmos movimentos.",
+   "say": "Faça os mesmos movimentos.",
+   "after": 7
+  },
+  {
+   "text": "Agora gire o topo até 2 arestas combinarem.",
+   "say": "{turn}Agora gire o topo até {two}2 arestas combinarem.",
+   "after": 1.2
+  },
+  {
+   "text": "Agora as 2 arestas que combinam estão lado a lado. Continue como foi mostrado antes.",
+   "say": "{next}Agora as 2 arestas que combinam estão lado a lado. Continue como foi mostrado antes.",
+   "after": 2.4
+  }
+ ]
+}

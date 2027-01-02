@@ -1,0 +1,22 @@
+{
+ "id": "b3-find",
+ "lang": "zh",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/zh.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "在顶层找一个不带黄色的棱块。",
+   "say": "在{top}顶层找一个{noyellow}不带黄色的棱块。",
+   "after": 3.4
+  },
+  {
+   "text": "转动顶层，直到这个棱块前面的颜色和它下面的中心块一致。",
+   "say": "{turn}转动顶层，直到这个棱块{front}前面的颜色和它下面的{centre}中心块{match}一致。",
+   "after": 2.2
+  },
+  {
+   "text": "棱块和中心块现在看起来像一个倒过来的 T。",
+   "say": "棱块和中心块现在看起来像一个{tee}倒过来的 T。",
+   "after": 2.6
+  }
+ ]
+}

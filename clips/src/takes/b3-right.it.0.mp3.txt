@@ -1,0 +1,1 @@
+Ora guarda il colore in alto dello spigolo. È uguale al centro di destra? Allora lo spigolo va a destra.

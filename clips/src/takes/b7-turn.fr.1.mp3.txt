@@ -1,0 +1,1 @@
+Regarde les 4 coins de la couche du bas. Cherche un coin où le jaune ne regarde pas vers le bas, mais sur le côté.

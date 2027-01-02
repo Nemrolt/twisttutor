@@ -1,0 +1,1 @@
+Xoay tầng dưới cho đến khi cạnh đó nằm ngay dưới tâm cùng màu.

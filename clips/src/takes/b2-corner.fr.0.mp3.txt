@@ -1,0 +1,1 @@
+Retourne le cube : la croix blanche va en bas, le jaune est en haut.

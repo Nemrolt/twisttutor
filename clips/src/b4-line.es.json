@@ -1,0 +1,27 @@
+{
+ "id": "b4-line",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Mira desde arriba la cara amarilla. Mira solo las 4 aristas. ¿Ves una línea?",
+   "say": "Mira desde arriba la {top}cara amarilla. Mira solo las 4 aristas. ¿Ves una {line}línea?",
+   "after": 0.8
+  },
+  {
+   "text": "Sujeta el cubo para que la línea vaya de izquierda a derecha.",
+   "say": "{hold}Sujeta el cubo para que la línea vaya de izquierda a derecha.",
+   "after": 1
+  },
+  {
+   "text": "Ahora haz F R U R' U' F'. Eso significa: gira el frente una vez, haz los 4 movimientos de la derecha y gira el frente de vuelta, al revés.",
+   "say": "Ahora haz estos movimientos: F, R, U, R prime, U prime, F prime. Eso significa: gira el frente una vez, haz los 4 movimientos de la derecha y gira el frente de vuelta, al revés.",
+   "after": 7.4
+  },
+  {
+   "text": "La línea se convierte en la cruz.",
+   "say": "{cross}La línea se convierte en la cruz.",
+   "after": 2.4
+  }
+ ]
+}

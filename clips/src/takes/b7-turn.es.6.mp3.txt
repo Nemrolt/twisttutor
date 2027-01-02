@@ -1,0 +1,1 @@
+Y termina siempre los 4 movimientos, aunque la esquina parezca lista después de 3.

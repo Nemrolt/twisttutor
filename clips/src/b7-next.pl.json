@@ -1,0 +1,42 @@
+{
+ "id": "b7-next",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Teraz obracaj tylko dolną warstwę, nie całą kostkę.",
+   "say": "Teraz obracaj tylko {bottom}dolną warstwę, nie całą kostkę.",
+   "after": 0.6
+  },
+  {
+   "text": "Zatrzymaj się, gdy następny róg z żółtym patrzącym w bok będzie z przodu po prawej.",
+   "say": "Zatrzymaj się, gdy {next}następny róg z żółtym patrzącym w bok będzie z przodu po prawej.",
+   "after": 0.8
+  },
+  {
+   "text": "Rób znów 4 ruchy, aż żółty będzie skierowany w dół.",
+   "say": "Rób znów cztery ruchy, aż żółty będzie skierowany w dół.",
+   "after": 5.4
+  },
+  {
+   "text": "Zrób tak z każdym rogiem.",
+   "say": "{all}Zrób tak z każdym rogiem.",
+   "after": 1.2
+  },
+  {
+   "text": "Dlaczego nie obrócić całej kostki, aby przejść do następnego rogu? Wtedy 4 ruchy trafiają w złe klocki i kostka zostaje zepsuta.",
+   "say": "Dlaczego nie obrócić całej kostki, aby przejść do następnego rogu? {wrong}Wtedy cztery ruchy trafiają w złe klocki i kostka zostaje zepsuta.",
+   "after": 2
+  },
+  {
+   "text": "Na końcu obracaj dolną warstwę, aż wszystkie kolory będą pasować.",
+   "say": "{last}Na końcu obracaj dolną warstwę, aż wszystkie kolory będą pasować.",
+   "after": 0.8
+  },
+  {
+   "text": "Twoja kostka jest ułożona! Brawo!",
+   "say": "{solved}Twoja kostka jest ułożona! Brawo!",
+   "after": 4.6
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Segure o cubo de modo que esse canto fique na frente à direita, em cima.

@@ -1,0 +1,22 @@
+{
+ "id": "b0-prime",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Una rayita (') significa: gira al revés. Di «prime». R' es «R prime».",
+   "say": "Una {dash}rayita significa: gira al revés. Di: prime. R con rayita se dice R prime.",
+   "after": 1
+  },
+  {
+   "text": "R': gira la cara derecha. Su parte de delante va hacia abajo.",
+   "say": "{f1}Este es el movimiento R prime. Gira la cara derecha. {r1}Su parte de delante va hacia abajo.",
+   "after": 1.7
+  },
+  {
+   "text": "Un 2 significa: gira dos veces. Es media vuelta. Da igual hacia qué lado.",
+   "say": "Un {two}dos significa: gira {twice}dos veces. Es media vuelta. {both}Da igual hacia qué lado.",
+   "after": 3
+  }
+ ]
+}

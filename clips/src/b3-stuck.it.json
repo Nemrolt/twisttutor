@@ -1,0 +1,27 @@
+{
+ "id": "b3-stuck",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "C'è uno spigolo bloccato nello strato centrale, nel posto sbagliato o al contrario?",
+   "say": "C'è uno spigolo {stuck}bloccato nello strato centrale, nel posto sbagliato o al contrario?",
+   "after": 1.2
+  },
+  {
+   "text": "Prendi uno spigolo in alto qualsiasi con del giallo.",
+   "say": "Prendi {any}uno spigolo in alto qualsiasi con del giallo.",
+   "after": 0.8
+  },
+  {
+   "text": "Inseriscilo con le mosse per la destra.",
+   "say": "Inseriscilo con le mosse per la destra.",
+   "after": 11
+  },
+  {
+   "text": "Così lo spigolo bloccato sale in alto. Ora inseriscilo nel modo normale.",
+   "say": "{up}Così lo spigolo bloccato sale in alto. Ora inseriscilo nel modo normale.",
+   "after": 2.4
+  }
+ ]
+}

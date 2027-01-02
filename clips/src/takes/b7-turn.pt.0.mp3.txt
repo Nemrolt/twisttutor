@@ -1,0 +1,1 @@
+Vire o cubo inteiro de cabeça para baixo, para o amarelo ficar embaixo. Mantenha o mesmo lado virado para você.

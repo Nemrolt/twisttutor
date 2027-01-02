@@ -1,0 +1,27 @@
+{
+ "id": "b5-across",
+ "lang": "zh",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/zh.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "这 2 个一致的棱块是面对面的吗？那你随便怎么拿魔方都行，直接开始转。",
+   "say": "这两个一致的棱块是{across}面对面的吗？那你随便怎么拿魔方都行，直接开始转。",
+   "after": 1
+  },
+  {
+   "text": "做同样的转法。",
+   "say": "做同样的转法。",
+   "after": 7
+  },
+  {
+   "text": "现在转动顶层，直到有 2 个棱块一致。",
+   "say": "{turn}现在转动顶层，直到有{two}两个棱块一致。",
+   "after": 1.2
+  },
+  {
+   "text": "现在这 2 个一致的棱块挨在一起了。按上面演示的方法继续。",
+   "say": "{next}现在这两个一致的棱块挨在一起了。按上面演示的方法继续。",
+   "after": 2.4
+  }
+ ]
+}

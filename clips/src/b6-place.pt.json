@@ -1,0 +1,67 @@
+{
+ "id": "b6-place",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Olhe para o topo. Olhe os 4 cantos e conte: quantos estão no lugar certo?",
+   "say": "Olhe para o topo. Olhe os 4 cantos e conte: quantos estão no lugar certo?",
+   "after": 1.4
+  },
+  {
+   "text": "Este canto. As cores dele não são as cores dos 3 centros em volta. Lugar errado.",
+   "say": "{c1}Este canto. As cores dele não são as cores dos 3 centros em volta. {x1}Lugar errado.",
+   "after": 1.5
+  },
+  {
+   "text": "O próximo canto. Lugar errado.",
+   "say": "{c2}O próximo canto. {x2}Lugar errado.",
+   "after": 1.5
+  },
+  {
+   "text": "O próximo canto. Lugar errado.",
+   "say": "{c3}O próximo canto. {x3}Lugar errado.",
+   "after": 1.5
+  },
+  {
+   "text": "O último canto. As 3 cores dele são iguais aos 3 centros em volta. Lugar certo. Ele ainda pode estar girado errado.",
+   "say": "{c4}O último canto. As 3 cores dele são iguais aos 3 centros em volta. {x4}Lugar certo. Ele ainda pode estar girado errado.",
+   "after": 0.8
+  },
+  {
+   "text": "Então só 1 canto está certo. Segure-o na frente à direita.",
+   "say": "Então só um canto está certo. {hold}Segure-o na frente à direita.",
+   "after": 1.2
+  },
+  {
+   "text": "Agora os movimentos. O topo só gira, e depois volta. Entre um giro e outro, um lado se mexe.",
+   "say": "Agora os movimentos. O topo só gira, e depois volta. Entre um giro e outro, um lado se mexe.",
+   "after": 0.8
+  },
+  {
+   "text": "Gire o topo. Lado direito para cima.",
+   "say": "Gire o topo. Lado direito para cima.",
+   "after": 3
+  },
+  {
+   "text": "Gire o topo de volta. Lado esquerdo para cima.",
+   "say": "Gire o topo de volta. Lado esquerdo para cima.",
+   "after": 3
+  },
+  {
+   "text": "Gire o topo. Lado direito para baixo.",
+   "say": "Gire o topo. Lado direito para baixo.",
+   "after": 3
+  },
+  {
+   "text": "Gire o topo de volta. Lado esquerdo para baixo.",
+   "say": "Gire o topo de volta. Lado esquerdo para baixo.",
+   "after": 3
+  },
+  {
+   "text": "Olhe de novo. Agora os 4 cantos estão no lugar certo. Eles ainda podem estar girados errado.",
+   "say": "Olhe de novo. {all}Agora os 4 cantos estão no lugar certo. Eles ainda podem estar girados errado.",
+   "after": 3.4
+  }
+ ]
+}

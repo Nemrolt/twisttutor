@@ -1,0 +1,22 @@
+{
+ "id": "b2-stuck",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "¿Hay una esquina blanca atascada en la capa de abajo, en el sitio equivocado o mal girada?",
+   "say": "¿Hay una esquina blanca {stuck}atascada en la capa de abajo, en el sitio equivocado o mal girada?",
+   "after": 1.2
+  },
+  {
+   "text": "Ponla delante a la derecha y haz una vez los 4 movimientos de la derecha.",
+   "say": "Ponla delante a la derecha y haz una vez los 4 movimientos de la derecha.",
+   "after": 5.6
+  },
+  {
+   "text": "Ahora está arriba. Sigue como se explicó antes.",
+   "say": "{top}Ahora está arriba. Sigue como se explicó antes.",
+   "after": 2.2
+  }
+ ]
+}

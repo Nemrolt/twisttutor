@@ -1,0 +1,47 @@
+{
+ "id": "b1-other",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Tem uma aresta branca na camada do meio? Gire o cubo para ela ficar na frente à direita.",
+   "say": "Tem uma aresta branca na {mid}camada do meio? {turnc}Gire o cubo para ela ficar na frente à direita.",
+   "after": 1
+  },
+  {
+   "text": "Faça R' D' R.",
+   "say": "Agora faça estes movimentos: R prime, D prime, R.",
+   "after": 4.6
+  },
+  {
+   "text": "Agora ela está na camada de baixo. Continue como foi explicado antes.",
+   "say": "{b1}Agora ela está na camada de baixo. Continue como foi explicado antes.",
+   "after": 1.8
+  },
+  {
+   "text": "Por que não subir a aresta com um giro só? Isso tira do lugar uma aresta branca que já está certa.",
+   "say": "Por que não subir a aresta com um giro só? {one}Isso tira do lugar uma aresta branca que já está certa.",
+   "after": 2.4
+  },
+  {
+   "text": "Tem uma aresta branca em cima, mas no lugar errado?",
+   "say": "Tem uma aresta branca {top}em cima, mas no {wrong}lugar errado?",
+   "after": 1
+  },
+  {
+   "text": "Gire esse lado duas vezes.",
+   "say": "{twice}Gire esse lado duas vezes.",
+   "after": 3.6
+  },
+  {
+   "text": "Agora ela está na camada de baixo. Continue como foi explicado antes.",
+   "say": "{b2}Agora ela está na camada de baixo. Continue como foi explicado antes.",
+   "after": 1.8
+  },
+  {
+   "text": "Por que não girar só o topo? Isso mexe nas outras arestas brancas. Elas já estão certas.",
+   "say": "Por que não girar só o topo? {one2}Isso mexe nas outras arestas brancas. Elas já estão certas.",
+   "after": 2.6
+  }
+ ]
+}

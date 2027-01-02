@@ -1,0 +1,1 @@
+Obracaj górę, aż przedni kolor tej krawędzi będzie pasował do środka pod nią.

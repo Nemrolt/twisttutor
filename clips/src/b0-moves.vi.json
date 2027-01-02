@@ -1,0 +1,37 @@
+{
+ "id": "b0-moves",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "F (trước): mặt trước xoay. Phần trên của nó đi sang phải.",
+   "say": "{f0}Chữ F nghĩa là: trước. Mặt trước xoay. {r0}Phần trên của nó đi sang phải.",
+   "after": 1.7
+  },
+  {
+   "text": "R (phải): mặt phải xoay. Phần trước của nó đi lên.",
+   "say": "{f1}Chữ R nghĩa là: phải. Mặt phải xoay. {r1}Phần trước của nó đi lên.",
+   "after": 1.7
+  },
+  {
+   "text": "U (trên): mặt trên xoay. Phần trước của nó đi sang trái.",
+   "say": "{f2}Chữ U nghĩa là: trên. Mặt trên xoay. {r2}Phần trước của nó đi sang trái.",
+   "after": 1.7
+  },
+  {
+   "text": "L (trái): mặt trái xoay. Phần trước của nó đi xuống.",
+   "say": "{f3}Chữ L nghĩa là: trái. Mặt trái xoay. {r3}Phần trước của nó đi xuống.",
+   "after": 1.7
+  },
+  {
+   "text": "D (dưới): mặt dưới xoay. Phần trước của nó đi sang phải.",
+   "say": "{f4}Chữ D nghĩa là: dưới. Mặt dưới xoay. {r4}Phần trước của nó đi sang phải.",
+   "after": 1.7
+  },
+  {
+   "text": "B (sau): mặt sau xoay. Nhìn từ phía trước, phần trên của nó đi sang trái.",
+   "say": "{f5}Chữ B nghĩa là: sau. Mặt sau xoay. {r5}Nhìn từ phía trước, phần trên của nó đi sang trái.",
+   "after": 2.2
+  }
+ ]
+}

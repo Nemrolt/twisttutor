@@ -1,0 +1,22 @@
+{
+ "id": "b2-stuck",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Biały róg utknął w dolnej warstwie, w złym miejscu albo źle obrócony?",
+   "say": "Biały róg {stuck}utknął w dolnej warstwie, w złym miejscu albo źle obrócony?",
+   "after": 1.2
+  },
+  {
+   "text": "Ustaw go z przodu po prawej i zrób raz prawe 4 ruchy.",
+   "say": "Ustaw go z przodu po prawej i zrób raz prawe cztery ruchy.",
+   "after": 5.6
+  },
+  {
+   "text": "Teraz jest na górze. Rób dalej tak, jak opisano wyżej.",
+   "say": "{top}Teraz jest na górze. Rób dalej tak, jak opisano wyżej.",
+   "after": 2.2
+  }
+ ]
+}

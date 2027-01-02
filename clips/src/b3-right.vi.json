@@ -1,0 +1,42 @@
+{
+ "id": "b3-right",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Giờ nhìn màu phía trên của cạnh. Giống tâm bên phải? Vậy thì cạnh đi sang phải.",
+   "say": "Giờ nhìn {topc}màu phía trên của cạnh. Giống {sidec}tâm bên phải? Vậy thì cạnh {goes}đi sang phải.",
+   "after": 1.2
+  },
+  {
+   "text": "Xoay tầng trên 1/4 vòng sang trái (U). Giờ cạnh rời khỏi chỗ của nó. Như vậy là đúng. Nó phải đi ra trước.",
+   "say": "{away}Xoay tầng trên một phần tư vòng sang trái. Đó là nước U. Giờ cạnh rời khỏi chỗ của nó. Như vậy là đúng. Nó phải đi ra trước.",
+   "after": 1
+  },
+  {
+   "text": "Làm bộ 4 nước phải.",
+   "say": "Làm bộ 4 nước phải.",
+   "after": 5.6
+  },
+  {
+   "text": "Góc trắng ở phía trước bên phải đi lên tầng trên. Cạnh vẫn ở tầng trên.",
+   "say": "{corner}Góc trắng ở phía trước bên phải đi lên tầng trên. Cạnh vẫn ở tầng trên.",
+   "after": 1
+  },
+  {
+   "text": "Xoay cả khối để mặt phải hướng về bạn (y).",
+   "say": "{whole}Xoay cả khối để mặt phải hướng về bạn.",
+   "after": 1.6
+  },
+  {
+   "text": "Làm bộ 4 nước trái.",
+   "say": "Làm bộ 4 nước trái.",
+   "after": 5.6
+  },
+  {
+   "text": "Giờ cạnh và góc trắng đi xuống. Cạnh đã nằm đúng chỗ.",
+   "say": "{down}Giờ cạnh và góc trắng đi xuống. Cạnh đã nằm đúng chỗ.",
+   "after": 2.4
+  }
+ ]
+}

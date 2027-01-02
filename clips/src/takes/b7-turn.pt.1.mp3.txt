@@ -1,0 +1,1 @@
+Olhe os 4 cantos da camada de baixo. Procure um canto em que o amarelo não aponta para baixo, mas para o lado.

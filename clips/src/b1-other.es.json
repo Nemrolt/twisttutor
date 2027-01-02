@@ -1,0 +1,47 @@
+{
+ "id": "b1-other",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "¿Hay una arista blanca en la capa del medio? Gira el cubo para que quede delante a la derecha.",
+   "say": "¿Hay una arista blanca en la {mid}capa del medio? {turnc}Gira el cubo para que quede delante a la derecha.",
+   "after": 1
+  },
+  {
+   "text": "Haz R' D' R.",
+   "say": "Haz ahora estos movimientos: R prime, D prime, R.",
+   "after": 4.6
+  },
+  {
+   "text": "Ahora está en la capa de abajo. Sigue como se explicó antes.",
+   "say": "{b1}Ahora está en la capa de abajo. Sigue como se explicó antes.",
+   "after": 1.8
+  },
+  {
+   "text": "¿Por qué no subirla con un solo giro? Eso saca de su sitio una arista blanca que ya está bien.",
+   "say": "¿Por qué no subirla con un solo giro? {one}Eso saca de su sitio una arista blanca que ya está bien.",
+   "after": 2.4
+  },
+  {
+   "text": "¿Hay una arista blanca arriba, pero en el sitio equivocado?",
+   "say": "¿Hay una arista blanca {top}arriba, pero en el {wrong}sitio equivocado?",
+   "after": 1
+  },
+  {
+   "text": "Gira esa cara dos veces.",
+   "say": "{twice}Gira esa cara dos veces.",
+   "after": 3.6
+  },
+  {
+   "text": "Ahora está en la capa de abajo. Sigue como se explicó antes.",
+   "say": "{b2}Ahora está en la capa de abajo. Sigue como se explicó antes.",
+   "after": 1.8
+  },
+  {
+   "text": "¿Por qué no girar solo la capa de arriba? Eso mueve las otras aristas blancas. Ya están bien.",
+   "say": "¿Por qué no girar solo la capa de arriba? {one2}Eso mueve las otras aristas blancas. Ya están bien.",
+   "after": 2.6
+  }
+ ]
+}

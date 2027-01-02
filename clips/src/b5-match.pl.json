@@ -1,0 +1,42 @@
+{
+ "id": "b5-match",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Obracaj górę, aż 2 krawędzie będą pasować do środków swoich ścianek.",
+   "say": "{turn}Obracaj górę, aż {two}dwie krawędzie będą pasować do środków swoich ścianek.",
+   "after": 1.2
+  },
+  {
+   "text": "Trzymaj kostkę tak, aby 2 pasujące krawędzie były z tyłu i po prawej.",
+   "say": "{hold}Trzymaj kostkę tak, aby dwie pasujące krawędzie były z tyłu i po prawej.",
+   "after": 3.4
+  },
+  {
+   "text": "Zaczyna się jak 4 ruchy, które znasz: R U R'.",
+   "say": "Zaczyna się jak cztery ruchy, które znasz: R, U, R prim.",
+   "after": 3.7
+  },
+  {
+   "text": "Potem U.",
+   "say": "Potem jest ruch U.",
+   "after": 1.9
+  },
+  {
+   "text": "Potem R U2 R'.",
+   "say": "Potem zrób ruchy R, U dwa, R prim.",
+   "after": 4
+  },
+  {
+   "text": "A na końcu U.",
+   "say": "A na końcu jest jeszcze raz ruch U.",
+   "after": 1.9
+  },
+  {
+   "text": "Teraz wszystkie 4 krawędzie pasują do środków.",
+   "say": "{all}Teraz wszystkie cztery krawędzie pasują do środków.",
+   "after": 4.4
+  }
+ ]
+}

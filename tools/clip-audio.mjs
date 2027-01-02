@@ -52,6 +52,9 @@ try {
     for (let k = 0; k < fout; k++) { const at = (n - 1 - k) * 2; pcm.writeInt16LE(Math.round(pcm.readInt16LE(at) * k / fout), at); }
     return { pcm, al: JSON.parse(fs.readFileSync(file + '.json', 'utf8')) };
   };
+  // the words of a line, as [{ index }]; Chinese and Japanese write no spaces, there the computer's word finder cuts the line
+  const NOSPACE = ['zh', 'ja'].includes(spec.lang), seg = NOSPACE ? new Intl.Segmenter(spec.lang, { granularity: 'word' }) : null;
+  const wordsOf = (s) => (NOSPACE ? [...seg.segment(s)].filter((x) => x.isWordLike).map((x) => ({ index: x.index })) : [...s.matchAll(/\S+/g)]);
   spec.lines.forEach((ln, i) => {
     // take the {name} marks out of the text and remember the character each one stands in front of
     // say: what the voice says (letters and signs written as words); text: the caption. Without say both are the text.
@@ -63,7 +66,7 @@ try {
       if (al.characters.join('') !== text) throw new Error('recording ' + i + ' does not say this line: ' + al.characters.join(''));
       for (const [name, ch] of marks) cues[name] = +(t + al.character_start_times_seconds[ch]).toFixed(3);
       const words = []; // [first character, time]: the captions light up the word that is being said
-      const said = [...text.matchAll(/\S+/g)].map((m) => al.character_start_times_seconds[m.index]), cw = [...caption.matchAll(/\S+/g)];
+      const said = wordsOf(text).map((m) => al.character_start_times_seconds[m.index]), cw = wordsOf(caption);
       cw.forEach((m, j) => words.push([m.index, +(t + said[cw.length > 1 ? Math.round(j * (said.length - 1) / (cw.length - 1)) : 0]).toFixed(3)])); // caption word -> the word said at the same place in the line
       lines.push({ text: caption, t0: +t.toFixed(3), t1: +(t + len).toFixed(3), words });
       parts.push(pcm, silence(ln.after || 0.4));
@@ -90,7 +93,7 @@ try {
   const f = spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', wavAll, '-ac', '1', '-ar', String(RATE), '-b:a', TAKE ? '64k' : '48k', out], { encoding: 'utf8' });
   if (f.status !== 0) throw new Error('ffmpeg failed: ' + (f.stderr || f.error));
   spawnSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', wavAll, '-ac', '1', '-ar', '22050', '-c:a', 'pcm_s16le', '-bitexact', '-f', 'wav', path.join(ROOT, 'clips', 'src', base + '.wav.tmp')]); // the plain sound, for the screen recording tool (not part of the site)
-  const timing = { id: spec.id, lang: spec.lang, standIn: !TAKE, voice, audio: base + '.mp3', length: +t.toFixed(3), lines, cues };
+  const timing = { id: spec.id, lang: spec.lang, ...(['zh', 'ja'].includes(spec.lang) ? { nospace: true } : {}), standIn: !TAKE, voice, audio: base + '.mp3', length: +t.toFixed(3), lines, cues };
   fs.writeFileSync(path.join(ROOT, 'clips', base + '.json'), JSON.stringify(timing, null, 1) + '\n');
   console.log(JSON.stringify(timing));
   console.log(out + ' ' + fs.statSync(out).size + ' bytes');

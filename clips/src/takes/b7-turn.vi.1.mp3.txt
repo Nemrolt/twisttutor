@@ -1,0 +1,1 @@
+Nhìn 4 góc của tầng dưới. Tìm một góc có màu vàng không quay xuống dưới mà quay sang bên.

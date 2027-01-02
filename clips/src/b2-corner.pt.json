@@ -1,0 +1,42 @@
+{
+ "id": "b2-corner",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Vire o cubo: a cruz branca vai para baixo, o amarelo fica em cima.",
+   "say": "{over}Vire o cubo: a cruz branca vai para baixo, o amarelo fica em cima.",
+   "after": 1
+  },
+  {
+   "text": "Procure um canto com branco na camada de cima.",
+   "say": "Procure um canto com branco na {top}camada de cima.",
+   "after": 1.8
+  },
+  {
+   "text": "Gire o topo até o canto ficar bem em cima do lugar dele.",
+   "say": "{turn}Gire o topo até o canto ficar bem {above}em cima do lugar dele.",
+   "after": 1.8
+  },
+  {
+   "text": "Segure o cubo de modo que esse canto fique na frente à direita, em cima.",
+   "say": "Segure o cubo de modo que esse canto fique na frente à direita, em cima.",
+   "after": 0.8
+  },
+  {
+   "text": "Faça os 4 movimentos da direita.",
+   "say": "Faça os 4 movimentos da direita.",
+   "after": 5.6
+  },
+  {
+   "text": "Agora o canto está no lugar, com o branco embaixo.",
+   "say": "{in}Agora o canto está no lugar, com o branco embaixo.",
+   "after": 2
+  },
+  {
+   "text": "Por que não girar simplesmente o lado direito para baixo? Isso quebra a cruz branca.",
+   "say": "Por que não girar simplesmente o lado direito para baixo? {brk}Isso quebra a cruz branca.",
+   "after": 3.4
+  }
+ ]
+}

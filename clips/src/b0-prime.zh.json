@@ -1,0 +1,22 @@
+{
+ "id": "b0-prime",
+ "lang": "zh",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/zh.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "撇号（'）表示反方向转。读作“prime”。R' 读作“R prime”。",
+   "say": "{dash}撇号表示反方向转。读作 prime。R 加一撇，读作 R prime。",
+   "after": 1
+  },
+  {
+   "text": "R'：右面转动。它的前边往下走。",
+   "say": "{f1}这个转动是 R prime。右面转动。{r1}它的前边往下走。",
+   "after": 1.7
+  },
+  {
+   "text": "2 表示转两次，也就是转半圈。往哪边转都一样。",
+   "say": "数字{two}二表示{twice}转两次，也就是转半圈。{both}往哪边转都一样。",
+   "after": 3
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Trova uno spigolo con il bianco nello strato in basso. Guarda il suo altro colore.

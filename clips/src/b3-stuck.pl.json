@@ -1,0 +1,27 @@
+{
+ "id": "b3-stuck",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Krawędź utknęła w środkowej warstwie, w złym miejscu albo odwrócona?",
+   "say": "Krawędź {stuck}utknęła w środkowej warstwie, w złym miejscu albo odwrócona?",
+   "after": 1.2
+  },
+  {
+   "text": "Weź dowolną górną krawędź z żółtym.",
+   "say": "Weź {any}dowolną górną krawędź z żółtym.",
+   "after": 0.8
+  },
+  {
+   "text": "Włóż ją ruchami dla prawej strony.",
+   "say": "Włóż ją ruchami dla prawej strony.",
+   "after": 11
+  },
+  {
+   "text": "To wypchnie zablokowaną krawędź na górę. Teraz włóż ją w zwykły sposób.",
+   "say": "{up}To wypchnie zablokowaną krawędź na górę. Teraz włóż ją w zwykły sposób.",
+   "after": 2.4
+  }
+ ]
+}

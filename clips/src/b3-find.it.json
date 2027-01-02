@@ -1,0 +1,22 @@
+{
+ "id": "b3-find",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Trova uno spigolo senza giallo nello strato in alto.",
+   "say": "Trova uno spigolo {noyellow}senza giallo nello {top}strato in alto.",
+   "after": 3.4
+  },
+  {
+   "text": "Gira lo strato in alto finché il colore davanti di quello spigolo è uguale al centro sotto.",
+   "say": "{turn}Gira lo strato in alto finché il {front}colore davanti di quello spigolo è {match}uguale al {centre}centro sotto.",
+   "after": 2.2
+  },
+  {
+   "text": "Spigolo e centro ora sembrano una T al contrario.",
+   "say": "Spigolo e centro ora sembrano una {tee}T al contrario.",
+   "after": 2.6
+  }
+ ]
+}

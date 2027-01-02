@@ -1,0 +1,22 @@
+{
+ "id": "b1-flip",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Nó lên mà màu trắng hướng ra bên ngoài? Vậy là nó bị lật.",
+   "say": "Nó lên mà {white}màu trắng hướng ra bên ngoài? Vậy là nó {flipped}bị lật.",
+   "after": 1.4
+  },
+  {
+   "text": "Cầm nó ở phía trước và làm F U' R U.",
+   "say": "Cầm nó ở phía trước và làm các nước này: F, U prime, R, U.",
+   "after": 5.8
+  },
+  {
+   "text": "Giờ màu trắng hướng lên.",
+   "say": "{up}Giờ màu trắng hướng lên.",
+   "after": 2.4
+  }
+ ]
+}

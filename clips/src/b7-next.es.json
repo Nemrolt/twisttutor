@@ -1,0 +1,42 @@
+{
+ "id": "b7-next",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Ahora gira solo la capa de abajo, no todo el cubo.",
+   "say": "Ahora gira solo la {bottom}capa de abajo, no todo el cubo.",
+   "after": 0.6
+  },
+  {
+   "text": "Para cuando la siguiente esquina con el amarillo hacia un lado quede delante a la derecha.",
+   "say": "Para cuando la {next}siguiente esquina con el amarillo hacia un lado quede delante a la derecha.",
+   "after": 0.8
+  },
+  {
+   "text": "Haz otra vez los 4 movimientos, hasta que el amarillo mire hacia abajo.",
+   "say": "Haz otra vez los 4 movimientos, hasta que el amarillo mire hacia abajo.",
+   "after": 5.4
+  },
+  {
+   "text": "Haz esto con cada esquina.",
+   "say": "{all}Haz esto con cada esquina.",
+   "after": 1.2
+  },
+  {
+   "text": "¿Por qué no girar todo el cubo para llegar a la siguiente esquina? Entonces los 4 movimientos mueven las piezas equivocadas, y el cubo se queda roto.",
+   "say": "¿Por qué no girar todo el cubo para llegar a la siguiente esquina? {wrong}Entonces los 4 movimientos mueven las piezas equivocadas, y el cubo se queda roto.",
+   "after": 2
+  },
+  {
+   "text": "Al final, gira la capa de abajo hasta que todos los colores coincidan.",
+   "say": "{last}Al final, gira la capa de abajo hasta que todos los colores coincidan.",
+   "after": 0.8
+  },
+  {
+   "text": "¡Tu cubo está resuelto! ¡Muy bien!",
+   "say": "{solved}¡Tu cubo está resuelto! ¡Muy bien!",
+   "after": 4.6
+  }
+ ]
+}

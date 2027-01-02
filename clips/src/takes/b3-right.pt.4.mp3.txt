@@ -1,0 +1,1 @@
+Gire o cubo inteiro para o lado direito ficar virado para você.

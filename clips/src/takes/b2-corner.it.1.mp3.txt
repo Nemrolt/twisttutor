@@ -1,0 +1,1 @@
+Trova un angolo con il bianco nello strato in alto.

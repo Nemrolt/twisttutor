@@ -1,0 +1,27 @@
+{
+ "id": "b3-stuck",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "¿Hay una arista atascada en la capa del medio, en un sitio equivocado o al revés?",
+   "say": "¿Hay una arista {stuck}atascada en la capa del medio, en un sitio equivocado o al revés?",
+   "after": 1.2
+  },
+  {
+   "text": "Toma cualquier arista de arriba que tenga amarillo.",
+   "say": "Toma {any}cualquier arista de arriba que tenga amarillo.",
+   "after": 0.8
+  },
+  {
+   "text": "Métela con los movimientos para la derecha.",
+   "say": "Métela con los movimientos para la derecha.",
+   "after": 11
+  },
+  {
+   "text": "Así la arista atascada sube arriba. Ahora métela de la forma normal.",
+   "say": "{up}Así la arista atascada sube arriba. Ahora métela de la forma normal.",
+   "after": 2.4
+  }
+ ]
+}

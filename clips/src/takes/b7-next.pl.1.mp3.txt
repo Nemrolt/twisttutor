@@ -1,0 +1,1 @@
+Zatrzymaj się, gdy następny róg z żółtym patrzącym w bok będzie z przodu po prawej.

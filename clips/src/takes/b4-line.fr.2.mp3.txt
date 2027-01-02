@@ -1,0 +1,1 @@
+Maintenant fais ces mouvements : F, R, U, R prime, U prime, F prime. Ça veut dire : tourne la face avant une fois, fais les 4 mouvements de droite, remets la face avant en place.

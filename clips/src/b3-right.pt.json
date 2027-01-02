@@ -1,0 +1,42 @@
+{
+ "id": "b3-right",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Agora olhe a cor de cima da aresta. É igual ao centro da direita? A aresta vai para a direita.",
+   "say": "Agora olhe a {topc}cor de cima da aresta. É igual ao {sidec}centro da direita? A aresta {goes}vai para a direita.",
+   "after": 1.2
+  },
+  {
+   "text": "Gire o topo um quarto de volta para a esquerda (U). Agora a aresta sai do lugar dela. Está certo. Primeiro ela precisa sair.",
+   "say": "{away}Gire o topo um quarto de volta para a esquerda. Esse é o movimento U. Agora a aresta sai do lugar dela. Está certo. Primeiro ela precisa sair.",
+   "after": 1
+  },
+  {
+   "text": "Faça os 4 movimentos da direita.",
+   "say": "Faça os 4 movimentos da direita.",
+   "after": 5.6
+  },
+  {
+   "text": "O canto branco da frente à direita sobe para o topo. A aresta fica no topo.",
+   "say": "O {corner}canto branco da frente à direita sobe para o topo. A aresta fica no topo.",
+   "after": 1
+  },
+  {
+   "text": "Gire o cubo inteiro para o lado direito ficar virado para você (y).",
+   "say": "{whole}Gire o cubo inteiro para o lado direito ficar virado para você.",
+   "after": 1.6
+  },
+  {
+   "text": "Faça os 4 movimentos da esquerda.",
+   "say": "Faça os 4 movimentos da esquerda.",
+   "after": 5.6
+  },
+  {
+   "text": "Agora a aresta e o canto branco descem. A aresta está no lugar dela.",
+   "say": "{down}Agora a aresta e o canto branco descem. A aresta está no lugar dela.",
+   "after": 2.4
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "b4-shapes",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Vedi solo un punto? Fai le stesse mosse.",
+   "say": "Vedi solo un {dot}punto? Fai le stesse mosse.",
+   "after": 5.2
+  },
+  {
+   "text": "Il punto diventa una L.",
+   "say": "Il punto diventa una {ell}L.",
+   "after": 0.6
+  },
+  {
+   "text": "Tieni la L così: uno spigolo giallo è dalla parte più lontana da te e uno è a sinistra.",
+   "say": "{hold}Tieni la L così: uno spigolo giallo è dalla parte più lontana da te e uno è a sinistra.",
+   "after": 1
+  },
+  {
+   "text": "Fai di nuovo le mosse.",
+   "say": "Fai di nuovo le mosse.",
+   "after": 5.2
+  },
+  {
+   "text": "La L diventa una linea. Va da sinistra a destra.",
+   "say": "La L diventa una {lin}linea. Va da sinistra a destra.",
+   "after": 0.6
+  },
+  {
+   "text": "Fai di nuovo le mosse.",
+   "say": "Fai di nuovo le mosse.",
+   "after": 5.2
+  },
+  {
+   "text": "La linea diventa la croce. Fermati quando hai la croce.",
+   "say": "{cross}La linea diventa la croce. Fermati quando hai la croce.",
+   "after": 2.4
+  }
+ ]
+}

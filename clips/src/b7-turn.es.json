@@ -1,0 +1,42 @@
+{
+ "id": "b7-turn",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Pon todo el cubo boca abajo, para que el amarillo quede abajo. Deja la misma cara mirando hacia ti.",
+   "say": "{over}Pon todo el cubo boca abajo, para que el amarillo quede abajo. Deja la misma cara mirando hacia ti.",
+   "after": 1
+  },
+  {
+   "text": "Mira las 4 esquinas de la capa de abajo. Busca una esquina en la que el amarillo no mire hacia abajo, sino hacia un lado.",
+   "say": "Mira las 4 esquinas de la capa de abajo. Busca una esquina en la que el amarillo no mire hacia abajo, sino hacia un {side}lado.",
+   "after": 0.8
+  },
+  {
+   "text": "Pon esa esquina delante a la derecha, en la capa de abajo.",
+   "say": "{hold}Pon esa esquina delante a la derecha, en la capa de abajo.",
+   "after": 1.2
+  },
+  {
+   "text": "Haz los 4 movimientos de la derecha una y otra vez, hasta que esa esquina tenga el amarillo hacia abajo.",
+   "say": "Haz los 4 movimientos de la derecha una y otra vez, hasta que esa esquina tenga el amarillo hacia abajo.",
+   "after": 10.4
+  },
+  {
+   "text": "Ahora el amarillo mira hacia abajo. Hacen falta 2 o 4 veces.",
+   "say": "{done}Ahora el amarillo mira hacia abajo. Hacen falta dos o cuatro veces.",
+   "after": 0.8
+  },
+  {
+   "text": "Ahora el resto del cubo parece roto. Es normal. No pares.",
+   "say": "{broken}Ahora el resto del cubo parece roto. Es normal. No pares.",
+   "after": 0.8
+  },
+  {
+   "text": "Y termina siempre los 4 movimientos, aunque la esquina parezca lista después de 3.",
+   "say": "Y termina siempre los 4 movimientos, aunque la esquina parezca lista después de 3.",
+   "after": 2
+  }
+ ]
+}

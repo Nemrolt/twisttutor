@@ -1,0 +1,42 @@
+{
+ "id": "b3-right",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Ora guarda il colore in alto dello spigolo. È uguale al centro di destra? Allora lo spigolo va a destra.",
+   "say": "Ora guarda il {topc}colore in alto dello spigolo. È uguale al {sidec}centro di destra? Allora lo spigolo {goes}va a destra.",
+   "after": 1.2
+  },
+  {
+   "text": "Gira lo strato in alto di un quarto di giro a sinistra (U). Ora lo spigolo si allontana dal suo posto. È giusto così. Prima deve andare via.",
+   "say": "{away}Gira lo strato in alto di un quarto di giro a sinistra. Questa è la mossa U. Ora lo spigolo si allontana dal suo posto. È giusto così. Prima deve andare via.",
+   "after": 1
+  },
+  {
+   "text": "Fai le 4 mosse di destra.",
+   "say": "Fai le 4 mosse di destra.",
+   "after": 5.6
+  },
+  {
+   "text": "L'angolo bianco davanti a destra sale in alto. Lo spigolo resta in alto.",
+   "say": "{corner}L'angolo bianco davanti a destra sale in alto. Lo spigolo resta in alto.",
+   "after": 1
+  },
+  {
+   "text": "Gira tutto il cubo in modo che il lato destro sia verso di te (y).",
+   "say": "{whole}Gira tutto il cubo in modo che il lato destro sia verso di te.",
+   "after": 1.6
+  },
+  {
+   "text": "Fai le 4 mosse di sinistra.",
+   "say": "Fai le 4 mosse di sinistra.",
+   "after": 5.6
+  },
+  {
+   "text": "Ora lo spigolo e l'angolo bianco scendono. Lo spigolo è al suo posto.",
+   "say": "{down}Ora lo spigolo e l'angolo bianco scendono. Lo spigolo è al suo posto.",
+   "after": 2.4
+  }
+ ]
+}

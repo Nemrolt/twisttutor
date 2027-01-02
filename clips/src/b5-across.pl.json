@@ -1,0 +1,27 @@
+{
+ "id": "b5-across",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Czy 2 pasujące krawędzie są naprzeciw siebie? Wtedy możesz trzymać kostkę dowolnie i zacząć ruchy.",
+   "say": "Czy dwie pasujące krawędzie są {across}naprzeciw siebie? Wtedy możesz trzymać kostkę dowolnie i zacząć ruchy.",
+   "after": 1
+  },
+  {
+   "text": "Zrób te same ruchy.",
+   "say": "Zrób te same ruchy.",
+   "after": 7
+  },
+  {
+   "text": "Teraz obracaj górę, aż 2 krawędzie będą pasować.",
+   "say": "{turn}Teraz obracaj górę, aż {two}dwie krawędzie będą pasować.",
+   "after": 1.2
+  },
+  {
+   "text": "Teraz 2 pasujące krawędzie są obok siebie. Rób dalej tak, jak pokazano wyżej.",
+   "say": "{next}Teraz dwie pasujące krawędzie są obok siebie. Rób dalej tak, jak pokazano wyżej.",
+   "after": 2.4
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "b7-next",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Ora gira solo lo strato in basso, non tutto il cubo.",
+   "say": "Ora gira solo lo {bottom}strato in basso, non tutto il cubo.",
+   "after": 0.6
+  },
+  {
+   "text": "Fermati quando il prossimo angolo con il giallo di lato è davanti a destra.",
+   "say": "Fermati quando il {next}prossimo angolo con il giallo di lato è davanti a destra.",
+   "after": 0.8
+  },
+  {
+   "text": "Fai di nuovo le 4 mosse, finché il giallo guarda in basso.",
+   "say": "Fai di nuovo le 4 mosse, finché il giallo guarda in basso.",
+   "after": 5.4
+  },
+  {
+   "text": "Fai così per ogni angolo.",
+   "say": "{all}Fai così per ogni angolo.",
+   "after": 1.2
+  },
+  {
+   "text": "Perché non girare tutto il cubo per arrivare all'angolo successivo? Così le 4 mosse colpiscono i pezzi sbagliati, e il cubo resta rotto.",
+   "say": "Perché non girare tutto il cubo per arrivare all'angolo successivo? {wrong}Così le 4 mosse colpiscono i pezzi sbagliati, e il cubo resta rotto.",
+   "after": 2
+  },
+  {
+   "text": "Alla fine, gira lo strato in basso finché tutti i colori combaciano.",
+   "say": "{last}Alla fine, gira lo strato in basso finché tutti i colori combaciano.",
+   "after": 0.8
+  },
+  {
+   "text": "Il tuo cubo è risolto! Ottimo lavoro!",
+   "say": "{solved}Il tuo cubo è risolto! Ottimo lavoro!",
+   "after": 4.6
+  }
+ ]
+}

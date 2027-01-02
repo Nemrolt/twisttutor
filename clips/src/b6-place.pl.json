@@ -1,0 +1,67 @@
+{
+ "id": "b6-place",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Spójrz na górę. Spójrz na wszystkie 4 rogi i policz: ile jest na swoim miejscu?",
+   "say": "Spójrz na górę. Spójrz na wszystkie cztery rogi i policz: ile jest na swoim miejscu?",
+   "after": 1.4
+  },
+  {
+   "text": "Ten róg. Jego kolory nie są kolorami 3 środków wokół niego. Złe miejsce.",
+   "say": "{c1}Ten róg. Jego kolory nie są kolorami trzech środków wokół niego. {x1}Złe miejsce.",
+   "after": 1.5
+  },
+  {
+   "text": "Następny róg. Złe miejsce.",
+   "say": "{c2}Następny róg. {x2}Złe miejsce.",
+   "after": 1.5
+  },
+  {
+   "text": "Następny róg. Złe miejsce.",
+   "say": "{c3}Następny róg. {x3}Złe miejsce.",
+   "after": 1.5
+  },
+  {
+   "text": "Ostatni róg. Jego 3 kolory są takie same jak 3 środki wokół niego. Dobre miejsce. Może być jeszcze źle obrócony.",
+   "say": "{c4}Ostatni róg. Jego trzy kolory są takie same jak trzy środki wokół niego. {x4}Dobre miejsce. Może być jeszcze źle obrócony.",
+   "after": 0.8
+  },
+  {
+   "text": "Czyli tylko 1 róg jest dobrze. Ustaw go z przodu po prawej.",
+   "say": "Czyli tylko jeden róg jest dobrze. {hold}Ustaw go z przodu po prawej.",
+   "after": 1.2
+  },
+  {
+   "text": "Teraz ruchy. Góra tylko się obraca, i wraca. Pomiędzy tym rusza się jedna ścianka.",
+   "say": "Teraz ruchy. Góra tylko się obraca, i wraca. Pomiędzy tym rusza się jedna ścianka.",
+   "after": 0.8
+  },
+  {
+   "text": "Obróć górę. Prawa ścianka w górę.",
+   "say": "Obróć górę. Prawa ścianka w górę.",
+   "after": 3
+  },
+  {
+   "text": "Cofnij górę. Lewa ścianka w górę.",
+   "say": "Cofnij górę. Lewa ścianka w górę.",
+   "after": 3
+  },
+  {
+   "text": "Obróć górę. Prawa ścianka w dół.",
+   "say": "Obróć górę. Prawa ścianka w dół.",
+   "after": 3
+  },
+  {
+   "text": "Cofnij górę. Lewa ścianka w dół.",
+   "say": "Cofnij górę. Lewa ścianka w dół.",
+   "after": 3
+  },
+  {
+   "text": "Spójrz jeszcze raz. Teraz wszystkie 4 rogi są na swoich miejscach. Mogą być jeszcze źle obrócone.",
+   "say": "Spójrz jeszcze raz. {all}Teraz wszystkie cztery rogi są na swoich miejscach. Mogą być jeszcze źle obrócone.",
+   "after": 3.4
+  }
+ ]
+}

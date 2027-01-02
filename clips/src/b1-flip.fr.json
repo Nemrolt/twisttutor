@@ -1,0 +1,22 @@
+{
+ "id": "b1-flip",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Elle est montée avec le blanc sur le côté ? Alors elle est retournée.",
+   "say": "Elle est montée avec le {white}blanc sur le côté ? Alors elle est {flipped}retournée.",
+   "after": 1.4
+  },
+  {
+   "text": "Tiens-la devant et fais F U' R U.",
+   "say": "Tiens-la devant et fais ces mouvements : F, U prime, R, U.",
+   "after": 5.8
+  },
+  {
+   "text": "Maintenant le blanc regarde vers le haut.",
+   "say": "{up}Maintenant le blanc regarde vers le haut.",
+   "after": 2.4
+  }
+ ]
+}

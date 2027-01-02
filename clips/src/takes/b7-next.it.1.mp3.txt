@@ -1,0 +1,1 @@
+Fermati quando il prossimo angolo con il giallo di lato è davanti a destra.

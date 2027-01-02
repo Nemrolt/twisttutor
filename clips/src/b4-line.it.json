@@ -1,0 +1,27 @@
+{
+ "id": "b4-line",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Guarda dall'alto la faccia gialla. Guarda solo i 4 spigoli. Vedi una linea?",
+   "say": "Guarda dall'alto la {top}faccia gialla. Guarda solo i 4 spigoli. Vedi una {line}linea?",
+   "after": 0.8
+  },
+  {
+   "text": "Tieni il cubo in modo che la linea vada da sinistra a destra.",
+   "say": "{hold}Tieni il cubo in modo che la linea vada da sinistra a destra.",
+   "after": 1
+  },
+  {
+   "text": "Ora fai F R U R' U' F'. Vuol dire: gira una volta la faccia davanti, fai le 4 mosse di destra, rigira indietro la faccia davanti.",
+   "say": "Ora fai queste mosse: F, R, U, R primo, U primo, F primo. Vuol dire: gira una volta la faccia davanti, fai le 4 mosse di destra, rigira indietro la faccia davanti.",
+   "after": 7.4
+  },
+  {
+   "text": "La linea diventa la croce.",
+   "say": "{cross}La linea diventa la croce.",
+   "after": 2.4
+  }
+ ]
+}

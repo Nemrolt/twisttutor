@@ -1,0 +1,42 @@
+{
+ "id": "b4-shapes",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Você vê só um ponto? Faça os mesmos movimentos.",
+   "say": "Você vê só um {dot}ponto? Faça os mesmos movimentos.",
+   "after": 5.2
+  },
+  {
+   "text": "O ponto vira um L.",
+   "say": "O ponto vira um {ell}L.",
+   "after": 0.6
+  },
+  {
+   "text": "Segure o L assim: uma aresta amarela aponta para longe de você e outra aponta para a esquerda.",
+   "say": "{hold}Segure o L assim: uma aresta amarela aponta para longe de você e outra aponta para a esquerda.",
+   "after": 1
+  },
+  {
+   "text": "Faça os movimentos de novo.",
+   "say": "Faça os movimentos de novo.",
+   "after": 5.2
+  },
+  {
+   "text": "O L vira uma linha. Ela vai da esquerda para a direita.",
+   "say": "O L vira uma {lin}linha. Ela vai da esquerda para a direita.",
+   "after": 0.6
+  },
+  {
+   "text": "Faça os movimentos de novo.",
+   "say": "Faça os movimentos de novo.",
+   "after": 5.2
+  },
+  {
+   "text": "A linha vira a cruz. Pare quando tiver a cruz.",
+   "say": "{cross}A linha vira a cruz. Pare quando tiver a cruz.",
+   "after": 2.4
+  }
+ ]
+}

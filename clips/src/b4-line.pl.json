@@ -1,0 +1,27 @@
+{
+ "id": "b4-line",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Patrz z góry na żółtą ściankę. Patrz tylko na 4 krawędzie. Widzisz linię?",
+   "say": "Patrz z góry na {top}żółtą ściankę. Patrz tylko na cztery krawędzie. Widzisz {line}linię?",
+   "after": 0.8
+  },
+  {
+   "text": "Trzymaj kostkę tak, aby linia szła od lewej do prawej.",
+   "say": "{hold}Trzymaj kostkę tak, aby linia szła od lewej do prawej.",
+   "after": 1
+  },
+  {
+   "text": "Teraz zrób F R U R' U' F'. To znaczy: obróć przód raz, zrób prawe 4 ruchy i cofnij obrót przodu.",
+   "say": "Teraz zrób te ruchy: F, R, U, R prim, U prim, F prim. To znaczy: obróć przód raz, zrób prawe cztery ruchy i cofnij obrót przodu.",
+   "after": 7.4
+  },
+  {
+   "text": "Linia zmienia się w krzyż.",
+   "say": "{cross}Linia zmienia się w krzyż.",
+   "after": 2.4
+  }
+ ]
+}

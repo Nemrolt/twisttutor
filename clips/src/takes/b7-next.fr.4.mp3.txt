@@ -1,0 +1,1 @@
+Pourquoi ne pas tourner tout le cube pour passer au coin suivant ? Alors les 4 mouvements touchent les mauvaises pièces, et le cube reste cassé.

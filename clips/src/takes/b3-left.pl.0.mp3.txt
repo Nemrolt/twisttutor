@@ -1,0 +1,1 @@
+Teraz spójrz na górny kolor krawędzi. Taki jak lewy środek? Wtedy krawędź idzie w lewo.

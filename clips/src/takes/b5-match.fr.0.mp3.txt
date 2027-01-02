@@ -1,0 +1,1 @@
+Tourne le haut jusqu'à ce que 2 arêtes soient assorties aux centres de leurs faces.

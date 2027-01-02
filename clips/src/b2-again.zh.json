@@ -1,0 +1,27 @@
+{
+ "id": "b2-again",
+ "lang": "zh",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/zh.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "这里白色朝上。做右手 4 个转动。",
+   "say": "这里{up}白色朝上。做右手四个转动。",
+   "after": 2.9
+  },
+  {
+   "text": "角块现在到位了吗，白色在下面吗？还没有。",
+   "say": "角块现在到位了吗，{not}白色在下面吗？还没有。",
+   "after": 0.8
+  },
+  {
+   "text": "再做一次 4 个转动。一直做，直到它到位。",
+   "say": "再做一次四个转动。一直做，直到它到位。",
+   "after": 5.8
+  },
+  {
+   "text": "现在到位了。需要 1 次、3 次或 5 次。",
+   "say": "{done}现在到位了。需要一次、三次或五次。",
+   "after": 2.2
+  }
+ ]
+}

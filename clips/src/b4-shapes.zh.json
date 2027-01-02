@@ -1,0 +1,42 @@
+{
+ "id": "b4-shapes",
+ "lang": "zh",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/zh.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "你只看到一个点吗？做同样的转法。",
+   "say": "你只看到一个{dot}点吗？做同样的转法。",
+   "after": 5.2
+  },
+  {
+   "text": "点变成 L。",
+   "say": "这个点变成了一个{ell}L 形。",
+   "after": 0.6
+  },
+  {
+   "text": "这样拿好 L：一个黄色棱块指向离你远的一边，另一个指向左边。",
+   "say": "{hold}把这个 L 形这样拿好：一个黄色棱块指向离你远的一边，另一个指向左边。",
+   "after": 1
+  },
+  {
+   "text": "再做一遍转法。",
+   "say": "再做一遍转法。",
+   "after": 5.2
+  },
+  {
+   "text": "L 变成一条线。它从左到右。",
+   "say": "这个 L 形变成一条{lin}线。它从左到右。",
+   "after": 0.6
+  },
+  {
+   "text": "再做一遍转法。",
+   "say": "再做一遍转法。",
+   "after": 5.2
+  },
+  {
+   "text": "线变成十字。出现十字就停下。",
+   "say": "{cross}线变成十字。出现十字就停下。",
+   "after": 2.4
+  }
+ ]
+}

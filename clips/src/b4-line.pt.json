@@ -1,0 +1,27 @@
+{
+ "id": "b4-line",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Olhe de cima para o topo amarelo. Olhe só as 4 arestas. Você vê uma linha?",
+   "say": "Olhe de cima para o {top}topo amarelo. Olhe só as 4 arestas. Você vê uma {line}linha?",
+   "after": 0.8
+  },
+  {
+   "text": "Segure o cubo para a linha ir da esquerda para a direita.",
+   "say": "{hold}Segure o cubo para a linha ir da esquerda para a direita.",
+   "after": 1
+  },
+  {
+   "text": "Agora faça F R U R' U' F'. Quer dizer: gire a frente uma vez, faça os 4 movimentos da direita, gire a frente de volta.",
+   "say": "Agora faça estes movimentos: F, R, U, R prime, U prime, F prime. Quer dizer: gire a frente uma vez, faça os 4 movimentos da direita, gire a frente de volta.",
+   "after": 7.4
+  },
+  {
+   "text": "A linha vira a cruz.",
+   "say": "{cross}A linha vira a cruz.",
+   "after": 2.4
+  }
+ ]
+}

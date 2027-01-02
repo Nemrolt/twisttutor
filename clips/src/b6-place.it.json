@@ -1,0 +1,67 @@
+{
+ "id": "b6-place",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Guarda in alto. Guarda tutti e 4 gli angoli e conta: quanti sono al loro posto giusto?",
+   "say": "Guarda in alto. Guarda tutti e 4 gli angoli e conta: quanti sono al loro posto giusto?",
+   "after": 1.4
+  },
+  {
+   "text": "Questo angolo. I suoi colori non sono i colori dei 3 centri intorno. Posto sbagliato.",
+   "say": "{c1}Questo angolo. I suoi colori non sono i colori dei 3 centri intorno. {x1}Posto sbagliato.",
+   "after": 1.5
+  },
+  {
+   "text": "Il prossimo angolo. Posto sbagliato.",
+   "say": "{c2}Il prossimo angolo. {x2}Posto sbagliato.",
+   "after": 1.5
+  },
+  {
+   "text": "Il prossimo angolo. Posto sbagliato.",
+   "say": "{c3}Il prossimo angolo. {x3}Posto sbagliato.",
+   "after": 1.5
+  },
+  {
+   "text": "L'ultimo angolo. I suoi 3 colori sono gli stessi dei 3 centri intorno. Posto giusto. Può essere ancora ruotato male.",
+   "say": "{c4}L'ultimo angolo. I suoi 3 colori sono gli stessi dei 3 centri intorno. {x4}Posto giusto. Può essere ancora ruotato male.",
+   "after": 0.8
+  },
+  {
+   "text": "Quindi solo 1 angolo è giusto. Tienilo davanti a destra.",
+   "say": "Quindi solo un angolo è giusto. {hold}Tienilo davanti a destra.",
+   "after": 1.2
+  },
+  {
+   "text": "Ora le mosse. Lo strato in alto gira soltanto, e poi torna indietro. In mezzo si muove un lato.",
+   "say": "Ora le mosse. Lo strato in alto gira soltanto, e poi torna indietro. In mezzo si muove un lato.",
+   "after": 0.8
+  },
+  {
+   "text": "Gira lo strato in alto. Lato destro su.",
+   "say": "Gira lo strato in alto. Lato destro su.",
+   "after": 3
+  },
+  {
+   "text": "Rigira indietro lo strato in alto. Lato sinistro su.",
+   "say": "Rigira indietro lo strato in alto. Lato sinistro su.",
+   "after": 3
+  },
+  {
+   "text": "Gira lo strato in alto. Lato destro giù.",
+   "say": "Gira lo strato in alto. Lato destro giù.",
+   "after": 3
+  },
+  {
+   "text": "Rigira indietro lo strato in alto. Lato sinistro giù.",
+   "say": "Rigira indietro lo strato in alto. Lato sinistro giù.",
+   "after": 3
+  },
+  {
+   "text": "Guarda di nuovo. Ora tutti e 4 gli angoli sono al loro posto giusto. Possono essere ancora ruotati male.",
+   "say": "Guarda di nuovo. {all}Ora tutti e 4 gli angoli sono al loro posto giusto. Possono essere ancora ruotati male.",
+   "after": 3.4
+  }
+ ]
+}

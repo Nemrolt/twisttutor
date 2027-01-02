@@ -1,0 +1,22 @@
+{
+ "id": "b0-prime",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Dấu nháy (') nghĩa là: xoay ngược lại. Đọc là “prime”. R' đọc là “R prime”.",
+   "say": "{dash}Dấu nháy nghĩa là: xoay ngược lại. Đọc là: prime. R có dấu nháy đọc là R prime.",
+   "after": 1
+  },
+  {
+   "text": "R': mặt phải xoay. Phần trước của nó đi xuống.",
+   "say": "{f1}Đây là nước R prime. Mặt phải xoay. {r1}Phần trước của nó đi xuống.",
+   "after": 1.7
+  },
+  {
+   "text": "Số 2 nghĩa là: xoay hai lần. Đó là nửa vòng. Xoay chiều nào cũng như nhau.",
+   "say": "{two}Số hai nghĩa là: xoay {twice}hai lần. Đó là nửa vòng. {both}Xoay chiều nào cũng như nhau.",
+   "after": 3
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Sujeta el cubo para que la línea vaya de izquierda a derecha.

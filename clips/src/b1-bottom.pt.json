@@ -1,0 +1,22 @@
+{
+ "id": "b1-bottom",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Procure uma aresta com branco na camada de baixo. Veja a outra cor dela.",
+   "say": "Procure uma aresta com branco na {bottom}camada de baixo. {other}Veja a outra cor dela.",
+   "after": 2
+  },
+  {
+   "text": "Gire a camada de baixo até essa aresta ficar bem embaixo do centro da mesma cor.",
+   "say": "{turnb}Gire a camada de baixo até essa aresta ficar bem {under}embaixo do centro da mesma cor.",
+   "after": 2
+  },
+  {
+   "text": "Agora gire esse lado duas vezes. A aresta sobe para o topo, ao lado do centro branco.",
+   "say": "Agora {twice}gire esse lado duas vezes. A aresta sobe para o topo, ao lado do centro branco.",
+   "after": 2.6
+  }
+ ]
+}

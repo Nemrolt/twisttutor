@@ -6499,7 +6499,7 @@
   }
   // A play button next to a step's pictures (a g.pics entry with clip: the name of its scene in clip.js): it opens a short clip
   // with voice that shows this part of the step again on the 3D cube. clip.js is fetched when the button is first used.
-  const CLIP_LANGS = ['en', 'de']; // the languages that have their own voice and captions for the clips (clips/<id>.<lang>.mp3); all others hear English
+  const CLIP_LANGS = ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it']; // the languages that have their own voice and captions for the clips (clips/<id>.<lang>.mp3); all others hear English
   function clipButton(pic, g, row) {
     const b = document.createElement('button'), i = document.createElement('i'), t = document.createElement('span');
     b.type = 'button'; b.className = 'clipbtn';

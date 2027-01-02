@@ -1,0 +1,27 @@
+{
+ "id": "b5-across",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Les 2 arêtes assorties sont face à face ? Alors tu peux tenir le cube comme tu veux et commencer les mouvements.",
+   "say": "Les 2 arêtes assorties sont {across}face à face ? Alors tu peux tenir le cube comme tu veux et commencer les mouvements.",
+   "after": 1
+  },
+  {
+   "text": "Fais les mêmes mouvements.",
+   "say": "Fais les mêmes mouvements.",
+   "after": 7
+  },
+  {
+   "text": "Maintenant tourne le haut jusqu'à ce que 2 arêtes soient assorties.",
+   "say": "{turn}Maintenant tourne le haut jusqu'à ce que {two}2 arêtes soient assorties.",
+   "after": 1.2
+  },
+  {
+   "text": "Maintenant les 2 arêtes assorties sont l'une à côté de l'autre. Continue comme montré ci-dessus.",
+   "say": "{next}Maintenant les 2 arêtes assorties sont l'une à côté de l'autre. Continue comme montré ci-dessus.",
+   "after": 2.4
+  }
+ ]
+}

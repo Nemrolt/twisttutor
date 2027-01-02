@@ -1,0 +1,42 @@
+{
+ "id": "b5-match",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Gira lo strato in alto finché 2 spigoli hanno lo stesso colore dei centri dei loro lati.",
+   "say": "{turn}Gira lo strato in alto finché {two}2 spigoli hanno lo stesso colore dei centri dei loro lati.",
+   "after": 1.2
+  },
+  {
+   "text": "Tieni il cubo in modo che i 2 spigoli giusti siano dietro e a destra.",
+   "say": "{hold}Tieni il cubo in modo che i 2 spigoli giusti siano dietro e a destra.",
+   "after": 3.4
+  },
+  {
+   "text": "Inizia come le 4 mosse che conosci: R U R'.",
+   "say": "Inizia come le 4 mosse che conosci: R, U, R primo.",
+   "after": 3.7
+  },
+  {
+   "text": "Poi U.",
+   "say": "Poi viene la mossa U.",
+   "after": 1.9
+  },
+  {
+   "text": "Poi R U2 R'.",
+   "say": "Poi fai le mosse R, U due, R primo.",
+   "after": 4
+  },
+  {
+   "text": "E alla fine U.",
+   "say": "E alla fine viene ancora la mossa U.",
+   "after": 1.9
+  },
+  {
+   "text": "Ora tutti e 4 gli spigoli hanno lo stesso colore dei centri.",
+   "say": "{all}Ora tutti e 4 gli spigoli hanno lo stesso colore dei centri.",
+   "after": 4.4
+  }
+ ]
+}

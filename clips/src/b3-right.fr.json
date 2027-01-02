@@ -1,0 +1,42 @@
+{
+ "id": "b3-right",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Regarde maintenant la couleur du dessus de l'arête. Comme le centre de droite ? L'arête va à droite.",
+   "say": "Regarde maintenant la {topc}couleur du dessus de l'arête. Comme le {sidec}centre de droite ? L'arête {goes}va à droite.",
+   "after": 1.2
+  },
+  {
+   "text": "Tourne le haut d'un quart de tour vers la gauche (U). L'arête s'éloigne de sa place. C'est normal. Elle doit d'abord s'éloigner.",
+   "say": "{away}Tourne le haut d'un quart de tour vers la gauche. C'est le mouvement U. L'arête s'éloigne de sa place. C'est normal. Elle doit d'abord s'éloigner.",
+   "after": 1
+  },
+  {
+   "text": "Fais les 4 mouvements de droite.",
+   "say": "Fais les 4 mouvements de droite.",
+   "after": 5.6
+  },
+  {
+   "text": "Le coin blanc à l'avant droit arrive en haut. L'arête reste en haut.",
+   "say": "Le {corner}coin blanc à l'avant droit arrive en haut. L'arête reste en haut.",
+   "after": 1
+  },
+  {
+   "text": "Tourne tout le cube pour que le côté droit soit face à toi (y).",
+   "say": "{whole}Tourne tout le cube pour que le côté droit soit face à toi.",
+   "after": 1.6
+  },
+  {
+   "text": "Fais les 4 mouvements de gauche.",
+   "say": "Fais les 4 mouvements de gauche.",
+   "after": 5.6
+  },
+  {
+   "text": "L'arête et le coin blanc descendent. L'arête est à sa place.",
+   "say": "{down}L'arête et le coin blanc descendent. L'arête est à sa place.",
+   "after": 2.4
+  }
+ ]
+}

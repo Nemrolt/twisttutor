@@ -1,0 +1,22 @@
+{
+ "id": "b1-flip",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Krawędź jest na górze, ale biały patrzy w bok? To znaczy, że jest odwrócona.",
+   "say": "Krawędź jest na górze, ale {white}biały patrzy w bok? To znaczy, że jest {flipped}odwrócona.",
+   "after": 1.4
+  },
+  {
+   "text": "Ustaw ją z przodu i zrób F U' R U.",
+   "say": "Ustaw ją z przodu i zrób te ruchy: F, U prim, R, U.",
+   "after": 5.8
+  },
+  {
+   "text": "Teraz biały patrzy w górę.",
+   "say": "{up}Teraz biały patrzy w górę.",
+   "after": 2.4
+  }
+ ]
+}

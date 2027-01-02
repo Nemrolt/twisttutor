@@ -1,0 +1,42 @@
+{
+ "id": "b2-corner",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Da la vuelta al cubo: la cruz blanca va abajo y el amarillo queda arriba.",
+   "say": "{over}Da la vuelta al cubo: la cruz blanca va abajo y el amarillo queda arriba.",
+   "after": 1
+  },
+  {
+   "text": "Busca una esquina con blanco en la capa de arriba.",
+   "say": "Busca una esquina con blanco en la {top}capa de arriba.",
+   "after": 1.8
+  },
+  {
+   "text": "Gira la capa de arriba hasta que la esquina esté justo encima de su sitio.",
+   "say": "{turn}Gira la capa de arriba hasta que la esquina esté justo {above}encima de su sitio.",
+   "after": 1.8
+  },
+  {
+   "text": "Sujeta el cubo de modo que esta esquina quede delante a la derecha, arriba.",
+   "say": "Sujeta el cubo de modo que esta esquina quede delante a la derecha, arriba.",
+   "after": 0.8
+  },
+  {
+   "text": "Haz los 4 movimientos de la derecha.",
+   "say": "Haz los 4 movimientos de la derecha.",
+   "after": 5.6
+  },
+  {
+   "text": "Ahora la esquina está en su sitio, con el blanco abajo.",
+   "say": "{in}Ahora la esquina está en su sitio, con el blanco abajo.",
+   "after": 2
+  },
+  {
+   "text": "¿Por qué no girar simplemente la cara derecha hacia abajo? Eso rompe la cruz blanca.",
+   "say": "¿Por qué no girar simplemente la cara derecha hacia abajo? {brk}Eso rompe la cruz blanca.",
+   "after": 3.4
+  }
+ ]
+}

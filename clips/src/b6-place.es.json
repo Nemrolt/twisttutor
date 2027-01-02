@@ -1,0 +1,67 @@
+{
+ "id": "b6-place",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Mira arriba. Mira las 4 esquinas y cuenta: ¿cuántas están en su sitio correcto?",
+   "say": "Mira arriba. Mira las 4 esquinas y cuenta: ¿cuántas están en su sitio correcto?",
+   "after": 1.4
+  },
+  {
+   "text": "Esta esquina. Sus colores no son los colores de los 3 centros que la rodean. Sitio equivocado.",
+   "say": "{c1}Esta esquina. Sus colores no son los colores de los 3 centros que la rodean. {x1}Sitio equivocado.",
+   "after": 1.5
+  },
+  {
+   "text": "La siguiente esquina. Sitio equivocado.",
+   "say": "{c2}La siguiente esquina. {x2}Sitio equivocado.",
+   "after": 1.5
+  },
+  {
+   "text": "La siguiente esquina. Sitio equivocado.",
+   "say": "{c3}La siguiente esquina. {x3}Sitio equivocado.",
+   "after": 1.5
+  },
+  {
+   "text": "La última esquina. Sus 3 colores son los mismos que los 3 centros que la rodean. Sitio correcto. Puede que aún esté mal girada.",
+   "say": "{c4}La última esquina. Sus 3 colores son los mismos que los 3 centros que la rodean. {x4}Sitio correcto. Puede que aún esté mal girada.",
+   "after": 0.8
+  },
+  {
+   "text": "Así que solo 1 esquina está bien. Ponla delante a la derecha.",
+   "say": "Así que solo una esquina está bien. {hold}Ponla delante a la derecha.",
+   "after": 1.2
+  },
+  {
+   "text": "Ahora los movimientos. La capa de arriba solo gira, y luego vuelve. Entre un giro y otro se mueve una cara.",
+   "say": "Ahora los movimientos. La capa de arriba solo gira, y luego vuelve. Entre un giro y otro se mueve una cara.",
+   "after": 0.8
+  },
+  {
+   "text": "Gira la capa de arriba. Cara derecha hacia arriba.",
+   "say": "Gira la capa de arriba. Cara derecha hacia arriba.",
+   "after": 3
+  },
+  {
+   "text": "Gira la capa de arriba de vuelta. Cara izquierda hacia arriba.",
+   "say": "Gira la capa de arriba de vuelta. Cara izquierda hacia arriba.",
+   "after": 3
+  },
+  {
+   "text": "Gira la capa de arriba. Cara derecha hacia abajo.",
+   "say": "Gira la capa de arriba. Cara derecha hacia abajo.",
+   "after": 3
+  },
+  {
+   "text": "Gira la capa de arriba de vuelta. Cara izquierda hacia abajo.",
+   "say": "Gira la capa de arriba de vuelta. Cara izquierda hacia abajo.",
+   "after": 3
+  },
+  {
+   "text": "Mira otra vez. Ahora las 4 esquinas están en su sitio correcto. Puede que aún estén mal giradas.",
+   "say": "Mira otra vez. {all}Ahora las 4 esquinas están en su sitio correcto. Puede que aún estén mal giradas.",
+   "after": 3.4
+  }
+ ]
+}

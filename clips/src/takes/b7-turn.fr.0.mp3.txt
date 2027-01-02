@@ -1,0 +1,1 @@
+Retourne tout le cube à l'envers, pour que le jaune soit en bas. Garde la même face vers toi.

@@ -1,0 +1,42 @@
+{
+ "id": "b4-shapes",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Bạn chỉ thấy một chấm? Làm cùng các nước đó.",
+   "say": "Bạn chỉ thấy một {dot}chấm? Làm cùng các nước đó.",
+   "after": 5.2
+  },
+  {
+   "text": "Chấm biến thành chữ L.",
+   "say": "Chấm biến thành {ell}chữ L.",
+   "after": 0.6
+  },
+  {
+   "text": "Cầm chữ L như thế này: một cạnh vàng chỉ ra xa bạn và một cạnh chỉ sang trái.",
+   "say": "{hold}Cầm chữ L như thế này: một cạnh vàng chỉ ra xa bạn và một cạnh chỉ sang trái.",
+   "after": 1
+  },
+  {
+   "text": "Làm lại các nước đó.",
+   "say": "Làm lại các nước đó.",
+   "after": 5.2
+  },
+  {
+   "text": "Chữ L biến thành đường thẳng. Nó nằm từ trái sang phải.",
+   "say": "Chữ L biến thành {lin}đường thẳng. Nó nằm từ trái sang phải.",
+   "after": 0.6
+  },
+  {
+   "text": "Làm lại các nước đó.",
+   "say": "Làm lại các nước đó.",
+   "after": 5.2
+  },
+  {
+   "text": "Đường thẳng biến thành chữ thập. Dừng lại khi bạn có chữ thập.",
+   "say": "{cross}Đường thẳng biến thành chữ thập. Dừng lại khi bạn có chữ thập.",
+   "after": 2.4
+  }
+ ]
+}

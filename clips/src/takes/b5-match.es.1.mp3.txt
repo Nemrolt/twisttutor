@@ -1,0 +1,1 @@
+Sujeta el cubo de modo que las 2 aristas que coinciden queden detrás y a la derecha.

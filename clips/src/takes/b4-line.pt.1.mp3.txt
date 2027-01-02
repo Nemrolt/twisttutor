@@ -1,0 +1,1 @@
+Segure o cubo para a linha ir da esquerda para a direita.

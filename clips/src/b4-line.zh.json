@@ -1,0 +1,27 @@
+{
+ "id": "b4-line",
+ "lang": "zh",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/zh.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "从上往下看黄色的顶面。只看 4 个棱块。你看到一条线吗？",
+   "say": "从上往下看{top}黄色的顶面。只看四个棱块。你看到一条{line}线吗？",
+   "after": 0.8
+  },
+  {
+   "text": "拿好魔方，让这条线从左到右。",
+   "say": "{hold}拿好魔方，让这条线从左到右。",
+   "after": 1
+  },
+  {
+   "text": "现在做 F R U R' U' F'。意思是：前面转一下，做右手 4 个转动，再把前面转回来。",
+   "say": "现在做 F，R，U，R prime，U prime，F prime 这六个转动。意思是：前面转一下，做右手四个转动，再把前面转回来。",
+   "after": 7.4
+  },
+  {
+   "text": "线变成十字。",
+   "say": "{cross}线变成十字。",
+   "after": 2.4
+  }
+ ]
+}

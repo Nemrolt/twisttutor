@@ -1,0 +1,22 @@
+{
+ "id": "b1-flip",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "È salito con il bianco rivolto di lato? Allora è capovolto.",
+   "say": "È salito con il {white}bianco rivolto di lato? Allora è {flipped}capovolto.",
+   "after": 1.4
+  },
+  {
+   "text": "Tienilo davanti e fai F U' R U.",
+   "say": "Tienilo davanti e fai queste mosse: F, U primo, R, U.",
+   "after": 5.8
+  },
+  {
+   "text": "Ora il bianco guarda in alto.",
+   "say": "{up}Ora il bianco guarda in alto.",
+   "after": 2.4
+  }
+ ]
+}

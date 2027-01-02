@@ -1,0 +1,22 @@
+{
+ "id": "b1-bottom",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Busca una arista con blanco en la capa de abajo. Mira su otro color.",
+   "say": "Busca una arista con blanco en la {bottom}capa de abajo. {other}Mira su otro color.",
+   "after": 2
+  },
+  {
+   "text": "Gira la capa de abajo hasta que esa arista esté justo debajo del centro del mismo color.",
+   "say": "{turnb}Gira la capa de abajo hasta que esa arista esté justo {under}debajo del centro del mismo color.",
+   "after": 2
+  },
+  {
+   "text": "Ahora gira esa cara dos veces. La arista sube arriba, junto al centro blanco.",
+   "say": "Ahora {twice}gira esa cara dos veces. La arista sube arriba, junto al centro blanco.",
+   "after": 2.6
+  }
+ ]
+}

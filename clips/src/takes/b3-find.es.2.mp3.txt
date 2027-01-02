@@ -1,0 +1,1 @@
+La arista y el centro forman ahora una T al revés.

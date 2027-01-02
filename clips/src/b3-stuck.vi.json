@@ -1,0 +1,27 @@
+{
+ "id": "b3-stuck",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Có cạnh bị kẹt ở tầng giữa, sai chỗ hoặc bị ngược?",
+   "say": "Có cạnh {stuck}bị kẹt ở tầng giữa, sai chỗ hoặc bị ngược?",
+   "after": 1.2
+  },
+  {
+   "text": "Lấy một cạnh bất kỳ ở tầng trên có màu vàng.",
+   "say": "Lấy {any}một cạnh bất kỳ ở tầng trên có màu vàng.",
+   "after": 0.8
+  },
+  {
+   "text": "Đưa nó vào bằng các nước cho bên phải.",
+   "say": "Đưa nó vào bằng các nước cho bên phải.",
+   "after": 11
+  },
+  {
+   "text": "Việc đó đẩy cạnh bị kẹt lên tầng trên. Giờ đưa cạnh đó vào như bình thường.",
+   "say": "{up}Việc đó đẩy cạnh bị kẹt lên tầng trên. Giờ đưa cạnh đó vào như bình thường.",
+   "after": 2.4
+  }
+ ]
+}

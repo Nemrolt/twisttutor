@@ -1,0 +1,1 @@
+Tieni il cubo in modo che questo angolo sia davanti a destra, in alto.

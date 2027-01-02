@@ -1,0 +1,67 @@
+{
+ "id": "b6-place",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Regarde le haut. Regarde les 4 coins et compte : combien sont à la bonne place ?",
+   "say": "Regarde le haut. Regarde les 4 coins et compte : combien sont à la bonne place ?",
+   "after": 1.4
+  },
+  {
+   "text": "Ce coin. Ses couleurs ne sont pas celles des 3 centres autour de lui. Mauvaise place.",
+   "say": "{c1}Ce coin. Ses couleurs ne sont pas celles des 3 centres autour de lui. {x1}Mauvaise place.",
+   "after": 1.5
+  },
+  {
+   "text": "Le coin suivant. Mauvaise place.",
+   "say": "{c2}Le coin suivant. {x2}Mauvaise place.",
+   "after": 1.5
+  },
+  {
+   "text": "Le coin suivant. Mauvaise place.",
+   "say": "{c3}Le coin suivant. {x3}Mauvaise place.",
+   "after": 1.5
+  },
+  {
+   "text": "Le dernier coin. Ses 3 couleurs sont les mêmes que celles des 3 centres autour de lui. Bonne place. Il peut encore être mal tourné.",
+   "say": "{c4}Le dernier coin. Ses 3 couleurs sont les mêmes que celles des 3 centres autour de lui. {x4}Bonne place. Il peut encore être mal tourné.",
+   "after": 0.8
+  },
+  {
+   "text": "Donc seulement 1 coin est à la bonne place. Tiens-le à l'avant droit.",
+   "say": "Donc un seul coin est à la bonne place. {hold}Tiens-le à l'avant droit.",
+   "after": 1.2
+  },
+  {
+   "text": "Maintenant les mouvements. Le haut tourne seulement, puis il revient. Entre les deux, un côté bouge.",
+   "say": "Maintenant les mouvements. Le haut tourne seulement, puis il revient. Entre les deux, un côté bouge.",
+   "after": 0.8
+  },
+  {
+   "text": "Tourne le haut. Côté droit vers le haut.",
+   "say": "Tourne le haut. Côté droit vers le haut.",
+   "after": 3
+  },
+  {
+   "text": "Remets le haut en place. Côté gauche vers le haut.",
+   "say": "Remets le haut en place. Côté gauche vers le haut.",
+   "after": 3
+  },
+  {
+   "text": "Tourne le haut. Côté droit vers le bas.",
+   "say": "Tourne le haut. Côté droit vers le bas.",
+   "after": 3
+  },
+  {
+   "text": "Remets le haut en place. Côté gauche vers le bas.",
+   "say": "Remets le haut en place. Côté gauche vers le bas.",
+   "after": 3
+  },
+  {
+   "text": "Regarde à nouveau. Maintenant les 4 coins sont à la bonne place. Ils peuvent encore être mal tournés.",
+   "say": "Regarde à nouveau. {all}Maintenant les 4 coins sont à la bonne place. Ils peuvent encore être mal tournés.",
+   "after": 3.4
+  }
+ ]
+}

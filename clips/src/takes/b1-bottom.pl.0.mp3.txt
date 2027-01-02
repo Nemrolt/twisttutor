@@ -1,0 +1,1 @@
+Znajdź w dolnej warstwie krawędź z białym kolorem. Spójrz na jej drugi kolor.

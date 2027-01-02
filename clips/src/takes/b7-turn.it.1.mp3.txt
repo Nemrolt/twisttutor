@@ -1,0 +1,1 @@
+Guarda i 4 angoli dello strato in basso. Trova un angolo dove il giallo non guarda in basso, ma di lato.

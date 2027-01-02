@@ -1,0 +1,1 @@
+Czy dwie pasujące krawędzie są naprzeciw siebie? Wtedy możesz trzymać kostkę dowolnie i zacząć ruchy.

@@ -1,0 +1,37 @@
+{
+ "id": "b0-moves",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "F (avant) : l'avant tourne. Son haut va à droite.",
+   "say": "{f0}La lettre F veut dire : avant. L'avant tourne. {r0}Son haut va à droite.",
+   "after": 1.7
+  },
+  {
+   "text": "R (droite) : le côté droit tourne. Son avant monte.",
+   "say": "{f1}La lettre R veut dire : droite. Le côté droit tourne. {r1}Son avant monte.",
+   "after": 1.7
+  },
+  {
+   "text": "U (haut) : le haut tourne. Son avant va à gauche.",
+   "say": "{f2}La lettre U veut dire : haut. Le haut tourne. {r2}Son avant va à gauche.",
+   "after": 1.7
+  },
+  {
+   "text": "L (gauche) : le côté gauche tourne. Son avant descend.",
+   "say": "{f3}La lettre L veut dire : gauche. Le côté gauche tourne. {r3}Son avant descend.",
+   "after": 1.7
+  },
+  {
+   "text": "D (bas) : le bas tourne. Son avant va à droite.",
+   "say": "{f4}La lettre D veut dire : bas. Le bas tourne. {r4}Son avant va à droite.",
+   "after": 1.7
+  },
+  {
+   "text": "B (arrière) : l'arrière tourne. Vu de devant, son haut va à gauche.",
+   "say": "{f5}La lettre B veut dire : arrière. L'arrière tourne. {r5}Vu de devant, son haut va à gauche.",
+   "after": 2.2
+  }
+ ]
+}

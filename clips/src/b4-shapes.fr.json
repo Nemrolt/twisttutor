@@ -1,0 +1,42 @@
+{
+ "id": "b4-shapes",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Tu vois seulement un point ? Fais les mêmes mouvements.",
+   "say": "Tu vois seulement un {dot}point ? Fais les mêmes mouvements.",
+   "after": 5.2
+  },
+  {
+   "text": "Le point devient un L.",
+   "say": "Le point devient un {ell}L.",
+   "after": 0.6
+  },
+  {
+   "text": "Tiens le L comme ça : une arête jaune pointe à l'opposé de toi et une pointe à gauche.",
+   "say": "{hold}Tiens le L comme ça : une arête jaune pointe à l'opposé de toi et une pointe à gauche.",
+   "after": 1
+  },
+  {
+   "text": "Refais les mouvements.",
+   "say": "Refais les mouvements.",
+   "after": 5.2
+  },
+  {
+   "text": "Le L devient une ligne. Elle va de gauche à droite.",
+   "say": "Le L devient une {lin}ligne. Elle va de gauche à droite.",
+   "after": 0.6
+  },
+  {
+   "text": "Refais les mouvements.",
+   "say": "Refais les mouvements.",
+   "after": 5.2
+  },
+  {
+   "text": "La ligne devient la croix. Arrête-toi quand tu as la croix.",
+   "say": "{cross}La ligne devient la croix. Arrête-toi quand tu as la croix.",
+   "after": 2.4
+  }
+ ]
+}

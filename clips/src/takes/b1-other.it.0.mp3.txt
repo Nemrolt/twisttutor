@@ -1,0 +1,1 @@
+C'è uno spigolo bianco nello strato centrale? Gira il cubo in modo che sia davanti a destra.

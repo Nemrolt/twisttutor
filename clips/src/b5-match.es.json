@@ -1,0 +1,42 @@
+{
+ "id": "b5-match",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Gira la capa de arriba hasta que 2 aristas coincidan con los centros de sus caras.",
+   "say": "{turn}Gira la capa de arriba hasta que {two}2 aristas coincidan con los centros de sus caras.",
+   "after": 1.2
+  },
+  {
+   "text": "Sujeta el cubo de modo que las 2 aristas que coinciden queden detrás y a la derecha.",
+   "say": "{hold}Sujeta el cubo de modo que las 2 aristas que coinciden queden detrás y a la derecha.",
+   "after": 3.4
+  },
+  {
+   "text": "Empieza como los 4 movimientos que ya conoces: R U R'.",
+   "say": "Empieza como los 4 movimientos que ya conoces: R, U, R prime.",
+   "after": 3.7
+  },
+  {
+   "text": "Luego U.",
+   "say": "Luego viene el movimiento U.",
+   "after": 1.9
+  },
+  {
+   "text": "Luego R U2 R'.",
+   "say": "Luego haz estos movimientos: R, U dos, R prime.",
+   "after": 4
+  },
+  {
+   "text": "Y al final U.",
+   "say": "Y al final viene otra vez el movimiento U.",
+   "after": 1.9
+  },
+  {
+   "text": "Ahora las 4 aristas coinciden con los centros.",
+   "say": "{all}Ahora las 4 aristas coinciden con los centros.",
+   "after": 4.4
+  }
+ ]
+}

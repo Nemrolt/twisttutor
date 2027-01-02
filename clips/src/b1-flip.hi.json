@@ -1,0 +1,22 @@
+{
+ "id": "b1-flip",
+ "lang": "hi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/hi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "क्या वह ऐसे ऊपर आया कि सफ़ेद बाहर बगल की ओर है? तो वह उलटा है।",
+   "say": "क्या वह ऐसे ऊपर आया कि {white}सफ़ेद बाहर बगल की ओर है? तो वह {flipped}उलटा है।",
+   "after": 1.4
+  },
+  {
+   "text": "उसे सामने रखें और F U' R U करें।",
+   "say": "उसे सामने रखें और F, U prime, R, U करें।",
+   "after": 5.8
+  },
+  {
+   "text": "अब सफ़ेद ऊपर की ओर है।",
+   "say": "{up}अब सफ़ेद ऊपर की ओर है।",
+   "after": 2.4
+  }
+ ]
+}

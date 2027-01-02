@@ -1,0 +1,1 @@
+Busca una arista en la capa de arriba que no tenga amarillo.

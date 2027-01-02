@@ -1,0 +1,1 @@
+Busca una esquina con blanco en la capa de arriba.

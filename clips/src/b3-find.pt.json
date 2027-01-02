@@ -1,0 +1,22 @@
+{
+ "id": "b3-find",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Procure uma aresta na camada de cima sem amarelo.",
+   "say": "Procure uma aresta na {top}camada de cima {noyellow}sem amarelo.",
+   "after": 3.4
+  },
+  {
+   "text": "Gire o topo até a cor da frente dessa aresta combinar com o centro embaixo dela.",
+   "say": "{turn}Gire o topo até a {front}cor da frente dessa aresta {match}combinar com o {centre}centro embaixo dela.",
+   "after": 2.2
+  },
+  {
+   "text": "Agora a aresta e o centro parecem um T de cabeça para baixo.",
+   "say": "Agora a aresta e o centro parecem um {tee}T de cabeça para baixo.",
+   "after": 2.6
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "b4-shapes",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Widzisz tylko kropkę? Zrób te same ruchy.",
+   "say": "Widzisz tylko {dot}kropkę? Zrób te same ruchy.",
+   "after": 5.2
+  },
+  {
+   "text": "Kropka zmienia się w L.",
+   "say": "Kropka zmienia się w {ell}literę L.",
+   "after": 0.6
+  },
+  {
+   "text": "Trzymaj L tak: jedna żółta krawędź jest skierowana od ciebie, a druga w lewo.",
+   "say": "{hold}Trzymaj literę L tak: jedna żółta krawędź jest skierowana od ciebie, a druga w lewo.",
+   "after": 1
+  },
+  {
+   "text": "Zrób ruchy jeszcze raz.",
+   "say": "Zrób ruchy jeszcze raz.",
+   "after": 5.2
+  },
+  {
+   "text": "L zmienia się w linię. Idzie od lewej do prawej.",
+   "say": "Litera L zmienia się w {lin}linię. Linia idzie od lewej do prawej.",
+   "after": 0.6
+  },
+  {
+   "text": "Zrób ruchy jeszcze raz.",
+   "say": "Zrób ruchy jeszcze raz.",
+   "after": 5.2
+  },
+  {
+   "text": "Linia zmienia się w krzyż. Skończ, gdy masz krzyż.",
+   "say": "{cross}Linia zmienia się w krzyż. Skończ, gdy masz krzyż.",
+   "after": 2.4
+  }
+ ]
+}

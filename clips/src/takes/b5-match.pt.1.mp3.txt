@@ -1,0 +1,1 @@
+Segure o cubo de modo que as 2 arestas que combinam fiquem atrás e à direita.

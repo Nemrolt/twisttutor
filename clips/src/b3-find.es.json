@@ -1,0 +1,22 @@
+{
+ "id": "b3-find",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Busca una arista en la capa de arriba que no tenga amarillo.",
+   "say": "Busca una arista en la {top}capa de arriba que {noyellow}no tenga amarillo.",
+   "after": 3.4
+  },
+  {
+   "text": "Gira la capa de arriba hasta que el color de delante de esa arista coincida con el centro de debajo.",
+   "say": "{turn}Gira la capa de arriba hasta que el {front}color de delante de esa arista {match}coincida con el {centre}centro de debajo.",
+   "after": 2.2
+  },
+  {
+   "text": "La arista y el centro forman ahora una T al revés.",
+   "say": "La arista y el centro forman ahora una {tee}T al revés.",
+   "after": 2.6
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "b7-next",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Maintenant, tourne seulement la couche du bas, pas tout le cube.",
+   "say": "Maintenant, tourne seulement la {bottom}couche du bas, pas tout le cube.",
+   "after": 0.6
+  },
+  {
+   "text": "Arrête-toi quand le prochain coin dont le jaune regarde sur le côté est à l'avant droit.",
+   "say": "Arrête-toi quand le {next}prochain coin dont le jaune regarde sur le côté est à l'avant droit.",
+   "after": 0.8
+  },
+  {
+   "text": "Refais les 4 mouvements, jusqu'à ce que le jaune regarde vers le bas.",
+   "say": "Refais les 4 mouvements, jusqu'à ce que le jaune regarde vers le bas.",
+   "after": 5.4
+  },
+  {
+   "text": "Fais ça pour chaque coin.",
+   "say": "{all}Fais ça pour chaque coin.",
+   "after": 1.2
+  },
+  {
+   "text": "Pourquoi ne pas tourner tout le cube pour passer au coin suivant ? Alors les 4 mouvements touchent les mauvaises pièces, et le cube reste cassé.",
+   "say": "Pourquoi ne pas tourner tout le cube pour passer au coin suivant ? {wrong}Alors les 4 mouvements touchent les mauvaises pièces, et le cube reste cassé.",
+   "after": 2
+  },
+  {
+   "text": "À la fin, tourne la couche du bas jusqu'à ce que toutes les couleurs soient assorties.",
+   "say": "{last}À la fin, tourne la couche du bas jusqu'à ce que toutes les couleurs soient assorties.",
+   "after": 0.8
+  },
+  {
+   "text": "Ton cube est résolu ! Bravo !",
+   "say": "{solved}Ton cube est résolu ! Bravo !",
+   "after": 4.6
+  }
+ ]
+}

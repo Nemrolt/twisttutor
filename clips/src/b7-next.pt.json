@@ -1,0 +1,42 @@
+{
+ "id": "b7-next",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Agora gire só a camada de baixo, não o cubo inteiro.",
+   "say": "Agora gire só a {bottom}camada de baixo, não o cubo inteiro.",
+   "after": 0.6
+  },
+  {
+   "text": "Pare quando o próximo canto com o amarelo para o lado ficar na frente à direita.",
+   "say": "Pare quando o {next}próximo canto com o amarelo para o lado ficar na frente à direita.",
+   "after": 0.8
+  },
+  {
+   "text": "Faça os 4 movimentos de novo, até o amarelo ficar virado para baixo.",
+   "say": "Faça os 4 movimentos de novo, até o amarelo ficar virado para baixo.",
+   "after": 5.4
+  },
+  {
+   "text": "Faça isso com cada canto.",
+   "say": "{all}Faça isso com cada canto.",
+   "after": 1.2
+  },
+  {
+   "text": "Por que não girar o cubo inteiro para chegar ao próximo canto? Aí os 4 movimentos mexem nas peças erradas, e o cubo fica bagunçado.",
+   "say": "Por que não girar o cubo inteiro para chegar ao próximo canto? {wrong}Aí os 4 movimentos mexem nas peças erradas, e o cubo fica bagunçado.",
+   "after": 2
+  },
+  {
+   "text": "No fim, gire a camada de baixo até todas as cores combinarem.",
+   "say": "{last}No fim, gire a camada de baixo até todas as cores combinarem.",
+   "after": 0.8
+  },
+  {
+   "text": "Seu cubo está resolvido! Muito bem!",
+   "say": "{solved}Seu cubo está resolvido! Muito bem!",
+   "after": 4.6
+  }
+ ]
+}

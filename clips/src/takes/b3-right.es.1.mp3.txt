@@ -1,0 +1,1 @@
+Gira la capa de arriba un cuarto de vuelta hacia la izquierda. Ese es el movimiento U. Ahora la arista se aleja de su sitio. Está bien así. Primero tiene que irse.

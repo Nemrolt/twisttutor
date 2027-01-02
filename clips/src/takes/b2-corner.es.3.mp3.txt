@@ -1,0 +1,1 @@
+Sujeta el cubo de modo que esta esquina quede delante a la derecha, arriba.

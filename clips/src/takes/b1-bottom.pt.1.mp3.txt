@@ -1,0 +1,1 @@
+Gire a camada de baixo até essa aresta ficar bem embaixo do centro da mesma cor.

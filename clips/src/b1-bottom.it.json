@@ -1,0 +1,22 @@
+{
+ "id": "b1-bottom",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Trova uno spigolo con il bianco nello strato in basso. Guarda il suo altro colore.",
+   "say": "Trova uno spigolo con il bianco nello {bottom}strato in basso. {other}Guarda il suo altro colore.",
+   "after": 2
+  },
+  {
+   "text": "Gira lo strato in basso finché quello spigolo è proprio sotto il centro dello stesso colore.",
+   "say": "{turnb}Gira lo strato in basso finché quello spigolo è proprio {under}sotto il centro dello stesso colore.",
+   "after": 2
+  },
+  {
+   "text": "Ora gira quella faccia due volte. Lo spigolo sale in alto, accanto al centro bianco.",
+   "say": "Ora {twice}gira quella faccia due volte. Lo spigolo sale in alto, accanto al centro bianco.",
+   "after": 2.6
+  }
+ ]
+}

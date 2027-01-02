@@ -1,0 +1,27 @@
+{
+ "id": "b2-again",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Tutaj biały patrzy w górę. Zrób prawe 4 ruchy.",
+   "say": "Tutaj {up}biały patrzy w górę. Zrób prawe cztery ruchy.",
+   "after": 2.9
+  },
+  {
+   "text": "Czy róg jest już na swoim miejscu, z białym na dole? Jeszcze nie.",
+   "say": "Czy róg jest już na swoim miejscu, z {not}białym na dole? Jeszcze nie.",
+   "after": 0.8
+  },
+  {
+   "text": "Zrób 4 ruchy jeszcze raz. Powtarzaj, aż będzie.",
+   "say": "Zrób cztery ruchy jeszcze raz. Powtarzaj, aż będzie.",
+   "after": 5.8
+  },
+  {
+   "text": "Teraz jest dobrze. Potrzeba 1, 3 lub 5 razy.",
+   "say": "{done}Teraz jest dobrze. Trzeba to zrobić raz, trzy razy albo pięć razy.",
+   "after": 2.2
+  }
+ ]
+}

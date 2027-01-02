@@ -1,0 +1,37 @@
+{
+ "id": "b0-moves",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "F (frente): gira el frente. Su parte de arriba va a la derecha.",
+   "say": "{f0}La letra F significa: frente. Gira el frente. {r0}Su parte de arriba va a la derecha.",
+   "after": 1.7
+  },
+  {
+   "text": "R (derecha): gira la cara derecha. Su parte de delante va hacia arriba.",
+   "say": "{f1}La letra R significa: derecha. Gira la cara derecha. {r1}Su parte de delante va hacia arriba.",
+   "after": 1.7
+  },
+  {
+   "text": "U (arriba): gira la cara de arriba. Su parte de delante va a la izquierda.",
+   "say": "{f2}La letra U significa: arriba. Gira la cara de arriba. {r2}Su parte de delante va a la izquierda.",
+   "after": 1.7
+  },
+  {
+   "text": "L (izquierda): gira la cara izquierda. Su parte de delante va hacia abajo.",
+   "say": "{f3}La letra L significa: izquierda. Gira la cara izquierda. {r3}Su parte de delante va hacia abajo.",
+   "after": 1.7
+  },
+  {
+   "text": "D (abajo): gira la cara de abajo. Su parte de delante va a la derecha.",
+   "say": "{f4}La letra D significa: abajo. Gira la cara de abajo. {r4}Su parte de delante va a la derecha.",
+   "after": 1.7
+  },
+  {
+   "text": "B (atrás): gira la cara de atrás. Vista desde delante, su parte de arriba va a la izquierda.",
+   "say": "{f5}La letra B significa: atrás. Gira la cara de atrás. {r5}Vista desde delante, su parte de arriba va a la izquierda.",
+   "after": 2.2
+  }
+ ]
+}

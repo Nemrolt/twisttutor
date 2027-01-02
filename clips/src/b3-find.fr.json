@@ -1,0 +1,22 @@
+{
+ "id": "b3-find",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Cherche une arête sans jaune dans la couche du haut.",
+   "say": "Cherche une arête {noyellow}sans jaune dans la {top}couche du haut.",
+   "after": 3.4
+  },
+  {
+   "text": "Tourne le haut jusqu'à ce que la couleur de devant de cette arête soit assortie au centre en dessous.",
+   "say": "{turn}Tourne le haut jusqu'à ce que la {front}couleur de devant de cette arête soit {match}assortie au {centre}centre en dessous.",
+   "after": 2.2
+  },
+  {
+   "text": "L'arête et le centre font maintenant un T à l'envers.",
+   "say": "L'arête et le centre font maintenant un {tee}T à l'envers.",
+   "after": 2.6
+  }
+ ]
+}

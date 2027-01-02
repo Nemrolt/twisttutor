@@ -1,0 +1,1 @@
+Gira la capa de arriba hasta que el color de delante de esa arista coincida con el centro de debajo.

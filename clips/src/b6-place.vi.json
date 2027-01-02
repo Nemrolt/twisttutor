@@ -1,0 +1,67 @@
+{
+ "id": "b6-place",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Nhìn mặt trên. Nhìn cả 4 góc và đếm: có bao nhiêu góc đúng chỗ?",
+   "say": "Nhìn mặt trên. Nhìn cả 4 góc và đếm: có bao nhiêu góc đúng chỗ?",
+   "after": 1.4
+  },
+  {
+   "text": "Góc này. Các màu của nó không phải là màu của 3 tâm xung quanh nó. Sai chỗ.",
+   "say": "{c1}Góc này. Các màu của nó không phải là màu của 3 tâm xung quanh nó. {x1}Sai chỗ.",
+   "after": 1.5
+  },
+  {
+   "text": "Góc tiếp theo. Sai chỗ.",
+   "say": "{c2}Góc tiếp theo. {x2}Sai chỗ.",
+   "after": 1.5
+  },
+  {
+   "text": "Góc tiếp theo. Sai chỗ.",
+   "say": "{c3}Góc tiếp theo. {x3}Sai chỗ.",
+   "after": 1.5
+  },
+  {
+   "text": "Góc cuối cùng. 3 màu của nó giống 3 tâm xung quanh nó. Đúng chỗ. Nó vẫn có thể bị xoay sai chiều.",
+   "say": "{c4}Góc cuối cùng. 3 màu của nó giống 3 tâm xung quanh nó. {x4}Đúng chỗ. Nó vẫn có thể bị xoay sai chiều.",
+   "after": 0.8
+  },
+  {
+   "text": "Vậy là chỉ có 1 góc đúng. Cầm nó ở phía trước bên phải.",
+   "say": "Vậy là chỉ có một góc đúng. {hold}Cầm nó ở phía trước bên phải.",
+   "after": 1.2
+  },
+  {
+   "text": "Giờ đến các nước. Mặt trên chỉ xoay đi, rồi xoay về. Ở giữa, một mặt bên di chuyển.",
+   "say": "Giờ đến các nước. Mặt trên chỉ xoay đi, rồi xoay về. Ở giữa, một mặt bên di chuyển.",
+   "after": 0.8
+  },
+  {
+   "text": "Xoay mặt trên. Mặt phải lên.",
+   "say": "Xoay mặt trên. Mặt phải lên.",
+   "after": 3
+  },
+  {
+   "text": "Xoay mặt trên về. Mặt trái lên.",
+   "say": "Xoay mặt trên về. Mặt trái lên.",
+   "after": 3
+  },
+  {
+   "text": "Xoay mặt trên. Mặt phải xuống.",
+   "say": "Xoay mặt trên. Mặt phải xuống.",
+   "after": 3
+  },
+  {
+   "text": "Xoay mặt trên về. Mặt trái xuống.",
+   "say": "Xoay mặt trên về. Mặt trái xuống.",
+   "after": 3
+  },
+  {
+   "text": "Nhìn lại. Giờ cả 4 góc đã đúng chỗ. Chúng vẫn có thể bị xoay sai chiều.",
+   "say": "Nhìn lại. {all}Giờ cả 4 góc đã đúng chỗ. Chúng vẫn có thể bị xoay sai chiều.",
+   "after": 3.4
+  }
+ ]
+}

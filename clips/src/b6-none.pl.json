@@ -1,0 +1,22 @@
+{
+ "id": "b6-none",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Żaden róg nie jest na swoim miejscu? Wtedy ustaw dowolny róg z przodu po prawej i zrób ruchy.",
+   "say": "{no}Żaden róg nie jest na swoim miejscu? Wtedy ustaw dowolny róg z przodu po prawej i zrób ruchy.",
+   "after": 7
+  },
+  {
+   "text": "Teraz jeden róg jest na swoim miejscu.",
+   "say": "{one}Teraz jeden róg jest na swoim miejscu.",
+   "after": 0.6
+  },
+  {
+   "text": "Ustaw go z przodu po prawej i rób dalej tak, jak pokazano wyżej.",
+   "say": "{hold}Ustaw go z przodu po prawej i rób dalej tak, jak pokazano wyżej.",
+   "after": 2.6
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+L'arête et le centre font maintenant un T à l'envers.

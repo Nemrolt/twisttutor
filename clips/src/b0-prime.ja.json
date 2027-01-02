@@ -1,0 +1,22 @@
+{
+ "id": "b0-prime",
+ "lang": "ja",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/ja.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "ダッシュ（'）は、反対向きに回すという意味です。「prime」と読みます。R' は「R prime」です。",
+   "say": "{dash}ダッシュは、反対向きに回すという意味です。prime と読みます。ダッシュのついた R は、R prime と読みます。",
+   "after": 1
+  },
+  {
+   "text": "R'：右の面が回ります。手前のほうが下へ動きます。",
+   "say": "{f1}これは R prime という動きです。右の面が回ります。{r1}手前のほうが下へ動きます。",
+   "after": 1.7
+  },
+  {
+   "text": "2 は、2回回すという意味です。半回転になります。どちら向きでも同じです。",
+   "say": "数字の{two}2は、{twice}2回回すという意味です。半回転になります。{both}どちら向きでも同じです。",
+   "after": 3
+  }
+ ]
+}

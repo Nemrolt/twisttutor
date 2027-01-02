@@ -1,0 +1,42 @@
+{
+ "id": "b5-match",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Xoay tầng trên cho đến khi 2 cạnh khớp với tâm của mặt bên chúng.",
+   "say": "{turn}Xoay tầng trên cho đến khi {two}2 cạnh khớp với tâm của mặt bên chúng.",
+   "after": 1.2
+  },
+  {
+   "text": "Cầm khối sao cho 2 cạnh khớp ở phía sau và bên phải.",
+   "say": "{hold}Cầm khối sao cho 2 cạnh khớp ở phía sau và bên phải.",
+   "after": 3.4
+  },
+  {
+   "text": "Nó bắt đầu giống bộ 4 nước bạn đã biết: R U R'.",
+   "say": "Nó bắt đầu giống bộ 4 nước bạn đã biết: R, U, R prime.",
+   "after": 3.7
+  },
+  {
+   "text": "Rồi U.",
+   "say": "Rồi đến nước U.",
+   "after": 1.9
+  },
+  {
+   "text": "Rồi R U2 R'.",
+   "say": "Rồi làm các nước R, U hai, R prime.",
+   "after": 4
+  },
+  {
+   "text": "Và cuối cùng là U.",
+   "say": "Và cuối cùng là thêm một nước U.",
+   "after": 1.9
+  },
+  {
+   "text": "Giờ cả 4 cạnh đều khớp với các tâm.",
+   "say": "{all}Giờ cả 4 cạnh đều khớp với các tâm.",
+   "after": 4.4
+  }
+ ]
+}

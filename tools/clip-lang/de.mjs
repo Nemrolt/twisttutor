@@ -109,7 +109,7 @@ export default {
     ['{hold}Halte den Würfel so, dass die 2 passenden Kanten hinten und rechts sind.'],
     ['Es fängt an wie die 4 Züge, die du kennst: R, U, R prime.', 'Es fängt an wie die 4 Züge, die du kennst: R U R\'.'],
     ['Dann U.', 'Dann U.', 'Dann kommt der Zug U.'],
-    ['Dann R, U zwei, R prime.', 'Dann R U2 R\'.'],
+    ['Dann R, U zwei, R prime.', 'Dann R U2 R\'.', 'Dann kommen diese Züge: R, U zwei, R prime.'],
     ['Und am Ende U.', 'Und am Ende U.', 'Und am Ende kommt noch einmal der Zug U.'],
     ['{all}Jetzt passen alle 4 Kanten zu den Mitten.'],
   ],

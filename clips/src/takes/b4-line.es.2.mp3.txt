@@ -1,0 +1,1 @@
+Ahora haz estos movimientos: F, R, U, R prime, U prime, F prime. Eso significa: gira el frente una vez, haz los 4 movimientos de la derecha y gira el frente de vuelta, al revés.

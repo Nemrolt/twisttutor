@@ -1,0 +1,47 @@
+{
+ "id": "b1-other",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Il y a une arête blanche dans la couche du milieu ? Tourne le cube pour qu'elle soit à l'avant droit.",
+   "say": "Il y a une arête blanche dans la {mid}couche du milieu ? {turnc}Tourne le cube pour qu'elle soit à l'avant droit.",
+   "after": 1
+  },
+  {
+   "text": "Fais R' D' R.",
+   "say": "Fais maintenant ces mouvements : R prime, D prime, R.",
+   "after": 4.6
+  },
+  {
+   "text": "Maintenant elle est dans la couche du bas. Continue comme expliqué ci-dessus.",
+   "say": "{b1}Maintenant elle est dans la couche du bas. Continue comme expliqué ci-dessus.",
+   "after": 1.8
+  },
+  {
+   "text": "Pourquoi ne pas la monter avec un seul tour ? Ça fait sortir une arête blanche qui est déjà bien placée.",
+   "say": "Pourquoi ne pas la monter avec un seul tour ? {one}Ça fait sortir une arête blanche qui est déjà bien placée.",
+   "after": 2.4
+  },
+  {
+   "text": "Il y a une arête blanche en haut, mais à la mauvaise place ?",
+   "say": "Il y a une arête blanche {top}en haut, mais à la {wrong}mauvaise place ?",
+   "after": 1
+  },
+  {
+   "text": "Tourne ce côté deux fois.",
+   "say": "{twice}Tourne ce côté deux fois.",
+   "after": 3.6
+  },
+  {
+   "text": "Maintenant elle est dans la couche du bas. Continue comme expliqué ci-dessus.",
+   "say": "{b2}Maintenant elle est dans la couche du bas. Continue comme expliqué ci-dessus.",
+   "after": 1.8
+  },
+  {
+   "text": "Pourquoi ne pas juste tourner le haut ? Ça déplace les autres arêtes blanches. Elles sont déjà bien placées.",
+   "say": "Pourquoi ne pas juste tourner le haut ? {one2}Ça déplace les autres arêtes blanches. Elles sont déjà bien placées.",
+   "after": 2.6
+  }
+ ]
+}

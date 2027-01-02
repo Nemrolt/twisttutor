@@ -1,0 +1,1 @@
+Gira tutto il cubo in modo che il lato sinistro sia verso di te.

@@ -1,0 +1,27 @@
+{
+ "id": "b5-across",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "I 2 spigoli giusti sono uno di fronte all'altro? Allora puoi tenere il cubo come vuoi e iniziare le mosse.",
+   "say": "I 2 spigoli giusti sono {across}uno di fronte all'altro? Allora puoi tenere il cubo come vuoi e iniziare le mosse.",
+   "after": 1
+  },
+  {
+   "text": "Fai le stesse mosse.",
+   "say": "Fai le stesse mosse.",
+   "after": 7
+  },
+  {
+   "text": "Ora gira lo strato in alto finché 2 spigoli sono giusti.",
+   "say": "{turn}Ora gira lo strato in alto finché {two}2 spigoli sono giusti.",
+   "after": 1.2
+  },
+  {
+   "text": "Ora i 2 spigoli giusti sono vicini. Continua come mostrato sopra.",
+   "say": "{next}Ora i 2 spigoli giusti sono vicini. Continua come mostrato sopra.",
+   "after": 2.4
+  }
+ ]
+}

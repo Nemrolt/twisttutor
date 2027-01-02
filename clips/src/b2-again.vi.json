@@ -1,0 +1,27 @@
+{
+ "id": "b2-again",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Ở đây màu trắng hướng lên. Làm bộ 4 nước phải.",
+   "say": "Ở đây {up}màu trắng hướng lên. Làm bộ 4 nước phải.",
+   "after": 2.9
+  },
+  {
+   "text": "Góc đã vào chỗ chưa, với màu trắng ở dưới? Chưa.",
+   "say": "Góc đã vào chỗ chưa, với {not}màu trắng ở dưới? Chưa.",
+   "after": 0.8
+  },
+  {
+   "text": "Làm lại bộ 4 nước. Cứ làm tiếp cho đến khi được.",
+   "say": "Làm lại bộ 4 nước. Cứ làm tiếp cho đến khi được.",
+   "after": 5.8
+  },
+  {
+   "text": "Giờ thì được rồi. Cần 1, 3 hoặc 5 lần.",
+   "say": "{done}Giờ thì được rồi. Cần một, ba hoặc năm lần.",
+   "after": 2.2
+  }
+ ]
+}

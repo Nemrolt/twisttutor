@@ -1,0 +1,1 @@
+Procure uma aresta com branco na camada de baixo. Veja a outra cor dela.

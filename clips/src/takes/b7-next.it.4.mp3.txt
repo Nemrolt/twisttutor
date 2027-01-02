@@ -1,0 +1,1 @@
+Perché non girare tutto il cubo per arrivare all'angolo successivo? Così le 4 mosse colpiscono i pezzi sbagliati, e il cubo resta rotto.

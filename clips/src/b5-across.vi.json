@@ -1,0 +1,27 @@
+{
+ "id": "b5-across",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "2 cạnh khớp nằm đối diện nhau? Vậy thì cầm khối kiểu nào cũng được và bắt đầu làm các nước.",
+   "say": "2 cạnh khớp nằm {across}đối diện nhau? Vậy thì cầm khối kiểu nào cũng được và bắt đầu làm các nước.",
+   "after": 1
+  },
+  {
+   "text": "Làm cùng các nước đó.",
+   "say": "Làm cùng các nước đó.",
+   "after": 7
+  },
+  {
+   "text": "Giờ xoay tầng trên cho đến khi 2 cạnh khớp.",
+   "say": "{turn}Giờ xoay tầng trên cho đến khi {two}2 cạnh khớp.",
+   "after": 1.2
+  },
+  {
+   "text": "Giờ 2 cạnh khớp nằm cạnh nhau. Tiếp tục như đã chỉ ở trên.",
+   "say": "{next}Giờ 2 cạnh khớp nằm cạnh nhau. Tiếp tục như đã chỉ ở trên.",
+   "after": 2.4
+  }
+ ]
+}

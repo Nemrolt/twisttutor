@@ -1,0 +1,42 @@
+{
+ "id": "b7-turn",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Capovolgi tutto il cubo, così il giallo è in basso. Tieni la stessa faccia verso di te.",
+   "say": "{over}Capovolgi tutto il cubo, così il giallo è in basso. Tieni la stessa faccia verso di te.",
+   "after": 1
+  },
+  {
+   "text": "Guarda i 4 angoli dello strato in basso. Trova un angolo dove il giallo non guarda in basso, ma di lato.",
+   "say": "Guarda i 4 angoli dello strato in basso. Trova un angolo dove il giallo non guarda in basso, ma di {side}lato.",
+   "after": 0.8
+  },
+  {
+   "text": "Tieni quell'angolo davanti a destra, nello strato in basso.",
+   "say": "{hold}Tieni quell'angolo davanti a destra, nello strato in basso.",
+   "after": 1.2
+  },
+  {
+   "text": "Fai le 4 mosse di destra tante volte, finché quell'angolo ha il giallo che guarda in basso.",
+   "say": "Fai le 4 mosse di destra tante volte, finché quell'angolo ha il giallo che guarda in basso.",
+   "after": 10.4
+  },
+  {
+   "text": "Ora il giallo guarda in basso. Servono 2 o 4 volte.",
+   "say": "{done}Ora il giallo guarda in basso. Servono due o quattro volte.",
+   "after": 0.8
+  },
+  {
+   "text": "Ora il resto del cubo sembra rotto. È normale. Non fermarti.",
+   "say": "{broken}Ora il resto del cubo sembra rotto. È normale. Non fermarti.",
+   "after": 0.8
+  },
+  {
+   "text": "E finisci sempre tutte e 4 le mosse, anche quando l'angolo sembra a posto dopo 3 mosse.",
+   "say": "E finisci sempre tutte e 4 le mosse, anche quando l'angolo sembra a posto dopo 3 mosse.",
+   "after": 2
+  }
+ ]
+}

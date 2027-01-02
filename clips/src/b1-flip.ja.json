@@ -1,0 +1,22 @@
+{
+ "id": "b1-flip",
+ "lang": "ja",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/ja.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "白が横を向いて上がってきましたか？それはうら返しです。",
+   "say": "{white}白が横を向いて上がってきましたか？それは{flipped}うら返しです。",
+   "after": 1.4
+  },
+  {
+   "text": "そのエッジを前に持って、F U' R U をします。",
+   "say": "そのエッジを前に持って、F、U prime、R、U の順に回します。",
+   "after": 5.8
+  },
+  {
+   "text": "これで白が上を向きます。",
+   "say": "{up}これで白が上を向きます。",
+   "after": 2.4
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "b7-turn",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Vire o cubo inteiro de cabeça para baixo, para o amarelo ficar embaixo. Mantenha o mesmo lado virado para você.",
+   "say": "{over}Vire o cubo inteiro de cabeça para baixo, para o amarelo ficar embaixo. Mantenha o mesmo lado virado para você.",
+   "after": 1
+  },
+  {
+   "text": "Olhe os 4 cantos da camada de baixo. Procure um canto em que o amarelo não aponta para baixo, mas para o lado.",
+   "say": "Olhe os 4 cantos da camada de baixo. Procure um canto em que o amarelo não aponta para baixo, mas para o {side}lado.",
+   "after": 0.8
+  },
+  {
+   "text": "Segure esse canto na frente à direita, na camada de baixo.",
+   "say": "{hold}Segure esse canto na frente à direita, na camada de baixo.",
+   "after": 1.2
+  },
+  {
+   "text": "Faça os 4 movimentos da direita várias vezes, até esse canto ficar com o amarelo virado para baixo.",
+   "say": "Faça os 4 movimentos da direita várias vezes, até esse canto ficar com o amarelo virado para baixo.",
+   "after": 10.4
+  },
+  {
+   "text": "Agora o amarelo está virado para baixo. Leva 2 ou 4 vezes.",
+   "say": "{done}Agora o amarelo está virado para baixo. Leva duas ou quatro vezes.",
+   "after": 0.8
+  },
+  {
+   "text": "Agora o resto do cubo parece bagunçado. Isso é normal. Não pare.",
+   "say": "{broken}Agora o resto do cubo parece bagunçado. Isso é normal. Não pare.",
+   "after": 0.8
+  },
+  {
+   "text": "E sempre termine os 4 movimentos, mesmo quando o canto parece pronto depois de 3.",
+   "say": "E sempre termine os 4 movimentos, mesmo quando o canto parece pronto depois de 3.",
+   "after": 2
+  }
+ ]
+}

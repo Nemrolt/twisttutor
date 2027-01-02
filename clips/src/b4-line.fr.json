@@ -1,0 +1,27 @@
+{
+ "id": "b4-line",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Regarde la face jaune par le dessus. Regarde seulement les 4 arêtes. Tu vois une ligne ?",
+   "say": "Regarde la {top}face jaune par le dessus. Regarde seulement les 4 arêtes. Tu vois une {line}ligne ?",
+   "after": 0.8
+  },
+  {
+   "text": "Tiens le cube pour que la ligne aille de gauche à droite.",
+   "say": "{hold}Tiens le cube pour que la ligne aille de gauche à droite.",
+   "after": 1
+  },
+  {
+   "text": "Maintenant fais F R U R' U' F'. Ça veut dire : tourne la face avant une fois, fais les 4 mouvements de droite, remets la face avant en place.",
+   "say": "Maintenant fais ces mouvements : F, R, U, R prime, U prime, F prime. Ça veut dire : tourne la face avant une fois, fais les 4 mouvements de droite, remets la face avant en place.",
+   "after": 7.4
+  },
+  {
+   "text": "La ligne devient la croix.",
+   "say": "{cross}La ligne devient la croix.",
+   "after": 2.4
+  }
+ ]
+}

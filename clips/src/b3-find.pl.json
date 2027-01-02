@@ -1,0 +1,22 @@
+{
+ "id": "b3-find",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Znajdź w górnej warstwie krawędź bez żółtego.",
+   "say": "Znajdź w {top}górnej warstwie krawędź {noyellow}bez żółtego.",
+   "after": 3.4
+  },
+  {
+   "text": "Obracaj górę, aż przedni kolor tej krawędzi będzie pasował do środka pod nią.",
+   "say": "{turn}Obracaj górę, aż {front}przedni kolor tej krawędzi będzie {match}pasował do {centre}środka pod nią.",
+   "after": 2.2
+  },
+  {
+   "text": "Krawędź i środek wyglądają teraz jak odwrócone T.",
+   "say": "Krawędź i środek wyglądają teraz jak {tee}odwrócona litera T.",
+   "after": 2.6
+  }
+ ]
+}

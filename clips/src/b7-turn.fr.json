@@ -1,0 +1,42 @@
+{
+ "id": "b7-turn",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Retourne tout le cube à l'envers, pour que le jaune soit en bas. Garde la même face vers toi.",
+   "say": "{over}Retourne tout le cube à l'envers, pour que le jaune soit en bas. Garde la même face vers toi.",
+   "after": 1
+  },
+  {
+   "text": "Regarde les 4 coins de la couche du bas. Cherche un coin où le jaune ne regarde pas vers le bas, mais sur le côté.",
+   "say": "Regarde les 4 coins de la couche du bas. Cherche un coin où le jaune ne regarde pas vers le bas, mais sur le {side}côté.",
+   "after": 0.8
+  },
+  {
+   "text": "Tiens ce coin à l'avant droit, dans la couche du bas.",
+   "say": "{hold}Tiens ce coin à l'avant droit, dans la couche du bas.",
+   "after": 1.2
+  },
+  {
+   "text": "Fais les 4 mouvements de droite encore et encore, jusqu'à ce que ce coin ait le jaune vers le bas.",
+   "say": "Fais les 4 mouvements de droite encore et encore, jusqu'à ce que ce coin ait le jaune vers le bas.",
+   "after": 10.4
+  },
+  {
+   "text": "Maintenant le jaune regarde vers le bas. Il faut 2 ou 4 fois.",
+   "say": "{done}Maintenant le jaune regarde vers le bas. Il faut deux ou quatre fois.",
+   "after": 0.8
+  },
+  {
+   "text": "Le reste du cube a l'air tout cassé maintenant. C'est normal. Ne t'arrête pas.",
+   "say": "{broken}Le reste du cube a l'air tout cassé maintenant. C'est normal. Ne t'arrête pas.",
+   "after": 0.8
+  },
+  {
+   "text": "Et termine toujours les 4 mouvements, même si le coin a l'air fini après 3.",
+   "say": "Et termine toujours les 4 mouvements, même si le coin a l'air fini après 3.",
+   "after": 2
+  }
+ ]
+}

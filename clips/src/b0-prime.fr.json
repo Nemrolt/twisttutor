@@ -1,0 +1,22 @@
+{
+ "id": "b0-prime",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Une petite barre (') veut dire : tourne dans l'autre sens. Dis « prime ». R' se lit « R prime ».",
+   "say": "Une {dash}petite barre veut dire : tourne dans l'autre sens. Dis : prime. R avec une petite barre se lit R prime.",
+   "after": 1
+  },
+  {
+   "text": "R' : le côté droit tourne. Son avant descend.",
+   "say": "{f1}Voici le mouvement R prime. Le côté droit tourne. {r1}Son avant descend.",
+   "after": 1.7
+  },
+  {
+   "text": "Un 2 veut dire : tourne deux fois. C'est un demi-tour. Les deux sens donnent la même chose.",
+   "say": "Un {two}deux veut dire : tourne {twice}deux fois. C'est un demi-tour. {both}Les deux sens donnent la même chose.",
+   "after": 3
+  }
+ ]
+}

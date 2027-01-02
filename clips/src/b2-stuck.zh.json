@@ -1,0 +1,22 @@
+{
+ "id": "b2-stuck",
+ "lang": "zh",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/zh.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "有白色角块卡在底层，位置不对或者方向转错了吗？",
+   "say": "有白色角块{stuck}卡在底层，位置不对或者方向转错了吗？",
+   "after": 1.2
+  },
+  {
+   "text": "把它放在右前方，做一次右手 4 个转动。",
+   "say": "把它放在右前方，做一次右手四个转动。",
+   "after": 5.6
+  },
+  {
+   "text": "现在它在顶层了。按上面说的方法继续。",
+   "say": "{top}现在它在顶层了。按上面说的方法继续。",
+   "after": 2.2
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "b5-match",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Tourne le haut jusqu'à ce que 2 arêtes soient assorties aux centres de leurs faces.",
+   "say": "{turn}Tourne le haut jusqu'à ce que {two}2 arêtes soient assorties aux centres de leurs faces.",
+   "after": 1.2
+  },
+  {
+   "text": "Tiens le cube pour que les 2 arêtes assorties soient derrière et à droite.",
+   "say": "{hold}Tiens le cube pour que les 2 arêtes assorties soient derrière et à droite.",
+   "after": 3.4
+  },
+  {
+   "text": "Ça commence comme les 4 mouvements que tu connais : R U R'.",
+   "say": "Ça commence comme les 4 mouvements que tu connais : R, U, R prime.",
+   "after": 3.7
+  },
+  {
+   "text": "Puis U.",
+   "say": "Puis vient le mouvement U.",
+   "after": 1.9
+  },
+  {
+   "text": "Puis R U2 R'.",
+   "say": "Puis fais ces mouvements : R, U deux, R prime.",
+   "after": 4
+  },
+  {
+   "text": "Et à la fin U.",
+   "say": "Et à la fin vient encore une fois le mouvement U.",
+   "after": 1.9
+  },
+  {
+   "text": "Maintenant les 4 arêtes sont assorties aux centres.",
+   "say": "{all}Maintenant les 4 arêtes sont assorties aux centres.",
+   "after": 4.4
+  }
+ ]
+}

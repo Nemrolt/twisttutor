@@ -1,0 +1,42 @@
+{
+ "id": "b7-next",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Giờ chỉ xoay tầng dưới, không xoay cả khối.",
+   "say": "Giờ chỉ xoay {bottom}tầng dưới, không xoay cả khối.",
+   "after": 0.6
+  },
+  {
+   "text": "Dừng lại khi góc tiếp theo có màu vàng quay sang bên nằm ở phía trước bên phải.",
+   "say": "Dừng lại khi {next}góc tiếp theo có màu vàng quay sang bên nằm ở phía trước bên phải.",
+   "after": 0.8
+  },
+  {
+   "text": "Làm lại bộ 4 nước, cho đến khi màu vàng hướng xuống.",
+   "say": "Làm lại bộ 4 nước, cho đến khi màu vàng hướng xuống.",
+   "after": 5.4
+  },
+  {
+   "text": "Làm như vậy cho mọi góc.",
+   "say": "{all}Làm như vậy cho mọi góc.",
+   "after": 1.2
+  },
+  {
+   "text": "Sao không xoay cả khối để tới góc tiếp theo? Khi đó bộ 4 nước sẽ trúng nhầm viên, và khối vẫn bị hỏng.",
+   "say": "Sao không xoay cả khối để tới góc tiếp theo? {wrong}Khi đó bộ 4 nước sẽ trúng nhầm viên, và khối vẫn bị hỏng.",
+   "after": 2
+  },
+  {
+   "text": "Cuối cùng, xoay tầng dưới cho đến khi mọi màu đều khớp.",
+   "say": "{last}Cuối cùng, xoay tầng dưới cho đến khi mọi màu đều khớp.",
+   "after": 0.8
+  },
+  {
+   "text": "Khối của bạn đã được giải! Giỏi lắm!",
+   "say": "{solved}Khối của bạn đã được giải! Giỏi lắm!",
+   "after": 4.6
+  }
+ ]
+}

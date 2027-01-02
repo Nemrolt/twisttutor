@@ -1,0 +1,1 @@
+Dừng lại khi góc tiếp theo có màu vàng quay sang bên nằm ở phía trước bên phải.

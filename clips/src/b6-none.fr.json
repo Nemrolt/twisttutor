@@ -1,0 +1,22 @@
+{
+ "id": "b6-none",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Aucun coin n'est à la bonne place ? Alors tiens n'importe quel coin à l'avant droit et fais les mouvements.",
+   "say": "{no}Aucun coin n'est à la bonne place ? Alors tiens n'importe quel coin à l'avant droit et fais les mouvements.",
+   "after": 7
+  },
+  {
+   "text": "Maintenant un coin est à la bonne place.",
+   "say": "{one}Maintenant un coin est à la bonne place.",
+   "after": 0.6
+  },
+  {
+   "text": "Tiens-le à l'avant droit et continue comme montré ci-dessus.",
+   "say": "{hold}Tiens-le à l'avant droit et continue comme montré ci-dessus.",
+   "after": 2.6
+  }
+ ]
+}

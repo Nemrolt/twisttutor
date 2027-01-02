@@ -1,0 +1,1 @@
+Lấy một cạnh bất kỳ ở tầng trên có màu vàng.

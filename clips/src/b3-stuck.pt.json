@@ -1,0 +1,27 @@
+{
+ "id": "b3-stuck",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Tem uma aresta presa na camada do meio, no lugar errado ou virada ao contrário?",
+   "say": "Tem uma aresta {stuck}presa na camada do meio, no lugar errado ou virada ao contrário?",
+   "after": 1.2
+  },
+  {
+   "text": "Pegue qualquer aresta de cima que tenha amarelo.",
+   "say": "Pegue {any}qualquer aresta de cima que tenha amarelo.",
+   "after": 0.8
+  },
+  {
+   "text": "Coloque essa aresta com os movimentos para a direita.",
+   "say": "Coloque essa aresta com os movimentos para a direita.",
+   "after": 11
+  },
+  {
+   "text": "Isso empurra a aresta presa para o topo. Agora coloque a aresta presa do jeito normal.",
+   "say": "{up}Isso empurra a aresta presa para o topo. Agora coloque a aresta presa do jeito normal.",
+   "after": 2.4
+  }
+ ]
+}

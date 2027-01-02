@@ -1,0 +1,37 @@
+{
+ "id": "b0-moves",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "F (frente): a frente gira. A parte de cima vai para a direita.",
+   "say": "{f0}A letra F quer dizer: frente. A frente gira. {r0}A parte de cima vai para a direita.",
+   "after": 1.7
+  },
+  {
+   "text": "R (direita): o lado direito gira. A parte da frente vai para cima.",
+   "say": "{f1}A letra R quer dizer: direita. O lado direito gira. {r1}A parte da frente vai para cima.",
+   "after": 1.7
+  },
+  {
+   "text": "U (cima): o topo gira. A parte da frente vai para a esquerda.",
+   "say": "{f2}A letra U quer dizer: cima. O topo gira. {r2}A parte da frente vai para a esquerda.",
+   "after": 1.7
+  },
+  {
+   "text": "L (esquerda): o lado esquerdo gira. A parte da frente vai para baixo.",
+   "say": "{f3}A letra L quer dizer: esquerda. O lado esquerdo gira. {r3}A parte da frente vai para baixo.",
+   "after": 1.7
+  },
+  {
+   "text": "D (baixo): a parte de baixo gira. A parte da frente vai para a direita.",
+   "say": "{f4}A letra D quer dizer: baixo. A parte de baixo gira. {r4}A parte da frente vai para a direita.",
+   "after": 1.7
+  },
+  {
+   "text": "B (trás): o lado de trás gira. Visto da frente, a parte de cima vai para a esquerda.",
+   "say": "{f5}A letra B quer dizer: trás. O lado de trás gira. {r5}Visto da frente, a parte de cima vai para a esquerda.",
+   "after": 2.2
+  }
+ ]
+}

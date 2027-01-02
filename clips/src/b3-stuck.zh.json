@@ -1,0 +1,27 @@
+{
+ "id": "b3-stuck",
+ "lang": "zh",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/zh.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "有棱块卡在中间层吗？位置不对，或者方向反了？",
+   "say": "有棱块{stuck}卡在中间层吗？位置不对，或者方向反了？",
+   "after": 1.2
+  },
+  {
+   "text": "随便拿一个带黄色的顶层棱块。",
+   "say": "{any}随便拿一个带黄色的顶层棱块。",
+   "after": 0.8
+  },
+  {
+   "text": "用去右边的转法把它放进去。",
+   "say": "用去右边的转法把它放进去。",
+   "after": 11
+  },
+  {
+   "text": "这样卡住的棱块就被顶到顶层。现在按平常的方法把它放进去。",
+   "say": "{up}这样卡住的棱块就被顶到顶层。现在按平常的方法把它放进去。",
+   "after": 2.4
+  }
+ ]
+}

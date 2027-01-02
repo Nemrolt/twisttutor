@@ -1,0 +1,42 @@
+{
+ "id": "b4-shapes",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "¿Ves solo un punto? Haz los mismos movimientos.",
+   "say": "¿Ves solo un {dot}punto? Haz los mismos movimientos.",
+   "after": 5.2
+  },
+  {
+   "text": "El punto se convierte en una L.",
+   "say": "El punto se convierte en una {ell}L.",
+   "after": 0.6
+  },
+  {
+   "text": "Sujeta la L así: una arista amarilla apunta lejos de ti y otra apunta a la izquierda.",
+   "say": "{hold}Sujeta la L así: una arista amarilla apunta lejos de ti y otra apunta a la izquierda.",
+   "after": 1
+  },
+  {
+   "text": "Haz otra vez los movimientos.",
+   "say": "Haz otra vez los movimientos.",
+   "after": 5.2
+  },
+  {
+   "text": "La L se convierte en una línea. Va de izquierda a derecha.",
+   "say": "La L se convierte en una {lin}línea. Va de izquierda a derecha.",
+   "after": 0.6
+  },
+  {
+   "text": "Haz otra vez los movimientos.",
+   "say": "Haz otra vez los movimientos.",
+   "after": 5.2
+  },
+  {
+   "text": "La línea se convierte en la cruz. Para cuando tengas la cruz.",
+   "say": "{cross}La línea se convierte en la cruz. Para cuando tengas la cruz.",
+   "after": 2.4
+  }
+ ]
+}

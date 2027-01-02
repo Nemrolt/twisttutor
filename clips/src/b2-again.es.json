@@ -1,0 +1,27 @@
+{
+ "id": "b2-again",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Aquí el blanco mira hacia arriba. Haz los 4 movimientos de la derecha.",
+   "say": "Aquí el {up}blanco mira hacia arriba. Haz los 4 movimientos de la derecha.",
+   "after": 2.9
+  },
+  {
+   "text": "¿Está ahora la esquina en su sitio, con el blanco abajo? Todavía no.",
+   "say": "¿Está ahora la esquina en su sitio, con el {not}blanco abajo? Todavía no.",
+   "after": 0.8
+  },
+  {
+   "text": "Haz otra vez los 4 movimientos. Sigue hasta que lo esté.",
+   "say": "Haz otra vez los 4 movimientos. Sigue hasta que lo esté.",
+   "after": 5.8
+  },
+  {
+   "text": "Ahora está bien. Hacen falta 1, 3 o 5 veces.",
+   "say": "{done}Ahora está bien. Hacen falta una, tres o cinco veces.",
+   "after": 2.2
+  }
+ ]
+}

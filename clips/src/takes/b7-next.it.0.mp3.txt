@@ -1,0 +1,1 @@
+Ora gira solo lo strato in basso, non tutto il cubo.

@@ -1,0 +1,1 @@
+Por que não subir a aresta com um giro só? Isso tira do lugar uma aresta branca que já está certa.

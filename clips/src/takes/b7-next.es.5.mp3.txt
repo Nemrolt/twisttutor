@@ -1,0 +1,1 @@
+Al final, gira la capa de abajo hasta que todos los colores coincidan.

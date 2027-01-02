@@ -762,7 +762,7 @@
       if (on && cap._ln !== ln) { // the line as words, so the word that is being said can light up
         cap._ln = ln; cap.textContent = ''; cap._w = [];
         const ws = ln.words && ln.words.length ? ln.words : [[0, ln.t0]];
-        ws.forEach((wd, i) => { const sp = document.createElement('span'); sp.className = 'notr'; /* notr: the page's translator must not swap single words of the English caption */ sp.textContent = ln.text.slice(wd[0], i + 1 < ws.length ? ws[i + 1][0] : ln.text.length).trim(); cap.appendChild(sp); cap.appendChild(document.createTextNode(' ')); cap._w.push([sp, wd[1]]); });
+        ws.forEach((wd, i) => { const sp = document.createElement('span'); sp.className = 'notr'; /* notr: the page's translator must not swap single words of the English caption */ sp.textContent = ln.text.slice(wd[0], i + 1 < ws.length ? ws[i + 1][0] : ln.text.length).trim(); cap.appendChild(sp); if (!st.T.nospace) cap.appendChild(document.createTextNode(' ')); cap._w.push([sp, wd[1]]); });
       }
       if (on) { let now = -1; cap._w.forEach((x, i) => { if (st.t >= x[1] - 0.04) now = i; }); const over = st.t > ln.t1 + 0.25; cap._w.forEach((x, i) => { x[0].className = 'notr' + (over || i < now ? ' said' : i === now ? ' now' : ''); }); }
       fill.style.width = (100 * clamp(st.t / st.scene.length)).toFixed(2) + '%';

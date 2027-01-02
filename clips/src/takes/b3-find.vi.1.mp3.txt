@@ -1,0 +1,1 @@
+Xoay tầng trên cho đến khi màu phía trước của cạnh đó khớp với tâm bên dưới nó.

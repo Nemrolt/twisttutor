@@ -296,9 +296,9 @@ function cases(origin, base) {
   const CLIPPAGE = '3x3/beginner/6-yellow-corners-to-their-places/', CLIPOPEN = "document.querySelector('.clipbtn').click(), true",
     CLIPCAP = "/Look at the top/.test((document.querySelector('#clip .clipcap') || {}).textContent || '')",
     CLIPMP3 = "new URL(document.baseURI).href.replace(/(de\\/)?3x3\\/.*$/, '') + 'clips/b6-place.en.mp3'";
-  list.push({ name: `${base} desktop de clip: player opens, caption stays English`, url: u('de/' + CLIPPAGE), storage: { 'tt-lang': 'de' }, ready: appUp,
-    steps: [{ name: 'button in German', check: "/Zeig mir, wie \\(auf Englisch\\)/.test(document.querySelector('.clipbtn').textContent) || 'button: ' + document.querySelector('.clipbtn').textContent" },
-      { name: 'player open', do: CLIPOPEN, wait: "!!document.querySelector('#clip canvas')" }, { name: 'caption shown in English', wait: CLIPCAP }] });
+  list.push({ name: `${base} desktop de clip: player opens, caption in German`, url: u('de/' + CLIPPAGE), storage: { 'tt-lang': 'de' }, ready: appUp,
+    steps: [{ name: 'button in German', check: "/^Zeig mir, wie$/.test(document.querySelector('.clipbtn').textContent.trim()) || 'button: ' + document.querySelector('.clipbtn').textContent" },
+      { name: 'player open', do: CLIPOPEN, wait: "!!document.querySelector('#clip canvas')" }, { name: 'caption shown in German', wait: "/Schau nach oben/.test((document.querySelector('#clip .clipcap') || {}).textContent || '')" }] });
   list.push({ name: `${base} desktop en offline: a clip watched once`, url: u(CLIPPAGE), storage: { 'tt-lang': 'en' }, ready: appUp, useSW: true, offline: u(CLIPPAGE),
     steps: [{ name: 'worker controls the page', wait: '!!navigator.serviceWorker.controller', ms: 20000 }, { name: 'clip watched', do: CLIPOPEN, wait: CLIPCAP },
       { name: 'voice file saved', wait: `caches.match(${CLIPMP3}).then(function (r) { return !!r; })`, ms: 20000 }],

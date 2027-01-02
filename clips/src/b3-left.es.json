@@ -1,0 +1,42 @@
+{
+ "id": "b3-left",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Ahora mira el color de arriba de la arista. ¿Es igual que el centro de la izquierda? La arista va a la izquierda.",
+   "say": "Ahora mira el {topc}color de arriba de la arista. ¿Es igual que el {sidec}centro de la izquierda? La arista {goes}va a la izquierda.",
+   "after": 1.2
+  },
+  {
+   "text": "Gira la capa de arriba un cuarto de vuelta hacia la derecha (U'). Ahora la arista se aleja de su sitio. Está bien así. Primero tiene que irse.",
+   "say": "{away}Gira la capa de arriba un cuarto de vuelta hacia la derecha. Ese es el movimiento U prime. Ahora la arista se aleja de su sitio. Está bien así. Primero tiene que irse.",
+   "after": 1
+  },
+  {
+   "text": "Haz los 4 movimientos de la izquierda.",
+   "say": "Haz los 4 movimientos de la izquierda.",
+   "after": 5.6
+  },
+  {
+   "text": "La esquina blanca de delante a la izquierda sube arriba. La arista se queda arriba.",
+   "say": "La {corner}esquina blanca de delante a la izquierda sube arriba. La arista se queda arriba.",
+   "after": 1
+  },
+  {
+   "text": "Gira todo el cubo para que la cara izquierda te mire (y').",
+   "say": "{whole}Gira todo el cubo para que la cara izquierda te mire.",
+   "after": 1.6
+  },
+  {
+   "text": "Haz los 4 movimientos de la derecha.",
+   "say": "Haz los 4 movimientos de la derecha.",
+   "after": 5.6
+  },
+  {
+   "text": "Ahora la arista y la esquina blanca bajan. La arista ya está en su sitio.",
+   "say": "{down}Ahora la arista y la esquina blanca bajan. La arista ya está en su sitio.",
+   "after": 2.4
+  }
+ ]
+}

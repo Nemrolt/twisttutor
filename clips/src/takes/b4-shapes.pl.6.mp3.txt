@@ -1,0 +1,1 @@
+Linia zmienia się w krzyż. Skończ, gdy masz krzyż.

@@ -1,0 +1,22 @@
+{
+ "id": "b3-find",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Tìm một cạnh ở tầng trên không có màu vàng.",
+   "say": "Tìm một cạnh ở {top}tầng trên {noyellow}không có màu vàng.",
+   "after": 3.4
+  },
+  {
+   "text": "Xoay tầng trên cho đến khi màu phía trước của cạnh đó khớp với tâm bên dưới nó.",
+   "say": "{turn}Xoay tầng trên cho đến khi {front}màu phía trước của cạnh đó {match}khớp với {centre}tâm bên dưới nó.",
+   "after": 2.2
+  },
+  {
+   "text": "Cạnh và tâm giờ trông như chữ T lộn ngược.",
+   "say": "Cạnh và tâm giờ trông như {tee}chữ T lộn ngược.",
+   "after": 2.6
+  }
+ ]
+}

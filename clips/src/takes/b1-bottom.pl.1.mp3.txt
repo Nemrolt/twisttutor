@@ -1,0 +1,1 @@
+Obracaj dolną warstwę, aż ta krawędź będzie tuż pod środkiem w tym samym kolorze.

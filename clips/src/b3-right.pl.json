@@ -1,0 +1,42 @@
+{
+ "id": "b3-right",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Teraz spójrz na górny kolor krawędzi. Taki jak prawy środek? Wtedy krawędź idzie w prawo.",
+   "say": "Teraz spójrz na {topc}górny kolor krawędzi. Taki jak {sidec}prawy środek? Wtedy krawędź {goes}idzie w prawo.",
+   "after": 1.2
+  },
+  {
+   "text": "Obróć górę o ćwierć obrotu w lewo (U). Teraz krawędź oddala się od swojego miejsca. Tak ma być. Najpierw musi odejść.",
+   "say": "{away}Obróć górę o ćwierć obrotu w lewo. To jest ruch U. Teraz krawędź oddala się od swojego miejsca. Tak ma być. Najpierw musi odejść.",
+   "after": 1
+  },
+  {
+   "text": "Zrób prawe 4 ruchy.",
+   "say": "Zrób prawe cztery ruchy.",
+   "after": 5.6
+  },
+  {
+   "text": "Biały róg z przodu po prawej idzie na górę. Krawędź zostaje na górze.",
+   "say": "{corner}Biały róg z przodu po prawej idzie na górę. Krawędź zostaje na górze.",
+   "after": 1
+  },
+  {
+   "text": "Obróć całą kostkę tak, aby prawa ścianka patrzyła na ciebie (y).",
+   "say": "{whole}Obróć całą kostkę tak, aby prawa ścianka patrzyła na ciebie.",
+   "after": 1.6
+  },
+  {
+   "text": "Zrób lewe 4 ruchy.",
+   "say": "Zrób lewe cztery ruchy.",
+   "after": 5.6
+  },
+  {
+   "text": "Teraz krawędź i biały róg idą w dół. Krawędź jest na swoim miejscu.",
+   "say": "{down}Teraz krawędź i biały róg idą w dół. Krawędź jest na swoim miejscu.",
+   "after": 2.4
+  }
+ ]
+}

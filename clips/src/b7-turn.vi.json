@@ -1,0 +1,42 @@
+{
+ "id": "b7-turn",
+ "lang": "vi",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/vi.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Lật ngược cả khối, để màu vàng ở dưới. Giữ nguyên mặt đang hướng về bạn.",
+   "say": "{over}Lật ngược cả khối, để màu vàng ở dưới. Giữ nguyên mặt đang hướng về bạn.",
+   "after": 1
+  },
+  {
+   "text": "Nhìn 4 góc của tầng dưới. Tìm một góc có màu vàng không quay xuống dưới mà quay sang bên.",
+   "say": "Nhìn 4 góc của tầng dưới. Tìm một góc có màu vàng không quay xuống dưới mà quay sang {side}bên.",
+   "after": 0.8
+  },
+  {
+   "text": "Cầm góc đó ở phía trước bên phải, ở tầng dưới.",
+   "say": "{hold}Cầm góc đó ở phía trước bên phải, ở tầng dưới.",
+   "after": 1.2
+  },
+  {
+   "text": "Làm bộ 4 nước phải lặp đi lặp lại, cho đến khi góc đó có màu vàng hướng xuống.",
+   "say": "Làm bộ 4 nước phải lặp đi lặp lại, cho đến khi góc đó có màu vàng hướng xuống.",
+   "after": 10.4
+  },
+  {
+   "text": "Giờ màu vàng hướng xuống. Cần 2 hoặc 4 lần.",
+   "say": "{done}Giờ màu vàng hướng xuống. Cần hai hoặc bốn lần.",
+   "after": 0.8
+  },
+  {
+   "text": "Phần còn lại của khối giờ trông như bị hỏng. Điều đó là bình thường. Đừng dừng lại.",
+   "say": "{broken}Phần còn lại của khối giờ trông như bị hỏng. Điều đó là bình thường. Đừng dừng lại.",
+   "after": 0.8
+  },
+  {
+   "text": "Và luôn làm đủ cả 4 nước, dù góc trông như đã xong sau 3 nước.",
+   "say": "Và luôn làm đủ cả 4 nước, dù góc trông như đã xong sau 3 nước.",
+   "after": 2
+  }
+ ]
+}

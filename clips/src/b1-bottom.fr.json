@@ -1,0 +1,22 @@
+{
+ "id": "b1-bottom",
+ "lang": "fr",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/fr.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Cherche une arête avec du blanc dans la couche du bas. Regarde son autre couleur.",
+   "say": "Cherche une arête avec du blanc dans la {bottom}couche du bas. {other}Regarde son autre couleur.",
+   "after": 2
+  },
+  {
+   "text": "Tourne la couche du bas jusqu'à ce que cette arête soit juste sous le centre de la même couleur.",
+   "say": "{turnb}Tourne la couche du bas jusqu'à ce que cette arête soit juste {under}sous le centre de la même couleur.",
+   "after": 2
+  },
+  {
+   "text": "Maintenant, tourne ce côté deux fois. L'arête arrive en haut, à côté du centre blanc.",
+   "say": "Maintenant, {twice}tourne ce côté deux fois. L'arête arrive en haut, à côté du centre blanc.",
+   "after": 2.6
+  }
+ ]
+}

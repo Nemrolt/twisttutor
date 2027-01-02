@@ -1,0 +1,27 @@
+{
+ "id": "b4-line",
+ "lang": "ja",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/ja.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "上から黄色い面を見下ろします。4つのエッジだけを見ます。線が見えますか？",
+   "say": "上から{top}きいろい面を見下ろします。4つのエッジだけを見ます。{line}線が見えますか？",
+   "after": 0.8
+  },
+  {
+   "text": "線が左から右になるように、キューブを持ちます。",
+   "say": "{hold}線が左から右になるように、キューブを持ちます。",
+   "after": 1
+  },
+  {
+   "text": "F R U R' U' F' をします。つまり、前を1回回して、右手の4手をして、前をもどします。",
+   "say": "ここで、F、R、U、R prime、U prime、F prime の順に回します。つまり、前を1回回して、みぎてのよんてをして、前をもどします。",
+   "after": 7.4
+  },
+  {
+   "text": "線はクロスになります。",
+   "say": "{cross}線はクロスになります。",
+   "after": 2.4
+  }
+ ]
+}

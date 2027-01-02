@@ -1,0 +1,1 @@
+Tieni il cubo in modo che la linea vada da sinistra a destra.

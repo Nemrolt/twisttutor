@@ -1,0 +1,22 @@
+{
+ "id": "b1-flip",
+ "lang": "es",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/es.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "¿Ha subido con el blanco mirando hacia el lado? Entonces está al revés.",
+   "say": "¿Ha subido con el {white}blanco mirando hacia el lado? Entonces está {flipped}al revés.",
+   "after": 1.4
+  },
+  {
+   "text": "Ponla delante y haz F U' R U.",
+   "say": "Ponla delante y haz estos movimientos: F, U prime, R, U.",
+   "after": 5.8
+  },
+  {
+   "text": "Ahora el blanco mira hacia arriba.",
+   "say": "{up}Ahora el blanco mira hacia arriba.",
+   "after": 2.4
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Trova uno spigolo senza giallo nello strato in alto.

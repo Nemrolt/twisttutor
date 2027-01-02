@@ -1,0 +1,22 @@
+{
+ "id": "b1-bottom",
+ "lang": "pl",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pl.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Znajdź w dolnej warstwie krawędź z białym kolorem. Spójrz na jej drugi kolor.",
+   "say": "Znajdź w {bottom}dolnej warstwie krawędź z białym kolorem. {other}Spójrz na jej drugi kolor.",
+   "after": 2
+  },
+  {
+   "text": "Obracaj dolną warstwę, aż ta krawędź będzie tuż pod środkiem w tym samym kolorze.",
+   "say": "{turnb}Obracaj dolną warstwę, aż ta krawędź będzie tuż {under}pod środkiem w tym samym kolorze.",
+   "after": 2
+  },
+  {
+   "text": "Teraz obróć tę ściankę dwa razy. Krawędź idzie na górę, obok białego środka.",
+   "say": "Teraz {twice}obróć tę ściankę dwa razy. Krawędź idzie na górę, obok białego środka.",
+   "after": 2.6
+  }
+ ]
+}

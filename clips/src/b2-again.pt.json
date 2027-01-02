@@ -1,0 +1,27 @@
+{
+ "id": "b2-again",
+ "lang": "pt",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/pt.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Aqui o branco está virado para cima. Faça os 4 movimentos da direita.",
+   "say": "Aqui o {up}branco está virado para cima. Faça os 4 movimentos da direita.",
+   "after": 2.9
+  },
+  {
+   "text": "O canto já está no lugar, com o branco embaixo? Ainda não.",
+   "say": "O canto já está no lugar, com o {not}branco embaixo? Ainda não.",
+   "after": 0.8
+  },
+  {
+   "text": "Faça os 4 movimentos de novo. Continue até ele estar.",
+   "say": "Faça os 4 movimentos de novo. Continue até ele estar.",
+   "after": 5.8
+  },
+  {
+   "text": "Agora está certo. Leva 1, 3 ou 5 vezes.",
+   "say": "{done}Agora está certo. Leva uma, três ou cinco vezes.",
+   "after": 2.2
+  }
+ ]
+}

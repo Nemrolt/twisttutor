@@ -1,0 +1,22 @@
+{
+ "id": "b1-bottom",
+ "lang": "zh",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/zh.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "在底层找一个带白色的棱块。看它的另一种颜色。",
+   "say": "在{bottom}底层找一个带白色的棱块。{other}看它的另一种颜色。",
+   "after": 2
+  },
+  {
+   "text": "转动底层，直到这个棱块正好在同色中心块的下面。",
+   "say": "{turnb}转动底层，直到这个棱块正好在同色中心块的{under}下面。",
+   "after": 2
+  },
+  {
+   "text": "现在把这一面转两次。棱块就上到顶层，在白色中心块旁边。",
+   "say": "现在把这一面{twice}转两次。棱块就上到顶层，在白色中心块旁边。",
+   "after": 2.6
+  }
+ ]
+}

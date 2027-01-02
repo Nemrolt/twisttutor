@@ -1,0 +1,22 @@
+{
+ "id": "b0-prime",
+ "lang": "it",
+ "note": "Made by tools/clip-lang.mjs from tools/clip-lang/it.mjs. Do not edit here.",
+ "lines": [
+  {
+   "text": "Un apostrofo (') vuol dire: gira al contrario. Si dice «primo». R' è «R primo».",
+   "say": "Un {dash}apostrofo vuol dire: gira al contrario. Si dice: primo. R con l'apostrofo si dice R primo.",
+   "after": 1
+  },
+  {
+   "text": "R': gira il lato destro. La sua parte davanti va giù.",
+   "say": "{f1}Questa è la mossa R primo. Gira il lato destro. {r1}La sua parte davanti va giù.",
+   "after": 1.7
+  },
+  {
+   "text": "Un 2 vuol dire: gira due volte. È mezzo giro. Il risultato è lo stesso in tutti e due i versi.",
+   "say": "Un {two}due vuol dire: gira {twice}due volte. È mezzo giro. {both}Il risultato è lo stesso in tutti e due i versi.",
+   "after": 3
+  }
+ ]
+}

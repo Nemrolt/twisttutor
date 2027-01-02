@@ -1,0 +1,1 @@
+Teraz zrób te ruchy: F, R, U, R prim, U prim, F prim. To znaczy: obróć przód raz, zrób prawe cztery ruchy i cofnij obrót przodu.
