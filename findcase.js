@@ -63,6 +63,10 @@
   const g = (re, a, b) => (k, grp) => (re.test(grp) ? a : b);
   const CFG = {
     'F2L': { fam: 'cfop', need: 'cross', past: 'f2l', next: 'OLL', slot: true },
+    // slot 'pair': only the cross and the two pieces of the case's pair count (the pair is the first slot named in the case's mask).
+    // The piece that is stuck tells which other slot is open; what else is in the other slots does not matter, the algorithm leaves it alone.
+    'Advanced-F2L': { fam: 'cfop', need: 'cross', past: 'f2l', next: 'OLL', slot: 'pair' },
+    'Expert-F2L': { fam: 'cfop', need: 'cross', past: 'f2l', next: 'OLL', slot: 'pair' },
     'OLL': { fam: 'cfop', sp: 'oll', need: 'f2l', past: 'oll', next: 'PLL' },
     'OH-OLL': { fam: 'cfop', sp: 'oll', need: 'f2l', past: 'oll', next: 'OH-PLL' },
     '2-Look-OLL': { fam: 'cfop', sp: g(/edges/i, 'eoll', 'oll'), need: 'f2l', past: 'oll', next: '2-Look-PLL' },
@@ -112,7 +116,8 @@
         starts.push(lettersOf(C.startState(mv, 3)));
       }
       let sp;
-      if (cfg.slot) { // F2L: the cross and the pieces of the slot the case is about; the other slots and the top do not matter
+      if (cfg.slot === 'pair') { const m = /kD(FR|FL|BL|BR)/.exec(k.mask || ''); sp = f2lSpec([m ? m[1] : 'FR']); }
+      else if (cfg.slot) { // F2L: the cross and the pieces of the slot the case is about; the other slots and the top do not matter
         const s0 = starts[0], slots = [];
         for (const q of PIECES) { const sl = slotOf(q.home); if (sl && !slots.includes(sl) && !BYHOME.get(q.home).idx.every((i) => s0[i] === SOLVED[i])) slots.push(sl); }
         sp = f2lSpec(slots.length ? slots : ['FR']);
@@ -162,7 +167,7 @@
         const hit = G.table.get(view(t, G.sp));
         if (!hit) continue;
         for (const h of hit) {
-          // F2L: one answer per slot (the slot is in front on the right); other sets: one answer per case
+          // F2L: one answer per slot (the cube is held as the case's picture shows it); other sets: one answer per case
           const key = h.k.n + '|' + h.g + (cfg.slot ? '|' + how.front + how.bottom : '');
           const r = { k: h.k, g: h.g, top: how.top, front: how.front, left: how.left, bottom: how.bottom, turn: ['', 'U', 'U2', "U'"][b], roux: cfg.fam === 'roux' };
           Object.defineProperty(r, 'held', { value: l }); // the cube as held for this answer (for explain)
@@ -237,7 +242,13 @@
     // this set when a case fits held the way it was entered (the same colour at the bottom: a few corner cases look solved held
     // another way), or held a way in which it is past the step too (some sets have cases with the slot already solved).
     // Answers that need another bottom colour while the cube is not that far held that way don't count.
-    const results = st >= pastAt ? match(set, s).filter((r) => r.bottom === 'D' || stageHeld(r.held, cfg.fam) >= pastAt) : match(set, s);
+    let results = st >= pastAt ? match(set, s).filter((r) => r.bottom === 'D' || stageHeld(r.held, cfg.fam) >= pastAt) : match(set, s);
+    // Advanced and Expert F2L: a cube with one normal pair left can look like a stuck piece when another colour is taken as the bottom
+    // (that cross is whole too). An answer counts when it keeps the bottom colour the cube was entered with, or when no other way to hold the cube has more pairs in.
+    if (cfg.slot === 'pair' && results.length) {
+      results = results.filter((r) => r.bottom === 'D' || stageHeld(r.held, cfg.fam) >= st);
+      if (results.length && results.every((r) => r.alt)) for (const r of results) r.alt = false;
+    }
     if (results.length) return { kind: 'found', results };
     const others = [];
     for (const o of allSets || []) {

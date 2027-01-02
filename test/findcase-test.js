@@ -20,9 +20,11 @@ const algsOf = (id, re) => { const s = byId(id); return s ? s.g.filter((g) => !r
 const PLLS = algsOf('PLL'), OLLS = algsOf('OLL'), OCLLS = algsOf('OCLL'), EPLLS = algsOf('2-Look-PLL', /^Edges/), CPLLS = algsOf('2-Look-PLL', /^Corners/);
 const U = ['U', 'U2', "U'"], M = ['M', 'M2', "M'"];
 // moves that only touch what a rule does not care about (applied to the solved cube, before the case is set up)
-function mixer(specName) {
+// Advanced and Expert F2L: the slot a piece of the pair is stuck in (the one slot the case's mask does not name)
+const openSlotOf = (k) => { const named = ((k && k.mask) || '').match(/kD(FR|FL|BL|BR)/g); return named && named.length === 3 ? ['FR', 'FL', 'BL', 'BR'].filter((s) => !named.includes('kD' + s)) : []; };
+function mixer(specName, k) {
   if (specName.startsWith('f2l:')) {
-    const slots = specName.slice(4).split('+'), side = { L: ['FL', 'BL'], B: ['BL', 'BR'], R: ['FR', 'BR'], F: ['FR', 'FL'] };
+    const slots = specName.slice(4).split('+').concat(openSlotOf(k)), side = { L: ['FL', 'BL'], B: ['BL', 'BR'], R: ['FR', 'BR'], F: ['FR', 'FL'] };
     const faces = Object.keys(side).filter((f) => !side[f].some((s) => slots.includes(s)));
     const trig = []; for (const f of faces) for (const u of U) trig.push(f + ' ' + u + ' ' + f + "'", f + "' " + u + ' ' + f);
     return [...trig, ...OLLS, ...PLLS, ...U];
@@ -75,7 +77,7 @@ for (const set of supported) {
     cases++;
     const sp = specOf(set, k);
     if (!sp) { fail(set.id + ' · ' + k.n + ': not in the index'); continue; }
-    const mixes = mixer(sp);
+    const mixes = mixer(sp, k);
     for (let t = 0; t < TRIES; t++) {
       const mix = mixes.length && t ? Array.from({ length: 1 + rnd(6) }, () => pick(mixes)).join(' ') : '';
       const s = hold(casePosition(k, mix, t ? pick(['', ...U]) : ''), roux);
@@ -106,8 +108,8 @@ const expect = (label, setId, s, want) => {
   checks++; reasons++;
   // "past" is about the cube as entered: held another way, an almost solved cube can show a case of an earlier step (a solved
   // cross on another side and one open slot), and then the page names that case. So those cubes are entered the right way up.
-  const r = FC.explain(byId(setId), hold(s, FC.CFG[setId].fam === 'roux' && setId !== 'SBLS' && want.kind !== 'solved', want.kind === 'past'), SETS), got = [r.kind, r.missing || r.next || ''].join(' ');
-  const okk = Object.entries(want).every(([key, v]) => (key === 'others' ? v.every((id) => (r.others || []).some((o) => o.set.id === id)) : r[key] === v));
+  const r = FC.explain(byId(setId), hold(s, FC.CFG[setId].fam === 'roux' && setId !== 'SBLS' && want.kind !== 'solved', want.kind === 'past' || !!want.keep), SETS), got = [r.kind, r.missing || r.next || ''].join(' ');
+  const okk = Object.entries(want).every(([key, v]) => (key === 'keep' ? true : key === 'others' ? v.every((id) => (r.others || []).some((o) => o.set.id === id)) : r[key] === v));
   if (!okk) fail(label + ': got ' + got + ' others ' + (r.others || []).map((o) => o.set.id).join(','));
   return okk;
 };
@@ -120,6 +122,11 @@ for (let i = 0; i < 20; i++) {
 for (let n = 0; n < 41; n++) passed += expect('OLL page, F2L case ' + n, 'OLL', fromCase('F2L', n), { kind: 'need', missing: 'f2l', others: ['F2L'] });
 for (let n = 0; n < 41; n++) passed += expect('PLL page, F2L case ' + n, 'PLL', fromCase('F2L', n), { kind: 'need', missing: 'f2l', others: ['F2L'] });
 for (let n = 0; n < 57; n++) passed += expect('F2L page, OLL case ' + n, 'F2L', fromCase('OLL', n), { kind: 'past', next: 'OLL', others: ['OLL'] });
+for (const id of ['Advanced-F2L', 'Expert-F2L']) { // a normal pair (no piece stuck) is not in these sets: the page sends the learner to F2L
+  for (let n = 0; n < 41; n++) passed += expect(id + ' page, F2L case ' + n, id, fromCase('F2L', n), { kind: 'other', others: ['F2L'], keep: 1 }); // keep: entered with the cross at the bottom
+  for (let n = 0; n < 57; n++) passed += expect(id + ' page, OLL case ' + n, id, fromCase('OLL', n), { kind: 'past', next: 'OLL', others: ['OLL'] });
+  for (let n = 0; n < byId(id).g.flatMap((g) => g.c).length; n++) passed += expect('OLL page, ' + id + ' case ' + n, 'OLL', fromCase(id, n), { kind: 'need', others: [id] });
+}
 for (let n = 0; n < 57; n++) passed += expect('PLL page, OLL case ' + n, 'PLL', fromCase('OLL', n), { kind: 'need', others: ['OLL'] });
 for (let n = 0; n < 21; n++) passed += expect('OLL page, PLL case ' + n, 'OLL', fromCase('PLL', n), { kind: 'past', next: 'PLL', others: ['PLL'] });
 for (let n = 0; n < 21; n++) passed += expect('F2L page, PLL case ' + n, 'F2L', fromCase('PLL', n), { kind: 'past', next: 'OLL' });

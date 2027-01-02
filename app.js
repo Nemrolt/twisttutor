@@ -178,7 +178,7 @@
     ['Roux method: specialist sets', (r) => r.m === 'Roux' && r.lv === 3],
     ['Just for fun', (r) => r.m === 'Fun'],
   ].map(([label, test]) => [label, PATH.filter(test).sort((a, b) => a.p - b.p).map((r) => r.id)]);
-  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Winter-Variation': true, 'Summer-Variation': true, 'VLS': true, 'VHLS': true, 'ZBLS': true, 'CLS': true, 'ELS': true, 'Mehta-6CO': true, 'TSLE': true, 'TTLL': true, 'ZZ': true, 'Petrus': true, 'Mehta': true, 'Heise': true, 'FMC': true, 'BLD-3style': true, 'Patterns': true, 'CMLL': true, 'CMLL-OH': true, '2-Look-CMLL': true, 'SBLS': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
+  const ISO_THUMB = { 'Beginner': true, 'Cross': true, 'F2L': true, 'Advanced-F2L': true, 'Expert-F2L': true, 'Winter-Variation': true, 'Summer-Variation': true, 'VLS': true, 'VHLS': true, 'ZBLS': true, 'CLS': true, 'ELS': true, 'Mehta-6CO': true, 'TSLE': true, 'TTLL': true, 'ZZ': true, 'Petrus': true, 'Mehta': true, 'Heise': true, 'FMC': true, 'BLD-3style': true, 'Patterns': true, 'CMLL': true, 'CMLL-OH': true, '2-Look-CMLL': true, 'SBLS': true, 'LSE': true, 'EOLR': true, 'Roux': true, 'CFOP2': true, 'BLD': true, 'TYPED': true };
   const DEFAULT_VIEW = { yaw: -0.6, pitch: 0.5 };
 
   const S = {
@@ -3074,7 +3074,7 @@
   const FIND = { set: null, res: null, going: false };
   const fillIn = (text, ...parts) => tr(text).replace(/\{(\d)\}/g, (m, i) => parts[i - 1]); // a sentence with changing parts, translated
   // the sets findcase.js knows (its CFG; test/findcase-test.js checks this list), so the button shows before findcase.js is fetched
-  const FIND_SETS = ['F2L', 'OLL', 'OH-OLL', '2-Look-OLL', 'OCLL', 'PLL', 'OH-PLL', '2-Look-PLL', 'Winter-Variation', 'Summer-Variation', 'VLS', 'VHLS', 'ZBLS', 'CLS', 'ELS', 'TSLE', 'TTLL', 'COLL', 'COLL-OH', 'OLLCP', 'ZBLL', '2GLL', 'ELL', 'OELLCP', 'CMLL', 'CMLL-OH', '2-Look-CMLL', 'SBLS'];
+  const FIND_SETS = ['F2L', 'Advanced-F2L', 'Expert-F2L', 'OLL', 'OH-OLL', '2-Look-OLL', 'OCLL', 'PLL', 'OH-PLL', '2-Look-PLL', 'Winter-Variation', 'Summer-Variation', 'VLS', 'VHLS', 'ZBLS', 'CLS', 'ELS', 'TSLE', 'TTLL', 'COLL', 'COLL-OH', 'OLLCP', 'ZBLL', '2GLL', 'ELL', 'OELLCP', 'CMLL', 'CMLL-OH', '2-Look-CMLL', 'SBLS'];
   const findOk = (set) => !!(ALGSETS.includes(set) && FIND_SETS.includes(set.id));
   function startFind(set) {
     FIND.set = set; FIND.res = null; FIND.going = true;
@@ -3138,7 +3138,7 @@
     wrap.insertBefore(add('h2', '', r.kind === 'found' ? (r.results.filter((x) => !x.alt).length > 1 ? 'Your cases' : 'Your case') : r.kind === 'solved' ? 'Already solved' : 'No case of this set fits'), btns);
     if (r.kind === 'found') {
       const main = r.results.filter((x) => !x.alt), alt = r.results.filter((x) => x.alt);
-      if (FC.CFG[set.id].slot) wrap.insertBefore(add('p', '', main.length > 1 ? 'One case for each open slot. Each one goes into the slot at the front right.' : 'The pair goes into the slot at the front right.'), btns);
+      if (FC.CFG[set.id].slot === true) wrap.insertBefore(add('p', '', main.length > 1 ? 'One case for each open slot. Each one goes into the slot at the front right.' : 'The pair goes into the slot at the front right.'), btns);
       const list = (items, to) => {
         const grid = document.createElement('div');
         grid.className = 'findlist';
@@ -3168,7 +3168,7 @@
       list(main, at);
       wrap.insertBefore(at, btns);
       wrap.insertBefore(add('small', '', tapWord('Tap a case to see its algorithm.')), btns);
-      if (FC.CFG[set.id].slot) { // pairs with a piece in another slot have no case here: say so
+      if (FC.CFG[set.id].slot === true) { // pairs with a piece in another slot have no case here: say so
         const open = FC.openSlots(X.st, main[0].bottom);
         if (open > main.length) wrap.insertBefore(add('p', '', 'Some other open slots have a piece stuck in a wrong slot. Take it out to the top layer first, then scan again.'), btns);
       }
@@ -3514,6 +3514,7 @@
     if (own) return;
     $('list').classList.toggle('choosing', listView && !!pageOf(set));
     document.body.classList.toggle('learnpick', listView && !!pageOf(set) && !(bootQuiet && location.hash)); // (an old # link opens its own screen right after)
+    if (document.body.classList.contains('learnpick')) $('courseend').textContent = ''; // a puzzle's own page is no course step: no "Did it work?" bar left over from the step before
     if (COURSES.includes(set)) { buildCoursePicker(set, pick); return; }
     if (!ALGSETS.includes(set)) return;
     buildSetPicker(set, pick);
@@ -5208,6 +5209,10 @@
     body.className = 'vlist';
     if (list.length) videoButtons(body, list, openVideos);
     else { const p = document.createElement('p'); p.textContent = 'No hand-picked video for this section yet. Search YouTube instead:'; body.appendChild(p); }
+    { // next to the finger tricks video (Move practice): our own finger tricks lesson
+      const ft = set === DRILL && COURSES.find((c) => c.id === 'FingerTricks');
+      if (ft) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ul vlesson'; b.textContent = 'Our lesson: Finger tricks →'; b.onclick = () => { closeVideo(true); selectSet(ft); }; body.appendChild(b); }
+    }
     const link = (label, q) => {
       const a = document.createElement('a');
       a.className = 'vid';
@@ -6178,7 +6183,7 @@
     S.kase = pick; S.group = ORIGIN.get(pick).group;
     const sid = ORIGIN.get(pick).set.id;
     Q.pre = !Q.turn || sid === 'Cross' || sid === 'Beginner' ? '' : sid === 'F2L' ? any(['', 'y', "y'", 'y2']) : any(['', 'U', "U'", 'U2']);
-    Q.mir = !!Q.flip && Q.mode === 'recall' && sid !== 'Beginner' && Math.random() < 0.5;
+    Q.mir = !!Q.flip && Q.mode === 'recall' && sid !== 'Beginner' && sid !== 'Advanced-F2L' && sid !== 'Expert-F2L' && Math.random() < 0.5; // Advanced and Expert F2L: each picture names its own slots, so it is not mirrored
     if (Q.neutral) { // another colour on top each time
       let m = Object.assign({}, C.SCHEMES.yellow);
       const turn = (o, c) => { const n = Object.assign({}, o); c.forEach((f, i) => { n[c[(i + 1) % 4]] = o[f]; }); return n; };
@@ -6414,6 +6419,9 @@
     cv.setAttribute('aria-label', pic.play);
     line.className = 'lanimmoves notr';
     const size = pic.n || 3, moves = C.parseAlg(pic.play, size), pre = pic.s ? C.parseAlg(pic.s, size) : null, spans = pic.play.split(' ').map((w) => { const x = document.createElement('span'); x.textContent = w; line.appendChild(x); return x; });
+    // pic.who (the finger tricks lesson): one line per move that names the finger or hand that makes it, shown while that move plays
+    const who = pic.who ? document.createElement('div') : null, whoAt = { i: -2 };
+    if (who) { who.className = 'lanimwho notr'; who.setAttribute('aria-live', 'off'); }
     btn.type = 'button';
     btn.className = 'lanimbtn';
     const LOOK = 450, TURN = 1000, STEP = LOOK + TURN, END = 1700, TOTAL = moves.length * STEP + END;
@@ -6434,6 +6442,7 @@
         if (k > LOOK) { const mv = moves[i]; anim = { axis: mv.axis, layers: mv.layers, angle: mv.q * Math.PI / 2 * ease(Math.min(1, (k - LOOK) / TURN)) }; }
       }
       spans.forEach((x, j) => x.classList.toggle('on', j === i));
+      if (who && whoAt.i !== i) { whoAt.i = i; who.textContent = i < moves.length ? spans[i].textContent + ': ' + tr(pic.who[i]) : '\u00a0'; }
       try { C.draw3D(ctx, ANIM, ANIM, cubies, { yaw: pic.side === 'L' ? 0.6 : -0.6, pitch: 0.5, scheme: S.scheme, mask: pic.mask || 'full', zoom: 0.92, anim, turn: anim && Math.abs(anim.angle) > 0.9 * Math.PI / 2 * Math.abs(turn.q) ? null : turn }); } catch (e) { /* nothing to draw */ }
     }
     function tick(now) {
@@ -6447,7 +6456,7 @@
     function label() { btn.textContent = st.playing ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', st.playing ? 'true' : 'false'); }
     btn.onclick = () => { st.playing = !st.playing; label(); if (st.playing) run(); else { cancelAnimationFrame(st.raf); st.raf = 0; } };
     label();
-    fig.append(cv, line, btn);
+    if (who) fig.append(cv, line, who, btn); else fig.append(cv, line, btn);
     to.appendChild(fig);
     paint(0);
     if ('IntersectionObserver' in window) new IntersectionObserver((es) => { for (const e of es) { st.seen = e.isIntersecting; if (st.seen) run(); } }).observe(cv);
@@ -6517,7 +6526,8 @@
       row.className = 'lpics' + (pic.seq ? ' seq' : '') + (big ? ' big' : '');
       for (const fr of pic.f) {
         const fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption');
-        cv._fr = fr; cv._px = big ? PIC_BIG : PIC;
+        cv._fr = fr; cv._px = pic.px || (big ? PIC_BIG : PIC); // pic.px: a picture that needs more room (finger pictures)
+        if (pic.px) { fig.style.width = (pic.px + 6) + 'px'; cap.style.maxWidth = (pic.px + 6) + 'px'; cap.style.fontSize = '13px'; }
         cv.style.width = cv.style.height = cv._px + 'px';
         cap.textContent = fr.cap;
         fig.append(cv, cap);

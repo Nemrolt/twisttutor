@@ -17,6 +17,7 @@
 3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 3x3/cfop/index.html
 3x3/fewest-moves/index.html
+3x3/finger-tricks/index.html
 3x3/heise/index.html
 3x3/index.html
 3x3/mehta/index.html
@@ -120,6 +121,7 @@ algs/5x5-l2c/index.html
 algs/5x5-l2e/index.html
 algs/6x6-course-cases/index.html
 algs/6x6-parity/index.html
+algs/advanced-f2l/index.html
 algs/cls/index.html
 algs/cmll-oh/index.html
 algs/cmll/index.html
@@ -128,6 +130,7 @@ algs/coll/index.html
 algs/ell/index.html
 algs/els/index.html
 algs/eolr/index.html
+algs/expert-f2l/index.html
 algs/f2l/index.html
 algs/index.html
 algs/lse/index.html
@@ -333,6 +336,7 @@ de/3x3/blindfolded/index.html
 de/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 de/3x3/cfop/index.html
 de/3x3/fewest-moves/index.html
+de/3x3/finger-tricks/index.html
 de/3x3/heise/index.html
 de/3x3/index.html
 de/3x3/mehta/index.html
@@ -433,6 +437,7 @@ de/algs/5x5-l2c/index.html
 de/algs/5x5-l2e/index.html
 de/algs/6x6-course-cases/index.html
 de/algs/6x6-parity/index.html
+de/algs/advanced-f2l/index.html
 de/algs/cls/index.html
 de/algs/cmll-oh/index.html
 de/algs/cmll/index.html
@@ -441,6 +446,7 @@ de/algs/coll/index.html
 de/algs/ell/index.html
 de/algs/els/index.html
 de/algs/eolr/index.html
+de/algs/expert-f2l/index.html
 de/algs/f2l/index.html
 de/algs/index.html
 de/algs/lse/index.html
@@ -723,6 +729,7 @@ es/3x3/blindfolded/index.html
 es/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 es/3x3/cfop/index.html
 es/3x3/fewest-moves/index.html
+es/3x3/finger-tricks/index.html
 es/3x3/heise/index.html
 es/3x3/index.html
 es/3x3/mehta/index.html
@@ -823,6 +830,7 @@ es/algs/5x5-l2c/index.html
 es/algs/5x5-l2e/index.html
 es/algs/6x6-course-cases/index.html
 es/algs/6x6-parity/index.html
+es/algs/advanced-f2l/index.html
 es/algs/cls/index.html
 es/algs/cmll-oh/index.html
 es/algs/cmll/index.html
@@ -831,6 +839,7 @@ es/algs/coll/index.html
 es/algs/ell/index.html
 es/algs/els/index.html
 es/algs/eolr/index.html
+es/algs/expert-f2l/index.html
 es/algs/f2l/index.html
 es/algs/index.html
 es/algs/lse/index.html
@@ -1116,6 +1125,7 @@ fr/3x3/blindfolded/index.html
 fr/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 fr/3x3/cfop/index.html
 fr/3x3/fewest-moves/index.html
+fr/3x3/finger-tricks/index.html
 fr/3x3/heise/index.html
 fr/3x3/index.html
 fr/3x3/mehta/index.html
@@ -1216,6 +1226,7 @@ fr/algs/5x5-l2c/index.html
 fr/algs/5x5-l2e/index.html
 fr/algs/6x6-course-cases/index.html
 fr/algs/6x6-parity/index.html
+fr/algs/advanced-f2l/index.html
 fr/algs/cls/index.html
 fr/algs/cmll-oh/index.html
 fr/algs/cmll/index.html
@@ -1224,6 +1235,7 @@ fr/algs/coll/index.html
 fr/algs/ell/index.html
 fr/algs/els/index.html
 fr/algs/eolr/index.html
+fr/algs/expert-f2l/index.html
 fr/algs/f2l/index.html
 fr/algs/index.html
 fr/algs/lse/index.html
@@ -1508,6 +1520,7 @@ hi/3x3/blindfolded/index.html
 hi/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 hi/3x3/cfop/index.html
 hi/3x3/fewest-moves/index.html
+hi/3x3/finger-tricks/index.html
 hi/3x3/heise/index.html
 hi/3x3/index.html
 hi/3x3/mehta/index.html
@@ -1608,6 +1621,7 @@ hi/algs/5x5-l2c/index.html
 hi/algs/5x5-l2e/index.html
 hi/algs/6x6-course-cases/index.html
 hi/algs/6x6-parity/index.html
+hi/algs/advanced-f2l/index.html
 hi/algs/cls/index.html
 hi/algs/cmll-oh/index.html
 hi/algs/cmll/index.html
@@ -1616,6 +1630,7 @@ hi/algs/coll/index.html
 hi/algs/ell/index.html
 hi/algs/els/index.html
 hi/algs/eolr/index.html
+hi/algs/expert-f2l/index.html
 hi/algs/f2l/index.html
 hi/algs/index.html
 hi/algs/lse/index.html
@@ -1900,6 +1915,7 @@ it/3x3/blindfolded/index.html
 it/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 it/3x3/cfop/index.html
 it/3x3/fewest-moves/index.html
+it/3x3/finger-tricks/index.html
 it/3x3/heise/index.html
 it/3x3/index.html
 it/3x3/mehta/index.html
@@ -2000,6 +2016,7 @@ it/algs/5x5-l2c/index.html
 it/algs/5x5-l2e/index.html
 it/algs/6x6-course-cases/index.html
 it/algs/6x6-parity/index.html
+it/algs/advanced-f2l/index.html
 it/algs/cls/index.html
 it/algs/cmll-oh/index.html
 it/algs/cmll/index.html
@@ -2008,6 +2025,7 @@ it/algs/coll/index.html
 it/algs/ell/index.html
 it/algs/els/index.html
 it/algs/eolr/index.html
+it/algs/expert-f2l/index.html
 it/algs/f2l/index.html
 it/algs/index.html
 it/algs/lse/index.html
@@ -2290,6 +2308,7 @@ ja/3x3/blindfolded/index.html
 ja/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 ja/3x3/cfop/index.html
 ja/3x3/fewest-moves/index.html
+ja/3x3/finger-tricks/index.html
 ja/3x3/heise/index.html
 ja/3x3/index.html
 ja/3x3/mehta/index.html
@@ -2390,6 +2409,7 @@ ja/algs/5x5-l2c/index.html
 ja/algs/5x5-l2e/index.html
 ja/algs/6x6-course-cases/index.html
 ja/algs/6x6-parity/index.html
+ja/algs/advanced-f2l/index.html
 ja/algs/cls/index.html
 ja/algs/cmll-oh/index.html
 ja/algs/cmll/index.html
@@ -2398,6 +2418,7 @@ ja/algs/coll/index.html
 ja/algs/ell/index.html
 ja/algs/els/index.html
 ja/algs/eolr/index.html
+ja/algs/expert-f2l/index.html
 ja/algs/f2l/index.html
 ja/algs/index.html
 ja/algs/lse/index.html
@@ -3171,6 +3192,23 @@ pics/3x3/beginner/7-turn-the-last-corners-4.svg
 pics/3x3/beginner/7-turn-the-last-corners-5.svg
 pics/3x3/beginner/7-turn-the-last-corners-6.svg
 pics/3x3/beginner/7-turn-the-last-corners-7.svg
+pics/3x3/finger-tricks/1-how-to-hold-the-cube-1.svg
+pics/3x3/finger-tricks/1-how-to-hold-the-cube-2.svg
+pics/3x3/finger-tricks/2-r-and-l-turn-your-wrist-1.svg
+pics/3x3/finger-tricks/2-r-and-l-turn-your-wrist-2.svg
+pics/3x3/finger-tricks/2-r-and-l-turn-your-wrist-3.svg
+pics/3x3/finger-tricks/2-r-and-l-turn-your-wrist-4.svg
+pics/3x3/finger-tricks/3-u-and-u-the-index-fingers-1.svg
+pics/3x3/finger-tricks/3-u-and-u-the-index-fingers-2.svg
+pics/3x3/finger-tricks/5-f-and-f-1.svg
+pics/3x3/finger-tricks/5-f-and-f-2.svg
+pics/3x3/finger-tricks/6-d-and-d-1.svg
+pics/3x3/finger-tricks/6-d-and-d-2.svg
+pics/3x3/finger-tricks/7-middle-layer-1.svg
+pics/3x3/finger-tricks/8-wide-turns-1.svg
+pics/3x3/finger-tricks/8-wide-turns-2.svg
+pics/3x3/finger-tricks/9-push-1.svg
+pics/3x3/finger-tricks/9-push-2.svg
 pics/4x4-course-cases/across-from-each-other.svg
 pics/4x4-course-cases/back-and-right-match.svg
 pics/4x4-course-cases/case-1-different-slices.svg
@@ -3925,6 +3963,42 @@ pics/6x6/beginner/8-yellow-cross-9.svg
 pics/6x6/beginner/9-match-the-cross-colours-1.svg
 pics/6x6/beginner/9-match-the-cross-colours-2.svg
 pics/6x6/beginner/9-match-the-cross-colours-3.svg
+pics/advanced-f2l/c1.svg
+pics/advanced-f2l/c10.svg
+pics/advanced-f2l/c11.svg
+pics/advanced-f2l/c12.svg
+pics/advanced-f2l/c13.svg
+pics/advanced-f2l/c14.svg
+pics/advanced-f2l/c15.svg
+pics/advanced-f2l/c16.svg
+pics/advanced-f2l/c17.svg
+pics/advanced-f2l/c18.svg
+pics/advanced-f2l/c2.svg
+pics/advanced-f2l/c3.svg
+pics/advanced-f2l/c4.svg
+pics/advanced-f2l/c5.svg
+pics/advanced-f2l/c6.svg
+pics/advanced-f2l/c7.svg
+pics/advanced-f2l/c8.svg
+pics/advanced-f2l/c9.svg
+pics/advanced-f2l/e1.svg
+pics/advanced-f2l/e10.svg
+pics/advanced-f2l/e11.svg
+pics/advanced-f2l/e12.svg
+pics/advanced-f2l/e13.svg
+pics/advanced-f2l/e14.svg
+pics/advanced-f2l/e15.svg
+pics/advanced-f2l/e16.svg
+pics/advanced-f2l/e17.svg
+pics/advanced-f2l/e18.svg
+pics/advanced-f2l/e2.svg
+pics/advanced-f2l/e3.svg
+pics/advanced-f2l/e4.svg
+pics/advanced-f2l/e5.svg
+pics/advanced-f2l/e6.svg
+pics/advanced-f2l/e7.svg
+pics/advanced-f2l/e8.svg
+pics/advanced-f2l/e9.svg
 pics/cls/cls-fdr00.svg
 pics/cls/cls-fdr01.svg
 pics/cls/cls-fdr02.svg
@@ -4217,6 +4291,23 @@ pics/eolr/two-opposite-flipped-on-top-uf-ub.svg
 pics/eolr/two-opposite-flipped-on-top-uf-ur.svg
 pics/eolr/two-opposite-flipped-on-top-ul-ur.svg
 pics/eolr/two-opposite-flipped-on-top-ur-df.svg
+pics/expert-f2l/x1.svg
+pics/expert-f2l/x10.svg
+pics/expert-f2l/x11.svg
+pics/expert-f2l/x12.svg
+pics/expert-f2l/x13.svg
+pics/expert-f2l/x14.svg
+pics/expert-f2l/x15.svg
+pics/expert-f2l/x16.svg
+pics/expert-f2l/x17.svg
+pics/expert-f2l/x2.svg
+pics/expert-f2l/x3.svg
+pics/expert-f2l/x4.svg
+pics/expert-f2l/x5.svg
+pics/expert-f2l/x6.svg
+pics/expert-f2l/x7.svg
+pics/expert-f2l/x8.svg
+pics/expert-f2l/x9.svg
 pics/f2l/f2l-1.svg
 pics/f2l/f2l-10.svg
 pics/f2l/f2l-11.svg
@@ -5339,6 +5430,7 @@ pl/3x3/blindfolded/index.html
 pl/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 pl/3x3/cfop/index.html
 pl/3x3/fewest-moves/index.html
+pl/3x3/finger-tricks/index.html
 pl/3x3/heise/index.html
 pl/3x3/index.html
 pl/3x3/mehta/index.html
@@ -5439,6 +5531,7 @@ pl/algs/5x5-l2c/index.html
 pl/algs/5x5-l2e/index.html
 pl/algs/6x6-course-cases/index.html
 pl/algs/6x6-parity/index.html
+pl/algs/advanced-f2l/index.html
 pl/algs/cls/index.html
 pl/algs/cmll-oh/index.html
 pl/algs/cmll/index.html
@@ -5447,6 +5540,7 @@ pl/algs/coll/index.html
 pl/algs/ell/index.html
 pl/algs/els/index.html
 pl/algs/eolr/index.html
+pl/algs/expert-f2l/index.html
 pl/algs/f2l/index.html
 pl/algs/index.html
 pl/algs/lse/index.html
@@ -5742,6 +5836,7 @@ pt/3x3/blindfolded/index.html
 pt/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 pt/3x3/cfop/index.html
 pt/3x3/fewest-moves/index.html
+pt/3x3/finger-tricks/index.html
 pt/3x3/heise/index.html
 pt/3x3/index.html
 pt/3x3/mehta/index.html
@@ -5842,6 +5937,7 @@ pt/algs/5x5-l2c/index.html
 pt/algs/5x5-l2e/index.html
 pt/algs/6x6-course-cases/index.html
 pt/algs/6x6-parity/index.html
+pt/algs/advanced-f2l/index.html
 pt/algs/cls/index.html
 pt/algs/cmll-oh/index.html
 pt/algs/cmll/index.html
@@ -5850,6 +5946,7 @@ pt/algs/coll/index.html
 pt/algs/ell/index.html
 pt/algs/els/index.html
 pt/algs/eolr/index.html
+pt/algs/expert-f2l/index.html
 pt/algs/f2l/index.html
 pt/algs/index.html
 pt/algs/lse/index.html
@@ -6185,6 +6282,7 @@ vi/3x3/blindfolded/index.html
 vi/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 vi/3x3/cfop/index.html
 vi/3x3/fewest-moves/index.html
+vi/3x3/finger-tricks/index.html
 vi/3x3/heise/index.html
 vi/3x3/index.html
 vi/3x3/mehta/index.html
@@ -6285,6 +6383,7 @@ vi/algs/5x5-l2c/index.html
 vi/algs/5x5-l2e/index.html
 vi/algs/6x6-course-cases/index.html
 vi/algs/6x6-parity/index.html
+vi/algs/advanced-f2l/index.html
 vi/algs/cls/index.html
 vi/algs/cmll-oh/index.html
 vi/algs/cmll/index.html
@@ -6293,6 +6392,7 @@ vi/algs/coll/index.html
 vi/algs/ell/index.html
 vi/algs/els/index.html
 vi/algs/eolr/index.html
+vi/algs/expert-f2l/index.html
 vi/algs/f2l/index.html
 vi/algs/index.html
 vi/algs/lse/index.html
@@ -6575,6 +6675,7 @@ zh/3x3/blindfolded/index.html
 zh/3x3/cfop/3-f2l-pair-up-then-put-in/index.html
 zh/3x3/cfop/index.html
 zh/3x3/fewest-moves/index.html
+zh/3x3/finger-tricks/index.html
 zh/3x3/heise/index.html
 zh/3x3/index.html
 zh/3x3/mehta/index.html
@@ -6675,6 +6776,7 @@ zh/algs/5x5-l2c/index.html
 zh/algs/5x5-l2e/index.html
 zh/algs/6x6-course-cases/index.html
 zh/algs/6x6-parity/index.html
+zh/algs/advanced-f2l/index.html
 zh/algs/cls/index.html
 zh/algs/cmll-oh/index.html
 zh/algs/cmll/index.html
@@ -6683,6 +6785,7 @@ zh/algs/coll/index.html
 zh/algs/ell/index.html
 zh/algs/els/index.html
 zh/algs/eolr/index.html
+zh/algs/expert-f2l/index.html
 zh/algs/f2l/index.html
 zh/algs/index.html
 zh/algs/lse/index.html

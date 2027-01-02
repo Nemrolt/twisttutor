@@ -517,7 +517,7 @@ function pageBody(r, o) {
         'If your cube fits a case of another set too, the tool tells you.'].map((x) => '<li>' + esc(t(x)) + '</li>').join('') + '</ol>');
       b.push('<h2>' + esc(t('What is a case?')) + '</h2>' + ['A case is one way the pieces of a step can lie. PLL, for example, has 21 cases: 21 ways the top pieces can be mixed up when the top is already yellow.',
         'Each case has its own algorithm: a short list of moves that solves it. To use the right algorithm, you first have to know which case you have. That is what this tool is for.'].map((x) => '<p>' + esc(t(x)) + '</p>').join(''));
-      const ids = ['F2L', 'OLL', 'OH-OLL', '2-Look-OLL', 'OCLL', 'PLL', 'OH-PLL', '2-Look-PLL', 'Winter-Variation', 'Summer-Variation', 'VLS', 'VHLS', 'ZBLS', 'CLS', 'ELS', 'TSLE', 'TTLL', 'COLL', 'COLL-OH', 'OLLCP', 'ZBLL', '2GLL', 'ELL', 'OELLCP', 'CMLL', 'CMLL-OH', '2-Look-CMLL', 'SBLS'];
+      const ids = ['F2L', 'Advanced-F2L', 'Expert-F2L', 'OLL', 'OH-OLL', '2-Look-OLL', 'OCLL', 'PLL', 'OH-PLL', '2-Look-PLL', 'Winter-Variation', 'Summer-Variation', 'VLS', 'VHLS', 'ZBLS', 'CLS', 'ELS', 'TSLE', 'TTLL', 'COLL', 'COLL-OH', 'OLLCP', 'ZBLL', '2GLL', 'ELL', 'OELLCP', 'CMLL', 'CMLL-OH', '2-Look-CMLL', 'SBLS'];
       const sets = ids.map((id) => S.ALGSETS.find((x) => x.id === id)).filter(Boolean);
       b.push('<h2>' + esc(t('The sets it knows')) + '</h2><p>' + esc(t('All of them are 3x3 sets.')) + '</p><ul class="links">' + sets.map((x) => '<li>' + setLine(x) + '</li>').join('') + '</ul>');
       break;

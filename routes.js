@@ -14,7 +14,7 @@
   const COURSE_SLUG = { Beginner: 'beginner', CFOP2: 'cfop', Roux: 'roux', ZZ: 'zz', Petrus: 'petrus', Mehta: 'mehta', Heise: 'heise',
     BLD: 'blindfolded', 'BLD-3style': 'blindfolded-3-style', FMC: 'fewest-moves', Clock: 'beginner', '2x2': 'beginner', '4x4': 'beginner',
     '5x5': 'beginner', '6x6': 'beginner', Pyraminx: 'beginner', Skewb: 'beginner', Megaminx: 'beginner', 'Square-1': 'beginner',
-    'Sq1-Vandenbergh': 'vandenbergh', Yau: 'yau', 'Mega-S2L': 's2l', 'Pyra-1flip': '1-flip' };
+    'Sq1-Vandenbergh': 'vandenbergh', Yau: 'yau', 'Mega-S2L': 's2l', 'Pyra-1flip': '1-flip', FingerTricks: 'finger-tricks' };
   // set ids whose word is not simply the id in small letters (no person's name; the puzzle in front for other puzzles)
   const SET_SLUG = { 'Skewb-Sarah': 'skewb-advanced', 'LEG-1': '2x2-leg-1', TCLL: '2x2-tcll',
     'COLL-OH': 'oh-coll', 'CMLL-OH': 'oh-cmll' }; // one-handed sets: 'oh-' in front, like oh-oll and oh-pll
