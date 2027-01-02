@@ -339,6 +339,43 @@
     }]);
   };
 
+  // Beginner course, Step 3: the edge goes into the middle layer, to the right (side 1) or to the left (side -1, everything mirrored).
+  function middleScene(T, pic, side) {
+    const q = T.cues, ln = T.lines, base = build(pic.f[0].s), E = homeAt(base, [0, 1, 1]), K = homeAt(base, [side, -1, 1]);
+    const isE = (c) => key(c.home) === key(E), isK = (c) => key(c.home) === key(K), both = (c) => isE(c) || isK(c);
+    const Fc = isAt([0, 0, 1], F), Sc = isAt([side, 0, 0], side > 0 ? 0 : 1), v = -0.6 * side;
+    const first = side > 0 ? "R U R' U'" : "L' U' L U", second = side > 0 ? "L' U' L U" : "R U R' U'";
+    const a0 = q.away + 0.5, m0 = ln[2].t1 + 0.25, y0 = q.whole + 0.4, n0 = ln[5].t1 + 0.25, per = (alg, t0) => C.parseAlg(alg, 3).map((mv, i) => [t0 + i * 1.2 - 0.15, (c) => mv.layers.indexOf(c.pos[mv.axis]) >= 0 || both(c)]);
+    return story(T, [{
+      t0: 0, t1: T.length, base, mask: 'f2l', showMoves: true,
+      cam: [[0, v, 0.5], [y0, v, 0.5], [y0 + 1.6, -v, 0.5]], // the cube turns, and the view goes to the other side, so the place of the edge stays in sight
+      turns: [{ alg: side > 0 ? 'U' : "U'", t0: a0, dur: 1.5 }, { alg: first, t0: m0, dur: 4.8 }, { alg: side > 0 ? 'y' : "y'", t0: y0, dur: 1.6, quiet: true, label: ' ' }, { alg: second, t0: n0, dur: 4.8 }],
+      phases: [[0.3, (c, d) => isE(c) || Fc(c, d)], [q.topc, (c, d) => isE(c) || Fc(c, d) || Sc(c, d)], [q.away, (c) => c.pos[1] === 1], [a0 + 1.6, isE], ...per(first, m0), [m0 + 4.7, both], ...per(second, n0), [n0 + 4.7, both]],
+      lights: [{ tiles: [{ home: E }], t0: 0.3, t1: 1e9, pops: [q.topc, a0 + 1.6, q.down], sheen: q.down },
+        { tiles: [{ pos: [side, 0, 0], d: side > 0 ? 0 : 1 }], t0: q.sidec - 0.1, t1: q.away, pops: [q.sidec] },
+        { tiles: [{ home: K }], t0: q.corner - 0.3, t1: 1e9, pops: [q.corner, q.down] }],
+      ghosts: [{ place: slot([side, 0, 1]), t0: q.goes, t1: y0 }, { place: slot([-side, 0, 1]), t0: y0 + 1.6, t1: n0 + 4.6 }],
+      sounds: [{ t: q.topc, name: 'found' }, { t: q.sidec, name: 'match' }, { t: y0, name: 'whooshLong' }, { t: q.down, name: 'shape' }],
+    }]);
+  }
+  SCENES['b3-right'] = (T, pic) => middleScene(T, pic, 1);
+  SCENES['b3-left'] = (T, pic) => middleScene(T, pic, -1);
+  // Beginner course, Step 3: an edge stuck in the middle layer. A yellow edge goes in with the moves for the right, the stuck edge comes up.
+  SCENES['b3-stuck'] = function (T, pic) {
+    const q = T.cues, ln = T.lines, base = build(pic.f[0].s), E = homeAt(base, [1, 0, 1]), Y = homeAt(base, [0, 1, 1]);
+    const isE = (c) => key(c.home) === key(E), isY = (c) => key(c.home) === key(Y), both = (c) => isE(c) || isY(c);
+    const a0 = ln[2].t1 + 0.25, y0 = a0 + 5 * 0.95 + 0.2, n0 = y0 + 1.6, end = n0 + 4 * 0.95;
+    return story(T, [{
+      t0: 0, t1: T.length, base, mask: 'full', showMoves: true,
+      cam: [[0, -0.6, 0.5], [y0, -0.6, 0.5], [y0 + 1.5, 0.6, 0.5], [q.up - 0.3, 0.6, 0.5], [q.up + 0.8, 0.45, 0.75]],
+      zooms: [{ t0: q.stuck, out: ln[0].t1 + 0.5, focus: { pos: [1, 0, 1], d: F } }],
+      turns: [{ alg: "U R U R' U'", t0: a0, dur: 5 * 0.95 }, { alg: 'y', t0: y0, dur: 1.4, quiet: true, label: ' ' }, { alg: "L' U' L U", t0: n0, dur: 4 * 0.95 }],
+      phases: [[q.stuck - 0.4, (c) => c.pos[1] === 0], [q.stuck, isE], [q.any - 0.2, both]],
+      lights: [{ tiles: [{ home: E }], t0: q.stuck, t1: 1e9, pops: [q.stuck + 0.2, q.up], sheen: q.up }, { tiles: [{ home: Y }], t0: q.any - 0.2, t1: 1e9, pops: [q.any] }],
+      sounds: [{ t: q.stuck + 0.2, name: 'found' }, { t: q.any, name: 'note' }, { t: y0, name: 'whooshLong' }, { t: q.up, name: 'match' }],
+    }]);
+  };
+
   // ---------- drawing one moment of a scene ----------
   const BODY = [11, 16, 32], BLACK = [7, 8, 11]; // BLACK: a tile that is not in use, in the look with black tiles
   const LIGHT = '#FF3D9A', CORE = '#FFF2F8'; // the colour of the light: a pink that is on no side of the cube, so it shows on every colour

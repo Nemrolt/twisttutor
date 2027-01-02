@@ -133,9 +133,9 @@
         pics: [
           { at: 3, seq: true, clip: 'b3-find', f: [{ s: X3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', arrow: "U'", cap: 'turn the top' }, { s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', ring: ['UF', 'F'], cap: 'upside-down T' }] },
           { at: 4, f: [{ s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', lit: ['UF', 'F', 'R'], ring: ['UF', 'R'], cap: 'goes right' }, { side: 'L', s: X3 + " U R U' R' y U' L' U L U", mask: 'f2l', lit: ['UF', 'F', 'L'], ring: ['UF', 'L'], cap: 'goes left' }] },
-          { at: 5, seq: true, f: [{ s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', turn: 'U', full: true, cap: 'U' }, { s: X3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', ring: ['UL'], cap: 'away: to the left' }] },
-          { at: 8, seq: true, f: [{ side: 'L', s: X3 + " U R U' R' y U' L' U L U", mask: 'f2l', turn: "U'", full: true, cap: "U'" }, { side: 'L', s: X3 + " U R U' R' y U' L' U L U U'", mask: 'f2l', ring: ['UR'], cap: 'away: to the right' }] },
-          { at: 11, f: [{ s: X3 + " U R U R' U' F' U' F U U U R U R' U' F' U' F U", mask: 'f2l', ring: ['FR'], cap: 'stuck' }] },
+          { at: 5, seq: true, clip: 'b3-right', f: [{ s: X3 + " U' L' U L y' U R U' R' U'", mask: 'f2l', turn: 'U', full: true, cap: 'U' }, { s: X3 + " U' L' U L y' U R U' R' U' U", mask: 'f2l', ring: ['UL'], cap: 'away: to the left' }] },
+          { at: 8, seq: true, clip: 'b3-left', f: [{ side: 'L', s: X3 + " U R U' R' y U' L' U L U", mask: 'f2l', turn: "U'", full: true, cap: "U'" }, { side: 'L', s: X3 + " U R U' R' y U' L' U L U U'", mask: 'f2l', ring: ['UR'], cap: 'away: to the right' }] },
+          { at: 11, clip: 'b3-stuck', f: [{ s: X3 + " y2 U R U' R' U' F' U F y2 U R U' R' U' F' U F", mask: 'f2l', ring: ['FR'], cap: 'stuck' }] },
         ],
         c: [
           { n: 'Edge goes right', mask: 'f2l', pre: X3, h: 'U, right 4 moves, turn the cube (y), left 4 moves.', a: [{ m: RI }] },

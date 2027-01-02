@@ -1,0 +1,42 @@
+{
+ "id": "b3-left",
+ "lang": "en",
+ "note": "Beginner course, Step 3, points 9 to 11 (with the start of point 5).",
+ "lines": [
+  {
+   "text": "Now look at the top colour of the edge. Same as the left centre? The edge goes to the left.",
+   "say": "Now look at the {topc}top colour of the edge. Same as the {sidec}left centre? The edge {goes}goes to the left.",
+   "after": 1.2
+  },
+  {
+   "text": "Turn the top a quarter turn to the right (U'). Now the edge moves away from its place. That is right. It has to go away first.",
+   "say": "{away}Turn the top a quarter turn to the right. That is U prime. Now the edge moves away from its place. That is right. It has to go away first.",
+   "after": 1
+  },
+  {
+   "text": "Do the left 4 moves.",
+   "say": "Do the left 4 moves.",
+   "after": 5.6
+  },
+  {
+   "text": "The white corner at the front left comes up to the top. The edge stays on top.",
+   "say": "The {corner}white corner at the front left comes up to the top. The edge stays on top.",
+   "after": 1
+  },
+  {
+   "text": "Turn the whole cube so the left side faces you (y').",
+   "say": "{whole}Turn the whole cube so the left side faces you.",
+   "after": 1.6
+  },
+  {
+   "text": "Do the right 4 moves.",
+   "say": "Do the right 4 moves.",
+   "after": 5.6
+  },
+  {
+   "text": "Now the edge and the white corner go down. The edge sits in its place.",
+   "say": "{down}Now the edge and the white corner go down. The edge sits in its place.",
+   "after": 2.4
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "b3-stuck",
+ "lang": "en",
+ "note": "Beginner course, Step 3, point 12.",
+ "lines": [
+  {
+   "text": "Is an edge stuck in the middle layer, in the wrong place or the wrong way round?",
+   "say": "Is an edge {stuck}stuck in the middle layer, in the wrong place or the wrong way round?",
+   "after": 1.2
+  },
+  {
+   "text": "Take any top edge with yellow on it.",
+   "say": "Take {any}any top edge with yellow on it.",
+   "after": 0.8
+  },
+  {
+   "text": "Put it in with the moves for the right.",
+   "say": "Put it in with the moves for the right.",
+   "after": 11
+  },
+  {
+   "text": "That pushes the stuck edge up to the top. Now put it in the normal way.",
+   "say": "{up}That pushes the stuck edge up to the top. Now put it in the normal way.",
+   "after": 2.4
+  }
+ ]
+}
