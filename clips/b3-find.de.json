@@ -4,7 +4,7 @@
  "standIn": false,
  "voice": "Will",
  "audio": "b3-find.de.mp3",
- "length": 20.06,
+ "length": 20.14,
  "lines": [
   {
    "text": "Such dir eine Kante in der oberen Schicht ohne Gelb.",
@@ -111,7 +111,7 @@
   {
    "text": "Kante und Mitte sehen jetzt aus wie ein umgedrehtes T.",
    "t0": 13.7,
-   "t1": 17.46,
+   "t1": 17.54,
    "words": [
     [
      0,

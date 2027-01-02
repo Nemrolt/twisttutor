@@ -2,12 +2,12 @@
 // Same lines, same order and same cue names as clips/src/<id>.en.json; the silences come from the English file.
 export default {
   'b0-moves': [
-    ['{f0}F. Vorne. Die Vorderseite dreht sich. {r0}Ihr oberer Teil geht nach rechts.', 'F (vorne): Die Vorderseite dreht sich. Ihr oberer Teil geht nach rechts.', '{f0}Eff. Vorne. Die Vorderseite dreht sich. {r0}Ihr oberer Teil geht nach rechts.'],
-    ['{f1}R. Rechts. Die rechte Seite dreht sich. {r1}Ihr vorderer Teil geht nach oben.', 'R (rechts): Die rechte Seite dreht sich. Ihr vorderer Teil geht nach oben.', '{f1}Err. Rechts. Die rechte Seite dreht sich. {r1}Ihr vorderer Teil geht nach oben.'],
-    ['{f2}U. Oben. Die obere Seite dreht sich. {r2}Ihr vorderer Teil geht nach links.', 'U (oben): Die obere Seite dreht sich. Ihr vorderer Teil geht nach links.', '{f2}Uh. Oben. Die obere Seite dreht sich. {r2}Ihr vorderer Teil geht nach links.'],
-    ['{f3}L. Links. Die linke Seite dreht sich. {r3}Ihr vorderer Teil geht nach unten.', 'L (links): Die linke Seite dreht sich. Ihr vorderer Teil geht nach unten.', '{f3}Ell. Links. Die linke Seite dreht sich. {r3}Ihr vorderer Teil geht nach unten.'],
-    ['{f4}D. Unten. Die untere Seite dreht sich. {r4}Ihr vorderer Teil geht nach rechts.', 'D (unten): Die untere Seite dreht sich. Ihr vorderer Teil geht nach rechts.', '{f4}Deh. Unten. Die untere Seite dreht sich. {r4}Ihr vorderer Teil geht nach rechts.'],
-    ['{f5}B. Hinten. Die Rückseite dreht sich. {r5}Von vorne gesehen geht ihr oberer Teil nach links.', 'B (hinten): Die Rückseite dreht sich. Von vorne gesehen geht ihr oberer Teil nach links.', '{f5}Beh. Hinten. Die Rückseite dreht sich. {r5}Von vorne gesehen geht ihr oberer Teil nach links.'],
+    ['{f0}F. Vorne. Die Vorderseite dreht sich. {r0}Ihr oberer Teil geht nach rechts.', 'F (vorne): Die Vorderseite dreht sich. Ihr oberer Teil geht nach rechts.', '{f0}F bedeutet: vorne. Die Vorderseite dreht sich. {r0}Ihr oberer Teil geht nach rechts.'],
+    ['{f1}R. Rechts. Die rechte Seite dreht sich. {r1}Ihr vorderer Teil geht nach oben.', 'R (rechts): Die rechte Seite dreht sich. Ihr vorderer Teil geht nach oben.', '{f1}R bedeutet: rechts. Die rechte Seite dreht sich. {r1}Ihr vorderer Teil geht nach oben.'],
+    ['{f2}U. Oben. Die obere Seite dreht sich. {r2}Ihr vorderer Teil geht nach links.', 'U (oben): Die obere Seite dreht sich. Ihr vorderer Teil geht nach links.', '{f2}Der Buchstabe U bedeutet: oben. Die obere Seite dreht sich. {r2}Ihr vorderer Teil geht nach links.'],
+    ['{f3}L. Links. Die linke Seite dreht sich. {r3}Ihr vorderer Teil geht nach unten.', 'L (links): Die linke Seite dreht sich. Ihr vorderer Teil geht nach unten.', '{f3}L bedeutet: links. Die linke Seite dreht sich. {r3}Ihr vorderer Teil geht nach unten.'],
+    ['{f4}D. Unten. Die untere Seite dreht sich. {r4}Ihr vorderer Teil geht nach rechts.', 'D (unten): Die untere Seite dreht sich. Ihr vorderer Teil geht nach rechts.', '{f4}D bedeutet: unten. Die untere Seite dreht sich. {r4}Ihr vorderer Teil geht nach rechts.'],
+    ['{f5}B. Hinten. Die Rückseite dreht sich. {r5}Von vorne gesehen geht ihr oberer Teil nach links.', 'B (hinten): Die Rückseite dreht sich. Von vorne gesehen geht ihr oberer Teil nach links.', '{f5}B bedeutet: hinten. Die Rückseite dreht sich. {r5}Von vorne gesehen geht ihr oberer Teil nach links.'],
   ],
   'b0-prime': [
     ['Ein {dash}Strich heißt: andersherum drehen. Sag: prime. R mit Strich heißt R prime.', 'Ein Strich (\') heißt: andersherum drehen. Sag „prime“. R\' heißt „R prime“.'],
@@ -21,12 +21,12 @@ export default {
   ],
   'b1-flip': [
     ['Ist sie hochgekommen, aber {white}Weiß zeigt zur Seite? Dann ist sie {flipped}falsch herum.'],
-    ['Halte sie vorne und mach F, U prime, R, U.', 'Halte sie vorne und mach F U\' R U.', 'Halte sie vorne und mach dann: Eff, Uh prime, Err, Uh.'],
+    ['Halte sie vorne und mach F, U prime, R, U.', 'Halte sie vorne und mach F U\' R U.', 'Halte sie vorne und mach dann diese Züge: F, U prime, R, U.'],
     ['{up}Jetzt zeigt Weiß nach oben.'],
   ],
   'b1-other': [
     ['Ist eine weiße Kante in der {mid}mittleren Schicht? {turnc}Dreh den Würfel so, dass sie vorne rechts ist.'],
-    ['Mach R prime, D prime, R.', 'Mach R\' D\' R.', 'Mach jetzt: Err prime, Deh prime, Err.'],
+    ['Mach R prime, D prime, R.', 'Mach R\' D\' R.', 'Mach jetzt diese Züge: R prime, D prime, R.'],
     ['{b1}Jetzt ist sie in der unteren Schicht. Mach weiter wie oben beschrieben.'],
     ['Warum nicht einfach mit einer Drehung nach oben? {one}Das schiebt eine weiße Kante weg, die schon richtig ist.'],
     ['Ist eine weiße Kante {top}oben, aber am {wrong}falschen Platz?'],
@@ -57,11 +57,11 @@ export default {
   'b3-find': [
     ['Such dir eine Kante in der {top}oberen Schicht {noyellow}ohne Gelb.'],
     ['{turn}Dreh oben, bis die {front}vordere Farbe dieser Kante zur {centre}Mitte darunter {match}passt.'],
-    ['Kante und Mitte sehen jetzt aus wie ein {tee}umgedrehtes T.', 'Kante und Mitte sehen jetzt aus wie ein umgedrehtes T.', 'Kante und Mitte sehen jetzt aus wie ein {tee}umgedrehtes Teh.'],
+    ['Kante und Mitte sehen jetzt aus wie ein {tee}umgedrehtes T.'],
   ],
   'b3-left': [
     ['Schau dir jetzt die {topc}obere Farbe der Kante an. Gleich wie die {sidec}linke Mitte? Dann kommt die Kante {goes}nach links.'],
-    ['{away}Dreh oben eine Vierteldrehung nach rechts. Das ist Uh prime. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.', 'Dreh oben eine Vierteldrehung nach rechts (U\'). Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.'],
+    ['{away}Dreh oben eine Vierteldrehung nach rechts. Das ist der Zug U prime. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.', 'Dreh oben eine Vierteldrehung nach rechts (U\'). Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.'],
     ['Mach die linken 4 Züge.'],
     ['Die {corner}weiße Ecke vorne links kommt nach oben. Die Kante bleibt oben.'],
     ['{whole}Dreh den ganzen Würfel, sodass die linke Seite zu dir zeigt.', 'Dreh den ganzen Würfel, sodass die linke Seite zu dir zeigt (y\').'],
@@ -70,7 +70,7 @@ export default {
   ],
   'b3-right': [
     ['Schau dir jetzt die {topc}obere Farbe der Kante an. Gleich wie die {sidec}rechte Mitte? Dann kommt die Kante {goes}nach rechts.'],
-    ['{away}Dreh oben eine Vierteldrehung nach links. Das ist Uh. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.', 'Dreh oben eine Vierteldrehung nach links (U). Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.'],
+    ['{away}Dreh oben eine Vierteldrehung nach links. Das ist der Zug U. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.', 'Dreh oben eine Vierteldrehung nach links (U). Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.'],
     ['Mach die rechten 4 Züge.'],
     ['Die {corner}weiße Ecke vorne rechts kommt nach oben. Die Kante bleibt oben.'],
     ['{whole}Dreh den ganzen Würfel, sodass die rechte Seite zu dir zeigt.', 'Dreh den ganzen Würfel, sodass die rechte Seite zu dir zeigt (y).'],
@@ -86,15 +86,15 @@ export default {
   'b4-line': [
     ['Schau von oben auf die {top}gelbe Oberseite. Schau nur auf die 4 Kanten. Siehst du eine {line}Linie?'],
     ['{hold}Halte den Würfel so, dass die Linie von links nach rechts geht.'],
-    ['Mach jetzt F, R, U, R prime, U prime, F prime. Das heißt: Dreh vorne einmal, mach die rechten 4 Züge, dreh vorne zurück.', 'Mach jetzt F R U R\' U\' F\'. Das heißt: Dreh vorne einmal, mach die rechten 4 Züge, dreh vorne zurück.', 'Mach jetzt: Eff, Err, Uh, Err prime, Uh prime, Eff prime. Das heißt: Dreh vorne einmal, mach die rechten 4 Züge, dreh vorne zurück.'],
+    ['Mach jetzt F, R, U, R prime, U prime, F prime. Das heißt: Dreh vorne einmal, mach die rechten 4 Züge, dreh vorne zurück.', 'Mach jetzt F R U R\' U\' F\'. Das heißt: Dreh vorne einmal, mach die rechten 4 Züge, dreh vorne zurück.', 'Mach jetzt diese Züge: F, R, U, R prime, U prime, F prime. Das heißt: Dreh vorne einmal, mach die rechten 4 Züge, dreh vorne zurück.'],
     ['{cross}Aus der Linie wird das Kreuz.'],
   ],
   'b4-shapes': [
     ['Siehst du nur einen {dot}Punkt? Mach dieselben Züge.'],
-    ['Aus dem Punkt wird ein {ell}L.', 'Aus dem Punkt wird ein L.', 'Aus dem Punkt wird ein {ell}Ell.'],
-    ['{hold}Halte das L so: Eine gelbe Kante zeigt von dir weg und eine nach links.', 'Halte das L so: Eine gelbe Kante zeigt von dir weg und eine nach links.', '{hold}Halte das Ell so: Eine gelbe Kante zeigt von dir weg und eine nach links.'],
+    ['Aus dem Punkt wird ein {ell}L.'],
+    ['{hold}Halte das L so: Eine gelbe Kante zeigt von dir weg und eine nach links.'],
     ['Mach die Züge noch einmal.'],
-    ['Aus dem L wird eine {lin}Linie. Sie geht von links nach rechts.', 'Aus dem L wird eine Linie. Sie geht von links nach rechts.', 'Aus dem Ell wird eine {lin}Linie. Sie geht von links nach rechts.'],
+    ['Aus dem L wird eine {lin}Linie. Sie geht von links nach rechts.'],
     ['Mach die Züge noch einmal.'],
     ['{cross}Aus der Linie wird das Kreuz. Hör auf, wenn du das Kreuz hast.'],
   ],
@@ -108,9 +108,9 @@ export default {
     ['{turn}Dreh oben, bis {two}2 Kanten zu den Mitten ihrer Seiten passen.'],
     ['{hold}Halte den Würfel so, dass die 2 passenden Kanten hinten und rechts sind.'],
     ['Es fängt an wie die 4 Züge, die du kennst: R, U, R prime.', 'Es fängt an wie die 4 Züge, die du kennst: R U R\'.'],
-    ['Dann U.'],
+    ['Dann U.', 'Dann U.', 'Dann kommt der Zug U.'],
     ['Dann R, U zwei, R prime.', 'Dann R U2 R\'.'],
-    ['Und am Ende U.'],
+    ['Und am Ende U.', 'Und am Ende U.', 'Und am Ende kommt noch einmal der Zug U.'],
     ['{all}Jetzt passen alle 4 Kanten zu den Mitten.'],
   ],
   'b6-none': [

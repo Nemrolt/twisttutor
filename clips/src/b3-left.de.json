@@ -10,7 +10,7 @@
   },
   {
    "text": "Dreh oben eine Vierteldrehung nach rechts (U'). Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.",
-   "say": "{away}Dreh oben eine Vierteldrehung nach rechts. Das ist Uh prime. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.",
+   "say": "{away}Dreh oben eine Vierteldrehung nach rechts. Das ist der Zug U prime. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.",
    "after": 1
   },
   {

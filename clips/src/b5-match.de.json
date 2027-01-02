@@ -20,7 +20,7 @@
   },
   {
    "text": "Dann U.",
-   "say": "Dann U.",
+   "say": "Dann kommt der Zug U.",
    "after": 1.9
   },
   {
@@ -30,7 +30,7 @@
   },
   {
    "text": "Und am Ende U.",
-   "say": "Und am Ende U.",
+   "say": "Und am Ende kommt noch einmal der Zug U.",
    "after": 1.9
   },
   {

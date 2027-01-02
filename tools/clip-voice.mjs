@@ -20,7 +20,7 @@ try {
   else if (cmd === 'models') { const m = await call('/v1/models'); for (const x of m) console.log([x.model_id, x.name, x.can_do_text_to_speech, (x.languages || []).map((l) => l.language_id).join(',')].join(' | ')); }
   else if (cmd === 'say') {
     const [voice, model, out, text] = a;
-    const r = await call('/v1/text-to-speech/' + voice + '/with-timestamps?output_format=mp3_44100_128', { method: 'POST', body: JSON.stringify({ text, model_id: model }) });
+    const r = await call('/v1/text-to-speech/' + voice + '/with-timestamps?output_format=mp3_44100_128', { method: 'POST', body: JSON.stringify({ text, model_id: model, ...(process.env.TT_LANG_CODE ? { language_code: process.env.TT_LANG_CODE } : {}) }) });
     fs.writeFileSync(out, Buffer.from(r.audio_base64, 'base64'));
     fs.writeFileSync(out + '.json', JSON.stringify(r.alignment || r.normalized_alignment || null));
     console.log(out + ' ' + fs.statSync(out).size + ' bytes, ' + text.length + ' characters');
@@ -30,7 +30,7 @@ try {
     for (let i = 0; i < spec.lines.length; i++) {
       const text = (spec.lines[i].say || spec.lines[i].text).replace(/\{[a-z0-9]+\}/g, ''), out = 'clips/src/takes/' + spec.id + '.' + spec.lang + '.' + i + '.mp3';
       if (fs.existsSync(out) && fs.existsSync(out + '.txt') && fs.readFileSync(out + '.txt', 'utf8') === text) continue;
-      const r = await call('/v1/text-to-speech/' + voice + '/with-timestamps?output_format=mp3_44100_128', { method: 'POST', body: JSON.stringify({ text, model_id: model }) });
+      const r = await call('/v1/text-to-speech/' + voice + '/with-timestamps?output_format=mp3_44100_128', { method: 'POST', body: JSON.stringify({ text, model_id: model, ...(spec.lang !== 'en' ? { language_code: spec.lang } : {}) }) });
       fs.writeFileSync(out, Buffer.from(r.audio_base64, 'base64')); fs.writeFileSync(out + '.json', JSON.stringify(r.alignment)); fs.writeFileSync(out + '.txt', text);
       used += text.length; console.log(out + ' ' + text.length + ' characters');
     }
