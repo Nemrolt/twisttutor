@@ -34,7 +34,7 @@ await send('Page.enable');
 const url = 'http://localhost:' + PORT + '/' + PAGE;
 await send('Page.navigate', { url });
 await sleep(1500);
-await js(`localStorage.setItem('tt-theme', ${JSON.stringify(THEME)}); 1`);
+await js(`localStorage.setItem('tt-theme', ${JSON.stringify(THEME)}); localStorage.setItem('tt-clip-look', ${JSON.stringify(arg('look', ''))}); 1`);
 await send('Page.navigate', { url });
 for (let i = 0; i < 60; i++) { await sleep(250); if (await js(`!!document.querySelector('.clipbtn')`)) break; }
 await sleep(1200);

@@ -23,7 +23,7 @@
   //   { tiles: [{ home } (every tile of that piece) or { pos, d } (one tile)], a: 0..1, pop: 0..1 (swell), sheen: 0..1 (a band of light passing over) }
   const SCENES = {
     // Beginner course, Step 3: find the edge with no yellow, turn the top until it matches, the upside-down T.
-    'b3-find': function (T, pic) {
+    'b3-find': function (T, pic, look) {
       const q = T.cues, A = T.lines[0], B = T.lines[1], Cn = T.lines[2];
       const start = C.solved(3); C.applyMoves(start, C.parseAlg(pic.f[0].s, 3)); // the course's first picture: the edge is on the left
       const mv = C.parseAlg(pic.f[0].arrow, 3)[0]; // the turn the course shows there
@@ -38,7 +38,7 @@
         sounds: [{ t: A.t0, name: 'whooshLong' }, { t: zoomIn, name: 'whoosh' }, { t: found + 0.25, name: 'found' }, { t: zoomEnd, name: 'whoosh' },
           { t: turn1 - 0.03, name: 'click' }, { t: match, name: 'match' }, { t: Cn.t0, name: 'whooshLong' }, { t: q.tee, name: 'shape' }],
         at(t) {
-          const o = { cubies: t >= turn1 ? end : start, anim: null, lights: [], ghost: null };
+          const o = { cubies: t >= turn1 ? end : start, anim: null, lights: [], ghost: null, black: !!look.black, soft: !!look.soft };
           let i = 0; while (i < cam.length - 2 && t >= cam[i + 1][0]) i++;
           const f = ramp(t, cam[i][0], cam[i + 1][0]);
           o.yaw = cam[i][1] + (cam[i + 1][1] - cam[i][1]) * f; o.pitch = cam[i][2] + (cam[i + 1][2] - cam[i][2]) * f;
@@ -54,6 +54,12 @@
           const top = Math.max(band(t, q.top, q.noyellow, 0.3), 0.75 * band(t, q.turn, turn1, 0.4)), one = band(t, q.noyellow, zoomOut, 0.5), shape = ramp(t, q.tee, q.tee + 0.4);
           const teeKeys = tee.map(key);
           o.dim = (c, d) => Math.max(c.pos[1] === 1 ? 0 : 0.62 * top, key(c.home) === key(edge) ? 0 : 0.66 * one, d === F && teeKeys.includes(key(c.pos)) ? 0 : 0.62 * shape);
+          if (look.black) { // the other look: every tile that is not in use right now is deep black, from the first highlight to the end
+            const isEdge = (c) => key(c.home) === key(edge), mid = (c, d) => d === F && key(c.pos) === '0,0,1';
+            const ph = [[q.top, q.noyellow, (c) => c.pos[1] === 1], [q.noyellow, q.turn, isEdge], [q.turn, turn1, (c, d) => c.pos[1] === 1 || mid(c, d)],
+              [turn1, q.tee - 0.1, (c, d) => isEdge(c) || mid(c, d)], [q.tee - 0.1, 1e9, (c, d) => d === F && teeKeys.includes(key(c.pos))]].map((p) => [band(t, p[0], p[1], 0.35), p[2]]);
+            o.dim = (c, d) => { let all = 0, lit = 0; for (const [s, keep] of ph) { all += s; if (keep(c, d)) lit += s; } return Math.max(0, Math.min(1, all) - Math.min(1, lit)); };
+          }
           // the edge is lit from the moment it is found until it has arrived
           const eA = Math.min(ramp(t, q.noyellow, q.noyellow + 0.35), 1 - ramp(t, turn1, turn1 + 0.3));
           if (eA > 0.01) o.lights.push({ tiles: [{ home: edge }], a: eA, pop: Math.max(pop(t, found + 0.25), 0.6 * pop(t, found + 0.95)), sheen: clamp((t - found - 0.25) / 0.8) });
@@ -69,7 +75,7 @@
   };
 
   // ---------- drawing one moment of a scene ----------
-  const BODY = [11, 16, 32];
+  const BODY = [11, 16, 32], BLACK = [7, 8, 11]; // BLACK: a tile that is not in use, in the look with black tiles
   const LIGHT = '#FF3D9A', CORE = '#FFF2F8'; // the colour of the light: a pink that is on no side of the cube, so it shows on every colour
   const rgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
   function draw(ctx, w, h, o, scheme) {
@@ -80,7 +86,7 @@
       yaw: o.yaw, pitch: o.pitch, scheme, mask: 'full', zoom: 0.93, anim: o.anim, quads,
       paint(pos, d) { // the real colour of every sticker, darker where the scene does not look
         const c = by.get(key(pos)), col = rgb(colors[C.facelet(o.cubies, pos, d, 'full')] || '#454C5C'), k = c ? o.dim(c, d) : 0;
-        return 'rgb(' + col.map((v, i) => Math.round(v + (BODY[i] + 20 - v) * k)).join(',') + ')';
+        return 'rgb(' + col.map((v, i) => Math.round(v + ((o.black ? BLACK[i] : BODY[i] + 20) - v) * k)).join(',') + ')';
       },
     };
     const find = (s) => quads.find((x) => x.d === s.d && key(x.c.pos) === key(s.pos));
@@ -143,11 +149,19 @@
       for (const q of cells) for (let i = 0; i < 4; i++) { const a = q[i], b = q[(i + 1) % 4], k = [r(a), r(b)].sort().join('|'); if (sides.has(k)) sides.get(k).n++; else sides.set(k, { a, b, n: 1 }); }
       const frame = () => { ctx.beginPath(); for (const s of sides.values()) if (s.n === 1) { ctx.moveTo(s.a[0], s.a[1]); ctx.lineTo(s.b[0], s.b[1]); } };
       const swell = 1 + 0.9 * g.pop;
-      ctx.shadowColor = LIGHT; ctx.shadowBlur = unit * 0.55 * swell;
-      ctx.strokeStyle = LIGHT; ctx.lineWidth = unit * 0.13 * swell; frame(); ctx.stroke();
-      ctx.shadowBlur = unit * 0.25 * swell; ctx.stroke(); // a second, tighter glow
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = CORE; ctx.lineWidth = unit * 0.05 * (1 + 0.4 * g.pop); frame(); ctx.stroke();
+      if (o.soft) { // the softer frame: no solid line, only a glow with a thin line of light in it
+        ctx.shadowColor = LIGHT; ctx.shadowBlur = unit * 0.7 * swell;
+        ctx.strokeStyle = 'rgba(255,61,154,0.32)'; ctx.lineWidth = unit * 0.1 * swell; frame(); ctx.stroke();
+        ctx.shadowBlur = unit * 0.3 * swell; ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = 'rgba(255,236,246,0.8)'; ctx.lineWidth = unit * 0.028 * (1 + 0.5 * g.pop); frame(); ctx.stroke();
+      } else {
+        ctx.shadowColor = LIGHT; ctx.shadowBlur = unit * 0.55 * swell;
+        ctx.strokeStyle = LIGHT; ctx.lineWidth = unit * 0.13 * swell; frame(); ctx.stroke();
+        ctx.shadowBlur = unit * 0.25 * swell; ctx.stroke(); // a second, tighter glow
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = CORE; ctx.lineWidth = unit * 0.05 * (1 + 0.4 * g.pop); frame(); ctx.stroke();
+      }
       ctx.restore();
     }
     ctx.restore();
@@ -311,7 +325,8 @@
     const load = (lang) => fetch(base + lang + '.json').then((r) => { if (!r.ok) throw new Error('no clip'); return r.json(); });
     (a.timing ? Promise.resolve(a.timing) : load(a.lang || 'en').catch(() => load('en'))).then((T) => {
       if (st.shut) return;
-      st.T = T; st.scene = SCENES[a.id](T, a.pic);
+      let look = a.look || {}; try { const l = localStorage.getItem('tt-clip-look') || ''; if (l) look = { black: /black/.test(l), soft: /soft/.test(l) }; } catch (e) { /* blocked */ } // tt-clip-look: only for comparing looks while testing
+      st.T = T; st.scene = SCENES[a.id](T, a.pic, look);
       note.textContent = T.standIn ? 'Test voice: this is the computer voice. The real voice comes later.' : '';
       note.hidden = !T.standIn;
       if (T.audio && !a.silent) { st.audio = new Audio(base.replace(/[^/]*$/, '') + T.audio); st.audio.preload = 'auto'; }
