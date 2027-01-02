@@ -186,7 +186,7 @@
       at(t) {
         let p = parts[0]; for (const x of parts) if (t >= x.t0 - 0.08) p = x;
         let k = 0, cur = null; for (const m of p.moves) { if (t >= m.b) k++; else if (t >= m.a) cur = m; }
-        const o = { cubies: p.states[k], anim: null, lights: [], ghost: null, soft: true, zoom: 1, focus: null, mask: p.mask };
+        const o = { cubies: p.states[k], anim: null, lights: [], ghost: null, soft: true, zoom: 1, focus: null, mask: 'full' }; // always the whole cube in colour (the owner's wish): what is not talked about is dimmed, never grey
         if (cur) o.anim = { axis: cur.mv.axis, layers: cur.mv.layers, angle: cur.mv.q * Math.PI / 2 * ease((t - cur.a) / (cur.b - cur.a)) };
         const cam = p.cam; let i = 0; while (i < cam.length - 2 && t >= cam[i + 1][0]) i++;
         const nx = cam[Math.min(i + 1, cam.length - 1)], f = cam.length > 1 ? ramp(t, cam[i][0], nx[0]) : 0;
