@@ -456,18 +456,24 @@
   const cornerKeep = (c) => (c.pos[1] === 1 && c.pos[0] !== 0 && c.pos[2] !== 0) || c.pos.filter((v) => v === 0).length === 2; // the 4 top corners and the centres
   const cen = (names, t0, t1, pops) => names.split('').map((n) => ({ tiles: [n === 'U' ? { pos: [0, 1, 0], d: U } : { pos: SIDES[n][1], d: SIDES[n][2] }], t0, t1, pops }));
   SCENES['b6-place'] = function (T, pic) {
-    const q = T.cues, ln = T.lines, base = build(pic.f[0].x6 + ' ' + N6I), K = homeAt(base, [1, 1, 1]), isK = (c) => key(c.home) === key(K), near = (c) => isK(c) || ['0,1,0', '0,0,1', '1,0,0'].indexOf(key(c.pos)) >= 0;
-    const g = [['U R', 2.2], ["U' L'", 2.2], ["U R'", 2.2], ["U' L", 2.2]].map((x, i) => ({ alg: x[0], t0: ln[2 + i].t1 + 0.2, dur: x[1] })), m0 = g[0].t0, m1 = g[3].t0 + 2.2, o0 = q.all + 1.2;
-    const end = build(pic.f[0].x6);
+    const q = T.cues, ln = T.lines, base = build(pic.f[0].x6 + ' ' + N6I), end = build(pic.f[0].x6);
+    // the 4 corners are checked one after the other; the camera goes round the cube once, in one direction, and ends at the corner that is right
+    const CK = [{ p: [-1, 1, 1], cs: 'UFL', yaw: -5.31 }, { p: [-1, 1, -1], cs: 'UBL', yaw: -3.74 }, { p: [1, 1, -1], cs: 'UBR', yaw: -2.17 }, { p: [1, 1, 1], cs: 'UFR', yaw: -0.6 }];
+    CK.forEach((k, i) => { k.t = q['c' + (i + 1)]; k.x = q['x' + (i + 1)]; k.end = i < 3 ? q['c' + (i + 2)] - 1.3 : q.hold - 0.2; k.home = homeAt(base, k.p); k.cen = k.cs.split('').map((n) => (n === 'U' ? '0,1,0' : key(SIDES[n][1]))); });
+    const K = CK[3].home;
+    const g = [['U R', 2.4], ["U' L'", 2.4], ["U R'", 2.4], ["U' L", 2.4]].map((x, i) => ({ alg: x[0], t0: ln[7 + i].t1 + 0.2, dur: x[1] })), m0 = g[0].t0, m1 = g[3].t0 + 2.4, o0 = q.all + 1.0;
+    const cam = [[0, -6.883, 0.55], [CK[0].t - 1.3, -6.883, 0.55]];
+    CK.forEach((k, i) => { cam.push([k.t - 0.1, k.yaw, 0.55]); if (i < 3) cam.push([CK[i + 1].t - 1.3, k.yaw, 0.55]); });
     return story(T, [{
       t0: 0, t1: T.length, base, showMoves: true,
-      cam: [[0, -0.6, 0.5], ...round(o0, -0.6).map((k) => [k[0], k[1], 0.5])],
-      zooms: [{ t0: q.find, out: q.hold + 1.6, focus: { pos: [1, 1, 1], d: F } }],
+      cam: [...cam, ...round(o0, -0.6).map((k) => [k[0], k[1], 0.55])],
       turns: g,
-      phases: [[0.3, cornerKeep], [q.find, near], [ln[2].t0 - 0.2, cornerKeep]],
-      lights: [{ tiles: [{ home: K }], t0: q.find, t1: m0 - 0.2, pops: [q.find + 0.1, q.hold] }, ...cen('UFR', q.cent, ln[2].t0 - 0.3, [q.cent + 0.1]),
+      phases: [[0.3, cornerKeep], ...CK.map((k) => [k.t - 0.2, (c) => key(c.home) === key(k.home) || k.cen.indexOf(key(c.pos)) >= 0]), [ln[6].t0 - 0.2, cornerKeep]],
+      lights: [...CK.slice(0, 3).map((k) => ({ tiles: [{ home: k.home }], t0: k.t - 0.1, t1: k.end, pops: [k.t] })), ...[].concat(...CK.map((k) => cen(k.cs, k.t + 0.5, k.end, [k.t + 0.6]))),
+        { tiles: [{ home: K }], t0: CK[3].t - 0.1, t1: m0 - 0.2, pops: [CK[3].t, CK[3].x, q.hold] },
         ...[[1, 1, 1], [-1, 1, 1], [1, 1, -1], [-1, 1, -1]].map((p) => ({ tiles: [{ home: homeAt(end, p) }], t0: Math.max(m1, q.all - 0.1), t1: 1e9, pops: [q.all] }))],
-      sounds: [{ t: q.find + 0.1, name: 'found' }, { t: q.cent + 0.1, name: 'match' }, { t: q.all, name: 'shape' }, { t: o0, name: 'whooshLong' }],
+      extra(t, o) { const i = CK.findIndex((k) => t >= k.x && t < k.end + 0.2); if (i >= 0) o.badge = { text: i < 3 ? '\u2717' : '\u2713', pop: pop(t, CK[i].x) }; }, // wrong / right
+      sounds: [...CK.map((k, i) => ({ t: k.t - 1.2, name: 'whoosh' })), ...CK.map((k, i) => ({ t: k.x, name: i < 3 ? 'click' : 'found' })), { t: q.all, name: 'shape' }, { t: o0, name: 'whooshLong' }],
     }]);
   };
   SCENES['b6-none'] = function (T, pic) {

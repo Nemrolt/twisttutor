@@ -1,1 +1,1 @@
-Find a corner that is in its right place: its 3 colours are the same as the 3 centres around it. It may be turned the wrong way.
+Look at the top. Look at all 4 corners and count: how many are in their right place?

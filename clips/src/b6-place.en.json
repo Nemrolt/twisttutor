@@ -1,41 +1,66 @@
 {
  "id": "b6-place",
  "lang": "en",
- "note": "Beginner course, Step 6, points 2, 3, 6 and 7. The moves come in four small parts.",
+ "note": "Beginner course, Step 6, points 2, 3, 6 and 7. Wording by the owner's wish: count the 4 corners first; the moves as \"turn the top / turn the top back\" with a side in between, no letters spoken.",
  "lines": [
   {
-   "text": "Find a corner that is in its right place: its 3 colours are the same as the 3 centres around it. It may be turned the wrong way.",
-   "say": "Find a {find}corner that is in its right place: its 3 colours are the same as the 3 {cent}centres around it. It may be turned the wrong way.",
+   "text": "Look at the top. Look at all 4 corners and count: how many are in their right place?",
+   "say": "Look at the top. Look at all 4 corners and count: how many are in their right place?",
+   "after": 1.4
+  },
+  {
+   "text": "This corner. Its colours are not the colours of the 3 centres around it. Wrong place.",
+   "say": "{c1}This corner. Its colours are not the colours of the 3 centres around it. {x1}Wrong place.",
+   "after": 1.5
+  },
+  {
+   "text": "The next corner. Wrong place.",
+   "say": "{c2}The next corner. {x2}Wrong place.",
+   "after": 1.5
+  },
+  {
+   "text": "The next corner. Wrong place.",
+   "say": "{c3}The next corner. {x3}Wrong place.",
+   "after": 1.5
+  },
+  {
+   "text": "The last corner. Its 3 colours are the same as the 3 centres around it. Right place. It may be turned the wrong way.",
+   "say": "{c4}The last corner. Its 3 colours are the same as the 3 centres around it. {x4}Right place. It may be turned the wrong way.",
    "after": 0.8
   },
   {
-   "text": "Hold it at the front right.",
-   "say": "{hold}Hold it at the front right.",
-   "after": 1.8
+   "text": "So only 1 corner is right. Hold it at the front right.",
+   "say": "So only 1 corner is right. {hold}Hold it at the front right.",
+   "after": 1.2
   },
   {
-   "text": "Top left, right side up: U R.",
-   "say": "Top left, right side up. U, R.",
-   "after": 2.8
+   "text": "Now the moves. The top only turns, and turns back. In between, a side moves.",
+   "say": "Now the moves. The top only turns, and turns back. In between, a side moves.",
+   "after": 0.8
   },
   {
-   "text": "Top right, left side up: U' L'.",
-   "say": "Top right, left side up. U prime, L prime.",
-   "after": 2.8
+   "text": "Turn the top. Right side up.",
+   "say": "Turn the top. Right side up.",
+   "after": 3
   },
   {
-   "text": "Top left, right side down: U R'.",
-   "say": "Top left, right side down. U, R prime.",
-   "after": 2.8
+   "text": "Turn the top back. Left side up.",
+   "say": "Turn the top back. Left side up.",
+   "after": 3
   },
   {
-   "text": "Top right, left side down: U' L.",
-   "say": "Top right, left side down. U prime, L.",
-   "after": 2.8
+   "text": "Turn the top. Right side down.",
+   "say": "Turn the top. Right side down.",
+   "after": 3
   },
   {
-   "text": "Look again. Now all 4 corners are in their places. They may still be turned the wrong way.",
-   "say": "Look again. {all}Now all 4 corners are in their places. They may still be turned the wrong way.",
+   "text": "Turn the top back. Left side down.",
+   "say": "Turn the top back. Left side down.",
+   "after": 3
+  },
+  {
+   "text": "Look again. Now all 4 corners are in their right places. They may still be turned the wrong way.",
+   "say": "Look again. {all}Now all 4 corners are in their right places. They may still be turned the wrong way.",
    "after": 3.4
   }
  ]
