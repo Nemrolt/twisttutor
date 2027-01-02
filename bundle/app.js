@@ -8464,13 +8464,14 @@ paint(0);
 if ('IntersectionObserver' in window) new IntersectionObserver((es) => { for (const e of es) { st.seen = e.isIntersecting; if (st.seen) run(); } }).observe(cv);
 else { st.seen = true; run(); }
 }
+const CLIP_LANGS = ['en', 'de', 'es', 'pt', 'vi', 'hi', 'zh', 'ja', 'fr', 'pl', 'it']; // the languages that have their own voice and captions for the clips (clips/<id>.<lang>.mp3); all others hear English
 function clipButton(pic, g, row) {
 const b = document.createElement('button'), i = document.createElement('i'), t = document.createElement('span');
 b.type = 'button'; b.className = 'clipbtn';
 i.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-t.textContent = tr('Show me how') + (LANG && LANG !== 'en' ? ' ' + tr('(in English)') : ''); // the voice and the captions are English until a language has its own
+t.textContent = tr('Show me how') + (CLIP_LANGS.indexOf(LANG || 'en') < 0 ? ' ' + tr('(in English)') : ''); // the voice and the captions are English until a language has its own
 b.append(i, t);
-b.onclick = () => withPart('clip', () => !!window.TTClip, () => window.TTClip.open({ id: pic.clip, pic, title: stepShort(g), scheme: S.scheme, base: BASE, lang: LANG || 'en' }));
+b.onclick = () => withPart('clip', () => !!window.TTClip, () => window.TTClip.open({ id: pic.clip, pic, title: stepShort(g), scheme: S.scheme, base: BASE, lang: CLIP_LANGS.indexOf(LANG || 'en') < 0 ? 'en' : LANG || 'en' }));
 row.appendChild(b);
 }
 function lessonPics(g, i, to) {
