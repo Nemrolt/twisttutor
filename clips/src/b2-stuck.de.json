@@ -14,8 +14,8 @@
    "after": 5.6
   },
   {
-   "text": "Jetzt ist sie oben. Mach weiter wie oben.",
-   "say": "{top}Jetzt ist sie oben. Mach weiter wie oben.",
+   "text": "Jetzt ist sie oben. Mach weiter wie oben beschrieben.",
+   "say": "{top}Jetzt ist sie oben. Mach weiter wie oben beschrieben.",
    "after": 2.2
   }
  ]

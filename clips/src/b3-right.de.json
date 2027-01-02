@@ -10,7 +10,7 @@
   },
   {
    "text": "Dreh oben eine Vierteldrehung nach links (U). Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.",
-   "say": "{away}Dreh oben eine Vierteldrehung nach links. Das ist U. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.",
+   "say": "{away}Dreh oben eine Vierteldrehung nach links. Das ist Uh. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.",
    "after": 1
   },
   {

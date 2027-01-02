@@ -1,1 +1,1 @@
-Dreh oben eine Vierteldrehung nach links. Das ist U. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.
+Dreh oben eine Vierteldrehung nach links. Das ist Uh. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.

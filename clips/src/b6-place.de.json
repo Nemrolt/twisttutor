@@ -34,8 +34,8 @@
    "after": 1.2
   },
   {
-   "text": "Jetzt die Züge. Oben dreht sich nur hin und wieder zurück. Dazwischen bewegt sich eine Seite.",
-   "say": "Jetzt die Züge. Oben dreht sich nur hin und wieder zurück. Dazwischen bewegt sich eine Seite.",
+   "text": "Jetzt die Züge. Oben dreht sich nur hin, und wieder zurück. Dazwischen bewegt sich eine Seite.",
+   "say": "Jetzt die Züge. Oben dreht sich nur hin, und wieder zurück. Dazwischen bewegt sich eine Seite.",
    "after": 0.8
   },
   {

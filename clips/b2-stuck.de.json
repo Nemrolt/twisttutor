@@ -4,7 +4,7 @@
  "standIn": false,
  "voice": "Will",
  "audio": "b2-stuck.de.mp3",
- "length": 21.34,
+ "length": 21.98,
  "lines": [
   {
    "text": "Steckt eine weiße Ecke in der unteren Schicht fest, am falschen Platz oder falsch gedreht?",
@@ -125,9 +125,9 @@
    ]
   },
   {
-   "text": "Jetzt ist sie oben. Mach weiter wie oben.",
+   "text": "Jetzt ist sie oben. Mach weiter wie oben beschrieben.",
    "t0": 16.42,
-   "t1": 19.14,
+   "t1": 19.78,
    "words": [
     [
      0,
@@ -139,27 +139,31 @@
     ],
     [
      10,
-     16.98
+     17.06
     ],
     [
      14,
-     17.14
+     17.22
     ],
     [
      20,
-     17.9
+     17.98
     ],
     [
      25,
-     18.1
+     18.18
     ],
     [
      32,
-     18.42
+     18.58
     ],
     [
      36,
-     18.58
+     18.82
+    ],
+    [
+     41,
+     19.1
     ]
    ]
   }

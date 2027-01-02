@@ -10,12 +10,12 @@
   },
   {
    "text": "Aus dem Punkt wird ein L.",
-   "say": "Aus dem Punkt wird ein {ell}L.",
+   "say": "Aus dem Punkt wird ein {ell}Ell.",
    "after": 0.6
   },
   {
    "text": "Halte das L so: Eine gelbe Kante zeigt von dir weg und eine nach links.",
-   "say": "{hold}Halte das L so: Eine gelbe Kante zeigt von dir weg und eine nach links.",
+   "say": "{hold}Halte das Ell so: Eine gelbe Kante zeigt von dir weg und eine nach links.",
    "after": 1
   },
   {
@@ -25,7 +25,7 @@
   },
   {
    "text": "Aus dem L wird eine Linie. Sie geht von links nach rechts.",
-   "say": "Aus dem L wird eine {lin}Linie. Sie geht von links nach rechts.",
+   "say": "Aus dem Ell wird eine {lin}Linie. Sie geht von links nach rechts.",
    "after": 0.6
   },
   {

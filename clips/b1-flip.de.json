@@ -4,7 +4,7 @@
  "standIn": false,
  "voice": "Will",
  "audio": "b1-flip.de.mp3",
- "length": 20.82,
+ "length": 21.78,
  "lines": [
   {
    "text": "Ist sie hochgekommen, aber Weiß zeigt zur Seite? Dann ist sie falsch herum.",
@@ -68,7 +68,7 @@
   {
    "text": "Halte sie vorne und mach F U' R U.",
    "t0": 6.62,
-   "t1": 10.7,
+   "t1": 11.66,
    "words": [
     [
      0,
@@ -76,62 +76,62 @@
     ],
     [
      6,
-     7.02
+     6.94
     ],
     [
      10,
-     7.18
+     7.58
     ],
     [
      16,
-     7.66
+     7.74
     ],
     [
      20,
-     8.3
+     7.94
     ],
     [
      25,
-     8.94
+     8.7
     ],
     [
      27,
-     9.1
+     9.66
     ],
     [
      30,
-     9.82
+     10.54
     ],
     [
      32,
-     10.3
+     11.18
     ]
    ]
   },
   {
    "text": "Jetzt zeigt Weiß nach oben.",
-   "t0": 16.5,
-   "t1": 18.42,
+   "t0": 17.46,
+   "t1": 19.38,
    "words": [
     [
      0,
-     16.5
+     17.46
     ],
     [
      6,
-     17.06
+     18.02
     ],
     [
      12,
-     17.3
+     18.26
     ],
     [
      17,
-     17.58
+     18.54
     ],
     [
      22,
-     17.86
+     18.82
     ]
    ]
   }
@@ -139,6 +139,6 @@
  "cues": {
   "white": 2.1,
   "flipped": 4.34,
-  "up": 16.5
+  "up": 17.46
  }
 }

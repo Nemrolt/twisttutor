@@ -1,1 +1,1 @@
-Dreh oben eine Vierteldrehung nach rechts. Das ist U prime. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.
+Dreh oben eine Vierteldrehung nach rechts. Das ist Uh prime. Jetzt wandert die Kante von ihrem Platz weg. Das ist richtig so. Sie muss erst weg.

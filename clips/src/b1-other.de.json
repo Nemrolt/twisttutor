@@ -10,12 +10,12 @@
   },
   {
    "text": "Mach R' D' R.",
-   "say": "Mach R prime, D prime, R.",
+   "say": "Mach jetzt: Err prime, Deh prime, Err.",
    "after": 4.6
   },
   {
-   "text": "Jetzt ist sie in der unteren Schicht. Mach weiter wie oben.",
-   "say": "{b1}Jetzt ist sie in der unteren Schicht. Mach weiter wie oben.",
+   "text": "Jetzt ist sie in der unteren Schicht. Mach weiter wie oben beschrieben.",
+   "say": "{b1}Jetzt ist sie in der unteren Schicht. Mach weiter wie oben beschrieben.",
    "after": 1.8
   },
   {
@@ -34,8 +34,8 @@
    "after": 3.6
   },
   {
-   "text": "Jetzt ist sie in der unteren Schicht. Mach weiter wie oben.",
-   "say": "{b2}Jetzt ist sie in der unteren Schicht. Mach weiter wie oben.",
+   "text": "Jetzt ist sie in der unteren Schicht. Mach weiter wie oben beschrieben.",
+   "say": "{b2}Jetzt ist sie in der unteren Schicht. Mach weiter wie oben beschrieben.",
    "after": 1.8
   },
   {
